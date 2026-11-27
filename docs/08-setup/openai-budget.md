@@ -28,6 +28,12 @@ Everything the app uses is available: `gpt-realtime`, `gpt-realtime-mini`, `gpt-
 - **Allow or block models** (Project settings -> Limits -> Model usage): allow only
   `gpt-realtime-mini`, `gpt-realtime`, `gpt-4.1-mini`, `gpt-4o-mini-tts`, `gpt-4o-mini-transcribe`.
   Then neither a bug nor a leaked key can spend credit on expensive models (gpt-5.5-pro, gpt-6.2-astra).
+  State 2026-11-28: "Allow only selected models" with `gpt-realtime-mini`, `gpt-realtime`,
+  `gpt-4.1-mini` allowed; `gpt-4o-mini-tts` and `gpt-4o-mini-transcribe` still blocked and must be
+  allowed too (TTS for auto demo/spoken text replies; transcription for the doctor's lines in live
+  voice). If an error names a dated snapshot (e.g. `gpt-realtime-2025-08-28`), allow that as well.
+  The list also shows newer realtime models (`gpt-realtime-1.5`, `gpt-realtime-2`, `gpt-realtime-2.1`,
+  `gpt-realtime-2.1-mini`), untested with the app.
 - Use a separate key for the app, so it can be revoked without touching anything else.
 
 ## Guards in the code (2026-11-28)
