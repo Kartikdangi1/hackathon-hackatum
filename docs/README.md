@@ -34,6 +34,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [literature-scan-summary.md](05-research/literature-scan-summary.md): findings that change the plan
 - [LANDSCAPE.md](05-research/LANDSCAPE.md): full write-up by area
 - [probes-ranked-listing.md](05-research/probes-ranked-listing.md): most-cited papers per probe
+- [github-repos.md](05-research/github-repos.md): GitHub projects we can adapt fast, ranked, with licences
 - [how-to-reproduce.md](05-research/how-to-reproduce.md): rerun the scan with Eidothea
 - [data/](05-research/data/): raw scan data: all 1,624 papers with abstracts (`records.jsonl.gz`), tagged catalog, probe counts, citation counts
 
