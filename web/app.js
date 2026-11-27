@@ -1,7 +1,18 @@
 // VIP v0 client: live voice over WebRTC (realtime model), auto demo (AI doctor <-> AI patient), text fallback.
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
-const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null };
+const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
+  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null };
+// Cost guard: a live OpenAI voice session ends itself after this long (a forgotten open mic in a
+// noisy room keeps triggering paid replies).
+const LIVE_MAX_MS = 10 * 60 * 1000;
+
+function tokens(u) {
+  state.tok.in += u.input_tokens || 0;
+  state.tok.cached += u.input_token_details?.cached_tokens || 0;
+  state.tok.out += u.output_tokens || 0;
+  $("tok").textContent = `in ${state.tok.in} (cached ${state.tok.cached}) · out ${state.tok.out}`;
+}
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -101,6 +112,7 @@ async function startLive() {
         say("patient", ev.transcript || "…", patient);
         api("/api/tag_facts", { text: ev.transcript || "" }).then((r) => r.json()).then((r) => markFacts(r.fact_ids)).catch(() => {});
         break;
+      case "response.done": if (ev.response?.usage) tokens(ev.response.usage); break;
       case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
     }
   };
@@ -113,6 +125,7 @@ async function startLive() {
   if (!r.ok) { status(`WebRTC setup failed: ${r.status}`); stopAll(); return; }
   await pc.setRemoteDescription({ type: "answer", sdp: await r.text() });
   status("Connected. Greet your patient.");
+  state.liveTimer = setTimeout(() => { stopAll(); status("Live voice stopped after 10 min to save credits. Start again to continue."); }, LIVE_MAX_MS);
 }
 
 // ---------- live voice without OpenAI: browser speech recognition -> text turn -> browser speech ----------
@@ -199,6 +212,7 @@ async function sendText(e) {
 
 function stopAll() {
   state.stop = true;
+  clearTimeout(state.liveTimer); state.liveTimer = null;
   if (state.rec) { state.rec.abort(); state.rec = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (state.pc) { state.pc.getSenders().forEach((s) => s.track && s.track.stop()); state.pc.close(); state.pc = null; }

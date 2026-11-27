@@ -125,7 +125,7 @@ async def tag_facts(t: Tag) -> dict:
     system = ("You label a simulated patient's utterance. Return the ids of the facts below that the "
               "utterance discloses or confirms, including minimised versions. Facts:\n" + facts +
               '\nReply ONLY with JSON: {"fact_ids": [...]}')
-    out = await llm.chat_json(system, [{"role": "user", "content": t.text}], temperature=0)
+    out = await llm.chat_json(system, [{"role": "user", "content": t.text}], temperature=0, max_tokens=100)
     known = {f["id"] for f in case["facts"]}
     return {"fact_ids": [f for f in out.get("fact_ids", []) if f in known]}
 

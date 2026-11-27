@@ -46,7 +46,9 @@ if ($Provider -eq 'custom') {
 }
 $Rt = ''; $Tts = ''
 if ($Key) {
-    $Rt  = Read-Host "  VIP_REALTIME_MODEL [gpt-realtime]"
+    # Live voice is the main cost: default to the cheaper realtime model while developing.
+    $Rt  = Read-Host "  VIP_REALTIME_MODEL [gpt-realtime-mini; type gpt-realtime for best quality]"
+    if (-not $Rt) { $Rt = 'gpt-realtime-mini' }
     $Tts = Read-Host "  VIP_TTS_MODEL [gpt-4o-mini-tts]"
 }
 

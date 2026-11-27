@@ -90,6 +90,7 @@ def test_chat_goes_to_the_chosen_provider(env, stub):
     req = stub["seen"][0]
     assert req["path"] == "/v1/chat/completions" and req["auth"] == "Bearer gsk-test"
     assert req["body"]["model"] == llm.PROVIDERS["groq"][1]
+    assert req["body"]["max_tokens"] == llm.MAX_REPLY_TOKENS          # cost cap is sent
 
 
 def test_json_mode_rejected_falls_back_to_plain_and_parses_fences(env, stub):
@@ -104,3 +105,11 @@ def test_json_mode_rejected_falls_back_to_plain_and_parses_fences(env, stub):
 
 def test_parse_json_reply_falls_back_to_plain_speech():
     assert llm.parse_json_reply("I'd rather not say.") == {"speech": "I'd rather not say.", "fact_ids": []}
+
+
+def test_openai_gets_max_completion_tokens(env, stub):
+    env.setenv("OPENAI_API_KEY", "sk-test")
+    env.setenv("VIP_TEXT_BASE_URL", stub["url"])
+    asyncio.run(llm.chat_json("sys", [{"role": "user", "content": "hi"}], max_tokens=100))
+    body = stub["seen"][0]["body"]
+    assert body["max_completion_tokens"] == 100 and "max_tokens" not in body

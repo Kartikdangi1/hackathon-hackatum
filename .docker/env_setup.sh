@@ -41,7 +41,9 @@ else
     read -rp "  VIP_TEXT_MODEL [provider default]: " TXT
 fi
 if [[ -n "$KEY" ]]; then
-    read -rp "  VIP_REALTIME_MODEL [gpt-realtime]: " RT
+    # Live voice is the main cost: default to the cheaper realtime model while developing.
+    read -rp "  VIP_REALTIME_MODEL [gpt-realtime-mini; type gpt-realtime for best quality]: " RT
+    RT="${RT:-gpt-realtime-mini}"
     read -rp "  VIP_TTS_MODEL [gpt-4o-mini-tts]: " TTS
 else
     RT=""; TTS=""

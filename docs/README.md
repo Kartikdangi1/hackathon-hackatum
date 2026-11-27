@@ -45,6 +45,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
 
 ## 08 Setup
+- [openai-budget.md](08-setup/openai-budget.md): keep OpenAI costs down on the $20 credit: platform settings and code guards
 - [no-openai-key.md](08-setup/no-openai-key.md): run without the OpenAI key: other text providers (Ollama, Groq, Gemini, OpenRouter, custom) + browser voice
 - [docker.md](08-setup/docker.md): run VIP in Docker on Mac/Windows with one command (`./container.bash`, `.\container.ps1`)
 - [claude-desktop-docker-prompt.md](08-setup/claude-desktop-docker-prompt.md): prompt to build a Docker setup for Mac/Windows on your laptop

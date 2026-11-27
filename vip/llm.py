@@ -22,6 +22,9 @@ BASE = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 TTS_MODEL = os.environ.get("VIP_TTS_MODEL", "gpt-4o-mini-tts")
 REALTIME_MODEL = os.environ.get("VIP_REALTIME_MODEL", "gpt-realtime")
 TRANSCRIBE_MODEL = os.environ.get("VIP_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe")
+# Token caps (cost guards). Patient replies are a few sentences; the caps stop runaway answers.
+MAX_REPLY_TOKENS = int(os.environ.get("VIP_MAX_REPLY_TOKENS", "300"))        # text turns
+MAX_VOICE_TOKENS = int(os.environ.get("VIP_MAX_VOICE_TOKENS", "1000"))       # realtime, per response
 
 # provider -> (OpenAI-compatible base URL, default chat model). Model names change often: override
 # with VIP_TEXT_MODEL if a provider has retired one. "ollama" points at Ollama on the Docker host.
@@ -74,7 +77,8 @@ def _headers() -> dict:
     return {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
 
 
-async def chat_json(system: str, messages: list[dict], temperature: float = 0.7) -> dict:
+async def chat_json(system: str, messages: list[dict], temperature: float = 0.7,
+                    max_tokens: int | None = None) -> dict:
     """One chat completion that must return a JSON object."""
     if text_fake():
         n = sum(m["role"] == "user" for m in messages)
@@ -84,6 +88,9 @@ async def chat_json(system: str, messages: list[dict], temperature: float = 0.7)
     body = {"model": cfg["model"], "temperature": temperature,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, *messages]}
+    # OpenAI wants max_completion_tokens (max_tokens is refused by its newer models); the other
+    # OpenAI-compatible providers all accept max_tokens.
+    body["max_completion_tokens" if cfg["provider"] == "openai" else "max_tokens"] = max_tokens or MAX_REPLY_TOKENS
     async with httpx.AsyncClient(timeout=60) as c:
         r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body)
         if r.status_code == 400:
@@ -130,6 +137,7 @@ async def realtime_secret(instructions: str, voice: str, vad: dict) -> dict:
     if fake():
         return {"value": "fake-ephemeral-key", "fake": True}
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
+               "max_output_tokens": MAX_VOICE_TOKENS,
                "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL},
                                    "turn_detection": vad},
                          "output": {"voice": voice}}}
