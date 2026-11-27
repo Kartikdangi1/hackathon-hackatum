@@ -43,6 +43,9 @@ The single source of truth for the team. Start with **Challenge** if you are new
 ## 07 Submission
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
 
+## 08 Setup
+- [claude-desktop-docker-prompt.md](08-setup/claude-desktop-docker-prompt.md): prompt to build a Docker setup for Mac/Windows on your laptop
+
 [sources.md](sources.md) lists where every piece came from and how far to trust it.
 
 ## Rules for adding knowledge
