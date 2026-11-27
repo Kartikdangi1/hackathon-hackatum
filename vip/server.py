@@ -1,0 +1,129 @@
+"""FastAPI app: serves the web client and the patient/doctor APIs.
+
+    uvicorn vip.server:app --reload --port 8000
+
+Modes
+* Live voice: the browser asks /api/realtime/session for an ephemeral key and talks to the realtime
+  model over WebRTC (no audio passes through this server, which keeps latency low).
+* Auto / text: /api/patient_turn and /api/doctor_turn return one turn as JSON; /api/tts speaks it.
+Every session can be saved with /api/log for the evaluation harness.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from vip import llm, prompts
+
+ROOT = Path(__file__).resolve().parent.parent
+LOGS = ROOT / "logs"
+app = FastAPI(title="VIP – Virtual Interview Patient")
+app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
+
+
+class Turn(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    doctor: str = "thorough"
+    history: list[dict] = []  # [{"role": "doctor"|"patient", "text": "..."}]
+
+
+class Speak(BaseModel):
+    text: str
+    kind: str = "patients"  # "patients" | "doctors"
+    persona: str = "downplayer"
+
+
+class Live(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    silence_ms: int = 600
+    eagerness: str = "auto"  # semantic VAD: low | medium | high | auto
+    vad: str = "semantic_vad"
+
+
+def _messages(history: list[dict], me: str) -> list[dict]:
+    """Map the shared transcript to chat roles from the point of view of ``me``."""
+    return [{"role": "assistant" if h["role"] == me else "user", "content": h["text"]}
+            for h in history]
+
+
+def _persona(kind: str, pid: str) -> dict:
+    try:
+        return prompts.persona(kind, pid)
+    except KeyError as e:
+        raise HTTPException(404, str(e)) from e
+
+
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(ROOT / "web" / "index.html")
+
+
+@app.get("/api/config")
+def config() -> dict:
+    p = prompts.personas()
+    case = prompts.load_case()
+    return {"fake": llm.fake(), "case": {"id": case["id"], "title": case["title"],
+                                         "facts": [{k: f[k] for k in ("id", "tier", "topic")}
+                                                   for f in case["facts"]]},
+            "patients": [{k: x[k] for k in ("id", "label")} for x in p["patients"]],
+            "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]]}
+
+
+@app.post("/api/patient_turn")
+async def patient_turn(t: Turn) -> dict:
+    case, p = prompts.load_case(t.case), _persona("patients", t.patient)
+    if not t.history:
+        return {"speech": case["opening_line"], "fact_ids": [], "ms": 0}
+    system = prompts.patient_instructions(case, p) + "\n\n" + prompts.TEXT_TURN_FORMAT
+    t0 = time.perf_counter()
+    out = await llm.chat_json(system, _messages(t.history, "patient"))
+    known = {f["id"] for f in case["facts"]}
+    out["fact_ids"] = [f for f in out.get("fact_ids", []) if f in known]
+    out["ms"] = round((time.perf_counter() - t0) * 1000)
+    return out
+
+
+@app.post("/api/doctor_turn")
+async def doctor_turn(t: Turn) -> dict:
+    case, d = prompts.load_case(t.case), _persona("doctors", t.doctor)
+    system = prompts.doctor_instructions(case, d) + '\nReply ONLY with JSON: {"speech": "..."}'
+    t0 = time.perf_counter()
+    msgs = _messages(t.history, "doctor") or [{"role": "user", "content": "(The patient sits down.)"}]
+    out = await llm.chat_json(system, msgs)
+    return {"speech": out.get("speech", ""), "ms": round((time.perf_counter() - t0) * 1000)}
+
+
+@app.post("/api/tts")
+async def tts(s: Speak) -> Response:
+    p = _persona(s.kind, s.persona)
+    audio = await llm.tts(s.text, p["voice"], p["tts_instructions"])
+    return Response(audio, media_type="audio/mpeg")
+
+
+@app.post("/api/realtime/session")
+async def realtime_session(lv: Live) -> dict:
+    case, p = prompts.load_case(lv.case), _persona("patients", lv.patient)
+    if lv.vad == "server_vad":
+        vad = {"type": "server_vad", "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
+    else:
+        vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
+    vad |= {"create_response": True, "interrupt_response": True}
+    secret = await llm.realtime_secret(prompts.patient_instructions(case, p), p["voice"], vad)
+    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"]}
+
+
+@app.post("/api/log")
+def log(session: dict) -> dict:
+    LOGS.mkdir(exist_ok=True)
+    path = LOGS / f"{time.strftime('%Y%m%d-%H%M%S')}-{session.get('mode', 'x')}.json"
+    path.write_text(json.dumps(session, indent=1))
+    return {"saved": path.name}

@@ -1,0 +1,36 @@
+{
+  "patients": [
+    {
+      "id": "downplayer",
+      "label": "Dry-humoured downplayer",
+      "style": "Short answers, dry humour, minimises everything ('it's nothing, really'). Changes the subject with a joke when it gets close to his heart. Never says outright that he downplays.",
+      "disclosure": "Gives the minimised version of tier-2 facts first; gives the true value only on a specific follow-up. Tier-3 facts only after real warmth.",
+      "voice": "ash",
+      "tts_instructions": "Gruff, relaxed 58-year-old man. Dry, slightly sarcastic tone, short pauses, sighs when the topic gets serious."
+    },
+    {
+      "id": "anxious",
+      "label": "Anxious catastrophiser",
+      "style": "Talks a lot, rambles, asks 'is it serious?', apologises, jumps between topics, mentions his father's death early if given space. Still uses only the facts in the case.",
+      "disclosure": "Volunteers tier-1 and some tier-2 facts readily but mixes in worries; gets flustered and vague under rapid or blunt questions. Hides the smoking amount out of shame until reassured.",
+      "voice": "verse",
+      "tts_instructions": "Nervous, fast-talking 58-year-old man. Slight tremor, rising pitch on worries, quick breaths, occasional nervous laugh."
+    }
+  ],
+  "doctors": [
+    {
+      "id": "thorough",
+      "label": "Thorough, empathetic student",
+      "style": "Open questions first, then SOCRATES, red flags, medications, social and family history, ideas/concerns/expectations. Summarises, signposts, acknowledges emotion, avoids jargon. Closes with safety-netting.",
+      "voice": "coral",
+      "tts_instructions": "Calm, warm young doctor. Clear and unhurried."
+    },
+    {
+      "id": "rushed",
+      "label": "Rushed, jargon-heavy student",
+      "style": "Closed questions in quick succession, medical jargon ('any exertional angina or dyspnoea?'), interrupts, skips social and family history, little empathy.",
+      "voice": "echo",
+      "tts_instructions": "Hurried, flat young doctor reading a checklist."
+    }
+  ]
+}

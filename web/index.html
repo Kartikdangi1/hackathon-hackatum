@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP – Virtual Interview Patient</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>VIP <span>Virtual Interview Patient · v0</span></h1>
+  <p id="banner" class="banner" hidden>Offline mode: no OPENAI_API_KEY, replies are stubs.</p>
+</header>
+<main>
+  <section class="controls">
+    <label>Patient <select id="patient"></select></label>
+    <label>Doctor (auto mode) <select id="doctor"></select></label>
+    <label>Turn detection
+      <select id="vad">
+        <option value="semantic_vad">semantic (waits for complete thoughts)</option>
+        <option value="server_vad">silence threshold</option>
+      </select>
+    </label>
+    <label>Silence ms <input id="silence" type="number" value="600" min="200" max="2000" step="50"></label>
+    <div class="buttons">
+      <button id="live">Start live voice</button>
+      <button id="auto">Run auto demo</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="save">Save log</button>
+    </div>
+    <p id="status">Idle.</p>
+  </section>
+  <section class="talk">
+    <div id="transcript" aria-live="polite"></div>
+    <form id="textform">
+      <input id="textin" placeholder="Text fallback: type a question as the doctor…" autocomplete="off">
+      <label class="inline"><input id="speak" type="checkbox" checked> speak reply</label>
+      <button>Send</button>
+    </form>
+  </section>
+  <aside>
+    <h2>Latency</h2>
+    <p id="lat">–</p>
+    <h2>Facts disclosed <small>(text/auto modes)</small></h2>
+    <ul id="facts"></ul>
+  </aside>
+</main>
+<audio id="remote" autoplay></audio>
+<script src="/static/app.js"></script>
+</body>
+</html>
