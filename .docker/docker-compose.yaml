@@ -1,0 +1,31 @@
+# Dev setup: the repo is bind-mounted over /app and uvicorn reloads on edits to vip/.
+# Started by ./container.bash (Mac/Linux) or .\container.ps1 (Windows).
+name: vip
+
+services:
+  vip:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: vip:dev
+    container_name: vip
+    working_dir: /app
+    # --reload for live code edits. Polling (WATCHFILES_FORCE_POLLING) because file-change events
+    # do not cross the Docker Desktop VM boundary on Windows bind mounts; vip/ is small, so it's cheap.
+    command: ["uvicorn", "vip.server:app", "--host", "0.0.0.0", "--port", "8000",
+              "--reload", "--reload-dir", "vip"]
+    restart: unless-stopped
+    # OPENAI_API_KEY and optional VIP_*_MODEL overrides, written by env_setup.sh / env_setup.ps1.
+    env_file: .env
+    environment:
+      - PYTHONPATH=/app
+      - WATCHFILES_FORCE_POLLING=true
+    ports:
+      # 8000:8000, bound to localhost only: the server hands out OpenAI session keys, so it must not
+      # be reachable from the LAN. Use "8000:8000" only if you deliberately want that.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ..:/app

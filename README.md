@@ -3,7 +3,26 @@
 v0: a voice-first simulated patient for history-taking practice, with configurable patient and
 doctor personas.
 
-## Run
+## Run with Docker (recommended)
+
+Needs Docker Desktop. One command builds the image, starts the app and opens http://localhost:8000:
+
+```bash
+./container.bash          # macOS (Intel and Apple Silicon), Linux
+```
+
+```powershell
+.\container.ps1           # Windows 11
+```
+
+The first run asks once for `OPENAI_API_KEY` (and optional model overrides) and stores them in
+`.docker/.env`, which is git-ignored. Flags: `-t` shell, `-b` rebuild, `-s` stop, `-d` delete,
+`-r` change key/models, `--test` pytest in the container, `--bench` latency benchmark.
+Code edits in `vip/` reload automatically. The microphone and WebRTC run in Chrome on your machine,
+not in the container (localhost is a secure context, so mic permission works). Details:
+[`docs/08-setup/docker.md`](docs/08-setup/docker.md).
+
+## Run without Docker
 
 ```bash
 pip install -r requirements.txt

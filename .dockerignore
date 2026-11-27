@@ -1,0 +1,10 @@
+# Never send the key file into the build context.
+.docker/.env
+.docker_checksum
+.git/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+docs/

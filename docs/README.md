@@ -45,6 +45,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
 
 ## 08 Setup
+- [docker.md](08-setup/docker.md): run VIP in Docker on Mac/Windows with one command (`./container.bash`, `.\container.ps1`)
 - [claude-desktop-docker-prompt.md](08-setup/claude-desktop-docker-prompt.md): prompt to build a Docker setup for Mac/Windows on your laptop
 
 [sources.md](sources.md) lists where every piece came from and how far to trust it.

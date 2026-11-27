@@ -4,6 +4,7 @@ Newest first. Add a row for every decision; never delete one (mark it superseded
 
 | Date | Decision | Why | Status |
 | --- | --- | --- | --- |
+| 2026-11-28 | Run VIP in Docker via `container.bash` / `container.ps1` (wiki pattern); audio stays in the host browser; port bound to 127.0.0.1 | One command on Mac and Windows; mic passthrough into Docker is unreliable; server mints keys billed to us | Active |
 | 2026-11-27 | Kartik = Person A (voice and demo); Samarth = Person B (patient engine and evaluation) | Team split | Active |
 | 2026-11-27 | Live-voice fact tagging runs after each reply, not before | Keeps it off the latency path | Active |
 | 2026-11-27 | Devpost title proposal: "Anamnesis: The Patient Who Won't Tell You Everything"; sponsor: Avelios only | Title must be final at registration; one project per team | Proposed, team to confirm before Sat 10:00 |
