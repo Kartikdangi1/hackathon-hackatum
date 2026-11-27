@@ -20,3 +20,16 @@ Rules (verbatim points from the organisers):
 Registration steps: Start Project → add teammates → title and short description → About (placeholder OK) → Sponsor / Special Prizes → team member names → Submit.
 
 Team on Devpost: Kartik Dangi (@1kartik-dangi), Samarth Shetty (@shettysamarth23). The Devpost banner showed "10 more hours to deadline" when the form was opened.
+
+## API key from Avelios (Marten, Discord, 2026-11-27 21:39)
+"Please message me directly with all the relevant information (Team name, all team members, a contact
+email) if you are looking for an API key. Please do so before 22:30 tonight or after 10am tomorrow."
+
+Draft sent/to send as a DM to Marten:
+> Hi Marten, we'd like an OpenAI API key for the Avelios VIP challenge.
+> Team name: Anamnesis · Team members: Kartik Dangi, Samarth Shetty · Contact: Kartik Dangi, 1kartik.dangi@gmail.com.
+> We're building a voice-first virtual patient, so it would help if the key covers the Realtime API and
+> text-to-speech. If you can share which models are enabled and roughly how high the cap is, we'll plan our
+> test runs around it. Thanks a lot!
+
+Status: [ ] sent · [ ] key received · [ ] enabled models and cap noted in `docs/06-prototype/v0.md`
