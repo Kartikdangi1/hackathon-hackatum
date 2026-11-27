@@ -38,9 +38,16 @@ Variables: `VIP_TEXT_PROVIDER`, `VIP_TEXT_API_KEY`, `VIP_TEXT_BASE_URL`, `VIP_TE
 (all in `.docker/.env`, git-ignored). Code: `vip/llm.py` (`PROVIDERS`, `text_cfg`, `text_fake`),
 browser voice in `web/app.js` (`browserSpeak`, `startBrowserLive`), tests in `tests/test_providers.py`.
 
-## Credits the owner has (2026-11-28)
+## Credits the owner has (identified 2026-11-28)
 
-Kartik has two credit balances, provider not yet identified: "1,250 credits remaining" and a
-dashboard showing "$20.00 credit remaining" with "Recommended models". If either is an
-OpenAI-compatible LLM provider, use `custom` (or its preset); if the 1,250 credits are a TTS
-service (e.g. ElevenLabs uses credits), it could replace browser speech later.
+- **$20.00 credit on platform.openai.com (OpenAI API, "Personal" org, "Default project").** This is
+  real API credit: Kartik can create his own API key there (API Keys -> Create new secret key) and
+  use the normal OpenAI path now, without waiting for the Avelios key. Set a budget/usage limit on
+  the project first; realtime audio is the most expensive part.
+- **1,250 credits on chatgpt.com (ChatGPT Free plan, Settings -> Usage).** Shared across Codex, Work,
+  Workspace Agents and ChatGPT for Excel. Not API credit: it cannot back an API key.
+- The platform home page (2026-11-28) lists GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna
+  and "Audio & Voice: GPT-Live and realtime audio". The app's defaults (`gpt-realtime`,
+  `gpt-4.1-mini`, `gpt-4o-mini-tts`) predate those names; unverified whether they still work. If one
+  returns "model not found", override it with `VIP_REALTIME_MODEL` / `VIP_TEXT_MODEL` /
+  `VIP_TTS_MODEL` via `-r`.
