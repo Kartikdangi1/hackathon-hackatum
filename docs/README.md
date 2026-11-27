@@ -27,6 +27,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [demo-and-evaluation.md](04-plan/demo-and-evaluation.md): demo case, metrics, 3-minute script
 - [risks-cutlist-open-questions.md](04-plan/risks-cutlist-open-questions.md): guardrails, risks, what we cut, open questions
 - [work-split.md](04-plan/work-split.md): who does what
+- [person-a-voice-demo.md](04-plan/person-a-voice-demo.md): Kartik's runbook for voice and the demo
 - [decisions.md](04-plan/decisions.md): decision log
 
 ## 05 Research

@@ -75,7 +75,10 @@ async function startLive() {
         break;
       case "conversation.item.input_audio_transcription.completed": say("doctor", ev.transcript || "…", "you"); break;
       case "response.output_audio_transcript.done":
-      case "response.audio_transcript.done": say("patient", ev.transcript || "…", patient); break;
+      case "response.audio_transcript.done":
+        say("patient", ev.transcript || "…", patient);
+        api("/api/tag_facts", { text: ev.transcript || "" }).then((r) => r.json()).then((r) => markFacts(r.fact_ids)).catch(() => {});
+        break;
       case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
     }
   };

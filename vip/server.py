@@ -41,6 +41,11 @@ class Speak(BaseModel):
     persona: str = "downplayer"
 
 
+class Tag(BaseModel):
+    case: str = "chest_pain"
+    text: str
+
+
 class Live(BaseModel):
     case: str = "chest_pain"
     patient: str = "downplayer"
@@ -107,6 +112,19 @@ async def tts(s: Speak) -> Response:
     p = _persona(s.kind, s.persona)
     audio = await llm.tts(s.text, p["voice"], p["tts_instructions"])
     return Response(audio, media_type="audio/mpeg")
+
+
+@app.post("/api/tag_facts")
+async def tag_facts(t: Tag) -> dict:
+    """Which case facts does this patient utterance disclose? Runs after the audio, off the hot path."""
+    case = prompts.load_case(t.case)
+    facts = "\n".join(f'[{f["id"]}] {f["value"]}' for f in case["facts"])
+    system = ("You label a simulated patient's utterance. Return the ids of the facts below that the "
+              "utterance discloses or confirms, including minimised versions. Facts:\n" + facts +
+              '\nReply ONLY with JSON: {"fact_ids": [...]}')
+    out = await llm.chat_json(system, [{"role": "user", "content": t.text}], temperature=0)
+    known = {f["id"] for f in case["facts"]}
+    return {"fact_ids": [f for f in out.get("fact_ids", []) if f in known]}
 
 
 @app.post("/api/realtime/session")

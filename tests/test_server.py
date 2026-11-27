@@ -41,3 +41,14 @@ def test_patient_prompt_carries_every_fact_and_vocab_rule():
     text = prompts.patient_instructions(case, prompts.persona("patients", "downplayer"))
     assert all(f"[{f['id']}]" in text for f in case["facts"])
     assert "angina" in text and "never contradict" in text.lower()
+
+
+def test_tag_facts_offline_returns_known_ids_only():
+    r = client.post("/api/tag_facts", json={"text": "Twenty a day, for thirty years."}).json()
+    assert r == {"fact_ids": []}
+
+
+def test_latency_percentile():
+    from vip.bench_latency import percentile
+    assert percentile([100, 200, 300, 400], 0.5) == 250
+    assert percentile([100, 200, 300, 400], 0.95) == 385
