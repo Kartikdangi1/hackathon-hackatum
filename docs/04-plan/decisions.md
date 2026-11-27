@@ -4,6 +4,7 @@ Newest first. Add a row for every decision; never delete one (mark it superseded
 
 | Date | Decision | Why | Status |
 | --- | --- | --- | --- |
+| 2026-11-27 | Devpost title proposal: "Anamnesis: The Patient Who Won't Tell You Everything"; sponsor: Avelios only | Title must be final at registration; one project per team | Proposed, team to confirm before Sat 10:00 |
 | 2026-11-27 | All project knowledge lives in this repo under `docs/`, every detail included (owner's instruction) | One source of truth for the team | Active |
 | 2026-11-27 | Tune personas with prompt evolution (GEPA-style), not RL | Literature scan: GEPA outperforms RL; RL invites reward hacking | Active |
 | 2026-11-27 | Evaluate on at least two backbone models and validate the LLM judge on ~50 human-labelled turns | "Lost in Simulation" (up to 9-point swings); VSP evaluations lack validated judges | Active |

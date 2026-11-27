@@ -7,6 +7,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [requirements-judging-prizes.md](01-challenge/requirements-judging-prizes.md): must-haves, judging criteria, API key, prizes
 - [slides-transcript.md](01-challenge/slides-transcript.md): all 16 slides as text
 - [Avelios_Presentation.pdf](01-challenge/Avelios_Presentation.pdf): the original slides
+- [hackatum-rules-and-deadlines.md](01-challenge/hackatum-rules-and-deadlines.md): Devpost rules and deadlines (register by Sat 10:00, final Sun 10:00)
 - [spoken-brief-data-sheet.md](01-challenge/spoken-brief-data-sheet.md): first notes from the spoken brief (slides win on conflict)
 
 ## 02 Context
@@ -37,6 +38,9 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 06 Prototype
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
+
+## 07 Submission
+- [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
 
 [sources.md](sources.md) lists where every piece came from and how far to trust it.
 
