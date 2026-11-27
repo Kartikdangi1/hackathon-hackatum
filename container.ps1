@@ -183,7 +183,10 @@ switch ($Mode) {
         Build-IfNeeded
         Ensure-Running
         Wait-Healthy
-        if (-not (Test-HasKey)) { Warn "No OPENAI_API_KEY: offline mode (stub replies). Add one with .\container.ps1 -r" }
+        $prov = Get-Content $EnvFile | Where-Object { $_ -match '^VIP_TEXT_PROVIDER=.+' } | Select-Object -First 1
+        if (Test-HasKey) { }
+        elseif ($prov) { Info "No OpenAI key: replies via $(($prov -split '=', 2)[1]), voice via the browser's built-in speech" }
+        else { Warn "No model key: offline mode (stub replies). Add one with .\container.ps1 -r" }
         Ok "VIP is running at $Url (open it in Chrome; code edits in vip\ reload automatically)"
         Write-Host "   Logs: docker logs -f vip    Stop: .\container.ps1 -s    Shell: .\container.ps1 -t"
         Open-Browser

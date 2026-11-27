@@ -57,6 +57,11 @@ and which case facts the patient has disclosed (text and auto modes).
   `/api/tts`; `/api/log` saves sessions to `logs/` for evaluation.
 - `web/`: one static page, no build step.
 
+**No OpenAI key yet?** Patient replies can come from any OpenAI-compatible provider (local
+open-source models via Ollama, or Groq, Gemini, OpenRouter, or any custom endpoint) and voice then
+runs on the browser's built-in speech. Pick one with `./container.bash -r`; see
+[`docs/08-setup/no-openai-key.md`](docs/08-setup/no-openai-key.md).
+
 Models are set by env vars: `VIP_REALTIME_MODEL` (default `gpt-realtime`), `VIP_TEXT_MODEL`
 (`gpt-4.1-mini`), `VIP_TTS_MODEL` (`gpt-4o-mini-tts`), `VIP_TRANSCRIBE_MODEL`. Check what the
 Avelios key allows and change them there.

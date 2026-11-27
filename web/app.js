@@ -1,7 +1,7 @@
 // VIP v0 client: live voice over WebRTC (realtime model), auto demo (AI doctor <-> AI patient), text fallback.
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
-const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, stop: false, cfg: null };
+const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null };
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -39,16 +39,38 @@ function busy(on, mode) {
 }
 const sel = () => ({ patient: $("patient").value, doctor: $("doctor").value });
 
+// ---------- browser speech (no OpenAI key): Web Speech API synthesis + recognition ----------
+// Each persona gets its own pitch/rate and, where the OS has several English voices, its own voice.
+const VOICE_STYLE = {
+  downplayer: { pitch: 0.75, rate: 0.95, n: 0 }, anxious: { pitch: 1.15, rate: 1.15, n: 1 },
+  thorough: { pitch: 1.05, rate: 1.0, n: 2 }, rushed: { pitch: 0.95, rate: 1.3, n: 3 },
+};
+function browserSpeak(text, persona, onstart) {
+  if (!("speechSynthesis" in window) || !text) return Promise.resolve();
+  const st = VOICE_STYLE[persona] || { pitch: 1, rate: 1, n: 0 };
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  if (voices.length) u.voice = voices[st.n % voices.length];
+  u.lang = "en-US"; u.pitch = st.pitch; u.rate = st.rate;
+  return new Promise((res) => {
+    u.onstart = () => onstart && onstart();
+    u.onend = res; u.onerror = res;
+    speechSynthesis.speak(u);
+  });
+}
+
 async function speak(text, kind, persona) {
+  if (!state.cfg.openai_voice) return browserSpeak(text, persona);
   const r = await api("/api/tts", { text, kind, persona });
   const blob = await r.blob();
-  if (!blob.size) return; // offline mode
+  if (!blob.size) return browserSpeak(text, persona);
   const audio = new Audio(URL.createObjectURL(blob));
   await new Promise((res) => { audio.onended = res; audio.onerror = res; audio.play().catch(res); });
 }
 
 // ---------- live voice: browser <-> realtime model over WebRTC ----------
 async function startLive() {
+  if (!state.cfg.openai_voice) return startBrowserLive();
   busy(true, "live");
   status("Requesting session…");
   const { patient } = sel();
@@ -91,6 +113,47 @@ async function startLive() {
   if (!r.ok) { status(`WebRTC setup failed: ${r.status}`); stopAll(); return; }
   await pc.setRemoteDescription({ type: "answer", sdp: await r.text() });
   status("Connected. Greet your patient.");
+}
+
+// ---------- live voice without OpenAI: browser speech recognition -> text turn -> browser speech ----------
+// Turn-based (no barge-in): the mic is off while the patient speaks, so it never hears itself.
+// Note: Chrome's recognition sends the audio to Google's speech service.
+async function startBrowserLive() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { status("Browser voice needs Chrome or Edge (Web Speech API). Use the text box."); return; }
+  busy(true, "live");
+  state.stop = false;
+  const { patient } = sel();
+  const rec = new SR();
+  rec.lang = "en-US"; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
+  state.rec = rec;
+  const listen = () => new Promise((res, rej) => {
+    let heard = "", ended = 0;
+    rec.onresult = (e) => { heard = Array.from(e.results).map((r) => r[0].transcript).join(" ").trim(); };
+    rec.onspeechend = () => { ended = performance.now(); };
+    rec.onerror = (e) => (["no-speech", "aborted"].includes(e.error) ? res({ heard: "", ended }) : rej(new Error(`Speech recognition: ${e.error}`)));
+    rec.onend = () => res({ heard, ended: ended || performance.now() });
+    rec.start();
+  });
+  if (!state.history.length) {
+    const o = await (await api("/api/patient_turn", { patient, history: [] })).json();
+    say("doctor", "(enters)"); say("patient", o.speech, patient);
+    await browserSpeak(o.speech, patient);
+  }
+  while (!state.stop) {
+    status("Listening… speak now (browser speech recognition)");
+    const { heard, ended } = await listen();
+    if (state.stop) break;
+    if (!heard) { await new Promise((r) => setTimeout(r, 300)); continue; } // silence: listen again
+    say("doctor", heard, "you");
+    status("Patient thinking…");
+    const p = await (await api("/api/patient_turn", { patient, history: state.history })).json();
+    if (state.stop) break;
+    say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
+    markFacts(p.fact_ids);
+    status("Patient speaking…");
+    await browserSpeak(p.speech, patient, () => latency(Math.round(performance.now() - ended), "voice→voice (browser)"));
+  }
 }
 
 // ---------- auto demo: AI doctor <-> AI patient, two voices ----------
@@ -136,6 +199,8 @@ async function sendText(e) {
 
 function stopAll() {
   state.stop = true;
+  if (state.rec) { state.rec.abort(); state.rec = null; }
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (state.pc) { state.pc.getSenders().forEach((s) => s.track && s.track.stop()); state.pc.close(); state.pc = null; }
   busy(false);
   status("Stopped.");
@@ -149,7 +214,13 @@ async function save() {
 async function init() {
   const cfg = await (await api("/api/config")).json();
   state.cfg = cfg;
-  $("banner").hidden = !cfg.fake;
+  const note = cfg.fake
+    ? "Offline mode: no model key, replies are stubs. Add a key with ./container.bash -r (or .\\container.ps1 -r)."
+    : !cfg.openai_voice
+      ? `No OpenAI key: replies come from ${cfg.text_provider} (${cfg.text_model}); voice uses the browser's built-in speech (free, more delay, no barge-in).`
+      : "";
+  $("banner").textContent = note;
+  $("banner").hidden = !note;
   cfg.patients.forEach((p) => $("patient").add(new Option(p.label, p.id)));
   cfg.doctors.forEach((d) => $("doctor").add(new Option(d.label, d.id)));
   cfg.case.facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; $("facts").append(li); });

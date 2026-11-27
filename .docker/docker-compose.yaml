@@ -29,3 +29,7 @@ services:
       - "127.0.0.1:8000:8000"
     volumes:
       - ..:/app
+    # Lets the container reach Ollama running on the host (VIP_TEXT_PROVIDER=ollama).
+    # Docker Desktop already provides this name; the line makes Linux match.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -76,9 +76,12 @@ def index() -> FileResponse:
 def config() -> dict:
     p = prompts.personas()
     case = prompts.load_case()
-    return {"fake": llm.fake(), "case": {"id": case["id"], "title": case["title"],
-                                         "facts": [{k: f[k] for k in ("id", "tier", "topic")}
-                                                   for f in case["facts"]]},
+    text = llm.text_cfg()
+    return {"fake": llm.text_fake(),            # text turns are offline stubs
+            "openai_voice": not llm.fake(),     # False -> browser speech recognition + synthesis
+            "text_provider": text["provider"], "text_model": text["model"],
+            "case": {"id": case["id"], "title": case["title"],
+                     "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in case["facts"]]},
             "patients": [{k: x[k] for k in ("id", "label")} for x in p["patients"]],
             "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]]}
 

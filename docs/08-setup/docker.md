@@ -14,7 +14,8 @@ under emulation on the same machine; not yet run on a real Mac. Live voice with 
 | macOS (Intel / Apple Silicon), Linux | `./container.bash` | Chrome opens http://localhost:8000 |
 | Windows 11 (Docker Desktop) | `.\container.ps1` | Chrome opens http://localhost:8000 |
 
-First run asks once for `OPENAI_API_KEY` (hidden input) and optional `VIP_REALTIME_MODEL`,
+First run asks once for `OPENAI_API_KEY` (hidden input; without one it offers another text provider,
+see [no-openai-key.md](no-openai-key.md)) and optional `VIP_REALTIME_MODEL`,
 `VIP_TEXT_MODEL`, `VIP_TTS_MODEL`, and writes them to `.docker/.env`. Empty key = offline mode
 (stub replies). Change them later with `-r`.
 

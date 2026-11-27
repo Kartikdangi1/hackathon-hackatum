@@ -159,7 +159,12 @@ case "$MODE" in
         _build_if_needed
         _ensure_running
         _wait_healthy
-        grep -qE '^OPENAI_API_KEY=.+' "$ENV_FILE" || _warn "No OPENAI_API_KEY: offline mode (stub replies). Add one with ./container.bash -r"
+        if grep -qE '^OPENAI_API_KEY=.+' "$ENV_FILE"; then :
+        elif PROVIDER=$(grep -E '^VIP_TEXT_PROVIDER=.+' "$ENV_FILE" | cut -d= -f2-); [[ -n "$PROVIDER" ]]; then
+            _info "No OpenAI key: replies via $PROVIDER, voice via the browser's built-in speech"
+        else
+            _warn "No model key: offline mode (stub replies). Add one with ./container.bash -r"
+        fi
         _ok "VIP is running at $URL (open it in Chrome; code edits in vip/ reload automatically)"
         echo "   Logs: docker logs -f vip    Stop: ./container.bash -s    Shell: ./container.bash -t"
         _open_browser
