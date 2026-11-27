@@ -1,0 +1,1104 @@
+{
+ "sim_patient": {
+  "windows": [
+   [
+    "2023-H1",
+    1
+   ],
+   [
+    "2023-H2",
+    1
+   ],
+   [
+    "2024-H1",
+    10
+   ],
+   [
+    "2024-H2",
+    12
+   ],
+   [
+    "2025-H1",
+    22
+   ],
+   [
+    "2025-H2",
+    22
+   ],
+   [
+    "2026-H1",
+    36
+   ],
+   [
+    "2026-H2",
+    31
+   ]
+  ],
+  "total": 135,
+  "query": "(abs:\"simulated patient\" OR abs:\"standardized patient\" OR abs:\"virtual patient\" OR abs:\"patient simulator\" OR abs:\"patient simulation\" OR abs:\"patient agent\") AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "med_education": {
+  "windows": [
+   [
+    "2023-H1",
+    6
+   ],
+   [
+    "2023-H2",
+    10
+   ],
+   [
+    "2024-H1",
+    13
+   ],
+   [
+    "2024-H2",
+    15
+   ],
+   [
+    "2025-H1",
+    24
+   ],
+   [
+    "2025-H2",
+    25
+   ],
+   [
+    "2026-H1",
+    35
+   ],
+   [
+    "2026-H2",
+    28
+   ]
+  ],
+  "total": 156,
+  "query": "(abs:\"medical education\" OR abs:\"medical students\" OR abs:OSCE OR abs:\"history taking\" OR abs:\"history-taking\" OR abs:\"clinical skills\") AND ((abs:LLM OR abs:\"language model\" OR abs:GPT) OR abs:\"conversational agent\" OR abs:chatbot)"
+ },
+ "doctor_agents": {
+  "windows": [
+   [
+    "2023-H1",
+    9
+   ],
+   [
+    "2023-H2",
+    9
+   ],
+   [
+    "2024-H1",
+    11
+   ],
+   [
+    "2024-H2",
+    16
+   ],
+   [
+    "2025-H1",
+    16
+   ],
+   [
+    "2025-H2",
+    25
+   ],
+   [
+    "2026-H1",
+    33
+   ],
+   [
+    "2026-H2",
+    30
+   ]
+  ],
+  "total": 149,
+  "query": "(abs:\"diagnostic dialogue\" OR abs:\"medical dialogue\" OR abs:\"doctor agent\" OR abs:\"clinical conversation\" OR abs:AMIE) AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "disclosure": {
+  "windows": [
+   [
+    "2023-H1",
+    12
+   ],
+   [
+    "2023-H2",
+    18
+   ],
+   [
+    "2024-H1",
+    23
+   ],
+   [
+    "2024-H2",
+    34
+   ],
+   [
+    "2025-H1",
+    55
+   ],
+   [
+    "2025-H2",
+    74
+   ],
+   [
+    "2026-H1",
+    131
+   ],
+   [
+    "2026-H2",
+    352
+   ]
+  ],
+  "total": 699,
+  "query": "(abs:\"selective disclosure\" OR abs:conceal OR abs:concealment OR abs:withhold OR abs:withholding OR abs:\"hidden information\" OR abs:nondisclosure) AND (abs:dialogue OR abs:conversation OR abs:\"language model\" OR abs:agent)"
+ },
+ "privacy_leak": {
+  "windows": [
+   [
+    "2023-H1",
+    0
+   ],
+   [
+    "2023-H2",
+    0
+   ],
+   [
+    "2024-H1",
+    7
+   ],
+   [
+    "2024-H2",
+    7
+   ],
+   [
+    "2025-H1",
+    20
+   ],
+   [
+    "2025-H2",
+    33
+   ],
+   [
+    "2026-H1",
+    71
+   ],
+   [
+    "2026-H2",
+    74
+   ]
+  ],
+  "total": 212,
+  "query": "(abs:\"contextual integrity\" OR abs:\"information leakage\" OR abs:\"privacy leakage\" OR abs:secret) AND (abs:LLM OR abs:\"language model\" OR abs:GPT) AND (abs:agent OR abs:dialogue OR abs:conversation)"
+ },
+ "persona_consistency": {
+  "windows": [
+   [
+    "2023-H1",
+    2
+   ],
+   [
+    "2023-H2",
+    3
+   ],
+   [
+    "2024-H1",
+    15
+   ],
+   [
+    "2024-H2",
+    20
+   ],
+   [
+    "2025-H1",
+    36
+   ],
+   [
+    "2025-H2",
+    44
+   ],
+   [
+    "2026-H1",
+    57
+   ],
+   [
+    "2026-H2",
+    30
+   ]
+  ],
+  "total": 207,
+  "query": "(abs:\"persona consistency\" OR abs:\"character consistency\" OR abs:\"role-play\" OR abs:roleplay OR abs:\"role-playing\") AND (abs:consistency OR abs:consistent OR abs:contradiction) AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "personality": {
+  "windows": [
+   [
+    "2023-H1",
+    2
+   ],
+   [
+    "2023-H2",
+    10
+   ],
+   [
+    "2024-H1",
+    21
+   ],
+   [
+    "2024-H2",
+    20
+   ],
+   [
+    "2025-H1",
+    39
+   ],
+   [
+    "2025-H2",
+    55
+   ],
+   [
+    "2026-H1",
+    91
+   ],
+   [
+    "2026-H2",
+    50
+   ]
+  ],
+  "total": 288,
+  "query": "(abs:\"Big Five\" OR abs:\"personality traits\" OR abs:\"personality simulation\" OR abs:psychometric) AND (abs:LLM OR abs:\"language model\" OR abs:GPT) AND (abs:persona OR abs:simulation OR abs:agent)"
+ },
+ "sycophancy": {
+  "windows": [
+   [
+    "2023-H1",
+    0
+   ],
+   [
+    "2023-H2",
+    11
+   ],
+   [
+    "2024-H1",
+    13
+   ],
+   [
+    "2024-H2",
+    19
+   ],
+   [
+    "2025-H1",
+    28
+   ],
+   [
+    "2025-H2",
+    74
+   ],
+   [
+    "2026-H1",
+    204
+   ],
+   [
+    "2026-H2",
+    172
+   ]
+  ],
+  "total": 521,
+  "query": "(abs:sycophancy OR abs:sycophantic OR abs:\"false premise\" OR abs:\"false presupposition\") AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "dialogue_hallucination": {
+  "windows": [
+   [
+    "2023-H1",
+    14
+   ],
+   [
+    "2023-H2",
+    17
+   ],
+   [
+    "2024-H1",
+    34
+   ],
+   [
+    "2024-H2",
+    27
+   ],
+   [
+    "2025-H1",
+    40
+   ],
+   [
+    "2025-H2",
+    64
+   ],
+   [
+    "2026-H1",
+    103
+   ],
+   [
+    "2026-H2",
+    56
+   ]
+  ],
+  "total": 355,
+  "query": "(abs:hallucination OR abs:\"factual consistency\" OR abs:\"self-contradiction\" OR abs:contradiction) AND (abs:dialogue OR abs:\"multi-turn\" OR abs:conversation) AND (abs:grounded OR abs:memory OR abs:persona OR abs:knowledge)"
+ },
+ "long_memory": {
+  "windows": [
+   [
+    "2023-H1",
+    4
+   ],
+   [
+    "2023-H2",
+    7
+   ],
+   [
+    "2024-H1",
+    21
+   ],
+   [
+    "2024-H2",
+    16
+   ],
+   [
+    "2025-H1",
+    31
+   ],
+   [
+    "2025-H2",
+    44
+   ],
+   [
+    "2026-H1",
+    136
+   ],
+   [
+    "2026-H2",
+    139
+   ]
+  ],
+  "total": 398,
+  "query": "(abs:\"long-term memory\" OR abs:\"conversational memory\" OR abs:\"memory bank\" OR abs:\"long-term conversation\") AND (abs:agent OR abs:dialogue OR abs:chatbot) AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "generative_agents": {
+  "windows": [
+   [
+    "2023-H1",
+    8
+   ],
+   [
+    "2023-H2",
+    43
+   ],
+   [
+    "2024-H1",
+    50
+   ],
+   [
+    "2024-H2",
+    76
+   ],
+   [
+    "2025-H1",
+    121
+   ],
+   [
+    "2025-H2",
+    149
+   ],
+   [
+    "2026-H1",
+    160
+   ],
+   [
+    "2026-H2",
+    94
+   ]
+  ],
+  "total": 701,
+  "query": "(abs:\"generative agents\" OR abs:\"believable agents\" OR abs:\"human behavior simulation\" OR abs:\"simulating human\" OR abs:\"human simulacra\") AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "full_duplex": {
+  "windows": [
+   [
+    "2023-H1",
+    9
+   ],
+   [
+    "2023-H2",
+    3
+   ],
+   [
+    "2024-H1",
+    16
+   ],
+   [
+    "2024-H2",
+    24
+   ],
+   [
+    "2025-H1",
+    33
+   ],
+   [
+    "2025-H2",
+    52
+   ],
+   [
+    "2026-H1",
+    83
+   ],
+   [
+    "2026-H2",
+    127
+   ]
+  ],
+  "total": 347,
+  "query": "(abs:\"full-duplex\" OR abs:\"full duplex\" OR abs:\"speech-to-speech\" OR abs:\"spoken dialogue model\" OR abs:\"spoken language model\") AND (abs:latency OR abs:\"real-time\" OR abs:streaming OR abs:dialogue)"
+ },
+ "turn_taking": {
+  "windows": [
+   [
+    "2023-H1",
+    20
+   ],
+   [
+    "2023-H2",
+    20
+   ],
+   [
+    "2024-H1",
+    24
+   ],
+   [
+    "2024-H2",
+    29
+   ],
+   [
+    "2025-H1",
+    45
+   ],
+   [
+    "2025-H2",
+    56
+   ],
+   [
+    "2026-H1",
+    86
+   ],
+   [
+    "2026-H2",
+    160
+   ]
+  ],
+  "total": 440,
+  "query": "(abs:\"turn-taking\" OR abs:\"turn taking\" OR abs:\"end-of-turn\" OR abs:\"barge-in\" OR abs:backchannel OR abs:backchannels OR abs:\"voice activity projection\")"
+ },
+ "disfluency_asr": {
+  "windows": [
+   [
+    "2023-H1",
+    9
+   ],
+   [
+    "2023-H2",
+    10
+   ],
+   [
+    "2024-H1",
+    12
+   ],
+   [
+    "2024-H2",
+    13
+   ],
+   [
+    "2025-H1",
+    15
+   ],
+   [
+    "2025-H2",
+    23
+   ],
+   [
+    "2026-H1",
+    22
+   ],
+   [
+    "2026-H2",
+    23
+   ]
+  ],
+  "total": 127,
+  "query": "(abs:disfluency OR abs:disfluent OR abs:disfluencies OR abs:\"filled pause\" OR abs:\"medical speech recognition\" OR abs:\"clinical speech recognition\" OR abs:\"medical ASR\") AND (abs:speech OR abs:ASR)"
+ },
+ "emotional_tts": {
+  "windows": [
+   [
+    "2023-H1",
+    16
+   ],
+   [
+    "2023-H2",
+    14
+   ],
+   [
+    "2024-H1",
+    14
+   ],
+   [
+    "2024-H2",
+    19
+   ],
+   [
+    "2025-H1",
+    30
+   ],
+   [
+    "2025-H2",
+    35
+   ],
+   [
+    "2026-H1",
+    34
+   ],
+   [
+    "2026-H2",
+    29
+   ]
+  ],
+  "total": 191,
+  "query": "(abs:\"emotional speech synthesis\" OR abs:\"emotional TTS\" OR abs:\"expressive speech synthesis\" OR abs:\"expressive TTS\" OR abs:\"prosody control\" OR abs:\"emotion-controllable\" OR abs:\"emotional text-to-speech\")"
+ },
+ "talking_avatar": {
+  "windows": [
+   [
+    "2023-H1",
+    19
+   ],
+   [
+    "2023-H2",
+    38
+   ],
+   [
+    "2024-H1",
+    22
+   ],
+   [
+    "2024-H2",
+    45
+   ],
+   [
+    "2025-H1",
+    49
+   ],
+   [
+    "2025-H2",
+    56
+   ],
+   [
+    "2026-H1",
+    55
+   ],
+   [
+    "2026-H2",
+    37
+   ]
+  ],
+  "total": 321,
+  "query": "(abs:\"talking head\" OR abs:\"listening head\" OR abs:\"listener head\" OR abs:\"embodied conversational agent\" OR abs:\"dyadic conversation\" OR abs:\"facial expression generation\") AND (abs:conversation OR abs:speech OR abs:listener OR abs:audio)"
+ },
+ "nonverbal_affect": {
+  "windows": [
+   [
+    "2023-H1",
+    1
+   ],
+   [
+    "2023-H2",
+    4
+   ],
+   [
+    "2024-H1",
+    3
+   ],
+   [
+    "2024-H2",
+    6
+   ],
+   [
+    "2025-H1",
+    3
+   ],
+   [
+    "2025-H2",
+    7
+   ],
+   [
+    "2026-H1",
+    7
+   ],
+   [
+    "2026-H2",
+    3
+   ]
+  ],
+  "total": 34,
+  "query": "(abs:\"facial expression\" OR abs:\"nonverbal behavior\" OR abs:\"nonverbal behaviour\" OR abs:\"emotion recognition\" OR abs:gaze) AND (abs:empathy OR abs:\"clinical communication\" OR abs:\"medical education\" OR abs:\"doctor-patient\" OR abs:\"patient-provider\")"
+ },
+ "comm_feedback": {
+  "windows": [
+   [
+    "2023-H1",
+    11
+   ],
+   [
+    "2023-H2",
+    11
+   ],
+   [
+    "2024-H1",
+    35
+   ],
+   [
+    "2024-H2",
+    38
+   ],
+   [
+    "2025-H1",
+    52
+   ],
+   [
+    "2025-H2",
+    64
+   ],
+   [
+    "2026-H1",
+    78
+   ],
+   [
+    "2026-H2",
+    37
+   ]
+  ],
+  "total": 326,
+  "query": "(abs:empathy OR abs:\"communication skills\" OR abs:\"patient-centered\" OR abs:\"patient-centred\" OR abs:\"bedside manner\") AND (abs:assessment OR abs:feedback OR abs:scoring OR abs:evaluation) AND ((abs:LLM OR abs:\"language model\" OR abs:GPT) OR abs:automatic OR abs:automated)"
+ },
+ "history_extraction": {
+  "windows": [
+   [
+    "2023-H1",
+    3
+   ],
+   [
+    "2023-H2",
+    2
+   ],
+   [
+    "2024-H1",
+    4
+   ],
+   [
+    "2024-H2",
+    7
+   ],
+   [
+    "2025-H1",
+    8
+   ],
+   [
+    "2025-H2",
+    10
+   ],
+   [
+    "2026-H1",
+    8
+   ],
+   [
+    "2026-H2",
+    8
+   ]
+  ],
+  "total": 50,
+  "query": "(abs:\"clinical note generation\" OR abs:\"ambient scribe\" OR abs:\"medical scribe\" OR abs:\"doctor-patient conversation\" OR abs:\"doctor-patient conversations\" OR abs:\"history of present illness\") AND (abs:summarization OR abs:extraction OR abs:generation OR abs:note)"
+ },
+ "user_simulator": {
+  "windows": [
+   [
+    "2023-H1",
+    22
+   ],
+   [
+    "2023-H2",
+    21
+   ],
+   [
+    "2024-H1",
+    24
+   ],
+   [
+    "2024-H2",
+    31
+   ],
+   [
+    "2025-H1",
+    45
+   ],
+   [
+    "2025-H2",
+    62
+   ],
+   [
+    "2026-H1",
+    123
+   ],
+   [
+    "2026-H2",
+    151
+   ]
+  ],
+  "total": 479,
+  "query": "(abs:\"user simulator\" OR abs:\"user simulation\" OR abs:\"simulated user\" OR abs:\"simulated users\") AND (abs:dialogue OR abs:conversation OR abs:evaluation)"
+ },
+ "llm_judge": {
+  "windows": [
+   [
+    "2023-H1",
+    1
+   ],
+   [
+    "2023-H2",
+    5
+   ],
+   [
+    "2024-H1",
+    16
+   ],
+   [
+    "2024-H2",
+    53
+   ],
+   [
+    "2025-H1",
+    108
+   ],
+   [
+    "2025-H2",
+    209
+   ],
+   [
+    "2026-H1",
+    439
+   ],
+   [
+    "2026-H2",
+    454
+   ]
+  ],
+  "total": 1285,
+  "query": "(abs:\"LLM-as-a-judge\" OR abs:\"LLM as a judge\" OR abs:\"LLM-as-judge\" OR abs:\"LLM judge\" OR abs:\"LLM judges\") AND (abs:reliability OR abs:bias OR abs:agreement OR abs:calibration)"
+ },
+ "red_team_eval": {
+  "windows": [
+   [
+    "2023-H1",
+    3
+   ],
+   [
+    "2023-H2",
+    11
+   ],
+   [
+    "2024-H1",
+    22
+   ],
+   [
+    "2024-H2",
+    35
+   ],
+   [
+    "2025-H1",
+    78
+   ],
+   [
+    "2025-H2",
+    157
+   ],
+   [
+    "2026-H1",
+    347
+   ],
+   [
+    "2026-H2",
+    365
+   ]
+  ],
+  "total": 1018,
+  "query": "(abs:\"metamorphic testing\" OR abs:\"red teaming\" OR abs:\"red-teaming\" OR abs:\"adversarial evaluation\" OR abs:\"prompt injection\") AND (abs:dialogue OR abs:agent OR abs:conversation OR abs:chatbot)"
+ },
+ "counterfactual_sim": {
+  "windows": [
+   [
+    "2023-H1",
+    53
+   ],
+   [
+    "2023-H2",
+    60
+   ],
+   [
+    "2024-H1",
+    62
+   ],
+   [
+    "2024-H2",
+    71
+   ],
+   [
+    "2025-H1",
+    93
+   ],
+   [
+    "2025-H2",
+    139
+   ],
+   [
+    "2026-H1",
+    234
+   ],
+   [
+    "2026-H2",
+    494
+   ]
+  ],
+  "total": 1206,
+  "query": "(abs:counterfactual OR abs:\"common random numbers\" OR abs:\"what-if\" OR abs:rewind OR abs:branching) AND (abs:simulation OR abs:simulator) AND (abs:dialogue OR abs:conversation OR abs:training OR abs:education)"
+ },
+ "adaptive_testing": {
+  "windows": [
+   [
+    "2023-H1",
+    26
+   ],
+   [
+    "2023-H2",
+    28
+   ],
+   [
+    "2024-H1",
+    40
+   ],
+   [
+    "2024-H2",
+    45
+   ],
+   [
+    "2025-H1",
+    67
+   ],
+   [
+    "2025-H2",
+    75
+   ],
+   [
+    "2026-H1",
+    89
+   ],
+   [
+    "2026-H2",
+    66
+   ]
+  ],
+  "total": 436,
+  "query": "(abs:\"item response theory\" OR abs:\"computerized adaptive testing\" OR abs:\"adaptive testing\" OR abs:\"knowledge tracing\" OR abs:\"cognitive diagnosis\") AND ((abs:LLM OR abs:\"language model\" OR abs:GPT) OR abs:student OR abs:learner)"
+ },
+ "prompt_evolution": {
+  "windows": [
+   [
+    "2023-H1",
+    24
+   ],
+   [
+    "2023-H2",
+    47
+   ],
+   [
+    "2024-H1",
+    73
+   ],
+   [
+    "2024-H2",
+    95
+   ],
+   [
+    "2025-H1",
+    125
+   ],
+   [
+    "2025-H2",
+    186
+   ],
+   [
+    "2026-H1",
+    276
+   ],
+   [
+    "2026-H2",
+    217
+   ]
+  ],
+  "total": 1043,
+  "query": "(abs:\"prompt optimization\" OR abs:\"prompt evolution\" OR abs:GEPA OR abs:\"reflective prompt\" OR abs:DSPy OR abs:\"automatic prompt\")"
+ },
+ "rl_patient": {
+  "windows": [
+   [
+    "2023-H1",
+    0
+   ],
+   [
+    "2023-H2",
+    2
+   ],
+   [
+    "2024-H1",
+    11
+   ],
+   [
+    "2024-H2",
+    6
+   ],
+   [
+    "2025-H1",
+    12
+   ],
+   [
+    "2025-H2",
+    26
+   ],
+   [
+    "2026-H1",
+    27
+   ],
+   [
+    "2026-H2",
+    28
+   ]
+  ],
+  "total": 112,
+  "query": "(abs:\"self-play\" OR abs:\"reinforcement learning\") AND (abs:patient OR abs:\"medical dialogue\" OR abs:\"doctor agent\" OR abs:clinician) AND (abs:LLM OR abs:\"language model\" OR abs:GPT)"
+ },
+ "case_generation": {
+  "windows": [
+   [
+    "2023-H1",
+    2
+   ],
+   [
+    "2023-H2",
+    17
+   ],
+   [
+    "2024-H1",
+    15
+   ],
+   [
+    "2024-H2",
+    19
+   ],
+   [
+    "2025-H1",
+    24
+   ],
+   [
+    "2025-H2",
+    33
+   ],
+   [
+    "2026-H1",
+    58
+   ],
+   [
+    "2026-H2",
+    47
+   ]
+  ],
+  "total": 215,
+  "query": "(abs:\"clinical vignette\" OR abs:\"clinical vignettes\" OR abs:\"synthetic patient\" OR abs:\"synthetic patients\" OR abs:Synthea OR abs:\"patient case\" OR abs:\"synthetic clinical\") AND (abs:generation OR abs:generate OR abs:LLM OR abs:\"language model\")"
+ },
+ "health_literacy": {
+  "windows": [
+   [
+    "2023-H1",
+    0
+   ],
+   [
+    "2023-H2",
+    7
+   ],
+   [
+    "2024-H1",
+    6
+   ],
+   [
+    "2024-H2",
+    10
+   ],
+   [
+    "2025-H1",
+    10
+   ],
+   [
+    "2025-H2",
+    13
+   ],
+   [
+    "2026-H1",
+    19
+   ],
+   [
+    "2026-H2",
+    5
+   ]
+  ],
+  "total": 70,
+  "query": "(abs:\"health literacy\" OR abs:\"discharge instructions\" OR abs:\"patient comprehension\" OR abs:\"medication adherence\" OR abs:\"patient education\") AND ((abs:LLM OR abs:\"language model\" OR abs:GPT) OR abs:simulation OR abs:simulated)"
+ },
+ "env_design": {
+  "windows": [
+   [
+    "2023-H1",
+    16
+   ],
+   [
+    "2023-H2",
+    17
+   ],
+   [
+    "2024-H1",
+    17
+   ],
+   [
+    "2024-H2",
+    20
+   ],
+   [
+    "2025-H1",
+    37
+   ],
+   [
+    "2025-H2",
+    39
+   ],
+   [
+    "2026-H1",
+    69
+   ],
+   [
+    "2026-H2",
+    58
+   ]
+  ],
+  "total": 273,
+  "query": "(abs:\"unsupervised environment design\" OR abs:\"minimax regret\" OR abs:\"adversarial curriculum\" OR abs:\"environment generation\" OR abs:\"scenario generation\") AND (abs:agent OR abs:\"reinforcement learning\" OR abs:curriculum)"
+ }
+}

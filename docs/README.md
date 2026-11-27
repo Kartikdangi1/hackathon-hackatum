@@ -1,0 +1,47 @@
+# Project knowledge: VIP (hackaTUM 2026, Avelios challenge)
+
+The single source of truth for the team. Start with **Challenge** if you are new, **Plan** if you are building.
+
+## 01 Challenge: what Avelios asked for
+- [official-brief.md](01-challenge/official-brief.md): problem, what to build, five directions, hard parts
+- [requirements-judging-prizes.md](01-challenge/requirements-judging-prizes.md): must-haves, judging criteria, API key, prizes
+- [slides-transcript.md](01-challenge/slides-transcript.md): all 16 slides as text
+- [Avelios_Presentation.pdf](01-challenge/Avelios_Presentation.pdf): the original slides
+- [spoken-brief-data-sheet.md](01-challenge/spoken-brief-data-sheet.md): first notes from the spoken brief (slides win on conflict)
+
+## 02 Context
+- [avelios.md](02-context/avelios.md): the company
+- [domain-background.md](02-context/domain-background.md): OSCE, SOCRATES, Calgary-Cambridge, VR-CoDES, real patient behaviour
+
+## 03 Ideas: everything we considered
+- [why-standard-patients-fail.md](03-ideas/why-standard-patients-fail.md): hidden assumptions, sycophancy, prior art
+- [first-principles-concepts.md](03-ideas/first-principles-concepts.md): canon-locked patient, case closure, write-once ledger, adversarial benchmark
+- [research-log-architectures.md](03-ideas/research-log-architectures.md): PALIMPSEST, EPISTEME & CHRONOS, VITA, PROOF, RL self-play, vision and the EU AI Act
+- [moonshot-ideation-full.md](03-ideas/moonshot-ideation-full.md): the five-phase exercise in full
+- [research-log-summary-original.md](03-ideas/research-log-summary-original.md): the ChatGPT research log as pasted
+- [team-brief-v1.md](03-ideas/team-brief-v1.md): first team brief and its review
+
+## 04 Plan: what we are building
+- [architecture.md](04-plan/architecture.md): final synthesis and diagram
+- [demo-and-evaluation.md](04-plan/demo-and-evaluation.md): demo case, metrics, 3-minute script
+- [risks-cutlist-open-questions.md](04-plan/risks-cutlist-open-questions.md): guardrails, risks, what we cut, open questions
+- [work-split.md](04-plan/work-split.md): who does what
+- [decisions.md](04-plan/decisions.md): decision log
+
+## 05 Research
+- [literature-scan-summary.md](05-research/literature-scan-summary.md): findings that change the plan
+- [LANDSCAPE.md](05-research/LANDSCAPE.md): full write-up by area
+- [probes-ranked-listing.md](05-research/probes-ranked-listing.md): most-cited papers per probe
+- [how-to-reproduce.md](05-research/how-to-reproduce.md): rerun the scan with Eidothea
+- [data/](05-research/data/): raw scan data: all 1,624 papers with abstracts (`records.jsonl.gz`), tagged catalog, probe counts, citation counts
+
+## 06 Prototype
+- [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
+
+[sources.md](sources.md) lists where every piece came from and how far to trust it.
+
+## Rules for adding knowledge
+1. New information goes in the matching folder; a new topic gets a new file, linked here.
+2. Decisions go in `04-plan/decisions.md`.
+3. Label evidence: official (Avelios), verified (source opened), or unverified/hypothesis.
+4. Store every detail, including personal notes and original files. Never commit API keys or passwords.

@@ -1,0 +1,16 @@
+# Decision log
+
+Newest first. Add a row for every decision; never delete one (mark it superseded instead).
+
+| Date | Decision | Why | Status |
+| --- | --- | --- | --- |
+| 2026-11-27 | All project knowledge lives in this repo under `docs/`, every detail included (owner's instruction) | One source of truth for the team | Active |
+| 2026-11-27 | Tune personas with prompt evolution (GEPA-style), not RL | Literature scan: GEPA outperforms RL; RL invites reward hacking | Active |
+| 2026-11-27 | Evaluate on at least two backbone models and validate the LLM judge on ~50 human-labelled turns | "Lost in Simulation" (up to 9-point swings); VSP evaluations lack validated judges | Active |
+| 2026-11-27 | Differentiate from Patients With Personality / MedConceal: voice, canon locking, false-premise robustness, consequences, statistics | Personality + selective disclosure is already published | Active |
+| 2026-11-27 | v0 stack: FastAPI + static page; live voice via OpenAI realtime over WebRTC with ephemeral keys; auto demo via chat model + TTS | Lowest latency path with the provided key; no build step | Active |
+| 2026-11-27 | Demo case: chest-pain bus driver (slides' own patient); Emma (asthma) kept as alternative | Judges recognise it | Proposed, team to confirm |
+| 2026-11-27 | Personas: dry-humoured downplayer and anxious catastrophiser on one case; doctors: thorough vs rushed/jargon | "Two patients with the same disease feel different" | Active |
+| 2026-11-27 | Core = PROOF (consultation as event in a patient's life) + PALIMPSEST snapshots/replay + adversarial benchmark; VITA precompilation only if latency needs it | Research-log final verdict, combined with first-principles synthesis | Active |
+| 2026-11-27 | Cut: login/UI polish, multiple specialties, business plan, webcam emotion classification, heavy RL, learner models, trust/empathy scores, 3D avatars | Not judged, risky (EU AI Act Art. 5(1)(f)) or unvalidated | Active |
+| 2026-11-27 | Minimising ("now and then") allowed; stating anything the case file contradicts is not; revealed facts never revert | Slides judge "no contradictory facts" but show minimising | Active |

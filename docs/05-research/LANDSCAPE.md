@@ -1,7 +1,7 @@
 # Literature landscape for VIP (Eidothea scan, 2026-11-27)
 
 29 arXiv probes, one per research area, 2023-01 to 2026-11; 1,624 unique papers, tagged with the
-`vip` taxonomy (7 groups) and ranked by Semantic Scholar citations. Raw listing: `probes.md`.
+`vip` taxonomy (7 groups) and ranked by Semantic Scholar citations. Raw listing: `probes-ranked-listing.md`.
 Reproduce with Eidothea (`claude/jolly-galileo-gney38`):
 `eidothea scan-arxiv-vip --out data/vip/probes` then `eidothea probe-landscape …`.
 
