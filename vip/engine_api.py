@@ -181,9 +181,14 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
         out = await llm.chat_json(retry, _messages(t.history))
         problems = issues(out)
+        if problems and g["zone"] in engine.FREE_ZONES:
+            # A free-zone answer failed twice (empty, repeated, cover line): one more, hotter attempt before repairing or canning.
+            out = await llm.chat_json(retry, _messages(t.history), temperature=1.0)
+            problems = issues(out)
         if problems:
-            # Repair before canning: drop only the sentences that break zone 1, keep the rest of the answer.
+            # Repair before canning: drop only the sentences that break zone 1 or repeat an earlier one, keep the rest.
             fixed = validate.repair(out.get("speech") or "", case, g["allowed"], g["state"]["said"], question, g["zone"])
+            fixed = " ".join(x.strip() for x in _SENT.findall(fixed) if x.strip() and _core(x) not in earlier_sents)
             if len(fixed.split()) >= 2 and _core(fixed) not in earlier and not issues({"speech": fixed}):
                 out, problems, repaired = {**out, "speech": fixed}, [], True
             else:

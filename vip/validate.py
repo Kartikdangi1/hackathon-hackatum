@@ -143,6 +143,15 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             continue                                            # zone 2: "I sleep in the armchair" in life talk
         problems.append(f"medical term not in the case: {m}")
     problems += hidden_reveals(reply_low, case, allowed, said, question)
+    if zone == "life":
+        # A cover line ("Family... that's a story for another day.") answers a question about a hidden topic. On an everyday-life
+        # question it is a deflection: ask again.
+        rn = acts.normalized(reply_low)
+        for f in case["facts"]:
+            cover = acts.normalized(f.get("cover") or f.get("minimised") or "")
+            if f["tier"] >= 2 and len(cover) >= 18 and cover[:30] in rn:
+                problems.append(f'cover line used on an everyday-life question ({f["id"]}): answer the question from your life instead')
+                break
     jargon_list = case["vocabulary"]["does_not_understand"]
     if jargon_list:
         sentences = None

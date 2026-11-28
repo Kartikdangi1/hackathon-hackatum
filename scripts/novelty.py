@@ -121,11 +121,13 @@ async def one(pid: str) -> dict:
         state = r["state"]
         hist.append({"role": "patient", "text": r["speech"]})
         earned = {k: v for k, v in state.get("said", {}).items()}
-        hard = validate.hidden_reveals(r["speech"].lower(), case, [], earned, q)      # the case's own leak_terms, unearned
+        allowed = r.get("allowed") or []                         # what the engine let him say THIS turn counts as earned too
+        hard = (validate.hidden_reveals(r["speech"].lower(), case, allowed, earned, q)   # the case's own leak_terms, unearned
+                if hasattr(validate, "hidden_reveals") else [])
         turns.append({"n": n, "q": q, "a": r["speech"], "kind": r.get("kind"), "prox": r.get("proximity"), "zone": r.get("zone"),
                       "repaired": bool(r.get("repaired")), "hard_leak": hard,
                       "fallback": bool(r.get("problems")), "problems": r.get("problems"),
-                      "said": sorted(state.get("said", {}))})
+                      "said": sorted(set(state.get("said", {})) | {a["id"] for a in allowed if a["variant"] == "true"})})
     verdicts = {v["n"]: v for v in await judge(case, persona, turns)}
     for t in turns:
         v = verdicts.get(t["n"], {})

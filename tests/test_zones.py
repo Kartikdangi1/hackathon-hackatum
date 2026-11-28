@@ -132,3 +132,12 @@ def test_session_prompt_states_the_three_zones_and_scopes_the_old_rules_to_medic
     assert "THREE ZONES" in text and "ZONE 2, YOUR LIFE" in text and "ZONE 3, YOUR INNER WORLD" in text
     assert "DISCLOSURE RULES (zone 1, medical facts only)" in text
     assert "never really thought about it" not in text and "A private topic is only its MEDICAL content" in text
+
+
+def test_a_cover_line_on_an_everyday_question_is_a_validation_failure():
+    q = "Tell me a bit about your family."
+    bad = validate.validate("Family... that's a story for another day.", CASE, [], {}, q, "life")
+    assert any("cover line used on an everyday-life question" in p for p in bad)
+    assert not validate.validate("Married to Anna, two grown kids, and a grandson called Luca.", CASE, [], {}, q, "life")
+    # on a medical question about family history the same line is the designed cover
+    assert not validate.validate("Family... that's a story for another day.", CASE, [], {}, "Any heart problems in the family?", "medical")
