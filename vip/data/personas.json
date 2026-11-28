@@ -12,7 +12,7 @@
       "tts_instructions": "Gruff, relaxed 58-year-old man. Dry, slightly sarcastic tone, short pauses, sighs when the topic gets serious.",
       "vector": {
         "trust_start": 0.35,
-        "theta_by_tier": {"1": 0.0, "2": 0.48, "3": 0.70},
+        "theta_by_tier": {"1": 0.0, "2": 0.48, "3": 0.55},
         "bluff": 0.75,
         "vocabulary": 0.2,
         "openness": 0.25,

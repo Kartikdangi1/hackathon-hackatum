@@ -35,7 +35,8 @@ GAP_Q = [(0.10, 235), (0.25, 235), (0.50, 517), (0.75, 904), (0.90, 1353)]
 SENSITIVE = re.compile(r"heart|father|dad|die|death|attack|serious|worr|scared|afraid|concern|"
                        r"smok|cigar|drink|alcohol|weight|tablet|forget|famil", re.I)
 EMPATHY = re.compile(r"understand|sorry|must be|take your time|how do you feel|worr|concern|"
-                     r"that sounds|it's okay|no rush|i see", re.I)
+                     r"that sounds|it's okay|no rush|i see|safe space|won't judge|not (?:here to )?judg|"
+                     r"tell me anything|here for you|here to help|comfortable|in good hands|you're not alone", re.I)
 
 
 @dataclass

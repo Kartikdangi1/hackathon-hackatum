@@ -328,6 +328,8 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
         parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
                      "true; say you would not put it like that, and add no new fact.")
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
+    parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
+                 "differently or give a little more of the cover line, like a real person warming up.")
     return "\n".join(parts)
 
 
