@@ -5,6 +5,14 @@ One page for anyone picking this up. Owner of voice + demo: Kartik (Person A). B
 open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./container.bash --test`
 (81 pass). Final Devpost deadline: **Sun 29.11, 10:00** (registration done).
 
+## Architecture diagram
+
+![VIP architecture](architecture.png)
+
+Whole implementation on one page: browser, backend, OpenAI, case data, and the offline pipeline; ①–④ show one
+live voice turn. Source: `scripts/arch_diagram.py` → `architecture.svg` (edit the boxes there when the code
+changes); the PNG is the SVG rendered at 2× in Chromium.
+
 ## What the app does now
 
 | Layer | What | Code | Status |
