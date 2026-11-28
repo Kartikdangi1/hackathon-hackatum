@@ -16,15 +16,15 @@
 **Open questions for Avelios.**
 
 - [ ] Demo slot length and judging time
-- [ ] Submission deadline and required deliverables
-- [ ] Which OpenAI models (including realtime speech) the capped key allows, and the cap
+- [x] Submission deadline and required deliverables (Devpost: register Sat 10:00, final Sun 10:00; `../01-challenge/hackatum-rules-and-deadlines.md`)
+- [ ] Which OpenAI models (including realtime speech) the capped key allows, and the cap (Avelios key pending; own key's models listed in `../08-setup/openai-budget.md`)
 - [ ] Medical safety or disclaimer expectations
 - [ ] Would a mentor review our case file?
 
 **Open decisions for the team.**
 
 - [ ] Chest-pain bus driver or Emma (asthma)
-- [ ] Realtime speech-to-speech or STT → engine → TTS pipeline
+- [ ] Realtime speech-to-speech or STT → engine → TTS pipeline (recommendation in `tasks.md`: keep realtime)
 - [ ] How much of VITA precompilation to build
 
 

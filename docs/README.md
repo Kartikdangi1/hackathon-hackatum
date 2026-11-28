@@ -23,6 +23,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [team-brief-v1.md](03-ideas/team-brief-v1.md): first team brief and its review
 
 ## 04 Plan: what we are building
+- [tasks.md](04-plan/tasks.md): **task board: what to do next, by priority and owner, with deadlines**
 - [architecture.md](04-plan/architecture.md): final synthesis and diagram
 - [demo-and-evaluation.md](04-plan/demo-and-evaluation.md): demo case, metrics, 3-minute script
 - [risks-cutlist-open-questions.md](04-plan/risks-cutlist-open-questions.md): guardrails, risks, what we cut, open questions

@@ -1,0 +1,76 @@
+# Task board (single source for what to do next)
+
+Updated 2026-11-28 ~01:30 after the first real live-voice test. Replaces the scattered checklists in
+`person-a-voice-demo.md`, `work-split.md` and `06-prototype/v0.md` (those keep the background).
+A = Kartik (voice and demo), B = Samarth (patient engine and evaluation). Tick boxes here.
+
+**Deadlines:** Devpost registration done (Kartik, confirmed 2026-11-28) · **final submission
+Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
+
+## P0: now
+
+- [ ] **Avelios key** (A): Marten takes DMs after Sat 10:00. Not blocking: Kartik's own $20 OpenAI
+  credit works (see [`08-setup/openai-budget.md`](../08-setup/openai-budget.md)).
+
+## P1: Saturday, voice and demo (A)
+
+- [ ] **Retest live voice with the new defaults** (silence detector 500 ms, noise threshold 0.6,
+  headset noise reduction). Done when: 3 minutes of talking in a quiet room with no reply nobody
+  asked for, and the latency panel's "you stopped → patient audio" P50 is written into
+  [`06-prototype/v0.md`](../06-prototype/v0.md). Tune threshold 0.5–0.8 and silence 400–700 ms;
+  then repeat in the noisy hall. First test (headset, `gpt-realtime`, semantic detector): slow and
+  phantom replies; model share was only 270–350 ms, so the wait was the turn detector.
+- [ ] **Try the newer realtime models.** The project lists `gpt-realtime-2`, `gpt-realtime-2.1`,
+  `gpt-realtime-2.1-mini`, `gpt-realtime-1.5` (untested). Allow them on the platform, set
+  `VIP_REALTIME_MODEL` with `-r`, compare latency and how well he stays in character.
+- [ ] **Disclosure guard for live voice** (A with B). Live voice has no gate outside the prompt: the
+  realtime model holds every fact, and in the first test he volunteered the chest tightness after an
+  "um". Weekend plan: (1) tighten the voice prompt (answer only what was asked; tier-2 minimised
+  first; tier 3 only after warmth); (2) after each reply, use the tagger to flag tier-2/3 facts given
+  without a matching question as a **leak** (red in the facts panel, counted in the session log).
+  The full validator stays text-mode (B).
+- [ ] **Fact tagger accuracy**: it tagged `ice` on "She made me come". Check 10 replies, tighten the
+  tag prompt (only facts actually stated).
+- [ ] **Persona contrast**: same questions to downplayer and anxious; must feel different within 30 s.
+- [ ] **Emotion in the voice** (must-have): if flat, add tone cues to the persona `style`.
+- [ ] **Judge-facing screen**: bigger transcript; tuning controls (detector, silence, threshold,
+  mic) behind a toggle; persona switch without reload.
+- [ ] **Latency numbers for the pitch**: `--bench` once with the final model (30 realtime turns,
+  costs credit) plus the live panel's perceived P50/P95.
+
+## P1: Saturday, engine and evaluation (B)
+
+- [ ] Mentor review of the case file (`vip/data/case_chest_pain.json`).
+- [ ] Validator outside the LLM: reject or repair replies whose `fact_ids` are not unlocked;
+  write-once ledger of new claims (v1 task 1).
+- [ ] False-premise and jargon tests ("You said Monday, right?" — onset is Tuesday;
+  "exertional dyspnoea?").
+- [ ] Evaluation harness: doctor personas × patient personas × N runs, metrics from
+  [`demo-and-evaluation.md`](demo-and-evaluation.md). **Second backbone is now cheap:**
+  `VIP_TEXT_PROVIDER=groq|gemini|ollama` ([`08-setup/no-openai-key.md`](../08-setup/no-openai-key.md)),
+  which answers "Lost in Simulation" (run on ≥ 2 backbones).
+
+## P2: Sunday before 10:00 — final submission deadline (both)
+
+- [ ] Backup video (2–3 min, unlisted YouTube, linked on Devpost) and 3:2 screenshots/thumbnail.
+- [ ] Rehearse the demo twice at the table with the headset; text fallback open in a second tab.
+- [ ] Final Devpost text, metrics with confidence intervals, links.
+
+## Decisions needed (team)
+
+- [ ] **Demo script steps 3–4** (post-visit world, rewind a turn) have no code. Either build a
+  minimal rewind in text/auto mode (truncate history at a turn and re-ask; cheap) or drop both
+  steps from the script. Recommendation: drop the post-visit world; build rewind only if P1 is done.
+- [ ] **Realtime speech-to-speech vs STT → engine → TTS**: recommend keeping realtime for the demo
+  (model share ~300 ms measured) and the browser-voice path as fallback; the cascade would allow
+  the validator in the loop but adds latency.
+- [ ] **Case**: chest-pain bus driver is implemented; confirm and drop Emma.
+
+## Done (2026-11-28)
+
+- [x] Devpost project registered (title, team, sponsor Avelios).
+- [x] One-command Docker on Mac/Windows ([`08-setup/docker.md`](../08-setup/docker.md)).
+- [x] First live-voice test with a real key; turn-taking defaults fixed (silence detector, noise
+  reduction, honest latency metric); session config verified against the API.
+- [x] Runs without the OpenAI key (other text providers + browser voice).
+- [x] Cost guards for the $20 credit; model allow-list set.

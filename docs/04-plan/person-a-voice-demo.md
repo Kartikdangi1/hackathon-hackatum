@@ -4,47 +4,55 @@ Owner of `web/`, `/api/realtime/session`, `/api/tts`, `/api/tag_facts`, `vip/ben
 live demo and the backup video. Person B (Samarth) owns the patient engine and evaluation; the
 contract is the API plus `vip/data/*.json`.
 
-## Hour 0: get the key and prove voice works
-1. Ask Avelios on Discord for the capped OpenAI key (team name, both members, one contact person).
-2. Run it:
+Current tasks and status live in [tasks.md](tasks.md); this file keeps the how-to.
+
+## Start the app (Docker)
 
 ```bash
-pip install -r requirements.txt
+./container.bash          # Mac
 ```
+
+```powershell
+.\container.ps1           # Windows
+```
+
+First run asks for the key; `-r` changes it. Open http://localhost:8000 in Chrome, headset on,
+**Start live voice**. Details: [`../08-setup/docker.md`](../08-setup/docker.md). Key: Kartik's own
+$20 OpenAI credit until the Avelios key arrives ([`../08-setup/openai-budget.md`](../08-setup/openai-budget.md)).
+If WebRTC fails: a 4xx on the session means the model name or the project's model allow-list
+(`VIP_REALTIME_MODEL`); a failed SDP POST means the WebRTC endpoint (`REALTIME_CALLS` in `web/app.js`).
+
+## First live test (2026-11-28, headset, `gpt-realtime`, semantic detector)
+
+Felt slow and unnatural; the patient sometimes answered when nobody spoke and cut himself off
+mid-sentence (log: `logs/20261128-001130-session.json`, local only). The panel showed 270–350 ms,
+but that counted only from the detector's decision: the semantic detector on "auto" waited seconds
+first, and breaths/fillers ("um") triggered turns. Fixed in `da20496`: silence detector by default,
+noise threshold, mic noise reduction, and the panel now measures from when you actually stop.
+
+## Tuning turn-taking
+
+| Setting (left panel) | Default | Try | Watch for |
+| --- | --- | --- | --- |
+| Turn detection | silence | semantic only if he cuts you off while thinking aloud | semantic is slower |
+| Silence ms | 500 | 400 / 600 / 700 | lower = snappier, more false turn ends |
+| Noise threshold | 0.6 | 0.5–0.8 | higher ignores breaths/noise; too high misses quiet speech |
+| Mic | headset | laptop only without a headset | echo through speakers triggers turns |
+| Interruptions | on | talk over him mid-sentence | he must stop and let you speak |
+
+The latency panel shows "you stopped → patient audio" split into detector wait + model time.
+Write the chosen settings into the defaults (`web/index.html`, `Live` in `vip/server.py`) and log
+the decision.
+
+## Latency benchmark (numbers for the pitch)
 
 ```bash
-export OPENAI_API_KEY=sk-...
+./container.bash --bench
 ```
 
-```bash
-uvicorn vip.server:app --port 8000
-```
-
-3. Chrome → http://localhost:8000 → headset on → **Start live voice** → "Hello, what brings you in?"
-4. If WebRTC fails: check the status line. A 4xx on the session means the model name; set
-   `VIP_REALTIME_MODEL` to what the key allows (ask Avelios which realtime model is enabled). A
-   failed SDP POST means the WebRTC endpoint; the URL is `REALTIME_CALLS` at the top of `web/app.js`.
-
-## Hour 1: measure latency (numbers for the pitch)
-
-```bash
-python -m vip.bench_latency --runs 3 --patient downplayer
-```
-
-10 fixed questions × 3 runs → P50/P95 time-to-first-audio, saved to `logs/latency-*.json`. Question
-audio is cached after the first run (keys are capped). Record results in `docs/06-prototype/v0.md`.
-User-perceived latency = this number + the turn detector's wait.
-
-## Hours 2–4: tune turn-taking in a noisy room
-
-| Setting | Try | Watch for |
-| --- | --- | --- |
-| Turn detection | semantic (default) vs silence threshold | Does he cut you off while you think aloud? |
-| Silence ms (silence mode) | 500 / 600 / 800 | Lower = snappier, but more false turn ends |
-| Interruptions | Talk over him mid-sentence | He must stop and let you speak |
-| Mic | Headset, noise suppression on | Background chatter triggering turns |
-
-Write the chosen settings into the defaults in `web/index.html` and log the decision.
+10 fixed questions × 3 runs → P50/P95 model time-to-first-audio, saved to `logs/latency-*.json`
+(question audio cached after the first run; costs credit, run once with the final model).
+User-perceived latency = this number + the turn detector's wait (silence ms).
 
 ## Hours 4–8: realism and the judge view
 - [ ] Facts panel lights up in live voice (tagging runs after each reply, off the latency path): check it labels correctly on 10 replies.

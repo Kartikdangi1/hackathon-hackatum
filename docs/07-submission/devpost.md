@@ -1,7 +1,7 @@
 # Devpost submission
 
-Status: **registration due Sat 28.11.2026, 10:00** (title + team + sponsor is enough). Final
-submission due **Sun 29.11.2026, 10:00** (edits allowed until then). Rules: `../01-challenge/hackatum-rules-and-deadlines.md`.
+Status: **registered** (Kartik, confirmed 2026-11-28). Final submission due
+**Sun 29.11.2026, 10:00** (edits allowed until then). Rules: `../01-challenge/hackatum-rules-and-deadlines.md`.
 
 ## Step 1 · Manage team (done)
 Kartik Dangi (@1kartik-dangi), Samarth Shetty (@shettysamarth23). Both must be registered hackaTUM 2026 participants.

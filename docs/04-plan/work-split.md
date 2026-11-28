@@ -1,5 +1,7 @@
 # Work split for two people
 
+Current tasks and status: [tasks.md](tasks.md).
+
 
 The contract between the two halves is the API above plus the JSON schemas in `vip/data/`.
 Either person can work without blocking the other.

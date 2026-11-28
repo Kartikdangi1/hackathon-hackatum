@@ -69,8 +69,9 @@ Avelios key allows and change them there.
 ## Status
 
 - Tested: the server API and the web client end to end in offline mode (`pytest`, headless browser).
-- **Not yet tested against the real OpenAI API** (no key in the build environment). First thing to
-  do with the key: start live voice, check WebRTC connects, read the latency panel.
+- Live voice tested with a real key (2026-11-28): it connects; the first test showed slow, phantom
+  turns from the semantic turn detector and noise, now fixed by new defaults (retest pending).
+  Next tasks: [`docs/04-plan/tasks.md`](docs/04-plan/tasks.md).
 - Disclosure is prompt-enforced in v0. The validator (reject replies whose `fact_ids` are not
   unlocked) is the first v1 task.
 
