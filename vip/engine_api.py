@@ -25,6 +25,7 @@ class EngineTurn(BaseModel):
     patient: str = "downplayer"
     question: str = ""
     interrupted: bool = False
+    fresh: str | None = None  # only the words added since the last applied turn (mood counts these, not `question`)
     state: dict = {}        # engine.EngineState echoed by the client
     voice: dict = {}        # delivery.State echoed by the client (openers so far)
 
@@ -50,7 +51,9 @@ def _plan(patient: str, question: str, trust: float, voice: dict, jargon,
 @router.post("/api/engine/turn")
 async def engine_turn(r: EngineTurn) -> dict:
     case = _case(r.case, r.patient)
-    out = engine.turn(case, r.patient, r.state, r.question, r.interrupted)
+    out = engine.turn(case, r.patient, r.state, r.question, r.interrupted, fresh=r.fresh)
+    if out["left"]:                         # server-decided walk-out: the client cancels, plays the exit clip, stops
+        return out
     # Voice has no reply to inspect yet: count what he is allowed to say as said (over-counts), so that
     # an admission is never walked back. Text mode records only what the reply discloses.
     for a in out["allowed"]:
@@ -141,6 +144,10 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0}
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
     g = engine.turn(case, t.patient, t.state, question)
+    if g["left"]:                           # walked out: the scripted exit line, no model call
+        return {"speech": g["mood"]["exit_line"], "fact_ids": [], "state": g["state"], "problems": [], "left": True,
+                "mood": g["mood"], "allowed": [], "withheld": [], "proximity": "left", "trust": g["state"]["trust"],
+                "ms": 0}
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
                  case["vocabulary"]["does_not_understand"])
@@ -192,4 +199,4 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     )
     return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
             "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
-            "trust": st["trust"], "avatar": av, "ms": round((time.perf_counter() - t0) * 1000)}
+            "trust": st["trust"], "avatar": av, "mood": g["mood"], "kind": g["kind"], "left": False, "ms": round((time.perf_counter() - t0) * 1000)}

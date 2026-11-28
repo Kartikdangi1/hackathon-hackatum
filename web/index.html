@@ -97,6 +97,7 @@
       <button id="live">📹 Start video call</button>
       <button id="auto">Run auto demo</button>
       <button id="stop" disabled>Stop</button>
+      <button id="restart">Restart consultation</button>
       <button id="save">Save log</button>
     </div>
     <button id="ptt" hidden>Hold Space (or press here) to talk</button>
@@ -117,6 +118,7 @@
     <p id="nat">–</p>
     <h2>Trust <small>(graded on the gain)</small></h2>
     <p id="trust">–</p>
+    <p>Patient mood: <b id="mood">calm</b></p>
     <h2>Tokens <small>(live voice, this page)</small></h2>
     <p id="tok">–</p>
     <h2>Facts disclosed <small>(live voice: tagged after each reply)</small></h2>
@@ -126,6 +128,7 @@
 <div id="toast" hidden></div>
 <audio id="remote" autoplay></audio>
 <script src="/static/config.js"></script>
+<script src="/static/exit.js"></script>
 <script type="module" src="/static/app.js"></script>
 </body>
 </html>

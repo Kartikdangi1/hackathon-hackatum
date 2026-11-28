@@ -30,7 +30,7 @@ import re
 from dataclasses import dataclass, field, fields
 from functools import lru_cache
 
-from vip import delivery, prompts
+from vip import acts, delivery, mood, persona_spec, prompts
 
 MAX_FACTS_PER_TURN = 2
 # All patterns below are lowercase ASCII and applied to lowercased text (faster than re.I).
@@ -44,6 +44,15 @@ JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|yo
                        r"\btypical\b|wasting (?:my|our) time|took your health seriously|keep (?:downplaying|lying|avoiding|dodging)|"
                        r"no wonder|your own fault|you only (?:notice|care|come)|sounds suspicious|"
                        r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up")
+# Hard insults: one source for trust (below) and for the mood machine / walk-out (vip/mood.py). Written for a doctor
+# talking AT the patient: screening questions ("do you ever feel hopeless?") must not match.
+INSULT = re.compile(r"\b(idiot|moron|imbecile|asshole|bastard|prick|twat|loser)\b|fuck|piss off|shut up|go to hell|screw you|"
+                    r"bugger off|waste of space|you(?:'re| are) (?:a |an |so |such a )?(?:dumb|stupid|useless|pathetic|lazy|coward|"
+                    r"disgusting|worthless|hopeless|liar|fool)\b")
+JUDGEMENT = re.compile(JUDGEMENT.pattern + "|" + INSULT.pattern)
+# Judgement that is only mild scolding or advice: costs trust, but does not by itself make the patient angry.
+MILD = re.compile(r"you should(n't| not)?|you need to stop|that's bad|come on[,.!]|seriously\?|\btypical\b|straight answer|"
+                  r"just answer|keep (?:downplaying|lying|avoiding|dodging)|stop (?:dodging|wasting)|sounds suspicious")
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
                       r"\b(health|medical|heart) concerns?\b|\bno worries\b|\bdon'?t worry\b")
@@ -93,6 +102,15 @@ class EngineState:
     asked_q: list = field(default_factory=list)
     warm: int = 0
     last: list = field(default_factory=list)
+    # mood machine (vip/mood.py)
+    mood: int = 0
+    grudge: int = 0
+    cold: int = 0
+    cool: int = 0
+    rude: int = 0
+    warned: bool = False
+    left: bool = False
+    leave_reason: str = ""
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
@@ -275,19 +293,53 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
     return "minimised" if f.get("minimised") else "withhold"
 
 
+def _state_dict(st: EngineState) -> dict:
+    return {
+        "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
+        "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
+        "warm": st.warm, "last": list(st.last),
+        "mood": st.mood, "grudge": st.grudge, "cold": st.cold, "cool": st.cool, "rude": st.rude,
+        "warned": st.warned, "left": st.left, "leave_reason": st.leave_reason,
+    }
+
+
+def _mood_out(st: EngineState, patient: str) -> dict:
+    ex = persona_spec.exit_spec(patient)
+    return {"name": mood.name(st), "left": st.left, "reason": st.leave_reason,
+            "exit_line": ex["line"], "exit_audio": f"exit/exit_{patient}.wav"}
+
+
 def turn(case: dict, patient: str, state: dict | None, question: str, interrupted: bool = False,
-         rng: random.Random | None = None) -> dict:
+         rng: random.Random | None = None, fresh: str | None = None) -> dict:
     """One doctor turn -> what the patient may say. Pure function of its inputs (rng is unused, kept
-    for callers)."""
+    for callers). `fresh` = only the words the doctor has added since the last turn that was applied (the
+    live client joins fragments into `question`); the mood machine counts those, never the joined text."""
     v, st = vector(patient), EngineState.from_dict(state)
     if st.trust is None:
         st.trust = v["trust_start"]
+    if st.left:                                             # the visit is over: nothing more is said
+        st.turn += 1
+        return {"allowed": [], "withheld": [], "proximity": "left", "kind": "left", "zone": "none", "trust_delta": 0.0,
+                "why": [], "left": True, "mood": _mood_out(st, patient), "state": _state_dict(st),
+                "note": "THE PATIENT HAS LEFT THE CONSULTATION. Say nothing."}
     q_low = question.lower()
     q_strip = q_low.strip()
     jargon = case["vocabulary"]["does_not_understand"]
     feats = delivery.features(q_strip, jargon)
     d, why = trust_delta(question, interrupted, jargon, _feats=feats, _q_low=q_strip)
+    f_low = (fresh if fresh is not None else question).lower()
+    insult = bool(INSULT.search(f_low))
+    hostile = (not insult) and bool(JUDGEMENT.search(MILD.sub(" ", f_low)))
+    mood.advance(st, fresh if fresh is not None else question, insult=insult, judged=hostile)
+    if insult:
+        d -= mood.EXTRA_TRUST_LOSS
+        why.append("insult")
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
+    if st.left:
+        st.turn += 1
+        return {"allowed": [], "withheld": [], "proximity": "left", "kind": "left", "zone": "none",
+                "trust_delta": round(d, 3), "why": why, "left": True, "mood": _mood_out(st, patient),
+                "state": _state_dict(st), "note": "THE PATIENT HAS LEFT THE CONSULTATION. Say nothing."}
 
     facts = {f["id"]: f for f in case["facts"]}
     asks = SYMPATHY.sub(" ", q_low)                         # what he asks, without his sympathy
@@ -304,7 +356,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     st.warm = 0 if judged else st.warm + warm_now
     key = " ".join(sorted(set(_WORD_RE.findall(q_low)) - FILLER))
     leading = bool(LEADING.search(q_low) or (CLAIM.search(q_low) and not REQUEST.search(q_low)))
-    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low))
+    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low)) and st.mood < mood.IRRITATED
     new = key not in st.asked_q
     st.asked_q = st.asked_q + [key]
     if clean and st.warm and WORRY.search(asks):  # case author: a direct, kind worry question also opens these
@@ -315,6 +367,8 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     allowed, withheld = [], []
     for fid, _ in touched:
         g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
+        if st.mood >= mood.ANGRY and st.said.get(fid) != "true":
+            g = "withhold"                                  # an angry patient gives nothing new
         st.asked[fid] = st.asked.get(fid, 0) + 1
         if g == "withhold":
             withheld.append(fid)
@@ -333,18 +387,18 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     else:
         proximity = "gap" if MEDICAL.search(q_low) else "off-case"
     st.turn += 1
-    st_dict = {
-        "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
-        "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
-        "warm": st.warm, "last": list(st.last),
-    }
-    return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
-            "why": why, "note": note(allowed, withheld, proximity, facts, case, leading, why, question),
-            "state": st_dict}
+    kind = acts.kind(fresh if fresh is not None else question)
+    mood_note = mood.directive(st, patient)
+    if st.mood >= mood.ANGRY:
+        st.warned = True                                    # the one warning is offered once
+    return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "kind": kind, "left": False,
+            "trust_delta": round(d, 3), "why": why, "mood": _mood_out(st, patient),
+            "note": note(allowed, withheld, proximity, facts, case, leading, why, question, mood_note),
+            "state": _state_dict(st)}
 
 
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,
-         why: list | None = None, question: str = "") -> str:
+         why: list | None = None, question: str = "", mood_note: str = "") -> str:
     """The per-reply instruction for the LLM: the only medical content it may use this turn."""
     parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
     if allowed:
@@ -382,6 +436,8 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
     if leading:
         parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
                      "true; say you would not put it like that, and add no new fact.")
+    if mood_note:
+        parts.append(mood_note)
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
     parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
                  "differently or give a little more of the cover line, like a real person warming up.")

@@ -198,7 +198,30 @@ function resetSession() {
   factNodes.forEach((li) => li.classList.remove("on", "leak"));
   $("transcript")?.replaceChildren();
   for (const id of ["lat", "nat", "trust", "tok"]) if ($(id)) $(id).textContent = "–";
+  state.left = false;
+  $("mood").textContent = "calm";
+  $("remote").muted = false;
+  $("textin").disabled = false;
+  $("banner").textContent = state.bannerNote || ""; $("banner").hidden = !state.bannerNote;
 }
+
+// Walk-out (server-decided, vip/mood.py): the exit line is a PRE-RECORDED clip (web/exit/), never model-generated.
+function playExitClip(mood, patient) {
+  return new Promise((res) => {
+    const fallback = () => browserSpeak(mood.exit_line, patient).then(res, res);
+    if (!mood.exit_audio) return fallback();
+    const a = new Audio("/static/" + mood.exit_audio);
+    a.onended = () => res(); a.onerror = fallback;
+    a.play().catch(fallback);
+  });
+}
+function leftBanner(mood) {
+  const note = `Patient left the consultation. ${mood.reason || ""} Press Restart consultation for a new one.`;
+  $("banner").textContent = note; $("banner").hidden = false;
+  status(note);
+  $("restart").focus();
+}
+function setMood(m) { if (m?.name) $("mood").textContent = m.name; }
 
 async function api(path, body) {
   if (body && body.patient && !body.case) body = { ...body, case: caseOf(body.patient) };
@@ -371,6 +394,21 @@ async function startLive() {
   const dc = pc.createDataChannel("oai-events");
   const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
   const audio = $("remote");
+  let leave = null;
+  // Server-decided walk-out: cut the model off FIRST (cancel pending/streaming response, clear its audio, mic off),
+  // play the pre-recorded exit clip, then hard stop (web/exit.js). The model never generates the exit.
+  const exit = makeExitController({
+    cancelModel: () => {
+      clearTimeout(hold); hold = null; clearTimeout(gapTimer); gapTimer = null; turnSeq++; waiting = false;
+      send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" });
+      pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
+    },
+    muteRemote: () => { audio.muted = true; },
+    showExitLine: () => say("patient", leave.exit_line, patient),
+    playClip: () => playExitClip(leave, patient),
+    hardStop: () => { stopAll(); leftBanner(leave); },
+  });
+  const walkOut = (mood) => { if (exit.started) return; leave = mood; setMood(mood); exit.trigger(); };
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
   let userSpeaking = false, turnSeq = 0;
@@ -378,8 +416,9 @@ async function startLive() {
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
   let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
   let planN = 0, liveDirective = null, prefetch = null, pending = "";
+  let freshText = "";          // the doctor's words not yet applied to the engine state (mood counts these once)
   const gateFor = (question, interrupted) => Promise.race([
-    api("/api/engine/turn", { patient, question, interrupted, state: gateState, voice: voiceState }).then((r) => r.json()),
+    api("/api/engine/turn", { patient, question, interrupted, fresh: freshText || question, state: gateState, voice: voiceState }).then((r) => r.json()),
     new Promise((r) => setTimeout(() => r(null), 600)),
   ]).catch(() => null);
   const fallbackStart = state.trustState?.trust ?? null;
@@ -416,7 +455,8 @@ async function startLive() {
     clearTimeout(hold); hold = null;
     clearTimeout(gapTimer); gapTimer = null;
     pending = "";
-    if (gate?.state) gateState = gate.state;
+    if (gate?.state) { gateState = gate.state; freshText = ""; }
+    setMood(gate?.mood);
     if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
     const av = gate?.avatar || plan?.avatar;
     if (plan) {
@@ -453,6 +493,7 @@ async function startLive() {
     send({ type: "response.create" });
   };
   const respondAfterGap = async (question) => {
+    if (exit.started) return;
     const seq = ++turnSeq;
     const interrupted = cutIn; cutIn = false;
     const resumedFrom = cutOffDraft; cutOffDraft = "";
@@ -465,6 +506,7 @@ async function startLive() {
       if (interrupted) cutIn = true;
       return;
     }
+    if (gate?.left) { walkOut(gate.mood); return; }   // the server decided: no model reply, exit clip, hard stop
     const plan = gate?.plan || (await planFor(question));
     if (seq !== turnSeq || userSpeaking) {
       if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
@@ -487,6 +529,7 @@ async function startLive() {
   };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
+    if (exit.started) return;          // once the exit starts, nothing the model still does is processed or heard
     switch (ev.type) {
       case "input_audio_buffer.speech_started":
         userSpeaking = true;
@@ -530,6 +573,7 @@ async function startLive() {
           break;
         }
         say("doctor", rawText, "you");
+        freshText = `${freshText} ${rawText}`.trim();
         if (patientTalking || waiting) {
           if (patientTalking && currentPatientTranscript.trim()) {
             cutOffDraft = currentPatientTranscript.trim();
@@ -659,7 +703,9 @@ async function startLive() {
         setAvatarPhase("thinking");
         status("Patient thinking…");
         heard.then(async (q) => {
+          if (q) freshText = `${freshText} ${q}`.trim();
           const gate = q ? await gateFor(q, false) : null;
+          if (gate?.left) { walkOut(gate.mood); return; }
           const plan = gate?.plan || (await planFor(q));
           target = plan?.gap_ms ?? sampleGap();
           const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
@@ -760,6 +806,8 @@ async function runAuto() {
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
+    setMood(p.mood);
+    if (p.left) { await walkOutText(p.mood, patient); break; }
     await speak(p.speech, "patients", patient);
     if (/goodbye/i.test(d.speech)) break;
   }
@@ -781,7 +829,7 @@ async function sendText(e) {
   e.preventDefault();
   if (state.mode === "auto") { status("Auto demo is running: stop it before typing."); return; }
   const q = $("textin").value.trim();
-  if (!q) return;
+  if (!q || state.left) return;
   $("textin").value = "";
   const { patient } = sel();
   if (!state.history.length) {
@@ -797,8 +845,19 @@ async function sendText(e) {
   applyTextAvatarTurn(p);
   say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
   markFacts(p.fact_ids);
+  setMood(p.mood);
+  if (p.left) { await walkOutText(p.mood, patient); return; }
   if ($("speak").checked) await speak(p.speech, "patients", patient);
   else setAvatarPhase("idle");
+}
+
+// Text mode / auto demo walk-out: the scripted exit line is already in the transcript; play the clip, then lock.
+async function walkOutText(mood, patient) {
+  if ($("speak").checked || state.mode === "auto") await playExitClip(mood, patient);
+  state.left = true;
+  $("textin").disabled = true;
+  stopAll();
+  leftBanner(mood);
 }
 
 function stopAll() {
@@ -883,6 +942,7 @@ async function init() {
     : !cfg.openai_voice
       ? `No OpenAI key: replies come from ${cfg.text_provider} (${cfg.text_model}); voice uses the browser's built-in speech (free, more delay, no barge-in).`
       : "";
+  state.bannerNote = note;
   $("banner").textContent = note;
   $("banner").hidden = !note;
   cfg.patients.forEach((p) => $("patient").add(new Option(p.label, p.id)));
@@ -935,6 +995,7 @@ async function init() {
   $("live").onclick = guard(startLive);
   $("auto").onclick = guard(runAuto);
   $("stop").onclick = stopAll;
+  $("restart").onclick = () => { stopAll(); resetSession(); status("New consultation. Press Start live voice, Run auto demo, or type."); };
   $("save").onclick = guard(save);
   $("textform").onsubmit = (e) => sendText(e).catch((err) => status(err.message));
 }
