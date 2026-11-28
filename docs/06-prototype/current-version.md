@@ -20,6 +20,7 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 | Inner life | First-person lived moment; every feeling cites a case fact; hidden facts only as feelings | `vip/inner_life.py`, `vip/data/inner_life.json` | |
 | Memory | Returning patient remembers the doctor (teacher Visit switch: first / remembered / after good / after bad); trust graded on gain; "will remember that" toast | `vip/memory.py` | simulated |
 | Avatar | Talking-head / 3D avatar work by a separate concurrent process | `vip/avatar.py`, `web/avatar-*.js` | not reviewed by this session |
+| Persona casting | A shared case is cast onto each persona: own identity, pronouns, life details (`persona_cases.json`); medical facts unchanged | `vip/casting.py`, `tests/test_casting.py` | stress-tested (rounds 11–14) |
 | Second case | Female patient: Grete Hoffmann, 76, heart failure (case `heart_failure`, persona `proud_widow`, voice sage). Pick "Proud widow (Grete, 76)" in the Patient dropdown; each persona names its case, the page sends it | `vip/data/case_heart_failure.json`, `tests/test_case_heart_failure.py` | tested (92 pass) |
 | Evaluation | Naturalness vs PriMock57 (words/turn, fillers, filler openers, short turns, gap); 6-doctor stress harness with judge | `vip/naturalness.py`, `scripts/naturalness.py`, `scripts/stress_sim.py` | verified |
 
@@ -29,6 +30,7 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 - Live voice sessions today: naturalness 9 → 40 → 59 → 48 → 45 → 35 → **52** (latest); median latency 1.8 s → 2.06 s → **1.56 s** (latest; silence ~0.8 + transcript ~0.45 + model ~0.67).
 - Text leak proxy (v7–v9): single prompt leaked early 36/60 under hostile questioning; engine gate 0/60–0/40; earned-truth release reached 22/26 in the last small run (bar 80%).
 - Stress test (6 doctor bots × 7 rounds, text): round 6–7 → 0 repeats, 0 validator failures, 0 false denials, 0 invented facts; trust by doctor: rude 0.05 → empathetic 0.89.
+- Stress test, all 10 patients (6 personas + 4 generated cases, rounds 11–14): round 1 had identity bleed (Emma 45 said "my wife", "just a guy") and 3 false denials; rounds 13–14 → 0 contradictions, 0 false denials, 0 invented, 0 identity breaks. Details: `docs/06-prototype/stress-test.md`.
 - OpenAI credit used for experiments ≈ $2.71 (v7–v9) + ≈ $1.11 (stress) of the $20; live sessions extra.
 
 ## How we got here (session timeline, 2026-11-28)

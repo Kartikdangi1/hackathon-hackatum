@@ -48,7 +48,8 @@ def _inner_life_text(case_id: str) -> str:
         return ""
 
 
-def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = None) -> list[str]:
+def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = None,
+             question: str = "") -> list[str]:
     facts = {f["id"]: f for f in case["facts"]}
     ok_nums = numbers(str(case["identity"].get("age", "")))
     for f in case["facts"]:
@@ -61,7 +62,9 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
     reply_low = (reply or "").lower()
     problems = [f"number not allowed: {n}" for n in sorted(numbers(reply_low) - ok_nums - IGNORE_NUMS)]
-    known = case_text(case) + " " + _inner_life_text(case.get("id", ""))  # his feelings (e.g. tired) are part of the case
+    # His feelings (e.g. tired) are part of the case; so is a word the doctor just used: "Any vomiting?"
+    # -> "Threw up once" may echo it (round 11 flagged "vomit" and "sleep" answered back to the doctor).
+    known = case_text(case) + " " + _inner_life_text(case.get("id", "")) + " " + (question or "").lower()
     for mm in MEDICAL.finditer(reply_low):
         m = mm.group(0)
         before = reply_low[max(0, mm.start() - 25):mm.start()]
@@ -91,7 +94,13 @@ def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
     """Pre-written phrasing when the LLM keeps failing: the downplayed line, or a safe non-answer.
     Never the same canned line twice (the stress test caught the fallback repeating itself)."""
     already = already or set()
-    norm = lambda x: " ".join(_WORD_RE.findall(x.lower()))  # noqa: E731
+    fill = {"uh", "um", "umm", "er", "erm", "hmm", "hm", "well", "oh"}
+
+    def norm(x: str) -> str:                 # same key as engine_api._core: leading fillers ignored
+        w = _WORD_RE.findall(x.lower())
+        while w and w[0] in fill:
+            w.pop(0)
+        return " ".join(w)
     for a in allowed:
         if a["variant"] == "minimised" and norm(a["text"]) not in already:
             return a["text"]

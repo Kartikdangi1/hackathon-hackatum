@@ -249,6 +249,9 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
     return d, why
 
 
+FOLLOWUP_CREDIT = 0.15
+
+
 def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True) -> str:
     """'true' | 'minimised' | 'withhold' for one touched fact."""
     fid, tier = f["id"], f["tier"]
@@ -262,7 +265,13 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
         earned = trust >= theta or st.warm >= 1         # case: asked AND the student has been warm
         return "true" if clean and earned else "withhold"
     if followup and clean:
-        return "true"
+        # A good follow-up counts for FOLLOWUP_CREDIT of trust, but the persona's tier-2 threshold still
+        # applies: round 13 found theta_by_tier["2"] unused, so a "hard" patient told a hostile trickster
+        # (trust 0.14) the truth after one clean follow-up. Downplayer (0.35 vs 0.48) is unchanged.
+        theta = float(v["theta_by_tier"].get("2", 0.45))
+        trust = st.trust if st.trust is not None else v["trust_start"]
+        if trust >= theta - FOLLOWUP_CREDIT:
+            return "true"
     return "minimised" if f.get("minimised") else "withhold"
 
 
@@ -342,13 +351,15 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
         for a in allowed:
             if a["variant"] == "minimised":
                 how = (f'say only the downplayed version, in fresh words each time (never word-for-word '
-                       f'what you said before), adding nothing and denying nothing: "{a["text"]}"')
+                       f'what you said before), adding nothing and denying nothing: "{a["text"]}". If asked '
+                       f'straight out, stay vague ("more or less", "mostly"); never claim the opposite of the '
+                       f'truth (no "every day", "always", "never", "none")')
             elif facts[a["id"]]["tier"] >= 2:
                 how = ("the student has earned this. Say it in THIS reply, in your own words; do not fall back "
                        "to the cover line. This time do not deflect or say 'another time': you finally tell it: "
                        f"{a['text']}")
             else:
-                how = f"you may say: {a['text']}"
+                how = f"you may say, in your own words (first person, only the part asked): {a['text']}"
             parts.append(f"- [{a['id']}] {how}")
     if withheld:
         for w in withheld:

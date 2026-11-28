@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts
+from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -184,7 +184,7 @@ async def config() -> dict:
 
 @app.post("/api/patient_turn")
 async def patient_turn(t: Turn) -> dict:
-    case, p = prompts.load_case(t.case), _persona("patients", t.patient)
+    case, p = casting.case_for(t.case, t.patient), _persona("patients", t.patient)
     if not t.history:
         av = avatar.build_avatar_state(t.case, t.patient, state=t.state)
         return {"speech": case["opening_line"], "fact_ids": [], "ms": 0, "avatar": av}
@@ -254,7 +254,7 @@ async def tag_facts(t: Tag) -> dict:
 
 @app.post("/api/realtime/session")
 async def realtime_session(lv: Live) -> dict:
-    case, p = prompts.load_case(lv.case), _persona("patients", lv.patient)
+    case, p = casting.case_for(lv.case, lv.patient), _persona("patients", lv.patient)
     if lv.vad == "none":
         vad = None  # push-to-talk: the browser commits the audio when Space is released
     elif lv.vad == "server_vad":
