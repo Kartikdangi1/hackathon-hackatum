@@ -14,6 +14,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 import json
 import os
+import re
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -624,6 +625,9 @@ async def api_post_visit(req: PostVisitReq) -> dict:
 @app.post("/api/log")
 def log(session: dict) -> dict:
     LOGS.mkdir(exist_ok=True)
-    path = LOGS / f"{time.strftime('%Y%m%d-%H%M%S')}-{session.get('mode', 'x')}.json"
+    sid = str(session.get("session_id") or "")
+    # Autosave rewrites one file per consultation; anything else gets a fresh timestamped name.
+    name = sid if re.fullmatch(r"[\w-]{1,60}", sid) else f"{time.strftime('%Y%m%d-%H%M%S')}-{session.get('mode', 'x')}"
+    path = LOGS / f"{name}.json"
     path.write_text(json.dumps(session, indent=1))
     return {"saved": path.name}

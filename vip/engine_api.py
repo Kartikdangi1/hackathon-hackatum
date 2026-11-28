@@ -170,7 +170,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question)
         if not sp:
             probs.append("empty reply")
-        elif _core(sp) in earlier:
+        elif _core(sp) in earlier and len(_core(sp).split()) >= 4:   # "No." / "Not really." may recur
             probs.append(f'repeats an earlier line word for word ("{sp}"); say it differently')
         else:
             again = [s.strip() for s in _SENT.findall(sp) if _core(s) in earlier_sents]
