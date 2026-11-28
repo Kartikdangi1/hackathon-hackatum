@@ -30,6 +30,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [moonshot-brief-v5.md](03-ideas/moonshot-brief-v5.md): fifth pass: nine checks on v4 (go/no-go underpowered, sideband key pitfall, prior art), fifteen ideas from new fields, Memory on Request (pull via a recall tool, untested), build spec and tests
 - [moonshot-brief-v6.md](03-ideas/moonshot-brief-v6.md): final pass: eight checks on v5 (speech can precede a tool call, silence timer needs server_vad), fourteen new-field ideas, Memory on Request on a B1R floor, fallback ladder, first three experiments with thresholds and cost
 - [moonshot-brief-v7.md](03-ideas/moonshot-brief-v7.md): measured pass: text-only leak test of the single prompt vs the built gate (leaks vs invented denials), cover-sheet fix, release repair still open, fit map, one-day plan with cut line, honest self-grade
+- [moonshot-brief-v8.md](03-ideas/moonshot-brief-v8.md): attacks v7, merges the gate fix, measures it on scripts written after the code freeze (safe, but truths rarely come out: pass marks fail), page diff, plan, grade B+
 - [game-dialogue-mechanics.md](03-ideas/game-dialogue-mechanics.md): game NPC dialogue systems (trust, bluff, timers, memory) mapped to the patient
 
 ## 04 Plan: what we are building

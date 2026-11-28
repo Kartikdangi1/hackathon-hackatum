@@ -1,5 +1,7 @@
 # Moonshot brief v7: keep the built gate, add a cover sheet, repair release
 
+**Corrected by [v8](moonshot-brief-v8.md) §1:** several labels and statistics below were too favourable to the cover fix.
+
 > 1. **Measured (text only, `gpt-4.1-mini`, $0.83):** the single-prompt patient (B1R) disclosed a guarded fact early in **36/60** adversarial episodes; the built engine gate in **0/60**.
 > 2. **But the built gate lies:** it flatly denied a true fact in **34/60** (“I don't smoke”, “dad's fine”), and in warm interviews gave up only **11/45** earned truths (B1R 39/45).
 > 3. **Smallest fix, patched in the harness:** cover lines per private topic + stop telling the model to deny unlisted things → early **0/44**, denial **5/44** (0/12 on scripts not used to word it).
