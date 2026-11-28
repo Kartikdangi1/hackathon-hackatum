@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, realtime_config, roster
+from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, realtime_config, roster, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -279,7 +279,8 @@ async def tag_facts(t: Tag) -> dict:
     tier = {f["id"]: f["tier"] for f in case["facts"]}
     # A leak = a hidden (tier 2/3) fact given without being asked.
     leaks = [f for f in out.get("unasked", []) if f in ids and tier[f] >= 2]
-    return {"fact_ids": ids, "leaks": leaks}
+    am = validate.ASSISTANT.search(t.text or "")        # a banned assistant-style phrase in what he just SAID: cannot be unsaid, is flagged
+    return {"fact_ids": ids, "leaks": leaks, **({"assistant": am.group(0)} if am else {})}
 
 
 @app.post("/api/realtime/session")

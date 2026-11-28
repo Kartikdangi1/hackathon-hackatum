@@ -101,8 +101,16 @@ def _inner_life_text(case_id: str) -> str:
         return ""
 
 
+NO_RESTATE_KINDS = {"explanation", "reassurance", "instruction", "statement"}
+
+
+def _complaint_words(case: dict) -> set[str]:
+    f = next((x for x in case["facts"] if x["id"].startswith("cc_")), case["facts"][0])
+    return {w for w in re.findall(r"[a-z]{5,}", f["value"].lower())} - {"about", "since", "which", "there", "after", "worse", "started"}
+
+
 def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = None,
-             question: str = "", zone: str | None = None) -> list[str]:
+             question: str = "", zone: str | None = None, kind: str | None = None) -> list[str]:
     facts = {f["id"]: f for f in case["facts"]}
     ok_nums = numbers(str(case["identity"].get("age", "")))
     try:                                             # "seventy-six" parses as "6": allow the age's parts
@@ -149,6 +157,8 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             continue                                            # zone 2: "I sleep in the armchair" in life talk
         problems.append(f"medical term not in the case: {m}")
     problems += hidden_reveals(reply_low, case, allowed, said, question)
+    if zone == "reaction" and kind in NO_RESTATE_KINDS and len(_complaint_words(case) & set(re.findall(r"[a-z]{5,}", reply_low))) >= 3:
+        problems.append("restates the main complaint in reaction to a remark: react to what was said instead")
     am = ASSISTANT.search(reply or "")
     if am:
         problems.append(f"assistant-style phrase: {am.group(0)!r}")
@@ -181,11 +191,11 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
 
 
 def repair(reply: str, case: dict, allowed: list[dict], said: dict | None = None, question: str = "",
-           zone: str | None = None) -> str:
+           zone: str | None = None, kind: str | None = None) -> str:
     """Keep the sentences that pass the zone-1 checks, drop the rest. Better than a canned fallback: a life answer with
     one invented medical sentence keeps its life. '' if nothing passes."""
     kept = [x.strip() for x in _SENT_RE.findall(reply or "")
-            if x.strip() and not validate(x, case, allowed, said, question, zone)]
+            if x.strip() and not validate(x, case, allowed, said, question, zone, kind)]
     return " ".join(kept)
 
 

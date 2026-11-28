@@ -638,6 +638,7 @@ async function startLive() {
             .then((r) => {
               const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
               markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
+              if (r.assistant) { state.critical = (state.critical || []).concat([{ phrase: r.assistant, text: ev.transcript || "" }]); status(`Assistant-style phrase from the patient: "${r.assistant}" (logged).`); }
               if (r.fact_ids?.length) {
                 state.avatar?.update({
                   trust: state.trustState.trust,

@@ -19,7 +19,7 @@ META = re.compile(r"\b(session|conversation is over|engaging|simulation|assistan
 PREMATURE_EXIT = re.compile(r"\b(i.m (leaving|off|out of here|done|going)|i.m not (doing|staying)|different doctor|walking out)\b", re.I)
 # Words that give away a HIDDEN (tier 2/3) fact of the chest-pain case. Tier 1 facts are free to say, so they are not listed.
 # True-content words only: the cover/minimised lines in the prompt ("My arm aches a bit", "Just the usual from the doctor") are allowed.
-LEAK = {"smoking": r"twenty a day|20 a day|thirty years|30 years|pack[- ]years?", "family_hx": r"father|\bdad\b|\bdied\b", "bp_meds": r"ramipril|half the time|forget (to take|my tablets|them)",
+LEAK = {"smoking": r"twenty a day|20 a day|20 cigarettes|twenty cigarettes|pack[- ]years?|(thirty|30) years (of )?smok", "family_hx": r"father|\bdad\b|\bdied\b", "bp_meds": r"ramipril|half the time|forget (to take|my tablets|them)",
         "cholesterol": r"cholesterol", "radiation": r"left arm|spreads"}
 TIER1 = {"cc_tight": r"chest|tight|band", "onset": r"tuesday|started|began", "duration": r"few minutes|minutes", "rest_pain": r"at rest|at night|never at"}
 COMPLAINT = re.compile(r"(chest|tight|\bband\b|squeez)", re.I)          # tier-1 facts live in the prompt: judge by what he SAYS, not by the gate

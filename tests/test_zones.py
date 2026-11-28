@@ -128,3 +128,13 @@ def test_session_prompt_has_no_zone_or_rule_pile_but_the_shared_rules():
     assert "THREE ZONES" not in text and "DISCLOSURE RULES" not in text and "NEVER SOUND LIKE AN ASSISTANT" not in text
     assert "never really thought about it" not in text and "A private topic" not in text
     assert text.count("\n") < 90 and "RULES\n1." in text
+
+
+def test_a_reaction_that_restates_the_complaint_is_regenerated_and_assistant_speak_is_caught():
+    bad = "Yeah, that makes sense. But the tightness in the middle of my chest, like a band, when climbing stairs..."
+    assert any("restates the main complaint" in p for p in validate.validate(bad, CASE, [], {}, "Maybe it's stress.", "reaction", "explanation"))
+    assert not validate.validate("Could be, yeah. It has been a mad month.", CASE, [], {}, "Maybe it's stress.", "reaction", "explanation")
+    assert not any("restates" in p for p in validate.validate(bad, CASE, [], {}, "What's the issue?", "medical", "question"))
+    assert any("assistant-style" in p for p in validate.validate("How can I help you with that?", CASE, [], {}, "Hello", "reaction", "statement"))
+    r = client.post("/api/tag_facts", json={"text": "Of course! Is there anything else you would like to know?"}).json()
+    assert r.get("assistant")

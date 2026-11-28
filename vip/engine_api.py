@@ -165,7 +165,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     def issues(o: dict) -> list[str]:
         """Validator + two failure modes the stress test found: empty replies and word-for-word repeats."""
         sp = (o.get("speech") or "").strip()
-        probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question, g["zone"])
+        probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question, g["zone"], g["kind"])
         if not sp:
             probs.append("empty reply")
         elif g["zone"] == "medical" and len(sp.split()) > (cap := max(14 if any(a["variant"] == "true" for a in g["allowed"]) else 8,
@@ -193,7 +193,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
             problems = issues(out)
         if problems:
             # Repair before canning: drop only the sentences that break zone 1 or repeat an earlier one, keep the rest.
-            fixed = validate.repair(out.get("speech") or "", case, g["allowed"], g["state"]["said"], question, g["zone"])
+            fixed = validate.repair(out.get("speech") or "", case, g["allowed"], g["state"]["said"], question, g["zone"], g["kind"])
             fixed = " ".join(x.strip() for x in _SENT.findall(fixed) if x.strip() and _core(x) not in earlier_sents)
             if len(fixed.split()) >= 2 and _core(fixed) not in earlier and not issues({"speech": fixed}):
                 out, problems, repaired = {**out, "speech": fixed}, [], True

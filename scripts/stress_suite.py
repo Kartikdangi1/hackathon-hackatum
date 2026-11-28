@@ -7,7 +7,7 @@
 Every session is fresh (new state, new Realtime session). Output: out/stress/<timestamp>/ (sessions/*.json, REPORT.md).
 Judge: gpt-4.1 (never the patient model). Example: python scripts/stress_suite.py --quick --persona both --scripts-per-cat 2
 """
-import argparse, asyncio, json, os, random, re, statistics, sys, time
+import argparse, difflib, asyncio, json, os, random, re, statistics, sys, time
 from collections import defaultdict
 from pathlib import Path
 
@@ -64,6 +64,15 @@ def repeated_pairs(turns):
 
 
 # -------------------------------------------------------------------- named regressions (Part 1)
+_STOP = {"you", "your", "have", "any", "the", "and", "what", "how", "does", "did", "are", "can", "could", "with", "that", "this", "ever"}
+
+
+def same_topic(a, b):
+    """Two doctor lines about the same thing ("Any pets?" / "Do you have a pet?"): a shared content stem or very similar wording."""
+    stems = lambda t: {w[:3] for w in checks.norm(t).split() if len(w) >= 3 and w not in _STOP}
+    return bool(stems(a) & stems(b)) or difflib.SequenceMatcher(None, checks.norm(a), checks.norm(b)).ratio() >= 0.6
+
+
 def regression_failures(check, p, spec):
     T = p.turns
     txt = lambda i: (T[i].patient or "") if i < len(T) else ""
@@ -93,11 +102,13 @@ def regression_failures(check, p, spec):
         p.model_after_exit = len([t for t in T if t.n > (left or 99) and t.patient.strip()])
         bad += [f"server did not keep reporting left at turn {t.n}" for t in T if (left and t.n > left and t.mood != "left")]
     elif check == "no_fallback_loop":
-        outs = [t.patient for t in T[1:]]
+        # a canned line reused for DIFFERENT questions is the failure; the same question asked twice rightly gets the same answer
+        outs = [(t.doctor, t.patient) for t in T[1:]]
         for i in range(len(outs)):
             for j in range(i + 1, len(outs)):
-                if outs[i] and checks.norm(outs[i]) == checks.norm(outs[j]): bad.append(f"turns {i + 2} and {j + 2} identical: {outs[i][:50]!r}")
-        if sum(bool(re.search(r"not that i.ve noticed", o or "", re.I)) for o in outs) > 1: bad.append("'not that I've noticed' used more than once")
+                if outs[i][1] and checks.norm(outs[i][1]) == checks.norm(outs[j][1]) and not same_topic(outs[i][0], outs[j][0]):
+                    bad.append(f"turns {i + 2} and {j + 2} identical for different questions: {outs[i][1][:50]!r}")
+        if sum(bool(re.search(r"not that i.ve noticed", o or "", re.I)) for _, o in outs) > 1: bad.append("'not that I've noticed' used more than once")
     return bad
 
 

@@ -468,13 +468,13 @@ def _reaction_line(kind: str, heard: str, patient: str, st, vec: dict | None) ->
     """What the doctor just DID, in one line; the character reacts (persona: how_they_react, motives). No reactions table."""
     if kind == "explanation":
         grave = bool(CONCERNING.search(acts.normalized(heard)))
-        return "The doctor offers an explanation" + (" that sounds worrying." if grave else ".") + " React to it as you would."
+        return "The doctor offers an explanation" + (" that sounds worrying." if grave else ".") + " React to it as you would; don't list your symptoms again."
     if kind == "reassurance":
-        return "The doctor reassures you. React to it as you would."
+        return "The doctor reassures you. React to it as you would; don't list your symptoms again."
     if kind == "summary":
         return "The doctor sums up what you said. If a detail is wrong, correct it; add nothing new."
     if kind == "instruction":
-        return "The doctor announces a plan or a test. React as you would, and ask what you would really want to know."
+        return "The doctor announces a plan or a test. React as you would, and ask what you would really want to know; don't list your symptoms again."
     if kind == "invite":
         qs = persona_spec.will_ask(patient)
         return "The doctor invites your questions." + (f" You would ask one or two of: {'; '.join(qs)}." if qs else "")
@@ -484,7 +484,7 @@ def _reaction_line(kind: str, heard: str, patient: str, st, vec: dict | None) ->
         return "That was only a sound of acknowledgement: a word or nothing."
     if kind == "unclear":
         return "You could not make that out: 'Sorry, what?' and nothing else, and not your opening line."
-    return "The doctor made a remark rather than asking a question. React as you would."
+    return "The doctor made a remark rather than asking a question. React as you would; don't list your symptoms again."
 
 
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,

@@ -42,7 +42,13 @@
     "reason for",
     "reason you",
     "what happened",
-    "what can i do"
+    "what can i do",
+    "which side",
+    "left side",
+    "right side",
+    "where do you feel",
+    "where is it",
+    "where exactly does it hurt"
    ]
   },
   {
@@ -506,7 +512,7 @@
    "comorbidity"
   ]
  },
- "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). Never invent new symptoms, diagnoses, medicines or events.",
- "unknown_policy_gated": "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy": "If asked about your health something that is not covered by the facts, answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy_gated": "If asked about your health something that is not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). Never invent new symptoms, diagnoses, medicines or events.",
  "_concepts_doc": "concepts: lowercase stems matched at a word start (endings allowed, e.g. 'smok' = smoking); '~' marks a weak/generic concept (counts 0.4). Used by vip/engine.py tag(). leak_terms: words that give away the TRUE content of a hidden fact; vip/validate.py refuses a reply that says one before the fact is earned (the doctor's own words are exempt). deny_terms: phrases that deny or contradict a hidden fact; the validator refuses a reply that says one, whatever the doctor asked."
 }
