@@ -52,3 +52,31 @@ def test_latency_percentile():
     from vip.bench_latency import percentile
     assert percentile([100, 200, 300, 400], 0.5) == 250
     assert percentile([100, 200, 300, 400], 0.95) == 385
+
+
+def test_avatar_endpoints_and_studio_page():
+    cfg = client.get("/api/config").json()
+    assert cfg["case"]["identity"]["age"] == 58
+    assert all("avatar" in p for p in cfg["patients"])
+
+    # Studio page loads
+    st_page = client.get("/avatar-studio")
+    assert st_page.status_code == 200 and "patient-avatar" in st_page.text
+
+    # Standalone SDK spec endpoint supports custom age, gender, and adaptive trust vectors
+    spec = client.post("/api/avatar/spec", json={
+        "patient": "anxious",
+        "identity": {"name": "Emma Lindqvist", "age": 42, "gender": "female"},
+        "state": {"trust": 0.72, "trust_vector": {"rapport": 0.78, "emotional_safety": 0.70, "clinical_confidence": 0.65}},
+        "question": "How are you coping with all of this?",
+        "opener": "sigh",
+    }).json()
+    assert spec["identity"]["age"] == 42 and spec["identity"]["gender"] == "female"
+    assert spec["morph"]["primary"].startswith("female_")
+    assert spec["state"]["unlocks"]["tier_3"] is True
+
+    # Voice plan variants attach zero-latency avatar FACS states
+    vp = client.post("/api/voice/plan", json={"patient": "downplayer", "variants": True}).json()
+    assert "avatar" in vp["variants"]["100"]
+    assert vp["variants"]["001"]["avatar"]["flags"]["jargon_confused"] is True
+

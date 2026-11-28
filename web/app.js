@@ -1,16 +1,101 @@
-// VIP v0 client: live voice over WebRTC (realtime model), auto demo (AI doctor <-> AI patient), text fallback.
+// VIP v0 client: live voice over WebRTC (realtime model), auto demo (AI doctor <-> AI patient), text fallback,
+// visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
+import { createPatientAvatar } from "/static/avatar-sdk.js";
+
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
-const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
-  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null, leaks: [], plans: [] };
+const state = {
+  history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
+  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null, leaks: [], plans: [],
+  avatar: null, trustState: {}, voice: null,
+};
 // Cost guard: a live OpenAI voice session ends itself after this long (a forgotten open mic in a
 // noisy room keeps triggering paid replies).
 const LIVE_MAX_MS = 10 * 60 * 1000;
 
-// RMS level of the mic every 20 ms; lastVoice = last time it was above the speech floor.
+const EMOTION_LABELS = {
+  guarded: "guarded",
+  wry_deflecting: "dry deflection",
+  anxious: "anxious / worried",
+  puzzled: "puzzled by jargon",
+  ashamed: "hesitant / guarded",
+  vulnerable: "vulnerable",
+  relieved: "opening up",
+  attentive: "engaged",
+};
+
+function renderAvatarHud(avState, identity) {
+  if (!avState) return;
+  if (identity) {
+    $("avatar-name").textContent = `${identity.name || "Patient"}, ${identity.age ?? 58}`;
+    const jobShort = (identity.job || "").split(",")[0] || identity.gender || "";
+    $("avatar-sub").innerHTML = `${jobShort} · <span id="avatar-phase">${avState.nonverbal?.phase || "idle"}</span>`;
+  } else if ($("avatar-phase")) {
+    $("avatar-phase").textContent = avState.nonverbal?.phase || "idle";
+  }
+
+  const pill = $("avatar-emotion");
+  const em = avState.emotion || "attentive";
+  pill.textContent = EMOTION_LABELS[em] || em;
+  pill.className = "emotion-pill" + (
+    em === "anxious" || em === "vulnerable" ? " alert" :
+    em === "puzzled" || em === "wry_deflecting" || em === "ashamed" ? " warn" : ""
+  );
+
+  const trust = avState.trust ?? 0.35;
+  $("trust-num").textContent = trust.toFixed(2);
+  $("trust-fill").style.width = `${Math.round(trust * 100)}%`;
+
+  const theta = avState.unlocks?.theta_by_tier || {};
+  if (theta["2"] != null) $("theta2-tick").style.left = `${Math.round(theta["2"] * 100)}%`;
+  if (theta["3"] != null) $("theta3-tick").style.left = `${Math.round(theta["3"] * 100)}%`;
+
+  const tv = avState.trust_vector || {};
+  if (tv.rapport != null) $("tv-rap").textContent = tv.rapport.toFixed(2);
+  if (tv.emotional_safety != null) $("tv-saf").textContent = tv.emotional_safety.toFixed(2);
+  if (tv.clinical_confidence != null) $("tv-cli").textContent = tv.clinical_confidence.toFixed(2);
+
+  const phase = avState.nonverbal?.phase || "idle";
+  const card = $("avatar-card");
+  card.classList.toggle("speaking", phase === "speaking");
+  card.classList.toggle("listening", phase === "listening");
+}
+
+function setAvatarPhase(phase) {
+  state.avatar?.setPhase(phase);
+  if ($("avatar-phase")) $("avatar-phase").textContent = phase;
+  const card = $("avatar-card");
+  card.classList.toggle("speaking", phase === "speaking");
+  card.classList.toggle("listening", phase === "listening");
+}
+
+async function syncPersonaAndVisitPreview() {
+  const patientId = $("patient").value;
+  const visit = $("visit")?.value || "fresh";
+  const entry = state.cfg?.patients?.find((p) => p.id === patientId);
+  const spec = entry?.avatar;
+  if (!spec) return;
+
+  let startTrust = spec.persona.trust_start;
+  if (visit === "good") startTrust = 0.75;
+  else if (visit === "bad") startTrust = 0.15;
+  else if (visit === "remembered") {
+    try {
+      const m = await (await api(`/api/memory?patient=${encodeURIComponent(patientId)}&doctor=${encodeURIComponent($("doctor_name")?.value || "student")}`)).json();
+      if (m.memory?.trust_end != null) startTrust = m.memory.trust_end;
+    } catch {}
+  }
+
+  state.avatar?.applyServerSpec(spec);
+  state.avatar?.update({ trust: startTrust, empathy: visit === "good", judgemental: visit === "bad" });
+  const snap = state.avatar?.getSnapshot()?.state || spec.state;
+  state.trustState = { trust: snap.trust, trust_vector: snap.trust_vector };
+  state.voice = { live: false, trustStart: snap.trust, trust: snap.trust, interruptions: 0, visit };
+  trustMeter();
+  renderAvatarHud(snap, spec.identity);
+}
+
 // ---------- mic cleaning (design: docs/04-plan/voice-noise.md) ----------
-// raw mic -> RNNoise (neural denoiser, Valin 2018) -> noise gate (silence between words) -> WebRTC.
-// The model and its turn detector then never hear room noise; OpenAI's own noise reduction runs on top.
 const NS = "/static/vendor/noise-suppressor/";
 async function cleanMic(raw, mode) {
   if (mode === "browser" || mode === "off") return { stream: raw, info: { label: mode === "off" ? "raw" : "browser filter", close() {} } };
@@ -26,7 +111,6 @@ async function cleanMic(raw, mode) {
       chain.push(new lib.RnnoiseWorkletNode(ctx, { maxChannels: 1, wasmBinary }));
     }
     await ctx.audioWorklet.addModule(NS + "noiseGate/workletProcessor.js");
-    // Gate opens at -45 dBFS, closes below -52 after 350 ms (keeps word endings and short pauses).
     chain.push(new lib.NoiseGateWorkletNode(ctx, { openThreshold: +$("gateDb").value, closeThreshold: +$("gateDb").value - 7, holdMs: 350, maxChannels: 1 }));
     chain.reduce((a, n) => (a.connect(n), n), src).connect(dest);
     return { stream: dest.stream, info: { label: mode === "rnnoise" ? "RNNoise + gate" : "gate", close() { chain.forEach((n) => n.destroy?.()); ctx.close(); } } };
@@ -36,32 +120,25 @@ async function cleanMic(raw, mode) {
   }
 }
 
-// Human reply gap, measured on 1,819 doctor questions in PriMock57 (real mock GP consultations,
-// scripts/primock_gaps.py): quantile -> ms from end of question to the patient's first sound.
-// Overlaps (p10 < 0) are dropped: the model cannot start before the question ends.
-// p10 is an overlap (-32 ms) in the data, so the p10..p25 band is floored at 235 ms; median stays 517.
 const GAP_Q = [[0.1, 235], [0.25, 235], [0.5, 517], [0.75, 904], [0.9, 1353]];
 function sampleGap() {
-  const u = 0.1 + Math.random() * 0.8;                         // inside p10..p90
+  const u = 0.1 + Math.random() * 0.8;
   for (let i = 1; i < GAP_Q.length; i++) {
     const [q0, g0] = GAP_Q[i - 1], [q1, g1] = GAP_Q[i];
     if (u <= q1) return Math.round(g0 + (g1 - g0) * (u - q0) / (q1 - q0));
   }
   return GAP_Q[GAP_Q.length - 1][1];
 }
-let modelMs = 300;                                             // running estimate of model time-to-audio
+let modelMs = 300;
 
-// How long to wait for the rest of an unfinished sentence ("Do you have a...") before replying anyway.
 const HOLD_MS = 1800;
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
 const OPEN_ENDS = new Set(["a", "an", "the", "and", "or", "but", "so", "to", "of", "in", "on", "with", "your", "my",
   "for", "about", "because", "like", "if", "any", "is", "are", "do", "does", "did", "have", "has", "was", "when", "that"]);
-// noise = no English words or only fillers; incomplete = ends mid-sentence; else a real turn.
 function turnKind(text = "") {
   const words = (text.toLowerCase().match(/[a-z']+/g) || []);
   if (!words.length || words.every((w) => FILLERS.has(w))) return "noise";
-  if (/\?\s*$/.test(text.trim())) return "complete";               // a question is a finished turn
-  // Transcribers add "." even to "Do you have a." so judge by the last word, or a trailing "...".
+  if (/\?\s*$/.test(text.trim())) return "complete";
   return OPEN_ENDS.has(words[words.length - 1]) || /(\.\.\.|…)\s*$/.test(text.trim()) ? "incomplete" : "complete";
 }
 
@@ -76,7 +153,7 @@ function micMeter(stream) {
     an.getFloatTimeDomainData(buf);
     let sum = 0; for (const x of buf) sum += x * x;
     const rms = Math.sqrt(sum / buf.length);
-    m.floor = Math.min(0.05, m.floor * 0.995 + (rms < m.floor * 2 ? rms * 0.005 : 0)); // slow noise floor
+    m.floor = Math.min(0.05, m.floor * 0.995 + (rms < m.floor * 2 ? rms * 0.005 : 0));
     if (!m.paused && rms > Math.max(0.02, m.floor * 3)) m.lastVoice = performance.now();
   }, 20);
   return m;
@@ -117,7 +194,6 @@ function markFacts(ids = []) {
   document.querySelectorAll("#facts li").forEach((li) => li.classList.toggle("on", state.facts.has(li.dataset.id)));
 }
 
-// Hidden (tier 2/3) facts the patient gave without being asked: red in the panel, kept in the log.
 function markLeaks(ids = []) {
   ids.forEach((id) => { if (!state.leaks.includes(id)) state.leaks.push(id); });
   document.querySelectorAll("#facts li").forEach((li) => li.classList.toggle("leak", state.leaks.includes(li.dataset.id)));
@@ -132,32 +208,45 @@ function busy(on, mode) {
 const sel = () => ({ patient: $("patient").value, doctor: $("doctor").value });
 
 // ---------- browser speech (no OpenAI key): Web Speech API synthesis + recognition ----------
-// Each persona gets its own pitch/rate and, where the OS has several English voices, its own voice.
 const VOICE_STYLE = {
   downplayer: { pitch: 0.75, rate: 0.95, n: 0 }, anxious: { pitch: 1.15, rate: 1.15, n: 1 },
   thorough: { pitch: 1.05, rate: 1.0, n: 2 }, rushed: { pitch: 0.95, rate: 1.3, n: 3 },
 };
-function browserSpeak(text, persona, onstart) {
+function browserSpeak(text, persona, onstart, kind = "patients") {
   if (!("speechSynthesis" in window) || !text) return Promise.resolve();
   const st = VOICE_STYLE[persona] || { pitch: 1, rate: 1, n: 0 };
   const u = new SpeechSynthesisUtterance(text);
   const voices = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
   if (voices.length) u.voice = voices[st.n % voices.length];
   u.lang = "en-US"; u.pitch = st.pitch; u.rate = st.rate;
+  if (kind === "patients") state.avatar?.notifySpeechSynthesis(u, text);
+  else setAvatarPhase("listening");
   return new Promise((res) => {
-    u.onstart = () => onstart && onstart();
-    u.onend = res; u.onerror = res;
+    u.onstart = () => {
+      if (kind === "patients") setAvatarPhase("speaking");
+      onstart && onstart();
+    };
+    const done = () => { if (kind === "patients") setAvatarPhase("idle"); res(); };
+    u.onend = done; u.onerror = done;
     speechSynthesis.speak(u);
   });
 }
 
 async function speak(text, kind, persona) {
-  if (!state.cfg.openai_voice) return browserSpeak(text, persona);
+  if (!state.cfg.openai_voice) return browserSpeak(text, persona, null, kind);
+  if (kind === "doctors") setAvatarPhase("listening");
   const r = await api("/api/tts", { text, kind, persona });
   const blob = await r.blob();
-  if (!blob.size) return browserSpeak(text, persona);
+  if (!blob.size) return browserSpeak(text, persona, null, kind);
   const audio = new Audio(URL.createObjectURL(blob));
-  await new Promise((res) => { audio.onended = res; audio.onerror = res; audio.play().catch(res); });
+  if (kind === "patients") {
+    state.avatar?.connectAudioElement(audio);
+    setAvatarPhase("speaking");
+  }
+  await new Promise((res) => {
+    const done = () => { if (kind === "patients") setAvatarPhase("idle"); res(); };
+    audio.onended = done; audio.onerror = done; audio.play().catch(done);
+  });
 }
 
 // ---------- live voice: browser <-> realtime model over WebRTC ----------
@@ -166,54 +255,65 @@ async function startLive() {
   busy(true, "live");
   status("Requesting session…");
   const { patient } = sel();
+  await syncPersonaAndVisitPreview();
   const ptt = $("turnmode").value === "ptt";
   const sess = await (await api("/api/realtime/session", {
     patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
     threshold: +$("threshold").value, noise: $("mic").value,
     visit: $("visit").value, doctor: $("doctor_name").value,
   })).json();
-  // On near-silent audio the transcriber sometimes returns its own hint text; never treat that as speech.
-  const hint = (sess.transcribe_prompt || "").toLowerCase().slice(0, 30);
-  const echoesPrompt = (t = "") => !!hint && t.toLowerCase().includes(hint);
+  // Echo = most of the transcript's words come from the transcriber's hint text (it can start mid-hint).
+  const hintWords = new Set((sess.transcribe_prompt || "").toLowerCase().match(/[a-z]+/g) || []);
+  const echoesPrompt = (t = "") => { const w = t.toLowerCase().match(/[a-z]+/g) || [];
+    return w.length >= 4 && w.filter((x) => hintWords.has(x)).length / w.length >= 0.7; };
   if (sess.secret.fake) { status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box."); busy(false); return; }
   const pc = new RTCPeerConnection();
   state.pc = pc;
-  pc.ontrack = (e) => { $("remote").srcObject = e.streams[0]; };
+  pc.ontrack = (e) => {
+    $("remote").srcObject = e.streams[0];
+    state.avatar?.connectAudioStream(e.streams[0]);
+  };
   const filter = $("filter").value;
-  // Browser noise suppression only in "browser" mode: stacking denoisers adds artefacts that hurt
-  // transcription (Iwamoto et al., Interspeech 2022). Echo cancellation stays on in every mode.
   const raw = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: filter === "browser", autoGainControl: true } });
   const { stream: mic, info } = await cleanMic(raw, filter);
   state.cleanup = info.close;
   status(`Mic: ${info.label}. Requesting connection…`);
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
-  // Local mic level meter: marks when you *actually* stopped talking, so the latency panel shows
-  // what you hear (turn-detector wait + model), not just the model's share after the detector fires.
   const meter = micMeter(mic);
   state.meter = meter;
   let patientTalking = false;
   const dc = pc.createDataChannel("oai-events");
   const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
   const audio = $("remote");
-  // Turn-taking (design: docs/04-plan/voice-turn-taking.md). The session never replies on its own;
-  // we reply only when the transcript of the doctor's turn holds real words. That (1) drops noise,
-  // breaths and fillers, (2) waits when the sentence is unfinished, (3) adds a human-sized gap.
+
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, target = 0;
-  // Per-reply delivery plan (vip/delivery.py via /api/voice/plan): opener, gap, prosody, length, trust.
-  // Sent as a temporary system note right before response.create and deleted after the reply, so the
-  // conversation context stays clean and no extra round trip to OpenAI is needed.
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
-  let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : {}, planN = 0, liveDirective = null, prefetch = null, pending = "";
-  state.voice = { live: true, trustStart: sess.trust_start, trust: sess.trust_start, interruptions: 0, visit: sess.visit };
+  let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
+  let planN = 0, liveDirective = null, prefetch = null, pending = "";
+  const fallbackStart = state.trustState?.trust ?? null;
+  state.voice = {
+    live: true,
+    trustStart: sess.trust_start ?? fallbackStart,
+    trust: sess.trust_start ?? fallbackStart,
+    interruptions: 0,
+    visit: sess.visit,
+  };
+  if (sess.trust_start != null) {
+    state.avatar?.update({ trust: sess.trust_start });
+    const snap = state.avatar?.getSnapshot()?.state;
+    if (snap) {
+      state.trustState = { trust: snap.trust, trust_vector: snap.trust_vector };
+      renderAvatarHud(snap);
+    }
+  }
   if (sess.visit && sess.visit !== "fresh") status(`Returning patient (${sess.visit}); trust starts at ${sess.trust_start}.`);
   trustMeter();
-  // Fetched as soon as the doctor stops (or presses Space): all 8 plans keyed by question features.
-  // When the transcript arrives we only pick one locally, so planning adds nothing to the reply time.
+
   const fetchVariants = () => (prefetch = api("/api/voice/plan", { patient, state: voiceState, variants: true })
     .then((r) => r.json()).catch(() => null));
   const planFor = async (question) => {
     const pv = await Promise.race([prefetch, new Promise((r) => setTimeout(() => r(null), 120))]);
-    if (!pv) return null;                                          // late or failed: reply without a note
+    if (!pv) return null;
     const q = question.toLowerCase(), pt = pv.patterns;
     const key = [new RegExp(pt.sensitive, "i").test(q), new RegExp(pt.empathy, "i").test(q),
       pt.jargon.some((j) => q.includes(j.toLowerCase()))].map(Number).join("");
@@ -224,61 +324,79 @@ async function startLive() {
     clearTimeout(hold); hold = null; pending = "";
     if (plan) {
       const before = state.voice.trust ?? state.voice.trustStart;
-      voiceState = plan.state;
+      voiceState = { ...plan.state, trust_vector: plan.avatar?.trust_vector };
       state.voice.trust = plan.state.trust;
+      state.trustState = { trust: plan.state.trust, trust_vector: plan.avatar?.trust_vector };
       trustMeter();
       if (before != null && Math.abs(plan.state.trust - before) >= 0.05) remember();
+      if (plan.avatar) {
+        state.avatar?.applyServerSpec(plan.avatar);
+        renderAvatarHud(plan.avatar);
+      }
       liveDirective = `vd${++planN}`;
       send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
         content: [{ type: "input_text", text: plan.directive }] } });
-      state.plans.push({ opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust, sensitive: plan.sensitive });
+      state.plans.push({
+        opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust,
+        sensitive: plan.sensitive, emotion: plan.avatar?.emotion,
+      });
     }
+    setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
   };
-  // Hands-free: wait only the part of the planned human gap that the pipeline has not used yet.
   const respondAfterGap = async (question) => {
     const plan = await planFor(question);
     target = plan?.gap_ms ?? sampleGap();
-    const realEnd = speechStopped - (+$("silence").value || 550);   // VAD fires after the silence window
+    const realEnd = speechStopped - (+$("silence").value || 550);
     const extra = Math.max(0, target - (performance.now() - realEnd) - modelMs);
+    setAvatarPhase("thinking");
     setTimeout(() => respond(plan), extra);
   };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
       case "input_audio_buffer.speech_started":
-        clearTimeout(hold); hold = null;                           // still talking: keep waiting
-        if (patientTalking) audio.volume = 0.3;                     // duck at once, stop only if real
+        clearTimeout(hold); hold = null;
+        if (patientTalking) audio.volume = 0.3;
+        setAvatarPhase("listening");
         status("Listening…"); break;
       case "input_audio_buffer.speech_stopped":
         speechStopped = performance.now();
-        if (!ptt) fetchVariants();                                     // plans ready before the transcript
+        if (!ptt) fetchVariants();
         userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
         break;
       case "conversation.item.input_audio_transcription.completed": {
         transcribed = performance.now();
-        if (ptt) { if (!echoesPrompt(ev.transcript) && turnKind(ev.transcript) !== "noise") say("doctor", ev.transcript.trim(), "you"); break; } // reply already requested on release
+        if (ptt) { if (!echoesPrompt(ev.transcript) && turnKind(ev.transcript) !== "noise") say("doctor", ev.transcript.trim(), "you"); break; }
         const kind = echoesPrompt(ev.transcript) ? "noise" : turnKind(ev.transcript);
-        if (kind === "noise") {                                     // breath, "um", other language
+        if (kind === "noise") {
           send({ type: "conversation.item.delete", item_id: ev.item_id });
           audio.volume = 1;
-          if (!patientTalking) status("Listening…");
+          if (!patientTalking) { status("Listening…"); setAvatarPhase("idle"); }
           break;
         }
         say("doctor", ev.transcript.trim(), "you");
-        if (patientTalking) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); state.voice.interruptions++; } // real barge-in
+        if (patientTalking) {
+          send({ type: "response.cancel" });
+          send({ type: "output_audio_buffer.clear" });
+          state.voice.interruptions++;
+          setAvatarPhase("interrupted");
+        }
         audio.volume = 1;
-        pending = (pending + " " + ev.transcript.trim()).trim();      // unfinished parts join up
+        pending = (pending + " " + ev.transcript.trim()).trim();
         if (kind === "incomplete") { status("Listening… (sounds unfinished)"); const q = pending; hold = setTimeout(() => respondAfterGap(q), HOLD_MS); }
         else respondAfterGap(pending);
         break;
       }
-      case "output_audio_buffer.stopped": case "output_audio_buffer.cleared": patientTalking = false; meter.paused = false; audio.volume = 1; break;
-      case "output_audio_buffer.started": // first patient audio actually playing (WebRTC)
+      case "output_audio_buffer.stopped": case "output_audio_buffer.cleared":
+        patientTalking = false; meter.paused = false; audio.volume = 1;
+        setAvatarPhase("idle");
+        break;
+      case "output_audio_buffer.started":
       case "response.output_audio.delta":
       case "response.audio.delta":
-        if (!patientTalking) { patientTalking = true; meter.paused = true; } // ignore echo in the meter
+        if (!patientTalking) { patientTalking = true; meter.paused = true; setAvatarPhase("speaking"); }
         if (waiting) {
           waiting = false;
           const now = performance.now();
@@ -294,7 +412,18 @@ async function startLive() {
         say("patient", ev.transcript || "…", patient);
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { text: ev.transcript || "", question: q }).then((r) => r.json())
-            .then((r) => { markFacts(r.fact_ids); markLeaks(r.leaks); }).catch(() => {}); }
+            .then((r) => {
+              markFacts(r.fact_ids); markLeaks(r.leaks);
+              if (r.fact_ids?.length) {
+                state.avatar?.update({
+                  trust: state.trustState.trust,
+                  trust_vector: state.trustState.trust_vector,
+                  fact_ids: r.fact_ids,
+                  phase: patientTalking ? "speaking" : "idle",
+                });
+                renderAvatarHud(state.avatar?.getSnapshot()?.state);
+              }
+            }).catch(() => {}); }
         break;
       case "response.done":
         if (ev.response?.usage) tokens(ev.response.usage);
@@ -315,17 +444,23 @@ async function startLive() {
   await pc.setRemoteDescription({ type: "answer", sdp: await r.text() });
   status(ptt ? "Connected. Hold Space and greet your patient." : "Connected. Greet your patient.");
   if (ptt) {
-    // Push-to-talk: the mic only sends while Space is held; release = commit the turn + reply.
     const track = mic.getAudioTracks()[0];
     track.enabled = false;
     let downAt = 0;
     const down = () => {
       if (downAt) return;
       downAt = performance.now();
-      if (patientTalking || waiting) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); waiting = false; if (patientTalking) state.voice.interruptions++; }
+      if (patientTalking || waiting) {
+        send({ type: "response.cancel" });
+        send({ type: "output_audio_buffer.clear" });
+        waiting = false;
+        if (patientTalking) state.voice.interruptions++;
+        setAvatarPhase("interrupted");
+      }
       send({ type: "input_audio_buffer.clear" });
       fetchVariants();
       track.enabled = true;
+      setAvatarPhase("listening");
       $("ptt").classList.add("on"); status("● Recording… release Space to send");
     };
     const up = () => {
@@ -333,14 +468,14 @@ async function startLive() {
       const held = performance.now() - downAt; downAt = 0;
       $("ptt").classList.remove("on");
       const releasedAt = performance.now();
-      setTimeout(() => {                                 // keep 200 ms so the last syllable is not cut
+      setTimeout(() => {
         track.enabled = false;
-        if (held < 300) { send({ type: "input_audio_buffer.clear" }); status("Too short. Hold Space while you speak."); return; }
-        send({ type: "input_audio_buffer.commit" });     // transcription starts now
+        if (held < 300) { send({ type: "input_audio_buffer.clear" }); setAvatarPhase("idle"); status("Too short. Hold Space while you speak."); return; }
+        send({ type: "input_audio_buffer.commit" });
         userEnd = speechStopped = transcribed = releasedAt;
-        // Human-like gap: draw a target from real consultations, wait only the part the model won't fill.
+        setAvatarPhase("thinking");
         status("Patient thinking…");
-        planFor("").then((plan) => {                     // transcript not ready yet: plan without it
+        planFor("").then((plan) => {
           target = plan?.gap_ms ?? sampleGap();
           const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
           setTimeout(() => respond(plan), extra);
@@ -359,14 +494,14 @@ async function startLive() {
 }
 
 // ---------- live voice without OpenAI: browser speech recognition -> text turn -> browser speech ----------
-// Turn-based (no barge-in): the mic is off while the patient speaks, so it never hears itself.
-// Note: Chrome's recognition sends the audio to Google's speech service.
 async function startBrowserLive() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { status("Browser voice needs Chrome or Edge (Web Speech API). Use the text box."); return; }
   busy(true, "live");
   state.stop = false;
   const { patient } = sel();
+  await syncPersonaAndVisitPreview();
+  state.voice.live = true;
   const rec = new SR();
   rec.lang = "en-US"; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 1;
   state.rec = rec;
@@ -379,24 +514,42 @@ async function startBrowserLive() {
     rec.start();
   });
   if (!state.history.length) {
-    const o = await (await api("/api/patient_turn", { patient, history: [] })).json();
+    const o = await (await api("/api/patient_turn", { patient, history: [], state: state.trustState })).json();
+    if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
-    await browserSpeak(o.speech, patient);
+    await browserSpeak(o.speech, patient, null, "patients");
   }
   while (!state.stop) {
+    setAvatarPhase("listening");
     status("Listening… speak now (browser speech recognition)");
     const { heard, ended } = await listen();
     if (state.stop) break;
-    if (!heard) { await new Promise((r) => setTimeout(r, 300)); continue; } // silence: listen again
+    if (!heard) { await new Promise((r) => setTimeout(r, 300)); continue; }
     say("doctor", heard, "you");
+    setAvatarPhase("thinking");
     status("Patient thinking…");
-    const p = await (await api("/api/patient_turn", { patient, history: state.history })).json();
+    const p = await (await api("/api/patient_turn", { patient, history: state.history, state: state.trustState })).json();
     if (state.stop) break;
+    applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
     status("Patient speaking…");
-    await browserSpeak(p.speech, patient, () => latency(Math.round(performance.now() - ended), "voice→voice (browser)"));
+    await browserSpeak(p.speech, patient, () => latency(Math.round(performance.now() - ended), "voice→voice (browser)"), "patients");
   }
+}
+
+function applyTextAvatarTurn(p) {
+  if (!p?.avatar) return;
+  const before = state.voice?.trust ?? state.voice?.trustStart ?? state.trustState.trust;
+  state.trustState = { trust: p.avatar.trust, trust_vector: p.avatar.trust_vector };
+  if (state.voice) {
+    if (state.voice.trustStart == null) state.voice.trustStart = before ?? p.avatar.trust;
+    state.voice.trust = p.avatar.trust;
+    trustMeter();
+    if (before != null && Math.abs(p.avatar.trust - before) >= 0.05) remember();
+  }
+  state.avatar?.applyServerSpec(p.avatar);
+  renderAvatarHud(p.avatar);
 }
 
 // ---------- auto demo: AI doctor <-> AI patient, two voices ----------
@@ -404,21 +557,26 @@ async function runAuto() {
   busy(true, "auto");
   state.stop = false;
   const { patient, doctor } = sel();
+  await syncPersonaAndVisitPreview();
   for (let i = 0; i < 24 && !state.stop; i++) {
+    setAvatarPhase("listening");
     status("Doctor thinking…");
     const d = await (await api("/api/doctor_turn", { patient, doctor, history: state.history })).json();
     say("doctor", d.speech, `${doctor} · ${d.ms} ms`);
     await speak(d.speech, "doctors", doctor);
     if (state.stop) break;
+    setAvatarPhase("thinking");
     status("Patient thinking…");
     const t0 = performance.now();
-    const p = await (await api("/api/patient_turn", { patient, doctor, history: state.history })).json();
+    const p = await (await api("/api/patient_turn", { patient, doctor, history: state.history, state: state.trustState })).json();
     latency(Math.round(performance.now() - t0), "text turn");
+    applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
     await speak(p.speech, "patients", patient);
     if (/goodbye/i.test(d.speech)) break;
   }
+  setAvatarPhase("idle");
   status("Auto demo finished.");
   busy(false);
 }
@@ -430,14 +588,21 @@ async function sendText(e) {
   if (!q) return;
   $("textin").value = "";
   const { patient } = sel();
-  if (!state.history.length) say("doctor", "(enters)"), say("patient", (await (await api("/api/patient_turn", { patient, history: [] })).json()).speech, patient);
+  if (!state.history.length) {
+    const o = await (await api("/api/patient_turn", { patient, history: [], state: state.trustState })).json();
+    if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
+    say("doctor", "(enters)"); say("patient", o.speech, patient);
+  }
   say("doctor", q, "typed");
+  setAvatarPhase("thinking");
   const t0 = performance.now();
-  const p = await (await api("/api/patient_turn", { patient, history: state.history })).json();
+  const p = await (await api("/api/patient_turn", { patient, history: state.history, state: state.trustState })).json();
   latency(Math.round(performance.now() - t0), "text turn");
+  applyTextAvatarTurn(p);
   say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
   markFacts(p.fact_ids);
-  if ($("speak").checked) speak(p.speech, "patients", patient);
+  if ($("speak").checked) await speak(p.speech, "patients", patient);
+  else setAvatarPhase("idle");
 }
 
 function stopAll() {
@@ -449,6 +614,7 @@ function stopAll() {
   if (state.rec) { state.rec.abort(); state.rec = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (state.pc) { state.pc.getSenders().forEach((s) => s.track && s.track.stop()); state.pc.close(); state.pc = null; }
+  setAvatarPhase("idle");
   busy(false);
   status("Stopped.");
   saveVisit();
@@ -472,17 +638,24 @@ async function saveVisit() {
   if (!v?.live) return;
   v.live = false;
   const lines = state.history.filter((h) => h.role === "doctor" && h.text !== "(enters)").map((h) => h.text);
-  if (lines.length < 2 || v.trust == null) return;                // nothing worth remembering
+  if (lines.length < 2 || v.trust == null) return;
   try {
-    const r = await (await api("/api/memory", { patient: $("patient").value, doctor: $("doctor_name").value,
+    const r = await (await api("/api/memory", {
+      patient: $("patient").value, doctor: $("doctor_name").value,
       trust_start: v.trustStart, trust_end: v.trust, facts: [...state.facts], doctor_lines: lines,
-      interruptions: v.interruptions })).json();
+      interruptions: v.interruptions,
+    })).json();
     status(`Stopped. Visit remembered: next "returning" visit starts at trust ${r.trust_end}.`);
   } catch { /* memory is optional */ }
 }
 
 async function save() {
-  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts], leaks: state.leaks, tokens: state.tok, plans: state.plans })).json();
+  const r = await (await api("/api/log", {
+    mode: state.mode === "idle" ? "session" : state.mode, ...sel(),
+    history: state.history, latencies: state.latencies, facts: [...state.facts],
+    leaks: state.leaks, tokens: state.tok, plans: state.plans,
+    avatar_final: state.avatar?.getSnapshot()?.state || null,
+  })).json();
   status(`Saved logs/${r.saved}`);
 }
 
@@ -499,6 +672,22 @@ async function init() {
   cfg.patients.forEach((p) => $("patient").add(new Option(p.label, p.id)));
   cfg.doctors.forEach((d) => $("doctor").add(new Option(d.label, d.id)));
   cfg.case.facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; $("facts").append(li); });
+
+  const firstSpec = cfg.patients[0]?.avatar;
+  state.avatar = await createPatientAvatar($("avatar-mount"), {
+    identity: firstSpec?.identity || cfg.case.identity,
+    persona: firstSpec?.persona || cfg.patients[0]?.id,
+    initialState: firstSpec?.state,
+  });
+  await syncPersonaAndVisitPreview();
+
+  // Live persona & visit-difficulty preview without page reload
+  $("patient").onchange = () => {
+    syncPersonaAndVisitPreview();
+    if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
+  };
+  $("visit").onchange = () => { syncPersonaAndVisitPreview(); };
+
   const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
   $("live").onclick = guard(startLive);
   $("auto").onclick = guard(runAuto);

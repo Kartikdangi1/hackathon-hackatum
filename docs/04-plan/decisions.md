@@ -4,6 +4,7 @@ Newest first. Add a row for every decision; never delete one (mark it superseded
 
 | Date | Decision | Why | Status |
 | --- | --- | --- | --- |
+| 2026-11-28 | Add WebGL2 human patient avatar + standalone Avatar Generator SDK (`vip/avatar.py`, `web/avatar-sdk.js`, `/avatar-studio`) driven by persona vectors, continuous `age`/`gender` morphing, and 3D adaptive trust vectors; keep student webcam emotion recognition cut | Owner request (Kartik): embodiment must look human, show persona-specific FACS emotions & adaptive trust changes live, and expose an easy SDK for the upcoming patient engine while staying EU AI Act safe | Active (updates avatar item in 2026-11-27 cut list) |
 | 2026-11-28 | Keep OpenAI realtime voice for the demo; Sesame CSM / CosyVoice 2 only later, behind `/api/tts`, for cases with vocal clinical cues | Our case has no vocal distress; GPU server, extra latency and ~30 h left | Active |
 | 2026-11-28 | Voice delivery planned per reply from persona traits (opener, gap, prosody, length, trust) and injected as a temporary system note | Fixed pause+filler rhythm was a noticeable pattern; traits are the hook for future metrics | Active |
 | 2026-11-28 | Build the patient engine on the resume pipeline's pattern (source-of-truth ledger, have/bridge/gap gate, deterministic verifier, pre-approved phrasings) plus new turn state (unlocked set, write-once said ledger, trust/bluff/openness); port the pattern, not the code | Same problem: adaptive text that can stretch but never invent | Proposed |

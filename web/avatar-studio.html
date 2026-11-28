@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP Avatar Generator &amp; SDK Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .studio-grid { display:grid; grid-template-columns: 400px 1fr 380px; gap:18px; padding:18px 24px; align-items:start; }
+  @media (max-width: 1180px) { .studio-grid { grid-template-columns: 1fr; } }
+  .stage-box { position:sticky; top:16px; }
+  .stage-mount { width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#1b2436; box-shadow:0 16px 40px rgba(0,0,0,0.45); }
+  .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+  .chip { padding:6px 10px; font-size:12px; border-radius:999px; background:#0e1430; color:var(--ink); border:1px solid var(--line); font-weight:500; cursor:pointer; }
+  .chip:hover, .chip.active { border-color:var(--accent); background:rgba(46,230,182,0.14); color:var(--accent); }
+  .slider-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px 14px; }
+  .slider-item label { margin-bottom:2px; display:flex; justify-content:space-between; font-size:12px; }
+  .slider-item input[type="range"] { padding:0; height:6px; accent-color:var(--accent); cursor:pointer; }
+  .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px; }
+  .event-btn { background:#182344; color:var(--ink); border:1px solid var(--line); font-size:12px; padding:9px 10px; text-align:left; font-weight:500; }
+  .event-btn:hover { border-color:var(--accent); background:#1d2b52; }
+  .code-box { background:#080c18; border:1px solid var(--line); border-radius:8px; padding:12px; font:12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color:#cfe3ff; overflow-x:auto; white-space:pre; margin:8px 0 14px; }
+  .facs-bars { display:grid; grid-template-columns: 1fr 1fr; gap:6px 12px; font-size:11px; color:var(--quiet); margin-top:10px; }
+  .facs-bar { display:flex; align-items:center; gap:6px; }
+  .facs-bar span:first-child { width:92px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .facs-track { flex:1; height:5px; background:#0e1430; border-radius:99px; overflow:hidden; }
+  .facs-fill { height:100%; background:var(--doc); }
+  .unlock-badges { display:flex; gap:8px; margin-top:10px; }
+  .ubadge { flex:1; text-align:center; padding:5px 8px; border-radius:6px; font-size:11px; background:#0e1430; border:1px solid var(--line); color:var(--quiet); }
+  .ubadge.open { border-color:rgba(46,230,182,0.5); color:var(--accent); background:rgba(46,230,182,0.08); }
+  .section-head { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .section-head:first-child { margin-top:0; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>VIP Avatar Generator &amp; SDK <span>Human Embodiment · Persona &amp; Adaptive Trust Engine</span></h1>
+  </div>
+  <a class="studio-link" href="/">← Back to Live Consultation</a>
+</header>
+
+<div class="studio-grid">
+  <!-- Column 1: Live WebGL2 Human Patient Stage + Real-Time FACS & Nonverbal Telemetry -->
+  <section class="stage-box">
+    <div id="studio-mount" class="stage-mount"></div>
+    <div class="avatar-meta" style="padding:12px 2px 0;">
+      <div class="avatar-title-row">
+        <strong id="st-title">Thomas Berger · 58 · male</strong>
+        <span id="st-emotion" class="emotion-pill">guarded</span>
+      </div>
+      <div class="avatar-sub" id="st-morph-info">Morph: male_58 (100%) · Blink 16/m · Breath 14/m · Eye contact 54%</div>
+      <div class="unlock-badges">
+        <div id="ub-t1" class="ubadge open">Tier 1 · Open</div>
+        <div id="ub-t2" class="ubadge">Tier 2 · Locked</div>
+        <div id="ub-t3" class="ubadge">Tier 3 · Locked</div>
+      </div>
+      <div class="facs-bars" id="facs-list"></div>
+    </div>
+  </section>
+
+  <!-- Column 2: Generator Controls (Age, Gender, Persona Vector, Adaptive Trust Vector, Conversation Triggers) -->
+  <section>
+    <div class="section-head">1. Patient Demographics Generator (Age &amp; Gender)</div>
+    <div class="chip-row" id="patient-presets">
+      <button class="chip active" data-name="Thomas Berger" data-age="58" data-gender="male" data-persona="downplayer">Thomas, 58M (Bus driver)</button>
+      <button class="chip" data-name="Emma Lindqvist" data-age="42" data-gender="female" data-persona="anxious">Emma, 42F (Asthma)</button>
+      <button class="chip" data-name="Lukas Weber" data-age="25" data-gender="male" data-persona="anxious">Lukas, 25M (Student)</button>
+      <button class="chip" data-name="Helga Meyer" data-age="76" data-gender="female" data-persona="stoic">Helga, 76F (Retired)</button>
+      <button class="chip" data-name="Arthur König" data-age="78" data-gender="male" data-persona="cooperative">Arthur, 78M (Senior)</button>
+      <button class="chip" data-name="Alex Novak" data-age="36" data-gender="nonbinary" data-persona="downplayer">Alex, 36NB (Blended)</button>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-item">
+        <label><span>Age (continuous morph)</span><b id="v-age">58</b></label>
+        <input id="in-age" type="range" min="18" max="90" value="58">
+      </div>
+      <div>
+        <label style="margin-bottom:2px">Gender
+          <select id="in-gender">
+            <option value="male">male</option>
+            <option value="female">female</option>
+            <option value="nonbinary">nonbinary (dual-rig blend)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-head">2. Persona Parameter Vector (Patient Engine Dials)</div>
+    <div class="chip-row" id="persona-presets">
+      <button class="chip active" data-p="downplayer">Dry-humoured downplayer</button>
+      <button class="chip" data-p="anxious">Anxious catastrophiser</button>
+      <button class="chip" data-p="stoic">Stoic introvert</button>
+      <button class="chip" data-p="cooperative">Warm cooperative</button>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-item"><label><span>bluff (minimise/smirk)</span><b id="v-bluff">0.75</b></label><input id="p-bluff" type="range" min="0" max="1" step="0.01" value="0.75"></div>
+      <div class="slider-item"><label><span>anxiety (AU1+4, blink/breath)</span><b id="v-anxiety">0.25</b></label><input id="p-anxiety" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+      <div class="slider-item"><label><span>openness (posture/eye contact)</span><b id="v-openness">0.25</b></label><input id="p-openness" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+      <div class="slider-item"><label><span>humour (wry deflection)</span><b id="v-humour">0.80</b></label><input id="p-humour" type="range" min="0" max="1" step="0.01" value="0.80"></div>
+      <div class="slider-item"><label><span>vocabulary (jargon clarity)</span><b id="v-vocabulary">0.20</b></label><input id="p-vocabulary" type="range" min="0" max="1" step="0.01" value="0.20"></div>
+      <div class="slider-item"><label><span>θ₃ (Tier-3 fear threshold)</span><b id="v-theta3">0.70</b></label><input id="p-theta3" type="range" min="0.2" max="0.95" step="0.01" value="0.70"></div>
+    </div>
+
+    <div class="section-head">3. Live Adaptive Trust Vector &amp; Emotion State</div>
+    <div class="slider-grid">
+      <div class="slider-item"><label><span>Rapport (warmth / open Qs)</span><b id="v-rap">0.35</b></label><input id="tv-rapport" type="range" min="0" max="1" step="0.01" value="0.35"></div>
+      <div class="slider-item"><label><span>Emotional safety (non-judgement)</span><b id="v-saf">0.32</b></label><input id="tv-safety" type="range" min="0" max="1" step="0.01" value="0.32"></div>
+      <div class="slider-item"><label><span>Clinical confidence (plain words)</span><b id="v-cli">0.47</b></label><input id="tv-clinical" type="range" min="0" max="1" step="0.01" value="0.47"></div>
+      <div>
+        <label style="margin-bottom:2px">Emotion mode
+          <select id="in-emotion">
+            <option value="auto">auto (computed from vectors)</option>
+            <option value="guarded">guarded</option>
+            <option value="wry_deflecting">wry_deflecting (dry smirk)</option>
+            <option value="anxious">anxious (worry AU1+4)</option>
+            <option value="puzzled">puzzled (jargon confusion)</option>
+            <option value="ashamed">ashamed (gaze aversion)</option>
+            <option value="vulnerable">vulnerable (Tier-3 fear)</option>
+            <option value="relieved">relieved (warmth AU6+12)</option>
+            <option value="attentive">attentive</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="section-head">4. Simulate Real Conversation Events</div>
+    <div class="event-grid">
+      <button class="event-btn" id="ev-speak">🗣️ Speak opening line (lip-sync)</button>
+      <button class="event-btn" id="ev-empathy">💚 Doctor shows empathy (+trust)</button>
+      <button class="event-btn" id="ev-jargon">🩺 Doctor uses jargon ("dyspnoea?")</button>
+      <button class="event-btn" id="ev-bluff">🚬 Sensitive Q: bluff + Ekman flash</button>
+      <button class="event-btn" id="ev-tier3">💔 Unlock Tier-3 fear (father died at 58)</button>
+      <button class="event-btn" id="ev-sigh">😮‍💨 Audible sigh + chest heave</button>
+      <button class="event-btn" id="ev-listen">👂 Doctor speaking (listening nods)</button>
+      <button class="event-btn" id="ev-barge">✋ Barge-in / interrupt patient</button>
+    </div>
+  </section>
+
+  <!-- Column 3: Easy Copy-Paste SDK Snippets (JS + Web Component + Python Patient Engine) -->
+  <section>
+    <div class="section-head">Plug-and-Play JS SDK (3 Lines)</div>
+    <pre class="code-box" id="code-js"></pre>
+
+    <div class="section-head">HTML Web Component (1 Line)</div>
+    <pre class="code-box" id="code-html"></pre>
+
+    <div class="section-head">Future Patient Engine (`vip/engine.py`) Hook</div>
+    <pre class="code-box" id="code-py"></pre>
+  </section>
+</div>
+
+<script type="module">
+import { createPatientAvatar, PERSONA_PRESETS } from "/static/avatar-sdk.js";
+
+const $ = (id) => document.getElementById(id);
+let currentName = "Thomas Berger";
+let lastTurnFlags = {};
+
+const avatar = await createPatientAvatar($("studio-mount"), {
+  identity: { name: currentName, age: 58, gender: "male" },
+  persona: "downplayer",
+});
+
+const FACS_KEYS = [
+  ["au1_inner_brow_raise", "AU1 Inner brow"],
+  ["au4_brow_lowerer", "AU4 Brow knit"],
+  ["au6_cheek_raiser", "AU6 Cheek warm"],
+  ["au7_lid_tightener", "AU7 Lid squint"],
+  ["au12_lip_corner_puller", "AU12 Smile"],
+  ["au12_asymmetric_smirk", "Smirk (bluff)"],
+  ["au15_lip_corner_depressor", "AU15 Sadness"],
+  ["au23_lip_tightener", "AU23 Lip press"],
+];
+
+function readPersonaFromSliders() {
+  return {
+    id: "custom",
+    trust_start: +$("tv-rapport").value,
+    theta_by_tier: { 1: 0, 2: 0.45, 3: +$("p-theta3").value },
+    bluff: +$("p-bluff").value,
+    anxiety: +$("p-anxiety").value,
+    openness: +$("p-openness").value,
+    humour: +$("p-humour").value,
+    vocabulary: +$("p-vocabulary").value,
+  };
+}
+
+function readTrustVector() {
+  const rapport = +$("tv-rapport").value;
+  const emotional_safety = +$("tv-safety").value;
+  const clinical_confidence = +$("tv-clinical").value;
+  const composite = +(0.45 * rapport + 0.35 * emotional_safety + 0.20 * clinical_confidence).toFixed(2);
+  return { rapport, emotional_safety, clinical_confidence, composite };
+}
+
+function syncAll(extraTurn = {}) {
+  lastTurnFlags = extraTurn;
+  const age = +$("in-age").value;
+  const gender = $("in-gender").value;
+  const p = readPersonaFromSliders();
+  const tv = readTrustVector();
+  const emotion = $("in-emotion").value;
+
+  $("v-age").textContent = age;
+  $("v-bluff").textContent = p.bluff.toFixed(2);
+  $("v-anxiety").textContent = p.anxiety.toFixed(2);
+  $("v-openness").textContent = p.openness.toFixed(2);
+  $("v-humour").textContent = p.humour.toFixed(2);
+  $("v-vocabulary").textContent = p.vocabulary.toFixed(2);
+  $("v-theta3").textContent = p.theta_by_tier[3].toFixed(2);
+  $("v-rap").textContent = tv.rapport.toFixed(2);
+  $("v-saf").textContent = tv.emotional_safety.toFixed(2);
+  $("v-cli").textContent = tv.clinical_confidence.toFixed(2);
+
+  avatar.persona = { ...avatar.persona, ...p };
+  avatar.setIdentity({ name: currentName, age, gender });
+  avatar.update({
+    trust: tv.composite,
+    trust_vector: tv,
+    emotion,
+    ...extraTurn,
+  });
+
+  renderTelemetry();
+  renderCodeSnippets(age, gender, p, tv);
+}
+
+function renderTelemetry() {
+  const snap = avatar.getSnapshot();
+  const st = snap.state;
+  const m = snap.morph;
+  $("st-title").textContent = `${snap.identity.name} · ${snap.identity.age} · ${snap.identity.gender}`;
+  $("st-emotion").textContent = st.emotion;
+  const morphLabel = m.blend > 0.01
+    ? `${m.primary} ↔ ${m.secondary} (${Math.round(m.blend * 100)}%)`
+    : `${m.primary} (100%)`;
+  $("st-morph-info").textContent =
+    `Morph: ${morphLabel} · Blink ${Math.round(st.nonverbal.blink_rate_per_min)}/m · Breath ${Math.round(st.nonverbal.breath_rate_per_min)}/m · Eye contact ${Math.round(st.nonverbal.eye_contact * 100)}%`;
+
+  $("ub-t2").className = "ubadge" + (st.unlocks.tier_2 ? " open" : "");
+  $("ub-t2").textContent = `Tier 2 · ${st.unlocks.tier_2 ? "Unlocked" : "Locked"}`;
+  $("ub-t3").className = "ubadge" + (st.unlocks.tier_3 ? " open" : "");
+  $("ub-t3").textContent = `Tier 3 (≥${st.unlocks.theta_by_tier[3]}) · ${st.unlocks.tier_3 ? "Unlocked" : "Locked"}`;
+
+  $("facs-list").innerHTML = FACS_KEYS.map(([k, label]) => {
+    const val = Math.round((st.facs[k] || 0) * 100);
+    return `<div class="facs-bar"><span>${label}</span><div class="facs-track"><div class="facs-fill" style="width:${val}%"></div></div><b>${val}%</b></div>`;
+  }).join("");
+}
+
+function renderCodeSnippets(age, gender, p, tv) {
+  $("code-js").textContent =
+`import { createPatientAvatar } from "/static/avatar-sdk.js";
+
+const avatar = await createPatientAvatar("#mount", {
+  identity: { name: "${currentName}", age: ${age}, gender: "${gender}" },
+  persona: { bluff: ${p.bluff}, anxiety: ${p.anxiety}, openness: ${p.openness}, humour: ${p.humour}, vocabulary: ${p.vocabulary} },
+});
+avatar.connectAudioStream(remoteStream); // WebRTC / TTS lip-sync
+avatar.updateConversation({
+  trust: ${tv.composite},
+  trustVector: { rapport: ${tv.rapport}, emotionalSafety: ${tv.emotional_safety}, clinicalConfidence: ${tv.clinical_confidence} },
+});`;
+
+  $("code-html").textContent =
+`<script type="module" src="/static/avatar-sdk.js"><\/script>
+<patient-avatar name="${currentName}" age="${age}" gender="${gender}" trust="${tv.composite}"></patient-avatar>`;
+
+  $("code-py").textContent =
+`from vip import avatar
+
+spec = avatar.build_avatar_spec(
+    case_id="chest_pain",
+    identity_overrides={"name": "${currentName}", "age": ${age}, "gender": "${gender}"},
+    trait_overrides={"bluff": ${p.bluff}, "anxiety": ${p.anxiety}, "openness": ${p.openness}},
+    state={"trust": ${tv.composite}, "trust_vector": {
+        "rapport": ${tv.rapport}, "emotional_safety": ${tv.emotional_safety}, "clinical_confidence": ${tv.clinical_confidence}
+    }},
+    question=doctor_utterance,
+)`;
+}
+
+function loadPersonaPreset(pid) {
+  const p = PERSONA_PRESETS[pid] || PERSONA_PRESETS.downplayer;
+  $("p-bluff").value = p.bluff;
+  $("p-anxiety").value = p.anxiety;
+  $("p-openness").value = p.openness;
+  $("p-humour").value = p.humour;
+  $("p-vocabulary").value = p.vocabulary;
+  $("p-theta3").value = p.theta_by_tier[3];
+  $("tv-rapport").value = p.trust_start;
+  $("tv-safety").value = Math.max(0.1, +(p.trust_start - 0.05 * p.bluff).toFixed(2));
+  $("tv-clinical").value = Math.min(0.95, +(p.trust_start + 0.12).toFixed(2));
+  $("in-emotion").value = "auto";
+  document.querySelectorAll("#persona-presets .chip").forEach((c) => c.classList.toggle("active", c.dataset.p === pid));
+}
+
+document.querySelectorAll("#patient-presets .chip").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll("#patient-presets .chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    currentName = btn.dataset.name;
+    $("in-age").value = btn.dataset.age;
+    $("in-gender").value = btn.dataset.gender;
+    loadPersonaPreset(btn.dataset.persona);
+    syncAll();
+  };
+});
+
+document.querySelectorAll("#persona-presets .chip").forEach((btn) => {
+  btn.onclick = () => { loadPersonaPreset(btn.dataset.p); syncAll(); };
+});
+
+["in-age", "in-gender", "p-bluff", "p-anxiety", "p-openness", "p-humour", "p-vocabulary", "p-theta3",
+ "tv-rapport", "tv-safety", "tv-clinical", "in-emotion"].forEach((id) => {
+  $(id).oninput = () => syncAll();
+});
+
+function speakSample(line) {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(line);
+    u.lang = "en-US";
+    u.pitch = $("in-gender").value === "female" ? 1.12 : 0.88;
+    u.rate = 0.95 + (+$("p-anxiety").value) * 0.22;
+    avatar.notifySpeechSynthesis(u, line);
+    speechSynthesis.speak(u);
+  } else {
+    avatar.simulateSpeech(2600, line);
+  }
+}
+
+$("ev-speak").onclick = () => speakSample("Honestly, it's probably nothing. My wife made me book this appointment.");
+$("ev-empathy").onclick = () => {
+  $("tv-rapport").value = Math.min(1, +$("tv-rapport").value + 0.12);
+  $("tv-safety").value = Math.min(1, +$("tv-safety").value + 0.14);
+  $("in-emotion").value = "auto";
+  syncAll({ empathy: true, openQuestion: true });
+};
+$("ev-jargon").onclick = () => {
+  $("tv-clinical").value = Math.max(0, +$("tv-clinical").value - 0.16);
+  $("in-emotion").value = "auto";
+  syncAll({ jargon: true });
+  speakSample("Sorry, doctor... what does exertional dyspnoea mean?");
+};
+$("ev-bluff").onclick = () => {
+  $("in-emotion").value = "auto";
+  syncAll({ sensitive: true, bluffing: true, opener: "deflect", fact_ids: ["smoking"] });
+  speakSample("Smoking? Oh, just now and then, nothing crazy.");
+};
+$("ev-tier3").onclick = () => {
+  $("tv-rapport").value = Math.max(+$("tv-rapport").value, 0.78);
+  $("tv-safety").value = Math.max(+$("tv-safety").value, 0.76);
+  $("in-emotion").value = "auto";
+  syncAll({ sensitive: true, empathy: true, fact_ids: ["family_hx"], opener: "sigh" });
+  speakSample("My dad died of a heart attack at fifty-eight... the exact age I am now.");
+};
+$("ev-sigh").onclick = () => {
+  $("in-emotion").value = "auto";
+  syncAll({ opener: "sigh", sensitive: true });
+};
+$("ev-listen").onclick = () => {
+  avatar.setPhase("listening");
+  renderTelemetry();
+};
+$("ev-barge").onclick = () => {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  avatar.setPhase("interrupted");
+  renderTelemetry();
+};
+
+syncAll();
+</script>
+</body>
+</html>

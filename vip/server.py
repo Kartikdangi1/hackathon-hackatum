@@ -81,7 +81,7 @@ class Live(BaseModel):
     # Defaults tuned after the first real test (2026-11-28): semantic VAD on "auto" waited seconds
     # before answering, and noise/echo triggered replies nobody asked for.
     vad: str = "server_vad"     # server_vad (silence, predictable) | semantic_vad
-    silence_ms: int = 550       # server_vad: silence that ends your turn
+    silence_ms: int = 350       # server_vad (transcript gate catches unfinished turns): silence that ends your turn
     auto_respond: bool = False  # False: the browser decides when to reply (drops noise/fillers, waits
                                 # on unfinished sentences); True: the server replies to every turn
     threshold: float = 0.6      # server_vad: 0..1, higher ignores more background noise and echo

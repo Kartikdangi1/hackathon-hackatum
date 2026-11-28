@@ -7,12 +7,42 @@
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header>
-  <h1>VIP <span>Virtual Interview Patient · v0</span></h1>
-  <p id="banner" class="banner" hidden>Offline mode: replies are stubs.</p>
+<header class="topbar">
+  <div>
+    <h1>VIP <span>Virtual Interview Patient · v0</span></h1>
+    <p id="banner" class="banner" hidden>Offline mode: replies are stubs.</p>
+  </div>
+  <a class="studio-link" href="/avatar-studio" target="_blank" rel="noopener">Avatar Generator SDK ↗</a>
 </header>
 <main>
   <section class="controls">
+    <div class="avatar-card" id="avatar-card">
+      <div id="avatar-mount" class="avatar-mount"></div>
+      <div class="avatar-meta">
+        <div class="avatar-title-row">
+          <strong id="avatar-name">Thomas Berger, 58</strong>
+          <span id="avatar-emotion" class="emotion-pill">guarded</span>
+        </div>
+        <div id="avatar-sub" class="avatar-sub">Bus driver · <span id="avatar-phase">idle</span></div>
+        <div class="trust-hud">
+          <div class="trust-row">
+            <span>Adaptive trust</span>
+            <span id="trust-num">0.35</span>
+          </div>
+          <div class="trust-track" title="Vertical ticks mark persona Tier-2 and Tier-3 disclosure thresholds">
+            <div id="trust-fill" class="trust-fill" style="width:35%"></div>
+            <span id="theta2-tick" class="theta-tick" style="left:48%" title="Tier 2 threshold"></span>
+            <span id="theta3-tick" class="theta-tick tier3" style="left:70%" title="Tier 3 threshold"></span>
+          </div>
+          <div class="vector-mini">
+            <span>Rapport <b id="tv-rap">0.35</b></span>
+            <span>Safety <b id="tv-saf">0.32</b></span>
+            <span>Clarity <b id="tv-cli">0.47</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <label>Patient <select id="patient"></select></label>
     <label>Doctor (auto mode) <select id="doctor"></select></label>
     <label>Your name (doctor) <input id="doctor_name" value="student" autocomplete="off"></label>
@@ -37,7 +67,7 @@
         <option value="semantic_vad">semantic (waits for complete thoughts, slower)</option>
       </select>
     </label>
-    <label>Silence ms <input id="silence" type="number" value="550" min="200" max="2000" step="50"></label>
+    <label>Silence ms <input id="silence" type="number" value="350" min="200" max="2000" step="50"></label>
     <label>Noise threshold <small>(higher = ignores more noise/echo)</small>
       <input id="threshold" type="number" value="0.6" min="0.3" max="0.95" step="0.05"></label>
     <label>Noise filter (before the model)
@@ -87,6 +117,6 @@
 </main>
 <div id="toast" hidden></div>
 <audio id="remote" autoplay></audio>
-<script src="/static/app.js"></script>
+<script type="module" src="/static/app.js"></script>
 </body>
 </html>

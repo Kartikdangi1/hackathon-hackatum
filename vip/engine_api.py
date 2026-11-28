@@ -14,7 +14,7 @@ import time
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from vip import delivery, engine, llm, prompts, validate
+from vip import avatar, delivery, engine, llm, prompts, validate
 
 router = APIRouter()
 
@@ -50,6 +50,16 @@ def engine_turn(r: EngineTurn) -> dict:
     out = engine.turn(case, r.patient, r.state, r.question, r.interrupted)
     out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice,
                         case["vocabulary"]["does_not_understand"])
+    bluffing = any(a["variant"] == "minimised" for a in out["allowed"])
+    out["avatar"] = avatar.build_avatar_spec(
+        r.case, r.patient,
+        state={"trust": out["state"]["trust"], "trust_vector": r.state.get("trust_vector"),
+               "phase": "speaking", "turn": out["state"]["turn"]},
+        question=r.question,
+        opener=out["plan"]["opener"],
+        fact_ids=[a["id"] for a in out["allowed"]],
+        bluffing=bluffing,
+    )["state"]
     return out
 
 
@@ -110,6 +120,14 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     for f in said_now:                      # write-once: "true" never goes back to "minimised"
         if st["said"].get(f) != "true":
             st["said"][f] = allowed_ids[f]
+    av = avatar.build_avatar_spec(
+        t.case, t.patient,
+        state={"trust": st["trust"], "trust_vector": t.state.get("trust_vector"),
+               "phase": "speaking", "turn": st["turn"]},
+        question=question,
+        fact_ids=said_now,
+        bluffing=any(allowed_ids.get(f) == "minimised" for f in said_now),
+    )["state"]
     return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
             "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
-            "trust": st["trust"], "ms": round((time.perf_counter() - t0) * 1000)}
+            "trust": st["trust"], "avatar": av, "ms": round((time.perf_counter() - t0) * 1000)}
