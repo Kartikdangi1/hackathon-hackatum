@@ -9,12 +9,13 @@ engine can evolve without touching the main app file.
 
 from __future__ import annotations
 
+import re
 import time
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from vip import avatar, delivery, engine, llm, prompts, validate
+from vip import avatar, delivery, engine, inner_life, llm, prompts, validate
 
 router = APIRouter()
 
@@ -92,6 +93,10 @@ class TextTurn(BaseModel):
     state: dict = {}
 
 
+def _norm(text: str) -> str:
+    return " ".join(re.findall(r"[a-z']+", (text or "").lower()))
+
+
 def _messages(history: list[dict]) -> list[dict]:
     return [{"role": "assistant" if h["role"] == "patient" else "user", "content": h["text"]} for h in history]
 
@@ -109,19 +114,36 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0}
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
     g = engine.turn(case, t.patient, t.state, question)
-    system = engine.instructions(case, persona) + "\n\n" + g["note"] + "\n\n" + prompts.TEXT_TURN_FORMAT
+    # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
+    plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
+                 case["vocabulary"]["does_not_understand"])
+    system = (engine.instructions(case, persona) + inner_life.block(t.case, t.patient) + "\n\n"
+              + g["note"] + "\n\n" + plan["directive"] + "\n\n" + prompts.TEXT_TURN_FORMAT)
     t0 = time.perf_counter()
+    earlier = {_norm(h["text"]) for h in t.history if h["role"] == "patient"}
+
+    def issues(o: dict) -> list[str]:
+        """Validator + two failure modes the stress test found: empty replies and word-for-word repeats."""
+        sp = (o.get("speech") or "").strip()
+        probs = validate.validate(sp, case, g["allowed"], g["state"]["said"])
+        if not sp:
+            probs.append("empty reply")
+        elif _norm(sp) in earlier:
+            probs.append(f'repeats an earlier line word for word ("{sp}"); say it differently')
+        return probs
+
     out = await llm.chat_json(system, _messages(t.history))
-    problems = validate.validate(out.get("speech", ""), case, g["allowed"], g["state"]["said"])
+    problems = issues(out)
     if problems and not llm.text_fake():
         retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
         out = await llm.chat_json(retry, _messages(t.history))
-        problems = validate.validate(out.get("speech", ""), case, g["allowed"], g["state"]["said"])
+        problems = issues(out)
         if problems:
-            out = {"speech": validate.fallback(g["allowed"]), "fact_ids": [a["id"] for a in g["allowed"]]}
+            out = {"speech": validate.fallback(g["allowed"], earlier), "fact_ids": [a["id"] for a in g["allowed"]]}
     allowed_ids = {a["id"]: a["variant"] for a in g["allowed"]}
     said_now = [f for f in out.get("fact_ids", []) if f in allowed_ids]
     st = g["state"]
+    st["voice"] = plan["state"]                      # delivery state (openers so far) rides along
     for f in said_now:                      # write-once: "true" never goes back to "minimised"
         if st["said"].get(f) != "true":
             st["said"][f] = allowed_ids[f]

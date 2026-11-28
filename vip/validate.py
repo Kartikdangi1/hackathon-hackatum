@@ -29,6 +29,15 @@ def case_text(case: dict) -> str:
                     + v.get("understands", []) + [case.get("opening_line", "")]).lower()
 
 
+def _inner_life_text(case_id: str) -> str:
+    try:
+        from vip import inner_life
+        life = inner_life._data().get(case_id, {})
+        return " ".join(i["text"] for k, _ in inner_life.SECTIONS for i in life.get(k, [])).lower()
+    except Exception:  # noqa: BLE001 - optional context
+        return ""
+
+
 def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = None) -> list[str]:
     facts = {f["id"]: f for f in case["facts"]}
     ok_nums = numbers(str(case["identity"].get("age", "")))
@@ -42,9 +51,13 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
     problems = [f"number not allowed: {n}" for n in sorted(numbers(reply) - ok_nums - IGNORE_NUMS)]
     known = case_text(case)
-    for m in {m.group(0).lower() for m in MEDICAL.finditer(reply)}:
-        if m not in known:
-            problems.append(f"medical term not in the case: {m}")
+    known += " " + _inner_life_text(case.get("id", ""))       # his feelings (e.g. tired) are part of the case
+    for mm in MEDICAL.finditer(reply):
+        m = mm.group(0).lower()
+        before = reply.lower()[max(0, mm.start() - 25):mm.start()]
+        if m in known or re.search(r"\b(no|not|never|nothing|n't|without|any)\b[\w\s,']*$", before):
+            continue                                            # a plausible negative ("no dizziness") is allowed
+        problems.append(f"medical term not in the case: {m}")
     sentences = re.findall(r"[^.!?]+[.!?]*", reply.lower())
     for j in case["vocabulary"]["does_not_understand"]:
         word = rf"\b{re.escape(j.lower())}\b"
@@ -53,9 +66,17 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     return problems
 
 
-def fallback(allowed: list[dict]) -> str:
-    """Pre-written phrasing when the LLM keeps failing: the downplayed line, or a safe non-answer."""
+AGAIN = ["Like I said, it's nothing much.", "I told you, it's not a big deal.", "Same as I said, really.",
+         "Hm. Not much more to it.", "Honestly? Nothing new there."]
+
+
+def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
+    """Pre-written phrasing when the LLM keeps failing: the downplayed line, or a safe non-answer.
+    Never the same canned line twice (the stress test caught the fallback repeating itself)."""
+    already = already or set()
+    norm = lambda x: " ".join(re.findall(r"[a-z']+", x.lower()))  # noqa: E731
     for a in allowed:
-        if a["variant"] == "minimised":
+        if a["variant"] == "minimised" and norm(a["text"]) not in already:
             return a["text"]
-    return "Hm. I'm not sure, really."
+    fresh = [x for x in AGAIN + ["Hm. I'm not sure, really."] if norm(x) not in already]
+    return fresh[len(already) % len(fresh)] if fresh else "Hm."

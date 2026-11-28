@@ -352,7 +352,7 @@ async function startLive() {
     // A conversation item, not response.create instructions: those would replace the session prompt.
     liveDirective = `vd${++planN}`;
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
+      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
     setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
@@ -654,6 +654,12 @@ function stopAll() {
 }
 
 // ---------- visit memory + trust meter (vip/memory.py, docs/04-plan/patient-realism-roadmap.md §2) ----------
+// Stress test: the realtime model reused its downplayed line word for word; show it what it already said.
+function recentLines() {
+  const said = state.history.filter((h) => h.role === "patient").slice(-3).map((h) => `"${h.text}"`);
+  return said.length ? `You already said (never reuse these word for word): ${said.join(" / ")}` : "";
+}
+
 function trustMeter() {
   const v = state.voice || {}, s = v.trustStart, n = v.trust ?? s;
   if (s == null) { $("trust").textContent = "–"; return; }

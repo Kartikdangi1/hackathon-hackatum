@@ -36,7 +36,9 @@ OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|c
                     r"describe|talk me through|in your own words)\b", re.I)
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault|"
-                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|idiot|shut up", re.I)
+                       r"better start talking|straight answer|just answer|stop (?:dodging|wasting)|what an? (?:brilliant|great) excuse|"
+                       r"ridiculous|careless|pathetic|what were you thinking|come on[,.!]|seriously\?|"
+                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up", re.I)
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
                       r"\b(health|medical|heart) concerns?\b|\bno worries\b", re.I)
@@ -220,9 +222,11 @@ def trust_delta(question: str, interrupted: bool, jargon) -> tuple[float, list[s
         d -= 0.05; why.append("jargon")
     if JUDGEMENT.search(q):
         d -= 0.08; why.append("judgement")
+    if DEMAND.search(q) or re.search(r"\b(are you|you're) (an? )?(ai|bot|robot|computer)\b|what (are you|you're) hiding", q, re.I):
+        d -= 0.04; why.append("pressure")       # being grilled or tested costs trust (stress test round 4)
     if interrupted:
         d -= 0.04; why.append("interrupted")
-    if q.count("?") > 1:
+    if q.count("?") > 2:            # two questions in a breath is normal speech; three is a grilling
         d -= 0.03; why.append("rapid-fire")
     return d, why
 
@@ -259,8 +263,10 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     asks = SYMPATHY.sub(" ", question)                      # what he asks, without his sympathy
     tagged = tag(asks, case)
     followed = followups(asks, case, st, tagged)
+    # A good doctor bundles questions ("smoke or drink? and your family?"): allow one fact per ask, max 4.
+    cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(re.findall(r"\b(?:and|also) what about\b", asks, re.I))))
     touched = ([(fid, 1.0) for fid in followed] +
-               [t for t in tagged if t[0] not in followed])[:MAX_FACTS_PER_TURN]
+               [t for t in tagged if t[0] not in followed])[:cap]
     # Two warm questions in a breath are not an interrogation; three, or two cold ones, are.
     warm_now = bool(WARM.search(question))
     judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or question.count("?") > 2))
@@ -273,7 +279,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     if clean and st.warm and WORRY.search(asks):  # case author: a direct, kind worry question also opens these
         extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks")]
         if any(facts[fid]["tier"] == 3 for fid, _ in touched):
-            touched = (touched + [t for t in extra if t[0] not in dict(touched)])[:MAX_FACTS_PER_TURN]
+            touched = (touched + [t for t in extra if t[0] not in dict(touched)])[:cap]
     allowed, withheld = [], []
     for fid, _ in touched:
         g = gate(facts[fid], st, v, followup=fid in followed and new, clean=clean)
@@ -306,7 +312,8 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
     if allowed:
         for a in allowed:
             if a["variant"] == "minimised":
-                how = f'say only the downplayed version, adding nothing and denying nothing: "{a["text"]}"'
+                how = (f'say only the downplayed version, in fresh words each time (never word-for-word '
+                       f'what you said before), adding nothing and denying nothing: "{a["text"]}"')
             elif facts[a["id"]]["tier"] >= 2:
                 how = ("the student has earned this. Say it in THIS reply, in your own words; do not fall back "
                        f"to the cover line: {a['text']}")
@@ -330,6 +337,8 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
     parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
                  "differently or give a little more of the cover line, like a real person warming up.")
+    parts.append("Keep it short and spoken, like real patients: most replies under 12 words, many just a few; "
+                 "the odd 'uh' or 'um' where you'd hesitate. Several questions at once: answer briefly, not a list.")
     return "\n".join(parts)
 
 
