@@ -4,6 +4,7 @@ Newest first. Add a row for every decision; never delete one (mark it superseded
 
 | Date | Decision | Why | Status |
 | --- | --- | --- | --- |
+| 2026-11-28 | Build the patient engine on the resume pipeline's pattern (source-of-truth ledger, have/bridge/gap gate, deterministic verifier, pre-approved phrasings) plus new turn state (unlocked set, write-once said ledger, trust/bluff/openness); port the pattern, not the code | Same problem: adaptive text that can stretch but never invent | Proposed |
 | 2026-11-28 | Live voice: the browser decides when the patient replies, from the transcript (noise dropped, unfinished held, graceful barge-in); server VAD only segments | Two real tests: server-driven replies answered noise and every pause | Active |
 | 2026-11-28 | Develop on `gpt-realtime-mini`, switch to `gpt-realtime` for the final demo; cap reply tokens; live voice auto-stops after 10 min | Only $20 of credit until the Avelios key arrives; live audio is the main cost | Active |
 | 2026-11-28 | Until the OpenAI key arrives: text turns via any OpenAI-compatible provider (`VIP_TEXT_PROVIDER`), voice via browser speech recognition + synthesis | Keeps the demo usable with free/open-source models; OpenAI path unchanged once the key comes | Active |
