@@ -67,6 +67,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 07 Submission
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
+- [pitch-3min.md](07-submission/pitch-3min.md): 3-minute pitch order, script, hooks
 
 ## 08 Setup
 - [openai-budget.md](08-setup/openai-budget.md): keep OpenAI costs down on the $20 credit: platform settings and code guards
