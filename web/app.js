@@ -260,8 +260,17 @@ async function startLive() {
   const sess = await (await api("/api/realtime/session", {
     patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
     threshold: +$("threshold").value, noise: $("mic").value,
-    visit: $("visit").value, doctor: $("doctor_name").value,
+    visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
   })).json();
+  // Disclosure gate (vip/engine.py): its state is echoed back each turn; memory facts start as said.
+  let gateState = { said: sess.said || {}, ...(sess.trust_start != null ? { trust: sess.trust_start } : {}) };
+  let cutIn = false, pttHeard = () => {};
+  // No gate answer is safe: the session prompt holds only cover lines.
+  const GATE_DOWN = "No new facts for this reply. If the question touches a PRIVATE TOPIC, use its cover line and deny nothing.";
+  const gateFor = (question, interrupted) => Promise.race([
+    api("/api/engine/turn", { patient, question, interrupted, state: gateState }).then((r) => r.json()),
+    new Promise((r) => setTimeout(() => r(null), 600)),
+  ]).catch(() => null);
   // Echo = most of the transcript's words come from the transcriber's hint text (it can start mid-hint).
   const hintWords = new Set((sess.transcribe_prompt || "").toLowerCase().match(/[a-z]+/g) || []);
   const echoesPrompt = (t = "") => { const w = t.toLowerCase().match(/[a-z]+/g) || [];
@@ -320,8 +329,10 @@ async function startLive() {
     if (state.voice.trustStart == null) state.voice.trustStart = pv.traits?.trust_start ?? null;
     return pv.variants[key];
   };
-  const respond = (plan) => {
+  const respond = (plan, gate) => {
     clearTimeout(hold); hold = null; pending = "";
+    if (gate?.state) gateState = gate.state;
+    if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
     if (plan) {
       const before = state.voice.trust ?? state.voice.trustStart;
       voiceState = { ...plan.state, trust_vector: plan.avatar?.trust_vector };
@@ -333,25 +344,27 @@ async function startLive() {
         state.avatar?.applyServerSpec(plan.avatar);
         renderAvatarHud(plan.avatar);
       }
-      liveDirective = `vd${++planN}`;
-      send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-        content: [{ type: "input_text", text: plan.directive }] } });
       state.plans.push({
         opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust,
         sensitive: plan.sensitive, emotion: plan.avatar?.emotion,
       });
     }
+    // A conversation item, not response.create instructions: those would replace the session prompt.
+    liveDirective = `vd${++planN}`;
+    send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
+      content: [{ type: "input_text", text: [plan?.directive, gate?.note || GATE_DOWN].filter(Boolean).join("\n\n") }] } });
     setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
   };
   const respondAfterGap = async (question) => {
-    const plan = await planFor(question);
+    const interrupted = cutIn; cutIn = false;
+    const [plan, gate] = await Promise.all([planFor(question), gateFor(question, interrupted)]);
     target = plan?.gap_ms ?? sampleGap();
     const realEnd = speechStopped - (+$("silence").value || 550);
     const extra = Math.max(0, target - (performance.now() - realEnd) - modelMs);
     setAvatarPhase("thinking");
-    setTimeout(() => respond(plan), extra);
+    setTimeout(() => respond(plan, gate), extra);
   };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
@@ -368,7 +381,12 @@ async function startLive() {
         break;
       case "conversation.item.input_audio_transcription.completed": {
         transcribed = performance.now();
-        if (ptt) { if (!echoesPrompt(ev.transcript) && turnKind(ev.transcript) !== "noise") say("doctor", ev.transcript.trim(), "you"); break; }
+        if (ptt) {
+          const real = !echoesPrompt(ev.transcript) && turnKind(ev.transcript) !== "noise";
+          if (real) say("doctor", ev.transcript.trim(), "you");
+          pttHeard(real ? ev.transcript.trim() : "");
+          break;
+        }
         const kind = echoesPrompt(ev.transcript) ? "noise" : turnKind(ev.transcript);
         if (kind === "noise") {
           send({ type: "conversation.item.delete", item_id: ev.item_id });
@@ -381,6 +399,7 @@ async function startLive() {
           send({ type: "response.cancel" });
           send({ type: "output_audio_buffer.clear" });
           state.voice.interruptions++;
+          cutIn = true;
           setAvatarPhase("interrupted");
         }
         audio.volume = 1;
@@ -427,7 +446,8 @@ async function startLive() {
         break;
       case "response.done":
         if (ev.response?.usage) tokens(ev.response.usage);
-        if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
+        // A cancelled reply must not delete the note of the reply that replaces it.
+        if (liveDirective && ev.response?.status !== "cancelled") { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
         break;
       case "error":
         if (!/cancel|not.?active|no active/i.test(ev.error?.message || "")) status(`Error: ${ev.error?.message || "unknown"}`);
@@ -471,14 +491,17 @@ async function startLive() {
       setTimeout(() => {
         track.enabled = false;
         if (held < 300) { send({ type: "input_audio_buffer.clear" }); setAvatarPhase("idle"); status("Too short. Hold Space while you speak."); return; }
+        // The gate needs the words, so push-to-talk now waits for the transcript (up to 2.5 s).
+        const heard = new Promise((res) => { pttHeard = res; setTimeout(() => res(""), 2500); });
         send({ type: "input_audio_buffer.commit" });
         userEnd = speechStopped = transcribed = releasedAt;
         setAvatarPhase("thinking");
         status("Patient thinking…");
-        planFor("").then((plan) => {
+        heard.then(async (q) => {
+          const [plan, gate] = await Promise.all([planFor(q), q ? gateFor(q, false) : null]);
           target = plan?.gap_ms ?? sampleGap();
           const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
-          setTimeout(() => respond(plan), extra);
+          setTimeout(() => respond(plan, gate), extra);
         });
       }, 200);
     };
@@ -514,7 +537,7 @@ async function startBrowserLive() {
     rec.start();
   });
   if (!state.history.length) {
-    const o = await (await api("/api/patient_turn", { patient, history: [], state: state.trustState })).json();
+    const o = await (await patientTurn({ patient, history: [], state: state.trustState })).json();
     if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
     await browserSpeak(o.speech, patient, null, "patients");
@@ -528,7 +551,7 @@ async function startBrowserLive() {
     say("doctor", heard, "you");
     setAvatarPhase("thinking");
     status("Patient thinking…");
-    const p = await (await api("/api/patient_turn", { patient, history: state.history, state: state.trustState })).json();
+    const p = await (await patientTurn({ patient, history: state.history, state: state.trustState })).json();
     if (state.stop) break;
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
@@ -568,7 +591,7 @@ async function runAuto() {
     setAvatarPhase("thinking");
     status("Patient thinking…");
     const t0 = performance.now();
-    const p = await (await api("/api/patient_turn", { patient, doctor, history: state.history, state: state.trustState })).json();
+    const p = await (await patientTurn({ patient, doctor, history: state.history, state: state.trustState })).json();
     latency(Math.round(performance.now() - t0), "text turn");
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
@@ -582,6 +605,15 @@ async function runAuto() {
 }
 
 // ---------- text fallback ----------
+// Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
+// vip/engine_api.py); the engine's state is kept here and echoed back each turn.
+async function patientTurn(body) {
+  const r = await api("/api/engine/patient_turn", { ...body, state: state.gateText || {} });
+  const j = await r.clone().json();
+  if (j.state) state.gateText = j.state;
+  return r;
+}
+
 async function sendText(e) {
   e.preventDefault();
   const q = $("textin").value.trim();
@@ -589,14 +621,14 @@ async function sendText(e) {
   $("textin").value = "";
   const { patient } = sel();
   if (!state.history.length) {
-    const o = await (await api("/api/patient_turn", { patient, history: [], state: state.trustState })).json();
+    const o = await (await patientTurn({ patient, history: [], state: state.trustState })).json();
     if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
   }
   say("doctor", q, "typed");
   setAvatarPhase("thinking");
   const t0 = performance.now();
-  const p = await (await api("/api/patient_turn", { patient, history: state.history, state: state.trustState })).json();
+  const p = await (await patientTurn({ patient, history: state.history, state: state.trustState })).json();
   latency(Math.round(performance.now() - t0), "text turn");
   applyTextAvatarTurn(p);
   say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
