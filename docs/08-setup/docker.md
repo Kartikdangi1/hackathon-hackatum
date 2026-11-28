@@ -64,3 +64,12 @@ see [no-openai-key.md](no-openai-key.md)) and optional `VIP_REALTIME_MODEL`,
   'Stop'` (native calls run with `Continue` and are judged by exit code); the health check disables
   the WinHTTP proxy, whose auto-detection stalled the first request in a fresh process for more than 2 s;
   script files are ASCII-only because 5.1 reads BOM-less UTF-8 as ANSI.
+
+## GitHub Pages (static client)
+
+`.github/workflows/pages.yml` deploys `web/` to GitHub Pages on every push to `main`
+(`scripts/build_pages.py` rewrites `/static/` to `/<repo>/static/`). Pages only serves the client;
+the API (and the OpenAI key) stay on a backend you host. Point the page at it with the repo variable
+`VIP_API_URL` (Settings, Variables), or once in the browser with `?api=https://host`. The backend
+allows the Pages origin through CORS (`VIP_CORS_ORIGINS`, default `https://kartikdangi1.github.io`).
+One-time: Settings, Pages, Source = GitHub Actions.

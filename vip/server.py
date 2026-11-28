@@ -13,11 +13,13 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import json
+import os
 import time
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -39,6 +41,10 @@ async def _lifespan(_app: FastAPI):
 
 app = FastAPI(title="VIP – Virtual Interview Patient", lifespan=_lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+# The static client on GitHub Pages calls this API cross-origin. VIP_CORS_ORIGINS = comma list.
+app.add_middleware(CORSMiddleware, allow_methods=["*"], allow_headers=["*"],
+                   allow_origins=[o.strip() for o in os.environ.get(
+                       "VIP_CORS_ORIGINS", "https://kartikdangi1.github.io").split(",") if o.strip()])
 
 _IMMUTABLE_EXTS = (".glb", ".wasm", ".webp", ".png", ".jpg", ".woff2")
 

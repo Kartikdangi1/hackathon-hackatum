@@ -185,7 +185,7 @@ function caseOf(patientId) {  // each patient persona belongs to one case (confi
 
 async function api(path, body) {
   if (body && body.patient && !body.case) body = { ...body, case: caseOf(body.patient) };
-  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const r = await fetch((window.VIP_API || "") + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   if (!r.ok) throw new Error(`${path}: ${r.status} ${await r.text()}`);
   return r;
 }
@@ -841,8 +841,22 @@ async function save() {
   status(`Saved logs/${r.saved}`);
 }
 
+// Hosted on GitHub Pages the page has no server of its own: ask for the backend URL once.
+function backendPrompt(err) {
+  const b = $("banner");
+  b.hidden = false;
+  b.innerHTML = "";
+  b.append(`Backend not reachable (${window.VIP_API || "same origin"}: ${err.message}). Backend URL: `);
+  const inp = Object.assign(document.createElement("input"), { size: 36, placeholder: "https://your-vip-backend.example.com", value: window.VIP_API || "" });
+  const go = Object.assign(document.createElement("button"), { textContent: "Connect" });
+  go.onclick = () => { try { localStorage.setItem("vip_api", inp.value.trim().replace(/\/$/, "")); } catch {} location.reload(); };
+  b.append(inp, go);
+}
+
 async function init() {
-  const cfg = await (await api("/api/config")).json();
+  let cfg;
+  try { cfg = await (await api("/api/config")).json(); }
+  catch (err) { backendPrompt(err); return; }
   state.cfg = cfg;
   const note = cfg.fake
     ? "Offline mode: no model key, replies are stubs. Add a key with ./container.bash -r (or .\\container.ps1 -r)."
