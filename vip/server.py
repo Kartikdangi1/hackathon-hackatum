@@ -167,16 +167,20 @@ async def realtime_session(lv: Live) -> dict:
 
 
 @app.post("/api/patient/memory")
-def patient_memory(a: Ask) -> dict:
-    """The Realtime tool call: which facts may the patient say now? Pure code, no model call."""
+async def patient_memory(a: Ask) -> dict:
+    """The Realtime tool call: which facts may the patient say, and in what mood? One small tone call at most."""
     mem = MEMORY.get(a.session_id)
     if mem is None:
         raise HTTPException(404, "unknown session")
-    before = memory.band(mem.rapport)
-    output = mem.tool_output(a.question)
-    res = {"output": output, "band": memory.band(mem.rapport), "facts": sorted(mem.disclosed)}
-    if res["band"] != before:   # rapport moved: new delivery instructions for the voice
-        res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, res["band"])
+    before = (memory.band(mem.rapport), mem.mood_name)
+    tone = await mem.tone_for(a.question)
+    output = mem.tool_output(a.question, tone=tone)
+    now = ("left" if mem.left else mem.mood_name)
+    res = {"output": output, "band": memory.band(mem.rapport), "mood": now, "rapport": mem.rapport, "tone": tone,
+           "facts": sorted(mem.disclosed), "left": mem.left, "reason": mem.leave_reason}
+    if not mem.left and (memory.band(mem.rapport), mem.mood_name) != before:
+        # mood or rapport moved: push new behaviour and delivery into the live session
+        res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, res["band"], mem.mood_name)
         res["speed"] = mem.spec["voice"]["speed"]
     return res
 

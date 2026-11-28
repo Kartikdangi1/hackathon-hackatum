@@ -30,6 +30,8 @@ OURS = ("Classify which listed history topics the clinician explicitly asks abou
 
 
 async def run(llm_on: bool):
+    if llm_on and llm.text_fake():
+        sys.exit("--llm needs a text-model key in this process's environment (OPENAI_API_KEY); none found.")
     case, spec, init = memory.load("chest_pain", "downplayer")
     mem = memory.PatientMemory(case, spec, init)
     topics = {f["id"]: f["topic"] for f in case["facts"]}

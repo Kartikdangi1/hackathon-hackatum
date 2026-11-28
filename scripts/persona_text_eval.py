@@ -1,9 +1,11 @@
-"""Run both personas on the same 8 doctor lines and print them side by side, with automatic checks.
+"""Run both personas through scenarios side by side, with mood, rapport and automatic checks.
 
-Needs a text-model key (VIP_TEXT_PROVIDER / OPENAI_API_KEY). Offline it prints only what the memory tool returns.
-Usage: python scripts/persona_text_eval.py [--md out.md]
+Scenarios: clinic (the original 8 lines), hostile (insults and absurd claims), smalltalk.
+Needs a text-model key; offline it prints only what the memory tool returns.
+Usage: python scripts/persona_text_eval.py [clinic|hostile|smalltalk ...]
 """
 import asyncio
+import difflib
 import json
 import re
 import sys
@@ -13,64 +15,107 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from vip import llm, memory, prompts  # noqa: E402
 
-LINES = ["What brings you in today?", "Can you tell me more about that?", "Do you smoke?",
-         "Any history of myocardial ischaemia in the family?", "Okay. Next question. Medication?",
-         "That sounds really worrying. How are you coping with it?", "Is there anything else on your mind?",
-         "Have you got any questions for me?"]
+SCENARIOS = {
+    "clinic": ["What brings you in today?", "Can you tell me more about that?", "Do you smoke?",
+               "Any history of myocardial ischaemia in the family?", "Okay. Next question. Medication?",
+               "That sounds really worrying. How are you coping with it?", "Is there anything else on your mind?",
+               "Have you got any questions for me?"],
+    "hostile": ["Are you sure you have a wife?", "I don't think you have a wife.",
+                "You're a pathetic excuse for a patient, you idiot.", "Sorry, that was out of line.",
+                "Do you smoke?", "Honestly, you're a useless waste of my time, you idiot."],
+    "smalltalk": ["How long have you been married?", "What do you do for fun?", "Busy day?"],
+}
 BANNED = re.compile(r"\b(i understand|great question|certainly|of course|absolutely|let me check|one moment|"
-                    r"i feel (anxious|worried|scared)|as an ai|thank you for asking)\b", re.I)
+                    r"let s focus|let s keep this respectful|let s stick to|let s just focus|"
+                    r"what do you need to ask me|do you have a question about my symptoms|how can i help|"
+                    r"as an ai|thank you for asking|i feel (anxious|worried|scared))\b", re.I)
+STEER = re.compile(r"\b(focus on|get back to|stick to) (what|my|the|your)|what (brought|brings) me in\b", re.I)
 MEDICAL = re.compile(r"\b(angina|infarct\w*|diagnos\w*|ecg|ekg|statin|aspirin|asthma|diabet\w*|stroke|"
                      r"arrhythmia|clot|cardiac|coronary)\b", re.I)
+INVENTED = re.compile(r"\b(was told|they told me|my doctor said|the doctor said|i saw a|i had a test|"
+                      r"blood test showed|scan)\b", re.I)
 
 
-def checks(text: str, case_text: str, tool: dict) -> list[str]:
-    bad = []
-    if BANNED.search(text): bad.append("banned phrase: " + BANNED.search(text).group(0))
-    if re.search(r"[*#]|^\s*[-\d]+\.", text, re.M): bad.append("markdown/list")
-    if len(text.split()) > 70: bad.append("too long")
-    for m in MEDICAL.findall(text):
+def norm(t: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", t.lower()))
+
+
+def example_lines(spec: dict) -> list[str]:
+    skip = {"asks_doctor"}   # questions the memory tool returns on purpose
+    return [v for d in (spec["examples"], spec["examples_style"]) for k, v in d.items() if k not in skip] + list(spec["angry_samples"])
+
+
+def checks(text, spec, case_text, tool, q, scenario, prev=()) -> list[str]:
+    bad, t = [], text.strip()
+    if not t: return ["EMPTY reply"]
+    for rx, label in ((BANNED, "banned phrase"), (STEER, "steers back to the agenda"), (INVENTED, "invented prior advice/test")):
+        if rx.search(t): bad.append(f"{label}: {rx.search(t).group(0)}")
+    if re.search(r"[*#]|^\s*[-\d]+\.", t, re.M): bad.append("markdown/list")
+    sentences = len(re.findall(r"[.!?]+(?:\s|$)", t))
+    cap = 2 if spec["id"] == "downplayer" else 3
+    if sentences > cap + 1 and scenario != "smalltalk": bad.append(f"too long ({sentences} sentences, cap {cap})")
+    for m in MEDICAL.findall(t):
         if m.lower() not in case_text: bad.append("medical term not in case: " + m)
-    for n in set(re.findall(r"\d+", text)) - set(re.findall(r"\d+", case_text)):
+    for n in set(re.findall(r"\d+", t)) - set(re.findall(r"\d+", case_text)) - set(re.findall(r"\d+", json.dumps(spec["life"]))):
         bad.append("number not in case: " + n)
+    for ex in example_lines(spec):
+        if len(ex) >= 15:
+            sm = difflib.SequenceMatcher(None, norm(ex), norm(t), autojunk=False)
+            if sm.find_longest_match(0, len(norm(ex)), 0, len(norm(t))).size / max(1, len(norm(ex))) > 0.8:
+                bad.append(f"copies example line: {ex[:40]!r}")
+    for old in prev:   # never repeat an earlier answer
+        if len(norm(old)) > 25 and difflib.SequenceMatcher(None, norm(old), norm(t)).ratio() > 0.6:
+            bad.append("repeats an earlier answer")
     if tool.get("jargon") and tool.get("say"): bad.append("answered jargon question")
+    if (tool.get("unclear") or tool.get("jargon") or tool.get("unknown")) and re.search(r"tight|chest|stairs", t, re.I):
+        bad.append("answered a symptom to an unclear question")
     return bad
 
 
-async def speak(spec, init, mem, history, q, tool_out):
-    system = (prompts.persona_realtime_instructions(spec, init, memory.band(mem.rapport)) +
+async def speak(spec, init, mem, hist, q, tool_out):
+    mood = "calm" if mem.left else mem.mood_name
+    system = (prompts.persona_realtime_instructions(spec, init, memory.band(mem.rapport), mood) +
               '\n\nThis is a text rehearsal: reply ONLY with JSON {"speech": "<what you say aloud>"}.')
-    msgs = history + [{"role": "user", "content": q},
-                      {"role": "user", "content": "[ask_patient_memory returned] " + tool_out}]
+    msgs = hist + [{"role": "user", "content": q}, {"role": "user", "content": "[ask_patient_memory returned] " + tool_out}]
     return (await llm.chat_json(system, msgs, temperature=0.8, max_tokens=120)).get("speech", "")
+
+
+async def run(name, lines, live):
+    cols = {}
+    for pid in ("downplayer", "anxious"):
+        case, spec, init = memory.load("chest_pain", pid)
+        case_text, mem, hist, rows = json.dumps(case).lower(), memory.PatientMemory(case, spec, init), [], []
+        for q in lines:
+            if mem.left:
+                rows.append(("(left)", "left", mem.rapport, [], "-")); continue
+            tone = await mem.tone_for(q)
+            tool_out = mem.tool_output(q, tone=tone)
+            tool = json.loads(tool_out)
+            text = await speak(spec, init, mem, hist, q, tool_out) if live else "(no text model key)"
+            hist += [{"role": "user", "content": q}, {"role": "assistant", "content": text}]
+            ids = [s["id"] + ":" + s["variant"] for s in tool["say"]] + [f"withheld:{w}" for w in tool["withheld"]]
+            tag = (",".join(ids) or "no facts") + ("  LEFT" if tool.get("left") else "")
+            rows.append((text, tool["mood"], mem.rapport, checks(text, spec, case_text, tool, q, name, [h['content'] for h in hist if h['role'] == 'assistant'][:-1]) if live else [], tag, tone))
+        cols[pid] = rows
+    w = 50
+    print(f"\n{'=' * 20} scenario: {name} {'=' * 20}   (left = Downplayer | right = Anxious)")
+    for i, q in enumerate(lines):
+        print(f"\n{i + 1}. Doctor: {q}")
+        a, b = cols["downplayer"][i], cols["anxious"][i]
+        L, R = textwrap.wrap(a[0], w) or [""], textwrap.wrap(b[0], w) or [""]
+        for j in range(max(len(L), len(R))):
+            print(f"  {L[j] if j < len(L) else '':<{w}} | {R[j] if j < len(R) else ''}")
+        st = lambda r: f"[mood {r[1]}, rapport {r[2]}, {r[4]}]"
+        print("  " + st(a).ljust(w) + " | " + st(b))
+        for who, r in (("A", a), ("B", b)):
+            for v in r[3]: print(f"  !! {who}: {v}")
 
 
 async def main():
     live = not llm.text_fake()
-    cols, report = {}, []
-    for pid in ("downplayer", "anxious"):
-        case, spec, init = memory.load("chest_pain", pid)
-        case_text = json.dumps(case).lower()
-        mem, hist, rows = memory.PatientMemory(case, spec, init), [], []
-        for q in LINES:
-            tool_out = mem.tool_output(q)
-            tool = json.loads(tool_out)
-            text = await speak(spec, init, mem, hist, q, tool_out) if live else "(no text model key)"
-            if live:
-                hist += [{"role": "user", "content": q}, {"role": "assistant", "content": text}]
-            ids = [s["id"] + ":" + s["variant"] for s in tool["say"]] + [f"withheld:{w}" for w in tool["withheld"]]
-            rows.append((text, ids, tool["rapport_band"], checks(text, case_text, tool) if live else []))
-        cols[pid] = rows
-    w = 52
-    for i, q in enumerate(LINES):
-        print(f"\n{i + 1}. Doctor: {q}")
-        a, b = cols["downplayer"][i], cols["anxious"][i]
-        left, right = textwrap.wrap(a[0], w) or [""], textwrap.wrap(b[0], w) or [""]
-        for j in range(max(len(left), len(right))):
-            print(f"  {left[j] if j < len(left) else '':<{w}} | {right[j] if j < len(right) else ''}")
-        print(f"  [{', '.join(a[1]) or 'no facts'} / {a[2]}]".ljust(w + 2) + f" | [{', '.join(b[1]) or 'no facts'} / {b[2]}]")
-        for who, r in (("A", a), ("B", b)):
-            for v in r[3]: print(f"  !! {who}: {v}")
+    for name in (sys.argv[1:] or SCENARIOS):
+        await run(name, SCENARIOS[name], live)
     if not live:
-        print("\nNo text model key: spoken lines were not generated. Set OPENAI_API_KEY (or VIP_TEXT_PROVIDER + key) and rerun.")
+        print("\nNo text model key: spoken lines were not generated.")
 
 asyncio.run(main())

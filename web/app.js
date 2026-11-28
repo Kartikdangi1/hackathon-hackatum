@@ -106,6 +106,12 @@ async function startLive() {
     if (out.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: out.instructions, audio: { output: { speed: out.speed } } } }));
     dc.send(JSON.stringify({ type: "response.create" }));
     if (out.facts) markFacts(out.facts);
+    if (out.mood) { $("mood").textContent = out.mood; $("rapport").textContent = out.rapport; }
+    if (out.left) {  // the patient says the exit line, then the session ends
+      status(`Patient left the consultation: ${out.reason}`);
+      say("patient", "(leaves the consultation)", out.reason);
+      setTimeout(() => { stopAll(); status(`Patient left the consultation. Reason: ${out.reason}`); }, 6000);
+    }
     latency(Math.round(performance.now() - speechStopped), "to tool result");
   }
   dc.onmessage = (e) => {

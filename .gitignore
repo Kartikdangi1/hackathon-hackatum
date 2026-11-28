@@ -6,3 +6,5 @@ logs/
 .pytest_cache/
 .docker/.env
 .docker_checksum
+out/
+.DS_Store

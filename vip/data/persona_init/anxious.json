@@ -26,11 +26,11 @@
   "counting the steps to the flat",
   "ringing his daughter"
  ],
- "disclosure_policy": "H=1: every fact is given truthfully, no downplayed variants. C=2: when and how-many details are fuzzy until rapport >= 1 (then exact). Hidden worry (father, heart, licence) surfaces early.",
+ "disclosure_policy": "H=1: every fact is given truthfully, no downplayed variants. C=2: when and how-many details are fuzzy until rapport >= 1 (then exact). Hidden worry (father, heart, licence) surfaces early. Fuzzy variants hold no drug names, doses or exact numbers.",
  "variants": {
   "onset": {
    "truthful": "Started last Tuesday on the depot stairs; about five episodes since.",
-   "fuzzy": "Started last week sometime, on the depot stairs. About five times since, give or take."
+   "fuzzy": "Started last week sometime, on the depot stairs. A handful of times since."
   },
   "cholesterol": {
    "truthful": "A doctor once said his cholesterol was 'a bit high', about three years ago. Nothing was done.",
@@ -38,7 +38,7 @@
   },
   "bp_meds": {
    "truthful": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts.",
-   "fuzzy": "Ramipril 5 mg for blood pressure, started a couple of years back. Forgets it about half the time, especially on early shifts."
+   "fuzzy": "Some tablet for my blood pressure, started a couple of years back. I forget it a fair bit, especially on early shifts."
   }
  }
 }
