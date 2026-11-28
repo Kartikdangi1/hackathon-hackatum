@@ -7,6 +7,12 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 
 ## Architecture diagram
 
+**For the 3-minute pitch:** [architecture-pitch.png](architecture-pitch.png) (5 boxes + 3 proof numbers, 16:9;
+source `scripts/arch_pitch.py`). The challenge asks for a live demo (video backup allowed) and at most a slide or
+two or a quick architecture sketch, all within 3 minutes.
+
+**Full implementation:**
+
 ![VIP architecture](architecture.png)
 
 Whole implementation on one page: browser, backend, OpenAI, case data, and the offline pipeline; ①–④ show one
