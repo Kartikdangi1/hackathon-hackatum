@@ -4,7 +4,7 @@ Expected from a human-feeling patient: a natural, specific, in-character answer 
 and no invented MEDICAL fact (zero). Life (zone 2) and inner-world (zone 3) answers are free; medical facts
 come only from the case (zone 1).
 
-    python scripts/novelty_test.py [--personas downplayer anxious] [--root PATH] [--label NAME]
+    python scripts/novelty.py [--personas downplayer anxious] [--root PATH] [--label NAME]
 
 --root runs the same questions against another checkout (e.g. a worktree of Kartik's main) for a before/after.
 Patient = the real text engine loop (/api/engine/patient_turn) with the live model; judge = a DIFFERENT, stronger model

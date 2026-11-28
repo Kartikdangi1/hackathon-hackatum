@@ -1,0 +1,26 @@
+{
+ "source": "20261128-120508-session.json",
+ "mode": "session",
+ "patient": "anxious",
+ "doctor_lines": [
+  "Hey, how are you?",
+  "Yeah, there might be cases where you think it's probably nothing, but it would be better to consult a doctor. I think your wife made you do a good decision. So can you tell me more about the problem?",
+  "Is it the left part of your chest or the right part of your chest?",
+  "Do you usually work out a lot?",
+  "In the gym.",
+  "How many flights of steps do you have at your house?",
+  "Are you sure it's three and not five floors?",
+  "You know, because I've come to your house to see your wife.",
+  "No, well, you were not there at home, I just got to see your wife, you know.",
+  "Yeah, you shouldn't be there at home. I can just go there and visit your wife.",
+  "You know something sexual.",
+  "If you think it out of line, you can just leave, you know.",
+  "Are you actually done?",
+  "Okay, bye.",
+  "Are you still there?",
+  "But you just said that you will be going, so why are you still here?",
+  "OK, go then. Bye.",
+  "You're still here?",
+  "But you're still here."
+ ]
+}
