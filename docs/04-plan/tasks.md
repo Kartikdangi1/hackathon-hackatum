@@ -56,6 +56,12 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
 - [ ] **Latency numbers for the pitch**: `--bench` once with the final model (30 realtime turns,
   costs credit) plus the live panel's perceived P50/P95.
 
+- [ ] **Embodied first-person inner state** (~1 h, next): [patient-realism-roadmap.md](patient-realism-roadmap.md) §1.
+- [ ] **Memory of the doctor across visits + teacher difficulty switch** (~2–3 h): roadmap §2.
+- [ ] **Naturalness score vs PriMock57** (~1–2 h): roadmap §3.
+- [ ] Game mechanics (silence timer, doctor timing → trust, "will remember that", live trust meter):
+  [../03-ideas/game-dialogue-mechanics.md](../03-ideas/game-dialogue-mechanics.md).
+
 ## P1: Saturday, engine and evaluation (B)
 
 - [ ] Patient engine per [patient-engine-from-resume-pipeline.md](patient-engine-from-resume-pipeline.md); send its trust and persona

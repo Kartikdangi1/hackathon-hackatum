@@ -22,7 +22,10 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [research-log-summary-original.md](03-ideas/research-log-summary-original.md): the ChatGPT research log as pasted
 - [team-brief-v1.md](03-ideas/team-brief-v1.md): first team brief and its review
 
+- [game-dialogue-mechanics.md](03-ideas/game-dialogue-mechanics.md): game NPC dialogue systems (trust, bluff, timers, memory) mapped to the patient
+
 ## 04 Plan: what we are building
+- [patient-realism-roadmap.md](04-plan/patient-realism-roadmap.md): embodied first-person patient, memory of the doctor (teacher difficulty switch), naturalness vs real patients; House M.D. training rejected
 - [voice-persona-delivery.md](04-plan/voice-persona-delivery.md): per-reply delivery plans from persona traits (varied openers, gaps, prosody); metrics contract
 - [voice-noise.md](04-plan/voice-noise.md): mic cleaning before the model (RNNoise + gate), measurements, papers
 - [voice-turn-taking.md](04-plan/voice-turn-taking.md): live voice turn-taking design (noise gate, unfinished-sentence hold, barge-in)
