@@ -26,7 +26,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, bad_news, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
+from vip import ledger_view, avatar, bad_news, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -184,7 +184,7 @@ def _static_config() -> dict:
             "medical_record": c.get("medical_record", {}),
             "case_hash": post_visit.sealed_case_hash(c),
             "custom": bool(c.get("custom", False)),
-            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+            "facts": [{"id": f["id"], "tier": f["tier"], "topic": ledger_view.public_label(f)} for f in c["facts"]],
         }
 
     # The case each persona actually lives (vip/casting.py): own identity, pronouns, triage note, so the
@@ -206,7 +206,7 @@ def _static_config() -> dict:
             "medical_record": c.get("medical_record", {}),
             "case_hash": post_visit.sealed_case_hash(c),
             "custom": bool(c.get("custom", False)),
-            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+            "facts": [{"id": f["id"], "tier": f["tier"], "topic": ledger_view.public_label(f)} for f in c["facts"]],
         }
     case = cases["chest_pain"]
     return {
