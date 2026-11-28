@@ -118,6 +118,15 @@ BACKCHANNEL = {"no", "yes", "yeah", "yep", "nope", "no no", "not really", "i don
                "mhm", "right", "okay", "ok", "sure", "i guess", "maybe", "sometimes", "no not really"}
 _NORM_RE = re.compile(r"[a-z']+")
 _SENT = re.compile(r"[^.!?]+[.!?]*")
+# Stage directions the model sometimes writes ("*sigh*", "[laughs]", "(pauses)"): read aloud or shown, they break
+# the illusion (wave-1 agents saw "*sigh* Uh, I smoke...").
+_STAGE = re.compile(r"\*[^*\n]{1,40}\*|\[[^\]\n]{1,40}\]|\((?:sighs?|laughs?|chuckles?|pauses?|coughs?|shrugs?|nods?|smiles?|winces?)[^)]{0,30}\)", re.I)
+
+
+def sanitize(text: str) -> str:
+    t = _STAGE.sub(" ", text or "")
+    t = re.sub(r"\s+", " ", t).strip()
+    return t.lstrip(",;: ").strip()
 
 
 _FILLERS = {"uh", "um", "umm", "er", "erm", "hmm", "hm", "well", "oh"}
@@ -179,23 +188,44 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
                  case["vocabulary"]["does_not_understand"])
+    said_lines = [h["text"] for h in t.history if h["role"] == "patient"]
+    if len(t.history) > 2:            # the opening line may resurface later word for word (wave 2)
+        said_lines.append(case.get("opening_line", ""))
+    earlier = {_core(x) for x in said_lines}
+    # Sentence-level too: round 11 heard "probably just too much screen time and stress, right?" come
+    # back inside a longer reply, which the whole-line check could not see.
+    earlier_sents = {s for x in said_lines for s in map(_core, _SENT.findall(x)) if len(s.split()) >= 4}
+    used = []
+    for fid in g["withheld"]:
+        f = next((x for x in case["facts"] if x["id"] == fid), None)
+        cov = (f or {}).get("cover") or ""
+        if cov and any(_core(cov) in e or e in _core(cov) for e in earlier if e):
+            used.append(f'- ! You already deflected {f.get("topic", fid)} with "{cov}". Do NOT say it again: deflect '
+                        f'differently this time (change the subject, a shrug, "I\'d rather not get into that") or say less.')
+    for a in g["allowed"]:
+        if a["variant"] == "minimised" and any(_core(a["text"]) == e for e in earlier):
+            used.append(f'- ! You already said "{a["text"]}". Say the same downplayed thing in NEW words (a shrug, '
+                        f'"Not much, really."). Never repeat it word for word, never "like I said", never a number.')
+    if used:
+        g["note"] += "\n" + "\n".join(used)
     news = (bad_news.block(case, t.patient) if t.visit == "results"
             else companion.block(case) if t.visit == "companion" else "")
     system = (engine.instructions(case, persona) + news + inner_life.block(t.case, t.patient) + "\n\n"
               + g["note"] + "\n\n" + plan["directive"] + "\n\n" + prompts.TEXT_TURN_FORMAT)
     if companion_ids:                                   # last = most salient: the companion speaks first
         system += "\n\nTHIS REPLY: " + cnote
+    priority = [ln[4:] for ln in g["note"].split("\n") if ln.startswith("- ! ")]
+    if priority:                                        # rudeness / false premise / bundle / reassurance
+        system += "\n\nMOST IMPORTANT FOR THIS REPLY:\n- " + "\n- ".join(priority)
     t0 = time.perf_counter()
-    earlier = {_core(h["text"]) for h in t.history if h["role"] == "patient"}
-    # Sentence-level too: round 11 heard "probably just too much screen time and stress, right?" come
-    # back inside a longer reply, which the whole-line check could not see.
-    earlier_sents = {s for h in t.history if h["role"] == "patient" for s in map(_core, _SENT.findall(h["text"]))
-                     if len(s.split()) >= 4}
 
     def issues(o: dict) -> list[str]:
         """Validator + two failure modes the stress test found: empty replies and word-for-word repeats."""
-        sp = (o.get("speech") or "").strip()
+        sp = sanitize(o.get("speech") or "")
+        o["speech"] = sp
         probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question)
+        probs += validate.guarded_numbers(sp, case, g["allowed"], g["withheld"], g["state"]["said"])
+        probs += validate.false_denials(sp, case)
         if t.visit == "results" and (w := bad_news.leaked_news(case, sp, t.history)):
             probs.append(f'you said the test result ("{w}") before the doctor told you; you do not know it yet')
         if not sp:
@@ -215,7 +245,34 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         out = await llm.chat_json(retry, _messages(t.history))
         problems = issues(out)
         if problems:
-            out = {"speech": validate.fallback(g["allowed"], earlier), "fact_ids": [a["id"] for a in g["allowed"]]}
+            # Repair before giving up: keep the sentences that pass on their own (wave 1: canned non-answers like
+            # "Hm. Hard to say." replaced whole replies that had one bad number in one sentence).
+            kept = []
+            for s in (x.strip() for x in _SENT.findall(out.get("speech") or "")):
+                if not s:
+                    continue
+                bad = issues({"speech": s})
+                if not bad:
+                    kept.append(s)
+                    continue
+                # A sentence dropped for a hidden number gets the fact's own downplayed wording instead,
+                # so the topic is still answered ("Now and then.") rather than silently skipped (wave 3).
+                fid = next((m.group(1) for b in bad if (m := re.match(r"\[(\w+)\] no exact number", b))), None)
+                f = next((x for x in case["facts"] if x["id"] == fid), None) if fid else None
+                alt = (f or {}).get("minimised") or (f or {}).get("cover") or ""
+                if alt and _core(alt) not in earlier and alt not in kept:
+                    kept.append(alt)
+            fixed = {"speech": " ".join(kept), "fact_ids": out.get("fact_ids", [])}
+            if kept and not issues(fixed):
+                out, problems = fixed, problems + ["repaired: dropped the failing sentence(s)"]
+            else:
+                out = {"speech": validate.fallback(g["allowed"], earlier, key=_core),
+                       "fact_ids": [a["id"] for a in g["allowed"]]}
+    if g.get("exit_action") == "warn" and g.get("exit_line"):
+        # The student must hear the last warning before a walk-out (wave 3: it was silently skipped).
+        sp = out.get("speech") or ""
+        if _core(g["exit_line"]) not in _core(sp):
+            out["speech"] = (sp.rstrip() + " " + g["exit_line"]).strip()
     allowed_ids = {a["id"]: a["variant"] for a in g["allowed"]}
     said_now = [f for f in out.get("fact_ids", []) if f in allowed_ids]
     st = g["state"]
@@ -354,3 +411,17 @@ async def osce_mark(r: OsceReq) -> dict:
     """OSCE examiner sheet: Calgary-Cambridge process marks + history content coverage + pass/borderline/fail."""
     from vip import osce
     return await osce.mark(_case(r.case, r.patient), r.history, r.facts, r.leaks, r.walked_out, r.minutes)
+
+
+@router.get("/api/engine/ground_truth")
+def ground_truth(case: str = "chest_pain", patient: str = "downplayer", visit: str = "fresh") -> dict:
+    """The case as this persona plays it (identity, every fact, results-visit news): for auditing a transcript."""
+    c = _case(case, patient)
+    out = {"identity": c["identity"], "opening_line": c["opening_line"], "hidden_diagnosis": c.get("true_condition_hidden"),
+           "facts": [{k: f.get(k) for k in ("id", "tier", "topic", "value", "minimised", "cover")} for f in c["facts"]],
+           "medical_record": c.get("medical_record")}
+    if visit == "results":
+        out["results_news"] = bad_news.result_for(c.get("id", ""))
+    if visit == "companion":
+        out["companion"] = companion.who(c)
+    return out

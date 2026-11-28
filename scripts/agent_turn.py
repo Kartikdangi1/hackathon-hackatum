@@ -4,6 +4,7 @@
     python scripts/agent_turn.py <run_id> --show                        # print the conversation so far
     VIP_VISIT=results python scripts/agent_turn.py ...                  # first call: breaking-bad-news visit
     python scripts/agent_turn.py <run_id> --spikes                      # SPIKES score of a results visit
+    python scripts/agent_turn.py <run_id> --facts                       # ground truth (audit AFTER the talk)
 
 Every call autosaves the whole conversation (with per-turn engine metadata and latency) to
 logs/haiku_stress/<run_id>.json, so no run is lost. Server: http://localhost:8000 (override with VIP_URL).
@@ -15,6 +16,7 @@ import json
 import os
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -37,6 +39,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{run_id}.json"
     run = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    if sys.argv[2] == "--facts":       # ground truth, for checking the transcript AFTER the conversation
+        q = urllib.parse.urlencode({"case": run["case"], "patient": run["patient"], "visit": run.get("visit", "fresh")})
+        print(json.dumps(json.loads(urllib.request.urlopen(f"{URL}/api/engine/ground_truth?{q}", timeout=20).read()),
+                         indent=1, ensure_ascii=False))
+        return
     if sys.argv[2] == "--spikes":
         print(json.dumps(post("/api/bad_news/score", {"case": run["case"], "patient": run["patient"],
                                                       "history": run["history"]}), indent=1))

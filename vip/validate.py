@@ -68,7 +68,6 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     reply_low = (reply or "").lower()
     # A severity score is the patient's own judgement, not a case fact: "out of ten?" -> "about a four".
     # Blocking it made every patient dodge the pain score (Haiku doctor stress test, 2026-11-28).
-    ok_nums |= numbers((question or "").lower())     # echoing the doctor's own number is not inventing one
     if SCALE_Q.search(question or ""):
         ok_nums |= {str(n) for n in range(11)}
     problems = [f"number not allowed: {n}" for n in sorted(numbers(reply_low) - ok_nums - IGNORE_NUMS)]
@@ -96,14 +95,86 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     return problems
 
 
+_BODY = ("chest", "head", "back", "stomach", "belly", "throat", "neck", "ankle", "should")
+_DENY = re.compile(r"\b(no|not|never|don't|dont|haven't|havent|isn't|nothing like)\b")
+
+
+def false_denials(reply: str, case: dict) -> list[str]:
+    """A flat "no ..." about something the case says is true ("No shortness of breath" when the patient gets puffed
+    on the stairs: wave 3). Skipped when the case itself words that point as a negative ("never at rest")."""
+    probs = []
+    low = (reply or "").lower()
+    smoker = next((f for f in case["facts"] if "smok" in f["id"] and re.search(r"[1-9]", f.get("value", ""))), None)
+    if smoker and re.search(r"(don't|do not|never|i'm not a|not a) ?(really )?smok|non-?smoker|quit smoking|gave up smoking", low):
+        probs.append(f"[{smoker['id']}] do not deny smoking: you smoke (say 'now and then' or similar, never 'no')")
+    # Qualifiers the case itself states as negatives ("never had it at rest or at night"): a sentence about them
+    # is a true negative, whichever symptom word it contains.
+    neg_quals = {w for f in case["facts"] for m in re.finditer(r"(?:never|no|not)[^.;]{0,30}", f.get("value", "").lower())
+                 for w in re.findall(r"(?:at |on |when |while )(\w{4,})", m.group(0))}
+    for sent in _SENT_RE.findall(low):
+        if not _DENY.search(sent) or any(re.search(r"(?:at |on |when |while )" + q, sent) for q in neg_quals):
+            continue
+        if re.search(r"(much|really|often|a lot|that bad|that much|lately)\b", sent):
+            continue                                   # "I don't drink much": downplaying, not denying
+        for f in case["facts"]:
+            value = f.get("value", "").lower()
+            if re.search(r"aggravat|exacerbat|reliev|negative", f.get("topic", "").lower()):
+                continue                               # conditional facts ("worse when coughing")
+            for st in (c.lower() for c in f.get("concepts", []) if len(c) >= 5 and not c.lower().startswith(_BODY)):
+                i = sent.find(st)
+                if i < 0 or not _DENY.search(sent[max(0, i - 30):i]):
+                    continue
+                j = value.find(st)
+                clause = value[max(value.rfind(".", 0, j), value.rfind(";", 0, j)) + 1:j] if j >= 0 else ""
+                if j >= 0 and not _DENY.search(clause):
+                    probs.append(f"[{f['id']}] do not deny {f.get('topic', f['id'])}: it is part of your story "
+                                 f"(say it vaguely or not at all, never 'no')")
+                    break
+            else:
+                continue
+            break
+    return probs
+
+
+# Everyday words patients and doctors use for hidden topics that case concept lists often miss.
+_SYNONYMS = {"smok": ["fag", "ciggie", "cigarette", "pack", "roll-up", "tobacco", "a day"],
+             "alcohol": ["pint", "unit", "beer", "wine", "drink"], "drink": ["pint", "unit", "beer", "wine"]}
+
+
+def guarded_numbers(reply: str, case: dict, allowed: list[dict], withheld: list[str],
+                    said: dict | None = None) -> list[str]:
+    """Numbers are checked case-wide above, so "five" passed for smoking because another fact says "about five
+    episodes" (wave 2), and "fags" was not a smoking concept at all (wave 3). Here: a sentence about ANY hidden
+    fact the patient has not fully disclosed yet may only carry numbers from its downplayed or cover wording."""
+    facts = {f["id"]: f for f in case["facts"]}
+    said = said or {}
+    guarded = {fid: (f.get("minimised") or f.get("cover") or "") for fid, f in facts.items()
+               if f.get("tier", 1) >= 2 and said.get(fid) != "true"}
+    for a in allowed:                          # earned this turn: its true value may be said
+        if a.get("variant") == "true":
+            guarded.pop(a["id"], None)
+    probs = []
+    for sent in _SENT_RE.findall((reply or "").lower()):
+        nums = numbers(sent) - IGNORE_NUMS
+        if not nums:
+            continue
+        for fid, wording in guarded.items():
+            stems = [c.lower() for c in facts.get(fid, {}).get("concepts", []) if len(c) >= 4]
+            stems += [w for st in list(stems) for key, ws in _SYNONYMS.items() if st.startswith(key) for w in ws]
+            if any(st in sent for st in stems) and (nums - numbers(wording.lower())):
+                probs.append(f"[{fid}] no exact number for {facts[fid].get('topic', fid)} yet: stay vague in your own words")
+                break
+    return probs
+
+
 # Safe non-answers. None may claim an earlier statement ("I told you", "like I said"): when nothing was said,
 # the patient invents a past (Haiku doctor stress test, 2026-11-28).
 AGAIN = ["Hm. Hard to say, really.", "I'm not sure how to put it.", "Sorry, let me think about that.",
          "Not sure, honestly.", "Hm. I couldn't tell you exactly."]
-SCALE_Q = re.compile(r"(?i)\b(scale|out of (ten|10)|(0|1|one|zero) to (10|ten)|rate (it|the|your))\b")
+SCALE_Q = re.compile(r"(?i)\b(scale|score|out of (ten|10)|(0|1|one|zero) ?(to|-|\u2013) ?(10|ten)|rate (it|the|your|that)|/ ?10)\b")
 
 
-def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
+def fallback(allowed: list[dict], already: set[str] | None = None, key=None) -> str:
     """Pre-written phrasing when the LLM keeps failing: the downplayed line, or a safe non-answer.
     Never the same canned line twice (the stress test caught the fallback repeating itself)."""
     already = already or set()
@@ -114,7 +185,8 @@ def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
         while w and w[0] in fill:
             w.pop(0)
         return " ".join(w)
-    for a in allowed:
+    norm = key or norm                       # the caller's repeat key (engine_api._core): the two used to differ,
+    for a in allowed:                        # so a minimised line could come back word for word (wave 1)
         if a["variant"] == "minimised" and norm(a["text"]) not in already:
             return a["text"]
     fresh = [x for x in AGAIN if norm(x) not in already]

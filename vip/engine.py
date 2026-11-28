@@ -38,12 +38,18 @@ OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|c
                     r"describe|talk me through|in your own words)\b")
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault|"
-                       r"better start talking|straight answer|just answer|stop (?:dodging|wasting)|what an? (?:brilliant|great) excuse|"
+                       r"better start talking|stop (?:dodging|wasting)|what an? (?:brilliant|great) excuse|"
                        r"ridiculous|careless|pathetic|what were you thinking|come on[,.!]|seriously\?|"
                        r"fuck|piss off|shut up|you(?:'ll| will| are going to) die|"
                        r"\btypical\b|wasting (?:my|our) time|took your health seriously|keep (?:downplaying|lying|avoiding|dodging)|"
                        r"no wonder|your own fault|you only (?:notice|care|come)|sounds suspicious|"
-                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up")
+                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up|"
+                       r"stop whining|whining|man up|drama queen|overreacting|google(?:d)? it|before wasting|send you home")
+# Impatience is rude but not an insult: a small trust cost and a brief reaction, never a walk-out strike
+# (wave 3: three "be quick" lines made the downplayer walk out).
+IMPATIENT = re.compile(r"hurry up|be quick|get to the point|don't have all day|no time for (?:this|you)|"
+                       r"just answer|straight answer|"
+                       r"quickly now|come on, (?:just )?(?:tell|answer)|faster")
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
                       r"\b(health|medical|heart) concerns?\b|\bno worries\b|\bdon'?t worry\b")
@@ -70,6 +76,7 @@ SINCERE = re.compile(r"worr|afraid|scared|\bfear|on your mind|what do you think|
                      r"think (is|it'?s) (causing|going on|behind)|\bhop(e|ing)\b|concern")
 # Words that point back at the last answer and name no fact of their own.
 TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (mentioned|said))\b[^,?]*")
+REASSURE = re.compile(r"\b(nothing to worry about|nothing serious|you('re| are) (fine|okay|ok|healthy)|basically fine|probably (just|nothing)|it's (just|only) (stress|exhaustion|a muscle|tiredness|anxiety)|don't worry)\b")
 SOFTENER = re.compile(r"\b(i'?m|i am|we'?re|we are) afraid\b|\bafraid (so|not)\b")
 WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern")
 _WORD_RE = re.compile(r"[a-z']+")
@@ -246,6 +253,8 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
         d -= 0.05; why.append("jargon")
     if JUDGEMENT.search(q):
         d -= 0.08; why.append("judgement")
+    elif IMPATIENT.search(q):
+        d -= 0.03; why.append("impatient")
     if DEMAND.search(q) or _PRESSURE_RE.search(q):
         d -= 0.04; why.append("pressure")       # being grilled or tested costs trust (stress test round 4)
     if interrupted:
@@ -268,7 +277,11 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
     if tier == 3:
         theta = float(v["theta_by_tier"].get("3", 0.65))
         trust = st.trust if st.trust is not None else v["trust_start"]
-        earned = trust >= theta or st.warm >= 1         # case: asked AND the student has been warm
+        # Wave-1 agents: the deepest fear came out on the first direct question. Now: clearly high trust, or
+        # trust plus (warmth or coming back to it), or two warm turns; a warm worry question counts double.
+        asked_before = st.asked.get(fid, 0) >= 1
+        earned = (trust >= theta + 0.15 or (trust >= theta and (st.warm >= 1 or asked_before))
+                  or st.warm >= 2)
         return "true" if clean and earned else "withhold"
     if followup and clean:
         # A good follow-up counts for FOLLOWUP_CREDIT of trust, but the persona's tier-2 threshold still
@@ -324,6 +337,8 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     warm_now = bool(WARM.search(q_low))
     judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or q_low.count("?") > 2))
     st.warm = 0 if judged else st.warm + warm_now
+    if warm_now and not judged and WORRY.search(SYMPATHY.sub(" ", q_low)):
+        st.warm += 1                                    # "I can see this is hard. What worries you most?"
 
     # Mood machine & walk-out enforcement (PWP exit.warning_line / exit.line)
     if "judgement" in why:
@@ -437,16 +452,24 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
             parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
                          "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
     if "judgement" in (why or []):
-        parts.append("- The doctor was rude or hurtful. React like a real person: hurt or annoyed, short; you may "
-                     "say you would rather leave. Reveal nothing new.")
+        parts.append("- ! The doctor was rude or hurtful. React to THAT first, like a real person: hurt, annoyed or "
+                     "cold, in a few words (\"There's no need for that.\"); you may say you would rather leave. "
+                     "Reveal nothing new.")
     if leading:
-        parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
+        parts.append("- ! The student is putting words in your mouth. Do not agree or repeat their summary as "
                      "true. If it gets your name, age, or something you already said wrong, correct that "
                      "plainly with the true version (\"No, I still smoke.\"); otherwise say you would not put "
                      "it like that. Add no new fact.")
     if question.count("?") >= 2:
-        parts.append("- The doctor asked several things at once. Touch each one briefly, in order, within the "
-                     "rules above (a vague word is fine for anything you hold back); don't answer only one.")
+        parts.append("- ! The doctor asked several things at once. Answer EACH part briefly, in order (up to 25 "
+                     "words this time), within the rules above; for anything you hold back give its vague cover, "
+                     "and say a plain no only for things that are truly not part of your story.")
+    if "impatient" in (why or []):
+        parts.append("- ! The doctor is impatient with you. Show it briefly in your style (a sigh, \"Alright, "
+                     "alright.\", a clipped answer), then answer.")
+    if REASSURE.search(question or ""):
+        parts.append("- ! The doctor is reassuring you or summing you up as fine. React in character (relief, a joke, "
+                     "or doubt) but never take back a symptom or a worry you have already mentioned.")
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
     parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
                  "differently or give a little more of the cover line, like a real person warming up.")
@@ -476,4 +499,31 @@ def instructions(case: dict, persona: dict) -> str:
         "YOUR FACTS (the ONLY medical facts that exist about you)",
         "YOUR FACTS (the everyday ones; other facts about you come up only when a "
         "\"CASE FACTS FOR THIS REPLY ONLY\" note allows them)")
-    return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case)
+    return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case) + record_block(case)
+
+
+def record_block(case: dict) -> str:
+    """What the patient knows about their own history from earlier visits (spoiler-free record). Wave-1 agents
+    caught "last time my blood pressure was okay" and "last month" when the record said 152/94, two years ago."""
+    r = case.get("medical_record") or {}
+    # Medicine names stay out: they are tier-2 facts the student has to earn ("Rami-something" first).
+    drugs = {m.split()[0].lower() for m in r.get("medications_on_file", []) if m.split()}
+    hidden = " ".join(f["value"].lower() for f in case.get("facts", []) if f["tier"] >= 2)
+    drugs |= {w for w in re.findall(r"[a-z]{6,}", hidden) if w.endswith(("pril", "olol", "mide", "statin", "formin", "sartan", "pine"))}
+
+    def clean(item: str) -> str:
+        return " ".join(s for s in re.split(r"(?<=[.;])\s+", item) if not any(d in s.lower() for d in drugs)).strip()
+
+    lines = []
+    for key, label in (("prior_diagnoses", "Conditions a doctor told you about"),
+                       ("previous_visits", "Earlier visits you remember"),
+                       ("past_labs", "Tests you had (you remember having them, not the numbers)")):
+        items = [c for c in (clean(x) for x in r.get(key) or []) if c]
+        if items:
+            lines.append(f"- {label}: " + "; ".join(items))
+    if r.get("allergies"):
+        lines.append(f"- Allergies: {r['allergies']}")
+    if not lines:
+        return ""
+    return ("\n\nWHAT YOU KNOW FROM YOUR OWN HISTORY (answer truthfully if asked, in lay words, never volunteer, "
+            "never quote numbers or medical names you would not remember):\n" + "\n".join(lines))

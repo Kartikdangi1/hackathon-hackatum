@@ -40,10 +40,11 @@ RESULTS = {
     },
     "heart_failure": {
         "tests": "a heart ultrasound and a blood test last week",
-        "result": "the heart muscle is pumping at about a third of normal strength (heart failure); that is why "
+        "result": "the weak heart you already know about has got weaker since last year, pumping at about a third "
+                  "of normal, and fluid is building up again because the water tablets were stopped; that is why "
                   "the breath goes on the stairs and the ankles swell",
-        "plan": "new tablets, water tablets taken every day without skipping, weigh yourself every morning, a "
-                "heart nurse visit; possibly a short hospital stay to adjust treatment",
+        "plan": "water tablets back every day (timed so church is not a problem), weigh yourself every morning, "
+                "a heart nurse visit; possibly a short hospital stay to clear the fluid",
         "life_hit": "your independence: living alone, managing on your own, not being a burden",
         "fear": "ending up in hospital or a care home, and being a burden to your daughter in Hamburg",
         "words": ["heart failure", "pumping", "a third", "weak heart", "heart muscle"],
@@ -125,6 +126,8 @@ def block(case: dict, persona_id: str = "") -> str:
         "- False reassurance (\"it's nothing to worry about\") makes you suspicious.",
         "- If asked to repeat back what you understood, do it in lay words, imperfectly.",
         "- Never use the medical words yourself unless the doctor used them first; then you may echo them.",
+        "- Even when it goes well, never turn tidy and grateful in one line: agree with a lingering worry in your "
+        "own way (\"I'll try... it's a lot to take in.\"). Polite thanks only at the very end, if at all.",
     ])
 
 
@@ -146,6 +149,8 @@ quoting it exactly. Rules: Setting, Perception and Invitation only count if they
 Perception = the student asked what the patient knows/expects; a warning shot is Knowledge, not Perception.
 A step with no such turn scores 0 with turn 0. Jargon = real medical terms left unexplained (e.g. HFrEF,
 ejection fraction, echo, stenosis, coronary artery disease), not plain words like "narrowed".
+Strategy & summary scores 2 only with a plan AND a summary AND a safety-net or follow-up (when to come back
+or call); one of them missing caps it at 1.
 Knowledge scores 2 only with a warning shot AND plain words AND small chunks; unexplained jargon or the
 whole result and plan in one block caps Knowledge at 1. Setting scores 2 only if the student also checks
 privacy or who should be present.
@@ -193,6 +198,19 @@ def verify(out: dict, student: list[str]) -> dict:
         elif st.get("key") in ("S", "P", "I") and turn >= news:
             st["score"] = 0
             st["tip"] = (st.get("tip") or "") + " (Do this before giving the news.)"
+    # Deterministic caps: the step's cue words must be in what the student actually said.
+    said = " ".join(student).lower()
+    before = " ".join(student[:max(0, news - 1)]).lower()
+    caps = {
+        "S": bool(re.search(r"(sit|seat|private|quiet room|anyone (with you|here)|someone with you|bring someone)", before)),
+        "P": bool(re.search(r"(what do you (know|understand|think|expect)|what have you been told|what('s| is) your understanding|"
+                            r"what did you (think|expect)|why (we|you) (did|had) the)", before)),
+        "S2": bool(re.search(r"(come back|call|follow[- ]?up|appointment|next week|see you|if (it|things|the pain) get|any questions)", said)),
+    }
+    for st in out.get("steps", []):
+        if st.get("key") in caps and not caps[st["key"]] and int(st.get("score") or 0) > 1:
+            st["score"] = 1
+    out["jargon"] = [j for j in out.get("jargon", []) if len(str(j).split()) <= 3]
     out["news_turn"] = news
     return out
 

@@ -39,7 +39,8 @@ def block(case: dict) -> str:
     return "\n".join([
         "", "", f"TODAY YOUR {c['relation'].upper()} CAME WITH YOU ({name}) and sits next to you.",
         f"You are the only voice: when {name} reacts or speaks, you report it in your own words, e.g. "
-        f"\"{name}'s giving me a look.\" / \"{pr.capitalize()} says I'm puffed every day, but {pr} worries.\"",
+        f"\"{name}'s giving me a look.\" / \"{pr.capitalize()} says I should tell you properly.\" (only your FACTS may "
+        f"be in what {pr} says; never invent how often or how much)",
         f"{name} wants you to tell the doctor the truth, but only speaks when the CASE FACTS line says so.",
         f"If the doctor talks to {name} directly, answer with what {pr} says, as reported speech, about what "
         f"{pr} has noticed at home; {pr} knows nothing medical beyond your facts.",

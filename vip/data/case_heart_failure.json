@@ -235,7 +235,7 @@
    "id": "other_meds",
    "tier": 1,
    "topic": "medication",
-   "value": "Besides the doctor's tablets she takes the odd paracetamol for her hip and an ibuprofen gel; nothing herbal.",
+   "value": "Besides the doctor's tablets she takes the odd paracetamol for her knees and an ibuprofen gel; nothing herbal.",
    "unlock": "Asked about other medicines.",
    "concepts": [
     "other medic",
@@ -265,7 +265,7 @@
    "id": "pmh",
    "tier": 1,
    "topic": "past history",
-   "value": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said her heart was a bit weak. Hip arthritis. No diabetes known.",
+   "value": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said her heart was a bit weak. Arthritis in both knees. No diabetes known.",
    "unlock": "Asked about previous illnesses or heart problems.",
    "concepts": [
     "~past",

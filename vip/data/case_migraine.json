@@ -101,7 +101,7 @@
    "id": "moh_painkillers",
    "tier": 2,
    "topic": "over-the-counter medication overuse",
-   "value": "Taking ibuprofen and codeine-paracetamol tablets almost every day (about 16 days a month) just to get through studio deadlines.",
+   "value": "Taking ibuprofen and codeine-paracetamol tablets on most days (about 16 days a month) just to get through studio deadlines.",
    "unlock": "Asked specifically which painkillers she takes and how many days per week/month.",
    "concepts": [
     "painkiller",

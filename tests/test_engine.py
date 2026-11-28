@@ -184,8 +184,13 @@ def test_two_warm_questions_are_not_rapid_fire_but_two_cold_ones_are():
     assert cold[0].get("ice") != "true"
 
 
-def test_one_warm_turn_opens_family_history_cold_does_not():
-    assert run_turns(["Thank you for sharing that. Any heart trouble in your family?"])[0]["family_hx"] == "true"
+def test_family_history_needs_warmth_and_a_return_cold_does_not():
+    # Wave-1 agents: one warm sentence on the first ask was too easy for the deepest fear.
+    first = run_turns(["Thank you for sharing that. Any heart trouble in your family?"])
+    assert first[0].get("family_hx") != "true"
+    back = run_turns(["Thank you for sharing that. Any heart trouble in your family?",
+                      "I appreciate you telling me. Is there any heart trouble in the family at all?"])
+    assert back[1]["family_hx"] == "true"
     assert "family_hx" not in run_turns(["Any heart trouble in your family?"])[0]
 
 
@@ -227,6 +232,7 @@ def test_sympathy_clause_does_not_swallow_the_question():
 
 
 def test_no_worries_does_not_crowd_out_the_family_question():
-    got = run_turns(["Thanks for sharing. Chest tightness has many causes, so no worries. Any heart trouble in "
-                     "your family?"])
-    assert got[0].get("family_hx") == "true"
+    # The family topic must still be addressed (released, or held back with its cover line on a first ask).
+    g = engine.turn(CASE, "downplayer", None, "Thanks for sharing. Chest tightness has many causes, so no worries. "
+                    "Any heart trouble in your family?")
+    assert "family_hx" in g["withheld"] + [a["id"] for a in g["allowed"]]

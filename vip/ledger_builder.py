@@ -114,7 +114,7 @@ OSCE_BLUEPRINTS: dict[str, dict[str, Any]] = {
             },
             {
                 "id": "triggers", "tier": 2, "topic": "triggers & home environment",
-                "value": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze.",
+                "value": "Adopted a rescue cat about two weeks ago; the wheeze started a few days later (ten days ago) and gets worse at home; cold morning air also sets it off.",
                 "minimised": "Maybe the cold weather lately, nothing else really.",
                 "private": "pets, triggers at home",
                 "followups": ["pet", "cat", "dog", "animal", "home", "changed", "allerg", "~trigger", "~worse"],
@@ -201,7 +201,7 @@ OSCE_BLUEPRINTS: dict[str, dict[str, Any]] = {
             },
             {
                 "id": "moh_painkillers", "tier": 2, "topic": "over-the-counter medication overuse",
-                "value": "Taking ibuprofen and codeine-paracetamol tablets almost every day (about 16 days a month) just to get through studio deadlines.",
+                "value": "Taking ibuprofen and codeine-paracetamol tablets on most days (about 16 days a month) just to get through studio deadlines.",
                 "minimised": "Just the usual over-the-counter painkillers when it gets bad.",
                 "private": "how many painkillers you take each week",
                 "followups": ["how often", "how many", "every day", "which painkiller", "codeine", "ibuprofen", "paracetamol", "days a month", "~how much"],
