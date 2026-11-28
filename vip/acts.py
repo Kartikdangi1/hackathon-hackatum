@@ -7,6 +7,7 @@ a request to repeat, and the zone-3 questions ("what do you think is causing it?
 Ported from Samarth's `personas` branch (utterance_kind / heuristic_tone) and adapted to the engine's turn.
 
 kind(text) -> one of
+  unclear      another language, garbled or mostly non-ASCII text ("Hej.", "예.")
   backchannel  "yeah", "mm-hm", "okay"                        (never a new question)
   repeat       "could you say that again?"
   summary      "to summarise, you said..."
@@ -75,14 +76,16 @@ HEALTH_Q = re.compile(r"\b(hospital|admitted|admission|ward|ill|illness|sick|unw
                       r"smok\w*|drink\w*|alcohol|cholesterol|pressure|family history|history|past|"
                       r"kidneys?|liver|stomach|bowels?|bladder|skin|eyes?|ears?|throat|knees?|hips?|back|joints?|bones?|muscles?|"
                       r"thyroid|lungs?|gut|teeth|tooth|dental|vitamins?|supplements?|herbal|scan|x ?ray|mri|ecg|ekg|sugar|glucose|"
-                      r"insulin|inhaler|antibiotics?|painkillers?|steroids?|injections?|jab|pregnan\w*|menopaus\w*|panic|mental)\b")
+                      r"(left|right) (side|arm|leg|hand|part)|which side|insulin|inhaler|antibiotics?|painkillers?|steroids?|injections?|jab|pregnan\w*|menopaus\w*|panic|mental)\b")
 
 
 def kind(text: str) -> str:
     q = normalized(text)
     words = q.split()
     if not words:
-        return "backchannel"
+        return "unclear" if is_unclear(text) else "backchannel"
+    if is_unclear(text):
+        return "unclear"
     if len(words) <= 2 and all(w in BACKCHANNEL for w in words):
         return "backchannel"
     if REPEAT.search(q):
@@ -124,7 +127,13 @@ ABSURD = re.compile(r"\b(you (don t|do not|never) (really )?have a|are you sure 
                     r"i don t think you have|you re not (really )?a)\b")
 
 
+FOREIGN = {"hej", "hola", "bonjour", "hallo", "ciao", "salut", "hall\u00e5", "gracias", "danke", "tack", "merci"}
+
+
 def is_unclear(text: str) -> bool:
-    """Mostly non-ASCII letters: another language or garbled transcription."""
+    """Mostly non-ASCII letters (another script, garbled transcription), or only a foreign word ("Hej.")."""
     letters = [c for c in text if c.isalpha()]
+    words = normalized(text).split()
+    if words and len(words) <= 3 and all(w in FOREIGN for w in words):
+        return True
     return bool(letters) and sum(c.isascii() for c in letters) / len(letters) < 0.6

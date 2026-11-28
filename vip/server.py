@@ -131,6 +131,15 @@ class Live(BaseModel):
     profile: str = ""           # "" = server default (VIP_REALTIME_PROFILE, else "default"); see vip/realtime_config.py
 
 
+def live_prompt(case: dict, p: dict, case_id: str, patient: str, engine_on: bool = True, mem_block: str = "") -> str:
+    """The realtime session prompt (shared with scripts/stress_lib so the stress suite tests exactly what live voice gets).
+    engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn, only when earned
+    (vip/engine.py); then memory, inner life, delivery."""
+    base = engine.instructions(case, p) if engine_on else prompts.patient_instructions(case, p)
+    return (base + VOICE_RULES + mem_block + inner_life.block(case_id, patient)
+            + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
+
+
 def _messages(history: list[dict], me: str) -> list[dict]:
     """Map the shared transcript to chat roles from the point of view of ``me``."""
     return [{"role": "assistant" if h["role"] == me else "user", "content": h["text"]}
@@ -294,10 +303,7 @@ async def realtime_session(lv: Live) -> dict:
     mem_block, trust_start = memory.block(mem, case)
     # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
     # only when earned (vip/engine.py); then memory, inner life, delivery.
-    base = engine.instructions(case, p) if lv.engine else prompts.patient_instructions(case, p)
-    instructions = (base + VOICE_RULES + mem_block
-                    + inner_life.block(lv.case, lv.patient)
-                    + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
+    instructions = live_prompt(case, p, lv.case, lv.patient, lv.engine, mem_block)
     extra = {} if opts["transcription_language"] == "en" else {"transcription_language": opts["transcription_language"]}
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise, **extra)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],

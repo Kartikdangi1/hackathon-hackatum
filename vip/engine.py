@@ -96,8 +96,14 @@ MEDICAL = re.compile(r"\b(pain|ache|symptom|cough|fever|rash|vomit|nausea|dizz|f
 # (biography, improvised consistently); 3 inner world = free (feelings, lay theories, questions, reactions), referring
 # to medical facts only once they are disclosed. A turn's zone decides what the per-reply note allows.
 FREE_ZONES = frozenset({"life", "inner", "reaction"})
-REACTION_ONLY = frozenset({"summary", "explanation", "reassurance", "instruction", "invite", "repeat"})
-ACT_KINDS = frozenset({"explanation", "reassurance", "summary", "instruction", "invite", "repeat", "backchannel", "statement"})
+
+
+def free_length(out: dict) -> bool:
+    """Does this turn get the longer, concrete free-zone reply length (vip/delivery.py free=True)? Not for a sound, a request to
+    repeat or garbled input (a few words), and not while he is irritated or angry (his mood state caps him at two short sentences)."""
+    return out["zone"] in FREE_ZONES and out["kind"] not in ("backchannel", "unclear", "repeat") and out["mood"]["name"] == "calm"
+REACTION_ONLY = frozenset({"summary", "explanation", "reassurance", "instruction", "invite", "repeat", "unclear"})
+ACT_KINDS = frozenset({"explanation", "reassurance", "summary", "instruction", "invite", "repeat", "backchannel", "statement", "unclear"})
 CONCERNING = re.compile(r"\b(heart|angina|cardiac|coronary|arter\w+|blocked|blockage|serious|attack|failure|cancer)\b")
 
 
@@ -221,6 +227,7 @@ def tag(question: str, case: dict) -> list[tuple[str, float]]:
 # is a history question. A HIDDEN fact whose only strong hit is such a word is not touched unless the question also names a
 # health topic (acts.is_health_question) or the previous turn was already about that fact.
 LIFE_ONLY_CONCEPTS = frozenset({"family"})
+RELATIVES = frozenset({"father", "dad", "mother", "mum", "parent", "brother", "sister", "relative"})
 
 
 def life_only(fid: str, question: str, case: dict, st: "EngineState") -> bool:
@@ -230,7 +237,11 @@ def life_only(fid: str, question: str, case: dict, st: "EngineState") -> bool:
     q = question.lower()
     hits = {c.lstrip("~").lower() for c in f.get("concepts", ()) if not c.startswith("~")
             and c.lower() in q and _bounded(c.lstrip("~").lower()).search(q)}
-    return bool(hits) and hits <= LIFE_ONLY_CONCEPTS and not acts.is_health_question(question)
+    # "Come on, brother" / "Brother." is a way of addressing him, not a question about his brother: a relative word
+    # that nobody possesses ("your brother", "his father", "the mother") is a vocative.
+    hits = {h for h in hits if not (h in RELATIVES and not re.search(
+        r"\b(your|his|her|their|my|the|a|any|did|does|has|have|had|was|were|about|of)\s+(?:\w+\s+)?" + re.escape(h), q))}
+    return not acts.is_health_question(question) and (not hits or hits <= LIFE_ONLY_CONCEPTS)
 
 
 def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str, float]]) -> list[str]:
@@ -457,6 +468,9 @@ def _reaction_line(kind: str, heard: str, patient: str, st, vec: dict | None) ->
                 "style; never refuse and never say you already said it.")
     if kind == "backchannel":
         return "That was only a sound of acknowledgement: reply with one or two words, or nothing. No facts."
+    if kind == "unclear":
+        return ("You could not make out what was said (another language, noise, garbled): " + r("unclear") +
+                " Say only that, in at most one short sentence: no tangent, no symptom, and never your opening line again.")
     return "The doctor made a remark rather than asked a question: " + r("statement")
 
 
@@ -499,24 +513,26 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
                      "think of.'); add no symptom, diagnosis, medicine, test, hospital stay, event or number. Do not change the "
                      "subject and do not say you never thought about it.")
     elif zone == "life":
-        parts.append("- This is about your everyday life, not your health (zone 2: free). Answer the question that was asked FIRST, "
+        parts.append("- This is about your everyday life (zone 2: free). Answer the question that was asked FIRST, "
                      "with the actual detail (the time, the name, the place, how long), from YOUR LIFE, in your own words; then, if it "
                      "suits you, add a little colour. If the exact detail is not written there, make up a small believable one and "
-                     "keep it the same for the rest of the visit. A concrete answer, not 'nothing much', not a cover line, not a "
+                     "keep it the same for the rest of the visit. Never repeat your opening line. A concrete answer, not 'nothing much', not a cover line, not a "
                      "deflection or a change of subject; this is not a private topic even if it mentions your family or your meals. "
-                     "No medical content.")
+                     "Do not volunteer medical facts here; but if the question is really why you came, the one thing you came for "
+                     "(your presenting complaint) is always fine to say.")
+    locked = [f["topic"] for f in facts.values() if f["tier"] >= 2 and st is not None and st.said.get(f["id"]) != "true"
+              and f["id"] not in {a["id"] for a in allowed}]
+    hold = (f" Your PRIVATE TOPICS stay private in this answer ({', '.join(locked)}): no relative, no worst-case fear, no "
+            "'what if it is my heart', unless a [fact] above lets you; speak your own guess or an everyday worry instead."
+            if locked else "")
     if zone == "reaction" and st is not None:
-        parts.append("- " + _reaction_line(kind, heard or question, patient, st, vec))
+        short = kind in ("backchannel", "unclear", "repeat")
+        parts.append("- " + _reaction_line(kind, heard or question, patient, st, vec) + ("" if short else hold))
     if zone == "inner":
         which = persona_spec.reaction(patient, "theory_question" if kind == "theory" else "feelings_question")
         extra = ""
         if kind == "feelings" and worries:
             extra = f" An everyday worry you may voice: {worries[(st.turn if st else 0) % len(worries)]}."
-        locked = [f["topic"] for f in facts.values() if f["tier"] >= 2 and st is not None and st.said.get(f["id"]) != "true"
-                  and f["id"] not in {a["id"] for a in allowed}]
-        hold = (f" Your PRIVATE TOPICS stay private in this answer ({', '.join(locked)}): no relative, no worst-case fear, no "
-                "'what if it is my heart', unless a [fact] above lets you; speak your own guess or an everyday worry instead."
-                if locked else "")
         parts.append("- This asks for YOUR OWN guess or feelings (zone 3: free). " + which + extra +
                      " Be specific, in your own words, as a person: a lay guess is a guess, not a fact. You may refer to your "
                      "symptoms or history only if you have already said them; never add a new symptom, diagnosis or medicine." + hold)
@@ -528,6 +544,9 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
                      "true; say you would not put it like that, and add no new fact.")
     if mood_note:
         parts.append(mood_note)
+    if st is not None and st.turn >= 2:
+        parts.append("Your opening line was already said at the start of the visit: never say it again, whatever the doctor says "
+                     "(a greeting, a noise, an odd word, 'what is the issue?'): answer what is asked now, in new words.")
     parts.append("Say nothing medical beyond this list and what you already said earlier. (Only medical facts are locked: your "
                  "life, your feelings, your guesses and your questions to the doctor are yours to give freely.)")
     if zone in FREE_ZONES:
@@ -535,7 +554,7 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
     else:
         parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
                      "differently or give a little more of the cover line, like a real person warming up.")
-    if zone in FREE_ZONES and kind != "backchannel":
+    if zone in FREE_ZONES and kind not in ("backchannel", "unclear", "repeat") and not (st is not None and st.mood >= mood.IRRITATED):
         parts.append("Talk like a person: one to four spoken sentences, with at least one concrete personal detail; the odd 'uh' or "
                      "'um' where you'd hesitate.")
     else:

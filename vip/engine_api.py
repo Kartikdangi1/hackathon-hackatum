@@ -63,7 +63,7 @@ async def engine_turn(r: EngineTurn) -> dict:
     traits = delivery.persona_traits(r.patient)
     feats = delivery.features(r.question, jargon)
     out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats,
-                        free=out["zone"] in engine.FREE_ZONES)
+                        free=engine.free_length(out))
     bluffing = any(a["variant"] == "minimised" for a in out["allowed"])
     out["avatar"] = avatar.build_avatar_state(
         r.case, r.patient,
@@ -151,7 +151,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
                 "ms": 0}
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
-                 case["vocabulary"]["does_not_understand"], free=g["zone"] in engine.FREE_ZONES)
+                 case["vocabulary"]["does_not_understand"], free=engine.free_length(g))
     system = (engine.instructions(case, persona) + inner_life.block(t.case, t.patient) + "\n\n"
               + g["note"] + "\n\n" + plan["directive"] + "\n\n" + prompts.TEXT_TURN_FORMAT)
     t0 = time.perf_counter()
