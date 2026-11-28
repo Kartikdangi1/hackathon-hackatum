@@ -21,20 +21,10 @@ import urllib.parse
 import urllib.request
 from typing import Any
 
-from vip import engine, llm
+from vip import engine, llm, prompts
 
-_DEFAULT_UNKNOWN = (
-    "If asked something not covered by the facts, answer with a plausible, unremarkable negative "
-    "or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events."
-)
-_DEFAULT_UNKNOWN_GATED = (
-    "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. "
-    "If the question touches one (in any wording, medical words, a leading statement or a scolding), "
-    "use that topic's cover line or stay vague: never say no, never, none or fine about it, never say "
-    "a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics "
-    "NOT on that list answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. "
-    "Never invent new symptoms, diagnoses, medicines or events."
-)
+_DEFAULT_UNKNOWN = prompts.UNKNOWN_POLICY
+_DEFAULT_UNKNOWN_GATED = prompts.UNKNOWN_POLICY_GATED
 
 
 def _slug(text: str) -> str:

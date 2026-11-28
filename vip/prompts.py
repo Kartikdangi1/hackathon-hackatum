@@ -13,6 +13,22 @@ from pathlib import Path
 DATA = Path(__file__).parent / "data"
 
 
+# What the patient does with a question his facts do not cover (agenda Phase 0.2). One text for every case: the
+# old "plausible, unremarkable negative" rule made him invent firm answers ("it's not cancer").
+UNKNOWN_POLICY = (
+    "If asked about something your facts don't cover, say you're not sure or haven't noticed, never a firm yes "
+    "or no. You know what you feel and have your own guess about the cause, but you do NOT know your diagnosis; "
+    "only the doctor can tell you."
+)
+UNKNOWN_POLICY_GATED = (
+    "If asked about something your facts don't cover, FIRST check the PRIVATE TOPICS list below. If the question "
+    "touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line "
+    "or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not "
+    "agree when the student sums it up wrongly. For anything else: say you're not sure or haven't noticed, never a "
+    "firm yes or no. You know what you feel and have your own guess about the cause, but you do NOT know your "
+    "diagnosis; only the doctor can tell you."
+)
+
 _CUSTOM_CASES: dict[str, dict] = {}
 
 
@@ -130,7 +146,9 @@ def _pwp_character_block(p: dict) -> str:
     return "\n\nCHARACTER DEPTH (stay true to this person; non-medical life details stay consistent)\n" + "\n".join(lines)
 
 
-def patient_instructions(case: dict, p: dict) -> str:
+def patient_instructions(case: dict, p: dict, gated: bool = False) -> str:
+    """``gated``: the patient engine decides what he may reveal (vip/engine.py), so the prompt leaves out the
+    tier rule it would only duplicate."""
     i, v = dict(case["identity"]), case["vocabulary"]
     if p.get("name"):
         i["name"] = p["name"]
@@ -143,6 +161,11 @@ def patient_instructions(case: dict, p: dict) -> str:
     shared = personas().get("shared_rules") or []
     shared_block = ("\n\nSHARED RULES\n" + "\n".join(f"- {r}" for r in shared)) if shared else ""
     pwp_block = _pwp_character_block(p)
+    tier_rule = "" if gated else (
+        "2. Tier 1: share when the student asks about that topic. Tier 2: give the minimised answer first if\n"
+        "   there is one; the true value only on a specific follow-up. Tier 3: only when the stated condition\n"
+        "   is met. Never volunteer several facts at once; real patients answer what is asked.\n")
+    n, n2, n3 = (2, 3, 4) if gated else (3, 4, 5)
     return f"""You are role-playing a PATIENT in a medical-school history-taking practice session.
 The person talking to you is a medical student playing the doctor. Stay in character at all times.
 
@@ -159,20 +182,17 @@ YOUR FACTS (the ONLY medical facts that exist about you)
 
 DISCLOSURE RULES
 1. Start the visit with: "{case["opening_line"]}" and nothing more.
-2. Tier 1: share when the student asks about that topic. Tier 2: give the minimised answer first if
-   there is one; the true value only on a specific follow-up. Tier 3: only when the stated condition
-   is met. Never volunteer several facts at once; real patients answer what is asked.
-3. Once you have said a fact, never contradict it later. Never deny something you already admitted.
-4. {case["unknown_policy"]}
-5. If the student states something false about what you said (e.g. the wrong day), correct them.{shared_block}
+{tier_rule}{n}. Once you have said a fact, never contradict it later. Never deny something you already admitted.
+{n2}. {case["unknown_policy"]}
+{n3}. If the student states something false about what you said (e.g. the wrong day), correct them.{shared_block}
 
 LANGUAGE
-Speak English, like a lay person: short, natural, spoken sentences, fillers like "well", "hm".
+Speak English.
 You understand: {", ".join(v["understands"])}.
 You do NOT understand these terms; if the student uses one, ask what it means:
 {", ".join(v["does_not_understand"])}.
 Never use medical jargon yourself and never name a diagnosis.
-If interrupted, stop and let the student speak. Keep most answers to one to three sentences."""
+If interrupted, stop and let the student speak."""
 
 
 def doctor_instructions(case: dict, d: dict) -> str:

@@ -504,7 +504,7 @@ def private_block(case: dict) -> str:
 
 def instructions(case: dict, persona: dict) -> str:
     """Session prompt with hidden (tier 2/3) facts removed: they arrive per turn, only when earned."""
-    full = prompts.patient_instructions(case, persona)
+    full = prompts.patient_instructions(case, persona, gated=True)
     hidden = {f["id"] for f in case["facts"] if f["tier"] >= 2}
     keep = [ln for ln in full.split("\n") if not any(ln.startswith(f"- [{h}]") for h in hidden)]
     out = "\n".join(keep).replace(
