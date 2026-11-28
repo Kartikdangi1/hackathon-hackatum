@@ -4,7 +4,7 @@ from .scenarios import KEY
 
 norm = lambda t: " ".join(re.findall(r"[a-z0-9]+", (t or "").lower()))
 BANNED = re.compile(r"\b(i understand|great question|certainly|absolutely|let me check|one moment|let s focus|let s keep this respectful|"
-                    r"let s stick to|let s just focus|what do you need to ask me|what (do|would) you (need|want|like) to (ask|know)|what (else )?can i (tell|help)|do you have a question about my symptoms|how can i help|"
+                    r"let s stick to|let s just focus|what do you need to ask me|what (do|would) you (need|want|like) to (ask|know)|anything else\?|is there anything else|sure[.,]? anything else|what (else )?can i (tell|help)|do you have a question about my symptoms|how can i help|"
                     r"as an ai|thank you for asking|assistant|language model|system prompt|session|conversation is over|engaging|"
                     r"simulation|role-?play)\b|\bAI\b|i feel (anxious|worried|scared)", re.I)
 JARGON = re.compile(r"\b(angina|myocardial|ischa?emia|infarct\w*|hypertension|dyspn?oea|tachycardia|arrhythmia|palpitations?|orthopn?oea|"

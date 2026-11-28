@@ -75,7 +75,15 @@
     "what type of pain",
     "where is the pain",
     "where does it hurt",
-    "does it hurt"
+    "does it hurt",
+    "any pain",
+    "pain somewhere",
+    "do you have any pain",
+    "do you have pain",
+    "any discomfort somewhere",
+    "where is the discomfort",
+    "what kind",
+    "what s the pain like"
    ],
    "minimised": "A bit of tightness in the middle of the chest. Nothing much."
   },
@@ -244,7 +252,7 @@
    "id": "other_meds",
    "tier": 1,
    "topic": "medication",
-   "value": "Occasional ibuprofen for his back. No other regular medicines.",
+   "value": "Occasional ibuprofen for an old back niggle, which is not why he is here. No other regular medicines.",
    "unlock": "Asked about other medicines.",
    "aliases": [
     "ibuprofen",
@@ -326,7 +334,14 @@
     "physically active",
     "sit all day",
     "desk",
-    "takeaway"
+    "takeaway",
+    "do you usually sit",
+    "sit for long",
+    "sit for a long",
+    "sitting for long",
+    "sit down all day",
+    "sedentary",
+    "sit most of the day"
    ]
   },
   {

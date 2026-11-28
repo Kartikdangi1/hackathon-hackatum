@@ -63,7 +63,8 @@ DIRECT_CONCERN = re.compile(r"\b(worried|worry|afraid|scared|frightened|fear|con
 HYPOTHESIS_START = re.compile(r"^(maybe|perhaps|could it be|might it be|could this be|could that be|is it (just|because|possible|from)|"
                               r"do you think it s|it could be|it might be|it may be|that could be|that might be|what if|is it maybe)\b")
 SYMPTOMS = ("breathless", "radiation", "onset", "duration", "rest_pain")   # next associated symptom for a broad question
-SMALLTALK = re.compile(r"\b(married|your husband|your kids|children|grandchildren|your job|for a living|hobbies|"
+SMALLTALK = re.compile(r"\b(profession|occupation|how old|your age|what age|what is your age|your name|where do you live|where are you from|"
+                       r"married|your husband|your kids|children|grandchildren|your job|for a living|hobbies|"
                        r"for fun|weather|busy day|how are you|nice day|waiting room|football|holiday|weekend)\b", re.I)
 APOLOGY = re.compile(r"\b(out of line|i apologi[sz]e|my apologies|my mistake|i shouldn t have|"
                      r"i didn t mean that|that was rude|sorry (about|for) that|sorry that was)\b", re.I)
@@ -169,6 +170,8 @@ class PatientMemory:
     # ---- classification: keyword aliases (instant). The LLM is only asked about tone when needed.
     def match(self, question: str) -> list[str]:
         q = normalized(question)
+        if q in ("where", "where exactly", "where about", "whereabouts", "which side", "how bad", "what kind", "what is it like"):
+            return ["cc_tight"]          # one-word follow-ups about the complaint
         return [i for i in ORDER if any(a and contains(q, a) for a in self._aliases[i])]
 
     def tone_for(self, question: str) -> str:
@@ -399,7 +402,8 @@ class PatientMemory:
             return out
         if not ids and tone == "smalltalk":
             out["unknown"] = True
-            out["guidance"] = "Small talk. Answer naturally and personally from your life details. No health topic."
+            out["guidance"] = ("Small talk or a question about who you are (name, age, job, family, home). Answer naturally and personally from "
+                               "your identity and life details. No health topic. Never stay silent.")
             return out
         if not ids and manner == "warm":
             out["unknown"] = True
@@ -411,8 +415,9 @@ class PatientMemory:
             self.unknowns, self.last_unknown = n + 1, q
             out["unknown"] = True
             if again:
-                out["guidance"] = ("They asked this again. Do not repeat your last answer: engage. Answer from already_said, "
-                                   "or ask what exactly they want to know. Never claim not to know your own symptoms.")
+                out["guidance"] = ("They asked this again. Do not repeat your last answer: engage in character. React to the repeated "
+                                   "question ('Chess? What's that got to do with anything?'), or answer from already_said. Never ask the "
+                                   "doctor what they want to know. Never claim not to know your own symptoms.")
                 return out
             out["guidance"] = ("Nothing NEW in your memory for this. Answer from already_said and your persona: if they ask "
                                "about something you already told them (where, what it feels like, when), answer it "
@@ -443,6 +448,9 @@ class PatientMemory:
                 self.order.append(fid)
             self.asked[fid] = self.asked.get(fid, 0) + 1
             self.last = fid
+        if any(x["repeat"] for x in out["say"]) and "guidance" not in out:
+            out["guidance"] = ("You already told them this and they are asking again (where it is, what it feels like...). Answer again in a "
+                               "few DIFFERENT words, briefly and in your style. Never stay silent and never refuse.")
         negs = [x for x in out["say"] if self._facts[x["id"]].get("negative")]
         for x in negs:
             x["negative"] = True

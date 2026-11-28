@@ -151,8 +151,12 @@ async function startLive() {
   async function askMemory(item) {
     let question = "";
     try { question = JSON.parse(item.arguments || "{}").question || ""; } catch (_) {}
-    let out = { output: JSON.stringify({ unknown: true, guidance: "Be vague and short." }) };
-    try { out = await (await api("/api/patient/memory", { session_id: sess.session_id, question })).json(); } catch (_) {}
+    let out = { output: JSON.stringify({ unknown: true, guidance: "The lookup failed. Say only: 'Sorry, give me a second.' Do not describe any symptom, location or body part. Do not ask the doctor anything." }) };
+    try { out = await (await api("/api/patient/memory", { session_id: sess.session_id, question })).json(); }
+    catch (err) {
+      status("Lost the consultation on the server (was it restarted?). Press Restart consultation, then Start live voice.");
+      $("banner").textContent = "The server lost this consultation (restart?). Press Restart consultation."; $("banner").hidden = false;
+    }
     dc.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: item.call_id, output: out.output } }));
     if (out.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: out.instructions, audio: { output: { speed: out.speed } } } }));
     dc.send(JSON.stringify({ type: "response.create" }));

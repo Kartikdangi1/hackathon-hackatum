@@ -59,7 +59,7 @@ class Live(BaseModel):
 
 
 ASSISTANT_PHRASES = re.compile(r"(i.m here to help|let.s keep this|respectful|how can i help|let.s focus|how may i assist|"
-                               r"what do you need to ask me|what would you like to know|as an ai|language model)", re.I)
+                               r"what do you need to ask me|what would you like to know|as an ai|language model|anything else\?|is there anything else|sure[.,]? anything else)", re.I)
 
 
 class Said(BaseModel):

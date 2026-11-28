@@ -192,6 +192,10 @@ class QuickPatient(Base):
         try:
             r = await chat(PATIENT_TEXT_MODEL, self._sys(), msgs, "mini")
             t.patient = r.get("speech", r.get("text", "")) or ""
+            if not t.patient.strip():           # the browser asks again when a reply comes back empty (dead-air guard)
+                t.retries = 1
+                r = await chat(PATIENT_TEXT_MODEL, self._sys(), msgs, "mini", temperature=1.0)
+                t.patient = r.get("speech", r.get("text", "")) or ""
         except Exception as e:
             t.error = f"{type(e).__name__}: {e}"
         t.first_ms = t.total_ms = (time.perf_counter() - t0) * 1000

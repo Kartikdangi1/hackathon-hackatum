@@ -28,7 +28,7 @@ def test_instructions_hold_no_case_facts():
     for pid in PERSONAS:
         case, spec, init = memory.load("chest_pain", pid)
         text = prompts.persona_realtime_instructions(spec, init).lower()
-        for word in ("ramipril", "cigarette", "cholesterol", "licence", "pulled", "tuesday", "father", "tight"):   # "heart" is allowed: the anxious reaction to a benign explanation is "could it still be my heart?"
+        for word in ("ramipril", "cigarette", "cholesterol", "licence", "pulled", "tuesday", "father"):   # the complaint itself ("tight", "chest") IS in the base instructions on purpose   # "heart" is allowed: the anxious reaction to a benign explanation is "could it still be my heart?"
             assert word not in text
         assert "training simulation" in text and "let's keep this respectful" in text   # frame and named bans
 
@@ -522,3 +522,45 @@ def test_assistant_phrases_are_logged_as_critical_and_exit_audio_is_offered():
         assert out.get("critical"), bad
     assert len(server.MEMORY[s["session_id"]].critical) == 2
     assert not c.post("/api/patient/said", json={"session_id": s["session_id"], "text": "Bit of tightness, that's all."}).json().get("critical")
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+def test_presenting_complaint_is_in_the_base_instructions_and_matches_the_first_tool_answer(pid):
+    case, spec, init = memory.load("chest_pain", pid)
+    t = prompts.persona_realtime_instructions(spec, init)
+    assert spec["complaint"] in t and "middle of the chest" in t
+    assert "ONLY health problem you know about" in t and "Your back is not why you are here" in t
+    assert mem(pid).ask("What's the issue?")["say"][0]["text"] == spec["complaint"]     # one source of truth, never contradicts the tool
+    for band in ("tense", "open"):                                                       # every rebuilt instruction set keeps it
+        for mood in ("calm", "angry"):
+            assert spec["complaint"] in prompts.persona_realtime_instructions(spec, init, band, mood, True)
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+@pytest.mark.parametrize("q", ["What's the issue, though?", "Any pain?", "Do you have any pain somewhere?", "Where?"])
+def test_openers_and_one_word_follow_ups_reach_the_chest_complaint(pid, q):
+    m = mem(pid)
+    r = m.ask(q, tone=memory.heuristic_tone(q))
+    assert r["say"] and r["say"][0]["id"] == "cc_tight" and "middle of the chest" in r["say"][0]["text"]
+    r2 = m.ask("Where?")                                    # a follow-up after the complaint was said
+    assert r2["say"][0]["id"] == "cc_tight" and "middle of the chest" in r2["say"][0]["text"]
+
+
+def test_other_meds_cannot_be_read_as_a_complaint():
+    case = memory.load("chest_pain", "downplayer")[0]
+    f = next(x for x in case["facts"] if x["id"] == "other_meds")
+    assert "old back niggle" in f["value"] and "not why he is here" in f["value"]
+
+
+def test_anything_else_is_a_banned_patient_phrase():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    import vip.server as server
+    c = TestClient(server.app)
+    sid = c.post("/api/realtime/session", json={"patient": "downplayer"}).json()["session_id"]
+    for bad in ("Sure. Anything else?", "Is there anything else?", "Sure, anything else"):
+        assert c.post("/api/patient/said", json={"session_id": sid, "text": bad}).json().get("critical"), bad
+    assert not c.post("/api/patient/said", json={"session_id": sid, "text": "No, that's it. Nothing else."}).json().get("critical")
+    for pid in PERSONAS:
+        _, spec, init = memory.load("chest_pain", pid)
+        assert '"anything else?"' in prompts.persona_realtime_instructions(spec, init)

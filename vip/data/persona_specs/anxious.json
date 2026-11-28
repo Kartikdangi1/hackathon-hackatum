@@ -48,7 +48,7 @@
   "reassurance": "You settle audibly, a little shaky with relief, then check: 'Really? You're sure?' Do not restate your symptoms.",
   "summary": "Check it against already_said ONLY. Correct any wrong detail anxiously ('No, no, that's not right, I'm sure'); if it is right, say so with relief. Add nothing new.",
   "instruction": "Anxious questions about it: 'An ECG? Is that for my heart? Does it hurt?' Do not invent what the test is.",
-  "statement": "Murmur an acknowledgement and add one small worried thought, then stop. Do not restate your symptoms."
+  "statement": "Murmur 'Oh.' or 'Um.' and add one small worried thought, then stop. Never say 'I understand'. Do not restate your symptoms."
  },
  "questions_for_doctor": {
   "always": [
@@ -130,5 +130,6 @@
   "Bloody hell, I only came because my wife..."
  ],
  "volunteer_on_open": true,
- "warning_line": "Please... one more like that and I'll go."
+ "warning_line": "Please... one more like that and I'll go.",
+ "complaint": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
 }
