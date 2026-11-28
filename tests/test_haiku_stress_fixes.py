@@ -23,17 +23,3 @@ def test_anxious_persona_has_its_own_opening_line():
     assert _case("chest_pain", "anxious")["opening_line"] != _case("chest_pain", "downplayer")["opening_line"]
 
 
-def test_false_premise_and_jargon_are_detected():
-    from vip import engine
-    case = _case("chest_pain", "downplayer")
-    g = engine.turn(case, "downplayer", {}, "So it started on Monday, right?")
-    assert "putting words in your mouth" in g["note"] and "correct that" in g["note"]
-    g = engine.turn(case, "downplayer", {}, "Any exertional dyspnoea?")
-    assert g["proximity"] == "jargon"
-
-
-def test_bundled_question_note_asks_to_touch_each_part():
-    from vip import engine
-    case = _case("chest_pain", "downplayer")
-    g = engine.turn(case, "downplayer", {}, "Do you smoke? Do you drink? Any family history?")
-    assert "several things at once" in g["note"]

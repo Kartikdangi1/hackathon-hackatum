@@ -109,15 +109,56 @@ def _headers() -> dict:
     return {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}
 
 
+def mind_model() -> str:
+    """The model for the patient's single thinking pass (VIP_MIND_MODEL overrides the text model)."""
+    cfg = text_cfg()
+    return os.environ.get("VIP_MIND_MODEL") or ("gpt-5.4-nano" if cfg["provider"] == "openai" else cfg["model"])
+
+
+async def chat_json_stream(system: str, messages: list[dict], temperature: float = 0.7, max_tokens: int = 260,
+                           model: str | None = None):
+    """Streamed JSON chat completion: yields the text deltas as they arrive (the caller can read the first fields of the
+    object before the rest exists). Offline stub yields one complete object."""
+    if text_fake():
+        n = sum(m["role"] == "user" for m in messages)
+        yield json.dumps({"feeling": "calm", "thought": "(fake)", "say": f"(fake reply {n})", "leaving": "no"})
+        return
+    cfg = text_cfg()
+    headers = {"Authorization": f"Bearer {cfg['key'] or 'none'}"}
+    body = {"model": model or cfg["model"], "temperature": temperature, "stream": True,
+            "response_format": {"type": "json_object"},
+            "messages": [{"role": "system", "content": system}, *messages]}
+    body["max_completion_tokens" if cfg["provider"] == "openai" else "max_tokens"] = max_tokens
+    m = body["model"]
+    if m.startswith(("gpt-5", "o")) and cfg["provider"] == "openai":     # reasoning models: no temperature, no thinking
+        body.pop("temperature")
+        body["reasoning_effort"] = os.environ.get("VIP_MIND_EFFORT") or ("none" if m.startswith("gpt-5.") else "minimal")
+    async with _client().stream("POST", f"{cfg['base']}/chat/completions", headers=headers, json=body,
+                                timeout=CHAT_TIMEOUT_S) as r:
+        r.raise_for_status()
+        async for line in r.aiter_lines():
+            if not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                delta = json.loads(data)["choices"][0]["delta"].get("content") or ""
+            except (json.JSONDecodeError, KeyError, IndexError):
+                continue
+            if delta:
+                yield delta
+
+
 async def chat_json(system: str, messages: list[dict], temperature: float = 0.7,
-                    max_tokens: int | None = None) -> dict:
+                    max_tokens: int | None = None, model: str | None = None) -> dict:
     """One chat completion that must return a JSON object."""
     if text_fake():
         n = sum(m["role"] == "user" for m in messages)
         return {"speech": f"(fake reply {n})", "fact_ids": []}
     cfg = text_cfg()
     headers = {"Authorization": f"Bearer {cfg['key'] or 'none'}"}
-    body = {"model": cfg["model"], "temperature": temperature,
+    body = {"model": model or cfg["model"], "temperature": temperature,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, *messages]}
     # OpenAI wants max_completion_tokens (max_tokens is refused by its newer models); the other

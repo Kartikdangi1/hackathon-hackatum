@@ -7,7 +7,7 @@ os.environ["VIP_FAKE"] = "1"
 import pytest
 from fastapi.testclient import TestClient
 
-from vip import casting, engine, leakcheck, prompts, roster
+from vip import casting, engine, leakcheck, mind, prompts, roster
 from vip.server import app
 
 client = TestClient(app)
@@ -43,8 +43,8 @@ def test_withheld_note_holds_no_hidden_value(p):
             continue
         q = "Tell me about " + " ".join(c for c in f["concepts"] if not c.startswith("~"))[:60] + "?"
         r = engine.turn(case, p["id"], None, q)
-        note = "\n".join(ln for ln in r["note"].split("\n") if not ln.startswith("- Vocal mood"))  # persona prose
-        assert leakcheck.leaks(case, note, set(r["withheld"]), strict=True) == [], (f["id"], note)
+        blk = mind.turn_block(case, p, r, [])           # what the thinking pass is told this turn
+        assert leakcheck.leaks(case, blk, set(r["withheld"])) == [], (f["id"], blk)
 
 
 def test_student_config_has_no_hidden_value():

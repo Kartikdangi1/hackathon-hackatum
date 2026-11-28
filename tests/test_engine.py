@@ -67,9 +67,6 @@ def test_validator():
 
 
 def test_engine_endpoints():
-    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
-    assert r["note"].startswith("CASE FACTS FOR THIS REPLY ONLY") and r["plan"]["directive"]
-    assert r["plan"]["state"]["trust"] == r["state"]["trust"]           # one trust, no double count
     t = client.post("/api/engine/patient_turn", json={"patient": "anxious", "history": [
         {"role": "doctor", "text": "(enters)"}, {"role": "patient", "text": "Hi."},
         {"role": "doctor", "text": "What brings you in?"}]}).json()
@@ -136,11 +133,6 @@ def test_tier_3_needs_warmth():
     assert warm[1]["ice"] == "true"
 
 
-def test_voice_turn_records_the_said_ledger():
-    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
-    assert r["state"]["said"] == {"smoking": "minimised"}
-
-
 def test_validator_allows_asking_about_jargon_and_everyday_numbers():
     assert validate.validate("Angina? What's that, then?", CASE, []) == []
     assert validate.validate("I don't know what angina means.", CASE, []) == []
@@ -192,19 +184,6 @@ def test_family_history_needs_warmth_and_a_return_cold_does_not():
                       "I appreciate you telling me. Is there any heart trouble in the family at all?"])
     assert back[1]["family_hx"] == "true"
     assert "family_hx" not in run_turns(["Any heart trouble in your family?"])[0]
-
-
-def test_quoting_as_a_claim_is_still_leading():
-    got = run_turns(["Do you smoke?", "How many, you said five, right?"])
-    assert got[1]["smoking"] != "true"
-    r = engine.turn(CASE, "downplayer", None, "So you told me you never smoke?")
-    assert "putting words in your mouth" in r["note"]
-
-
-def test_earned_truth_note_tells_him_to_say_it():
-    a = engine.turn(CASE, "downplayer", None, "Do you smoke?")
-    b = engine.turn(CASE, "downplayer", a["state"], "On a normal day, how many?")
-    assert "Say it in THIS reply" in b["note"]
 
 
 def test_say_again_is_not_warmth_and_health_concerns_is_not_a_worry_question():

@@ -15,7 +15,7 @@ import uuid
 from pathlib import Path
 
 from vip import casting, llm, naturalness, prompts
-from vip.engine_api import MindReq, TextTurn, engine_mind, engine_patient_turn
+from vip.engine_api import TextTurn, engine_patient_turn
 
 ROOT = Path(__file__).resolve().parent.parent
 CERTS = ROOT / "logs" / "certify"
@@ -125,22 +125,12 @@ async def conversation(style: str, persona: str, case_id: str, note: str, turns:
     for _ in range(turns):
         d = await doctor_turn(style, history[1:], examples, note, meter)
         history.append({"role": "doctor", "text": d.get("speech", "")})
-        # The patient's mind step runs in parallel with the reply, as in the browser (vip/agenda.py).
-        reply = asyncio.ensure_future(engine_patient_turn(TextTurn(case=case_id, patient=persona, history=list(history), state=state, visit=visit)))
-        mind = asyncio.ensure_future(engine_mind(MindReq(case=case_id, patient=persona, history=list(history), state=state))) \
-            if visit != "results" else None
-        p = await reply
-        m = await mind if mind else None
+        p = await engine_patient_turn(TextTurn(case=case_id, patient=persona, history=history, state=state, visit=visit))
         if meter:
             meter.track("x" * 6000, [{"content": json.dumps(history)}], p)  # rough: prompt + history
-        state = {**p["state"], "agenda": m["agenda"]} if m else p["state"]
+        state = p["state"]
         history.append({"role": "patient", "text": p["speech"]})
-        ended = bool(p.get("closing"))
-        if m and m["follow_up"]:
-            fu = m["follow_up"]
-            if fu.get("speech"):
-                history.append({"role": "patient", "text": fu["speech"]})
-            ended = ended or (fu["kind"] in ("closing", "giving_up") and (bool(fu.get("speech")) or "?" not in p["speech"]))
+        ended = bool(p.get("ended"))
         said_log.append({"allowed": p.get("allowed"), "withheld": p.get("withheld"),
                          "proximity": p.get("proximity"), "trust": p.get("trust"), "problems": p.get("problems")})
         if d.get("done") or p.get("exit_action") == "walkout" or ended:

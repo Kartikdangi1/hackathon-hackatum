@@ -74,14 +74,6 @@ def test_tier2_threshold_applies_to_followups():
     assert E.gate(f, st, hard, followup=True) == "true"
 
 
-def test_fallback_never_repeats_a_said_minimised_line():
-    from vip.engine_api import _core
-    line = "I take the little tablets from the doctor, more or less."
-    already = {_core("Uh, " + line)}
-    out = validate.fallback([{"id": "w", "variant": "minimised", "text": line}], already)
-    assert _core(out) not in already
-
-
 def test_custom_female_on_male_case_gets_no_wife_or_relatives():
     c = casting.cast(prompts.load_case("chest_pain"),
                      {"id": "custom_x", "name": "Lena Roth", "age": 50, "gender": "female", "job": "nurse"})

@@ -39,7 +39,9 @@ def test_config_and_avatar_carry_age_and_gender():
 def test_tier_gating():
     low = engine.turn(CASE, P, None, "Do you still take your water tablets?")
     assert ids(low) == [("water_tablets", "minimised")]
-    assert "toilet" not in low["note"] and "church" not in low["note"]
+    from vip import mind
+    blk = mind.turn_block(CASE, prompts.persona("patients", P), low, [])
+    assert "toilet" not in blk and "church" not in blk
     fall = engine.turn(CASE, P, None, "Have you had any falls at home?")
     assert fall["withheld"] == ["fall"]
     warm = engine.turn(CASE, P, {"trust": 0.9}, "Have you had any falls at home?")
@@ -66,8 +68,8 @@ def test_no_leak_in_fake_mode():
         {"role": "doctor", "text": "(enters)"}, {"role": "patient", "text": "Hello."},
         {"role": "doctor", "text": "What brings you in today?"}]}).json()
     assert "speech" in r and not any(h in r["speech"].lower() for h in hid)
-    t = client.post("/api/engine/turn", json={"case": "heart_failure", "patient": P,
-                                              "question": "Any falls at home?"}).json()
-    assert not any(h in t["note"].lower() for h in hid)
+    from vip import mind
+    g = engine.turn(CASE, P, None, "Any falls at home?")
+    assert not any(h in mind.turn_block(CASE, prompts.persona("patients", P), g, []).lower() for h in hid)
     s = client.post("/api/realtime/session", json={"case": "heart_failure", "patient": P, "engine": True})
     assert s.status_code == 200

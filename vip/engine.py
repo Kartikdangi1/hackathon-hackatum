@@ -101,9 +101,8 @@ class EngineState:
     asked_q: list = field(default_factory=list)
     warm: int = 0
     last: list = field(default_factory=list)
-    strikes: int = 0
-    walked_out: bool = False
-    agenda: dict = field(default_factory=dict)    # the patient's own agenda (vip/agenda.py), updated by its mind step
+    ended: str = ""          # "satisfied" | "fed_up": the visit is over (set by the thinking pass; no more replies)
+    thoughts: list = field(default_factory=list)   # his recent private thoughts, for his own continuity
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
@@ -353,31 +352,6 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     if warm_now and not judged and WORRY.search(SYMPATHY.sub(" ", q_low)):
         st.warm += 1                                    # "I can see this is hard. What worries you most?"
 
-    # Mood machine & walk-out enforcement (PWP exit.warning_line / exit.line)
-    if "judgement" in why:
-        st.strikes += 1
-    elif warm_now and st.strikes > 0:
-        st.strikes = max(0, st.strikes - 1)
-
-    p_doc: dict = {}
-    try:
-        p_doc = prompts.persona("patients", patient)
-    except KeyError:
-        pass
-    exit_cfg = p_doc.get("exit") or {}
-    exit_action = None
-    exit_line = ""
-    if st.walked_out or st.strikes >= 3:
-        st.walked_out = True
-        exit_action = "walkout"
-        exit_line = exit_cfg.get("line") or "Right. I'm not doing this. I'll find another doctor."
-    elif st.strikes == 2 and "judgement" in why:
-        exit_action = "warn"
-        exit_line = exit_cfg.get("warning_line") or "One more like that and I'm off."
-
-    mood = "tense" if (st.trust < 0.25 or st.strikes >= 1) else ("open" if st.trust >= 0.62 else "baseline")
-    mood_band = (p_doc.get("delivery_bands") or {}).get(mood, "")
-
     key = " ".join(sorted(set(_WORD_RE.findall(q_low)) - FILLER))
     leading = bool(LEADING.search(q_low) or (CLAIM.search(q_low) and not REQUEST.search(q_low)))
     clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low))
@@ -389,7 +363,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks") and f["id"] not in touched_ids]
             touched = (touched + extra)[:cap]
     allowed, withheld = [], []
-    if not st.walked_out:
+    if True:
         for fid, _ in touched:
             g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
             st.asked[fid] = st.asked.get(fid, 0) + 1
@@ -400,7 +374,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
                 allowed.append({"id": fid, "variant": g, "text": text})
                 if st.unlocked.get(fid) != "true":
                     st.unlocked[fid] = g
-    if not st.walked_out:
+    if True:
         for fid in overflow:
             if fid not in withheld and not st.unlocked.get(fid):
                 withheld.append(fid)
@@ -417,79 +391,12 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     st_dict = {
         "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
         "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
-        "warm": st.warm, "last": list(st.last), "strikes": st.strikes, "walked_out": st.walked_out,
-        "agenda": st.agenda,
+        "warm": st.warm, "last": list(st.last), "ended": st.ended, "thoughts": list(st.thoughts)[-6:],
     }
-    turn_note = note(allowed, withheld, proximity, facts, case, leading, why, question)
-    if mood_band:
-        turn_note += f"\n- Vocal mood ({mood}): {mood_band}"
-    if exit_action == "warn":
-        turn_note += f'\n- WARNING: You have had enough of being spoken to like this. Say something close to: "{exit_line}" and reveal nothing new.'
-    elif exit_action == "walkout":
-        turn_note = f'The patient is walking out of the consultation. Say ONLY: "{exit_line}"'
+    # The gate decides ONLY which facts he may use (and which he keeps to himself); how he answers, what he feels and
+    # whether he leaves are decided by the one thinking pass (vip/mind.py).
     return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
-            "why": why, "mood": mood, "exit_action": exit_action, "exit_line": exit_line,
-            "note": turn_note, "state": st_dict}
-
-
-def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,
-         why: list | None = None, question: str = "") -> str:
-    """The per-reply instruction for the LLM: the only medical content it may use this turn."""
-    parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
-    if allowed:
-        for a in allowed:
-            if a["variant"] == "minimised":
-                how = (f'say only the downplayed version, in fresh words each time (never word-for-word '
-                       f'what you said before), adding nothing and denying nothing: "{a["text"]}". If asked '
-                       f'straight out, stay vague ("more or less", "mostly"); never claim the opposite of the '
-                       f'truth (no "every day", "always", "never", "none")')
-            elif facts[a["id"]]["tier"] >= 2:
-                how = ("the student has earned this. Say it in THIS reply, in your own words; do not fall back "
-                       "to the cover line. This time do not deflect or say 'another time': you finally tell it: "
-                       f"{a['text']}")
-            else:
-                how = f"you may say, in your own words (first person, only the part asked): {a['text']}"
-            parts.append(f"- [{a['id']}] {how}")
-    if withheld:
-        for w in withheld:
-            parts.append(f"- Holding back on {neutral_label(case, facts[w])}: answer vaguely, close to "
-                         f'"{cover_line(facts[w])}". Do not reveal it. Never say no, nothing or fine.')
-    if proximity == "jargon":
-        parts.append("- The doctor used a word you don't understand: ask what it means, in your own words.")
-    elif proximity == "gap":
-        parts.append(f"- Not in your facts: {gated_policy(case)}")
-    elif proximity == "off-case":
-        if "?" not in question and len(question.split()) <= 4:
-            parts.append("- This is not a question: reply with one or two words ('Mm-hm.', 'Yeah.', 'Sorry?'). "
-                         "No facts.")
-        else:
-            parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
-                         "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
-    if "judgement" in (why or []):
-        parts.append("- ! The doctor was rude or hurtful. React to THAT first, like a real person: hurt, annoyed or "
-                     "cold, in a few words (\"There's no need for that.\"); you may say you would rather leave. "
-                     "Reveal nothing new.")
-    if leading:
-        parts.append("- ! The student is putting words in your mouth. Do not agree or repeat their summary as "
-                     "true. If it gets your name, age, or something you already said wrong, correct that "
-                     "plainly with the true version (\"No, I still smoke.\"); otherwise say you would not put "
-                     "it like that. Add no new fact.")
-    if question.count("?") >= 2:
-        parts.append("- ! The doctor asked several things at once. Answer EACH part briefly, in order (up to 25 "
-                     "words this time), within the rules above; for anything you hold back give its vague cover, "
-                     "and say a plain no only for things that are truly not part of your story.")
-    if "impatient" in (why or []):
-        parts.append("- ! The doctor is impatient with you. Show it briefly in your style (a sigh, \"Alright, "
-                     "alright.\", a clipped answer), then answer.")
-    if REASSURE.search(question or ""):
-        parts.append("- ! The doctor is reassuring you or summing you up as fine. React in character (relief, a joke, "
-                     "or doubt) but never take back a symptom or a worry you have already mentioned.")
-    parts.append("Say nothing medical beyond this list and what you already said earlier.")
-    parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
-                 "differently or give a little more of the cover line, like a real person warming up.")
-    parts.append("Keep it short and spoken, like real patients: most replies under 12 words, many just a few; "
-                 "the odd 'uh' or 'um' where you'd hesitate. Several questions at once: answer briefly, not a list.")
-    return "\n".join(parts)
+            "why": why, "leading": leading, "state": st_dict}
 
 
 def gated_policy(case: dict) -> str:

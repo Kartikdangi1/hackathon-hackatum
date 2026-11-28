@@ -1,0 +1,103 @@
+"""The two hard checks on what the patient is about to SAY (code, before anything is spoken). Nothing about style or length.
+
+  1. No medical fact outside the allowed facts: no invented symptom, number, test, previous visit or medicine, and no hidden
+     fact the gate has not released.
+  2. No confirming or denying a diagnosis or cause he cannot know. Doubt as a question is fine.
+
+On failure the caller regenerates once with the reason; if it fails again it uses ``fallback`` (a short in-character
+non-answer that makes no claim).
+"""
+
+from __future__ import annotations
+
+import re
+
+from vip import leakcheck, validate
+
+_SENT = re.compile(r"[^.!?]+[.!?]*")
+_DXN = (r"(cancer|tumou?rs?|heart( attack| disease| problem| failure)?|angina|attack|stroke|diabet\w*|asthma|infection|clots?|"
+        r"blockages?|arteries|cholesterol|blood pressure|something serious|serious)")
+# "it's not cancer", "I don't have that", "that's not it", "it can't be", "there's nothing wrong with me"
+DENY = re.compile(
+    r"\b(it'?s|it is|that'?s|that is|this is) (definitely |certainly |surely |obviously |really |just )?not "
+    r"(it|right|true|correct|possible|anything|my heart|the heart|a heart|" + _DXN + r")\b|"
+    r"\bnot (cancer|a tumou?r|angina|a heart attack|diabetes|asthma)\b|"
+    r"\bi (do not|don'?t|haven'?t|have not|can'?t possibly|cannot possibly) (have|got) (that|it|" + _DXN + r"|anything)\b|"
+    r"\bit (can'?t|cannot|couldn'?t) be\b|\bno,? (it'?s|that'?s|i'?m) not\b|\bthere'?s nothing wrong( with me)?\b|\bno way\b",
+    re.I)
+# "yes, it's my heart", "so I have cancer", "I definitely have angina"
+CONFIRM = re.compile(
+    r"\b(yes|yeah|right|so|then|okay|ok),? (it'?s|it is|i have|i'?ve got|that'?s|that is) (definitely |certainly |probably |just )?(my |the |a )?" + _DXN + r"\b|"
+    r"\bi (definitely |certainly |really )?(have|'ve got|got) (?:the |a )?" + _DXN + r"\b|"
+    r"\bit (is|'s) (definitely |certainly |indeed )(my |the )?" + _DXN + r"\b", re.I)
+# "I just hope it's not serious" is a hope, "I'm scared it's cancer" a fear: neither is a verdict.
+HEDGE = re.compile(r"\b(hope|hoping|hopefully|wish|afraid|worried|worry|scared|fear|what if|if it|pray|think|guess|reckon|"
+                   r"maybe|perhaps|suppose|might|could)\b|\b(not sure|don'?t know|can'?t say|couldn'?t say) (if|whether|it)\b", re.I)
+INVENTED_VISIT = re.compile(
+    r"\b(my (last|previous|other|old) (doctor|gp)|last (time|visit|year|month) (i|they|the doctor)|i went to (the )?"
+    r"(hospital|a&e|er|emergency)|(the|my) doctor (said|told|did|gave|checked))\b", re.I)
+INVENTED_TEST = re.compile(r"\bi('ve| have)? (had|did|got|been given)( an?| the| some)? (test|scan|x-?ray|ecg|ekg|mri|ct|blood tests?|check-?up)\b|"
+                           r"\bthey (did|ran|took|gave me)( an?| the| some)? (test|scan|x-?ray|ecg|bloods?)\b", re.I)
+_DRUG = re.compile(r"\b([a-z]{3,}(?:pril|olol|statin|sartan|formin|cillin|mycin)|aspirin|nitro\w*|gtn|ibuprofen|paracetamol|"
+                   r"codeine|ventolin|salbutamol|insulin|warfarin|digoxin|furosemide|amlodipine|nifedipine|clopidogrel|"
+                   r"prednisolone|omeprazole|diazepam|tramadol|morphine|diclofenac|naproxen|sumatriptan|beclometasone)\b", re.I)
+_NUM = r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|sixty|hundred)"
+_DOSE = re.compile(r"\b" + _NUM + r"\s?(?:mg|mcg|milligrams?|ml|units?|puffs?)\b", re.I)
+
+
+def facts_problems(say: str, case: dict, allowed: list[dict], said: dict | None, question: str,
+                   doctor_text: str = "") -> list[str]:
+    """Check 1: nothing medical outside the allowed facts."""
+    out = validate.validate(say, case, allowed, said, question)
+    out += validate.guarded_numbers(say, case, allowed, [], said)
+    out += validate.false_denials(say, case)
+    seen = {a["id"] for a in allowed} | set(said or {})
+    hidden = {f["id"] for f in case.get("facts", []) if f.get("tier", 1) >= 2 and f["id"] not in seen}
+    out += [f'[{fid}] you said "{t}", which is not yours to say yet' for fid, t in leakcheck.leaks(case, say, hidden)]
+    mr = case.get("medical_record") or {}
+    known = " ".join(" ".join(v) if isinstance(v, list) else str(v) for v in mr.values() if not isinstance(v, dict)).lower()
+    for m in INVENTED_TEST.finditer(say):
+        o = re.search(r"(blood tests?|check-?up|x-?ray|ecg|ekg|mri|scan|ct|test)", m.group(0), re.I)
+        o = (o.group(1) if o else "test").lower()
+        if not (o in known or (o in ("test", "blood test", "blood tests", "check-up", "checkup") and mr.get("past_labs"))):
+            out.append(f"you mention a {o} you never had")
+    if INVENTED_VISIT.search(say) and not any(mr.get(k) for k in ("previous_visits", "prior_diagnoses", "medications_on_file", "past_labs")):
+        out.append("you mention a visit or what a doctor told you before: not in your story")
+    allowed_txt = " ".join(a.get("text", "") for a in allowed).lower()
+    docs = doctor_text.lower()
+    for m in _DRUG.finditer(say):
+        w = m.group(1).lower()
+        if w not in docs and w not in allowed_txt:
+            out.append(f'you name a medicine ("{w}") nobody named to you')
+    for m in _DOSE.finditer(say):
+        if m.group(0).lower() not in docs and m.group(0).lower() not in allowed_txt:
+            out.append(f'you give a dose ("{m.group(0)}") nobody told you')
+    return out
+
+
+def diagnosis_problems(say: str) -> list[str]:
+    """Check 2: he never confirms or denies a diagnosis or cause he cannot know (a question is never a verdict)."""
+    out = []
+    for sent in _SENT.findall(say or ""):
+        s = sent.strip()
+        if not s or "?" in s:
+            continue
+        if DENY.search(s) and not HEDGE.search(s):
+            out.append(f'you denied what the doctor suggested ("{s}"): you cannot know your diagnosis')
+        elif CONFIRM.search(s) and not HEDGE.search(s):
+            out.append(f'you confirmed a diagnosis as fact ("{s}"): you cannot know it, only the doctor can say')
+    return out
+
+
+def check(say: str, case: dict, allowed: list[dict], said: dict | None, question: str, doctor_text: str = "") -> list[str]:
+    return facts_problems(say, case, allowed, said, question, doctor_text) + diagnosis_problems(say)
+
+
+FALLBACKS = ["I don't know... why?", "Hm. I wouldn't know. What makes you say that?", "I'm not sure. What does that mean for me?",
+             "I couldn't tell you. Why do you ask?"]
+
+
+def fallback(used: list[str] | None = None) -> str:
+    used = used or []
+    fresh = [f for f in FALLBACKS if f not in used]
+    return (fresh or FALLBACKS)[0]

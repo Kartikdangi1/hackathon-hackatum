@@ -101,17 +101,6 @@ def test_blendshapes_and_chest_gesture_trigger_on_chest_symptoms():
     assert st["gesture"]["kind"] == "chest_touch" and st["gesture"]["intensity"] > 0.5
 
 
-def test_patient_engine_turn_drives_avatar_bluff_and_trust():
-    from fastapi.testclient import TestClient
-    from vip.server import app
-
-    client = TestClient(app)
-    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
-    assert "avatar" in r
-    assert r["avatar"]["trust"] == r["state"]["trust"]
-    assert r["avatar"]["flags"]["bluffing"] is True  # smoking gated as minimised on first ask
-
-
 def test_expanded_expressions_blending_intensity_and_facs_overrides():
     from fastapi.testclient import TestClient
     from vip.server import app
