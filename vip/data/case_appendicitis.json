@@ -121,6 +121,11 @@
     "painkiller",
     "tablet",
     "~how much"
+   ],
+   "leak_terms": [
+    "six ibuprofen",
+    "six tablets",
+    "empty stomach"
    ]
   },
   {
@@ -144,7 +149,12 @@
    ],
    "cover": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
    "private": "your fear about surgery and missing work",
-   "worry_unlocks": true
+   "worry_unlocks": true,
+   "leak_terms": [
+    "emergency surgery",
+    "lose two weeks",
+    "lose my shifts"
+   ]
   }
  ],
  "vocabulary": {

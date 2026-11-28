@@ -87,6 +87,11 @@
     "allerg",
     "~trigger",
     "~worse"
+   ],
+   "leak_terms": [
+    "rescue cat flared",
+    "since the cat",
+    "because of the cat"
    ]
   },
   {
@@ -120,6 +125,11 @@
     "salbutamol",
     "spacer",
     "~regularly"
+   ],
+   "leak_terms": [
+    "preventer",
+    "stopped taking",
+    "sore throat"
    ]
   },
   {
@@ -176,7 +186,13 @@
    ],
    "cover": "I just don't want to miss school this week, that's all.",
    "private": "what worries you most, giving up the cat",
-   "worry_unlocks": true
+   "worry_unlocks": true,
+   "leak_terms": [
+    "give away",
+    "give up the cat",
+    "a&e",
+    "my cousin"
+   ]
   }
  ],
  "vocabulary": {

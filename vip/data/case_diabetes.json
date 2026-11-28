@@ -124,6 +124,13 @@
     "lost weight",
     "how much",
     "~diet"
+   ],
+   "leak_terms": [
+    "energy drinks",
+    "fast food",
+    "lost 4",
+    "lost four",
+    "unintentionally"
    ]
   },
   {
@@ -147,7 +154,14 @@
    ],
    "cover": "I'm sure I just need some iron tablets or vitamins.",
    "private": "your brother's diabetes and your fear of needles or amputation",
-   "worry_unlocks": true
+   "worry_unlocks": true,
+   "leak_terms": [
+    "my brother",
+    "lost a toe",
+    "needles",
+    "lose my foot",
+    "losing my foot"
+   ]
   }
  ],
  "vocabulary": {

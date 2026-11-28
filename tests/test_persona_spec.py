@@ -79,3 +79,27 @@ def test_the_reference_file_stays_the_quality_bar():
     ref = json.loads((ROOT / "vip" / "data" / "personas_lean.json").read_text())
     assert [p["id"] for p in ref["patients"]] == [p["id"] for p in prompts.personas()["patients"][:3]]
     assert ref["shared_rules"] == persona_spec.shared_rules()
+
+
+def test_roster_personas_are_lean_too():
+    """Kartik's roster patients (asthma, migraine, appendicitis, diabetes) follow the same format and pass the leak test."""
+    from vip import roster
+    roster.register()
+    extra = [p for p in prompts.personas()["patients"] if p["id"] not in {x for x, _ in DEMO}]
+    assert extra
+    for p in extra:
+        assert persona_spec.check_lean(p, casting.case_for(p["case"], p["id"])) == [], p["id"]
+
+
+def test_casting_templates_are_lean_and_match_their_casting_entries(monkeypatch):
+    """Emma, Nadia and Arthur exist as casting entries (persona_cases.json); their lean characters live in personas_templates.json."""
+    ts = json.loads((ROOT / "vip" / "data" / "personas_templates.json").read_text())["patients"]
+    assert {t["id"] for t in ts} == {"overwhelmed", "sceptical", "stoic_senior"}
+    monkeypatch.setattr(prompts, "personas", lambda: {**{"patients": []}, "patients": [*json.loads(
+        (ROOT / "vip" / "data" / "personas.json").read_text())["patients"], *ts]})
+    for t in ts:
+        c = casting.case_for(t["case"], t["id"])
+        assert persona_spec.check_lean(t, c) == [], t["id"]
+        cast = json.loads((ROOT / "vip" / "data" / "persona_cases.json").read_text())[t["id"]]
+        assert c["opening_line"] == cast["opening_line"] and c["identity"]["name"] == t["name"] and c["identity"]["age"] == t["age"]
+    assert "Sam" in casting.case_for("chest_pain", "sceptical")["identity"]["family"]

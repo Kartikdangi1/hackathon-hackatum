@@ -81,7 +81,7 @@ def leak_terms(case: dict) -> list[str]:
     a character legitimately has), distinctive numbers and drug names from every medical value."""
     terms = []
     for f in case["facts"]:
-        if f["tier"] >= 2 and f["id"] != "ice":
+        if f["tier"] >= 2 and "ice" not in f["id"]:
             terms += [t for t in f.get("leak_terms", ())]
     nums, drugs = set(), set()
     age = str(case.get("identity", {}).get("age", ""))

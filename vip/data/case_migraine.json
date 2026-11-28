@@ -126,6 +126,12 @@
     "paracetamol",
     "days a month",
     "~how much"
+   ],
+   "leak_terms": [
+    "codeine",
+    "every day",
+    "almost every day",
+    "16 days"
    ]
   },
   {
@@ -150,7 +156,12 @@
    ],
    "cover": "Probably just too much screen time and stress, right?",
    "private": "your uncle and what you're terrified is causing the headaches",
-   "worry_unlocks": true
+   "worry_unlocks": true,
+   "leak_terms": [
+    "uncle",
+    "brain tumour",
+    "tumour"
+   ]
   }
  ],
  "vocabulary": {
