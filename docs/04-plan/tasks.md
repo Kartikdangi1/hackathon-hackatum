@@ -20,15 +20,23 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   [`06-prototype/v0.md`](../06-prototype/v0.md). Tune threshold 0.5–0.8 and silence 400–700 ms;
   then repeat in the noisy hall. First test (headset, `gpt-realtime`, semantic detector): slow and
   phantom replies; model share was only 270–350 ms, so the wait was the turn detector.
+- [ ] Later, only if phantom/early turns remain after tuning: open smart-turn model (8 MB, knows
+  "um ..." is unfinished) as our own turn detector instead of server VAD.
 - [ ] **Try the newer realtime models.** The project lists `gpt-realtime-2`, `gpt-realtime-2.1`,
   `gpt-realtime-2.1-mini`, `gpt-realtime-1.5` (untested). Allow them on the platform, set
   `VIP_REALTIME_MODEL` with `-r`, compare latency and how well he stays in character.
-- [ ] **Disclosure guard for live voice** (A with B). Live voice has no gate outside the prompt: the
+- [ ] **Disclosure gate for live voice** (A with B). Live voice has no gate outside the prompt: the
   realtime model holds every fact, and in the first test he volunteered the chest tightness after an
-  "um". Weekend plan: (1) tighten the voice prompt (answer only what was asked; tier-2 minimised
-  first; tier 3 only after warmth); (2) after each reply, use the tagger to flag tier-2/3 facts given
-  without a matching question as a **leak** (red in the facts panel, counted in the session log).
-  The full validator stays text-mode (B).
+  "um". Plan, in order (patterns from code read in
+  [`05-research/github-repos.md`](../05-research/github-repos.md)):
+  1. Quick (1 h): tighten the voice prompt (answer only what was asked; tier 2 minimised first;
+     tier 3 only after warmth) and flag leaks: after each reply the tagger marks tier-2/3 facts given
+     without a matching question (red in the facts panel, counted in the session log).
+  2. Real gate (half day): take tier-2/3 facts **out of the realtime prompt**
+     (PatientsWithPersonality) and give the model a `recall_fact(topic)` tool the server answers
+     with the gated variant (minimised first, full on follow-up, tier 3 after warmth), the
+     chatSupervisor pattern of openai-realtime-agents. Chit-chat stays instant; fact questions add
+     one round trip. This puts B's validator in the voice loop.
 - [ ] **Fact tagger accuracy**: it tagged `ice` on "She made me come". Check 10 replies, tighten the
   tag prompt (only facts actually stated).
 - [ ] **Persona contrast**: same questions to downplayer and anxious; must feel different within 30 s.
@@ -45,6 +53,8 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   write-once ledger of new claims (v1 task 1).
 - [ ] False-premise and jargon tests ("You said Monday, right?" — onset is Tuesday;
   "exertional dyspnoea?").
+- [ ] Port PatientsWithPersonality's disclosure grid / HEXACO persona parameters (MIT) where they
+  beat ours; run it as the baseline we must beat.
 - [ ] Evaluation harness: doctor personas × patient personas × N runs, metrics from
   [`demo-and-evaluation.md`](demo-and-evaluation.md). **Second backbone is now cheap:**
   `VIP_TEXT_PROVIDER=groq|gemini|ollama` ([`08-setup/no-openai-key.md`](../08-setup/no-openai-key.md)),

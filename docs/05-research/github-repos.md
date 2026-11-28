@@ -19,6 +19,17 @@ no licence = all rights reserved: read it for ideas, do not copy code.
 | 8 | [confident-ai/deepeval](https://github.com/confident-ai/deepeval) | 19.7k | Apache-2.0 | B | Conversational metrics (role adherence, knowledge retention, etc.) to complement our ledger checks |
 | 9 | [openspline/openspline](https://github.com/openspline/openspline) | 444 | MIT | A | "Give a face to your voice AI in 5 lines": realtime avatar video. Optional embodiment if voice is done early |
 
+## Code read 2026-11-28 (after the first live-voice test)
+
+Read with `gh api` (README + key files; not run). Verified: licence, last push, file layout.
+
+| Repo | Licence · last push | What the code actually does | Use for us |
+| --- | --- | --- | --- |
+| mo374z/PatientsWithPersonality | MIT · 2026-11-23 | Per clinician turn, a meta-LLM classifies which case fields were asked and the question form; **only the requested fields enter the prompt**, in a variant (original / downplayed / denied for lifestyle; original / fuzzy / omitted for medical) chosen from HEXACO traits (H gates lifestyle, C gates medical). 7 baseline simulators behind one interface in `patient_simulator/patients/`; configs for gpt-4o, gpt-5.4-nano, Gemini, Claude, Qwen | The disclosure model for our voice gate (facts out of the prompt until asked); our tier-2 `minimised` = their "downplayed". Baseline for B's harness |
+| openai/openai-realtime-agents | MIT · 2026-01-07 | `guardrails.ts`: after each realtime output, a small model classifies the transcript; on a trip it sends a corrective message so the agent redirects. `chatSupervisor`: the realtime agent handles chit-chat itself and calls a tool to get every substantive answer from a stronger text model | Two ways to gate facts in voice: (1) post-hoc leak check + correction; (2) a `recall_fact` tool the server answers with the gated variant, so the validator sits in the loop (one extra round trip only for fact questions) |
+| pipecat-ai/smart-turn | BSD-2 · 2026-11-09 | v3.2 audio-native end-of-turn model, 23 languages, 8 MB int8 CPU / 32 MB GPU, 16 kHz PCM up to 8 s, ~10–100 ms inference, run after a VAD reports silence. Knows "I can't seem to, um ..." is unfinished | Later upgrade for turn-taking: run it ourselves (browser ONNX or server) and send commit + response.create to the realtime session ourselves instead of server VAD. Not this weekend's first step |
+| attenlabs/saa-sdk | Apache-2.0 (SDK) · 2026-11-03 | Client SDK for a **hosted** classifier that drops speech not addressed to the device (side talk, media, the agent's own playback) | Skip: hosted service, not open model code; headset + noise threshold covers our case |
+
 ## Patient simulators (ideas, baselines, competitors)
 
 | Repo | ★ | Licence | Note |
