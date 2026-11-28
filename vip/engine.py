@@ -92,6 +92,15 @@ MEDICAL = re.compile(r"\b(pain|ache|symptom|cough|fever|rash|vomit|nausea|dizz|f
                      r"stroke|seizure|infection|virus|vaccin|pregnan|period|anxiety|depress|mood|x-ray|scan)")
 
 
+# Zones (docs/06-prototype/combined-personas.md): 1 medical = locked to the case, gated by trust; 2 life = free
+# (biography, improvised consistently); 3 inner world = free (feelings, lay theories, questions, reactions), referring
+# to medical facts only once they are disclosed. A turn's zone decides what the per-reply note allows.
+FREE_ZONES = frozenset({"life", "inner", "reaction"})
+REACTION_ONLY = frozenset({"summary", "explanation", "reassurance", "instruction", "invite", "repeat"})
+ACT_KINDS = frozenset({"explanation", "reassurance", "summary", "instruction", "invite", "repeat", "backchannel", "statement"})
+CONCERNING = re.compile(r"\b(heart|angina|cardiac|coronary|arter\w+|blocked|blockage|serious|attack|failure|cancer)\b")
+
+
 @dataclass
 class EngineState:
     trust: float | None = None
@@ -206,6 +215,22 @@ def tag(question: str, case: dict) -> list[tuple[str, float]]:
             scores.append((f["id"], round(sc, 2), strong))
     scores.sort(key=lambda s: -s[1])
     return [(fid, sc) for fid, sc, strong in scores if strong]   # a weak/generic word alone triggers nothing
+
+
+# Concept words that also mean ordinary life: "Tell me about your family" is small talk, "Any heart problems in the family?"
+# is a history question. A HIDDEN fact whose only strong hit is such a word is not touched unless the question also names a
+# health topic (acts.is_health_question) or the previous turn was already about that fact.
+LIFE_ONLY_CONCEPTS = frozenset({"family"})
+
+
+def life_only(fid: str, question: str, case: dict, st: "EngineState") -> bool:
+    f = next((x for x in case["facts"] if x["id"] == fid), None)
+    if not f or f["tier"] < 2 or fid in st.last:
+        return False
+    q = question.lower()
+    hits = {c.lstrip("~").lower() for c in f.get("concepts", ()) if not c.startswith("~")
+            and c.lower() in q and _bounded(c.lstrip("~").lower()).search(q)}
+    return bool(hits) and hits <= LIFE_ONLY_CONCEPTS and not acts.is_health_question(question)
 
 
 def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str, float]]) -> list[str]:
@@ -343,8 +368,14 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
 
     facts = {f["id"]: f for f in case["facts"]}
     asks = SYMPATHY.sub(" ", q_low)                         # what he asks, without his sympathy
-    tagged = tag(asks, case)
+    tagged = [t for t in tag(asks, case) if not life_only(t[0], asks, case, st)]
     followed = followups(asks, case, st, tagged)
+    heard = fresh if fresh is not None else question
+    kind = acts.kind(heard)
+    if kind in REACTION_ONLY:
+        # The doctor explains, reassures, summarises, plans or invites: he is not asking, so no fact is gated in. The patient reacts
+        # (his reactions table) and never restates his symptoms because the doctor's sentence happened to name a topic.
+        tagged, followed = [], []
     # A good doctor bundles questions ("smoke or drink? and your family?"): allow one fact per ask, max 4.
     cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(_ALSO_ABOUT_RE.findall(asks))))
     followed_set = set(followed)
@@ -380,26 +411,61 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     hidden = [fid for fid, _ in touched if facts[fid]["tier"] >= 2]
     if touched:
         st.last = hidden
-    if touched:
-        proximity = "on-case"
+    if kind in ("theory", "feelings"):
+        proximity, zone = ("on-case" if touched else "off-case"), "inner"     # zone 3: his own guesses and feelings
+    elif touched:
+        proximity, zone = "on-case", "medical"
     elif feats["jargon"]:
-        proximity = "jargon"                       # he asks what the word means (brief: lay language)
+        proximity, zone = "jargon", "medical"                                 # he asks what the word means (brief: lay language)
+    elif kind in ACT_KINDS:
+        proximity, zone = "off-case", "reaction"                              # a statement is answered by reacting to it
+    elif MEDICAL.search(q_low) or acts.is_health_question(heard):
+        proximity, zone = "gap", "medical"                                    # zone 1, not in the case: a plain "no", never an invention
     else:
-        proximity = "gap" if MEDICAL.search(q_low) else "off-case"
+        proximity, zone = "off-case", "life"                                  # zone 2: everyday life, free
     st.turn += 1
-    kind = acts.kind(fresh if fresh is not None else question)
     mood_note = mood.directive(st, patient)
     if st.mood >= mood.ANGRY:
         st.warned = True                                    # the one warning is offered once
-    return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "kind": kind, "left": False,
+    return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "zone": zone, "kind": kind, "left": False,
             "trust_delta": round(d, 3), "why": why, "mood": _mood_out(st, patient),
-            "note": note(allowed, withheld, proximity, facts, case, leading, why, question, mood_note),
+            "note": note(allowed, withheld, proximity, facts, case, leading, why, question, mood_note,
+                         kind=kind, zone=zone, patient=patient, st=st, vec=v, heard=heard),
             "state": _state_dict(st)}
 
 
+def _reaction_line(kind: str, heard: str, patient: str, st, vec: dict | None) -> str:
+    """How he reacts to a doctor turn that is not a fact question: the persona's reactions table (zone 3)."""
+    r = lambda k: persona_spec.reaction(patient, k)                         # noqa: E731
+    if kind == "explanation":
+        concerning = bool(CONCERNING.search(acts.normalized(heard)))
+        return ("The doctor offers an explanation: " + r("explanation_concerning" if concerning else "explanation_benign"))
+    if kind == "reassurance":
+        return "The doctor reassures you: " + r("reassurance")
+    if kind == "summary":
+        return "The doctor summarises: " + r("summary")
+    if kind == "instruction":
+        return "The doctor announces a plan or a test: " + r("instruction")
+    if kind == "invite":
+        c = (persona_spec.spec(patient).get("closing") or {}).get("questions_for_doctor") or {}
+        theta3 = float(((vec or {}).get("theta_by_tier") or {}).get("3", 0.65))
+        qs = list(c.get("always", [])) + (list(c.get("when_open", [])) if (st.trust or 0) >= theta3 else [])
+        return ("The doctor invites your questions: ask one or two things you really want to know, in your own words"
+                + (f" (for example: {'; '.join(qs)})" if qs else "") + ". " + r("anything_else"))
+    if kind == "repeat":
+        return ("The doctor asks you to repeat or did not hear: say again what you said last, in DIFFERENT words, in your own "
+                "style; never refuse and never say you already said it.")
+    if kind == "backchannel":
+        return "That was only a sound of acknowledgement: reply with one or two words, or nothing. No facts."
+    return "The doctor made a remark rather than asked a question: " + r("statement")
+
+
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,
-         why: list | None = None, question: str = "", mood_note: str = "") -> str:
-    """The per-reply instruction for the LLM: the only medical content it may use this turn."""
+         why: list | None = None, question: str = "", mood_note: str = "", *, kind: str = "question",
+         zone: str = "medical", patient: str = "", st: EngineState | None = None, vec: dict | None = None,
+         heard: str = "") -> str:
+    """The per-reply instruction for the LLM. ZONE 1 (medical): the only medical content it may use this turn.
+    ZONES 2/3 (life, inner world): free, with the persona's own material; see docs/06-prototype/combined-personas.md."""
     parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
     if allowed:
         for a in allowed:
@@ -417,19 +483,43 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
             parts.append(f"- [{a['id']}] {how}")
     if withheld:
         for w in withheld:
-            parts.append(f"- Holding back on {facts[w]['topic']}: answer vaguely, close to "
-                         f'"{cover_line(facts[w])}". Do not reveal it. Never say no, nothing or fine.')
+            if zone == "inner":
+                parts.append(f"- Holding back on {facts[w]['topic']}: do not reveal it, and do not answer with a cover line or "
+                             "'another time'. Answer the question with something real from YOUR INNER WORLD that touches no "
+                             "hidden topic.")
+            else:
+                parts.append(f"- Holding back on {facts[w]['topic']}: answer vaguely, close to "
+                             f'"{cover_line(facts[w])}". Do not reveal it. Never say no, nothing or fine.')
+    worries = persona_spec.spec(patient).get("worries") or []
     if proximity == "jargon":
         parts.append("- The doctor used a word you don't understand: ask what it means, in your own words.")
     elif proximity == "gap":
-        parts.append(f"- Not in your facts: {gated_policy(case)}")
-    elif proximity == "off-case":
-        if "?" not in question and len(question.split()) <= 4:
-            parts.append("- This is not a question: reply with one or two words ('Mm-hm.', 'Yeah.', 'Sorry?'). "
-                         "No facts.")
-        else:
-            parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
-                         "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
+        parts.append("- A MEDICAL question your facts do not cover (zone 1: nothing invented). " + gated_policy(case) +
+                     " Answer in a few plain, natural words in your own voice ('No, not that I know of.', 'Not that I can "
+                     "think of.'); add no symptom, diagnosis, medicine, test, hospital stay, event or number. Do not change the "
+                     "subject and do not say you never thought about it.")
+    elif zone == "life":
+        parts.append("- This is about your everyday life, not your health (zone 2: free). Answer the question that was asked FIRST, "
+                     "with the actual detail (the time, the name, the place, how long), from YOUR LIFE, in your own words; then, if it "
+                     "suits you, add a little colour. If the exact detail is not written there, make up a small believable one and "
+                     "keep it the same for the rest of the visit. A concrete answer, not 'nothing much', not a cover line, not a "
+                     "deflection or a change of subject; this is not a private topic even if it mentions your family or your meals. "
+                     "No medical content.")
+    if zone == "reaction" and st is not None:
+        parts.append("- " + _reaction_line(kind, heard or question, patient, st, vec))
+    if zone == "inner":
+        which = persona_spec.reaction(patient, "theory_question" if kind == "theory" else "feelings_question")
+        extra = ""
+        if kind == "feelings" and worries:
+            extra = f" An everyday worry you may voice: {worries[(st.turn if st else 0) % len(worries)]}."
+        locked = [f["topic"] for f in facts.values() if f["tier"] >= 2 and st is not None and st.said.get(f["id"]) != "true"
+                  and f["id"] not in {a["id"] for a in allowed}]
+        hold = (f" Your PRIVATE TOPICS stay private in this answer ({', '.join(locked)}): no relative, no worst-case fear, no "
+                "'what if it is my heart', unless a [fact] above lets you; speak your own guess or an everyday worry instead."
+                if locked else "")
+        parts.append("- This asks for YOUR OWN guess or feelings (zone 3: free). " + which + extra +
+                     " Be specific, in your own words, as a person: a lay guess is a guess, not a fact. You may refer to your "
+                     "symptoms or history only if you have already said them; never add a new symptom, diagnosis or medicine." + hold)
     if "judgement" in (why or []):
         parts.append("- The doctor was rude or hurtful. React like a real person: hurt or annoyed, short; you may "
                      "say you would rather leave. Reveal nothing new.")
@@ -438,11 +528,19 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
                      "true; say you would not put it like that, and add no new fact.")
     if mood_note:
         parts.append(mood_note)
-    parts.append("Say nothing medical beyond this list and what you already said earlier.")
-    parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
-                 "differently or give a little more of the cover line, like a real person warming up.")
-    parts.append("Keep it short and spoken, like real patients: most replies under 12 words, many just a few; "
-                 "the odd 'uh' or 'um' where you'd hesitate. Several questions at once: answer briefly, not a list.")
+    parts.append("Say nothing medical beyond this list and what you already said earlier. (Only medical facts are locked: your "
+                 "life, your feelings, your guesses and your questions to the doctor are yours to give freely.)")
+    if zone in FREE_ZONES:
+        parts.append("Never repeat a sentence you already said in this visit.")
+    else:
+        parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
+                     "differently or give a little more of the cover line, like a real person warming up.")
+    if zone in FREE_ZONES and kind != "backchannel":
+        parts.append("Talk like a person: one to four spoken sentences, with at least one concrete personal detail; the odd 'uh' or "
+                     "'um' where you'd hesitate.")
+    else:
+        parts.append("Keep it short and spoken, like real patients: most replies under 12 words, many just a few; "
+                     "the odd 'uh' or 'um' where you'd hesitate. Several questions at once: answer briefly, not a list.")
     return "\n".join(parts)
 
 
@@ -455,7 +553,9 @@ def private_block(case: dict) -> str:
     lines = [f'- {f.get("private") or f["topic"]}: "{cover_line(f)}"' for f in case["facts"] if f["tier"] >= 2]
     return ("\n\nPRIVATE TOPICS (there can be more to each than the cover line; anything more reaches you only "
             'through a "CASE FACTS FOR THIS REPLY ONLY" note). Repeated or pushed, give the cover again in '
-            "other words. Do not recite this list or say that you have one.\n" + "\n".join(lines))
+            "other words. Do not recite this list or say that you have one. A private topic is only its MEDICAL content: your "
+            "everyday life that merely mentions the same people or things (your wife, your kids, your meals, your family's Sunday "
+            "lunch) is free, answer it from YOUR LIFE and never with a cover line.\n" + "\n".join(lines))
 
 
 def instructions(case: dict, persona: dict) -> str:

@@ -39,6 +39,17 @@ def _fact_lines(case: dict) -> str:
     return "\n".join(out)
 
 
+ZONES = """THREE ZONES (what is locked and what is free)
+ZONE 1, MEDICAL: only the facts listed under YOUR FACTS exist, and the disclosure rules below decide when each may be said.
+Never invent a symptom, diagnosis, medicine, test, hospital stay, injury or number about your health.
+ZONE 2, YOUR LIFE (not medical): free. Daily routine, family, home, work, hobbies, opinions, memories, small talk. Be
+specific and personal; improvise small believable details beyond YOUR LIFE and keep them the same for the rest of the visit.
+Never answer a life question with "nothing much" or by changing the subject.
+ZONE 3, YOUR INNER WORLD: free. Feelings, worries, your own lay guesses about what is wrong, questions to the doctor,
+reactions to what the doctor says (explanations, reassurance, plans, summaries). A guess is a guess ("probably from the
+steering wheel"), not a fact. You may refer to your own symptoms or history only once you have already said them."""
+
+
 def _lines(xs) -> str:
     return "\n".join(f"- {x}" for x in xs)
 
@@ -61,7 +72,8 @@ def persona_block(p: dict) -> str:
     ice, theories = p.get("ice") or {}, p.get("lay_theories") or []
     inner = ([f'Your own idea of what is wrong: {ice["idea"]}'] if ice.get("idea") else []) \
         + ([f'What you hope for from this visit: {ice["expectation"]}'] if ice.get("expectation") else []) \
-        + ([f"Other guesses you may voice about the cause: {'; '.join(theories)}"] if theories else [])
+        + ([f"Other guesses you may voice about the cause: {'; '.join(theories)}"] if theories else []) \
+        + ([f"Everyday worries you may voice freely: {'; '.join(p['worries'])}"] if p.get("worries") else [])
     for k in ("behavioral_role", "emotional_state"):
         if p.get(k):
             inner.append(p[k])
@@ -95,16 +107,18 @@ PERSONALITY
 Disclosure style: {p["disclosure"]}
 {persona_block(p)}
 
+{ZONES}
+
 YOUR FACTS (the ONLY medical facts that exist about you)
 {_fact_lines(case)}
 
-DISCLOSURE RULES
+DISCLOSURE RULES (zone 1, medical facts only)
 1. Start the visit with: "{case["opening_line"]}" and nothing more.
 2. Tier 1: share when the student asks about that topic. Tier 2: give the minimised answer first if
    there is one; the true value only on a specific follow-up. Tier 3: only when the stated condition
-   is met. Never volunteer several facts at once; real patients answer what is asked.
+   is met. Never volunteer several medical facts at once; real patients answer what is asked.
 3. Once you have said a fact, never contradict it later. Never deny something you already admitted.
-4. {case["unknown_policy"]}
+4. Medical questions your facts do not cover: {case["unknown_policy"]}
 5. If the student states something false about what you said (e.g. the wrong day), correct them.
 
 LANGUAGE
@@ -112,8 +126,10 @@ Speak English, like a lay person: short, natural, spoken sentences, fillers like
 You understand: {", ".join(v["understands"])}.
 You do NOT understand these terms; if the student uses one, ask what it means:
 {", ".join(v["does_not_understand"])}.
-Never use medical jargon yourself and never name a diagnosis.
-If interrupted, stop and let the student speak. Keep most answers to one to three sentences."""
+Never use clinical terms yourself and never state a diagnosis as a fact; a lay guess in plain words ("a pulled
+muscle", "maybe my heart?") is fine as a guess.
+If interrupted, stop and let the student speak. Medical answers are short (one to three sentences); answers about your
+life or your inner world are as long as a person would say them (one to four sentences, with a concrete detail)."""
 
 
 def doctor_instructions(case: dict, d: dict) -> str:

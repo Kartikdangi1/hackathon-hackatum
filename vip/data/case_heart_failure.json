@@ -146,6 +146,10 @@
     "stomach",
     "belly",
     "weight"
+   ],
+   "leak_terms": [
+    "no appetite",
+    "bloated"
    ]
   },
   {
@@ -200,6 +204,12 @@
     "taking",
     "stop taking",
     "stopped"
+   ],
+   "leak_terms": [
+    "furosemide",
+    "stopped taking",
+    "stopped my water",
+    "accident"
    ]
   },
   {
@@ -302,6 +312,12 @@
     "salt",
     "shop",
     "lifestyle"
+   ],
+   "leak_terms": [
+    "tinned soup",
+    "ready meal",
+    "ready meals",
+    "tinned"
    ]
   },
   {
@@ -327,6 +343,14 @@
     "help at home",
     "independen",
     "how are you getting on"
+   ],
+   "leak_terms": [
+    "i fell",
+    "had a fall",
+    "on the floor",
+    "lay there",
+    "couldn't get up",
+    "could not get up"
    ]
   },
   {
@@ -351,6 +375,12 @@
     "feel about",
     "on your mind",
     "cause"
+   ],
+   "leak_terms": [
+    "care home",
+    "nursing home",
+    "old people's home",
+    "my heart again"
    ]
   },
   {
@@ -393,7 +423,7 @@
    "incontinence"
   ]
  },
- "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
- "unknown_policy_gated": "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say you manage fine, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
- "_concepts_doc": "concepts: lowercase stems matched at a word start (endings allowed, e.g. 'smok' = smoking); '~' marks a weak/generic concept (counts 0.4). Used by vip/engine.py tag()."
+ "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). This is only for MEDICAL questions your facts do not cover: everyday-life and inner-world questions are free (see THREE ZONES). Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy_gated": "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say you manage fine, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). This is only for MEDICAL questions your facts do not cover: everyday-life and inner-world questions are free (see THREE ZONES). Never invent new symptoms, diagnoses, medicines or events.",
+ "_concepts_doc": "concepts: lowercase stems matched at a word start (endings allowed, e.g. 'smok' = smoking); '~' marks a weak/generic concept (counts 0.4). Used by vip/engine.py tag(). leak_terms: words that give away the TRUE content of a hidden fact; vip/validate.py refuses a reply that says one before the fact is earned (the doctor's own words are exempt)."
 }

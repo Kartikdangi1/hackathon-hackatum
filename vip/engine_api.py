@@ -39,13 +39,13 @@ def _case(case_id: str, patient: str = "") -> dict:
 
 
 def _plan(patient: str, question: str, trust: float, voice: dict, jargon,
-          traits: delivery.Traits | None = None, feats: dict | None = None) -> dict:
+          traits: delivery.Traits | None = None, feats: dict | None = None, free: bool = False) -> dict:
     """Delivery plan using the ENGINE's trust (empathy/jargon already counted there: no double count)."""
     t = traits if traits is not None else delivery.persona_traits(patient)
     f = feats if feats is not None else delivery.features(question, jargon)
     vs = delivery.State.from_dict(voice)
     vs.trust = trust
-    return delivery.plan_turn(t, vs, feats={"sensitive": f["sensitive"], "empathy": False, "jargon": False})
+    return delivery.plan_turn(t, vs, feats={"sensitive": f["sensitive"], "empathy": False, "jargon": False}, free=free)
 
 
 @router.post("/api/engine/turn")
@@ -62,7 +62,8 @@ async def engine_turn(r: EngineTurn) -> dict:
     jargon = tuple(case["vocabulary"]["does_not_understand"])
     traits = delivery.persona_traits(r.patient)
     feats = delivery.features(r.question, jargon)
-    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats)
+    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats,
+                        free=out["zone"] in engine.FREE_ZONES)
     bluffing = any(a["variant"] == "minimised" for a in out["allowed"])
     out["avatar"] = avatar.build_avatar_state(
         r.case, r.patient,
@@ -150,7 +151,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
                 "ms": 0}
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
-                 case["vocabulary"]["does_not_understand"])
+                 case["vocabulary"]["does_not_understand"], free=g["zone"] in engine.FREE_ZONES)
     system = (engine.instructions(case, persona) + inner_life.block(t.case, t.patient) + "\n\n"
               + g["note"] + "\n\n" + plan["directive"] + "\n\n" + prompts.TEXT_TURN_FORMAT)
     t0 = time.perf_counter()
@@ -163,7 +164,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     def issues(o: dict) -> list[str]:
         """Validator + two failure modes the stress test found: empty replies and word-for-word repeats."""
         sp = (o.get("speech") or "").strip()
-        probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question)
+        probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question, g["zone"])
         if not sp:
             probs.append("empty reply")
         elif _core(sp) in earlier:
@@ -175,13 +176,18 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return probs
 
     out = await llm.chat_json(system, _messages(t.history))
-    problems = issues(out)
+    problems, repaired = issues(out), False
     if problems and not llm.text_fake():
         retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
         out = await llm.chat_json(retry, _messages(t.history))
         problems = issues(out)
         if problems:
-            out = {"speech": validate.fallback(g["allowed"], earlier), "fact_ids": [a["id"] for a in g["allowed"]]}
+            # Repair before canning: drop only the sentences that break zone 1, keep the rest of the answer.
+            fixed = validate.repair(out.get("speech") or "", case, g["allowed"], g["state"]["said"], question, g["zone"])
+            if len(fixed.split()) >= 2 and _core(fixed) not in earlier and not issues({"speech": fixed}):
+                out, problems, repaired = {**out, "speech": fixed}, [], True
+            else:
+                out = {"speech": validate.fallback(g["allowed"], earlier), "fact_ids": [a["id"] for a in g["allowed"]]}
     allowed_ids = {a["id"]: a["variant"] for a in g["allowed"]}
     said_now = [f for f in out.get("fact_ids", []) if f in allowed_ids]
     st = g["state"]
@@ -199,4 +205,4 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     )
     return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
             "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
-            "trust": st["trust"], "avatar": av, "mood": g["mood"], "kind": g["kind"], "left": False, "ms": round((time.perf_counter() - t0) * 1000)}
+            "trust": st["trust"], "avatar": av, "mood": g["mood"], "kind": g["kind"], "zone": g["zone"], "repaired": repaired, "left": False, "ms": round((time.perf_counter() - t0) * 1000)}

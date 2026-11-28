@@ -52,6 +52,10 @@ EXPLAIN = re.compile(r"\b(maybe|perhaps|could be|might be|may be|(could|might|ma
                      r"i suspect|it s likely|that explains|due to)\b")
 HYPOTHESIS_START = re.compile(r"^(maybe|perhaps|could it be|might it be|could this be|could that be|is it (just|because|possible|from)|"
                               r"do you think it s|it could be|it might be|it may be|that could be|that might be|what if|is it maybe)\b")
+# "I'd like to ask you about your smoking" is a request for information in plan-sounding words: it is a question.
+REQUEST_INFO = re.compile(r"\b(ask you|ask about|tell me|tell us|talk (to you )?about|talk me through|go through|go over|"
+                          r"know (about|more)|hear (about|more)|find out|discuss|describe|explain to me|questions about|"
+                          r"wondering (about|if|whether))\b")
 INVITE = re.compile(r"\b(any questions|questions for me|anything you (want|d like|would like) to ask|anything else you d like "
                     r"to (ask|know)|is there anything you want to ask|do you have any questions)\b")
 THEORY = re.compile(r"\b(what do you (think|reckon|put it down to)|why do you think|any (idea|theory|thoughts)|"
@@ -68,7 +72,10 @@ HEALTH_Q = re.compile(r"\b(hospital|admitted|admission|ward|ill|illness|sick|unw
                       r"diagnos\w*|symptom\w*|pain|ache|aching|hurt\w*|operation|surgery|medic\w*|tablets?|pills?|drugs?|"
                       r"allerg\w*|blood|heart|chest|breath\w*|cough\w*|fever|dizz\w*|faint\w*|nausea|vomit\w*|sleep\w*|"
                       r"weight|appetite|tired|fatigue|swell\w*|numb\w*|cancer|stroke|diabet\w*|asthma|infection|vaccin\w*|"
-                      r"smok\w*|drink\w*|alcohol|cholesterol|pressure|family history|history|past)\b")
+                      r"smok\w*|drink\w*|alcohol|cholesterol|pressure|family history|history|past|"
+                      r"kidneys?|liver|stomach|bowels?|bladder|skin|eyes?|ears?|throat|knees?|hips?|back|joints?|bones?|muscles?|"
+                      r"thyroid|lungs?|gut|teeth|tooth|dental|vitamins?|supplements?|herbal|scan|x ?ray|mri|ecg|ekg|sugar|glucose|"
+                      r"insulin|inhaler|antibiotics?|painkillers?|steroids?|injections?|jab|pregnan\w*|menopaus\w*|panic|mental)\b")
 
 
 def kind(text: str) -> str:
@@ -92,6 +99,8 @@ def kind(text: str) -> str:
             return "theory"
         if FEELINGS.search(q):
             return "feelings"
+        return "question"
+    if REQUEST_INFO.search(q):
         return "question"
     if REASSURE.search(q):
         return "reassurance"

@@ -38,7 +38,9 @@ def block(case_id: str, persona_id: str) -> str:
     lines += [
         "Rules: inside the conversation you are this person, living this day; never refer to role-play,",
         "AI, a simulation or a script. These feelings shape HOW you answer (hesitation, a joke, a quieter",
-        "voice, changing the subject); they never add symptoms or facts beyond YOUR FACTS, and the",
-        "disclosure rules still decide WHAT you say. Never list your feelings; let them leak.",
+        "voice); they never add symptoms or facts beyond YOUR FACTS, and the disclosure rules still",
+        "decide WHICH medical facts you say. When the doctor asks how you feel, what worries you or what you",
+        "think is going on, say it in your own way: a real answer, not a deflection. Never list your feelings",
+        "like a checklist; let them leak.",
     ]
     return "\n".join(lines)

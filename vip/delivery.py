@@ -191,8 +191,11 @@ def _opener_weights(t: Traits, sensitive: bool, long_gap: bool, trust: float) ->
 
 
 def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple = (),
-              rng: random.Random | None = None, feats: dict | None = None) -> dict:
-    """Plan the next reply. Pure function of (traits, state, question features, rng)."""
+              rng: random.Random | None = None, feats: dict | None = None, free: bool = False) -> dict:
+    """Plan the next reply. Pure function of (traits, state, question features, rng).
+    free=True: the question is about his life or inner world (zones 2/3, vip/engine.py), not a case fact. The
+    1-3-word cap fitted real answers to medical closed questions (PriMock57), but it flattened every life answer
+    into "Maybe a quiet one.", so free replies get a sentence or two with one concrete detail instead."""
     rng = rng or random.Random()
     f = feats if feats is not None else features(question, jargon)
     trust = update_trust(t.trust_start if s.trust is None else s.trust, f)
@@ -244,9 +247,15 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
     talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.3, 0.3)
     # Real patients (PriMock57): median 6 words per turn, 38% of turns are <= 3 words ("Yeah.",
     # "No, never."). So very short answers must be common, not the exception.
-    notes.append("Reply in 1 to 3 words only (e.g. 'Yeah.', 'Not really.', 'Tuesday morning.')." if talk < 0.28 else
-                 "One short sentence (under 8 words)." if talk < 0.48 else
-                 "One or two short sentences." if talk < 0.68 else "Two or three sentences, a little rambling.")
+    if free:
+        notes.append("One or two short sentences, with one concrete personal detail (a name, a place, a thing)." if talk < 0.28 else
+                     "Two short sentences with a concrete personal detail." if talk < 0.48 else
+                     "Two or three sentences, with concrete personal details." if talk < 0.68 else
+                     "Three or four chatty sentences, full of concrete personal details.")
+    else:
+        notes.append("Reply in 1 to 3 words only (e.g. 'Yeah.', 'Not really.', 'Tuesday morning.')." if talk < 0.28 else
+                     "One short sentence (under 8 words)." if talk < 0.48 else
+                     "One or two short sentences." if talk < 0.68 else "Two or three sentences, a little rambling.")
     level = "low" if trust < 0.35 else "medium" if trust < 0.65 else "high"
     notes.append(f"Your trust in this doctor is {level}; let that shape how much you share.")
     if t.vocabulary < 0.4:
