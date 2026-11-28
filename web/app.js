@@ -706,6 +706,7 @@ async function startLive() {
     if (snap.liveVoiceState) voiceState = JSON.parse(JSON.stringify(snap.liveVoiceState));
     waiting = false; patientTalking = false; meter.paused = false; audio.volume = 1;
     pending = ""; cutOffDraft = ""; cutIn = false; currentPatientTranscript = "";
+    state.avatar?.resetSpeechText?.();
     lastDoctorTurn = { text: "", at: 0 };
     state.silenceCount = 0;
     setAvatarPhase("idle");
@@ -808,6 +809,7 @@ async function startLive() {
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
       content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
     currentPatientTranscript = "";
+    state.avatar?.resetSpeechText?.();
     setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
@@ -931,6 +933,7 @@ async function startLive() {
       case "output_audio_buffer.stopped": case "output_audio_buffer.cleared":
         patientTalking = false; meter.paused = false; audio.volume = 1;
         state.lastPatientDoneAt = performance.now();
+        state.avatar?.resetSpeechText?.();
         setAvatarPhase("idle");
         armSilenceTimer();
         break;
@@ -951,11 +954,13 @@ async function startLive() {
       case "response.output_audio_transcript.delta":
       case "response.audio_transcript.delta":
         currentPatientTranscript += ev.delta || "";
+        state.avatar?.pushSpeechText?.(ev.delta || "");
         break;
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         if (ev.item_id) liveItems.push(ev.item_id);
         currentPatientTranscript = ev.transcript || currentPatientTranscript;
+        state.avatar?.endSpeechText?.(ev.transcript || null);
         say("patient", ev.transcript || "…", patient);
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())

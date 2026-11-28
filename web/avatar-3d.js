@@ -148,63 +148,158 @@ export const OCULUS_VISEMES = [
  * - SS/CH/kk/RR: sibilants, affricates, velars, rhotics
  * - aa/E/I/O/U: distinct open/spread/rounded vowel shapes
  */
-export function buildVisemeTimeline(text, totalMs) {
-  const clean = String(text || "Honestly, it is probably nothing.").trim();
-  const tokens = clean.match(/[a-zA-Z']+|[,.!?;:—–-]+/g) || ["well"];
-  const seq = [];
+// Per-viseme articulation: relative duration, peak weight, and how far the jaw drops.
+// PP/FF/TH are visible lip/teeth/tongue contacts and must always reach full weight to read as speech.
+const VISEME_SPEC = {
+  viseme_PP: { dur: 0.80, amp: 1.00, jaw: 0.00 },
+  viseme_FF: { dur: 0.85, amp: 0.95, jaw: 0.05 },
+  viseme_TH: { dur: 0.90, amp: 0.90, jaw: 0.12 },
+  viseme_DD: { dur: 0.70, amp: 0.80, jaw: 0.13 },
+  viseme_nn: { dur: 0.75, amp: 0.80, jaw: 0.11 },
+  viseme_kk: { dur: 0.70, amp: 0.70, jaw: 0.18 },
+  viseme_CH: { dur: 0.90, amp: 0.90, jaw: 0.10 },
+  viseme_SS: { dur: 0.85, amp: 0.85, jaw: 0.05 },
+  viseme_RR: { dur: 0.85, amp: 0.80, jaw: 0.15 },
+  viseme_aa: { dur: 1.25, amp: 0.90, jaw: 0.50 },
+  viseme_E:  { dur: 1.10, amp: 0.82, jaw: 0.30 },
+  viseme_I:  { dur: 1.00, amp: 0.80, jaw: 0.18 },
+  viseme_O:  { dur: 1.20, amp: 0.88, jaw: 0.36 },
+  viseme_U:  { dur: 1.05, amp: 0.88, jaw: 0.14 },
+};
+const VOWEL_VIS = new Set(["viseme_aa", "viseme_E", "viseme_I", "viseme_O", "viseme_U"]);
+const CODE = { P: "viseme_PP", F: "viseme_FF", T: "viseme_TH", D: "viseme_DD", n: "viseme_nn", k: "viseme_kk",
+  C: "viseme_CH", S: "viseme_SS", R: "viseme_RR", a: "viseme_aa", E: "viseme_E", I: "viseme_I", O: "viseme_O", U: "viseme_U",
+  // reduced vowels (schwa-like): short, small mouth
+  e: "viseme_E~", o: "viseme_aa~" };
 
+// Pronunciations for the most frequent words, where spelling misleads (one code per viseme).
+const WORD_VIS = {
+  the: "To", a: "o", an: "on", i: "aI", im: "aIP", ive: "aIF", ill: "aIn", id: "aID", me: "PI", my: "PaI",
+  you: "IU", your: "IOR", youre: "IOR", we: "UI", he: "I", she: "CI", her: "R", his: "IS", him: "IP",
+  they: "TE", them: "TeP", their: "TER", there: "TER", theyre: "TER", it: "ID", its: "IDS", is: "IS", was: "UoS",
+  what: "UoD", that: "TaD", this: "TIS", these: "TIS", those: "TOS", and: "anD", to: "DU", too: "DU", two: "DU",
+  of: "oF", in: "In", on: "an", no: "nO", not: "naD", yes: "IES", yeah: "IE", do: "DU", does: "DoS",
+  dont: "DOnD", didnt: "DIDnD", cant: "kanD", know: "nO", knew: "nU", have: "aF", has: "aS", had: "aD",
+  been: "PIn", be: "PI", just: "CoSD", one: "Uon", once: "UonS", are: "aR", for: "FOR", from: "FRoP",
+  with: "UIT", so: "SO", but: "PoD", all: "On", when: "UEn", where: "UER", why: "UaI", how: "aU", who: "U",
+  out: "aUD", about: "oPaUD", some: "SoP", come: "koP", done: "Don", said: "SED", say: "SE", says: "SES",
+  very: "FERI", really: "RInI", well: "UEn", like: "naIk", little: "nIDn", people: "PIPn", would: "UD",
+  could: "kUD", should: "CUD", go: "kO", going: "kOIn", get: "kED", got: "kaD", okay: "OkE", ok: "OkE",
+  doctor: "DakDR", pain: "PEn", chest: "CESD", heart: "aRD", breath: "PRET", breathe: "PRIT", hurts: "RDS",
+  hurt: "RD", feel: "FIn", feeling: "FInIn", sometimes: "SoPDaIPS", maybe: "PEPI", probably: "PRaPoPnI",
+  nothing: "noTIn", something: "SoPTIn", thing: "TIn", think: "TInk", thank: "TankS", thanks: "TankS",
+  hello: "onO", hi: "aI", hmm: "P", um: "oP", uh: "o", oh: "O", work: "URk", wife: "UaIF", husband: "oSPonD",
+};
+
+function wordToCodes(w) {
+  if (WORD_VIS[w]) return WORD_VIS[w].split("");
+  const out = [];
+  const isV = (c) => "aeiouy".includes(c);
+  let i = 0;
+  // silent initial letters
+  if (/^(kn|wr|gn|ps)/.test(w)) i = 1;
+  while (i < w.length) {
+    const c = w[i], n = w[i + 1] || "", n2 = w[i + 2] || "";
+    const rest = w.slice(i);
+    let codes = null, step = 1;
+    if (c === n && !isV(c)) { i++; continue; }                     // double consonant: one gesture
+    if (/^(tion|sion)/.test(rest)) { codes = "Con"; step = 4; }
+    else if (/^(tch|dge)/.test(rest)) { codes = "C"; step = 3; }
+    else if (/^ough/.test(rest)) { codes = "O"; step = 4; }
+    else if (/^igh/.test(rest)) { codes = "aI"; step = 3; }
+    else if (c === "t" && n === "h") { codes = "T"; step = 2; }
+    else if ((c === "s" || c === "c") && n === "h") { codes = "C"; step = 2; }
+    else if (c === "p" && n === "h") { codes = "F"; step = 2; }
+    else if (c === "w" && n === "h") { codes = "U"; step = 2; }
+    else if (c === "g" && n === "h") { codes = i === 0 ? "k" : ""; step = 2; }
+    else if (c === "c" && n === "k") { codes = "k"; step = 2; }
+    else if (c === "q" && n === "u") { codes = "kU"; step = 2; }
+    else if (c === "n" && (n === "g" || n === "k")) { codes = n === "k" ? "nk" : "n"; step = 2; }
+    else if (c === "m" && n === "b" && !n2) { codes = "P"; step = 2; }
+    else if (c === "l" && n === "e" && !n2 && i > 0) { codes = "n"; step = 2; }
+    else if ((c === "e" || c === "i" || c === "u") && n === "r" && !isV(n2)) { codes = "R"; step = 2; }
+    else if (c === "o" && n === "r" && !isV(n2)) { codes = "OR"; step = 2; }
+    else if (c === "a" && n === "r" && !isV(n2)) { codes = "aR"; step = 2; }
+    else if (/^(oo|ew|ue)/.test(rest)) { codes = "U"; step = 2; }
+    else if (/^(ou|ow)/.test(rest)) { codes = "aU"; step = 2; }
+    else if (/^(oa|oe)/.test(rest)) { codes = "O"; step = 2; }
+    else if (/^(oi|oy)/.test(rest)) { codes = "OI"; step = 2; }
+    else if (/^(ee|ea|ie|ei)/.test(rest)) { codes = "I"; step = 2; }
+    else if (/^(ai|ay|ey)/.test(rest)) { codes = "E"; step = 2; }
+    else if (/^(au|aw)/.test(rest)) { codes = "O"; step = 2; }
+    else {
+      switch (c) {
+        case "m": case "b": case "p": codes = "P"; break;
+        case "f": case "v": codes = "F"; break;
+        case "t": case "d": codes = "D"; break;
+        case "n": case "l": codes = "n"; break;
+        case "s": case "z": codes = "S"; break;
+        case "r": codes = "R"; break;
+        case "k": case "g": codes = "k"; break;
+        case "c": codes = "eiy".includes(n) ? "S" : "k"; break;
+        case "x": codes = "kS"; break;
+        case "j": codes = "C"; break;
+        case "w": codes = "U"; break;
+        case "h": codes = isV(n) && i === 0 ? "o" : ""; break;
+        case "a": codes = "a"; break;
+        case "e":
+          // silent final e (make, home) and unstressed -es/-ed endings
+          if (i === w.length - 1 && w.length > 2) codes = "";
+          else if (i === w.length - 2 && (n === "s" || n === "d") && w.length > 3) codes = "";
+          else codes = "E"; break;
+        case "i": codes = "I"; break;
+        case "y": codes = i === 0 ? "I" : "I"; break;
+        case "o": codes = "O"; break;
+        case "u": codes = "o"; break;
+        default:
+          codes = /[0-9]/.test(c) ? "an" : "";
+      }
+    }
+    for (const k of codes) out.push(k);
+    i += step;
+  }
+  return out;
+}
+
+/**
+ * Text -> articulation units for the 15 Oculus visemes. Each unit: { viseme, weight (relative duration),
+ * amp (peak weight), jaw, kind: "v" vowel | "c" consonant | "gap" word gap | "punct" phrase pause }.
+ * Used both for synthetic timelines and the live, audio-clocked transcript stream.
+ */
+export function textToVisemeUnits(text) {
+  const tokens = String(text || "").match(/[a-zA-Z0-9']+|[,.!?;:—–]+|\s-\s/g) || [];
+  const seq = [];
   for (const tok of tokens) {
-    if (/^[,.!?;:—–-]+$/.test(tok)) {
-      seq.push({ viseme: "viseme_sil", weight: tok.includes(",") ? 1.6 : 2.6, amp: 0.0 });
+    if (!/[a-zA-Z0-9]/.test(tok)) {
+      seq.push({ viseme: "viseme_sil", weight: /[,;:—–-]/.test(tok) && !/[.!?]/.test(tok) ? 2.2 : 3.5, amp: 0, jaw: 0, kind: "punct" });
       continue;
     }
-    const w = tok.toLowerCase().replace(/'/g, "");
-    let i = 0;
-    while (i < w.length) {
-      const two = w.slice(i, i + 2);
-      const three = w.slice(i, i + 3);
-      let v = "viseme_aa";
-      let dur = 1.0;
-      let amp = 0.82;
-      let step = 1;
-
-      if (three === "tch" || three === "dge") { v = "viseme_CH"; dur = 0.85; amp = 0.85; step = 3; }
-      else if (two === "th") { v = "viseme_TH"; dur = 0.95; amp = 0.95; step = 2; }
-      else if (two === "sh" || two === "ch" || two === "zh") { v = "viseme_CH"; dur = 0.90; amp = 0.85; step = 2; }
-      else if (two === "ph") { v = "viseme_FF"; dur = 0.85; amp = 0.92; step = 2; }
-      else if (two === "ng" || two === "ck" || two === "qu") { v = "viseme_kk"; dur = 0.80; amp = 0.78; step = 2; }
-      else if (two === "oo" || two === "ew" || two === "ue") { v = "viseme_U"; dur = 1.25; amp = 0.88; step = 2; }
-      else if (two === "ou" || two === "ow" || two === "oa" || two === "oh") { v = "viseme_O"; dur = 1.25; amp = 0.88; step = 2; }
-      else if (two === "ee" || two === "ea" || two === "ie") { v = "viseme_I"; dur = 1.20; amp = 0.85; step = 2; }
-      else if (two === "ai" || two === "ay" || two === "ey") { v = "viseme_E"; dur = 1.20; amp = 0.85; step = 2; }
-      else if (two === "ar" || two === "ah" || two === "au" || two === "aw") { v = "viseme_aa"; dur = 1.30; amp = 0.90; step = 2; }
-      else {
-        const ch = w[i];
-        if ("mbp".includes(ch)) { v = "viseme_PP"; dur = 0.78; amp = 1.0; }
-        else if ("fv".includes(ch)) { v = "viseme_FF"; dur = 0.85; amp = 0.95; }
-        else if ("td".includes(ch)) { v = "viseme_DD"; dur = 0.75; amp = 0.88; }
-        else if ("nl".includes(ch)) { v = "viseme_nn"; dur = 0.82; amp = 0.88; }
-        else if ("sz".includes(ch)) { v = "viseme_SS"; dur = 0.85; amp = 0.86; }
-        else if (ch === "r") { v = "viseme_RR"; dur = 0.85; amp = 0.82; }
-        else if ("kgcx".includes(ch)) { v = "viseme_kk"; dur = 0.76; amp = 0.78; }
-        else if ("jq".includes(ch)) { v = "viseme_CH"; dur = 0.82; amp = 0.84; }
-        else if (ch === "w") { v = "viseme_U"; dur = 0.85; amp = 0.86; }
-        else if (ch === "a") { v = "viseme_aa"; dur = 1.25; amp = 0.88; }
-        else if (ch === "e") { v = (i === w.length - 1 && w.length > 2) ? "viseme_sil" : "viseme_E"; dur = v === "viseme_sil" ? 0.2 : 1.15; amp = v === "viseme_sil" ? 0 : 0.82; }
-        else if ("iy".includes(ch)) { v = "viseme_I"; dur = 1.12; amp = 0.82; }
-        else if (ch === "o") { v = "viseme_O"; dur = 1.22; amp = 0.88; }
-        else if (ch === "u") { v = "viseme_U"; dur = 1.15; amp = 0.86; }
-        else if (ch === "h") { v = "viseme_aa"; dur = 0.55; amp = 0.35; }
-        else { v = "viseme_sil"; dur = 0.3; amp = 0.0; }
-      }
-      if (dur > 0.25) seq.push({ viseme: v, weight: dur, amp });
-      i += step;
+    const codes = wordToCodes(tok.toLowerCase().replace(/'/g, ""));
+    let last = null;
+    for (const code of codes) {
+      let name = CODE[code];
+      if (!name) continue;
+      const reduced = name.endsWith("~");
+      if (reduced) name = name.slice(0, -1);
+      const spec = VISEME_SPEC[name];
+      const unit = {
+        viseme: name,
+        weight: reduced ? 0.7 : spec.dur,
+        amp: reduced ? spec.amp * 0.6 : spec.amp,
+        jaw: reduced ? spec.jaw * 0.55 : spec.jaw,
+        kind: VOWEL_VIS.has(name) ? "v" : "c",
+      };
+      if (last && last.viseme === unit.viseme) { last.weight += unit.weight * 0.5; continue; }
+      seq.push(unit); last = unit;
     }
-    // Brief inter-word breath micro-gap
-    seq.push({ viseme: "viseme_sil", weight: 0.32, amp: 0.0 });
+    seq.push({ viseme: "viseme_sil", weight: 0.3, amp: 0, jaw: 0, kind: "gap" });
   }
+  return seq;
+}
 
-  if (!seq.length) seq.push({ viseme: "viseme_aa", weight: 1, amp: 0.6 });
+export function buildVisemeTimeline(text, totalMs) {
+  const seq = textToVisemeUnits(String(text || "Honestly, it is probably nothing.").trim());
+  if (!seq.length) seq.push({ viseme: "viseme_aa", weight: 1, amp: 0.6, jaw: 0.4, kind: "v" });
   const sumW = seq.reduce((acc, s) => acc + s.weight, 0) || 1;
   const dur = Math.max(400, totalMs);
   let t = 0;
@@ -742,22 +837,24 @@ export class Real3DAvatarRenderer {
     const nonSpeechJaw = clamp(cur.au26 || 0, 0, 0.55);
     const speechJaw = clamp((visemeTargets._jaw || 0), 0, 0.55);
 
+    // Keep companions light: viseme_PP/FF already shape the lips, and stacking press/roll on top pushed the
+    // lower lip up towards the nose.
     if (pp > 0.15) {
-      t.mouthClose = Math.max(t.mouthClose || 0, pp * 0.82);
-      t.mouthPressLeft = Math.max(t.mouthPressLeft || 0, pp * 0.52);
-      t.mouthPressRight = Math.max(t.mouthPressRight || 0, pp * 0.52);
-      t.mouthRollLower = Math.max(t.mouthRollLower || 0, pp * 0.35);
-      t.mouthRollUpper = Math.max(t.mouthRollUpper || 0, pp * 0.28);
+      t.mouthPressLeft = Math.max(t.mouthPressLeft || 0, pp * 0.18);
+      t.mouthPressRight = Math.max(t.mouthPressRight || 0, pp * 0.18);
     }
     if (ff > 0.15) {
-      t.mouthRollLower = Math.max(t.mouthRollLower || 0, ff * 0.68);
-      t.mouthUpperUpLeft = Math.max(t.mouthUpperUpLeft || 0, ff * 0.32);
-      t.mouthUpperUpRight = Math.max(t.mouthUpperUpRight || 0, ff * 0.32);
+      t.mouthRollLower = Math.max(t.mouthRollLower || 0, ff * 0.22);
+      t.mouthUpperUpLeft = Math.max(t.mouthUpperUpLeft || 0, ff * 0.18);
+      t.mouthUpperUpRight = Math.max(t.mouthUpperUpRight || 0, ff * 0.18);
     }
     if (th > 0.15) {
       t.tongueOut = Math.max(t.tongueOut || 0, th * 0.42);
     }
     t.jawOpen = clamp(Math.max(nonSpeechJaw, speechJaw) * (1.0 - 0.85 * pp), 0, 0.65);
+    // mouthClose only cancels jaw opening (ARKit convention); on a shut jaw it drives the lower lip up through
+    // the upper one. So it may never exceed the jaw that is actually open.
+    if (pp > 0.15) t.mouthClose = Math.min(pp, t.jawOpen);
 
     // 3. Integrate every unique morph target once via critically-damped 2nd-order springs (zero allocations!)
     const bindings = this._morphBindings;
