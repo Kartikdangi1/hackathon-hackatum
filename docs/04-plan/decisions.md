@@ -4,6 +4,7 @@ Newest first. Add a row for every decision; never delete one (mark it superseded
 
 | Date | Decision | Why | Status |
 | --- | --- | --- | --- |
+| 2026-11-28 | Keep OpenAI realtime voice for the demo; Sesame CSM / CosyVoice 2 only later, behind `/api/tts`, for cases with vocal clinical cues | Our case has no vocal distress; GPU server, extra latency and ~30 h left | Active |
 | 2026-11-28 | Voice delivery planned per reply from persona traits (opener, gap, prosody, length, trust) and injected as a temporary system note | Fixed pause+filler rhythm was a noticeable pattern; traits are the hook for future metrics | Active |
 | 2026-11-28 | Build the patient engine on the resume pipeline's pattern (source-of-truth ledger, have/bridge/gap gate, deterministic verifier, pre-approved phrasings) plus new turn state (unlocked set, write-once said ledger, trust/bluff/openness); port the pattern, not the code | Same problem: adaptive text that can stretch but never invent | Proposed |
 | 2026-11-28 | Live voice: the browser decides when the patient replies, from the transcript (noise dropped, unfinished held, graceful barge-in); server VAD only segments | Two real tests: server-driven replies answered noise and every pause | Active |
