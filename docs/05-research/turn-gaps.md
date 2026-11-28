@@ -32,3 +32,23 @@ sensitive/routine split is a keyword match on the doctor's words.
 Push-to-talk mode draws a target gap per answer from this distribution (`GAP_Q`, `sampleGap` in
 `web/app.js`, sampled median 525 ms) and delays `response.create` by
 `target − 200 ms release tail − running model time`. The latency panel shows target vs actual.
+
+## Naturalness score (built 2026-11-28)
+
+`vip/naturalness.py` + `scripts/naturalness.py` compare a session log with real PriMock57 patients
+(3,250 patient turns, reference in [`data/primock57_style.json`](data/primock57_style.json)):
+
+| Metric | Real patients |
+| --- | --- |
+| Words per turn | median 6 (P25 2, P75 15) |
+| Fillers (uh/um/hmm) per 100 words | 6.34 |
+| Turns that start with a filler | 30.5% |
+| Very short turns (≤ 3 words) | 37.8% |
+| Reply gap after a question | median 517 ms |
+
+Each metric scores 0..1 against the real median and spread; total = mean × 100.
+First scores (verified): early sessions 9–40; session `20261128-004437` (after the hesitant delivery
+prompt) **59**: fillers 6.15 (0.97), filler openers 38% (0.76), but 10 words per turn (0.69), only 21%
+short turns (0.55) and a 1,793 ms gap (0). Response: the delivery plan now asks for very short
+answers often (downplayer ~49% of turns, anxious ~9% with ~58% rambling); hands-free latency is the
+open item. Run: `docker exec vip python scripts/naturalness.py [logs/…json]`.

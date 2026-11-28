@@ -1,0 +1,17 @@
+{
+ "source": "PriMock57 patient transcripts (CC BY 4.0)",
+ "turns": 3250,
+ "words_per_turn": {
+  "p25": 2,
+  "p50": 6,
+  "p75": 15
+ },
+ "filler_rate": 6.34,
+ "filler_opener": 0.305,
+ "short_turns": 0.378,
+ "gap_ms": {
+  "p25": 235,
+  "p50": 517,
+  "p75": 904
+ }
+}

@@ -191,9 +191,12 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
     notes += cues[:2]
 
     # Length and guard follow verbosity, openness and current trust.
-    talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.15, 0.15)
-    notes.append("One short sentence." if talk < 0.35 else
-                 "One or two sentences." if talk < 0.6 else "Two or three sentences, a little rambling.")
+    talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.3, 0.3)
+    # Real patients (PriMock57): median 6 words per turn, 38% of turns are <= 3 words ("Yeah.",
+    # "No, never."). So very short answers must be common, not the exception.
+    notes.append("A very short answer: two to five words." if talk < 0.25 else
+                 "One short sentence." if talk < 0.45 else
+                 "One or two sentences." if talk < 0.65 else "Two or three sentences, a little rambling.")
     level = "low" if trust < 0.35 else "medium" if trust < 0.65 else "high"
     notes.append(f"Your trust in this doctor is {level}; let that shape how much you share.")
     if t.vocabulary < 0.4:

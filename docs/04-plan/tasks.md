@@ -51,18 +51,25 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   tag prompt (only facts actually stated).
 - [ ] **Persona contrast**: same questions to downplayer and anxious; must feel different within 30 s.
 - [ ] **Emotion in the voice** (must-have): if flat, add tone cues to the persona `style`.
-- [ ] **Judge-facing screen**: done: bigger transcript, tuning behind a "Voice tuning" toggle.
-  Left: persona switch without reload.
+- [x] **Judge-facing screen**: done: bigger transcript, tuning behind a "Voice tuning" toggle, live persona switch without reload, and live human patient avatar + adaptive trust HUD (`web/index.html`, `/avatar-studio`).
+- [x] **Human patient avatar + Avatar Generator SDK** (2026-11-28): WebGL2 dual-mesh portrait rig (`web/avatar-sdk.js`, `vip/avatar.py`, `/avatar-studio`) with continuous age/gender morphing, FACS emotions, Ekman bluff micro-expressions, 3D adaptive trust vectors, and WebRTC/TTS/SpeechSynthesis lip-sync ([avatar-and-sdk.md](avatar-and-sdk.md)).
 - [ ] **Latency numbers for the pitch**: `--bench` once with the final model (30 realtime turns,
   costs credit) plus the live panel's perceived P50/P95.
 
 - [x] **Embodied first-person inner state** (2026-11-28): `vip/inner_life.py` + `vip/data/inner_life.json`, every feeling cites a case fact (test-enforced), persona-specific "how you carry it", in the live voice prompt. Not yet heard by ear. Roadmap §1.
 - [x] **Memory of the doctor across visits + teacher difficulty switch** (2026-11-28): `vip/memory.py`, Visit switch (first / remembered / after good / after bad), auto-save on Stop, trust meter graded on gain, "will remember that" toast. Verified in simulation. Roadmap §2.
-- [ ] **Naturalness score vs PriMock57** (~1–2 h): roadmap §3.
+- [x] **Naturalness score vs PriMock57** (2026-11-28): `scripts/naturalness.py`; best session 59/100 (fillers match; too wordy, too slow). See [../05-research/turn-gaps.md](../05-research/turn-gaps.md). Next: show it live in the page.
 - [ ] Game mechanics (silence timer, doctor timing → trust, "will remember that", live trust meter):
   [../03-ideas/game-dialogue-mechanics.md](../03-ideas/game-dialogue-mechanics.md).
 
 ## P1: Saturday, engine and evaluation (B)
+
+- [x] **Patient engine core built** (2026-11-28, on Kartik's request): `vip/engine.py` (gate, trust,
+  bluff, said ledger, lint), `vip/validate.py`, `/api/engine/*`; text loop with validate → retry →
+  fallback. Tests: `tests/test_engine.py`. **Not yet wired into the page** (web/app.js was being
+  edited concurrently): live voice must send `engine: true` + per-turn `/api/engine/turn` notes;
+  text mode must call `/api/engine/patient_turn`. Still open: evaluation harness (2 personas × 3
+  doctor bots × 30 runs), lay/true phrasings per fact.
 
 - [ ] Patient engine per [patient-engine-from-resume-pipeline.md](patient-engine-from-resume-pipeline.md); send its trust and persona
   vector to the voice via `state.trust` / `personas.json` (contract in
