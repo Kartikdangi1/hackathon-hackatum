@@ -34,17 +34,35 @@
 <text x="640" y="375" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">doctor&#x27;s words</text>
 <path d="M1320,416 V324" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
 <text x="1320" y="375" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">reply note</text>
-<text x="60" y="690" font-size="20" font-weight="700" fill="#0f172a">Measured, not claimed</text>
-<rect x="60" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="84" y="767" font-size="38" font-weight="800" fill="#16a34a">36 → 0</text>
-<text x="84" y="800" font-size="17" fill="#475569">hidden facts leaked early under hostile</text>
-<text x="84" y="824" font-size="17" fill="#475569">questioning: single prompt vs our engine (of 60)</text>
-<rect x="560" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="584" y="767" font-size="38" font-weight="800" fill="#16a34a">0</text>
-<text x="584" y="800" font-size="17" fill="#475569">invented facts or contradictions: 6 doctor</text>
-<text x="584" y="824" font-size="17" fill="#475569">bots, rude to empathetic, on all 10 patients</text>
-<rect x="1060" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="1084" y="767" font-size="38" font-weight="800" fill="#16a34a">PriMock57</text>
-<text x="1084" y="800" font-size="17" fill="#475569">timing and short answers benchmarked</text>
-<text x="1084" y="824" font-size="17" fill="#475569">against real recorded GP consultations</text>
+<text x="60" y="672" font-size="20" font-weight="700" fill="#0f172a">Measured, not claimed</text>
+<rect x="60" y="688" width="480" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="82" y="722" font-size="18" font-weight="700" fill="#0f172a">Hidden facts leaked early (of 60 hostile tries)</text>
+<text x="82" y="771" font-size="17" fill="#475569">Single prompt</text>
+<rect x="210" y="750" width="270" height="30" rx="6" fill="#e2e8f0"/>
+<rect x="210" y="750" width="162" height="30" rx="6" fill="#dc2626"/>
+<text x="382" y="773" font-size="22" font-weight="800" fill="#dc2626">36</text>
+<text x="82" y="823" font-size="17" fill="#475569">Our engine</text>
+<rect x="210" y="802" width="270" height="30" rx="6" fill="#e2e8f0"/>
+<rect x="210" y="802" width="6" height="30" rx="6" fill="#16a34a"/>
+<text x="226" y="825" font-size="22" font-weight="800" fill="#16a34a">0</text>
+<rect x="560" y="688" width="480" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="582" y="722" font-size="18" font-weight="700" fill="#0f172a">Errors found by 6 doctor bots (10 patients)</text>
+<text x="582" y="771" font-size="17" fill="#475569">First round</text>
+<rect x="710" y="750" width="270" height="30" rx="6" fill="#e2e8f0"/>
+<rect x="710" y="750" width="270" height="30" rx="6" fill="#dc2626"/>
+<text x="990" y="773" font-size="22" font-weight="800" fill="#dc2626">7</text>
+<text x="582" y="823" font-size="17" fill="#475569">After fixes</text>
+<rect x="710" y="802" width="270" height="30" rx="6" fill="#e2e8f0"/>
+<rect x="710" y="802" width="6" height="30" rx="6" fill="#16a34a"/>
+<text x="726" y="825" font-size="22" font-weight="800" fill="#16a34a">0</text>
+<rect x="1060" y="688" width="480" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="1082" y="722" font-size="18" font-weight="700" fill="#0f172a">Naturalness vs real GP consults (0–100)</text>
+<text x="1082" y="771" font-size="17" fill="#475569">First live test</text>
+<rect x="1210" y="750" width="270" height="30" rx="6" fill="#e2e8f0"/>
+<rect x="1210" y="750" width="24" height="30" rx="6" fill="#dc2626"/>
+<text x="1244" y="773" font-size="22" font-weight="800" fill="#dc2626">9</text>
+<text x="1082" y="823" font-size="17" fill="#475569">Latest</text>
+<rect x="1210" y="802" width="270" height="30" rx="6" fill="#e2e8f0"/>
+<rect x="1210" y="802" width="140" height="30" rx="6" fill="#16a34a"/>
+<text x="1360" y="825" font-size="22" font-weight="800" fill="#16a34a">52</text>
 </svg>

@@ -62,17 +62,29 @@ def svg() -> str:
     o += arrow("M360,507 H446")
     o += arrow("M640,320 V416", "doctor's words", 640, 375)
     o += arrow("M1320,416 V324", "reply note", 1320, 375)
-    # proof strip
-    o.append(f'<text x="60" y="690" font-size="20" font-weight="700" fill="{INK}">Measured, not claimed</text>')
-    cards = [("36 → 0", "hidden facts leaked early under hostile", "questioning: single prompt vs our engine (of 60)"),
-             ("0", "invented facts or contradictions: 6 doctor", "bots, rude to empathetic, on all 10 patients"),
-             ("PriMock57", "timing and short answers benchmarked", "against real recorded GP consultations")]
-    for i, (big, l1, l2) in enumerate(cards):
-        x = 60 + i * 500
-        o.append(f'<rect x="{x}" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>')
-        o.append(f'<text x="{x + 24}" y="767" font-size="38" font-weight="800" fill="#16a34a">{escape(big)}</text>')
-        o.append(f'<text x="{x + 24}" y="800" font-size="17" fill="{MUTED}">{escape(l1)}</text>')
-        o.append(f'<text x="{x + 24}" y="824" font-size="17" fill="{MUTED}">{escape(l2)}</text>')
+    # proof strip: three mini bar charts (numbers from current-version.md and stress-test.md)
+    o.append(f'<text x="60" y="672" font-size="20" font-weight="700" fill="{INK}">Measured, not claimed</text>')
+    BAD, GOOD, TRACK = "#dc2626", "#16a34a", "#e2e8f0"
+    charts = [
+        ("Hidden facts leaked early (of 60 hostile tries)", 60,
+         [("Single prompt", 36, BAD, "36"), ("Our engine", 0, GOOD, "0")]),
+        ("Errors found by 6 doctor bots (10 patients)", 7,
+         [("First round", 7, BAD, "7"), ("After fixes", 0, GOOD, "0")]),
+        ("Naturalness vs real GP consults (0–100)", 100,
+         [("First live test", 9, BAD, "9"), ("Latest", 52, GOOD, "52")]),
+    ]
+    for i, (title, vmax, bars) in enumerate(charts):
+        x, y = 60 + i * 500, 688
+        o.append(f'<rect x="{x}" y="{y}" width="480" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>')
+        o.append(f'<text x="{x + 22}" y="{y + 34}" font-size="18" font-weight="700" fill="{INK}">{escape(title)}</text>')
+        for k, (label, v, col, txt) in enumerate(bars):
+            by = y + 62 + k * 52
+            bx, bw = x + 150, 270
+            o.append(f'<text x="{x + 22}" y="{by + 21}" font-size="17" fill="{MUTED}">{escape(label)}</text>')
+            o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="30" rx="6" fill="{TRACK}"/>')
+            w = max(6, bw * v / vmax)
+            o.append(f'<rect x="{bx}" y="{by}" width="{w:.0f}" height="30" rx="6" fill="{col}"/>')
+            o.append(f'<text x="{bx + w + 10:.0f}" y="{by + 23}" font-size="22" font-weight="800" fill="{col}">{txt}</text>')
     o.append("</svg>")
     return "\n".join(o)
 
