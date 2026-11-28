@@ -384,6 +384,9 @@ def block(a: dict, persona: dict, trust: float | None = None) -> str:
     if mine:
         own = f" (in your own words, something like: \"{mine[0]}\")"
     lines.append(f"- Most on your mind now: {NEED_WORDS[need]}{own}.")
+    if a["stage"] == "teachback":
+        lines.append("- You have just said back, in your own words, what you understood you have to do. The doctor is answering that now: "
+                     "if he corrects you, take the correction on board; if he confirms, relax.")
     if a["stage"] == "closing":
         lines.append("- You are done here. Close the visit in your own words, briefly, without new questions.")
     return "\n".join(lines)

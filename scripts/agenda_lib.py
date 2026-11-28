@@ -20,8 +20,13 @@ if env.exists() and "OPENAI_API_KEY" not in os.environ:
         if ln.startswith("OPENAI_API_KEY="):
             os.environ["OPENAI_API_KEY"] = ln.split("=", 1)[1].strip().strip('"')
 
-from vip import agenda, engine_api, prompts, roster  # noqa: E402
+from vip import engine_api, prompts, roster  # noqa: E402
 
+try:                                   # the baseline (origin/main) has no agenda layer: the same harness runs on it
+    from vip import agenda  # noqa: E402
+except ImportError:
+    agenda = None
+HAVE_AGENDA = agenda is not None and hasattr(engine_api, "MindReq")
 roster.register()
 PERSONAS = {"downplayer": "Thomas", "anxious": "Walter", "proud_widow": "Grete"}
 
@@ -36,6 +41,7 @@ class Session:
         self.state: dict = {} if trust is None else {"trust": trust}
         self.rows: list[dict] = []
         self.ended = ""                       # "closing" | "giving_up" | "walkout" | ""
+        self.earned: set[str] = set()         # fact ids the gate allowed in their true wording
 
     async def start(self) -> str:
         t = engine_api.TextTurn(case=self.case, patient=self.patient, history=[], state=self.state, visit=self.visit)
@@ -50,12 +56,19 @@ class Session:
         hist = [dict(h) for h in self.history]
         reply_t = asyncio.ensure_future(self._timed(engine_api.engine_patient_turn(engine_api.TextTurn(
             case=self.case, patient=self.patient, history=hist, state=self.state, visit=self.visit))))
-        mind_t = asyncio.ensure_future(self._timed(engine_api.engine_mind(engine_api.MindReq(
-            case=self.case, patient=self.patient, history=hist, state=self.state))))
+        if HAVE_AGENDA:
+            mind_t = asyncio.ensure_future(self._timed(engine_api.engine_mind(engine_api.MindReq(
+                case=self.case, patient=self.patient, history=hist, state=self.state))))
+        else:
+            async def _none():
+                return {"agenda": {"needs": {}, "accepted": False, "doubt": 0, "dx": "", "stage": "", "done": "", "feeling": "",
+                                   "plan": [], "teach": {}, "curve": [], "w": {}}, "follow_up": None}
+            mind_t = asyncio.ensure_future(self._timed(_none()))
         (out, reply_ms), (m, mind_ms) = await asyncio.gather(reply_t, mind_t)
         self.history.append({"role": "patient", "text": out["speech"]})
         was_closing = out.get("closing")
-        self.state = {**out["state"], "agenda": m["agenda"]}
+        self.state = {**out["state"], "agenda": m["agenda"]} if HAVE_AGENDA else dict(out["state"])
+        self.earned |= {a["id"] for a in out.get("allowed", []) if a.get("variant") == "true"}   # what the GATE released
         row = {"doctor": line, "patient": out["speech"], "reply_ms": reply_ms, "mind_ms": mind_ms, "problems": out["problems"],
                "needs": dict(m["agenda"]["needs"]), "accepted": m["agenda"]["accepted"], "doubt": m["agenda"]["doubt"],
                "dx": m["agenda"]["dx"], "stage": m["agenda"]["stage"], "done": m["agenda"]["done"],
@@ -83,10 +96,10 @@ class Session:
 
     @property
     def agenda(self) -> dict:
-        return self.state.get("agenda") or agenda.new_state(self.persona)
+        return self.state.get("agenda") or (agenda.new_state(self.persona) if HAVE_AGENDA else {})
 
     def outcome(self) -> dict:
-        return agenda.outcome(self.agenda, self.state.get("trust"))
+        return agenda.outcome(self.agenda, self.state.get("trust")) if HAVE_AGENDA else {}
 
 
 def pctl(xs: list[float], p: float) -> float:

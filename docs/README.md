@@ -37,6 +37,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 04 Plan: what we are building
 - [avatar-and-sdk.md](04-plan/avatar-and-sdk.md): WebGL2 human patient avatar + Avatar Generator SDK (age/gender morphing, FACS emotions, Ekman micro-expressions, 3D adaptive trust vector, WebAudio formant lip-sync)
+- [patient-agenda.md](04-plan/patient-agenda.md): **patient agenda**: needs, mind step in parallel, diagnosis reaction, natural closing, teach-back, 72-hour outcome link; leak fix and knowledge boundary (branch `patient-agenda`)
 - [patient-realism-roadmap.md](04-plan/patient-realism-roadmap.md): embodied first-person patient, memory of the doctor (teacher difficulty switch), naturalness vs real patients; House M.D. training rejected
 - [voice-persona-delivery.md](04-plan/voice-persona-delivery.md): per-reply delivery plans from persona traits (varied openers, gaps, prosody); metrics contract
 - [voice-model-choice.md](04-plan/voice-model-choice.md): OpenAI realtime vs Sesame CSM / CosyVoice 2 (keep realtime); temperature not supported, voice choice
