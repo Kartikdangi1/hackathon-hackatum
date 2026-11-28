@@ -39,6 +39,48 @@ def _fact_lines(case: dict) -> str:
     return "\n".join(out)
 
 
+def _lines(xs) -> str:
+    return "\n".join(f"- {x}" for x in xs)
+
+
+def persona_block(p: dict) -> str:
+    """Zone 2 (life) and zone 3 (inner world) of a persona, rendered for the session prompt. Holds NO case
+    fact: the ICE 'concern' (his hidden worry) is deliberately left out, it reaches him through the gated
+    case facts. Empty for a persona without this content."""
+    out = []
+    life = p.get("life") or {}
+    if life:
+        parts = [x for k in ("routine", "family", "home", "work", "opinions", "memories") for x in life.get(k, [])]
+        if life.get("weekend"):
+            parts.append("Plans for the weekend: " + life["weekend"])
+        out.append("YOUR LIFE (not medical: talk about it freely, in specific detail, in your own words)\n" + _lines(parts)
+                   + ("\n" + life["improv"] if life.get("improv") else ""))
+    t = p.get("tangents") or {}
+    if t.get("topics"):
+        out.append(f'You drift to these now and then: {", ".join(t["topics"])}. {t.get("frequency", "")}')
+    ice, theories = p.get("ice") or {}, p.get("lay_theories") or []
+    inner = ([f'Your own idea of what is wrong: {ice["idea"]}'] if ice.get("idea") else []) \
+        + ([f'What you hope for from this visit: {ice["expectation"]}'] if ice.get("expectation") else []) \
+        + ([f"Other guesses you may voice about the cause: {'; '.join(theories)}"] if theories else [])
+    for k in ("behavioral_role", "emotional_state"):
+        if p.get(k):
+            inner.append(p[k])
+    if inner:
+        out.append("YOUR INNER WORLD (free: voice your guesses, feelings, worries and questions in your own way)\n" + _lines(inner))
+    sp = p.get("speech") or {}
+    if sp:
+        out.append(f'HOW YOU SPEAK ({p.get("cefr", "B1")} level)\n' + "\n".join(
+            f"{k.replace('_', ' ').capitalize()}: {v}" for k, v in sp.items()))
+    rx = p.get("reactions") or {}
+    if rx:
+        out.append("HOW YOU REACT\n" + "\n".join(f"- {k.replace('_', ' ')}: {v}" for k, v in rx.items()))
+    ex = p.get("style_samples") or {}
+    if ex:
+        out.append("STYLE SAMPLES (they only show how you talk; never repeat them verbatim, their content is not yours to say)\n"
+                   + "\n".join(f'- {k.replace("_", " ")}: "{v}"' for k, v in ex.items()))
+    return "\n\n".join(out)
+
+
 def patient_instructions(case: dict, p: dict) -> str:
     i, v = case["identity"], case["vocabulary"]
     return f"""You are role-playing a PATIENT in a medical-school history-taking practice session.
@@ -51,6 +93,7 @@ Setting: {case["setting"]}
 PERSONALITY
 {p["style"]}
 Disclosure style: {p["disclosure"]}
+{persona_block(p)}
 
 YOUR FACTS (the ONLY medical facts that exist about you)
 {_fact_lines(case)}
