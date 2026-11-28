@@ -8,6 +8,34 @@ const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: 
 const LIVE_MAX_MS = 10 * 60 * 1000;
 
 // RMS level of the mic every 20 ms; lastVoice = last time it was above the speech floor.
+// ---------- mic cleaning (design: docs/04-plan/voice-noise.md) ----------
+// raw mic -> RNNoise (neural denoiser, Valin 2018) -> noise gate (silence between words) -> WebRTC.
+// The model and its turn detector then never hear room noise; OpenAI's own noise reduction runs on top.
+const NS = "/static/vendor/noise-suppressor/";
+async function cleanMic(raw, mode) {
+  if (mode === "browser" || mode === "off") return { stream: raw, info: { label: mode === "off" ? "raw" : "browser filter", close() {} } };
+  try {
+    const lib = await import(NS + "index.js");
+    const ctx = new AudioContext({ sampleRate: 48000 });           // RNNoise expects 48 kHz
+    const src = ctx.createMediaStreamSource(raw);
+    const dest = ctx.createMediaStreamDestination();
+    const chain = [];
+    if (mode === "rnnoise") {
+      await ctx.audioWorklet.addModule(NS + "rnnoise/workletProcessor.js");
+      const wasmBinary = await lib.loadRnnoise({ url: NS + "rnnoise.wasm", simdUrl: NS + "rnnoise_simd.wasm" });
+      chain.push(new lib.RnnoiseWorkletNode(ctx, { maxChannels: 1, wasmBinary }));
+    }
+    await ctx.audioWorklet.addModule(NS + "noiseGate/workletProcessor.js");
+    // Gate opens at -45 dBFS, closes below -52 after 350 ms (keeps word endings and short pauses).
+    chain.push(new lib.NoiseGateWorkletNode(ctx, { openThreshold: +$("gateDb").value, closeThreshold: +$("gateDb").value - 7, holdMs: 350, maxChannels: 1 }));
+    chain.reduce((a, n) => (a.connect(n), n), src).connect(dest);
+    return { stream: dest.stream, info: { label: mode === "rnnoise" ? "RNNoise + gate" : "gate", close() { chain.forEach((n) => n.destroy?.()); ctx.close(); } } };
+  } catch (err) {
+    console.warn("Mic cleaning unavailable, using the browser filter:", err);
+    return { stream: raw, info: { label: "raw (filter failed to load)", close() {} } };
+  }
+}
+
 // How long to wait for the rest of an unfinished sentence ("Do you have a...") before replying anyway.
 const HOLD_MS = 1800;
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
@@ -131,7 +159,13 @@ async function startLive() {
   const pc = new RTCPeerConnection();
   state.pc = pc;
   pc.ontrack = (e) => { $("remote").srcObject = e.streams[0]; };
-  const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const filter = $("filter").value;
+  // Browser noise suppression only in "browser" mode: stacking denoisers adds artefacts that hurt
+  // transcription (Iwamoto et al., Interspeech 2022). Echo cancellation stays on in every mode.
+  const raw = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: filter === "browser", autoGainControl: true } });
+  const { stream: mic, info } = await cleanMic(raw, filter);
+  state.cleanup = info.close;
+  status(`Mic: ${info.label}. Requesting connection…`);
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
   // Local mic level meter: marks when you *actually* stopped talking, so the latency panel shows
   // what you hear (turn-detector wait + model), not just the model's share after the detector fires.
@@ -295,6 +329,7 @@ async function sendText(e) {
 function stopAll() {
   state.stop = true;
   clearTimeout(state.liveTimer); state.liveTimer = null;
+  if (state.cleanup) { state.cleanup(); state.cleanup = null; }
   if (state.meter) { clearInterval(state.meter.timer); state.meter.ctx.close(); state.meter = null; }
   if (state.rec) { state.rec.abort(); state.rec = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();

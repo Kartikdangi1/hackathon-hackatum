@@ -17,6 +17,9 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
 - [x] **Turn-taking redesign** (2026-11-28, after test 2 "never waits, too fast"): browser decides
   replies from transcripts (noise dropped, unfinished sentences held, graceful barge-in), English
   transcription. Design: [voice-turn-taking.md](voice-turn-taking.md). Verified in simulation only.
+- [x] **Mic cleaning before the model**: RNNoise + noise gate in the browser (vendored, offline),
+  browser denoiser off to avoid stacking. Design + papers: [voice-noise.md](voice-noise.md).
+  Verified on synthetic noise only.
 - [ ] **Retest live voice with the new defaults** (silence detector 500 ms, noise threshold 0.6,
   headset noise reduction). Done when: 3 minutes of talking in a quiet room with no reply nobody
   asked for, and the latency panel's "you stopped → patient audio" P50 is written into

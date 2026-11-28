@@ -23,6 +23,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [team-brief-v1.md](03-ideas/team-brief-v1.md): first team brief and its review
 
 ## 04 Plan: what we are building
+- [voice-noise.md](04-plan/voice-noise.md): mic cleaning before the model (RNNoise + gate), measurements, papers
 - [voice-turn-taking.md](04-plan/voice-turn-taking.md): live voice turn-taking design (noise gate, unfinished-sentence hold, barge-in)
 - [tasks.md](04-plan/tasks.md): **task board: what to do next, by priority and owner, with deadlines**
 - [architecture.md](04-plan/architecture.md): final synthesis and diagram
