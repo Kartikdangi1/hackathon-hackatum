@@ -1,50 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f172a"/></marker></defs>
-<rect width="1600" height="900" fill="#ffffff"/>
-<text x="60" y="70" font-size="40" font-weight="800" fill="#0f172a">How VIP works</text>
-<text x="60" y="110" font-size="22" fill="#475569">The engine decides what the patient may say. The AI voice only performs it.</text>
-<rect x="60" y="170" width="300" height="150" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
-<text x="210.0" y="212" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">🧑‍⚕️ Student</text>
-<text x="210.0" y="248" font-size="19" fill="#475569" text-anchor="middle">talks like a doctor</text>
-<text x="210.0" y="276" font-size="19" fill="#475569" text-anchor="middle">(video call)</text>
-<rect x="450" y="170" width="560" height="150" rx="16" fill="#eef5ff" stroke="#3b82f6" stroke-width="2.5"/>
-<text x="730.0" y="212" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">Browser</text>
-<text x="730.0" y="248" font-size="19" fill="#475569" text-anchor="middle">noise filter · answers real words only</text>
-<text x="730.0" y="276" font-size="19" fill="#475569" text-anchor="middle">3D patient face · lip-sync · emotion</text>
-<rect x="1100" y="170" width="440" height="150" rx="16" fill="#faf5ff" stroke="#a855f7" stroke-width="2.5"/>
-<text x="1320.0" y="212" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">AI voice (OpenAI realtime)</text>
-<text x="1320.0" y="248" font-size="19" fill="#475569" text-anchor="middle">hears and speaks</text>
-<text x="1320.0" y="276" font-size="19" fill="#475569" text-anchor="middle">never sees hidden facts</text>
-<path d="M360,245 H446" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
-<text x="403" y="233" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">speaks</text>
-<path d="M1014,245 H1096" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
-<text x="1055" y="233" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">audio</text>
-<rect x="60" y="420" width="300" height="175" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
-<text x="210.0" y="462" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">Patient cases</text>
-<text x="210.0" y="498" font-size="19" fill="#475569" text-anchor="middle">10 patients</text>
-<text x="210.0" y="526" font-size="19" fill="#475569" text-anchor="middle">6 conditions</text>
-<text x="210.0" y="554" font-size="19" fill="#475569" text-anchor="middle">hidden facts by tier</text>
-<rect x="450" y="420" width="1090" height="175" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
-<text x="995.0" y="462" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Patient engine  (our core)</text>
-<text x="995.0" y="498" font-size="19" fill="#475569" text-anchor="middle">trust goes up with empathy, down with jargon, blame and pressure</text>
-<text x="995.0" y="526" font-size="19" fill="#475569" text-anchor="middle">tier 1 always told · tier 2 after a good follow-up · tier 3 only with trust</text>
-<text x="995.0" y="554" font-size="19" fill="#475569" text-anchor="middle">→ &quot;what you may say in this reply&quot;, sent to the AI voice</text>
-<path d="M360,507 H446" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
-<path d="M640,320 V416" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
-<text x="640" y="375" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">doctor&#x27;s words</text>
-<path d="M1320,416 V324" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
-<text x="1320" y="375" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">reply note</text>
-<text x="60" y="690" font-size="20" font-weight="700" fill="#0f172a">Measured, not claimed</text>
-<rect x="60" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="84" y="767" font-size="38" font-weight="800" fill="#16a34a">36 → 0</text>
-<text x="84" y="800" font-size="17" fill="#475569">hidden facts leaked early under hostile</text>
-<text x="84" y="824" font-size="17" fill="#475569">questioning: single prompt vs our engine (of 60)</text>
-<rect x="560" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="584" y="767" font-size="38" font-weight="800" fill="#16a34a">0</text>
-<text x="584" y="800" font-size="17" fill="#475569">invented facts or contradictions: 6 doctor</text>
-<text x="584" y="824" font-size="17" fill="#475569">bots, rude to empathetic, on all 10 patients</text>
-<rect x="1060" y="710" width="480" height="135" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="1084" y="767" font-size="38" font-weight="800" fill="#16a34a">PriMock57</text>
-<text x="1084" y="800" font-size="17" fill="#475569">timing and short answers benchmarked</text>
-<text x="1084" y="824" font-size="17" fill="#475569">against real recorded GP consultations</text>
+<rect width="1600" height="560" fill="#ffffff"/>
+<rect x="60" y="30" width="300" height="150" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+<text x="210.0" y="72" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">🧑‍⚕️ Student</text>
+<text x="210.0" y="108" font-size="19" fill="#475569" text-anchor="middle">talks like a doctor</text>
+<text x="210.0" y="136" font-size="19" fill="#475569" text-anchor="middle">(video call)</text>
+<rect x="450" y="30" width="560" height="150" rx="16" fill="#eef5ff" stroke="#3b82f6" stroke-width="2.5"/>
+<text x="730.0" y="72" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">Browser</text>
+<text x="730.0" y="108" font-size="19" fill="#475569" text-anchor="middle">noise filter · answers real words only</text>
+<text x="730.0" y="136" font-size="19" fill="#475569" text-anchor="middle">3D patient face · lip-sync · emotion</text>
+<rect x="1100" y="30" width="440" height="150" rx="16" fill="#faf5ff" stroke="#a855f7" stroke-width="2.5"/>
+<text x="1320.0" y="72" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">AI voice (OpenAI realtime)</text>
+<text x="1320.0" y="108" font-size="19" fill="#475569" text-anchor="middle">hears and speaks</text>
+<text x="1320.0" y="136" font-size="19" fill="#475569" text-anchor="middle">never sees hidden facts</text>
+<path d="M360,105 H446" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<text x="403" y="93" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">speaks</text>
+<path d="M1014,105 H1096" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="1055" y="93" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">audio</text>
+<rect x="60" y="280" width="300" height="250" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+<text x="210.0" y="322" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">Patient cases</text>
+<text x="210.0" y="358" font-size="19" fill="#475569" text-anchor="middle">10 patients</text>
+<text x="210.0" y="386" font-size="19" fill="#475569" text-anchor="middle">6 conditions</text>
+<text x="210.0" y="414" font-size="19" fill="#475569" text-anchor="middle">hidden facts by tier</text>
+<rect x="450" y="280" width="1090" height="250" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+<text x="995" y="324" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Patient engine  (our core)</text>
+<text x="480" y="372" font-size="19" fill="#475569">trust ↑ empathy, open questions</text>
+<text x="480" y="402" font-size="19" fill="#475569">trust ↓ jargon, blame, pressure</text>
+<text x="480" y="432" font-size="19" fill="#475569">tier 1 always · tier 2 after a good follow-up</text>
+<text x="480" y="462" font-size="19" fill="#475569">tier 3 only with enough trust</text>
+<text x="480" y="492" font-size="19" fill="#475569">→ &quot;what you may say in this reply&quot;</text>
+<line x1="970" y1="352" x2="970" y2="506" stroke="#86efac" stroke-width="2"/>
+<text x="1000" y="378" font-size="18" font-weight="600" fill="#0f172a">Trust</text>
+<rect x="1110" y="358" width="330" height="26" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+<rect x="1110" y="358" width="205" height="26" rx="6" fill="#16a34a"/>
+<text x="1450" y="378" font-size="18" font-weight="700" fill="#16a34a">0.62</text>
+<line x1="1268" y1="352" x2="1268" y2="390" stroke="#0f172a" stroke-width="2"/>
+<text x="1268" y="349" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">tier 2</text>
+<line x1="1341" y1="352" x2="1341" y2="390" stroke="#0f172a" stroke-width="2"/>
+<text x="1341" y="349" font-size="15" font-weight="600" fill="#0f172a" text-anchor="middle">tier 3</text>
+<text x="1000" y="418" font-size="18" font-weight="600" fill="#0f172a">Rapport</text>
+<rect x="1110" y="398" width="330" height="26" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+<rect x="1110" y="398" width="234" height="26" rx="6" fill="#22c55e"/>
+<text x="1450" y="418" font-size="18" font-weight="700" fill="#22c55e">0.71</text>
+<text x="1000" y="458" font-size="18" font-weight="600" fill="#0f172a">Safety</text>
+<rect x="1110" y="438" width="330" height="26" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+<rect x="1110" y="438" width="158" height="26" rx="6" fill="#f59e0b"/>
+<text x="1450" y="458" font-size="18" font-weight="700" fill="#f59e0b">0.48</text>
+<text x="1000" y="498" font-size="18" font-weight="600" fill="#0f172a">Clarity</text>
+<rect x="1110" y="478" width="330" height="26" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+<rect x="1110" y="478" width="182" height="26" rx="6" fill="#3b82f6"/>
+<text x="1450" y="498" font-size="18" font-weight="700" fill="#3b82f6">0.55</text>
+<path d="M360,405 H446" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<path d="M640,180 V276" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<text x="640" y="235" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">doctor&#x27;s words</text>
+<path d="M1320,276 V184" fill="none" stroke="#0f172a" stroke-width="3" marker-end="url(#a)"/>
+<text x="1320" y="235" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">reply note</text>
 </svg>

@@ -72,3 +72,59 @@ def test_post_visit_world_outcomes_and_sealed_hash():
     }).json()
     assert walkout["grade"] == "Patient Walked Out"
     assert walkout["tone"] == "danger"
+
+
+def test_demo_og_3min_persona_and_diagnosis_debrief():
+    case = prompts.load_case("demo_angina")
+    assert engine.lint_case(case) == []
+    assert len(case["facts"]) == 6
+
+    cfg = client.get("/api/config").json()
+    assert cfg["patients"][0]["id"] == "demo_og"
+    assert cfg["patients"][0]["avatar"]["identity"]["avatar_model"] == "thomas_58"
+
+    res = client.post("/api/post_visit", json={
+        "case": "demo_angina",
+        "patient": "demo_og",
+        "facts": ["cc_tight", "red_flags", "radiation", "bp_meds", "smoking", "family_hx"],
+        "history": [
+            {"role": "doctor", "text": "Let's restart Ramipril daily, book an ECG and cardiology review, and call 999 if chest pain happens at rest."},
+        ],
+        "trust_start": 0.45,
+        "trust_end": 0.72,
+        "student_diagnosis": "Stable angina pectoris",
+    }).json()
+    assert "angina" in res["true_diagnosis"].lower()
+    assert res["student_diagnosis"] == "Stable angina pectoris"
+    assert res["grade"] == "Safe & Empowered"
+
+
+def test_clinical_note_sbar_and_soap_are_spoiler_free():
+    sbar = client.post("/api/clinical_note", json={
+        "case": "demo_angina",
+        "patient": "demo_og",
+        "facts": ["cc_tight", "red_flags"],
+        "history": [{"role": "doctor", "text": "What brings you in today?"}],
+        "format": "sbar",
+        "student_diagnosis": "Exertional chest tightness, r/o angina",
+        "doctor_name": "Dr. Student",
+    }).json()
+    assert sbar["format"] == "sbar"
+    assert [s["key"] for s in sbar["sections"]] == ["S", "B", "A", "R"]
+    assert "148/92 mmHg" in sbar["markdown"]
+    assert "tightness in the middle of the chest" in sbar["markdown"].lower()
+    # Unasked Tier-2/3 secrets must NOT be leaked into the doctor's clinical note!
+    assert "20 cigarettes" not in sbar["markdown"].lower()
+    assert "father died" not in sbar["markdown"].lower()
+
+    soap = client.post("/api/clinical_note", json={
+        "case": "demo_angina",
+        "patient": "demo_og",
+        "facts": ["cc_tight", "smoking"],
+        "history": [{"role": "doctor", "text": "Call 999 if chest pain happens at rest."}],
+        "format": "soap",
+    }).json()
+    assert soap["format"] == "soap"
+    assert [s["key"] for s in soap["sections"]] == ["S", "O", "A", "P"]
+    assert "20 cigarettes" in soap["markdown"].lower()
+    assert soap["filename"].endswith("_soap_note.md")

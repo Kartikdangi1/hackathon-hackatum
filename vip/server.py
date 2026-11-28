@@ -609,6 +609,7 @@ class PostVisitReq(BaseModel):
     trust_start: float | None = None
     trust_end: float | None = None
     walked_out: bool = False
+    student_diagnosis: str = ""
 
 
 @app.post("/api/post_visit")
@@ -621,6 +622,33 @@ async def api_post_visit(req: PostVisitReq) -> dict:
         history=req.history,
         trust_start=req.trust_start,
         trust_end=req.trust_end,
+        walked_out=req.walked_out,
+        student_diagnosis=req.student_diagnosis,
+    )
+
+
+class ClinicalNoteReq(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    facts: list[str] = []
+    history: list[dict] = []
+    format: str = "sbar"  # "sbar" | "soap"
+    student_diagnosis: str = ""
+    doctor_name: str = "Student Doctor"
+    walked_out: bool = False
+
+
+@app.post("/api/clinical_note")
+async def api_clinical_note(req: ClinicalNoteReq) -> dict:
+    """Export a structured SBAR or SOAP clinical note from pre-visit EHR + elicited history."""
+    return post_visit.build_clinical_note(
+        case_id=req.case,
+        patient_id=req.patient,
+        facts_disclosed=req.facts,
+        history=req.history,
+        note_format=req.format,
+        student_diagnosis=req.student_diagnosis,
+        doctor_name=req.doctor_name,
         walked_out=req.walked_out,
     )
 

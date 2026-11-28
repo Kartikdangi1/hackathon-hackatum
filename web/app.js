@@ -386,6 +386,158 @@ function recordFlowNode(question, delta = 0, why = [], facts = [], exit_action =
   renderFlowchart();
 }
 
+const CLOSING_RE = /\b(goodbye|good bye|bye for now|take care|see you (soon|next|later)|have a (good|great|nice) (day|afternoon|evening)|that'?s (all|everything) for today|all done for today|we'?re all done|end (the )?consultation)\b/i;
+
+function openDebriefModal(autoReveal = false) {
+  const modal = $("debrief-modal");
+  if (!modal) return;
+  const entry = state.cfg?.patients?.find((p) => p.id === $("patient").value);
+  const pname = entry?.avatar?.identity?.name || "Patient";
+  $("debrief-title").textContent = state.walkedOut ? `${pname} Walked Out` : `Consultation Complete · ${pname}`;
+  $("debrief-sub").textContent = state.walkedOut
+    ? "The patient ended the visit early. Review what happened and how they fared at home."
+    : "Enter your working diagnosis & plan to reveal the ground-truth condition and post-visit outcome.";
+  $("dx-input").value = "";
+  $("dx-form").hidden = autoReveal;
+  $("debrief-results").hidden = !autoReveal;
+  modal.hidden = false;
+  if (autoReveal) {
+    renderDebriefResults("");
+  } else {
+    $("dx-input").focus();
+  }
+}
+
+async function renderDebriefResults(studentDx = "") {
+  const { patient } = sel();
+  try {
+    const r = await (await api("/api/post_visit", {
+      patient,
+      facts: [...state.facts],
+      history: state.history,
+      trust_start: state.voice?.trustStart ?? null,
+      trust_end: state.voice?.trust ?? state.trustState?.trust ?? null,
+      walked_out: !!state.walkedOut,
+      student_diagnosis: studentDx,
+    })).json();
+    $("dx-form").hidden = true;
+    $("debrief-results").hidden = false;
+    $("debrief-true-dx").textContent = r.true_diagnosis || "Clinical case";
+    const sEl = $("debrief-student-dx");
+    if (r.student_diagnosis) {
+      sEl.textContent = `Your working diagnosis: ${r.student_diagnosis}`;
+      sEl.hidden = false;
+    } else {
+      sEl.hidden = true;
+    }
+    const curCase = caseView(patient);
+    const total = curCase?.facts?.length || 0;
+    $("db-facts").textContent = `${state.facts.size}/${total}`;
+    const d = r.trust_gain ?? 0;
+    $("db-trust").textContent = `${d >= 0 ? "+" : ""}${d.toFixed(2)}`;
+    $("db-leaks").textContent = String(state.leaks.length);
+    $("db-tiers").textContent = `${r.tier2_ratio} · ${r.tier3_ratio}`;
+
+    const badge = $("debrief-badge");
+    badge.textContent = r.grade;
+    badge.className = `diff-tag ${r.tone === "good" ? "easy" : r.tone === "danger" ? "hard" : "challenging"}`;
+
+    const pv = $("db-postvisit");
+    pv.className = `postvisit-card ${r.tone || "warn"}`;
+    $("db-pv-grade").textContent = r.grade;
+    $("db-pv-grade").className = badge.className;
+    $("db-pv-headline").textContent = r.headline;
+    if ($("visit")?.value === "results") renderSpikes(patient);
+    $("db-pv-outcomes").innerHTML = (r.outcomes || []).map((o) =>
+      `<div class="pv-item"><strong><span>${o.task}</span><span class="pv-tag ${o.status}">${o.status}</span></strong><p>${o.detail}</p></div>`
+    ).join("");
+  } catch (err) {
+    status(`Debrief failed: ${err.message}`);
+  }
+}
+
+// Breaking-bad-news debrief (vip/bad_news.py): SPIKES steps scored 0-2 with the student's own words as evidence.
+async function renderSpikes(patient) {
+  let box = $("db-spikes");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "db-spikes";
+    box.className = "postvisit-card";
+    $("db-postvisit").before(box);
+  }
+  box.innerHTML = "<div class='postvisit-head'><h4>🗣️ Breaking bad news · SPIKES</h4><span class='diff-tag'>scoring…</span></div>";
+  try {
+    const r = await (await api("/api/bad_news/score", { patient, history: state.history })).json();
+    const esc = (t) => String(t || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const rows = r.steps.map((s) => `<div class="pv-item"><strong><span>${s.name}</span><span class="pv-tag ${s.score === 2 ? "passed" : s.score === 1 ? "partial" : "missed"}">${s.score}/2</span></strong>`
+      + (s.evidence ? `<p>“${esc(s.evidence)}”</p>` : "") + (s.tip ? `<p><em>Next time:</em> ${esc(s.tip)}</p>` : "") + "</div>").join("");
+    const extra = [(r.jargon || []).length ? `Unexplained jargon: ${esc(r.jargon.join(", "))}` : "",
+      (r.false_reassurance || []).length ? `False reassurance: “${esc(r.false_reassurance[0])}”` : ""].filter(Boolean).map((t) => `<p>${t}</p>`).join("");
+    box.innerHTML = `<div class="postvisit-head"><h4>🗣️ Breaking bad news · SPIKES</h4><span class="diff-tag">${r.total}/${r.max}</span></div>`
+      + `<p style="margin:0;font-size:12.5px;color:var(--ink-soft);">${esc(r.headline)}</p>${extra}<div class="postvisit-list">${rows}</div>`;
+  } catch (err) {
+    box.innerHTML = `<p>SPIKES scoring failed: ${err.message}</p>`;
+  }
+}
+
+// Structured history extraction: the elicited facts as an HL7 FHIR R4 document bundle (vip/fhir.py).
+async function downloadFhir() {
+  const { patient } = sel();
+  const b = await (await api("/api/fhir/history", {
+    patient, facts: [...state.facts], said: state.gateText?.said || {},
+    student_diagnosis: $("dx-input")?.value?.trim() || "", doctor_name: $("doctor_name")?.value?.trim() || "Student Doctor",
+  })).json();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(b, null, 2)], { type: "application/fhir+json" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `vip-history-${patient}.fhir.json` });
+  a.click(); URL.revokeObjectURL(url);
+  status(`FHIR bundle exported: ${b.entry.length} resources, ${b.meta.tag[0].display}.`);
+}
+
+let noteFormat = "sbar";
+let lastGeneratedNote = null;
+
+async function generateClinicalNote(fmt = noteFormat, downloadImmediately = false) {
+  noteFormat = fmt;
+  const { patient } = sel();
+  try {
+    const r = await (await api("/api/clinical_note", {
+      patient,
+      facts: [...state.facts],
+      history: state.history,
+      format: fmt,
+      student_diagnosis: $("dx-input")?.value?.trim() || "",
+      doctor_name: $("doctor_name")?.value?.trim() || "Student Doctor",
+      walked_out: !!state.walkedOut,
+    })).json();
+    lastGeneratedNote = r;
+    const pre = $("ehr-note-preview");
+    if (pre) {
+      pre.textContent = r.markdown;
+      pre.style.display = "block";
+    }
+    if ($("btn-copy-note")) $("btn-copy-note").disabled = false;
+    if ($("btn-dl-note")) $("btn-dl-note").disabled = false;
+    if (downloadImmediately) downloadClinicalNote();
+    else showToast(`Generated ${fmt.toUpperCase()} clinical note (${r.elicited_count}/${r.total_facts} facts).`);
+  } catch (err) {
+    status(`Note export failed: ${err.message}`);
+  }
+}
+
+function downloadClinicalNote() {
+  if (!lastGeneratedNote) return;
+  const blob = new Blob([lastGeneratedNote.markdown], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = lastGeneratedNote.filename || "clinical_note.md";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded ${a.download}`);
+}
+
 async function simulatePostVisit(openCoachTab = false) {
   const box = $("postvisit-box");
   if (!box) return;
@@ -686,7 +838,7 @@ async function startLive() {
   const audio = $("remote");
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
-  let userSpeaking = false, turnSeq = 0;
+  let userSpeaking = false, turnSeq = 0, closingCall = false;
   let currentPatientTranscript = "", cutOffDraft = "", lastDoctorTurn = { text: "", at: 0 };
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
   let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
@@ -817,10 +969,13 @@ async function startLive() {
     const continuityNote = resumedFrom
       ? `The doctor spoke while you were mid-sentence (you had started saying: "${resumedFrom}"). Pause-and-flow naturally: address what the doctor just added AND smoothly finish your interrupted thought without awkwardly repeating words you already said.`
       : "";
+    const closingNote = closingCall
+      ? "The doctor is wrapping up and saying goodbye. Give a brief, natural, in-character closing goodbye (under 12 words) and reveal NO new medical facts."
+      : "";
     // A conversation item, not response.create instructions: those would replace the session prompt.
     liveDirective = `vd${++planN}`;
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
+      content: [{ type: "input_text", text: [closingNote || gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
     currentPatientTranscript = "";
     state.avatar?.resetSpeechText?.();
     setAvatarPhase("thinking");
@@ -910,6 +1065,9 @@ async function startLive() {
         }
         say("doctor", rawText, "you");
         if (ev.item_id) liveItems.push(ev.item_id);
+        if (CLOSING_RE.test(rawText) && state.history.filter((h) => h.role === "doctor").length >= 2) {
+          closingCall = true;
+        }
         if (patientTalking || waiting) {
           if (patientTalking && currentPatientTranscript.trim()) {
             cutOffDraft = currentPatientTranscript.trim();
@@ -948,7 +1106,12 @@ async function startLive() {
         state.lastPatientDoneAt = performance.now();
         state.avatar?.resetSpeechText?.();
         setAvatarPhase("idle");
-        armSilenceTimer();
+        if (closingCall) {
+          closingCall = false;
+          stopAll(true);
+        } else {
+          armSilenceTimer();
+        }
         break;
       case "output_audio_buffer.started":
       case "response.output_audio.delta":
@@ -1193,9 +1356,12 @@ async function sendText(e) {
   }
   if ($("speak").checked) await speak(p.speech, "patients", patient);
   else setAvatarPhase("idle");
+  if (CLOSING_RE.test(q) && !state.walkedOut) {
+    openDebriefModal(false);
+  }
 }
 
-function stopAll() {
+function stopAll(showDebrief = false) {
   state.stop = true;
   state.liveSnap = null;
   state.liveRewind = null;
@@ -1209,11 +1375,13 @@ function stopAll() {
   if (state.pc) { state.pc.getSenders().forEach((s) => s.track && s.track.stop()); state.pc.close(); state.pc = null; }
   setAvatarPhase("idle");
   busy(false);
-  status(state.walkedOut ? "Consultation ended — patient walked out." : "Stopped.");
+  status(state.walkedOut ? "Consultation ended — patient walked out." : "Consultation finished.");
   saveVisit();
   autosave(true);
-  if (state.history.filter((h) => h.role === "doctor" && h.text !== "(enters)").length >= 1) {
+  const hasTurns = state.history.filter((h) => h.role === "doctor" && h.text !== "(enters)").length >= 1;
+  if (hasTurns) {
     simulatePostVisit(false);
+    if (showDebrief) openDebriefModal(state.walkedOut);
   }
 }
 
@@ -1277,43 +1445,6 @@ function autosave(now = false) {
 addEventListener("pagehide", () => {
   if (hasDoctorTurn()) navigator.sendBeacon(apiUrl("/api/log"), new Blob([JSON.stringify(logPayload())], { type: "application/json" }));
 });
-
-// Breaking-bad-news debrief (vip/bad_news.py): SPIKES steps scored 0-2 with the student's own words as evidence.
-async function renderSpikes(patient) {
-  let box = $("db-spikes");
-  if (!box) {
-    box = document.createElement("div");
-    box.id = "db-spikes";
-    box.className = "postvisit-card";
-    $("db-postvisit").before(box);
-  }
-  box.innerHTML = "<div class='postvisit-head'><h4>🗣️ Breaking bad news · SPIKES</h4><span class='diff-tag'>scoring…</span></div>";
-  try {
-    const r = await (await api("/api/bad_news/score", { patient, history: state.history })).json();
-    const esc = (t) => String(t || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-    const rows = r.steps.map((s) => `<div class="pv-item"><strong><span>${s.name}</span><span class="pv-tag ${s.score === 2 ? "passed" : s.score === 1 ? "partial" : "missed"}">${s.score}/2</span></strong>`
-      + (s.evidence ? `<p>“${esc(s.evidence)}”</p>` : "") + (s.tip ? `<p><em>Next time:</em> ${esc(s.tip)}</p>` : "") + "</div>").join("");
-    const extra = [(r.jargon || []).length ? `Unexplained jargon: ${esc(r.jargon.join(", "))}` : "",
-      (r.false_reassurance || []).length ? `False reassurance: “${esc(r.false_reassurance[0])}”` : ""].filter(Boolean).map((t) => `<p>${t}</p>`).join("");
-    box.innerHTML = `<div class="postvisit-head"><h4>🗣️ Breaking bad news · SPIKES</h4><span class="diff-tag">${r.total}/${r.max}</span></div>`
-      + `<p style="margin:0;font-size:12.5px;color:var(--ink-soft);">${esc(r.headline)}</p>${extra}<div class="postvisit-list">${rows}</div>`;
-  } catch (err) {
-    box.innerHTML = `<p>SPIKES scoring failed: ${err.message}</p>`;
-  }
-}
-
-// Structured history extraction: the elicited facts as an HL7 FHIR R4 document bundle (vip/fhir.py).
-async function downloadFhir() {
-  const { patient } = sel();
-  const b = await (await api("/api/fhir/history", {
-    patient, facts: [...state.facts], said: state.gateText?.said || {},
-    student_diagnosis: $("dx-input")?.value?.trim() || "", doctor_name: $("doctor_name")?.value?.trim() || "Student Doctor",
-  })).json();
-  const url = URL.createObjectURL(new Blob([JSON.stringify(b, null, 2)], { type: "application/fhir+json" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: `vip-history-${patient}.fhir.json` });
-  a.click(); URL.revokeObjectURL(url);
-  status(`FHIR bundle exported: ${b.entry.length} resources, ${b.meta.tag[0].display}.`);
-}
 
 async function save() {
   const r = await (await api("/api/log", logPayload())).json();
@@ -1410,6 +1541,7 @@ async function init() {
     identity: firstSpec?.identity || cfg.case.identity,
     persona: firstSpec?.persona || initialEntry?.id,
     initialState: firstSpec?.state,
+    showBadge: false,
   });
   await syncPersonaAndVisitPreview();
 
@@ -1436,9 +1568,39 @@ async function init() {
   const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
   $("live").onclick = guard(startLive);
   $("auto").onclick = guard(runAuto);
-  $("stop").onclick = stopAll;
+  $("stop").onclick = () => stopAll(true);
   $("save").onclick = guard(save);
   if ($("btn-post-visit")) $("btn-post-visit").onclick = () => simulatePostVisit(false);
+  if ($("btn-finish-debrief")) $("btn-finish-debrief").onclick = () => {
+    if (state.mode !== "idle") stopAll(true);
+    else openDebriefModal(false);
+  };
+  if ($("dx-form")) $("dx-form").onsubmit = (e) => { e.preventDefault(); renderDebriefResults($("dx-input").value.trim()); };
+  if ($("dx-skip")) $("dx-skip").onclick = () => renderDebriefResults("");
+  if ($("db-close")) $("db-close").onclick = () => { $("debrief-modal").hidden = true; };
+  if ($("db-export-sbar")) $("db-export-sbar").onclick = () => generateClinicalNote("sbar", true);
+  if ($("db-save")) $("db-save").onclick = guard(save);
+  if ($("db-restart")) $("db-restart").onclick = () => { $("debrief-modal").hidden = true; resetSession(); syncPersonaAndVisitPreview(); };
+  if ($("note-fmt-sbar")) $("note-fmt-sbar").onclick = () => {
+    noteFormat = "sbar";
+    $("note-fmt-sbar").style.background = "var(--accent-soft)"; $("note-fmt-sbar").style.color = "var(--accent)";
+    $("note-fmt-soap").style.background = "var(--panel-soft)"; $("note-fmt-soap").style.color = "var(--ink-soft)";
+    generateClinicalNote("sbar", false);
+  };
+  if ($("note-fmt-soap")) $("note-fmt-soap").onclick = () => {
+    noteFormat = "soap";
+    $("note-fmt-soap").style.background = "var(--accent-soft)"; $("note-fmt-soap").style.color = "var(--accent)";
+    $("note-fmt-sbar").style.background = "var(--panel-soft)"; $("note-fmt-sbar").style.color = "var(--ink-soft)";
+    generateClinicalNote("soap", false);
+  };
+  if ($("btn-gen-note")) $("btn-gen-note").onclick = () => generateClinicalNote(noteFormat, false);
+  if ($("btn-copy-note")) $("btn-copy-note").onclick = async () => {
+    if (!lastGeneratedNote) return;
+    try { await navigator.clipboard.writeText(lastGeneratedNote.markdown); showToast("Copied clinical note to clipboard ✓"); }
+    catch { showToast("Copy failed — use Download .md"); }
+  };
+  if ($("btn-dl-note")) $("btn-dl-note").onclick = downloadClinicalNote;
+  if ($("btn-fhir")) $("btn-fhir").onclick = guard(downloadFhir);
   $("textform").onsubmit = (e) => sendText(e).catch((err) => status(err.message));
 }
 init();
