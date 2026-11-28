@@ -66,7 +66,9 @@ class Live(BaseModel):
     # Defaults tuned after the first real test (2026-11-28): semantic VAD on "auto" waited seconds
     # before answering, and noise/echo triggered replies nobody asked for.
     vad: str = "server_vad"     # server_vad (silence, predictable) | semantic_vad
-    silence_ms: int = 500       # server_vad: silence that ends your turn
+    silence_ms: int = 550       # server_vad: silence that ends your turn
+    auto_respond: bool = False  # False: the browser decides when to reply (drops noise/fillers, waits
+                                # on unfinished sentences); True: the server replies to every turn
     threshold: float = 0.6      # server_vad: 0..1, higher ignores more background noise and echo
     eagerness: str = "high"     # semantic_vad: low | medium | high | auto
     noise: str = "near_field"   # mic noise reduction: near_field (headset) | far_field (laptop) | off
@@ -165,7 +167,8 @@ async def realtime_session(lv: Live) -> dict:
                "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
     else:
         vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
-    vad |= {"create_response": True, "interrupt_response": True}
+    # With auto_respond off the browser also handles barge-in (duck, then cancel only on real words).
+    vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
     instructions = prompts.patient_instructions(case, p) + VOICE_RULES
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)

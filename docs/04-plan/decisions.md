@@ -4,6 +4,7 @@ Newest first. Add a row for every decision; never delete one (mark it superseded
 
 | Date | Decision | Why | Status |
 | --- | --- | --- | --- |
+| 2026-11-28 | Live voice: the browser decides when the patient replies, from the transcript (noise dropped, unfinished held, graceful barge-in); server VAD only segments | Two real tests: server-driven replies answered noise and every pause | Active |
 | 2026-11-28 | Develop on `gpt-realtime-mini`, switch to `gpt-realtime` for the final demo; cap reply tokens; live voice auto-stops after 10 min | Only $20 of credit until the Avelios key arrives; live audio is the main cost | Active |
 | 2026-11-28 | Until the OpenAI key arrives: text turns via any OpenAI-compatible provider (`VIP_TEXT_PROVIDER`), voice via browser speech recognition + synthesis | Keeps the demo usable with free/open-source models; OpenAI path unchanged once the key comes | Active |
 | 2026-11-28 | Run VIP in Docker via `container.bash` / `container.ps1` (wiki pattern); audio stays in the host browser; port bound to 127.0.0.1 | One command on Mac and Windows; mic passthrough into Docker is unreliable; server mints keys billed to us | Active |

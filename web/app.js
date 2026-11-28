@@ -8,6 +8,20 @@ const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: 
 const LIVE_MAX_MS = 10 * 60 * 1000;
 
 // RMS level of the mic every 20 ms; lastVoice = last time it was above the speech floor.
+// How long to wait for the rest of an unfinished sentence ("Do you have a...") before replying anyway.
+const HOLD_MS = 1800;
+const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
+const OPEN_ENDS = new Set(["a", "an", "the", "and", "or", "but", "so", "to", "of", "in", "on", "with", "your", "my",
+  "for", "about", "because", "like", "if", "any", "is", "are", "do", "does", "did", "have", "has", "was", "when", "that"]);
+// noise = no English words or only fillers; incomplete = ends mid-sentence; else a real turn.
+function turnKind(text = "") {
+  const words = (text.toLowerCase().match(/[a-z']+/g) || []);
+  if (!words.length || words.every((w) => FILLERS.has(w))) return "noise";
+  if (/\?\s*$/.test(text.trim())) return "complete";               // a question is a finished turn
+  // Transcribers add "." even to "Do you have a." so judge by the last word, or a trailing "...".
+  return OPEN_ENDS.has(words[words.length - 1]) || /(\.\.\.|…)\s*$/.test(text.trim()) ? "incomplete" : "complete";
+}
+
 function micMeter(stream) {
   const ctx = new AudioContext();
   const an = ctx.createAnalyser();
@@ -125,16 +139,41 @@ async function startLive() {
   state.meter = meter;
   let patientTalking = false;
   const dc = pc.createDataChannel("oai-events");
-  let speechStopped = 0, userEnd = 0, waiting = false;
+  const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
+  const audio = $("remote");
+  // Turn-taking (design: docs/04-plan/voice-turn-taking.md). The session never replies on its own;
+  // we reply only when the transcript of the doctor's turn holds real words. That (1) drops noise,
+  // breaths and fillers, (2) waits when the sentence is unfinished, (3) adds a human-sized gap.
+  let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null;
+  const respond = () => { clearTimeout(hold); hold = null; asked = performance.now(); waiting = true; status("Patient thinking…"); send({ type: "response.create" }); };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
-      case "input_audio_buffer.speech_started": status("Listening…"); break;
+      case "input_audio_buffer.speech_started":
+        clearTimeout(hold); hold = null;                           // still talking: keep waiting
+        if (patientTalking) audio.volume = 0.3;                     // duck at once, stop only if real
+        status("Listening…"); break;
       case "input_audio_buffer.speech_stopped":
         speechStopped = performance.now();
         userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
-        waiting = true; status("Patient thinking…"); break;
-      case "output_audio_buffer.stopped": case "output_audio_buffer.cleared": patientTalking = false; meter.paused = false; break;
+        break;
+      case "conversation.item.input_audio_transcription.completed": {
+        transcribed = performance.now();
+        const kind = turnKind(ev.transcript);
+        if (kind === "noise") {                                     // breath, "um", other language
+          send({ type: "conversation.item.delete", item_id: ev.item_id });
+          audio.volume = 1;
+          if (!patientTalking) status("Listening…");
+          break;
+        }
+        say("doctor", ev.transcript.trim(), "you");
+        if (patientTalking) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); } // real barge-in
+        audio.volume = 1;
+        if (kind === "incomplete") { status("Listening… (sounds unfinished)"); hold = setTimeout(respond, HOLD_MS); }
+        else respond();
+        break;
+      }
+      case "output_audio_buffer.stopped": case "output_audio_buffer.cleared": patientTalking = false; meter.paused = false; audio.volume = 1; break;
       case "output_audio_buffer.started": // first patient audio actually playing (WebRTC)
       case "response.output_audio.delta":
       case "response.audio.delta":
@@ -142,11 +181,10 @@ async function startLive() {
         if (waiting) {
           waiting = false;
           const now = performance.now();
-          latency(Math.round(now - userEnd), `you stopped→patient audio: detector ${Math.round(speechStopped - userEnd)} + model ${Math.round(now - speechStopped)} ms`);
+          latency(Math.round(now - userEnd), `you stopped→patient audio: silence ${Math.round(speechStopped - userEnd)} + transcript ${Math.round(transcribed - speechStopped)} + model ${Math.round(now - asked)} ms`);
           status("Patient speaking…");
         }
         break;
-      case "conversation.item.input_audio_transcription.completed": say("doctor", ev.transcript || "…", "you"); break;
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         say("patient", ev.transcript || "…", patient);
@@ -155,7 +193,9 @@ async function startLive() {
             .then((r) => { markFacts(r.fact_ids); markLeaks(r.leaks); }).catch(() => {}); }
         break;
       case "response.done": if (ev.response?.usage) tokens(ev.response.usage); break;
-      case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
+      case "error":
+        if (!/cancel|not.?active|no active/i.test(ev.error?.message || "")) status(`Error: ${ev.error?.message || "unknown"}`);
+        break;
     }
   };
   const offer = await pc.createOffer();

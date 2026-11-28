@@ -22,6 +22,10 @@ BASE = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 TTS_MODEL = os.environ.get("VIP_TTS_MODEL", "gpt-4o-mini-tts")
 REALTIME_MODEL = os.environ.get("VIP_REALTIME_MODEL", "gpt-realtime")
 TRANSCRIBE_MODEL = os.environ.get("VIP_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe")
+# Transcription decides whether the patient replies, so steer it: English only (it wrote a Korean
+# "uh" and "TypeScript" in the first tests) and the words a medical student uses.
+TRANSCRIBE_PROMPT = ("A medical student interviews a patient about chest pain: history, past medical history, "
+                     "medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.")
 # Token caps (cost guards). Patient replies are a few sentences; the caps stop runaway answers.
 MAX_REPLY_TOKENS = int(os.environ.get("VIP_MAX_REPLY_TOKENS", "300"))        # text turns
 MAX_VOICE_TOKENS = int(os.environ.get("VIP_MAX_VOICE_TOKENS", "1000"))       # realtime, per response
@@ -138,7 +142,8 @@ async def realtime_secret(instructions: str, voice: str, vad: dict, noise: str |
         return {"value": "fake-ephemeral-key", "fake": True}
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
                "max_output_tokens": MAX_VOICE_TOKENS,
-               "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL},
+               "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL, "language": "en",
+                                                     "prompt": TRANSCRIBE_PROMPT},
                                    "noise_reduction": {"type": noise} if noise else None,
                                    "turn_detection": vad},
                          "output": {"voice": voice}}}
