@@ -24,6 +24,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 - [moonshot-brief.md](03-ideas/moonshot-brief.md): self-contained moonshot brief for a zero-context agent: challenge spec, idea/paper/repo matrix, phases 1-5, demo + build spec
 - [moonshot-brief-v2.md](03-ideas/moonshot-brief-v2.md): independent second pass on the moonshot brief: source checks, challenge to phases 1-5, Measured-Gate blueprint, build spec and falsifiable tests
+- [moonshot-brief-v3.md](03-ideas/moonshot-brief-v3.md): third pass: eight source checks, sixteen cross-disciplinary ideas, red team of the Measured-Gate, Cover-Story patient with a lagging one-way gate, build spec and tests
 - [game-dialogue-mechanics.md](03-ideas/game-dialogue-mechanics.md): game NPC dialogue systems (trust, bluff, timers, memory) mapped to the patient
 
 ## 04 Plan: what we are building
