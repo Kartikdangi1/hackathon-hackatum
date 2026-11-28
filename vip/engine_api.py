@@ -9,15 +9,17 @@ engine can evolve without touching the main app file.
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-from vip import access, avatar, bad_news, casting, companion, delivery, engine, fhir, inner_life, llm, prompts, validate
+from vip import access, agenda, avatar, bad_news, casting, companion, delivery, engine, fhir, inner_life, llm, prompts, validate
 
 router = APIRouter()
+log = logging.getLogger("vip.agenda")
 
 
 class EngineTurn(BaseModel):
@@ -70,6 +72,15 @@ async def engine_turn(r: EngineTurn) -> dict:
     traits = delivery.persona_traits(r.patient)
     feats = delivery.features(r.question, jargon)
     out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats)
+    if r.visit != "results":
+        try:
+            persona = prompts.persona("patients", r.patient)
+        except KeyError:
+            persona = None
+        if persona:
+            ag = agenda.get(r.state, persona)       # from the mind step of the PREVIOUS turn (it runs in parallel)
+            out["note"] += "\n\n" + agenda.block(ag, persona, out["state"]["trust"])
+            out["state"]["agenda"] = ag
     bluffing = any(a["variant"] == "minimised" for a in out["allowed"])
     out["avatar"] = avatar.build_avatar_state(
         r.case, r.patient,
@@ -188,6 +199,10 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
                  case["vocabulary"]["does_not_understand"])
+    if t.visit != "results":
+        ag = agenda.get(t.state, persona)
+        g["note"] += "\n\n" + agenda.block(ag, persona, g["state"]["trust"])
+        g["state"]["agenda"] = ag
     said_lines = [h["text"] for h in t.history if h["role"] == "patient"]
     if len(t.history) > 2:            # the opening line may resurface later word for word (wave 2)
         said_lines.append(case.get("opening_line", ""))
@@ -228,6 +243,9 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         probs += validate.false_denials(sp, case)
         if t.visit == "results" and (w := bad_news.leaked_news(case, sp, t.history)):
             probs.append(f'you said the test result ("{w}") before the doctor told you; you do not know it yet')
+        if t.visit != "results":
+            probs += agenda.check(sp, doctor_lines_=agenda.doctor_lines(t.history), patient_lines_=agenda.patient_lines(t.history),
+                                  case=case, allowed=g["allowed"], said=g["state"]["said"])
         if not sp:
             probs.append("empty reply")
         elif _core(sp) in earlier and _core(sp) not in BACKCHANNEL:   # "No." / "Not really." may recur
@@ -291,11 +309,60 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         fact_ids=said_now,
         bluffing=any(allowed_ids.get(f) == "minimised" for f in said_now),
     )
-    return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
+    closing = t.visit != "results" and (st.get("agenda") or {}).get("stage") == "closing"   # this reply IS his goodbye
+    return {"speech": out.get("speech", ""), "closing": closing, "fact_ids": said_now, "state": st, "problems": problems,
             "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
             "trust": st["trust"], "trust_delta": g["trust_delta"], "why": g["why"],
             "mood": g["mood"], "exit_action": g["exit_action"], "exit_line": g["exit_line"],
             "avatar": av, "ms": round((time.perf_counter() - t0) * 1000)}
+
+
+class MindReq(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    history: list[dict] = []   # the transcript up to and including the doctor's latest turn
+    state: dict = {}           # the engine state (its "agenda" is what this call updates)
+    trust: float | None = None
+
+
+@router.post("/api/engine/mind")
+async def engine_mind(r: MindReq) -> dict:
+    """The patient's mind step: ONE fast structured call after every doctor turn, run IN PARALLEL with the reply
+    (/api/engine/turn or /api/engine/patient_turn). It updates his agenda state for the NEXT reply and says whether he
+    has something to add now (teach-back, closing line). vip/agenda.py."""
+    try:
+        persona = prompts.persona("patients", r.patient)
+    except KeyError as e:
+        raise HTTPException(404, str(e)) from e
+    hist = [{"role": h.get("role", "doctor"), "text": h.get("text") or ""} for h in r.history]
+    t0 = time.perf_counter()
+    res = await agenda.mind(r.state, persona, hist, r.trust if r.trust is not None else r.state.get("trust"))
+    a = res["agenda"]
+    return {"agenda": a, "follow_up": res["follow_up"], "done": a["done"], "stage": a["stage"],
+            "needs": a["needs"], "outcome": agenda.outcome(a, r.state.get("trust")),
+            "ms": round((time.perf_counter() - t0) * 1000)}
+
+
+class Audit(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    history: list[dict] = []   # transcript BEFORE this reply
+    reply: str = ""
+    state: dict = {}
+
+
+@router.post("/api/engine/audit")
+async def engine_audit(c: Audit) -> dict:
+    """Live voice cannot regenerate a spoken reply, so it is audited afterwards: invariant violations are
+    logged as CRITICAL (the state in the note is what prevents them)."""
+    case = _case(c.case, c.patient)
+    said = (c.state or {}).get("said", {})
+    problems = agenda.check(c.reply, doctor_lines_=agenda.doctor_lines(c.history), patient_lines_=agenda.patient_lines(c.history),
+                            case=case, allowed=[], said=said)
+    problems += validate.guarded_numbers(c.reply, case, [], [], said) + validate.false_denials(c.reply, case)
+    for p in problems:
+        log.critical("patient invariant violated (%s/%s): %s | reply=%r", c.case, c.patient, p, c.reply)
+    return {"problems": problems, "critical": bool(problems)}
 
 
 class NewsScore(BaseModel):

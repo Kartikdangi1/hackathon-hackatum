@@ -618,6 +618,7 @@ class PostVisitReq(BaseModel):
     trust_end: float | None = None
     walked_out: bool = False
     student_diagnosis: str = ""
+    agenda: dict | None = None      # final state of the patient's own agenda (vip/agenda.py)
 
 
 @app.post("/api/post_visit")
@@ -631,7 +632,8 @@ async def api_post_visit(req: PostVisitReq) -> dict:
         trust_start=req.trust_start,
         trust_end=req.trust_end,
         walked_out=req.walked_out,
-        student_diagnosis=req.student_diagnosis,
+        student_diagnosis=req.student_diagnosis or ((req.agenda or {}).get("dx") or ""),
+        agenda=req.agenda,
     )
 
 

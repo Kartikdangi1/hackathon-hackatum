@@ -15,6 +15,7 @@ import json
 import re
 from typing import Any
 
+from vip import agenda as agenda_mod
 from vip import prompts
 
 _SAFETY_NET_RE = re.compile(
@@ -56,8 +57,11 @@ def simulate_post_visit(
     trust_end: float | None = None,
     walked_out: bool = False,
     student_diagnosis: str = "",
+    agenda: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Simulate what the patient actually does at home after the consultation."""
+    """Simulate what the patient actually does at home after the consultation. ``agenda`` is the final state of
+    the patient's own agenda (vip/agenda.py): what he understood, accepted and could say back decides whether
+    the next 72 hours go well."""
     case = prompts.load_case(case_id)
     try:
         persona = prompts.persona("patients", patient_id)
@@ -192,8 +196,15 @@ def simulate_post_visit(
             "detail": f"{first} kept their biggest fear to themselves and lay awake worrying at 2 a.m.",
         })
 
+    ao = agenda_mod.outcome(agenda, t_end)
+    if ao:
+        outcomes = _agenda_outcomes(outcomes, ao, first, case, persona)
     passed = sum(1 for o in outcomes if o["status"] == "passed")
-    if passed >= 3:
+    if ao and not (ao["accepted"] and ao["plan_understood"] >= 0.5 and ao["teachback"] != "wrong"):
+        grade, tone = "At Risk — Misunderstood or Unconvinced", "danger"
+        headline = (f"{first} left without a plan he could repeat" if ao["accepted"] else f"{first} left unconvinced") \
+            + " and was back at his routine within a day: the risk was not dealt with."
+    elif passed >= 3:
         grade, tone = "Safe & Empowered", "good"
         headline = f"{first} left trusting you, followed through at home, and knows when to seek urgent help."
     elif passed >= 1:
@@ -214,7 +225,33 @@ def simulate_post_visit(
         "trust_gain": trust_gain,
         "tier2_ratio": f"{got_t2}/{len(tier2)}",
         "tier3_ratio": f"{got_t3}/{len(tier3)}",
+        "agenda": ao,
     }
+
+
+def _agenda_outcomes(outcomes: list[dict[str, str]], ao: dict, first: str, case: dict, persona: dict) -> list[dict[str, str]]:
+    """Communication quality decides the 72 hours (agenda Phase 3): understood and said back correctly -> adherent and
+    stable; misunderstood or unconvinced -> non-adherent, back at his routine (his shift), at risk."""
+    job_full = f"{persona.get('job') or ''} {case['identity'].get('job') or ''}".lower()
+    work = "shift" if "shift" in job_full else "usual work"
+    good = ao["accepted"] and ao["plan_understood"] >= 0.6 and ao["teachback"] in ("correct", "")
+    partial = ao["accepted"] and ao["teachback"] != "wrong" and ao["plan_understood"] > 0
+    out = []
+    for o in outcomes:
+        if o["task"] == "Medication & daily routine":
+            if good and ao["teachback_correct"]:
+                o = {"task": o["task"], "status": "passed", "detail": f"{first} could say the plan back correctly, took the medicine the next morning and kept at it: adherent and stable."}
+            elif partial:
+                o = {"task": o["task"], "status": "partial", "detail": f"{first} half-remembered the plan (what he said back was hazy or incomplete) and took the medicine on some days only."}
+            else:
+                o = {"task": o["task"], "status": "missed", "detail": f"{first} did not take the plan on board ({'unconvinced' if not ao['accepted'] else 'he could not say it back'}): no medicine started, non-adherent."}
+        out.append(o)
+    if ao["life_met"] and ao["accepted"] and ao["teachback"] != "wrong":
+        out.append({"task": "72 hours at home", "status": "passed", "detail": f"His question about daily life was answered, so {first} changed what the doctor asked and stayed stable."})
+    else:
+        out.append({"task": "72 hours at home", "status": "missed", "detail": (
+            f"{first} was unsure what it meant for daily life and went straight back to the {work} the next morning as if nothing had changed: a risk the visit was meant to remove.")})
+    return out
 
 
 def build_clinical_note(

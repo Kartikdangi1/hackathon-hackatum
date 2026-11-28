@@ -103,6 +103,7 @@ class EngineState:
     last: list = field(default_factory=list)
     strikes: int = 0
     walked_out: bool = False
+    agenda: dict = field(default_factory=dict)    # the patient's own agenda (vip/agenda.py), updated by its mind step
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
@@ -417,6 +418,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
         "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
         "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
         "warm": st.warm, "last": list(st.last), "strikes": st.strikes, "walked_out": st.walked_out,
+        "agenda": st.agenda,
     }
     turn_note = note(allowed, withheld, proximity, facts, case, leading, why, question)
     if mood_band:

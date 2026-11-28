@@ -331,6 +331,7 @@ function resetSession() {
     history: [], latencies: [], leaks: [], plans: [], trustState: {}, voice: null,
     gateText: undefined, tok: { in: 0, cached: 0, out: 0 },
     snapshots: [], flow: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
+    agenda: null, agendaEnd: null, mindPending: null,
   });
   state.facts.clear();
   factNodes.forEach((li) => li.classList.remove("on", "leak"));
@@ -388,7 +389,7 @@ function recordFlowNode(question, delta = 0, why = [], facts = [], exit_action =
   renderFlowchart();
 }
 
-const CLOSING_RE = /\b(goodbye|good bye|bye for now|take care|see you (soon|next|later)|have a (good|great|nice) (day|afternoon|evening)|that'?s (all|everything) for today|all done for today|we'?re all done|end (the )?consultation)\b/i;
+// No keyword goodbye detection: the patient's own mind step decides when he is done (vip/agenda.py).
 
 function openDebriefModal(autoReveal = false) {
   const modal = $("debrief-modal");
@@ -420,7 +421,8 @@ async function renderDebriefResults(studentDx = "") {
       trust_start: state.voice?.trustStart ?? null,
       trust_end: state.voice?.trust ?? state.trustState?.trust ?? null,
       walked_out: !!state.walkedOut,
-      student_diagnosis: studentDx,
+      student_diagnosis: studentDx || state.agenda?.dx || "",
+      agenda: state.agenda || state.gateText?.agenda || null,
     })).json();
     $("dx-form").hidden = true;
     $("debrief-results").hidden = false;
@@ -628,6 +630,8 @@ async function simulatePostVisit(openCoachTab = false) {
       trust_start: state.voice?.trustStart ?? null,
       trust_end: state.voice?.trust ?? state.trustState?.trust ?? null,
       walked_out: !!state.walkedOut,
+      student_diagnosis: state.agenda?.dx || "",
+      agenda: state.agenda || state.gateText?.agenda || null,
     })).json();
     box.className = `postvisit-card ${r.tone || "warn"}`;
     box.hidden = false;
@@ -655,6 +659,7 @@ function rewindToSnapshot(snapIdx) {
   state.facts = new Set(snap.facts);
   state.leaks = [...snap.leaks];
   state.gateText = snap.gateText ? JSON.parse(JSON.stringify(snap.gateText)) : undefined;
+  state.agenda = state.gateText?.agenda || null; state.agendaEnd = null;
   state.trustState = JSON.parse(JSON.stringify(snap.trustState || {}));
   state.voice = snap.voice ? JSON.parse(JSON.stringify(snap.voice)) : state.voice;
   if (wasLive && state.voice) state.voice.live = true;
@@ -917,7 +922,8 @@ async function startLive() {
   const audio = $("remote");
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
-  let userSpeaking = false, turnSeq = 0, closingCall = false;
+  let userSpeaking = false, turnSeq = 0;
+  let agendaLatest = state.agenda || null, pendingFollow = null, closeAfter = false, lastMindTurn = -1;   // the patient's own agenda (vip/agenda.py)
   let currentPatientTranscript = "", cutOffDraft = "", lastDoctorTurn = { text: "", at: 0 };
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
   let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
@@ -947,6 +953,7 @@ async function startLive() {
       send({ type: "conversation.item.delete", item_id });
     }
     if (snap.liveGateState) gateState = JSON.parse(JSON.stringify(snap.liveGateState));
+    agendaLatest = gateState.agenda || null; state.agenda = agendaLatest; pendingFollow = null; closeAfter = false;
     if (snap.liveVoiceState) voiceState = JSON.parse(JSON.stringify(snap.liveVoiceState));
     waiting = false; patientTalking = false; meter.paused = false; audio.volume = 1;
     pending = ""; cutOffDraft = ""; cutIn = false; currentPatientTranscript = "";
@@ -958,9 +965,38 @@ async function startLive() {
   const gateFor = (question, interrupted) => {
     const replyGapMs = state.lastPatientDoneAt ? Math.round(performance.now() - state.lastPatientDoneAt) : null;
     return Promise.race([
-      api("/api/engine/turn", { patient, question, interrupted, reply_gap_ms: replyGapMs, state: gateState, voice: voiceState, visit: $("visit")?.value || "fresh" }).then((r) => r.json()),
+      api("/api/engine/turn", { patient, question, interrupted, reply_gap_ms: replyGapMs, state: { ...gateState, agenda: agendaLatest || gateState.agenda }, voice: voiceState, visit: $("visit")?.value || "fresh" }).then((r) => r.json()),
       new Promise((r) => setTimeout(() => r(null), 600)),
     ]).catch(() => null);
+  };
+  // The mind step: ONE fast structured call per doctor turn, in parallel with the reply; it updates the state for
+  // the NEXT reply and may hand back a follow-up line (teach-back, closing) for after the reply.
+  const runMind = (gate) => {
+    if (state.visitMode === "results" || $("visit")?.value === "results") return;
+    state.mindPending = api("/api/engine/mind", { patient, history: state.history, trust: gate?.state?.trust ?? gateState.trust,
+        state: { ...gateState, agenda: agendaLatest || gateState.agenda, trust: gate?.state?.trust ?? gateState.trust } })
+      .then((r) => r.json()).then((m) => {
+        if (!m?.agenda) return;
+        agendaLatest = m.agenda; state.agenda = m.agenda; gateState = { ...gateState, agenda: m.agenda };
+        renderAgenda(m);
+        if (m.follow_up?.speech) { pendingFollow = m.follow_up; deliverFollow(); }
+        else if (m.follow_up && m.follow_up.kind !== "teachback") {       // his reply already was the goodbye, unless a question
+          if (!currentPatientTranscript.includes("?")) { closeAfter = true; if (!patientTalking && !waiting) { closeAfter = false; stopAll(true); } }
+        }
+      }).catch(() => {}).finally(() => { state.mindPending = null; });
+  };
+  const deliverFollow = () => {
+    if (!pendingFollow || userSpeaking || waiting || patientTalking || state.stop) return;
+    const fu = pendingFollow; pendingFollow = null;
+    closeAfter = fu.kind !== "teachback";
+    liveDirective = `vd${++planN}`;
+    send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
+      content: [{ type: "input_text", text: `Say this now, in your own voice, exactly as written, and nothing else: "${fu.speech}"` }] } });
+    currentPatientTranscript = "";
+    state.avatar?.resetSpeechText?.();
+    setAvatarPhase("thinking");
+    asked = performance.now(); waiting = true; status("Patient has one more thing to say…");
+    send({ type: "response.create" });
   };
   const armSilenceTimer = () => {
     clearTimeout(state.silenceTimer); state.silenceTimer = null;
@@ -1011,7 +1047,8 @@ async function startLive() {
     clearTimeout(hold); hold = null;
     clearTimeout(gapTimer); gapTimer = null;
     pending = "";
-    if (gate?.state) gateState = gate.state;
+    if (gate?.state) gateState = { ...gate.state, agenda: agendaLatest || gate.state.agenda };
+    if ((agendaLatest || gate?.state?.agenda)?.stage === "closing") closeAfter = true;   // this reply is his goodbye
     if (gate) {
       const lastQ = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
       recordFlowNode(lastQ, gate.trust_delta || 0, gate.why || [], (gate.allowed || []).map((a) => a.id), gate.exit_action);
@@ -1048,13 +1085,10 @@ async function startLive() {
     const continuityNote = resumedFrom
       ? `The doctor spoke while you were mid-sentence (you had started saying: "${resumedFrom}"). Pause-and-flow naturally: address what the doctor just added AND smoothly finish your interrupted thought without awkwardly repeating words you already said.`
       : "";
-    const closingNote = closingCall
-      ? "The doctor is wrapping up and saying goodbye. Give a brief, natural, in-character closing goodbye (under 12 words) and reveal NO new medical facts."
-      : "";
     // A conversation item, not response.create instructions: those would replace the session prompt.
     liveDirective = `vd${++planN}`;
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: [closingNote || gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
+      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
     currentPatientTranscript = "";
     state.avatar?.resetSpeechText?.();
     setAvatarPhase("thinking");
@@ -1068,6 +1102,7 @@ async function startLive() {
     // /api/engine/turn already returns the synchronized delivery plan + avatar state; fall back to
     // prefetched variants only if the gate timed out.
     const gate = await gateFor(question, interrupted);
+    if (gate?.state?.turn !== undefined && gate.state.turn !== lastMindTurn) { lastMindTurn = gate.state.turn; runMind(gate); }
     if (seq !== turnSeq || userSpeaking) {
       // Doctor started speaking again while gate was in-flight: preserve continuity & wait for them.
       if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
@@ -1144,9 +1179,6 @@ async function startLive() {
         }
         say("doctor", rawText, "you");
         if (ev.item_id) liveItems.push(ev.item_id);
-        if (CLOSING_RE.test(rawText) && state.history.filter((h) => h.role === "doctor").length >= 2) {
-          closingCall = true;
-        }
         if (patientTalking || waiting) {
           if (patientTalking && currentPatientTranscript.trim()) {
             cutOffDraft = currentPatientTranscript.trim();
@@ -1186,10 +1218,11 @@ async function startLive() {
         state.lastPatientDoneAt = performance.now();
         state.avatar?.resetSpeechText?.();
         setAvatarPhase("idle");
-        if (closingCall) {
-          closingCall = false;
+        if (closeAfter && ev.type === "output_audio_buffer.stopped") {
+          closeAfter = false;                       // the patient said his closing line: the visit ends, debrief opens
           stopAll(true);
         } else {
+          deliverFollow();
           armSilenceTimer();
         }
         break;
@@ -1218,6 +1251,10 @@ async function startLive() {
         currentPatientTranscript = ev.transcript || currentPatientTranscript;
         state.avatar?.endSpeechText?.(ev.transcript || null);
         say("patient", ev.transcript || "…", patient);
+        // Live voice cannot regenerate a spoken reply: audit it against the invariants, violations are logged as critical.
+        api("/api/engine/audit", { patient, history: state.history.slice(0, -1), reply: ev.transcript || "", state: gateState })
+          .then((r) => r.json()).then((a) => { if (a.critical) { (state.violations ||= []).push(...a.problems); console.error("PATIENT INVARIANT VIOLATED", a.problems); } })
+          .catch(() => {});
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => {
@@ -1390,7 +1427,8 @@ async function runAuto() {
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
     await speak(p.speech, "patients", patient);
-    if (/goodbye/i.test(d.speech)) break;
+    if (state.mindPending) await state.mindPending;
+    if (state.agendaEnd) break;
   }
   setAvatarPhase("idle");
   status(state.stop ? "Stopped." : "Auto demo finished.");
@@ -1401,9 +1439,53 @@ async function runAuto() {
 // Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
 // vip/engine_api.py); the engine's state is kept here and echoed back each turn.
 async function patientTurn(body) {
-  const j = await (await api("/api/engine/patient_turn", { ...body, visit: $("visit")?.value || "fresh", state: state.gateText || {} })).json();
-  if (j.state) state.gateText = j.state;
+  if (state.mindPending) await state.mindPending;          // the previous turn's mind step (normally long done)
+  const visit = $("visit")?.value || "fresh";
+  const st = state.gateText || {};
+  const reply = api("/api/engine/patient_turn", { ...body, visit, state: st }).then((r) => r.json());
+  // The patient's mind step runs IN PARALLEL with the reply: it updates his state for the NEXT reply, so the
+  // reply is never waiting for it. A follow-up (teach-back, closing line) appears after the reply.
+  if (body.history?.length && visit !== "results") {
+    state.mindPending = api("/api/engine/mind", { patient: body.patient, history: body.history, state: st }).then((r) => r.json())
+      .then((m) => onMind(m)).catch(() => null).finally(() => { state.mindPending = null; });
+  }
+  state.replyPending = reply;
+  const j = await reply;
+  if (j.state) state.gateText = { ...j.state, agenda: state.agenda || j.state.agenda };
+  if (j.closing) state.agendaEnd = state.agenda?.done === "giving up" ? "giving_up" : "closing";   // this reply is his goodbye
   return j;
+}
+
+// A mind-step result: new agenda state, maybe a follow-up line (teach-back / closing / polite exit).
+async function onMind(m) {
+  if (!m?.agenda) return;
+  state.agenda = m.agenda;
+  state.gateText = { ...(state.gateText || {}), agenda: m.agenda };
+  renderAgenda(m);
+  const fu = m.follow_up;
+  if (!fu || state.stop) return;
+  const { patient } = sel();
+  if (!fu.speech && fu.kind !== "teachback") {            // his reply already was the goodbye, unless it was a question
+    const r = await state.replyPending?.catch(() => null);
+    if ((r?.speech || "").includes("?")) return;           // he asked something: the doctor answers first
+  }
+  if (fu.speech) {
+    say("patient", fu.speech, `${patient} · ${fu.kind}`);
+    if ($("speak")?.checked) await speak(fu.speech, "patients", patient);
+  }
+  if (fu.kind === "closing" || fu.kind === "giving_up") {
+    state.agendaEnd = fu.kind;
+    if (state.mode === "auto") return;                       // the auto loop ends itself
+    status(fu.kind === "closing" ? "The patient is satisfied and leaves." : "The patient leaves, unconvinced.");
+    openDebriefModal(false);
+  }
+}
+
+function renderAgenda(m) {
+  const el = $("agenda-line");
+  if (!el || !m?.needs) return;
+  el.textContent = Object.entries(m.needs).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(" · ")
+    + ` · ${m.done === "not yet" ? "listening" : m.done}`;
 }
 
 async function sendText(e) {
@@ -1424,6 +1506,7 @@ async function sendText(e) {
   const p = await patientTurn({ patient, history: state.history, state: state.trustState });
   latency(Math.round(performance.now() - t0), "text turn");
   applyTextAvatarTurn(p);
+  if (p.closing) setTimeout(() => { status("The patient has said goodbye."); openDebriefModal(false); }, 600);
   recordFlowNode(q, p.trust_delta || 0, p.why || [], p.fact_ids || [], p.exit_action);
   say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
   markFacts(p.fact_ids);
@@ -1436,9 +1519,6 @@ async function sendText(e) {
   }
   if ($("speak").checked) await speak(p.speech, "patients", patient);
   else setAvatarPhase("idle");
-  if (CLOSING_RE.test(q) && !state.walkedOut) {
-    openDebriefModal(false);
-  }
 }
 
 function stopAll(showDebrief = false) {
