@@ -98,6 +98,29 @@ async def _bench(args, provider):
     }, indent=2))
 
 
+def _tts_run(args, session, turn_no):
+    """Returns (task, speak) for --tts qwen, else (None, None). Imported lazily so text mode needs no websockets."""
+    if args.tts != "qwen":
+        return None, None
+    from tts.qwen_tts import open_tts, speak_stream
+    from tts.voice_style import voice_instruction
+
+    persona = session.patient.persona
+    instruction = lambda: voice_instruction(persona.style, session._state.rapport, persona.voice_style)
+    wav = Path("out/tts") / f"{session.metadata.session_id[:8]}_turn{turn_no:02d}.wav"
+    task = asyncio.ensure_future(open_tts())  # handshake runs while the classifier works
+
+    def speak(chunks, t0):
+        return speak_stream(chunks, None, instruction, ws_task=task, wav_path=wav, t0=t0)
+    return task, speak
+
+
+def _latency(first_text, timings):
+    audio = timings["first_audio_ms"]
+    print(f"[latency] first_text={first_text:.0f}ms first_audio={'n/a' if audio is None else f'{audio:.0f}ms'} "
+          f"total={timings['total_ms']:.0f}ms", flush=True)
+
+
 async def _execute(args):
     async with _provider(args) as provider:
         if args.command == "bench":
@@ -108,7 +131,13 @@ async def _execute(args):
         try:
             while not session.ended:
                 if args.command == "auto":
-                    _display(await session.autonomous_turn())
+                    t0 = perf_counter()
+                    _, speak = _tts_run(args, session, len(session.trajectory().turns) + 1)
+                    record = await session.autonomous_turn()
+                    _display(record)
+                    if speak:
+                        first_text = (perf_counter() - t0) * 1000
+                        _latency(first_text, await speak(record.chunks, t0))
                     continue
                 try:
                     utterance = input("Doctor: ").strip()
@@ -121,11 +150,25 @@ async def _execute(args):
                     timestamp=datetime.now(timezone.utc), doctor_utterance=utterance,
                 )
                 print("Patient:", end=" ", flush=True)
-                async for event in session.stream(request):
-                    if event.type == "speech":
-                        print(event.text, end=" ", flush=True)
-                    else:
-                        print(f"[{event.response.latency.total_ms:.2f} ms]")
+                t0 = perf_counter()
+                first = []
+                _, speak = _tts_run(args, session, len(session.trajectory().turns) + 1)
+
+                async def events():
+                    async for event in session.stream(request):
+                        if event.type == "speech":
+                            first or first.append((perf_counter() - t0) * 1000)
+                            print(event.text, end=" ", flush=True)
+                            yield event.text
+                        else:
+                            print(f"[{event.response.latency.total_ms:.2f} ms]")
+
+                if speak:
+                    timings = await speak(events(), t0)
+                    _latency(first[0] if first else 0, timings)
+                else:
+                    async for _ in events():
+                        pass
         finally:
             _save(session.trajectory(), args.save)
 
@@ -141,6 +184,8 @@ def main():
         command.add_argument("--case", default="asthma")
         command.add_argument("--patient", default="open")
         command.add_argument("--offline", action="store_true")
+        command.add_argument("--tts", choices=("qwen", "none"), default="none",
+                             help="speak patient replies with Qwen3-TTS (needs DASHSCOPE_API_KEY)")
         command.add_argument("--model")
         command.add_argument("--seed", type=int)
         command.add_argument("--turns", type=int, choices=range(1, 31), metavar="1..30")

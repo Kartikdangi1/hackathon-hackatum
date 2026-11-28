@@ -40,6 +40,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 06 Prototype
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
+- [tts-plan.md](06-prototype/tts-plan.md): Qwen3-TTS voice output plan and decisions
 
 ## 07 Submission
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
