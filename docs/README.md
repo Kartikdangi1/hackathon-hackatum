@@ -65,6 +65,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [stress-test.md](06-prototype/stress-test.md): 6 doctor bots (rude → empathetic) × 6 rounds against the patient engine: results, bugs fixed, limits
 - [combined-personas.md](06-prototype/combined-personas.md): branch `combined-personas`: Kartik's engine + Samarth's persona work, three-zone anti-bot fix, rules removed/loosened, novelty numbers
 - [lean-personas.md](06-prototype/lean-personas.md): character-not-rulebook rewrite: what moved into code, rules removed, before/after numbers, off-script answers
+- [animated-patient.md](06-prototype/animated-patient.md): branch `feature/animated-patient`: photoreal lip-synced patient (Ampixa TalkingHead), setup, measured numbers, limitations
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
 
 ## 07 Submission

@@ -10,7 +10,7 @@ audio = sys.argv[1] if len(sys.argv) > 1 else "out/animated/test_utterance.wav"
 t = time.time(); fa = FastAvatar("assets/personas/patient_001/portrait.png"); print("setup s", round(time.time() - t, 2), flush=True)
 wav = load_wav16k(audio)
 res = {}
-for emo, inten, step in [("neutral", 1, 2), ("fear", 0.6, 2), ("fear", 1.0, 2), ("sad", 0.7, 2), ("neutral", 1, 3)]:
+for emo, inten, step in [("neutral", 1, 2), ("fear", 0.6, 2), ("neutral", 1, 3), ("neutral", 1, 4)]:
     st = ClipStats(); t0 = time.perf_counter()
     n, motion = fa.motion(wav, emo, inten, seed=1)
     st.audio_motion_s = time.perf_counter() - t0
