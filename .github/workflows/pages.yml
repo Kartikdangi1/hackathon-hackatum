@@ -24,12 +24,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Prepare static site with VIP_API_URL
         env:
           VIP_API_URL: ${{ vars.VIP_API_URL }}
         run: |
           mkdir -p _site/static
           cp -r web/* _site/static/
+          # Drop unused uncompressed source GLBs & raw bake photos (runtime uses *.min.glb + faces/*_albedo.png)
+          rm -f _site/static/avatars3d/avatarsdk.glb _site/static/avatars3d/avaturn.glb _site/static/avatars3d/brunette.glb
+          rm -rf _site/static/avatars3d/photos
           cp web/index.html _site/index.html
           cp web/avatar-studio.html _site/teacher.html
           cp web/avatar-studio.html _site/avatar-studio.html
