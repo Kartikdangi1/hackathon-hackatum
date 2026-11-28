@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, prompts
+from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -374,6 +374,17 @@ async def avatar_spec(req: AvatarSpecReq) -> dict:
         expression_intensity=req.expression_intensity,
         facs_overrides=req.facs_overrides,
     )
+
+
+class NaturalnessReq(BaseModel):
+    turns: list[str] = []
+    latencies_ms: list[float] = []
+
+
+@app.post("/api/naturalness")
+async def naturalness_score(req: NaturalnessReq) -> dict:
+    """Live PriMock57 naturalness score for the current session's patient replies + latencies."""
+    return naturalness.score(req.turns, req.latencies_ms)
 
 
 @app.post("/api/log")

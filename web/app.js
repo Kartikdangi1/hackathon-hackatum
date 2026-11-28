@@ -189,6 +189,24 @@ function say(role, text, note = "") {
   div.append(text);
   $("transcript").append(div);
   $("transcript").scrollTop = 1e9;
+  if (role === "patient") updateNaturalness();
+}
+
+function updateNaturalness() {
+  const el = $("nat");
+  if (!el) return;
+  const turns = state.history.filter((h) => h.role === "patient").map((h) => h.text).slice(1);
+  if (!turns.length) return;
+  const latencies_ms = state.latencies.map((l) => l.ms);
+  api("/api/naturalness", { turns, latencies_ms }).then((r) => r.json()).then((d) => {
+    if (d.score == null) return;
+    const m = d.metrics || {};
+    const parts = [`${d.score}/100`];
+    if (m.words_per_turn) parts.push(`${m.words_per_turn.ours}w/turn`);
+    if (m.short_turns) parts.push(`${Math.round(m.short_turns.ours * 100)}% short`);
+    if (m.filler_rate) parts.push(`${m.filler_rate.ours} fillers/100w`);
+    el.textContent = parts.join(" · ");
+  }).catch(() => {});
 }
 
 function latency(ms, label) {

@@ -14,6 +14,7 @@ Each metric scores 0..1 (1 = matches the real median within its spread); total =
 
 from __future__ import annotations
 
+from functools import lru_cache
 import json
 import re
 import statistics
@@ -22,17 +23,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "docs" / "05-research" / "data" / "primock57_style.json"
 FILLERS = {"uh", "um", "uhm", "umm", "er", "erm", "hmm", "hm", "mm", "mhm", "ah", "eh"}
+_TAG_RE = re.compile(r"<[^>]+>")
+_WORD_RE = re.compile(r"[a-z']+")
+
+
+@lru_cache(maxsize=1)
+def _ref() -> dict:
+    return json.loads(REF.read_text(encoding="utf-8"))
 
 
 def clean(text: str) -> str:
-    return re.sub(r"<[^>]+>", " ", text or "")          # PriMock tags like <UNSURE>, <UNIN/>
+    return _TAG_RE.sub(" ", text or "")          # PriMock tags like <UNSURE>, <UNIN/>
 
 
 def turn_stats(turns: list[str]) -> dict:
     """Per-turn style numbers for a list of patient utterances."""
     wpt, fill, words, openers, short = [], 0, 0, 0, 0
     for t in turns:
-        w = re.findall(r"[a-z']+", clean(t).lower())
+        w = _WORD_RE.findall(clean(t).lower())
         if not w:
             continue
         wpt.append(len(w))
@@ -65,7 +73,7 @@ def _closeness(ours: float, ref: float, spread: float) -> float:
 
 
 def score(patient_turns: list[str], latencies_ms: list[float], ref: dict | None = None) -> dict:
-    ref = ref or json.loads(REF.read_text())
+    ref = ref or _ref()
     s = turn_stats(patient_turns)
     if not s["n"]:
         return {"score": None, "reason": "no patient turns"}
