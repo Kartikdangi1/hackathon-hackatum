@@ -271,11 +271,13 @@ function sampleGap() {
 }
 let modelMs = 550;
 
-const HOLD_MS = 2200;
+const HOLD_MS = 2000;            // an unfinished turn waits this long for the doctor to go on
+const HOLD_STATEMENT_MS = 1100;  // a finished statement (not a question) still waits a beat: doctors pause mid-question
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
 const OPEN_ENDS = new Set(["a", "an", "the", "and", "or", "but", "so", "to", "of", "in", "on", "with", "your", "my",
   "for", "about", "because", "like", "if", "any", "is", "are", "do", "does", "did", "have", "has", "was", "when", "that",
-  "it's", "that's", "there's", "don't", "doesn't", "didn't", "can't", "won't", "just", "other", "else"]);
+  "it's", "that's", "there's", "don't", "doesn't", "didn't", "can't", "won't", "just", "other", "else", "where", "um", "uh", "which",
+  "what", "how", "than", "between", "from", "into", "at", "by", "as", "i", "you", "we"]);
 const CONTINUATION_START = /^(and|or|but|also|else|so|because|except|other than|plus)\b/i;
 function turnKind(text = "") {
   const trimmed = text.trim();
@@ -283,6 +285,9 @@ function turnKind(text = "") {
   if (!words.length || words.every((w) => FILLERS.has(w))) return "noise";
   if (/\?\s*$/.test(trimmed)) return "complete";
   if (/(\.\.\.|…)\s*$/.test(trimmed)) return "incomplete";
+  if (/\b\d+\s*(to|-|and)\s*\d+\b[^?]*$/i.test(trimmed) && !/[?]/.test(trimmed)) return "incomplete";   // "on a scale of 1 to 10," and then the rest
+  if (/[,;:]\s*$/.test(trimmed) || FILLERS.has(words[words.length - 1])) return "incomplete";
+  if (words.length <= 3 && !/[.!?]\s*$/.test(trimmed)) return "incomplete";                              // no verb, no end
   return OPEN_ENDS.has(words[words.length - 1]) ? "incomplete" : "complete";
 }
 
@@ -742,6 +747,20 @@ async function api(path, body) {
   return r;
 }
 
+// Consecutive doctor fragments (natural pauses split one question into several transcripts) are ONE turn: while no patient
+// reply has come in between, the new words join the last doctor bubble and history entry.
+function mergeDoctor(text) {
+  const last = state.history[state.history.length - 1];
+  const el = state.lastDoctorEl;
+  if (!last || last.role !== "doctor" || last.text === "(enters)" || !el || !el.isConnected) return false;
+  last.text = `${last.text} ${text}`.replace(/\s+/g, " ").trim();
+  el.lastChild.textContent = last.text;
+  const snap = state.snapshots[state.snapshots.length - 1];
+  if (snap && snap.question !== undefined) snap.question = last.text;
+  autosave();
+  return true;
+}
+
 function say(role, text, note = "", skipSnap = false) {
   autosave();
   if (role === "doctor" && text !== "(enters)" && $("osce")?.value && !state.osce) startOsce(+$("osce").value);
@@ -773,6 +792,7 @@ function say(role, text, note = "", skipSnap = false) {
     div.innerHTML = `<small>${role}${note ? " · " + note : ""}</small>`;
   }
   div.append(text);
+  if (role === "doctor") state.lastDoctorEl = div;
   $("transcript").append(div);
   $("transcript").scrollTop = 1e9;
   if (role === "patient") updateNaturalness();
@@ -1098,7 +1118,7 @@ async function startLive() {
     }
   };
   const onFinal = (fin, tl, t0) => {
-    thinkInFlight = false;
+    thinkInFlight = false; pending = "";
     gateState = fin.state || gateState;
     (state.head ||= []).push({ turn: state.head.length + 1, doctor: [...state.history].reverse().find((h) => h.role === "doctor")?.text || "",
       say: fin.say, thought: fin.thought, feeling: fin.feeling, leaving: fin.leaving });
@@ -1122,7 +1142,7 @@ async function startLive() {
   };
   const think = async (question, resumedFrom = "") => {
     if (sessionEnded) return;
-    clearTimeout(hold); hold = null; clearTimeout(gapTimer); gapTimer = null; pending = "";
+    clearTimeout(hold); hold = null; clearTimeout(gapTimer); gapTimer = null;   // `pending` stays: if the doctor goes on, the whole turn is thought again
     const seq = ++turnSeq;
     thinkAbort?.abort(); thinkAbort = new AbortController(); thinkInFlight = true;
     thinking.start(); status("Patient thinking…");
@@ -1205,7 +1225,8 @@ async function startLive() {
           }
           break;
         }
-        say("doctor", rawText, "you");
+        clearTimeout(hold); hold = null;
+        if (!mergeDoctor(rawText)) say("doctor", rawText, "you");
         if (ev.item_id) liveItems.push(ev.item_id);
         if (patientTalking || waiting) {
           if (patientTalking && currentPatientTranscript.trim()) {
@@ -1228,8 +1249,10 @@ async function startLive() {
           status("Listening…");
         } else if (kind === "incomplete") {
           status("Listening… (sounds unfinished)");
-          const q = pending;
-          hold = setTimeout(() => respondAfterGap(q), HOLD_MS);
+          hold = setTimeout(() => respondAfterGap(pending), HOLD_MS);
+        } else if (!/\?\s*$/.test(pending)) {                     // a finished statement: a beat for the doctor to go on
+          status("Listening…");
+          hold = setTimeout(() => respondAfterGap(pending), HOLD_STATEMENT_MS);
         } else {
           respondAfterGap(pending);
         }

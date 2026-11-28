@@ -90,8 +90,32 @@ def diagnosis_problems(say: str) -> list[str]:
     return out
 
 
-def check(say: str, case: dict, allowed: list[dict], said: dict | None, question: str, doctor_text: str = "") -> list[str]:
-    return facts_problems(say, case, allowed, said, question, doctor_text) + diagnosis_problems(say)
+def _words(t: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", (t or "").lower())
+
+
+def sample_copy_problems(say: str, samples: list[str], allowed: list[dict], opening: str = "", first_reply: bool = False) -> list[str]:
+    """A reply identical (or > 80% overlap) to one of the persona's sample lines is a copy, not an answer. Short lines (<= 3
+    words), the gate's own allowed wording and, for his very first reply, the opening line are exempt."""
+    from difflib import SequenceMatcher
+    w = _words(say)
+    ok = [_words(a.get("text", "")) for a in allowed] + ([_words(opening)] if first_reply else [])
+    out = []
+    for s in samples:
+        line = s.split("=>", 1)[1] if "=>" in s else s
+        lw = _words(line)
+        if len(lw) <= 3 or any(SequenceMatcher(None, lw, o).ratio() >= 0.8 for o in ok):
+            continue
+        # identical or > 80% overlap; a long sample (6+ words) also may not sit inside a longer reply
+        if SequenceMatcher(None, w, lw).ratio() > 0.8 or (len(lw) >= 6 and " ".join(lw) in " ".join(w)):
+            out.append(f'you copied a sample line ("{line.strip()}"): samples are tone examples for other situations; say it in new words')
+    return out
+
+
+def check(say: str, case: dict, allowed: list[dict], said: dict | None, question: str, doctor_text: str = "",
+          samples: list[str] | None = None, opening: str = "", first_reply: bool = False) -> list[str]:
+    return (facts_problems(say, case, allowed, said, question, doctor_text) + diagnosis_problems(say)
+            + sample_copy_problems(say, samples or [], allowed, opening, first_reply))
 
 
 FALLBACKS = ["I don't know... why?", "Hm. I wouldn't know. What makes you say that?", "I'm not sure. What does that mean for me?",

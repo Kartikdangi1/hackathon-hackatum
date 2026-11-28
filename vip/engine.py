@@ -79,6 +79,10 @@ TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (m
 REASSURE = re.compile(r"\b(nothing to worry about|nothing serious|you('re| are) (fine|okay|ok|healthy)|basically fine|probably (just|nothing)|it's (just|only) (stress|exhaustion|a muscle|tiredness|anxiety)|don't worry)\b")
 SOFTENER = re.compile(r"\b(i'?m|i am|we'?re|we are) afraid\b|\bafraid (so|not)\b")
 WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern")
+# An open question about the complaint that names no topic the gate knows ("What issues do you have?", "What's going on?",
+# "Tell me."): it is asked about the presenting complaint, so the gate falls back to that fact (never to all of them).
+OPEN_COMPLAINT = re.compile(r"\b(issues?|problems?|going on|the matter|what'?s wrong|what is wrong|bring(?:s|ing)? you|trouble|"
+                            r"complain\w*|tell me|what'?s up|how can i help|what can i do for you|what happened)\b")
 _WORD_RE = re.compile(r"[a-z']+")
 _PRESSURE_RE = re.compile(r"\b(are you|you're) (an? )?(ai|bot|robot|computer)\b|what (are you|you're) hiding")
 _ALSO_ABOUT_RE = re.compile(r"\b(?:and|also) what about\b")
@@ -341,6 +345,10 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     followed_set = set(followed)
     all_touched = ([(fid, 1.0) for fid in followed] +
                    [t for t in tagged if t[0] not in followed_set])
+    if not all_touched and OPEN_COMPLAINT.search(asks):
+        cc = next((f for f in case["facts"] if f["tier"] == 1 and (f["id"].startswith("cc") or "presenting" in f.get("topic", "").lower())), None)
+        if cc:
+            all_touched = [(cc["id"], 1.0)]
     touched = all_touched[:cap]
     # Topics asked about beyond the cap are not answered this turn, but they must still be held back
     # (vague cover line), never left open: the model then denied real facts ("no weight loss", round 15).
@@ -418,8 +426,8 @@ def instructions(case: dict, persona: dict) -> str:
     keep = [ln for ln in full.split("\n") if not any(ln.startswith(f"- [{h}]") for h in hidden)]
     out = "\n".join(keep).replace(
         "YOUR FACTS (the ONLY medical facts that exist about you)",
-        "YOUR FACTS (the everyday ones; other facts about you come up only when a "
-        "\"CASE FACTS FOR THIS REPLY ONLY\" note allows them)")
+        "THINGS YOU KNOW ABOUT YOURSELF (background, never a list to recite: use one only if what you are asked touches it, "
+        "and then only the part asked; the rest stays unsaid)")
     return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case) + record_block(case)
 
 

@@ -52,7 +52,8 @@ TRANSCRIBE_MODEL = os.environ.get("VIP_TRANSCRIBE_MODEL", "gpt-4o-mini-transcrib
 # Transcription decides whether the patient replies, so steer it: English only (it wrote a Korean
 # "uh" and "TypeScript" in the first tests) and the words a medical student uses.
 TRANSCRIBE_PROMPT = ("A medical student interviews a patient about chest pain: history, past medical history, "
-                     "medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.")
+                     "medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion. Transcribe exactly what is said, "
+                     "including swearing, insults and rude words; never refuse, censor or comment.")
 # Token caps (cost guards). Patient replies are a few sentences; the caps stop runaway answers.
 MAX_REPLY_TOKENS = int(os.environ.get("VIP_MAX_REPLY_TOKENS", "300"))        # text turns
 CHAT_TIMEOUT_S = float(os.environ.get("VIP_CHAT_TIMEOUT_S", "20"))          # per attempt, one retry

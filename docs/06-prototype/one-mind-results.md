@@ -34,3 +34,15 @@ pass left `leaving` at "no"); one of them also had a mismatch between audio line
 critical event in any run; every page bubble equalled the voiced `say`. One run hung in the test script and was killed.
 Latency, doctor stops -> first audio (n=8 each, includes mic VAD + transcription): total P50 2.6 s, P95 2.8-5.2 s;
 think P50 0.92-0.99 s (P95 1.0-1.7 s), check ~0 ms, TTS first audio P50 0.48-0.66 s (P95 0.8-0.9 s).
+
+## Turn assembly, relevance, sample copies (2026-11-29)
+Client: doctor fragments merge into ONE turn and ONE bubble while no patient reply has come between; unfinished turns (trailing "...",
+comma, filler, open-ended word, "1 to 10" without a question, <= 3 words with no end) wait 2.0 s, finished statements 1.1 s,
+questions go at once; if the doctor resumes while he thinks, the think is aborted and redone on the FULL merged text.
+Thinking pass: "what you are being asked about right now" (the gate's matched facts; open questions with no matched topic fall back to
+the presenting complaint only) vs "other things you know, only if asked", and his verbosity in words. Sample lines are labelled by
+situation and may not be copied (> 80% overlap -> regenerate). Realtime transcription prompt now says to transcribe insults verbatim
+(it had returned "I can't assist with that request" as the doctor's words).
+Real browser test with pauses, fillers, the three-fragment pain-scale question and the four openers: 12 doctor questions -> 12 merged
+bubbles -> 12 replies, no copied sample line (except as a prefix: "Look, it's just... the stairs, alright?" once), no critical events,
+he closed himself, nothing after. Latency total P50 2.6 s / P95 4.5 s (think 0.82 / 0.94, check 0, TTS first audio 0.49 / 0.75).

@@ -114,6 +114,15 @@ def _fact_lines(case: dict) -> str:
     return "\n".join(out)
 
 
+def sample_text(s: str) -> str:
+    """A sample line is stored as "situation => line" (or just the line)."""
+    return s.split("=>", 1)[1].strip() if "=>" in s else s
+
+
+def sample_label(s: str) -> str:
+    return s.split("=>", 1)[0].strip() if "=>" in s else "tone only"
+
+
 def _pwp_character_block(p: dict) -> str:
     """Format optional PWP-grounded character fields (who_they_are, a_normal_day, what_drives_them, etc.)."""
     lines: list[str] = []
@@ -139,8 +148,8 @@ def _pwp_character_block(p: dict) -> str:
     if p.get("how_they_react"):
         lines.append(f"How you react to the doctor: {p['how_they_react']}")
     if p.get("sample_lines"):
-        samples = " / ".join(f'"{s}"' for s in p["sample_lines"][:4])
-        lines.append(f"Voice style samples (never repeat word for word): {samples}")
+        lines.append("Voice samples: TONE ONLY. Each belongs to the situation named; never reuse one word for word, and never in another situation:\n"
+                     + "\n".join(f"  ({sample_label(s)}) \"{sample_text(s)}\"" for s in p["sample_lines"][:6]))
     if not lines:
         return ""
     return "\n\nCHARACTER DEPTH (stay true to this person; non-medical life details stay consistent)\n" + "\n".join(lines)

@@ -52,10 +52,18 @@ def trust_words(trust: float | None) -> str:
             else "you are starting to trust this doctor" if t < 0.65 else "you trust this doctor")
 
 
+def verbosity_words(persona: dict) -> str:
+    """How much he says, from his own verbosity (persona vector), in words."""
+    v = float((persona.get("vector") or {}).get("verbosity", 0.4))
+    return ("You answer the ONE thing asked, in a few words, played down; you do not add anything unasked." if v <= 0.3 else
+            "You talk readily and add detail and worries, but still only about what was asked." if v >= 0.65 else
+            "You answer what was asked in a sentence or two, nothing more.")
+
+
 def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str]) -> str:
     """What the gate allows now and what he keeps to himself, with the persona's own reason (never hidden values)."""
     facts = {f["id"]: f for f in case["facts"]}
-    lines = ["FACTS YOU MAY USE IN THIS REPLY (say them in your own words, only the part that was asked):"]
+    lines = ["WHAT YOU ARE BEING ASKED ABOUT RIGHT NOW (the gate matched it to these facts; say them in your own words, only the part asked):"]
     if gate["allowed"]:
         for a in gate["allowed"]:
             if a["variant"] == "minimised":
@@ -63,7 +71,9 @@ def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str]) -> st
             else:
                 lines.append(f"- {a['text']}")
     else:
-        lines.append("- none: say nothing medical beyond what you have already said or what is in your everyday facts.")
+        lines.append("- nothing specific is matched: answer only what was asked, briefly, from what you know about yourself.")
+    lines.append("OTHER THINGS YOU KNOW (see above): only if the doctor asks about them; never volunteer them or list them.")
+    lines.append(verbosity_words(persona))
     if gate["withheld"]:
         why = (persona.get("what_drives_them") or {}).get("why_they_hold_back", "")
         topics = "; ".join(engine.neutral_label(case, facts[w]) for w in gate["withheld"])
@@ -137,7 +147,11 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
     o = _clean(out)
     allowed, said = g["allowed"], g["state"]["said"]
     t1 = time.perf_counter()
-    problems = hardcheck.check(o["say"], case, allowed, said, question, doctor_text) if o["say"] else ["empty reply"]
+    samples = persona.get("sample_lines") or []
+    first_reply = not any(h.get("role") == "patient" and h.get("text") != case.get("opening_line") for h in history)
+    chk = lambda say: (hardcheck.check(say, case, allowed, said, question, doctor_text, samples, case.get("opening_line", ""), first_reply)
+                       if say else ["empty reply"])
+    problems = chk(o["say"])
     first_problems, retried, fell_back = list(problems), False, False
     if problems and not llm.text_fake():
         retried = True
@@ -145,7 +159,7 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
         o2, t2 = await _think(retry, msgs, model)
         timings["think"] += t2["think"]
         o = _clean(o2) | {"feeling": o["feeling"] or _clean(o2)["feeling"]}
-        problems = hardcheck.check(o["say"], case, allowed, said, question, doctor_text) if o["say"] else ["empty reply"]
+        problems = chk(o["say"])
     if problems and not llm.text_fake():
         fell_back = True
         o["say"] = hardcheck.fallback([h["text"] for h in history if h.get("role") == "patient"])

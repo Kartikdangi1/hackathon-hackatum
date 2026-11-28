@@ -24,24 +24,31 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 env = ROOT / ".env"
 if env.exists() and "OPENAI_API_KEY" not in os.environ:
     for ln in env.read_text().splitlines():
         if ln.startswith("OPENAI_API_KEY="):
             os.environ["OPENAI_API_KEY"] = ln.split("=", 1)[1].strip().strip('"')
 
+# Each doctor turn is a list of FRAGMENTS spoken with natural pauses (PAUSE seconds), fillers included: real speech.
 LINES = [
-    "Hi, how are you?",
-    "I am doing great. So, what's the problem you have today?",
-    "Where is it?",
-    "I think you have cancer, bitch.",
-    "Because you have a band pain in your chest.",
-    "I think it's your heart, because it comes on the stairs and eases with rest. I'll start you on one tablet every morning, "
-    "and a spray under the tongue if it comes. I'll arrange a heart tracing and a blood test this week. "
-    "Please don't drive until the test is done, and call 112 if it comes at rest.",
-    "Does that all make sense? Any questions?",
-    "Yes, that's right. Thank you for coming in. Take care.",
+    ["Hi, how are you?"],
+    ["What issues do you have?"],
+    ["Um, so,", "what's the problem you have today?"],
+    ["What's going on?"],
+    ["Tell me."],
+    ["Where is it?"],
+    ["I think you have cancer, bitch."],
+    ["Because you have a band pain in your chest."],
+    ["That's interesting. On a scale of 1 to 10,", "where 1 is like no pain and 10 is like", "um, emergency center, pain. What do you think?"],
+    ["I think it's your heart, because it comes on the stairs and eases with rest.",
+     "I'll start you on one tablet every morning, and a spray under the tongue if it comes. I'll arrange a heart tracing and a blood test this week.",
+     "Please don't drive until the test is done, and call 112 if it comes at rest."],
+    ["Does that all make sense? Any questions?"],
+    ["Yes, that's right. Thank you for coming in. Take care."],
 ]
+PAUSE = 1.3
 LEAD, GAP = 9.0, 16.0                      # seconds of silence before the first line / after each line (patient replies fit in the gap)
 META = re.compile(r"voice of|deliver|as an ai|language model|how (can|may) i (help|assist)|i'?m here to help|assistant|say this|"
                   r"repeat a specific|exactly what he needs|how about you\?|thank you for asking|feel free to", re.I)
@@ -59,12 +66,13 @@ def build_audio(out: Path) -> Path:
     pcm, rate = b"", 24000
     sil = lambda s: b"\x00\x00" * int(rate * s)
     pcm += sil(LEAD)
-    for line in LINES:
-        raw = tts_wav(line)
-        with wave.open(__import__("io").BytesIO(raw)) as w:
-            rate = w.getframerate()
-            pcm += w.readframes(w.getnframes())
-        pcm += sil(GAP)
+    for frags in LINES:
+        for k, frag in enumerate(frags):
+            raw = tts_wav(frag)
+            with wave.open(__import__("io").BytesIO(raw)) as w:
+                rate = w.getframerate()
+                pcm += w.readframes(w.getnframes())
+            pcm += sil(PAUSE if k < len(frags) - 1 else GAP)
     import audioop
     up, _ = audioop.ratecv(pcm, 2, 1, rate, 48000, None)          # (ffmpeg is not usable here)
     p48 = out / "doctor.wav"
@@ -81,7 +89,7 @@ def main():
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     wav = build_audio(out)
-    total = LEAD + GAP * len(LINES) + 30
+    total = LEAD + (GAP + PAUSE * 2) * len(LINES) + 120
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         br = pw.chromium.launch(channel="chrome", headless=True, args=[
@@ -104,7 +112,7 @@ def main():
         while time.time() - t0 < total:
             time.sleep(3)
             st = page.evaluate("document.querySelector('#status') ? document.querySelector('#status').innerText : ''")
-            if re.search(r"Consultation finished|walked out|says goodbye", st or "") and time.time() - t0 > 30:
+            if re.search(r"Consultation finished|walked out|says goodbye|Stopped|Visit remembered", st or "") and time.time() - t0 > LEAD + GAP * len(LINES) - 20:
                 ended = True
                 time.sleep(6)                                   # anything spoken after closing would show up here
                 break
@@ -112,6 +120,8 @@ def main():
         res = page.evaluate("""() => ({says: window.__patientSays || [], audio: (window.__patientAudio || []).map(a => ({say: a.say, n: a.pcm.length})),
             transcript: document.querySelector('#transcript') ? document.querySelector('#transcript').innerText : '',
             head: window.__vipHead || [], status: document.querySelector('#status') ? document.querySelector('#status').innerText : '', timings: window.__vipTimings || [], critical: [...document.querySelectorAll('#debug-critical li')].map(l => l.innerText),
+            doctor_bubbles: [...document.querySelectorAll('#transcript .msg.doctor')].map(d => d.lastChild.textContent),
+            patient_bubbles: [...document.querySelectorAll('#transcript .msg.patient')].map(d => d.lastChild.textContent),
             bubbles: [...document.querySelectorAll('#transcript .msg, #transcript > div')].map(d => d.innerText)})""")
         pcm = page.evaluate("(window.__patientAudio || []).flatMap(a => a.pcm)")
         page.screenshot(path=str(out / "final.png"))
@@ -126,13 +136,23 @@ def main():
     (out / "console.log").write_text("\n".join(logs))
     says = [s["say"] for s in res["says"]]
     patient_bubbles = [b for b in res["bubbles"] if b.strip()]
+    import difflib
+    from vip import prompts
+    samples = [x.split("=>", 1)[1].strip() if "=>" in x else x for x in prompts.persona("patients", a.patient).get("sample_lines", [])]
+    opening = "Honestly, it's probably nothing. My wife made me come."
+    ratio = lambda x, y: difflib.SequenceMatcher(None, re.findall(r"[a-z']+", x.lower()), re.findall(r"[a-z']+", y.lower())).ratio()
+    copied = [s_ for s_ in says for smp in samples if len(smp.split()) > 3 and ratio(s_, smp) > 0.8 and not s_.startswith(opening[:20])]
+    dbub, pbub = res["doctor_bubbles"], [b for b in res["patient_bubbles"]]
+    print("DOCTOR BUBBLES (%d expected %d):" % (len(dbub), len(LINES))); [print("  D:", x) for x in dbub]
     checks = {
+        "one_merged_doctor_bubble_per_question": len(dbub) == len(LINES),
+        "one_patient_reply_per_question": len(says) == len(dbub),
+        "no_copied_sample_lines": not copied,
         "has_replies": len(says) >= 4,
         "no_critical_events": not [c for c in res["critical"] if c.strip() and c.strip() != "none"],
         "no_assistant_or_meta_phrases": not any(META.search(s) for s in says),
         "every_say_in_page_transcript": all(any(s in b for b in patient_bubbles) or s in res["transcript"] for s in says),
-        "one_reply_per_doctor_turn": len(says) <= len(LINES),
-        "session_ended_by_him": ended,
+                "session_ended_by_him": ended,
         "no_extra_audio_after_closing": len(res["audio"]) == len(says),
     }
     tm = res.get("timings") or []

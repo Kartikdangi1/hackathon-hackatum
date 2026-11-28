@@ -104,3 +104,59 @@ def test_streaming_endpoint_sends_the_checked_say_last():
         {"role": "doctor", "text": "Hello"}, {"role": "patient", "text": "Hi."}, {"role": "doctor", "text": "Do you smoke?"}]})
     evs = [__import__("json").loads(l[6:]) for l in r.text.split("\n\n") if l.startswith("data:")]
     assert evs[0]["type"] == "thinking" and evs[-1]["type"] == "final" and evs[-1]["avatar"]
+
+
+# ---------------------------------------------------------------- relevance, verbosity, sample copies
+def test_a_copied_sample_line_fails_but_the_gates_own_wording_and_short_lines_do_not():
+    p = prompts.persona("patients", "downplayer")
+    samples = p["sample_lines"]
+    assert any("copied a sample line" in x for x in chk_s("Say that in English. I drive a bus.", samples))
+    assert any("copied a sample line" in x for x in chk_s("Say that in English, I drive a bus.", samples))
+    assert not chk_s("Now and then.", samples)                                             # short: exempt
+    assert not chk_s("Uh, what does that word mean? I'm just a bus driver.", samples)       # his own words
+    allowed = [{"id": "x", "variant": "minimised", "text": "Breakfast? Toast. Standing up, usually."}]
+    assert not hardcheck.sample_copy_problems("Breakfast? Toast. Standing up, usually.", samples, allowed)   # the gate allowed it
+    assert not hardcheck.sample_copy_problems("Honestly, it's probably nothing. My wife made me come.",
+                                              prompts.persona("patients", "demo_og")["sample_lines"], [],
+                                              "Honestly, it's probably nothing. My wife made me come.", first_reply=True)
+
+
+def chk_s(say, samples):
+    return hardcheck.sample_copy_problems(say, samples, [])
+
+
+def test_sample_lines_are_labelled_with_their_situation():
+    for pid in ("downplayer", "anxious", "proud_widow", "demo_og"):
+        p = prompts.persona("patients", pid)
+        assert all("=>" in s for s in p["sample_lines"]), pid
+    blk = prompts.patient_instructions(CASE, prompts.persona("patients", "downplayer"))
+    assert "TONE ONLY" in blk and "(when a word he does not understand is used)" in blk
+
+
+def test_he_is_asked_about_one_thing_and_answers_in_his_own_measure():
+    thomas = prompts.persona("patients", "downplayer")
+    walter = prompts.persona("patients", "anxious")
+    g = engine.turn(CASE, "downplayer", None, "What issues do you have?")
+    blk = mind.turn_block(CASE, thomas, g, [])
+    assert "BEING ASKED ABOUT RIGHT NOW" in blk and "OTHER THINGS YOU KNOW" in blk and "ONE thing asked" in blk
+    assert "talk readily" in mind.turn_block(CASE, walter, g, [])
+    sys = engine.instructions(CASE, thomas)
+    assert "THINGS YOU KNOW ABOUT YOURSELF" in sys and "YOUR FACTS" not in sys
+
+
+def test_a_gentle_tone_line_inside_a_longer_answer_is_not_a_copy():
+    samples = prompts.persona("patients", "downplayer")["sample_lines"]
+    assert not hardcheck.sample_copy_problems("Hm. Well... fair enough. I'll do what you said then.", samples, [])
+
+
+@pytest.mark.parametrize("q", ["What issues do you have?", "What's the problem?", "Tell me.", "What's going on?"])
+def test_open_questions_fall_back_to_the_presenting_complaint_only(q):
+    thomas = prompts.persona("patients", "downplayer")
+    g = engine.turn(CASE, "downplayer", None, q)
+    assert [a["id"] for a in g["allowed"]] == [next(f["id"] for f in CASE["facts"] if f["id"].startswith("cc"))]
+    blk = mind.turn_block(CASE, thomas, g, [])
+    assert "band" in blk and "ONE thing asked" in blk and "cigarettes" not in blk
+
+
+def test_a_chatty_greeting_is_not_a_question_about_the_complaint():
+    assert engine.turn(CASE, "downplayer", None, "How are you?")["allowed"] == []
