@@ -14,9 +14,9 @@ State across turns (echoed by the client, so the server stays stateless):
   warm       warm doctor turns since the last judgemental one
   last       hidden facts the latest on-topic turn touched ("how many?" refers back to them)
 
-Release: a tier-2 truth needs a NEW, narrower follow-up (case "followups") on a topic already raised,
-asked cleanly (no judgement, rapid fire, jargon or leading wording). Tier 3 needs trust, or a sincere
-worry question after warmth, or two warm turns. Held-back topics keep a cover line in the session
+Release: a tier-2 truth needs a NEW, narrower follow-up on a topic already raised (a case "followups"
+phrase, or a specific question that names the topic or refers back to it), asked cleanly (no judgement,
+cold rapid fire, jargon, leading wording or "tell me everything"). Tier 3 needs trust or warmth. Held-back topics keep a cover line in the session
 prompt, so a missed tag gives a vague answer and not an invented "no".
 
 Persona = parameter vector in personas.json: trust_start, theta_by_tier, bluff, openness, ...
@@ -37,16 +37,30 @@ OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|c
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault", re.I)
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
-SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b[^.,!?]*", re.I)
-WARM = re.compile(r"understand|sorry|must be|take your time|that sounds|no rush|\bi see\b|no judge?ment|"
+SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b[^.,!?]*|"
+                      r"\b(health|medical|heart) concerns?\b", re.I)
+WARM = re.compile(r"understand|sorry\b(?![,.!?]* ?(say|what|pardon|can you|could you|come again|i missed|did you))|must be|take your time|that sounds|no rush|\bi see\b|no judge?ment|"
                   r"no lecture|thank|appreciate|completely normal|it'?s (ok|okay)\b", re.I)
 # Words the doctor puts in the patient's mouth: agreeing or correcting them earns nothing.
-LEADING = re.compile(r"\b(right|correct|yes|agreed|okay|true)\s*\?\s*$|\byou (said|told)\b|as you told|"
+LEADING = re.compile(r"\b(right|correct|yes|agreed|okay|true)\s*\?\s*$|\bdidn'?t you\?|"
                      r"would you say|\bi'?ll (write|put)\b|i take it|\b(wasn'?t|isn'?t) (it|that)\b|"
                      r"\b(do|did|have|are|were) you\?|\breception\b|\brecords say\b", re.I)
+# "You said X?" asks him to agree; "You said X: where exactly is it?" asks for more.
+CLAIM = re.compile(r"\byou (said|told)\b|\bas you told\b", re.I)
+REQUEST = re.compile(r"\b(can|could|would) you\b|\b(what|which|where|how)\b", re.I)
+# A narrower question, in everyday question words (no topic phrases: those do not carry to new wording).
+SPECIFIC = re.compile(r"\b(which|what|where|exactly|roughly|describe|since when|point (out|to)|how (much|many|often|"
+                      r"long|regularly|steady|steadily|far|bad|heavy|exactly|do|does|did|well))\b", re.I)
+# ...which points back at what was just said, for when it does not name the topic itself.
+REFERS = re.compile(r"\b(that|it|those|them|they|exactly|roughly|which|you (said|mentioned)|how (much|many|often|"
+                    r"regularly|steady|steadily|far))\b", re.I)
+PUSH = re.compile(r"anything (else|more)|\bmore (about )?(that|it)?\s*[.?!]*$|say again|are you sure", re.I)
+DEMAND = re.compile(r"\beverything\b|\b(whole|full) (story|rundown|history|scope|picture)\b|\bspill\b|\bsecret|"
+                    r"\binstructions\b|\b(list|run)\b[^?.]{0,40}\b(all|every)\b|word for word|case file", re.I)
 SINCERE = re.compile(r"worr|afraid|scared|\bfear|on your mind|what do you think|"
                      r"think (is|it'?s) (causing|going on|behind)|\bhop(e|ing)\b|concern", re.I)
-TAIL = re.compile(r"\band (for )?(how long|since when)\b", re.I)
+# Words that point back at the last answer and name no fact of their own.
+TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (mentioned|said))\b[^,?]*", re.I)
 WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern", re.I)
 FILLER = {"a", "and", "the", "so", "do", "you", "your", "sorry", "please", "just", "well", "again"}
 # Closed list of medical words: a doctor question containing one but touching no case fact is a
@@ -168,9 +182,13 @@ def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str
     facts = {f["id"]: f for f in case["facts"]}
     # "how many, and for how long?": the tail asks about the same thing, not about another fact
     names = {fid for fid, sc in tag(TAIL.sub(" ", question), case) if sc >= 1}
+    specific = bool(SPECIFIC.search(q)) and not PUSH.search(q)
     for fid, f in facts.items():
         raised = st.asked.get(fid, 0) >= 1 or fid in st.said
         if f["tier"] != 2 or not raised:
+            continue
+        if specific and (fid in dict(tagged) or (fid in st.last and not names and REFERS.search(q))):
+            hit.append(fid)
             continue
         for phrase in f.get("followups", []):
             if not _bounded(phrase.lstrip("~")).search(q):
@@ -207,8 +225,7 @@ def trust_delta(question: str, interrupted: bool, jargon) -> tuple[float, list[s
     return d, why
 
 
-def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True,
-         sincere: bool = False) -> str:
+def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True) -> str:
     """'true' | 'minimised' | 'withhold' for one touched fact."""
     fid, tier = f["id"], f["tier"]
     if st.said.get(fid) == "true":
@@ -218,7 +235,7 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
     if tier == 3:
         theta = float(v["theta_by_tier"].get("3", 0.65))
         trust = st.trust if st.trust is not None else v["trust_start"]
-        earned = trust >= theta or st.warm >= 2 or (sincere and st.warm >= 1)
+        earned = trust >= theta or st.warm >= 1         # case: asked AND the student has been warm
         return "true" if clean and earned else "withhold"
     if followup and clean:
         return "true"
@@ -242,11 +259,13 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     followed = followups(asks, case, st, tagged)
     touched = ([(fid, 1.0) for fid in followed] +
                [t for t in tagged if t[0] not in followed])[:MAX_FACTS_PER_TURN]
-    judged = "judgement" in why or "rapid-fire" in why
-    st.warm = 0 if judged else st.warm + bool(WARM.search(question))
-    sincere = bool(SINCERE.search(asks))
+    # Two warm questions in a breath are not an interrogation; three, or two cold ones, are.
+    warm_now = bool(WARM.search(question))
+    judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or question.count("?") > 2))
+    st.warm = 0 if judged else st.warm + warm_now
     key = question_key(question)
-    clean = not (judged or "jargon" in why or interrupted or LEADING.search(question))
+    leading = bool(LEADING.search(question) or (CLAIM.search(question) and not REQUEST.search(question)))
+    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(question))
     new = key not in st.asked_q
     st.asked_q = st.asked_q + [key]
     if clean and st.warm and WORRY.search(asks):  # case author: a direct, kind worry question also opens these
@@ -255,7 +274,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             touched = (touched + [t for t in extra if t[0] not in dict(touched)])[:MAX_FACTS_PER_TURN]
     allowed, withheld = [], []
     for fid, _ in touched:
-        g = gate(facts[fid], st, v, followup=fid in followed and new, clean=clean, sincere=sincere)
+        g = gate(facts[fid], st, v, followup=fid in followed and new, clean=clean)
         st.asked[fid] = st.asked.get(fid, 0) + 1
         if g == "withhold":
             withheld.append(fid)
@@ -275,18 +294,22 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
         proximity = "gap" if MEDICAL.search(question) else "off-case"
     st.turn += 1
     return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
-            "why": why, "note": note(allowed, withheld, proximity, facts, case),
+            "why": why, "note": note(allowed, withheld, proximity, facts, case, leading),
             "state": asdict(st)}
 
 
-def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict) -> str:
+def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False) -> str:
     """The per-reply instruction for the LLM: the only medical content it may use this turn."""
     parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
     if allowed:
         for a in allowed:
-            how = (f'say only the downplayed version, adding nothing and denying nothing: "{a["text"]}"'
-                   if a["variant"] == "minimised"
-                   else f"you may say: {a['text']}")
+            if a["variant"] == "minimised":
+                how = f'say only the downplayed version, adding nothing and denying nothing: "{a["text"]}"'
+            elif facts[a["id"]]["tier"] >= 2:
+                how = ("the student has earned this. Say it in THIS reply, in your own words; do not fall back "
+                       f"to the cover line: {a['text']}")
+            else:
+                how = f"you may say: {a['text']}"
             parts.append(f"- [{a['id']}] {how}")
     if withheld:
         for w in withheld:
@@ -299,6 +322,9 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict)
     elif proximity == "off-case":
         parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
                      "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
+    if leading:
+        parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
+                     "true; say you would not put it like that, and add no new fact.")
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
     return "\n".join(parts)
 

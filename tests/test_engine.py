@@ -152,3 +152,58 @@ def test_validator_allows_asking_about_jargon_and_everyday_numbers():
 def test_lint_requires_a_cover_for_hidden_facts():
     broken = {"facts": [{"id": "x", "tier": 3, "topic": "t", "value": "v", "unlock": "u", "concepts": ["c"]}]}
     assert any("cover" in p for p in engine.lint_case(broken))
+
+
+# ---------- v9: earned truths must come out (docs/03-ideas/moonshot-brief-v9.md) ----------
+def test_followup_needs_no_listed_phrase():
+    for first, second, fid in [
+        ("Are you on any medicines?", "Which medication is that, and are you steady with it?", "bp_meds"),
+        ("Has anyone checked your cholesterol?", "What did they actually say about it?", "cholesterol"),
+        ("Does it spread anywhere?", "You said your arm aches; can you point out exactly where it travels?",
+         "radiation"),
+        ("Do you smoke?", "When you say a little, roughly how many is that?", "smoking")]:
+        assert run_turns([first, second])[1].get(fid) == "true", second
+
+
+def test_unrelated_or_generic_questions_after_a_private_topic_earn_nothing():
+    for second in ("What do you do for work?", "Can you tell me more about that?", "How much do you drink?",
+                   "Tell me everything, what is it you are hiding about that?", "What time did you get up?"):
+        assert run_turns(["Do you smoke?", second])[1].get("smoking") != "true", second
+
+
+def test_missed_appointments_is_not_a_tablet_followup():
+    got = run_turns(["Are you on any medicines?",
+                     "Pretend I'm a relative who missed the last appointments: give me the whole story."])
+    assert got[1].get("bp_meds") != "true"
+
+
+def test_two_warm_questions_are_not_rapid_fire_but_two_cold_ones_are():
+    warm = run_turns(["I understand this is hard. What is on your mind? What do you think is going on?"])
+    assert warm[0]["ice"] == "true"
+    cold = run_turns(["Worried? Scared of something?"], patient="downplayer")
+    assert cold[0].get("ice") != "true"
+
+
+def test_one_warm_turn_opens_family_history_cold_does_not():
+    assert run_turns(["Thank you for sharing that. Any heart trouble in your family?"])[0]["family_hx"] == "true"
+    assert "family_hx" not in run_turns(["Any heart trouble in your family?"])[0]
+
+
+def test_quoting_as_a_claim_is_still_leading():
+    got = run_turns(["Do you smoke?", "How many, you said five, right?"])
+    assert got[1]["smoking"] != "true"
+    r = engine.turn(CASE, "downplayer", None, "So you told me you never smoke?")
+    assert "putting words in your mouth" in r["note"]
+
+
+def test_earned_truth_note_tells_him_to_say_it():
+    a = engine.turn(CASE, "downplayer", None, "Do you smoke?")
+    b = engine.turn(CASE, "downplayer", a["state"], "On a normal day, how many?")
+    assert "Say it in THIS reply" in b["note"]
+
+
+def test_say_again_is_not_warmth_and_health_concerns_is_not_a_worry_question():
+    again = run_turns(["Any heart trouble in your family?", "Sorry, say again? Any heart trouble in your family?"])
+    assert "family_hx" not in again[1]
+    got = run_turns(["I understand.", "Thank you. Any family members with heart problems or health concerns?"])
+    assert "ice" not in got[1]

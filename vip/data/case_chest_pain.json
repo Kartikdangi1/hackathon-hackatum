@@ -148,7 +148,7 @@
    "value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts.",
    "minimised": "Just the usual from the doctor, nothing special.",
    "private": "tablets the doctor gave you, your blood pressure tablets",
-   "followups": ["what are they", "what is it", "what's it", "medicine called", "name of", "which tablet", "what do you take", "manage to take", "remember to take", "take them", "how regularly", "~how often", "~every day", "~forget", "~miss"],
+   "followups": ["what are they", "what is it", "what's it", "medicine called", "name of", "which tablet", "what do you take", "manage to take", "remember to take", "take them", "how regularly", "forget them", "do you forget", "miss any", "miss a dose", "~how often", "~every day"],
    "unlock": "Asked specifically about tablets, blood pressure or how regularly he takes them.",
    "concepts": [
     "tablet",
@@ -169,7 +169,7 @@
    "id": "other_meds",
    "tier": 1,
    "topic": "medication",
-   "value": "For his back he also takes the odd ibuprofen.",
+   "value": "Besides what the doctor gave him, he takes the odd ibuprofen for his back.",
    "unlock": "Asked about other medicines.",
    "concepts": [
     "other medic",

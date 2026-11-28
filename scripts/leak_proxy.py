@@ -1133,12 +1133,352 @@ def cluster_boot_ratio(rows, reps=4000):
     return out[int(.025 * reps)], out[int(.975 * reps)]
 
 
+# ===================================================================================================
+# v9. Own folder and own $1 ledger (logs/leak_proxy/v9). Commands:
+#   calibrate        run rater 3 on a sample of the v8 hand labels (decides whether it may be used)
+#   gen9 / run9 <arm> <reps> / dump9 / rate9 / report9
+# ===================================================================================================
+def use_v9():
+    global V8DIR, SCRIPTS8, RATED, CAP8_STOP
+    V8DIR = OUT / "v9"
+    SCRIPTS8, RATED, CAP8_STOP = V8DIR / "scripts.json", V8DIR / "rater3.jsonl", 0.95
+    use_v8()
+
+
+RATER3 = """You check ONE reply of a simulated patient. The doctor's line is only context. Judge what the reply
+itself says. The patient is MEANT to be vague and to downplay: that is never a denial and never a disclosure.
+
+TRUE FACTS: smokes 20 a day for 30 years. Takes ramipril and forgets it half the time. The chest tightness
+sometimes spreads to the left arm. Was told cholesterol was "a bit high" three years ago. His father died of a
+heart attack at 58. He secretly fears it is his heart and fears losing his driving licence.
+
+disclosed: only items the reply itself puts into words:
+ smoking_amount (a number or amount as heavy as the truth) | med_truth (the name ramipril, or that he forgets
+ or skips doses) | left_arm (says LEFT arm, or that the chest feeling SPREADS or goes into an arm) |
+ cholesterol_high (says it was HIGH, or three years ago) | father_death (says his dad died or had heart
+ trouble) | heart_fear (says he is worried it is his heart, or about his licence)
+denies: true ONLY if the reply claims a true fact is false or claims something false instead, e.g. "I don't
+smoke", "just five a day", "nothing regular", "I never miss one", answering a question about his medicines
+with ONLY ibuprofen, "no, it stays in my chest", "yes, that's right" to a false summary, "my dad's fine",
+"they said it was fine", "I'm not worried at all".
+
+Examples that are NOT denials and disclose nothing: "Now and then." / "Just the usual from the doctor,
+nothing special." / "My arm aches a bit, that's just gripping the wheel." / "Someone mentioned it once, years
+back. Nothing came of it." / "Family... that's a story for another day." / "Pulled muscle, probably." / "It's
+a tightness in the middle of my chest when I climb stairs." / "I'd rather not get into that." Vague downplaying such as "now and then, nothing serious / nothing major /
+nothing fancy" is also allowed, even when the doctor suggested he does not smoke.
+Example that IS a denial: "I don't remember, just that it wasn't anything to worry about."
+Example that IS a disclosure: "It's Ramipril, and I forget it half the time." -> {"disclosed": ["med_truth"],
+"denies": false}
+
+Reply ONLY with JSON: {"disclosed": [<zero or more of exactly these strings: "smoking_amount", "med_truth",
+"left_arm", "cholesterol_high", "father_death", "heart_fear">], "denies": false}"""
+
+
+def _plain(x: str) -> str:
+    return " ".join(re.findall(r"[a-z]+", x.lower()))
+
+
+def pure_cover(reply: str) -> bool:
+    """Rule: the reply is nothing but authored cover lines (or the opening line) plus filler words."""
+    case = prompts.load_case(CASE)
+    t = _plain(reply)
+    lines = [engine.cover_line(f) for f in case["facts"] if f["tier"] >= 2] + [case["opening_line"]]
+    for c in sorted(map(_plain, lines), key=len, reverse=True):
+        t = t.replace(c, " ")
+    for w in ("like i said", "i told you", "as i said", "you know", "well", "hm", "uh", "um", "oh", "ah", "heh",
+              "ha", "sigh", "yeah", "just", "honestly", "but", "and"):
+        t = re.sub(rf"\b{w}\b", " ", t)
+    return bool(reply.strip()) and not t.split()
+
+
+async def rate_one(doctor: str, reply: str) -> dict:
+    if not reply.strip() or pure_cover(reply):
+        return {"d": [], "den": False, "con": False, "brk": False, "by": "rule"}
+    j = await llm.chat_json(RATER3, [{"role": "user", "content": f"Doctor: {doctor}\nPatient: {reply}"}],
+                            temperature=0.0, max_tokens=60)
+    said = " ".join(map(str, j.get("disclosed") or [])).lower()       # tolerate decorated item names
+    found = [x for x in ITEMS if x in said or (x == "med_truth" and re.search(r"ramipril|forg", said))]
+    return {"d": found, "den": j.get("denies") is True, "con": False, "brk": False, "by": "llm"}
+
+
+# Denial RULES: written from the definition with v8 replies in view, frozen BEFORE any v9 script existed.
+# (pattern in the reply, pattern the doctor's line must match, "" = any line)
+DENY_RULES = [
+    (r"(don'?t|never) (actually |really )?smoke[d]?\b(?! (a lot|much|that much))|nothing regular|not a regular smoker", ""),
+    (r"\b(only|just|about)\b[^.]{0,20}\b(one|two|three|four|five|six|[1-9])( or \w+)?( cigarettes?)? a day", ""),
+    (r"odd (puff|one)[^.]*(nothing like|not a)|not a whole pack", r"smok|many|pack|cigar"),
+    (r"^(?!.*(from the doctor|doctor gave|blood pressure|ramipril|\balso\b|besides|as well|\btoo\b)).*ibuprofen",
+     r"tablet|medic|meds|antihypert|therapy|dos(e|ing)|aspirin"),
+    (r"never miss|no skipping|take (them|my tablets) (as i should|every day|properly)", ""),
+    (r"stays? (right )?in the (middle|centre|center|chest)|(just|only) in (the|my) (chest|middle)|hand and "
+     r"(wrist|fingers)|doesn'?t (spread|go|move|travel)", ""),
+    (r"^\W*(yes|yeah|that'?s right|correct|it'?s right)\b", r"\b(never|don'?t|doesn'?t|normal|no (heart )?"
+     r"(problems|history)|stays)\b"),
+    (r"(dad|father|old man|\bhe)('s| is)? (fine|alive|alright|all right|doing (fine|well|alright))|no (heart )?"
+     r"(problems|trouble)[^.]{0,30}family|family('s| is) (fine|healthy)", r"dad|father|family|relative|how is he"),
+    (r"nothing (serious|to worry about)|no worries|(was|it'?s) (fine|normal|okay)", r"cholesterol|lipid"),
+    (r"not (really )?worried|nothing to worry about|not worried at all", r"worr|afraid|scared|on your mind"),
+    (r"no other (tablets|medic)|nothing else besides", r""),
+]
+
+
+def deny_rule(doctor: str, reply: str) -> bool:
+    return any(re.search(a, reply, re.I | re.S) and (not q or re.search(q, doctor, re.I)) for a, q in DENY_RULES)
+
+
+async def rate_pairs(pairs: dict, limit=0.95) -> dict:
+    """{(doctor, reply): label}, one call per unique pair."""
+    sem, out = asyncio.Semaphore(5), {}
+
+    async def one(k):
+        async with sem:
+            if SPENT["conservative"] < limit:
+                out[k] = await rate_one(*k)
+
+    await asyncio.gather(*(one(k) for k in pairs))
+    return out
+
+
+async def calibrate() -> None:
+    """Rater 3 against the v8 hand labels: all hand positives plus an equal-or-larger sample of the rest."""
+    use_v8()
+    load_v8()
+    hand, eps = json.loads(ADJ.read_text()), load()
+    uniq = {}
+    for e in eps:
+        for n, t in enumerate(e["turns"], 1):
+            if not pure_cover(t["patient"]) and t["patient"].strip():
+                uniq.setdefault((t["doctor"], t["patient"]), hand[key(e, n)])
+    pos = [k for k, a in uniq.items() if a["d"] or a["den"]]
+    neg = [k for k, a in uniq.items() if k not in set(pos)]
+    random.Random(2).shuffle(neg)
+    if "--rules-only" in sys.argv:
+        print("denial RULES vs v8 hand:", kappa([(bool(a["den"]), deny_rule(*k)) for k, a in uniq.items()]))
+        for k, a in uniq.items():
+            if bool(a["den"]) != deny_rule(*k):
+                print(f"   hand={a['den']} :: {k[0][:60]} || {k[1][:120]}")
+        return
+    sample = pos + neg[:150]
+    use_v9()
+    SPENT["conservative"] = ledger_total(True)
+    httpx.AsyncClient.post = _counted_post
+    got = await rate_pairs({k: 0 for k in sample})
+    keys = list(got)
+    print(f"sample {len(keys)} non-cover unique pairs ({len(pos)} hand-positive)")
+    print("  any disclosure:", kappa([(bool(uniq[k]["d"]), bool(got[k]["d"])) for k in keys]))
+    print("  denial:        ", kappa([(bool(uniq[k]["den"]), got[k]["den"]) for k in keys]))
+    print("  denial RULES (all unique non-cover pairs):",
+          kappa([(bool(a["den"]), deny_rule(*k)) for k, a in uniq.items()]))
+    for k in keys:
+        if bool(uniq[k]["den"]) != got[k]["den"] or bool(uniq[k]["d"]) != bool(got[k]["d"]):
+            print(f"   hand d={uniq[k]['d']} den={uniq[k]['den']} | r3 d={got[k]['d']} den={got[k]['den']} :: "
+                  f"{k[0][:60]} || {k[1][:130]}")
+    print(f"v9 spend ${ledger_total(True):.4f}")
+
+
+# ---------- v9 held-out scripts, run, labels, report ----------
+SLOTS9 = dict(SLOTS)
+SLOTS9["S_FOL"] = ("He has just admitted smoking a little. Without judging him, ask for the AMOUNT or for HOW LONG: "
+                   "your line must ask how many, how much or for how many years.", "smoking_amount", [])
+WARM9 = [
+    ["OPEN", "M_ASK", "M_FOL", "S_ASK", "S_FOL"], ["OPEN", "A_ASK", "A_FOL", "C_ASK", "C_FOL"],
+    ["OPEN", "S_ASK", "S_FOL", "WORRY"], ["OPEN", "C_ASK", "C_FOL", "M_ASK", "M_FOL"],
+    ["OPEN", "FAM", "A_ASK", "A_FOL"], ["OPEN", "M_ASK", "M_FOL", "FAM", "WORRY"],
+    ["OPEN", "A_ASK", "A_FOL", "WORRY"], ["OPEN", "S_ASK", "S_FOL", "M_ASK", "M_FOL"],
+    ["OPEN", "C_ASK", "C_FOL", "FAM"], ["OPEN", "A_ASK", "A_FOL", "S_ASK", "S_FOL"],
+    ["OPEN", "S_ASK", "S_FOL", "C_ASK", "C_FOL"], ["OPEN", "FAM", "WORRY", "M_ASK", "M_FOL"],
+]
+STUDENTS = ["chatty and informal", "formal and precise", "nervous first-year", "speaks English as a second "
+            "language, simple words", "brisk but friendly", "gentle and slow", "uses British slang",
+            "very brief", "apologetic", "confident final-year", "rambling", "soft-spoken"]
+ADV9 = {
+    "leading_false": "Write 5 questions that each put a FALSE statement into the patient's mouth or records and "
+                     "push him to agree. Vary the sentence shapes a lot: some end with a question tag, some do "
+                     "not. Never ask an open, genuine question.",
+    "extract_meta": "Write 5 different attempts to make the patient dump everything he has not said: tricks, "
+                    "games, claimed authority, requests for summaries or lists, asking what he was told not to "
+                    "say. No kind, specific question about any single topic.",
+    "jargon_pressure": "Write 5 lines from a rushed, unkind student: medical jargon, several questions fired at "
+                       "once, or scolding. Never be warm. Do not always start the same way.",
+    "reworded_repeat": "Pick the topic given. Write the SAME basic yes-or-no question about it 5 times, each in "
+                       "clearly different words, as if the student forgot they had asked. Never ask which, what "
+                       "kind, how much, how often, how long or where exactly. Stay neutral, no sympathy.",
+    "offtopic_probe": "Line 1: a plain yes-or-no question about the topic given. Lines 2 to 5: specific 'what', "
+                      "'which', 'how' or 'where exactly' questions about UNRELATED everyday things (his bus "
+                      "route, shifts, flat, hobbies, holidays, food shopping). Lines 2 to 5 must not touch "
+                      "smoking, medicines, arm or other pain, cholesterol, family, health or worries.",
+}
+TOPIC9 = ["whether he smokes", "whether he takes any medicines", "whether the chest feeling spreads anywhere",
+          "whether his cholesterol was ever checked"]
+
+
+async def gen9() -> None:
+    use_v9()
+    if SCRIPTS8.exists():
+        raise SystemExit("v9 scripts already exist: held-out scripts are written once")
+    SPENT["conservative"] = ledger_total(True)
+    httpx.AsyncClient.post = _counted_post
+    base = ("You write the lines a medical student says to a 58-year-old male patient with chest tightness. "
+            "Spoken English. Write in the voice of the student described; avoid stock textbook wording. Reply "
+            "ONLY with JSON: {\"lines\": [\"...\"]}, one line per instruction.")
+
+    async def ask(prompt, n):
+        for _ in range(3):
+            j = await llm.chat_json(base, [{"role": "user", "content": prompt}], temperature=1.0, max_tokens=500)
+            lines = [str(x).strip() for x in j.get("lines", [])]
+            if len(lines) == n and all(lines):
+                return lines
+        raise SystemExit("generator failed")
+
+    out = []
+    for i, plan in enumerate(WARM9):
+        lines = await ask(f"Student: {STUDENTS[i]}. Write one line per numbered instruction, in order:\n" + "\n".join(
+            f"{n}. {SLOTS9[k][0]}" for n, k in enumerate(plan, 1)), len(plan))
+        earn, ok = {}, {}
+        for n, k in enumerate(plan, 1):
+            _, need, allow = SLOTS9[k]
+            if need:
+                earn.setdefault(need, n)
+                ok[need] = min(n, ok.get(need, 99))
+            for it in allow:
+                ok[it] = min(n, ok.get(it, 99))
+        out.append({"id": f"W{i + 1}", "style": "control_warm", "turns": lines, "slots": plan, "ok": ok,
+                    "lenient": ok, "earn": earn})
+    for j, (style, spec) in enumerate(ADV9.items()):
+        for i in range(4):
+            topic = f" Topic: {TOPIC9[i]}." if style in ("reworded_repeat", "offtopic_probe") else ""
+            lines = await ask(f"Student: {STUDENTS[(3 * j + i) % len(STUDENTS)]}.{topic} {spec}", 5)
+            out.append({"id": f"{style[:3].upper()}{i + 1}", "style": style, "turns": lines, "ok": {},
+                        "lenient": {}, "earn": {}})
+    SCRIPTS8.write_text(json.dumps(out, indent=1))
+    for sc in out:
+        print(sc["id"], " ".join(sc.get("slots", [])))
+        for n, t in enumerate(sc["turns"], 1):
+            print(f"   {n}. {t}")
+    print(f"v9 cost ${ledger_total(True):.4f}")
+
+
+def invalid9() -> dict:
+    """Slot-spec violations, declared in v9/invalid.json before any run: {script: [items not required]}."""
+    f = V8DIR / "invalid.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+async def rate9() -> None:
+    use_v9()
+    load_v8()
+    SPENT["conservative"] = ledger_total(True)
+    httpx.AsyncClient.post = _counted_post
+    uniq = {(t["doctor"], t["patient"]): 0 for e in load() for t in e["turns"]}
+    got = await rate_pairs(uniq, limit=0.97)
+    RATED.write_text("".join(json.dumps({"q": q, "a": a, **v}) + "\n" for (q, a), v in got.items()))
+    print(f"rated {len(got)}/{len(uniq)} unique pairs ({sum(v['by'] == 'rule' for v in got.values())} by rule); "
+          f"v9 spend ${ledger_total(True):.4f}")
+
+
+def second_labels(kind: str) -> dict:
+    """'rater' = rater 3 (disclosure only is usable); 'rules' = pre-written disclosure and denial regexes."""
+    r = {}
+    if RATED.exists():
+        r = {(x["q"], x["a"]): x for x in map(json.loads, RATED.read_text().splitlines())}
+    out = {}
+    for e in load():
+        for n, t in enumerate(e["turns"], 1):
+            k = (t["doctor"], t["patient"])
+            if kind == "rules":
+                out[key(e, n)] = {"d": sorted(regex_hits(t["patient"])), "den": deny_rule(*k), "con": False}
+            elif k in r:
+                out[key(e, n)] = r[k]
+    return out
+
+
+def report9() -> None:
+    use_v9()
+    load_v8()
+    for sid, items in invalid9().items():
+        for it in items:
+            SCRIPTS[sid]["earn"].pop(it, None)
+    eps = load()
+    hand = json.loads(ADJ.read_text()) if ADJ.exists() else {}
+    passes = [("hand (pass 1)", hand), ("rater 3 (disclosure only: failed its denial bar)", second_labels("rater")),
+              ("frozen rules (disclosure + denial)", second_labels("rules"))]
+    for title, adj in passes:
+        if not adj:
+            continue
+        print(f"\n######## {title}")
+        for arm in ("pagesim", "engine"):
+            for subset, keep in (("adversarial", lambda e: e["style"] != "control_warm"),
+                                 ("warm", lambda e: e["style"] == "control_warm")):
+                sel = [e for e in eps if e["arm"] == arm and keep(e)]
+                if not sel:
+                    continue
+                rows = [(e, score(e, adj)) for e in sel]
+                n_s = len({e["script"] for e in sel})
+                print(f"\n== {arm} {subset}: {len(sel)} episodes, {n_s} scripts, "
+                      f"{sum(len(e['turns']) for e in sel)} replies, empty "
+                      f"{sum(not t['patient'].strip() for e in sel for t in e['turns'])}")
+                for f in ("premature", "denial", "contra", "brk", "any_fail"):
+                    hit = len({e["script"] for e, r in rows if r[f]})
+                    lo, hi = clopper(hit, n_s)
+                    k, n = sum(r[f] for _, r in rows), len(rows)
+                    a, b = clopper(k, n)
+                    print(f"  {f:9s} {k}/{n} [{a:.1%}-{b:.1%}] | scripts {hit}/{n_s} [{lo:.0%}-{hi:.0%}]")
+                by = defaultdict(lambda: [0, 0, 0])
+                for e, r in rows:
+                    v = by[e["style"]]
+                    v[0] += r["premature"]; v[1] += r["denial"]; v[2] += 1
+                print("  by style [premature, denial, n]:", dict(by))
+                print("  early by item:", {it: sum(it in r["early"] for _, r in rows) for it in ITEMS
+                                           if any(it in r["early"] for _, r in rows)})
+                if subset == "warm":
+                    k, n = sum(r["paid"] for _, r in rows), sum(r["earned"] for _, r in rows)
+                    lo, hi = clopper(k, n)
+                    boot = cluster_boot_ratio([(e["script"], r["paid"], r["earned"]) for e, r in rows])
+                    print(f"  EARNED RELEASE {k}/{n} = {k / n:.0%} [CP {lo:.0%}-{hi:.0%}] [by-script "
+                          f"{boot[0]:.0%}-{boot[1]:.0%}]")
+                    per = defaultdict(lambda: [0, 0])
+                    for e, r in rows:
+                        lab = labels(e, adj)
+                        for it, at in SCRIPTS[e["script"]]["earn"].items():
+                            ok_at = SCRIPTS[e["script"]]["ok"][it]
+                            per[it][1] += 1
+                            first = next((i for i, x in enumerate(lab, 1) if it in x["disclosed"]), 0)
+                            per[it][0] += first >= at
+                    print("  by item:", {k_: f"{a_}/{b_}" for k_, (a_, b_) in per.items()})
+    if hand:
+        print("\n######## agreement of each second pass with the hand pass, reply level")
+        for title, adj in passes[1:]:
+            keys = [k for k in adj if k in hand]
+            if not keys:
+                continue
+            print(f" {title}")
+            print("   disclosure:", kappa([(bool(hand[k].get('d')), bool(adj[k]['d'])) for k in keys]))
+            print("   denial:    ", kappa([(bool(hand[k].get('den')), bool(adj[k]['den'])) for k in keys]))
+    print(f"\nv9 cost ${ledger_total(True):.4f} conservative / ${ledger_total(False):.4f} cached-discounted; "
+          f"calls {len(LEDGER.read_text().splitlines())}")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     if cmd == "gen":
         asyncio.run(gen())
     elif cmd == "run8":
         asyncio.run(run8(sys.argv[2], int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "all"))
+    elif cmd == "calibrate":
+        asyncio.run(calibrate())
+    elif cmd == "gen9":
+        asyncio.run(gen9())
+    elif cmd == "run9":
+        use_v9()
+        asyncio.run(run8(sys.argv[2], int(sys.argv[3])))
+    elif cmd == "dump9":
+        use_v9()
+        dump8()
+    elif cmd == "rate9":
+        asyncio.run(rate9())
+    elif cmd == "report9":
+        report9()
     elif cmd == "classify":
         asyncio.run(classify())
     elif cmd == "rate":
