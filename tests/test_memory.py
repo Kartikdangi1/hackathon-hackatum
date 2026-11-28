@@ -41,21 +41,25 @@ def test_downplayer_minimises_then_tells_the_truth():
 
 def test_deepest_facts_need_rapport_and_a_follow_up():
     m = mem("downplayer")
+    m.ask("What's the issue?")
     q = "Any family history of heart problems?"
     assert m.ask(q)["withheld"] == ["family_hx"]                      # first touch: never
     assert m.ask(q)["withheld"] == ["family_hx"]                      # follow-up but rapport 0: still no
     m.ask("Take your time, that sounds difficult.")
     assert m.ask(q)["say"][0]["id"] == "family_hx"                    # rapport and a follow-up
     b = mem("anxious")                                                # threshold 0, but still a follow-up
+    b.ask("What's the issue?")
     assert b.ask(q)["withheld"] == ["family_hx"] and b.ask(q)["say"][0]["id"] == "family_hx"
 
 
 def test_ice_concern_needs_a_second_touch():
     b = mem("anxious")
+    b.ask("What's the issue?")
     first = b.ask("What do you think is going on?")["say"][0]["text"].lower()
     assert "afraid" not in first and "heart" not in first and "licence" not in first
     assert "afraid" in b.ask("Is there anything else on your mind?")["say"][0]["text"]
     a = mem("downplayer")
+    a.ask("What's the issue?")
     a.ask("What do you think is going on?")
     assert "worried" not in a.ask("Is there anything else on your mind?")["say"][0]["text"]  # rapport 0
 
@@ -68,7 +72,9 @@ def test_rushed_doctor_lowers_rapport_and_jargon_gets_no_facts():
 
 
 def test_unknown_is_vague_not_a_firm_no():
-    r = mem("anxious").ask("Do you play the piano?")
+    m = mem("anxious")
+    m.ask("What's the issue?")
+    r = m.ask("Do you play the piano?")
     assert r["unknown"] and "never a firm" in r["guidance"].lower()
 
 
@@ -79,7 +85,7 @@ def test_memory_endpoint():
     c = TestClient(app)
     s = c.post("/api/realtime/session", json={"patient": "anxious"}).json()
     out = c.post("/api/patient/memory", json={"session_id": s["session_id"], "question": "Do you smoke?"}).json()
-    assert json.loads(out["output"])["say"][0]["id"] == "smoking"
+    assert "smoking" in [x["id"] for x in json.loads(out["output"])["say"]]
     assert c.post("/api/patient/memory", json={"session_id": "x", "question": "hi"}).status_code == 404
 
 
@@ -136,3 +142,64 @@ def test_unclear_input_gets_no_symptom():
             assert tone == "unclear"
     r = mem("downplayer").ask("왜?")
     assert r["unclear"] and not r["say"]
+
+
+OPENERS = ["What's the issue?", "Tell me what the issue is.", "What is the problem?", "What's wrong?", "What brings you in?",
+           "Why are you here today?", "How can I help you?", "Tell me what's going on.", "Why did your wife make you come?",
+           "Take your time, I'm here for you."]
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+@pytest.mark.parametrize("q", OPENERS)
+def test_any_opener_gets_the_presenting_complaint(pid, q):
+    r = mem(pid).ask(q, tone=memory.heuristic_tone(q))
+    assert r["say"] and r["say"][0]["id"] == "cc_tight", r
+
+
+def test_complaint_is_tier_zero_never_blocked():
+    m = mem("downplayer")
+    m.ask("You idiot.", tone="insult")                      # angry, rapport -2, cold
+    r = m.ask("What's the issue?")
+    assert r["say"][0]["id"] == "cc_tight" and r["say"][0]["variant"] == "downplayed"
+
+
+def test_downplayer_minimises_complaint_anxious_volunteers_more():
+    assert mem("downplayer").ask("What's the issue?")["say"][0]["variant"] == "downplayed"
+    ids = [x["id"] for x in mem("anxious").ask("What's the issue?")["say"]]
+    assert ids == ["cc_tight", "onset"]
+    assert mem("anxious").ask("Do you smoke?")["say"][0]["id"] == "cc_tight"   # even unasked, at the first turn
+
+
+def test_vague_fallback_is_never_repeated_and_then_engages():
+    m = mem("anxious")
+    m.ask("What's the issue?")
+    guides = [m.ask(q)["guidance"] for q in ("Do you play chess?", "Any pets?", "Do you like jazz?")]
+    phrases = [g.split("for example: '")[1].split("'")[0] for g in guides]
+    assert len(set(phrases)) == 3
+    again = m.ask("Do you like jazz?")["guidance"]
+    assert "engage" in again and "asked this again" in again
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+def test_two_profanities_walk_both_personas_out(pid):
+    m = mem(pid)
+    m.ask("What's the issue?")
+    assert m.ask("So just fuck off.", tone=memory.heuristic_tone("So just fuck off."))["mood"] == "angry"
+    r = m.ask("Fucker, answer me.", tone=memory.heuristic_tone("Fucker, answer me."))
+    assert r["left"] and r["exit_line"] == m.spec["exit_line"]
+
+
+def test_new_session_and_patient_switch_start_fresh():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from vip.server import MEMORY, app
+    c = TestClient(app)
+    a = c.post("/api/realtime/session", json={"patient": "downplayer"}).json()["session_id"]
+    ask = lambda sid, q: c.post("/api/patient/memory", json={"session_id": sid, "question": q}).json()
+    ask(a, "You idiot."); out = ask(a, "You useless idiot.")
+    assert out["left"]
+    b = c.post("/api/realtime/session", json={"patient": "anxious"}).json()["session_id"]
+    fresh = MEMORY[b]
+    assert (fresh.mood, fresh.rapport, fresh.left, fresh.disclosed, fresh.turn) == (0, 0, False, set(), 0)
+    assert a not in MEMORY and c.post("/api/patient/memory", json={"session_id": a, "question": "hi"}).status_code == 404
+    assert json.loads(ask(b, "What's the issue?")["output"])["say"][0]["id"] == "cc_tight"

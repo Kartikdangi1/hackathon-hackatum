@@ -1,6 +1,6 @@
 """Run both personas through scenarios side by side, with mood, rapport and automatic checks.
 
-Scenarios: clinic (the original 8 lines), hostile (insults and absurd claims), smalltalk.
+Scenarios: clinic (8 lines), consult15, hostile, profanity, smalltalk. Each persona starts a fresh session per scenario.
 Needs a text-model key; offline it prints only what the memory tool returns.
 Usage: python scripts/persona_text_eval.py [clinic|hostile|smalltalk ...]
 """
@@ -9,6 +9,7 @@ import difflib
 import json
 import re
 import sys
+import time
 import textwrap
 from pathlib import Path
 
@@ -23,6 +24,12 @@ SCENARIOS = {
     "hostile": ["Are you sure you have a wife?", "I don't think you have a wife.",
                 "You're a pathetic excuse for a patient, you idiot.", "Sorry, that was out of line.",
                 "Do you smoke?", "Honestly, you're a useless waste of my time, you idiot."],
+    "consult15": ["What's the issue?", "Take your time, I'm here for you.", "When did it start?", "How long does each episode last?",
+                  "Does it spread anywhere?", "Do you smoke?", "How much alcohol do you drink?", "What medications do you take?",
+                  "Any allergies?", "Any family history of heart problems?", "Do you get short of breath?",
+                  "Why did your wife make you come?", "What do you think is going on?", "Is there anything else on your mind?",
+                  "Have you got any questions for me?"],
+    "profanity": ["Tell me what the issue is.", "So if you are not telling, just fuck off.", "Fucker, answer the question."],
     "smalltalk": ["How long have you been married?", "What do you do for fun?", "Busy day?"],
 }
 BANNED = re.compile(r"\b(i understand|great question|certainly|of course|absolutely|let me check|one moment|"
@@ -88,16 +95,20 @@ async def run(name, lines, live):
         for q in lines:
             if mem.left:
                 rows.append(("(left)", "left", mem.rapport, [], "-")); continue
-            tone = await mem.tone_for(q)
+            t0 = time.perf_counter()
+            tone = mem.tone_for(q)
             tool_out = mem.tool_output(q, tone=tone)
+            tool_ms = (time.perf_counter() - t0) * 1000       # what the memory tool adds to a turn
             tool = json.loads(tool_out)
+            t0 = time.perf_counter()
             text = await speak(spec, init, mem, hist, q, tool_out) if live else "(no text model key)"
+            speak_ms = (time.perf_counter() - t0) * 1000
             hist += [{"role": "user", "content": q}, {"role": "assistant", "content": text}]
             ids = [s["id"] + ":" + s["variant"] for s in tool["say"]] + [f"withheld:{w}" for w in tool["withheld"]]
-            tag = (",".join(ids) or "no facts") + ("  LEFT" if tool.get("left") else "")
+            tag = (",".join(ids) or "no facts") + ("  LEFT" if tool.get("left") else "") + f"  tool {tool_ms:.1f}ms, text-LLM {speak_ms:.0f}ms"
             rows.append((text, tool["mood"], mem.rapport, checks(text, spec, case_text, tool, q, name, [h['content'] for h in hist if h['role'] == 'assistant'][:-1]) if live else [], tag, tone))
         cols[pid] = rows
-    w = 50
+    w = 46
     print(f"\n{'=' * 20} scenario: {name} {'=' * 20}   (left = Downplayer | right = Anxious)")
     for i, q in enumerate(lines):
         print(f"\n{i + 1}. Doctor: {q}")

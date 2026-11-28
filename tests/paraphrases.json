@@ -178,5 +178,53 @@
   "expect": [
    "negatives"
   ]
+ },
+ {
+  "q": "What's the issue?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Tell me what the issue is.",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "What is the problem?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "What's wrong?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Why are you here today?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "How can I help you?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Tell me what's going on.",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Why did your wife make you come?",
+  "expect": [
+   "cc_tight"
+  ]
  }
 ]

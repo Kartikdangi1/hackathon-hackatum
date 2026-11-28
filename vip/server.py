@@ -156,8 +156,9 @@ async def realtime_session(lv: Live) -> dict:
         case, spec, init = memory.load(lv.case, lv.patient)
     except FileNotFoundError as e:
         raise HTTPException(404, f"unknown case or patient: {lv.case}/{lv.patient}") from e
-    mem = memory.PatientMemory(case, spec, init)
+    mem = memory.PatientMemory(case, spec, init)   # every live session starts fully fresh
     sid = uuid4().hex
+    MEMORY.clear()                                  # one live consultation at a time (demo)
     MEMORY[sid] = mem
     secret = await llm.realtime_secret(
         prompts.persona_realtime_instructions(spec, init, "baseline"), spec["voice"]["name"],
@@ -173,7 +174,7 @@ async def patient_memory(a: Ask) -> dict:
     if mem is None:
         raise HTTPException(404, "unknown session")
     before = (memory.band(mem.rapport), mem.mood_name)
-    tone = await mem.tone_for(a.question)
+    tone = mem.tone_for(a.question)    # instant; any LLM tone check runs in the background
     output = mem.tool_output(a.question, tone=tone)
     now = ("left" if mem.left else mem.mood_name)
     res = {"output": output, "band": memory.band(mem.rapport), "mood": now, "rapport": mem.rapport, "tone": tone,

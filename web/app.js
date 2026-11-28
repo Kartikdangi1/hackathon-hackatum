@@ -43,6 +43,16 @@ function markFacts(ids = []) {
 }
 
 function status(s) { $("status").textContent = s; }
+
+// Everything about the previous consultation goes: connection, transcript, log, facts, mood, latency, tokens.
+function resetConsultation() {
+  stopAll();
+  state.history = []; state.latencies = []; state.facts = new Set(); state.tok = { in: 0, cached: 0, out: 0 };
+  $("transcript").textContent = ""; $("lat").textContent = "–"; $("tok").textContent = "–";
+  $("mood").textContent = "calm"; $("rapport").textContent = "0";
+  markFacts([]);
+  status("New consultation. Press Start live voice.");
+}
 function busy(on, mode) {
   state.mode = on ? mode : "idle";
   $("live").disabled = $("auto").disabled = on;
@@ -82,6 +92,7 @@ async function speak(text, kind, persona) {
 // ---------- live voice: browser <-> realtime model over WebRTC ----------
 async function startLive() {
   if (!state.cfg.openai_voice) return startBrowserLive();
+  resetConsultation();   // a new live session never inherits the last one's history, facts or mood
   busy(true, "live");
   status("Requesting session…");
   const { patient } = sel();
@@ -107,7 +118,8 @@ async function startLive() {
     dc.send(JSON.stringify({ type: "response.create" }));
     if (out.facts) markFacts(out.facts);
     if (out.mood) { $("mood").textContent = out.mood; $("rapport").textContent = out.rapport; }
-    if (out.left) {  // the patient says the exit line, then the session ends
+    if (out.left) {  // the patient says the exit line once; the mic is cut so nothing more triggers a reply
+      pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
       status(`Patient left the consultation: ${out.reason}`);
       say("patient", "(leaves the consultation)", out.reason);
       setTimeout(() => { stopAll(); status(`Patient left the consultation. Reason: ${out.reason}`); }, 6000);
@@ -262,6 +274,8 @@ async function init() {
   $("live").onclick = guard(startLive);
   $("auto").onclick = guard(runAuto);
   $("stop").onclick = stopAll;
+  $("restart").onclick = resetConsultation;
+  $("patient").onchange = resetConsultation;   // switching patient starts everything fresh
   $("save").onclick = guard(save);
   $("textform").onsubmit = (e) => sendText(e).catch((err) => status(err.message));
 }
