@@ -43,6 +43,6 @@ def test_inner_life_reaches_the_realtime_prompt(monkeypatch):
         return {"value": "x", "fake": True}
 
     monkeypatch.setattr("vip.llm.realtime_secret", fake_secret)
-    TestClient(app).post("/api/realtime/session", json={"patient": "anxious"})
+    TestClient(app).post("/api/realtime/session", json={"patient": "anxious", "engine": True})
     assert "YOUR INNER LIFE" in captured["i"] and "heart" in captured["i"]
     assert "20 cigarettes" not in captured["i"] and "died of a heart attack" not in captured["i"]  # gate holds

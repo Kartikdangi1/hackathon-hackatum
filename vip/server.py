@@ -89,6 +89,7 @@ class Live(BaseModel):
     noise: str = "near_field"   # mic noise reduction: near_field (headset) | far_field (laptop) | off
     visit: str = "fresh"        # fresh | remembered | good | bad (teacher difficulty, vip/memory.py)
     doctor: str = "student"     # whose memory: the student's name
+    engine: bool = False        # True: gated prompt, hidden facts only via per-turn engine notes
 
 
 def _messages(history: list[dict], me: str) -> list[dict]:
@@ -217,7 +218,8 @@ async def realtime_session(lv: Live) -> dict:
     mem_block, trust_start = memory.block(mem, case)
     # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
     # only when earned (vip/engine.py); then memory, inner life, delivery.
-    instructions = (engine.instructions(case, p) + VOICE_RULES + mem_block
+    base = engine.instructions(case, p) if lv.engine else prompts.patient_instructions(case, p)
+    instructions = (base + VOICE_RULES + mem_block
                     + inner_life.block(lv.case, lv.patient)
                     + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
