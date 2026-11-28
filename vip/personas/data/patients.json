@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "open",
+      "label": "Open and forthcoming",
+      "hexaco": {
+        "honesty_humility": 0.8,
+        "emotionality": 0.5,
+        "extraversion": 0.7,
+        "agreeableness": 0.8,
+        "conscientiousness": 0.7,
+        "openness": 0.6
+      },
+      "style": "open",
+      "max_facts": 3,
+      "voice_style": "Warm and direct",
+      "speech_rate": 1.0,
+      "pause_ms": 220,
+      "expression": "Relaxed and attentive",
+      "gaze": "Steady, comfortable eye contact"
+    },
+    {
+      "id": "anxious",
+      "label": "Worried and easily flustered",
+      "hexaco": {
+        "honesty_humility": 0.7,
+        "emotionality": 0.9,
+        "extraversion": 0.5,
+        "agreeableness": 0.7,
+        "conscientiousness": 0.6,
+        "openness": 0.5
+      },
+      "style": "anxious",
+      "max_facts": 2,
+      "voice_style": "Tense, with occasional quick breaths",
+      "speech_rate": 1.17,
+      "pause_ms": 350,
+      "expression": "Tense brow and frequent swallowing",
+      "gaze": "Looks up for reassurance, then away"
+    },
+    {
+      "id": "talkative",
+      "label": "Talkative and conversational",
+      "hexaco": {
+        "honesty_humility": 0.7,
+        "emotionality": 0.5,
+        "extraversion": 0.9,
+        "agreeableness": 0.7,
+        "conscientiousness": 0.5,
+        "openness": 0.8
+      },
+      "style": "talkative",
+      "max_facts": 3,
+      "voice_style": "Animated, with a lively cadence",
+      "speech_rate": 1.26,
+      "pause_ms": 120,
+      "expression": "Expressive eyebrows and easy smiles",
+      "gaze": "Alternates eye contact with glances aside"
+    },
+    {
+      "id": "reserved",
+      "label": "Reserved and concise",
+      "hexaco": {
+        "honesty_humility": 0.7,
+        "emotionality": 0.5,
+        "extraversion": 0.2,
+        "agreeableness": 0.6,
+        "conscientiousness": 0.8,
+        "openness": 0.5
+      },
+      "style": "reserved",
+      "max_facts": 1,
+      "voice_style": "Quiet, with short sentences",
+      "speech_rate": 0.85,
+      "pause_ms": 550,
+      "expression": "Neutral expression with small reactions",
+      "gaze": "Intermittent eye contact"
+    },
+    {
+      "id": "forgetful",
+      "label": "Hesitant about details",
+      "hexaco": {
+        "honesty_humility": 0.8,
+        "emotionality": 0.6,
+        "extraversion": 0.5,
+        "agreeableness": 0.7,
+        "conscientiousness": 0.3,
+        "openness": 0.6
+      },
+      "style": "forgetful",
+      "max_facts": 1,
+      "voice_style": "Thoughtful, with pauses to recall details",
+      "speech_rate": 0.86,
+      "pause_ms": 730,
+      "expression": "Furrows brow while recalling details",
+      "gaze": "Looks away while thinking"
+    },
+    {
+      "id": "frustrated",
+      "label": "Frustrated by repeated problems",
+      "hexaco": {
+        "honesty_humility": 0.7,
+        "emotionality": 0.6,
+        "extraversion": 0.6,
+        "agreeableness": 0.3,
+        "conscientiousness": 0.7,
+        "openness": 0.5
+      },
+      "style": "frustrated",
+      "max_facts": 2,
+      "voice_style": "Clipped delivery with occasional emphasis",
+      "speech_rate": 1.1,
+      "pause_ms": 170,
+      "expression": "Tight jaw that relaxes when heard",
+      "gaze": "Direct gaze when describing the problem"
+    },
+    {
+      "id": "misinformed",
+      "label": "Confident in a mistaken explanation",
+      "hexaco": {
+        "honesty_humility": 0.7,
+        "emotionality": 0.6,
+        "extraversion": 0.6,
+        "agreeableness": 0.5,
+        "conscientiousness": 0.6,
+        "openness": 0.3
+      },
+      "style": "misinformed",
+      "max_facts": 2,
+      "voice_style": "Conversational and emphatic about existing beliefs",
+      "speech_rate": 1.03,
+      "pause_ms": 240,
+      "expression": "Looks puzzled when asked to explain a belief",
+      "gaze": "Holds eye contact while explaining a belief"
+    },
+    {
+      "id": "embarrassed",
+      "label": "Self-conscious and cautious",
+      "hexaco": {
+        "honesty_humility": 0.8,
+        "emotionality": 0.8,
+        "extraversion": 0.3,
+        "agreeableness": 0.7,
+        "conscientiousness": 0.6,
+        "openness": 0.5
+      },
+      "style": "embarrassed",
+      "max_facts": 1,
+      "voice_style": "Soft, particularly on personal subjects",
+      "speech_rate": 0.8,
+      "pause_ms": 650,
+      "expression": "Brief, uneasy smile under pressure",
+      "gaze": "Looks down when discussing sensitive subjects"
+    },
+    {
+      "id": "informed",
+      "label": "Prepared and detail-oriented",
+      "hexaco": {
+        "honesty_humility": 0.8,
+        "emotionality": 0.4,
+        "extraversion": 0.6,
+        "agreeableness": 0.7,
+        "conscientiousness": 0.9,
+        "openness": 0.8
+      },
+      "style": "informed",
+      "max_facts": 3,
+      "voice_style": "Clear and deliberate, with precise descriptions",
+      "speech_rate": 0.98,
+      "pause_ms": 200,
+      "expression": "Attentive and reflective",
+      "gaze": "Steady gaze with thoughtful breaks"
+    },
+    {
+      "id": "minimizing",
+      "label": "Tends to downplay the impact",
+      "hexaco": {
+        "honesty_humility": 0.6,
+        "emotionality": 0.3,
+        "extraversion": 0.5,
+        "agreeableness": 0.6,
+        "conscientiousness": 0.6,
+        "openness": 0.5
+      },
+      "style": "minimizing",
+      "max_facts": 1,
+      "voice_style": "Casual and matter-of-fact",
+      "speech_rate": 0.96,
+      "pause_ms": 290,
+      "expression": "Shrugs and smiles briefly at setbacks",
+      "gaze": "Brief eye contact before looking away"
+    }
+  ]
+}

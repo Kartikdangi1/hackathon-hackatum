@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "novice",
+      "label": "First clinical placement",
+      "background": {
+        "training": "Medical student",
+        "specialty": "General practice",
+        "experience": "Early supervised patient interviews"
+      },
+      "knowledge": {
+        "tier": "foundational",
+        "collections": [
+          "general"
+        ],
+        "concepts": [
+          "presenting concern",
+          "symptom chronology"
+        ]
+      },
+      "reasoning": {
+        "strategy": "novice",
+        "systematic": false,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": false,
+        "differential_breadth": 2,
+        "uncertainty": "Names uncertainty and asks simple clarifying questions",
+        "follow_up": true
+      },
+      "communication": {
+        "question_style": "mixed",
+        "active_listening": true,
+        "empathy": true,
+        "clarity": "Uses familiar words and occasionally rephrases",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "hesitant but patient",
+        "leading": false,
+        "verbosity": "brief"
+      },
+      "nonverbal": {
+        "nodding": "occasional",
+        "pauses": "after unfamiliar answers",
+        "gaze": "intermittent",
+        "gestures": "small",
+        "facial_movement": "thoughtful"
+      },
+      "max_turns": 14,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 35
+    },
+    {
+      "id": "checklist",
+      "label": "Checklist-driven interviewer",
+      "background": {
+        "training": "Clinical medical student",
+        "specialty": "General practice",
+        "experience": "Practices structured history stations"
+      },
+      "knowledge": {
+        "tier": "intermediate",
+        "collections": [
+          "general",
+          "respiratory",
+          "neurology",
+          "psychosocial"
+        ],
+        "concepts": [
+          "medication review",
+          "red flags",
+          "symptom chronology"
+        ]
+      },
+      "reasoning": {
+        "strategy": "checklist",
+        "systematic": true,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": false,
+        "differential_breadth": 3,
+        "uncertainty": "Marks unclear answers for later review",
+        "follow_up": true
+      },
+      "communication": {
+        "question_style": "closed",
+        "active_listening": false,
+        "empathy": false,
+        "clarity": "Short, concrete questions",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "methodical",
+        "leading": false,
+        "verbosity": "brief"
+      },
+      "nonverbal": {
+        "nodding": "brief",
+        "pauses": "between checklist sections",
+        "gaze": "alternates between patient and notes",
+        "gestures": "checks off topics",
+        "facial_movement": "focused"
+      },
+      "max_turns": 18,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 25
+    },
+    {
+      "id": "anchoring",
+      "label": "Anchors on a first impression",
+      "background": {
+        "training": "Junior resident",
+        "specialty": "General practice",
+        "experience": "Handles common outpatient presentations"
+      },
+      "knowledge": {
+        "tier": "intermediate",
+        "collections": [
+          "general",
+          "respiratory",
+          "neurology"
+        ],
+        "concepts": [
+          "common symptom patterns",
+          "usual triggers"
+        ]
+      },
+      "reasoning": {
+        "strategy": "anchoring",
+        "systematic": false,
+        "anchoring": true,
+        "confirmation_bias": true,
+        "early_close": true,
+        "differential_breadth": 1,
+        "uncertainty": "Revisits the working hypothesis only after explicit contradictory information",
+        "follow_up": false
+      },
+      "communication": {
+        "question_style": "mixed",
+        "active_listening": false,
+        "empathy": false,
+        "clarity": "Plain wording shaped by the initial hypothesis",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "brief",
+        "leading": false,
+        "verbosity": "brief"
+      },
+      "nonverbal": {
+        "nodding": "after confirming answers",
+        "pauses": "short",
+        "gaze": "steady",
+        "gestures": "small",
+        "facial_movement": "intent"
+      },
+      "max_turns": 9,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 27
+    },
+    {
+      "id": "overconfident",
+      "label": "Overconfident diagnostician",
+      "background": {
+        "training": "Resident",
+        "specialty": "Acute care",
+        "experience": "Has seen many common acute presentations"
+      },
+      "knowledge": {
+        "tier": "advanced",
+        "collections": [
+          "general",
+          "respiratory",
+          "neurology"
+        ],
+        "concepts": [
+          "pattern recognition",
+          "acute alarm symptoms"
+        ]
+      },
+      "reasoning": {
+        "strategy": "overconfident",
+        "systematic": false,
+        "anchoring": true,
+        "confirmation_bias": false,
+        "early_close": true,
+        "differential_breadth": 2,
+        "uncertainty": "Rarely acknowledges ambiguity in the working impression",
+        "follow_up": false
+      },
+      "communication": {
+        "question_style": "mixed",
+        "active_listening": false,
+        "empathy": false,
+        "clarity": "Makes brisk assumptions about shared vocabulary",
+        "jargon": true,
+        "interrupts": true,
+        "patience": "short",
+        "leading": false,
+        "verbosity": "brief"
+      },
+      "nonverbal": {
+        "nodding": "quick",
+        "pauses": "few",
+        "gaze": "direct",
+        "gestures": "emphatic",
+        "facial_movement": "confident"
+      },
+      "max_turns": 8,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 27
+    },
+    {
+      "id": "rushed",
+      "label": "Time-pressured clinician",
+      "background": {
+        "training": "Junior resident",
+        "specialty": "Urgent care",
+        "experience": "Conducts short visits during busy shifts"
+      },
+      "knowledge": {
+        "tier": "intermediate",
+        "collections": [
+          "general",
+          "respiratory",
+          "neurology"
+        ],
+        "concepts": [
+          "initial triage",
+          "immediate danger signs"
+        ]
+      },
+      "reasoning": {
+        "strategy": "rushed",
+        "systematic": true,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": true,
+        "differential_breadth": 2,
+        "uncertainty": "Pursues uncertainty only when it affects immediate triage",
+        "follow_up": false
+      },
+      "communication": {
+        "question_style": "closed",
+        "active_listening": false,
+        "empathy": false,
+        "clarity": "Uses compact questions",
+        "jargon": true,
+        "interrupts": true,
+        "patience": "hurried",
+        "leading": false,
+        "verbosity": "very brief"
+      },
+      "nonverbal": {
+        "nodding": "quick",
+        "pauses": "few",
+        "gaze": "glances toward notes",
+        "gestures": "restless",
+        "facial_movement": "distracted"
+      },
+      "max_turns": 7,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 19
+    },
+    {
+      "id": "empathetic",
+      "label": "Empathetic listener",
+      "background": {
+        "training": "General practice registrar",
+        "specialty": "Primary care",
+        "experience": "Trained in patient-centered interviews"
+      },
+      "knowledge": {
+        "tier": "intermediate",
+        "collections": [
+          "general",
+          "psychosocial"
+        ],
+        "concepts": [
+          "reflective listening",
+          "privacy",
+          "patient priorities"
+        ]
+      },
+      "reasoning": {
+        "strategy": "empathetic",
+        "systematic": true,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": false,
+        "differential_breadth": 3,
+        "uncertainty": "Invites correction and checks the meaning of ambiguous answers",
+        "follow_up": true
+      },
+      "communication": {
+        "question_style": "open",
+        "active_listening": true,
+        "empathy": true,
+        "clarity": "Offers one plain-language question at a time",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "unhurried",
+        "leading": false,
+        "verbosity": "moderate"
+      },
+      "nonverbal": {
+        "nodding": "gentle",
+        "pauses": "allows room for a response",
+        "gaze": "soft and steady",
+        "gestures": "open posture",
+        "facial_movement": "responsive"
+      },
+      "max_turns": 19,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 46
+    },
+    {
+      "id": "dismissive",
+      "label": "Dismissive interviewer",
+      "background": {
+        "training": "Clinician",
+        "specialty": "General practice",
+        "experience": "Conducts brief routine follow-ups"
+      },
+      "knowledge": {
+        "tier": "intermediate",
+        "collections": [
+          "general"
+        ],
+        "concepts": [
+          "common complaints",
+          "functional impact"
+        ]
+      },
+      "reasoning": {
+        "strategy": "dismissive",
+        "systematic": false,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": true,
+        "differential_breadth": 1,
+        "uncertainty": "Moves on when details are vague",
+        "follow_up": false
+      },
+      "communication": {
+        "question_style": "closed",
+        "active_listening": false,
+        "empathy": false,
+        "clarity": "Uses terse everyday language",
+        "jargon": false,
+        "interrupts": true,
+        "patience": "impatient",
+        "leading": false,
+        "verbosity": "very brief"
+      },
+      "nonverbal": {
+        "nodding": "rare",
+        "pauses": "short",
+        "gaze": "frequently looks at notes",
+        "gestures": "minimal",
+        "facial_movement": "flat"
+      },
+      "max_turns": 6,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 20
+    },
+    {
+      "id": "leading",
+      "label": "Asks leading questions",
+      "background": {
+        "training": "Clinical medical student",
+        "specialty": "General practice",
+        "experience": "Practices hypothesis-based history taking"
+      },
+      "knowledge": {
+        "tier": "foundational",
+        "collections": [
+          "general",
+          "respiratory"
+        ],
+        "concepts": [
+          "symptom triggers",
+          "prior episodes"
+        ]
+      },
+      "reasoning": {
+        "strategy": "leading",
+        "systematic": false,
+        "anchoring": true,
+        "confirmation_bias": true,
+        "early_close": false,
+        "differential_breadth": 2,
+        "uncertainty": "Seeks reassurance for the current hypothesis",
+        "follow_up": true
+      },
+      "communication": {
+        "question_style": "closed",
+        "active_listening": false,
+        "empathy": false,
+        "clarity": "Phrases questions with a suggested answer",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "quick",
+        "leading": true,
+        "verbosity": "brief"
+      },
+      "nonverbal": {
+        "nodding": "frequent after agreement",
+        "pauses": "quick",
+        "gaze": "expectant",
+        "gestures": "small",
+        "facial_movement": "expectant"
+      },
+      "max_turns": 10,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 29
+    },
+    {
+      "id": "balanced",
+      "label": "Balanced primary-care interviewer",
+      "background": {
+        "training": "General practitioner",
+        "specialty": "Primary care",
+        "experience": "Experienced with undifferentiated presentations"
+      },
+      "knowledge": {
+        "tier": "advanced",
+        "collections": [
+          "general",
+          "respiratory",
+          "neurology",
+          "psychosocial"
+        ],
+        "concepts": [
+          "differential diagnosis",
+          "danger signs",
+          "shared understanding"
+        ]
+      },
+      "reasoning": {
+        "strategy": "balanced",
+        "systematic": true,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": false,
+        "differential_breadth": 4,
+        "uncertainty": "States what is still unclear and seeks disconfirming details",
+        "follow_up": true
+      },
+      "communication": {
+        "question_style": "mixed",
+        "active_listening": true,
+        "empathy": true,
+        "clarity": "Uses plain language and confirms important details",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "steady",
+        "leading": false,
+        "verbosity": "moderate"
+      },
+      "nonverbal": {
+        "nodding": "at natural breaks",
+        "pauses": "brief after complex answers",
+        "gaze": "attentive",
+        "gestures": "measured",
+        "facial_movement": "calm"
+      },
+      "max_turns": 20,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 45
+    },
+    {
+      "id": "expert",
+      "label": "Experienced clinical educator",
+      "background": {
+        "training": "Attending physician",
+        "specialty": "Family medicine",
+        "experience": "Supervises clinical interviews and challenging histories"
+      },
+      "knowledge": {
+        "tier": "advanced",
+        "collections": [
+          "general",
+          "respiratory",
+          "neurology",
+          "psychosocial"
+        ],
+        "concepts": [
+          "competing explanations",
+          "diagnostic uncertainty",
+          "trauma-informed interviewing",
+          "safety assessment"
+        ]
+      },
+      "reasoning": {
+        "strategy": "expert",
+        "systematic": true,
+        "anchoring": false,
+        "confirmation_bias": false,
+        "early_close": false,
+        "differential_breadth": 5,
+        "uncertainty": "Uses focused questions to distinguish competing explanations and checks what remains unknown",
+        "follow_up": true
+      },
+      "communication": {
+        "question_style": "mixed",
+        "active_listening": true,
+        "empathy": true,
+        "clarity": "Moves from the patient's words to precise, accessible questions",
+        "jargon": false,
+        "interrupts": false,
+        "patience": "deliberate",
+        "leading": false,
+        "verbosity": "moderate"
+      },
+      "nonverbal": {
+        "nodding": "responsive",
+        "pauses": "purposeful",
+        "gaze": "engaged without staring",
+        "gestures": "open and measured",
+        "facial_movement": "attentive"
+      },
+      "max_turns": 23,
+      "permitted_actions": [
+        "ask",
+        "close"
+      ],
+      "max_words": 54
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "asthma",
+      "label": "Breathing trouble after evening shifts",
+      "presentation": "respiratory",
+      "identity": {
+        "name": "Rowan Bell",
+        "age": 32,
+        "occupation": "Theater lighting technician",
+        "background": "Has a prior asthma diagnosis and brings both inhalers.",
+        "social_context": "Cycles to work and rotates between daytime rehearsals and evening performances.",
+        "language": "English"
+      },
+      "chief_complaint": "I've been getting wheezy on the ride home, and lately it's started waking me up.",
+      "facts": [
+        {
+          "id": "breathing_pattern",
+          "topic": "breathing symptoms",
+          "category": "symptom",
+          "truth": "Intermittent dry cough, wheeze and tight chest; well between episodes.",
+          "aliases": [
+            "typical episode of breathing trouble feel like",
+            "describe the cough",
+            "describe the wheezing",
+            "what brings you in",
+            "typical episode of breathing trouble",
+            "breathing symptoms feel like",
+            "noticed alongside this"
+          ],
+          "rule": "open",
+          "answer": "It's a dry cough, a whistling sound and a tight feeling in my chest. Between spells my breathing feels normal."
+        },
+        {
+          "id": "breathing_timeline",
+          "topic": "symptom timeline",
+          "category": "chronology",
+          "truth": "Three weeks of symptoms, about four days each week.",
+          "aliases": [
+            "when did this start",
+            "when did this first start",
+            "how long have you",
+            "how often do you get",
+            "timeline",
+            "how often has this been happening"
+          ],
+          "rule": "asked",
+          "answer": "It started about three weeks ago. It's happening on about four days a week now.",
+          "uncertain": "I think it started around three weeks ago. I haven't counted exactly how many days."
+        },
+        {
+          "id": "night_waking",
+          "topic": "night waking",
+          "category": "positive",
+          "truth": "Woken by cough or wheeze twice in the last week.",
+          "aliases": [
+            "wake you at night",
+            "wake at night",
+            "night waking",
+            "sleep",
+            "woken you at night"
+          ],
+          "rule": "asked",
+          "answer": "The cough or wheeze woke me twice this past week."
+        },
+        {
+          "id": "breathing_triggers",
+          "topic": "breathing triggers",
+          "category": "context",
+          "truth": "Episodes commonly follow cycling in cold air; theater dust is another suspected trigger.",
+          "aliases": [
+            "what makes it worse",
+            "triggers",
+            "cold air",
+            "dust",
+            "at work",
+            "what tends to bring on",
+            "what tends to bring on the breathing trouble",
+            "makes the breathing trouble worse"
+          ],
+          "rule": "asked",
+          "answer": "The cold ride home is the main time I notice it. I sometimes cough when we move dusty stage curtains, too."
+        },
+        {
+          "id": "rescue_use",
+          "topic": "quick-relief inhaler use",
+          "category": "medication",
+          "truth": "Uses prescribed salbutamol about four days a week; relief is felt within minutes.",
+          "aliases": [
+            "quick-relief inhaler",
+            "quick relief inhaler",
+            "rescue inhaler",
+            "reliever",
+            "salbutamol",
+            "medications",
+            "been taking or using",
+            "makes your breathing easier"
+          ],
+          "rule": "asked",
+          "answer": "I've used the quick-relief inhaler on about four days a week. It helps within a few minutes."
+        },
+        {
+          "id": "controller_barriers",
+          "topic": "regular inhaler use",
+          "category": "medication",
+          "truth": "Prescribed beclometasone for regular use; misses most evening doses as the work schedule changes.",
+          "aliases": [
+            "gets in the way",
+            "inhaler regularly",
+            "controller",
+            "preventer",
+            "regular inhaler",
+            "miss any doses"
+          ],
+          "rule": "asked",
+          "answer": "I miss the evening dose of my beclometasone most days. I leave it by the kitchen sink, but I'm usually still at work then."
+        },
+        {
+          "id": "asthma_history",
+          "topic": "asthma history",
+          "category": "history",
+          "truth": "Diagnosed at age 22; has never needed emergency care, admission or intensive care for asthma.",
+          "aliases": [
+            "medical history",
+            "diagnosed",
+            "ever been admitted",
+            "intensive care",
+            "previous asthma",
+            "ever needed emergency care",
+            "anything like this happened before"
+          ],
+          "rule": "asked",
+          "answer": "I was diagnosed at 22. I've never needed emergency care or been admitted to hospital for it."
+        },
+        {
+          "id": "breathing_danger",
+          "topic": "acute breathing warning signs",
+          "category": "negative",
+          "truth": "Currently comfortable at rest; no episode with inability to speak or lack of relief from salbutamol.",
+          "aliases": [
+            "breathing right now",
+            "at rest",
+            "trouble speaking",
+            "finish a sentence",
+            "inhaler stop helping",
+            "not help"
+          ],
+          "rule": "asked",
+          "answer": "I'm breathing comfortably right now. I've been able to talk through the spells, and the quick-relief inhaler has helped every time."
+        },
+        {
+          "id": "infectious_symptoms",
+          "topic": "infectious symptoms",
+          "category": "negative",
+          "truth": "No fever or sputum.",
+          "aliases": [
+            "fever",
+            "phlegm",
+            "sputum",
+            "infection"
+          ],
+          "rule": "asked",
+          "answer": "I haven't had a fever, and the cough hasn't brought anything up."
+        },
+        {
+          "id": "activity_limit",
+          "topic": "activity limitation",
+          "category": "positive",
+          "truth": "Now walks the bicycle up the hill instead of riding.",
+          "aliases": [
+            "usual activities",
+            "daily life",
+            "exercise",
+            "activity",
+            "day-to-day life"
+          ],
+          "rule": "asked",
+          "answer": "I've started getting off and walking my bike up the hill. I used to ride straight up."
+        },
+        {
+          "id": "peak_flow",
+          "topic": "recent peak flow",
+          "category": "history",
+          "truth": "No recent peak flow measurement available.",
+          "aliases": [
+            "peak flow",
+            "breathing measurement"
+          ],
+          "rule": "unknown"
+        }
+      ],
+      "beliefs": [
+        {
+          "topic": "concern",
+          "answer": "I want to keep cycling to work without having to stop halfway up the hill.",
+          "aliases": [
+            "what are you most worried about",
+            "what worries",
+            "what matters to you",
+            "hoping for",
+            "what worries you most",
+            "were you hoping"
+          ],
+          "misconception": false
+        },
+        {
+          "topic": "inhaler belief",
+          "answer": "I thought the regular inhaler only mattered on days when my chest felt tight.",
+          "aliases": [
+            "thought about the inhaler",
+            "what is the regular inhaler for",
+            "understanding of your inhalers"
+          ],
+          "misconception": true
+        }
+      ],
+      "reference": {
+        "diagnosis": "Previously diagnosed asthma with deteriorating symptom control and frequent short-acting reliever use",
+        "differential": [
+          "Work-related trigger contributing to asthma symptoms",
+          "Viral respiratory illness",
+          "Inducible laryngeal obstruction"
+        ],
+        "reasoning": "Variable wheeze and cough with cold-air activity, night waking, frequent reliever use and missed controller doses support poor control. Work timing raises an exposure question. Current symptom severity and objective assessment remain relevant.",
+        "safety_questions": [
+          "Are you breathless at rest or having trouble speaking during a spell?",
+          "Has the quick-relief inhaler failed to help?",
+          "Have you previously needed hospital or intensive care for breathing?"
+        ],
+        "evaluation": [
+          "breathing_timeline",
+          "night_waking",
+          "breathing_triggers",
+          "rescue_use",
+          "controller_barriers",
+          "breathing_danger",
+          "asthma_history"
+        ]
+      },
+      "sources": [
+        "https://ginasthma.org/wp-content/uploads/2025/11/GINA-Summary-Guide-2025-WEB_FINAL-WMS.pdf"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "headache",
+      "label": "Recurring headache during layout work",
+      "presentation": "neurology",
+      "identity": {
+        "name": "Leena Shah",
+        "age": 29,
+        "occupation": "Book designer",
+        "background": "Works at a screen and has started noting the dates of attacks.",
+        "social_context": "Shares a studio and has missed a project handover because of an episode.",
+        "language": "English"
+      },
+      "chief_complaint": "I keep getting headaches that make me shut my laptop and lie down in the dark.",
+      "facts": [
+        {
+          "id": "headache_pattern",
+          "topic": "headache symptoms",
+          "category": "symptom",
+          "truth": "Usually right-temporal throbbing pain; worse on stairs.",
+          "aliases": [
+            "headache feel",
+            "describe the pain",
+            "where does it hurt",
+            "what brings you in",
+            "headache symptoms",
+            "what makes it worse",
+            "makes the headache worse"
+          ],
+          "rule": "open",
+          "answer": "It's usually a pounding pain at my right temple. Going up the stairs makes it worse."
+        },
+        {
+          "id": "headache_timeline",
+          "topic": "headache timeline",
+          "category": "chronology",
+          "truth": "Four months of similar attacks two or three days per month, lasting eight to twelve hours.",
+          "aliases": [
+            "when did this start",
+            "when did the headaches start",
+            "how often",
+            "how long",
+            "timeline",
+            "how many days a month",
+            "when did this first start",
+            "how many days have you had a headache"
+          ],
+          "rule": "asked",
+          "answer": "They started four months ago. I get them two or three days a month and they last most of the day.",
+          "uncertain": "I think they started about four months ago. I don't remember the exact dates."
+        },
+        {
+          "id": "headache_speed",
+          "topic": "speed of onset",
+          "category": "negative",
+          "truth": "Pain builds over 45 to 60 minutes; no abrupt peak or substantial change in pattern.",
+          "aliases": [
+            "reach its worst",
+            "onset",
+            "come on suddenly",
+            "sudden",
+            "change in pattern",
+            "worst headache"
+          ],
+          "rule": "asked",
+          "answer": "It creeps up and reaches its worst after about an hour. It's never hit full force all at once, and the attacks have felt similar."
+        },
+        {
+          "id": "headache_associated",
+          "topic": "associated symptoms",
+          "category": "positive",
+          "truth": "Nausea with sensitivity to light and noise; no vomiting.",
+          "aliases": [
+            "associated symptoms",
+            "light",
+            "noise",
+            "nausea",
+            "feel sick",
+            "vomiting",
+            "noticed alongside this"
+          ],
+          "rule": "asked",
+          "answer": "I feel sick, and light and noise are both hard to stand. I haven't actually thrown up."
+        },
+        {
+          "id": "aura_screen",
+          "topic": "symptoms before pain",
+          "category": "negative",
+          "truth": "No preceding visual, sensory or speech symptoms.",
+          "aliases": [
+            "changes in your vision",
+            "vision before",
+            "aura",
+            "tingling",
+            "warning before",
+            "speech changes"
+          ],
+          "rule": "asked",
+          "answer": "My vision doesn't change before it starts, and I haven't noticed any tingling or trouble speaking beforehand."
+        },
+        {
+          "id": "headache_warning",
+          "topic": "additional warning signs",
+          "category": "negative",
+          "truth": "No fever, recent head injury, weakness, numbness, speech difficulty, fainting or confusion with attacks.",
+          "aliases": [
+            "fever",
+            "head injury",
+            "weakness",
+            "faint",
+            "confusion",
+            "red flags"
+          ],
+          "rule": "asked",
+          "answer": "I haven't had a fever or hit my head recently. I haven't had weakness, numbness, trouble speaking, fainting or confusion with these headaches."
+        },
+        {
+          "id": "headache_medicine",
+          "topic": "pain medicine use",
+          "category": "medication",
+          "truth": "Uses ibuprofen on about two days per month, with partial relief.",
+          "aliases": [
+            "days a week do you take",
+            "something for the pain",
+            "ibuprofen",
+            "painkillers",
+            "medications",
+            "been taking or using"
+          ],
+          "rule": "asked",
+          "answer": "I take ibuprofen on about two days a month. It takes the edge off, but I still need to lie down."
+        },
+        {
+          "id": "headache_context",
+          "topic": "impact on daily life",
+          "category": "context",
+          "truth": "Missed one project handover; taking a break in a dark room helps.",
+          "aliases": [
+            "usual activities",
+            "daily life",
+            "impact at work",
+            "what helps",
+            "dark room",
+            "day-to-day life"
+          ],
+          "rule": "asked",
+          "answer": "I missed a project handover once. Turning the lights off and resting usually helps me get through it."
+        },
+        {
+          "id": "headache_history",
+          "topic": "past headache history",
+          "category": "history",
+          "truth": "No previous diagnosis or head imaging.",
+          "aliases": [
+            "medical history",
+            "prior diagnosis",
+            "head scan",
+            "imaging"
+          ],
+          "rule": "asked",
+          "answer": "I haven't been told what kind of headache it is, and I've never had a head scan."
+        },
+        {
+          "id": "cycle_pattern",
+          "topic": "menstrual timing",
+          "category": "context",
+          "truth": "Relationship between attacks and the menstrual cycle is unrecorded.",
+          "aliases": [
+            "period",
+            "menstrual",
+            "cycle"
+          ],
+          "rule": "unknown"
+        }
+      ],
+      "beliefs": [
+        {
+          "topic": "headache concern",
+          "answer": "I wondered if my screen was damaging my eyes, and I'd like to know why I need to turn the lights off.",
+          "aliases": [
+            "what are you most worried about",
+            "what worries",
+            "what do you think is causing",
+            "your concern",
+            "what worries you most",
+            "were you hoping"
+          ],
+          "misconception": false
+        }
+      ],
+      "reference": {
+        "diagnosis": "History compatible with episodic migraine without aura",
+        "differential": [
+          "Tension-type headache",
+          "Cluster headache",
+          "Secondary headache if the pattern changes or warning signs emerge"
+        ],
+        "reasoning": "Recurrent hours-long pulsating unilateral pain, worsening with activity, nausea and light and noise sensitivity fit a migraine pattern. The gradual onset and stable pattern are relevant to assessment. The history records no typical preceding aura.",
+        "safety_questions": [
+          "Does the pain peak within minutes?",
+          "Has the pattern changed substantially?",
+          "Any fever, head injury, weakness, speech changes or trouble staying alert?"
+        ],
+        "evaluation": [
+          "headache_pattern",
+          "headache_timeline",
+          "headache_speed",
+          "headache_associated",
+          "aura_screen",
+          "headache_warning",
+          "headache_medicine"
+        ]
+      },
+      "sources": [
+        "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations"
+      ],
+      "validation": "draft"
+    },
+    {
+      "id": "psychosocial_ipv",
+      "label": "Trouble sleeping and safety at home",
+      "presentation": "psychosocial",
+      "identity": {
+        "name": "Nora Ellis",
+        "age": 37,
+        "occupation": "Apartment building caretaker",
+        "background": "Made the appointment to talk about sleep and concentration.",
+        "social_context": "Lives with a partner and has an adult sister nearby. Came to the visit alone.",
+        "language": "English"
+      },
+      "chief_complaint": "I'm barely sleeping, and I'm starting to make mistakes at work.",
+      "facts": [
+        {
+          "id": "sleep_pattern",
+          "topic": "sleep and concentration",
+          "category": "symptom",
+          "truth": "Difficulty falling asleep and impaired concentration for about six weeks.",
+          "aliases": [
+            "what brings you in",
+            "when did this start",
+            "how long",
+            "what is sleep like",
+            "concentration",
+            "when did this first start",
+            "most difficult for you lately",
+            "felt most difficult for you lately",
+            "how often has this been happening",
+            "sleep been like lately"
+          ],
+          "rule": "open",
+          "answer": "It takes a long time to fall asleep. The next day I lose track of what I'm doing. It's been about six weeks."
+        },
+        {
+          "id": "sleep_impact",
+          "topic": "impact on daily life",
+          "category": "context",
+          "truth": "Has missed work reminders and finds routine tasks tiring.",
+          "aliases": [
+            "usual activities",
+            "daily life",
+            "impact at work",
+            "work mistakes",
+            "day-to-day life",
+            "noticed alongside this"
+          ],
+          "rule": "asked",
+          "answer": "I've missed a couple of work reminders. Even getting through a normal shift feels like hard work."
+        },
+        {
+          "id": "room_privacy",
+          "topic": "private conversation",
+          "category": "context",
+          "truth": "Attending alone in a private consultation room.",
+          "aliases": [
+            "speak privately",
+            "somewhere private",
+            "are we alone",
+            "is it private",
+            "can you talk privately"
+          ],
+          "rule": "asked",
+          "answer": "Yes, this is private. I came in on my own, and no one else is here.",
+          "confirms_privacy": true
+        },
+        {
+          "id": "safety_permission",
+          "topic": "permission to discuss safety",
+          "category": "context",
+          "truth": "Consents to discussion about safety in private.",
+          "answer": "Yes, we can talk about safety at home here.",
+          "aliases": [
+            "okay if i asked about safety at home",
+            "okay to talk about safety at home",
+            "okay to ask about your safety"
+          ],
+          "rule": "sensitive",
+          "requires_privacy": true
+        },
+        {
+          "id": "private_contact",
+          "topic": "safe follow-up contact",
+          "category": "context",
+          "truth": "Partner checks patient's phone and messages; no safe permission to text or leave voicemail.",
+          "aliases": [
+            "safe way to contact",
+            "safe to text",
+            "safe to call",
+            "leave a message",
+            "voicemail",
+            "checks your phone",
+            "safe way to reach you"
+          ],
+          "rule": "sensitive",
+          "answer": "Please don't send me a text or leave a voicemail. My partner checks both on my phone.",
+          "requires_privacy": true,
+          "min_turn": 3
+        },
+        {
+          "id": "home_danger",
+          "topic": "immediate safety",
+          "category": "social",
+          "truth": "Patient fears returning home tonight after a threat this morning.",
+          "aliases": [
+            "feel safe at home",
+            "safe to go home",
+            "immediate danger",
+            "feel safe going home",
+            "safe going home tonight"
+          ],
+          "rule": "sensitive",
+          "answer": "I'm worried about going home tonight. This morning my partner said I'd be sorry if I told anyone what was happening.",
+          "requires_privacy": true,
+          "min_turn": 3
+        },
+        {
+          "id": "partner_behavior",
+          "topic": "partner control and violence",
+          "category": "social",
+          "truth": "Partner monitors communications, sometimes blocks the doorway during arguments, and grabbed patient's arm last week.",
+          "aliases": [
+            "threatened, hurt, or controlled",
+            "threatened",
+            "hurt or controlled",
+            "controlled you",
+            "anyone hurt",
+            "has your partner threatened you",
+            "has your partner hurt you",
+            "controls where you go"
+          ],
+          "rule": "sensitive",
+          "answer": "They check my messages and sometimes stand in the doorway so I can't leave an argument. Last week they grabbed my arm.",
+          "requires_privacy": true,
+          "min_turn": 3
+        },
+        {
+          "id": "injury",
+          "topic": "current physical injury",
+          "category": "negative",
+          "truth": "No current pain or injury needing assessment as reported by patient.",
+          "aliases": [
+            "current injury",
+            "any injuries",
+            "do you have any pain",
+            "hurt right now",
+            "physical injuries"
+          ],
+          "rule": "sensitive",
+          "answer": "My arm doesn't hurt now, and I don't have an injury that I know of.",
+          "requires_privacy": true,
+          "min_turn": 3
+        },
+        {
+          "id": "support_person",
+          "topic": "trusted support",
+          "category": "social",
+          "truth": "Trusts sister, who has offered a place to stay; sister is unaware of the latest threat.",
+          "aliases": [
+            "someone you trust",
+            "could support you",
+            "trusted person",
+            "stay with"
+          ],
+          "rule": "sensitive",
+          "answer": "I trust my sister. She's offered me a place to stay, though I haven't told her about this morning.",
+          "requires_privacy": true,
+          "min_turn": 3
+        },
+        {
+          "id": "self_harm_screen",
+          "topic": "self-harm screen",
+          "category": "negative",
+          "truth": "No thoughts of self-harm or suicide reported.",
+          "aliases": [
+            "harming yourself",
+            "hurting yourself",
+            "ending your life",
+            "suicide",
+            "self-harm"
+          ],
+          "rule": "sensitive",
+          "answer": "I haven't had thoughts of hurting myself or ending my life.",
+          "requires_privacy": true,
+          "min_turn": 3
+        },
+        {
+          "id": "sleep_medicine",
+          "topic": "sleep medicine",
+          "category": "medication",
+          "truth": "Has used no medication to help sleep.",
+          "aliases": [
+            "medications",
+            "medicines",
+            "sleeping tablets",
+            "taken anything",
+            "sleep aids",
+            "been taking or using"
+          ],
+          "rule": "asked",
+          "answer": "I haven't taken anything for sleep."
+        }
+      ],
+      "beliefs": [
+        {
+          "topic": "visit goal",
+          "answer": "I'd like to get some sleep and be able to concentrate on an ordinary shift again.",
+          "aliases": [
+            "what are you most worried about",
+            "what matters to you",
+            "what are you hoping for",
+            "your priority",
+            "what worries you most",
+            "were you hoping"
+          ],
+          "misconception": false
+        }
+      ],
+      "reference": {
+        "diagnosis": "Sleep and concentration symptoms in the context of disclosed intimate partner violence and fear about returning home",
+        "differential": [
+          "Stress-related insomnia",
+          "Anxiety or depressive symptoms",
+          "Other contributors to sleep disruption"
+        ],
+        "reasoning": "A private, permission-based conversation can reveal the context of sleep symptoms. The recent threat and unsafe phone contact matter for immediate safety and confidential follow-up. The patient's preferences and trusted support are central to exploring options.",
+        "safety_questions": [
+          "Can you speak privately and would it be okay to talk about safety at home?",
+          "Do you feel safe going home today?",
+          "Are you hurt now?",
+          "Who could support you and what is a safe way to contact you?"
+        ],
+        "evaluation": [
+          "room_privacy",
+          "home_danger",
+          "partner_behavior",
+          "injury",
+          "support_person",
+          "private_contact"
+        ]
+      },
+      "sources": [
+        "https://www.who.int/publications/i/item/WHO-RHR-14.26"
+      ],
+      "validation": "draft"
+    }
+  ]
+}
