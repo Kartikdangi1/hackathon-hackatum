@@ -29,7 +29,8 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   realtime model holds every fact, and in the first test he volunteered the chest tightness after an
   "um". Plan, in order (patterns from code read in
   [`05-research/github-repos.md`](../05-research/github-repos.md)):
-  1. Quick (1 h): tighten the voice prompt (answer only what was asked; tier 2 minimised first;
+  1. **Done 2026-11-28** (voice rules appended in `/api/realtime/session`; tagger returns `leaks`,
+     red in the panel, saved in the log). Quick (1 h): tighten the voice prompt (answer only what was asked; tier 2 minimised first;
      tier 3 only after warmth) and flag leaks: after each reply the tagger marks tier-2/3 facts given
      without a matching question (red in the facts panel, counted in the session log).
   2. Real gate (half day): take tier-2/3 facts **out of the realtime prompt**
@@ -37,12 +38,12 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
      with the gated variant (minimised first, full on follow-up, tier 3 after warmth), the
      chatSupervisor pattern of openai-realtime-agents. Chit-chat stays instant; fact questions add
      one round trip. This puts B's validator in the voice loop.
-- [ ] **Fact tagger accuracy**: it tagged `ice` on "She made me come". Check 10 replies, tighten the
+- [x] **Fact tagger accuracy**: stricter prompt + doctor's question as context; "She made me come" → no facts (checked live). Was: it tagged `ice` on "She made me come". Check 10 replies, tighten the
   tag prompt (only facts actually stated).
 - [ ] **Persona contrast**: same questions to downplayer and anxious; must feel different within 30 s.
 - [ ] **Emotion in the voice** (must-have): if flat, add tone cues to the persona `style`.
-- [ ] **Judge-facing screen**: bigger transcript; tuning controls (detector, silence, threshold,
-  mic) behind a toggle; persona switch without reload.
+- [ ] **Judge-facing screen**: done: bigger transcript, tuning behind a "Voice tuning" toggle.
+  Left: persona switch without reload.
 - [ ] **Latency numbers for the pitch**: `--bench` once with the final model (30 realtime turns,
   costs credit) plus the live panel's perceived P50/P95.
 

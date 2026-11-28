@@ -44,6 +44,20 @@ class Speak(BaseModel):
 class Tag(BaseModel):
     case: str = "chest_pain"
     text: str
+    question: str = ""  # the doctor's last utterance; lets the tagger spot facts nobody asked for
+
+
+# Extra rules for live voice only (Person A). The realtime model hears raw audio, so fillers,
+# noise and half sentences reach it as turns; first live test (2026-11-28) showed it volunteering
+# the chest tightness after a bare "um".
+VOICE_RULES = """
+
+VOICE CONVERSATION RULES
+- If what you hear is only a filler, a noise, a cough or an unfinished sentence ("um", "so...",
+  "and"), do not give any facts: say at most "Mm?" or "Sorry?" and wait.
+- After your opening line, never bring up a symptom or fact the doctor has not asked about.
+- One fact per answer. If asked something broad ("anything else?"), give one small thing, not a list.
+- Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
 
 class Live(BaseModel):
@@ -126,12 +140,21 @@ async def tag_facts(t: Tag) -> dict:
     """Which case facts does this patient utterance disclose? Runs after the audio, off the hot path."""
     case = prompts.load_case(t.case)
     facts = "\n".join(f'[{f["id"]}] {f["value"]}' for f in case["facts"])
-    system = ("You label a simulated patient's utterance. Return the ids of the facts below that the "
-              "utterance discloses or confirms, including minimised versions. Facts:\n" + facts +
-              '\nReply ONLY with JSON: {"fact_ids": [...]}')
-    out = await llm.chat_json(system, [{"role": "user", "content": t.text}], temperature=0, max_tokens=100)
+    system = ("You label a simulated patient's utterance. Return the ids of the facts below whose "
+              "CONTENT the utterance states or confirms (minimised versions count). Be strict: "
+              "mentioning a person, a feeling or a reason for coming is not a fact unless it matches "
+              "a fact's content. Also return `unasked`: the subset of those ids that the doctor's "
+              "question did not ask about (all of them if there was no real question, e.g. only 'um'). "
+              "Facts:\n" + facts +
+              '\nReply ONLY with JSON: {"fact_ids": [...], "unasked": [...]}')
+    msg = f"Doctor's question: {t.question or '(none)'}\nPatient's utterance: {t.text}"
+    out = await llm.chat_json(system, [{"role": "user", "content": msg}], temperature=0, max_tokens=100)
     known = {f["id"] for f in case["facts"]}
-    return {"fact_ids": [f for f in out.get("fact_ids", []) if f in known]}
+    ids = [f for f in out.get("fact_ids", []) if f in known]
+    tier = {f["id"]: f["tier"] for f in case["facts"]}
+    # A leak = a hidden (tier 2/3) fact given without being asked.
+    leaks = [f for f in out.get("unasked", []) if f in ids and tier[f] >= 2]
+    return {"fact_ids": ids, "leaks": leaks}
 
 
 @app.post("/api/realtime/session")
@@ -144,7 +167,8 @@ async def realtime_session(lv: Live) -> dict:
         vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
     vad |= {"create_response": True, "interrupt_response": True}
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
-    secret = await llm.realtime_secret(prompts.patient_instructions(case, p), p["voice"], vad, noise)
+    instructions = prompts.patient_instructions(case, p) + VOICE_RULES
+    secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"]}
 
 

@@ -2,7 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
 const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
-  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null };
+  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null, leaks: [] };
 // Cost guard: a live OpenAI voice session ends itself after this long (a forgotten open mic in a
 // noisy room keeps triggering paid replies).
 const LIVE_MAX_MS = 10 * 60 * 1000;
@@ -58,6 +58,12 @@ function latency(ms, label) {
 function markFacts(ids = []) {
   ids.forEach((id) => state.facts.add(id));
   document.querySelectorAll("#facts li").forEach((li) => li.classList.toggle("on", state.facts.has(li.dataset.id)));
+}
+
+// Hidden (tier 2/3) facts the patient gave without being asked: red in the panel, kept in the log.
+function markLeaks(ids = []) {
+  ids.forEach((id) => { if (!state.leaks.includes(id)) state.leaks.push(id); });
+  document.querySelectorAll("#facts li").forEach((li) => li.classList.toggle("leak", state.leaks.includes(li.dataset.id)));
 }
 
 function status(s) { $("status").textContent = s; }
@@ -144,7 +150,9 @@ async function startLive() {
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         say("patient", ev.transcript || "…", patient);
-        api("/api/tag_facts", { text: ev.transcript || "" }).then((r) => r.json()).then((r) => markFacts(r.fact_ids)).catch(() => {});
+        { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
+          api("/api/tag_facts", { text: ev.transcript || "", question: q }).then((r) => r.json())
+            .then((r) => { markFacts(r.fact_ids); markLeaks(r.leaks); }).catch(() => {}); }
         break;
       case "response.done": if (ev.response?.usage) tokens(ev.response.usage); break;
       case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
@@ -256,7 +264,7 @@ function stopAll() {
 }
 
 async function save() {
-  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts] })).json();
+  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts], leaks: state.leaks, tokens: state.tok })).json();
   status(`Saved logs/${r.saved}`);
 }
 

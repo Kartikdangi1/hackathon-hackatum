@@ -23,3 +23,9 @@ button:disabled { opacity:.4; cursor:default; }
 #textform { display:flex; gap:8px; margin-top:12px; align-items:center; } #textform input#textin { flex:1; margin:0; }
 #facts li { color:var(--quiet); } #facts li.on { color:var(--accent); }
 #lat { font-variant-numeric: tabular-nums; }
+
+/* Judge-facing screen: transcript first, tuning tucked away, leaks visible. */
+#tuning { margin: 8px 0; } #tuning summary { cursor: pointer; color: var(--quiet); font-size: 13px; }
+#tuning label { margin-top: 6px; }
+.msg { font-size: 17px; line-height: 1.4; }
+#facts li.leak { color: #ff6b6b; font-weight: 600; } #facts li.leak::after { content: " (leaked)"; }

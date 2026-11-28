@@ -15,6 +15,7 @@
   <section class="controls">
     <label>Patient <select id="patient"></select></label>
     <label>Doctor (auto mode) <select id="doctor"></select></label>
+    <details id="tuning"><summary>Voice tuning</summary>
     <label>Turn detection
       <select id="vad">
         <option value="server_vad">silence (fast, recommended)</option>
@@ -30,6 +31,7 @@
         <option value="far_field">laptop mic / speakers</option>
       </select>
     </label>
+    </details>
     <div class="buttons">
       <button id="live">Start live voice</button>
       <button id="auto">Run auto demo</button>

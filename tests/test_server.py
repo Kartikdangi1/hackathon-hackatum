@@ -45,7 +45,7 @@ def test_patient_prompt_carries_every_fact_and_vocab_rule():
 
 def test_tag_facts_offline_returns_known_ids_only():
     r = client.post("/api/tag_facts", json={"text": "Twenty a day, for thirty years."}).json()
-    assert r == {"fact_ids": []}
+    assert r == {"fact_ids": [], "leaks": []}
 
 
 def test_latency_percentile():
