@@ -1038,6 +1038,7 @@ async function startLive() {
     if (ttsCtx.state === "suspended") ttsCtx.resume().catch(() => {});
   };
   const stopSpeaking = () => {
+    if (patientTalking) (window.__vipEvents ||= []).push({ ev: "barge_in", at: Date.now() });   // the doctor cut him off
     speakAbort?.abort(); srcs.forEach((x) => { try { x.stop(); } catch {} }); srcs = []; clearTimeout(speakEndTimer);
     if (ttsGain) ttsGain.gain.value = 1;
     if (patientTalking) { patientTalking = false; meter.paused = false; state.avatar?.resetSpeechText?.(); setAvatarPhase("idle"); }
