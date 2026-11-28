@@ -208,6 +208,19 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
     return r.content
 
 
+async def tts_stream(text: str, voice: str, instructions: str):
+    """Raw PCM (24 kHz, 16-bit mono) chunks from the TTS model: it can only speak the text it is given."""
+    if fake():
+        return
+    body = {"model": TTS_MODEL, "voice": voice, "input": text, "instructions": voices.tts_style(instructions, voice),
+            "response_format": "pcm"}
+    async with _client().stream("POST", f"{BASE}/audio/speech", headers=_headers(), json=body, timeout=30) as r:
+        r.raise_for_status()
+        async for chunk in r.aiter_bytes(4800):
+            if chunk:
+                yield chunk
+
+
 def realtime_session_config(instructions: str, voice: str, vad: dict, noise: str | None = "far_field",
                             speed: float | None = None) -> dict:
     """The realtime session. For a patient it also gets the stable voice identity and base speed
@@ -217,8 +230,10 @@ def realtime_session_config(instructions: str, voice: str, vad: dict, noise: str
     output = {"voice": voice}
     if speed is not None:
         output["speed"] = min(max(speed, voices.API_SPEED[0]), voices.API_SPEED[1])
+    # Realtime is INPUT ONLY here (mic, turn detection, transcription). It must never speak: text output only, and the
+    # client never sends response.create. Patient audio comes from the TTS model alone (/api/speak).
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
-               "max_output_tokens": MAX_VOICE_TOKENS,
+               "output_modalities": ["text"], "max_output_tokens": 1,
                "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL, "language": "en",
                                                      "prompt": TRANSCRIBE_PROMPT},
                                    "noise_reduction": {"type": noise} if noise else None,

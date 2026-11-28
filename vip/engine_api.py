@@ -112,6 +112,34 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     return out
 
 
+class SpeakReq(BaseModel):
+    patient: str = "downplayer"
+    text: str
+    token: str
+    feeling: str = ""
+
+
+@router.post("/api/speak")
+async def speak(r: SpeakReq) -> StreamingResponse:
+    """THE patient's voice: pure TTS of a line the hard checks passed (signed by vip/mind.py). No conversational model is
+    involved, so it cannot produce words that are not in `text`; an unsigned or altered line is refused."""
+    if not mind.verify(r.text, r.token):
+        raise HTTPException(403, "this line did not pass the checks")
+    try:
+        p = prompts.persona("patients", r.patient)
+    except KeyError as e:
+        raise HTTPException(404, str(e)) from e
+    feeling = re.sub(r"[^\w ,.'-]", "", r.feeling)[:80]
+    delivery = (p.get("tts_instructions", "") + (f" Right now he feels: {feeling}. Let it colour the voice: angry or offended = clipped, "
+                "sharper; scared or shocked = quieter, slower, a catch; relieved = softer, a breath out; unsure = hesitant; "
+                "embarrassed = low and quick." if feeling else "")).strip()
+
+    async def gen():
+        async for chunk in llm.tts_stream(r.text, p["voice"], delivery):
+            yield chunk
+    return StreamingResponse(gen(), media_type="application/octet-stream", headers={"Cache-Control": "no-store", "X-Audio": "pcm16-24000-mono"})
+
+
 @router.post("/api/mind/turn")
 async def mind_turn(t: TextTurn) -> StreamingResponse:
     """Streamed THINK -> CHECK for the voice client: events {"type": "thinking"} at once, {"type": "feeling"} as soon as

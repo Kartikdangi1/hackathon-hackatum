@@ -16,7 +16,10 @@ and no further patient reply is produced. No other call decides behaviour, no as
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
+import os
 import re
 import time
 from typing import AsyncIterator
@@ -26,9 +29,21 @@ from vip import bad_news, companion, engine, hardcheck, inner_life, llm, prompts
 THINK_FORMAT = """THIS REPLY (everything below is about you, never read it out)
 Reply ONLY with a JSON object whose keys come in exactly this order:
 {"feeling": "a few plain words for how this lands on you right now", "thought": "one short private sentence: what you really think, which you do not say", "say": "what you say aloud", "leaving": "no"}
-"leaving": "no" = you stay; "satisfied" = you have what you came for and your "say" is your goodbye; "fed_up" = you have had enough and walk out, your "say" is your parting words."""
+"leaving": "no" = you stay; "satisfied" = you have what you came for, or the doctor has wrapped up (said goodbye, thanked you for coming) and you have nothing more to ask, so your "say" is your goodbye; "fed_up" = you have had enough and walk out, your "say" is your parting words."""
 
 _FEELING = re.compile(r'"feeling"\s*:\s*"((?:[^"\\]|\\.)*)"')
+
+
+_KEY = os.urandom(32)
+
+
+def sign(say: str) -> str:
+    """Only a line that passed the hard checks gets a token; the TTS endpoint speaks nothing without one."""
+    return hmac.new(_KEY, say.encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def verify(say: str, token: str) -> bool:
+    return bool(say) and hmac.compare_digest(sign(say), token or "")
 
 
 def trust_words(trust: float | None) -> str:
@@ -143,7 +158,7 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
     st["thoughts"] = (st.get("thoughts") or [])[-5:] + ([o["thought"]] if o["thought"] else [])
     if o["leaving"] != "no":
         st["ended"] = o["leaving"]
-    yield {"type": "final", **o, "ended": st["ended"], "state": st, "allowed": allowed, "withheld": g["withheld"],
+    yield {"type": "final", **o, "say_token": sign(o["say"]) if o["say"] else "", "ended": st["ended"], "state": st, "allowed": allowed, "withheld": g["withheld"],
            "proximity": g["proximity"], "trust": st["trust"], "trust_delta": g["trust_delta"], "why": g["why"],
            "problems": [] if not fell_back else ["fell back: " + "; ".join(problems)], "first_draft_problems": first_problems,
            "retried": retried, "fell_back": fell_back, "timings": timings}

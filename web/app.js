@@ -332,7 +332,7 @@ function resetSession() {
     history: [], latencies: [], leaks: [], plans: [], trustState: {}, voice: null,
     gateText: undefined, tok: { in: 0, cached: 0, out: 0 },
     snapshots: [], flow: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
-    agendaEnd: null, head: [],
+    agendaEnd: null, head: [], critical: [],
   });
   state.facts.clear();
   factNodes.forEach((li) => li.classList.remove("on", "leak"));
@@ -413,6 +413,12 @@ function openDebriefModal(autoReveal = false) {
 }
 
 // "Inside his head": shown only here, after the visit, never during the call.
+function renderCritical() {
+  const el = $("debug-critical");
+  if (!el) return;
+  el.innerHTML = (state.critical || []).map((c) => `<li style="color:#b00020"><b>CRITICAL</b> ${String(c.msg).replace(/</g, "&lt;")} <small>${String(c.detail || "").replace(/</g, "&lt;")}</small></li>`).join("") || "<li>none</li>";
+}
+
 function renderHead() {
   const box = $("db-head"), rows = $("db-head-rows");
   if (!box || !rows) return;
@@ -917,8 +923,9 @@ async function startLive() {
   const pc = new RTCPeerConnection();
   state.pc = pc;
   pc.ontrack = (e) => {
-    $("remote").srcObject = e.streams[0];
-    state.avatar?.connectAudioStream(e.streams[0]);
+    // Realtime is INPUT ONLY (mic, turn detection, transcription). Its audio track must stay silent: never played, never
+    // given to the avatar. The patient's voice is the TTS of the checked "say" (speakLine below).
+    $("remote").srcObject = e.streams[0]; $("remote").muted = true; $("remote").volume = 0;
   };
   state.cleanup = () => { info.close(); raw.getTracks().forEach((t) => t.stop()); };
   status(`Mic: ${info.label}. Connecting…`);
@@ -928,7 +935,10 @@ async function startLive() {
   let patientTalking = false;
   let lastSentSpeed = null;
   const dc = pc.createDataChannel("oai-events");
-  const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
+  const send = (ev) => {
+    if (ev.type === "response.create") { critical("client tried to send response.create to Realtime", ev); return; }   // never, by design
+    if (dc.readyState === "open") dc.send(JSON.stringify(ev));
+  };
   const audio = $("remote");
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
@@ -948,10 +958,7 @@ async function startLive() {
     clearTimeout(hold); hold = null;
     clearTimeout(gapTimer); gapTimer = null;
     clearTimeout(state.silenceTimer); state.silenceTimer = null;
-    if (patientTalking || waiting) {
-      send({ type: "response.cancel" });
-      send({ type: "output_audio_buffer.clear" });
-    }
+    if (patientTalking || waiting) stopSpeaking();
     if (liveDirective) {
       send({ type: "conversation.item.delete", item_id: liveDirective });
       liveDirective = null;
@@ -998,10 +1005,87 @@ async function startLive() {
   const thinking = new Thinking(state.avatar, personaTraits);
   const voiceName = state.cfg?.patient_cases?.[patient]?.identity?.name || "the patient";
   let thinkAbort = null, thinkInFlight = false, leaveAfter = "no", sessionEnded = false, lastTiming = null;
-  const speakInstructions = (fin) => [
-    `You are the voice of ${voiceName}, a patient at the doctor. Say EXACTLY the text after "Say this:", word for word, adding, changing or dropping nothing, and then stop.`,
-    `He feels: ${fin.feeling || "calm"}. Let that colour the voice: angry or offended = clipped and sharper; scared or shocked = quieter, slower, a catch in the voice; relieved = softer, a breath out; unsure = hesitant, trailing; embarrassed = low and quick.`,
-    `Say this: ${fin.say}`].filter(Boolean).join("\n");
+  // ---- SPEAK: pure TTS of the checked "say" (POST /api/speak, signed line). Streams 24 kHz PCM into WebAudio; the avatar's
+  // lip-sync follows this audio. No conversational model is ever involved in producing patient words or audio.
+  let ttsCtx = null, ttsGain = null, ttsDest = null, speakAbort = null, speakEndTimer = null, nextT = 0, srcs = [];
+  const ensureTts = () => {
+    if (!ttsCtx) {
+      ttsCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+      ttsGain = ttsCtx.createGain(); ttsDest = ttsCtx.createMediaStreamDestination();
+      ttsGain.connect(ttsCtx.destination); ttsGain.connect(ttsDest);
+      state.avatar?.connectAudioStream(ttsDest.stream);
+    }
+    if (ttsCtx.state === "suspended") ttsCtx.resume().catch(() => {});
+  };
+  const stopSpeaking = () => {
+    speakAbort?.abort(); srcs.forEach((x) => { try { x.stop(); } catch {} }); srcs = []; clearTimeout(speakEndTimer);
+    if (ttsGain) ttsGain.gain.value = 1;
+    if (patientTalking) { patientTalking = false; meter.paused = false; state.avatar?.resetSpeechText?.(); setAvatarPhase("idle"); }
+  };
+  const onSpeechEnd = () => {
+    patientTalking = false; meter.paused = false; state.lastPatientDoneAt = performance.now();
+    state.avatar?.resetSpeechText?.(); setAvatarPhase("idle");
+    if (leaveAfter !== "no" && !sessionEnded) { const how = leaveAfter; leaveAfter = "no"; endVisit(how); }   // hard end: nothing after
+  };
+  const onAudioStart = (fin) => {
+    patientTalking = true; meter.paused = true; waiting = false;
+    setAvatarPhase("speaking"); status("Patient speaking…");
+    currentPatientTranscript = fin.say;
+    say("patient", fin.say, patient);                                  // the bubble is exactly "say"
+    state.avatar?.pushSpeechText?.(fin.say); state.avatar?.endSpeechText?.(fin.say);
+    const now = performance.now();
+    if (lastTiming && !lastTiming.audio_at) {
+      lastTiming.audio_at = now;
+      lastTiming.tts_first_audio_ms = Math.round(now - lastTiming.sent_at);
+      lastTiming.total_ms = Math.round(now - (lastTiming.doctor_stopped_at || userEnd));
+      (state.timings ||= []).push(lastTiming);
+      (window.__vipTimings ||= []).push({ ...lastTiming });
+    }
+    latency(Math.round(now - (userEnd || speechStopped)), `you stopped→patient audio (think ${lastTiming?.think_ms} + check ${lastTiming?.check_ms} + TTS first audio ${lastTiming?.tts_first_audio_ms} ms)`);
+    (window.__patientSays ||= []).push({ say: fin.say, feeling: fin.feeling, at: Date.now() });
+    api("/api/tag_facts", { patient, text: fin.say, question: [...state.history].reverse().find((h) => h.role === "doctor")?.text || "" })
+      .then((r) => r.json()).then((r) => {
+        const earned = new Set(state.facts);
+        markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
+      }).catch(() => {});
+  };
+  const speakLine = async (fin) => {
+    ensureTts(); speakAbort?.abort(); speakAbort = new AbortController();
+    let started = false, carry = new Uint8Array(0);
+    const keep = window.__capturePatientAudio ? [] : null;
+    try {
+      const r = await fetch(apiUrl("/api/speak"), { method: "POST", headers: { "Content-Type": "application/json" }, signal: speakAbort.signal,
+        body: JSON.stringify({ patient, text: fin.say, token: fin.say_token, feeling: fin.feeling }) });
+      if (!r.ok) throw new Error(`speak ${r.status}`);
+      const rd = r.body.getReader();
+      for (;;) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        const u8 = new Uint8Array(carry.length + value.length); u8.set(carry); u8.set(value, carry.length);
+        const n = u8.length - (u8.length % 2); carry = u8.slice(n);
+        if (!n) continue;
+        const i16 = new Int16Array(u8.slice(0, n).buffer), f32 = new Float32Array(i16.length);
+        for (let k = 0; k < i16.length; k++) f32[k] = i16[k] / 32768;
+        if (keep) keep.push(i16);
+        const buf = ttsCtx.createBuffer(1, f32.length, 24000); buf.copyToChannel(f32, 0);
+        const src = ttsCtx.createBufferSource(); src.buffer = buf; src.connect(ttsGain);
+        const t = Math.max(ttsCtx.currentTime + 0.02, nextT); src.start(t); nextT = t + buf.duration; srcs.push(src);
+        if (!started) { started = true; onAudioStart(fin); }
+      }
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      critical("TTS failed", e.message);
+      if (!started) onAudioStart(fin);
+    }
+    if (keep) (window.__patientAudio ||= []).push({ say: fin.say, pcm: keep.map((a) => Array.from(a)).flat() });
+    clearTimeout(speakEndTimer);
+    speakEndTimer = setTimeout(onSpeechEnd, Math.max(0, (nextT - ttsCtx.currentTime) * 1000) + 80);
+  };
+  const critical = (msg, detail) => {
+    console.error("PATIENT AUDIO CRITICAL:", msg, detail);
+    (state.critical ||= []).push({ at: Date.now(), msg, detail: typeof detail === "string" ? detail : JSON.stringify(detail || "").slice(0, 300) });
+    renderCritical();
+  };
   const endVisit = (how) => {
     sessionEnded = true;
     if (how === "fed_up") {
@@ -1019,6 +1103,7 @@ async function startLive() {
     (state.head ||= []).push({ turn: state.head.length + 1, doctor: [...state.history].reverse().find((h) => h.role === "doctor")?.text || "",
       say: fin.say, thought: fin.thought, feeling: fin.feeling, leaving: fin.leaving });
     const lastQ = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
+    (window.__vipHead ||= []).push({ doctor: lastQ, say: fin.say, leaving: fin.leaving, ended: fin.ended, feeling: fin.feeling, thought: fin.thought, retried: fin.retried, fell_back: fin.fell_back });
     recordFlowNode(lastQ, fin.trust_delta || 0, fin.why || [], (fin.allowed || []).map((a) => a.id), fin.leaving === "fed_up" ? "walkout" : null);
     if (fin.avatar) { state.avatar?.applyServerSpec(fin.avatar); renderAvatarHud(fin.avatar); }
     if (fin.trust != null) { state.voice.trust = fin.trust; state.trustState = { trust: fin.trust, trust_vector: fin.avatar?.trust_vector }; trustMeter(); }
@@ -1031,8 +1116,9 @@ async function startLive() {
     currentPatientTranscript = "";
     state.avatar?.resetSpeechText?.();
     asked = performance.now(); waiting = true;
-    send({ type: "response.create", response: { conversation: "none", output_modalities: ["audio"], instructions: speakInstructions(fin) } });
-    if (leaveAfter !== "no") setTimeout(() => { if (!sessionEnded && !patientTalking) endVisit(leaveAfter); }, 12000);   // safety net
+    lastTiming.sent_at = performance.now();
+    speakLine(fin);
+    if (leaveAfter !== "no") setTimeout(() => { if (!sessionEnded && !patientTalking) endVisit(leaveAfter); }, 15000);   // safety net
   };
   const think = async (question, resumedFrom = "") => {
     if (sessionEnded) return;
@@ -1084,13 +1170,8 @@ async function startLive() {
         if (thinkInFlight) {                       // he was still thinking: drop it, wait for the whole turn, think again
           thinkAbort?.abort(); thinkInFlight = false; thinking.cancel();
         }
-        if (waiting && !patientTalking) {
-          // Model hasn't started speaking yet: cancel silently so it never talks over the doctor.
-          send({ type: "response.cancel" });
-          waiting = false;
-          thinking.cancel();
-        }
-        if (patientTalking) audio.volume = 0.08; // nearly silent pause while doctor speaks
+        if (waiting && !patientTalking) { waiting = false; thinking.cancel(); speakAbort?.abort(); }   // never talks over the doctor
+        if (patientTalking && ttsGain) ttsGain.gain.value = 0.08;   // nearly silent while the doctor speaks
         setAvatarPhase("listening");
         status("Listening…"); break;
       case "input_audio_buffer.speech_stopped":
@@ -1130,16 +1211,11 @@ async function startLive() {
           if (patientTalking && currentPatientTranscript.trim()) {
             cutOffDraft = currentPatientTranscript.trim();
           }
-          send({ type: "response.cancel" });
-          send({ type: "output_audio_buffer.clear" });
-          waiting = false;
-          if (patientTalking) {
-            state.voice.interruptions++;
-            cutIn = true;
-            setAvatarPhase("interrupted");
-          }
+          const was = patientTalking;
+          stopSpeaking(); waiting = false;
+          if (was) { state.voice.interruptions++; cutIn = true; setAvatarPhase("interrupted"); }
         }
-        audio.volume = 1;
+        if (ttsGain) ttsGain.gain.value = 1;
         // If this fragment continues the doctor's previous turn ("or any pain other than that", "else"),
         // combine it with the previous turn so the engine & model see the full question.
         const isContinuation = !pending && lastDoctorTurn.text
@@ -1159,64 +1235,13 @@ async function startLive() {
         }
         break;
       }
-      case "output_audio_buffer.stopped": case "output_audio_buffer.cleared":
-        state.avatar?.resetSpeechText?.();
-        patientTalking = false; meter.paused = false; audio.volume = 1;
-        state.lastPatientDoneAt = performance.now();
-        state.avatar?.resetSpeechText?.();
-        setAvatarPhase("idle");
-        if (lastTiming && !lastTiming.logged) { lastTiming.logged = true; }
-        if (leaveAfter !== "no" && ev.type === "output_audio_buffer.stopped" && !sessionEnded) {
-          const how = leaveAfter; leaveAfter = "no";
-          endVisit(how);                            // he said his goodbye / parting words: the visit hard-ends, no more replies
-        }
-        break;
-      case "output_audio_buffer.started":
-      case "response.output_audio.delta":
-      case "response.audio.delta":
-        if (!patientTalking) { patientTalking = true; meter.paused = true; setAvatarPhase("speaking"); }
-        if (waiting) {
-          waiting = false;
-          const now = performance.now();
-          modelMs = Math.round(0.7 * modelMs + 0.3 * (now - asked));
-          if (lastTiming && !lastTiming.audio_at) {
-            lastTiming.audio_at = now;
-            lastTiming.first_audio_ms = Math.round(now - lastTiming.sent_at);
-            lastTiming.total_ms = Math.round(now - (lastTiming.doctor_stopped_at || userEnd));
-            (state.timings ||= []).push(lastTiming);
-          }
-          latency(Math.round(now - userEnd), ptt
-            ? `release→patient audio (human target ${target} ms; model ${Math.round(now - asked)} ms)`
-            : `you stopped→patient audio: silence ${Math.round(speechStopped - userEnd)} + transcript ${Math.round(transcribed - speechStopped)} + model ${Math.round(now - asked)} ms`);
-          status("Patient speaking…");
-        }
-        break;
-      case "response.output_audio_transcript.delta":
-      case "response.audio_transcript.delta":
-        currentPatientTranscript += ev.delta || "";
-        state.avatar?.pushSpeechText?.(ev.delta || "");
-        break;
-      case "response.output_audio_transcript.done":
-      case "response.audio_transcript.done":
-        if (ev.item_id) liveItems.push(ev.item_id);
-        currentPatientTranscript = ev.transcript || currentPatientTranscript;
-        state.avatar?.endSpeechText?.(ev.transcript || null);
-        say("patient", ev.transcript || "…", patient);
-        { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
-          api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
-            .then((r) => {
-              const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
-              markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
-              if (r.fact_ids?.length) {
-                state.avatar?.update({
-                  trust: state.trustState.trust,
-                  trust_vector: state.trustState.trust_vector,
-                  fact_ids: r.fact_ids,
-                  phase: patientTalking ? "speaking" : "idle",
-                });
-                renderAvatarHud(state.avatar?.getSnapshot()?.state);
-              }
-            }).catch(() => {}); }
+      // Realtime must never produce patient output. If it ever does, that is a critical failure: cancel it, never play it,
+      // log it and show it in the debug panel.
+      case "response.created": case "output_audio_buffer.started": case "response.output_audio.delta": case "response.audio.delta":
+      case "response.output_audio_transcript.delta": case "response.audio_transcript.delta": case "response.output_text.delta":
+      case "response.output_audio_transcript.done": case "response.audio_transcript.done": case "response.output_text.done":
+        critical(`Realtime produced patient output (${ev.type})`, ev.transcript || ev.delta || ev.response?.id || "");
+        send({ type: "response.cancel" });
         break;
       case "response.done":
         if (ev.response?.usage) tokens(ev.response.usage);
@@ -1245,10 +1270,8 @@ async function startLive() {
       if (downAt) return;
       downAt = performance.now();
       if (patientTalking || waiting) {
-        send({ type: "response.cancel" });
-        send({ type: "output_audio_buffer.clear" });
-        waiting = false;
-        if (patientTalking) state.voice.interruptions++;
+        const was = patientTalking; stopSpeaking(); thinkAbort?.abort(); waiting = false;
+        if (was) state.voice.interruptions++;
         setAvatarPhase("interrupted");
       }
       send({ type: "input_audio_buffer.clear" });
@@ -1495,6 +1518,7 @@ function logPayload() {
     history: state.history, latencies: state.latencies, facts: [...state.facts],
     leaks: state.leaks, tokens: state.tok, plans: state.plans,
     avatar_final: state.avatar?.getSnapshot()?.state || null,
+    critical: state.critical || [],
     head: state.head || [],            // per turn: doctor said / patient said / patient thought / feeling (teacher view)
     voice_timings: state.timings || [],
   };

@@ -108,9 +108,8 @@ VOICE CONVERSATION RULES
   then naturally weave your interrupted thought together with what they just added.
 - Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
-VOICE_ACTOR = """You are only the VOICE of {name}, a patient at the doctor's. You never decide what to say: each time you are
-asked, you are given the exact words, and you say exactly those words, nothing added, changed or dropped, then stop. Never
-answer the doctor on your own, never greet, never fill a silence. Delivery: {delivery}"""
+VOICE_ACTOR = """You are a silent listener (microphone input and transcription only). You never speak and never answer anyone;
+the patient's voice is produced elsewhere. Never produce any output. {name} {delivery}"""
 
 # (old) How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,
 # pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
