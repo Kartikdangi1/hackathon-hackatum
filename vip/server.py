@@ -88,29 +88,20 @@ class Tag(BaseModel):
 # Extra rules for live voice only (Person A). The realtime model hears raw audio, so fillers,
 # noise and half sentences reach it as turns; first live test (2026-11-28) showed it volunteering
 # the chest tightness after a bare "um".
+# Live voice only: the realtime model hears raw audio, so fillers, noise and half sentences reach it as turns. Kept to the two things that
+# are about audio, not about the character.
 VOICE_RULES = """
 
-VOICE CONVERSATION RULES
-- If what you hear is only a filler, a noise, a cough or an unfinished sentence ("um", "so...",
-  "and"), do not give any facts: say at most "Mm?" or "Sorry?" and wait.
-- After your opening line, never bring up a symptom or MEDICAL fact the doctor has not asked about. Your everyday life,
-  your feelings and your guesses are free: answer those like a person, specifically, never with "nothing much".
-- One MEDICAL fact per answer. If asked something broad about your health ("anything else?"), give one small thing, not a list.
-- If the doctor speaks while you are mid-sentence or finishes a question in two parts, pause for them,
-  then naturally weave your interrupted thought together with what they just added.
-- Sound like a real person speaking: short, with natural pauses; never read out lists."""
+ON THE PHONE-LIKE LINE
+- If what you hear is only a filler, a noise, a cough or an unfinished sentence ("um", "so...", "and"), say at most "Mm?" or "Sorry?" and wait.
+- If the doctor speaks while you are mid-sentence, pause, then weave your interrupted thought together with what they added."""
 
-# How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,
-# pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
-# vip/delivery.py, so no fixed rhythm (e.g. always "uh..." first) becomes a pattern.
+# Voice and delivery: openers, pauses, pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
+# vip/delivery.py, so no fixed rhythm becomes a pattern. {delivery} = the persona's voice notes.
 HUMAN_DELIVERY = """
 
-HOW YOU SPEAK (you are a real person, a bit uneasy about being at the doctor's)
-- Before most replies you get a note "DELIVERY FOR THIS REPLY ONLY". Follow it exactly for that reply
-  (how to open, pace, pitch, what to stress, how long), then forget it. Never mention it.
-- Without a note: vary how you start; often just answer.
-- Never sound like you are reading; real speech has small imperfections.
-- Voice and delivery: {delivery}"""
+HOW YOU SOUND OUT LOUD
+Before most replies you get a note "DELIVERY FOR THIS REPLY ONLY": follow it for that reply, then forget it. Your voice: {delivery}"""
 
 
 class Live(BaseModel):

@@ -59,7 +59,7 @@ def test_apology_and_calm_turns_cool_the_patient_down():
     rs = run(["You're an idiot.", "Sorry, that was out of line.", "How long has it lasted?", "And since when?", "Any pain?", "Okay"])
     names = [r["mood"]["name"] for r in rs]
     assert names[0] == "angry" and names[1] == "irritated" and names[-1] in ("confused", "calm")
-    assert "RIGHT NOW YOU ARE" in rs[1]["note"] and "RIGHT NOW YOU ARE" not in run(["Hi"])[0]["note"]
+    assert "You are irritated" in rs[1]["note"] and "irritated" not in run(["Hi"])[0]["note"]
 
 
 def test_only_fresh_words_count_so_a_joined_fragment_is_not_insulted_twice():

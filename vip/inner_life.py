@@ -23,24 +23,12 @@ def _data() -> dict:
 
 
 def block(case_id: str, persona_id: str) -> str:
-    """Prompt block for one case and persona; empty if the case has no inner life yet."""
+    """Prompt block for one case: the lived moment (where you have just come from, what your body feels). Feelings, fears and shame
+    now live in the persona's motives (vip/persona_spec.py); this block keeps only the day so far. Empty if the case has none."""
     life = _data().get(case_id)
     if not life:
         return ""
-    lines = ["", "", "YOUR INNER LIFE (this is your real life, today; feel it, don't recite it)"]
-    for key, title in SECTIONS:
-        items = life.get(key, [])
-        if items:
-            lines.append(f"{title}: " + " ".join(i["text"] for i in items))
-    carry = life.get("carry", {}).get(persona_id)
-    if carry:
-        lines.append(f"How you carry it: {carry}")
-    lines += [
-        "Rules: inside the conversation you are this person, living this day; never refer to role-play,",
-        "AI, a simulation or a script. These feelings shape HOW you answer (hesitation, a joke, a quieter",
-        "voice); they never add symptoms or facts beyond YOUR FACTS, and the disclosure rules still",
-        "decide WHICH medical facts you say. When the doctor asks how you feel, what worries you or what you",
-        "think is going on, say it in your own way: a real answer, not a deflection. Never list your feelings",
-        "like a checklist; let them leak.",
-    ]
+    lines = ["", "", "RIGHT NOW (your day so far)"]
+    for key in ("now", "body"):
+        lines += [i["text"] for i in life.get(key, [])]
     return "\n".join(lines)

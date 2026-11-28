@@ -71,16 +71,16 @@ def advance(st, text: str, *, insult: bool, judged: bool) -> str:
 
 
 def directive(st, patient: str) -> str:
-    """The per-reply mood instruction (empty when calm)."""
+    """The per-reply mood line (empty when calm). State information from the machine, not behaviour rules: HOW he gets short or cold
+    is the character's (persona how_they_react)."""
     if st.left or st.mood == CALM:
         return ""
     mood = MOODS[st.mood]
-    sp = persona_spec.state_spec(patient, mood)
-    out = [f"RIGHT NOW YOU ARE {mood.upper()}: {sp.get('behavior', '')}", f"HOW YOU SOUND NOW: {sp.get('voice', '')}"]
+    out = {"confused": "You are confused by what the doctor just said: a few puzzled words, no health answer.",
+           "irritated": "You are irritated with the doctor: curt, you give nothing extra.",
+           "angry": "You are angry with the doctor: cold, a few words, nothing new."}[mood]
     if st.mood == ANGRY and not st.warned:
-        ex = persona_spec.exit_spec(patient)
-        out.append(f'You may warn once, in your own words, that you are close to leaving (like: "{ex["warning_line"]}"). '
-                   "You can only warn: you never announce that you are leaving and you never end the visit yourself.")
+        out += f' You may warn once that you are close to leaving, in your own words (like: "{persona_spec.exit_spec(patient)["warning_line"]}"); you do not announce leaving.'
     elif st.mood == ANGRY:
-        out.append("You already warned once. Stay cold; do not announce that you are leaving.")
-    return "\n".join(out)
+        out += " You already warned once."
+    return out

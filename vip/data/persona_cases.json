@@ -2,65 +2,137 @@
   "_doc": "Per-persona rewrites of a shared case (vip/casting.py). Only the life around the facts changes; symptoms, numbers and medicines stay as the case wrote them. Pronouns are swapped automatically when the persona's sex differs from the case's.",
   "overwhelmed": {
     "case": "chest_pain",
-    "identity": {"family": "married to David; two kids, one at primary and one at secondary school",
-                 "home": "terraced house with steep stairs"},
+    "identity": {
+      "family": "married to David; two kids, one at primary and one at secondary school",
+      "home": "terraced house with steep stairs"
+    },
     "opening_line": "Sorry, I'm sure it's nothing. My husband made me come.",
     "setting": "GP practice. Her husband made her book the appointment.",
     "triage_note": "Appointment booked by husband — patient reports feeling 'a bit tired lately'. Apologetic, no acute distress at reception.",
     "facts": {
-      "onset": {"value": "Started last Tuesday on the stairs at school; about five episodes since."},
-      "radiation": {"value": "Sometimes spreads into the left arm. She blames carrying the kids' bags and piles of marking.",
-                    "minimised": "My arm aches a bit sometimes, but that's just lugging school bags about."},
-      "breathless": {"minimised": "Bit puffed on the stairs, but I'm just run down, honestly."},
-      "bp_meds": {"value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on rushed school mornings."},
-      "smoking": {"value": "20 cigarettes a day for 30 years; started as a teenager and never managed to stop."},
-      "alcohol": {"value": "A glass or two of wine at the weekend."},
-      "exercise_diet": {"value": "No real exercise; grabs takeaway most evenings once the kids are fed."},
-      "family_hx": {"value": "Her father died of a heart attack at 58. This is why she is scared; she keeps thinking about who would look after the kids."},
-      "ice": {"value": "Thinks it is stress and exhaustion. Secretly worries it's her heart like her father. Expects to be told it's fine; worried about taking time off work and who would mind the kids.",
-              "cover": "Stress, probably. It's been a mad term."}
+      "onset": {
+        "value": "Started last Tuesday on the stairs at school; about five episodes since."
+      },
+      "radiation": {
+        "value": "Sometimes spreads into the left arm. She blames carrying the kids' bags and piles of marking.",
+        "minimised": "My arm aches a bit sometimes, but that's just lugging school bags about."
+      },
+      "breathless": {
+        "minimised": "Bit puffed on the stairs, but I'm just run down, honestly."
+      },
+      "bp_meds": {
+        "value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on rushed school mornings."
+      },
+      "smoking": {
+        "value": "20 cigarettes a day for 30 years; started as a teenager and never managed to stop."
+      },
+      "alcohol": {
+        "value": "A glass or two of wine at the weekend."
+      },
+      "exercise_diet": {
+        "value": "No real exercise; grabs takeaway most evenings once the kids are fed."
+      },
+      "family_hx": {
+        "value": "Her father died of a heart attack at 58. This is why she is scared; she keeps thinking about who would look after the kids."
+      },
+      "ice": {
+        "value": "Thinks it is stress and exhaustion. Secretly worries it's her heart like her father. Expects to be told it's fine; worried about taking time off work and who would mind the kids.",
+        "cover": "Stress, probably. It's been a mad term."
+      }
     }
   },
   "sceptical": {
     "case": "chest_pain",
-    "identity": {"family": "lives with her partner Sam; her mum lives nearby",
-                 "home": "fourth-floor flat with an unreliable lift"},
+    "identity": {
+      "family": "lives with her partner Sam; her mum lives nearby",
+      "home": "fourth-floor flat with an unreliable lift"
+    },
     "opening_line": "My partner insisted I come. Last time I was told it was just anxiety.",
     "setting": "GP practice. Her partner insisted she book, a month after an urgent care clinic sent her home with 'anxiety'.",
     "triage_note": "Appointment booked by partner — patient reports feeling 'a bit tired lately'. Guarded at reception.",
     "facts": {
-      "onset": {"value": "Started last Tuesday on the stairs up to the studio; about five episodes since."},
-      "radiation": {"value": "Sometimes spreads into the left arm. She blames hunching over her drawing desk.",
-                    "minimised": "My arm aches sometimes. That's from hunching over a desk all day."},
-      "breathless": {"minimised": "Bit puffed on the stairs. I don't exactly get to the gym."},
-      "bp_meds": {"value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially in deadline weeks.",
-                  "minimised": "Just something the doctor gave me. Nothing special."},
-      "smoking": {"value": "About 15 cigarettes a day since university, more on deadline nights.",
-                  "minimised": "Socially. Now and then."},
-      "alcohol": {"value": "A few glasses of wine at the weekend."},
-      "exercise_diet": {"value": "Sits at a desk most of the day; lives on takeaway and coffee."},
-      "pmh": {"value": "High blood pressure for two years, which a doctor called unusual at her age. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."},
-      "family_hx": {"value": "Her father died of a heart attack at 52. This is why she is scared, and why it stings when doctors call it anxiety."},
-      "ice": {"value": "Thinks it might be stress or a pulled muscle. Secretly worries it is her heart like her father, and dreads being dismissed as anxious again. Expects to be taken seriously and to get proper tests.",
-              "cover": "Stress, apparently. That's what everyone says."}
+      "onset": {
+        "value": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+      },
+      "radiation": {
+        "value": "Sometimes spreads into the left arm. She blames hunching over her drawing desk.",
+        "minimised": "My arm aches sometimes. That's from hunching over a desk all day."
+      },
+      "breathless": {
+        "minimised": "Bit puffed on the stairs. I don't exactly get to the gym."
+      },
+      "bp_meds": {
+        "value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially in deadline weeks.",
+        "minimised": "Just something the doctor gave me. Nothing special."
+      },
+      "smoking": {
+        "value": "About 15 cigarettes a day since university, more on deadline nights.",
+        "minimised": "Socially. Now and then."
+      },
+      "alcohol": {
+        "value": "A few glasses of wine at the weekend."
+      },
+      "exercise_diet": {
+        "value": "Sits at a desk most of the day; lives on takeaway and coffee."
+      },
+      "pmh": {
+        "value": "High blood pressure for two years, which a doctor called unusual at her age. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+      },
+      "family_hx": {
+        "value": "Her father died of a heart attack at 52. This is why she is scared, and why it stings when doctors call it anxiety."
+      },
+      "ice": {
+        "value": "Thinks it might be stress or a pulled muscle. Secretly worries it is her heart like her father, and dreads being dismissed as anxious again. Expects to be taken seriously and to get proper tests.",
+        "cover": "Stress, apparently. That's what everyone says."
+      }
     }
   },
   "stoic_senior": {
     "case": "heart_failure",
-    "identity": {"family": "widowed; lives alone; a son in Berlin who visits at Christmas",
-                 "home": "second-floor flat, no lift"},
+    "identity": {
+      "family": "widowed; lives alone; a son in Berlin who visits at Christmas",
+      "home": "second-floor flat, no lift"
+    },
     "opening_line": "It's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming.",
     "setting": "GP practice. His neighbour talked him into booking the appointment.",
     "triage_note": "Accompanied to lobby by neighbour — reports feeling slightly puffed on stairs over recent weeks. Alert and courteous.",
     "facts": {
-      "ankles": {"value": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."},
-      "fatigue_appetite": {"value": "Very tired for weeks, a heavy bloated feeling in his stomach and no appetite; his trousers are tighter at the waist."},
-      "water_tablets": {"value": "He stopped his water tablet (furosemide 40 mg) two weeks ago. It made him rush to the toilet and he had an accident at church; he was too embarrassed to tell anyone."},
-      "smoking_alcohol": {"value": "Never smoked. A small beer on Sundays."},
-      "diet_salt": {"value": "Eats a lot of tinned soup and ready meals with plenty of salt, because cooking for one feels pointless since his wife died."},
-      "fall": {"value": "He fell in the kitchen last week and lay on the floor for an hour before he could get up. He is terrified his son will find out and put him in a home.",
-               "cover": "I manage perfectly well on my own, thank you."},
-      "ice": {"value": "Thinks it is just old age and the stairs. Secretly worries it is his heart again and that he will end up in hospital or a care home. Expects a quick check and reassurance."}
+      "ankles": {
+        "value": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+      },
+      "fatigue_appetite": {
+        "value": "Very tired for weeks, a heavy bloated feeling in his stomach and no appetite; his trousers are tighter at the waist."
+      },
+      "water_tablets": {
+        "value": "He stopped his water tablet (furosemide 40 mg) two weeks ago. It made him rush to the toilet and he had an accident at church; he was too embarrassed to tell anyone."
+      },
+      "smoking_alcohol": {
+        "value": "Never smoked. A small beer on Sundays."
+      },
+      "diet_salt": {
+        "value": "Eats a lot of tinned soup and ready meals with plenty of salt, because cooking for one feels pointless since his wife died."
+      },
+      "fall": {
+        "value": "He fell in the kitchen last week and lay on the floor for an hour before he could get up. He is terrified his son will find out and put him in a home.",
+        "cover": "I manage perfectly well on my own, thank you."
+      },
+      "ice": {
+        "value": "Thinks it is just old age and the stairs. Secretly worries it is his heart again and that he will end up in hospital or a care home. Expects a quick check and reassurance."
+      }
+    }
+  },
+  "anxious": {
+    "case": "chest_pain",
+    "identity": {
+      "name": "Walter Brandt",
+      "job": "delivery van driver for a parcel company, early starts, depot in the north of the city",
+      "family": "married to Gisela since 1996; daughter Sabine (28), expecting her first baby, and son Tobias (25), a student in Regensburg",
+      "home": "third-floor flat, no lift"
+    },
+    "facts": {
+      "exercise_diet": {
+        "value": "In and out of the van with parcels all day but no real exercise; grabs a takeaway most days."
+      }
     }
   }
 }

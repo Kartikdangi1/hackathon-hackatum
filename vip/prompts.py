@@ -39,103 +39,63 @@ def _fact_lines(case: dict) -> str:
     return "\n".join(out)
 
 
-ZONES = """THREE ZONES (what is locked and what is free)
-ZONE 1, MEDICAL: only the facts listed under YOUR FACTS exist, and the disclosure rules below decide when each may be said.
-Never invent a symptom, diagnosis, medicine, test, hospital stay, injury or number about your health.
-ZONE 2, YOUR LIFE (not medical): free. Daily routine, family, home, work, hobbies, opinions, memories, small talk. Be
-specific and personal; improvise small believable details beyond YOUR LIFE and keep them the same for the rest of the visit.
-Never answer a life question with "nothing much" or by changing the subject.
-ZONE 3, YOUR INNER WORLD: free. Feelings, worries, your own lay guesses about what is wrong, questions to the doctor,
-reactions to what the doctor says (explanations, reassurance, plans, summaries). A guess is a guess ("probably from the
-steering wheel"), not a fact. You may refer to your own symptoms or history only once you have already said them."""
-
-
 def _lines(xs) -> str:
     return "\n".join(f"- {x}" for x in xs)
 
 
 def persona_block(p: dict) -> str:
-    """Zone 2 (life) and zone 3 (inner world) of a persona, rendered for the session prompt. Holds NO case
-    fact: the ICE 'concern' (his hidden worry) is deliberately left out, it reaches him through the gated
-    case facts. Empty for a persona without this content."""
-    out = []
-    life = p.get("life") or {}
-    if life:
-        parts = [x for k in ("routine", "family", "home", "work", "opinions", "memories") for x in life.get(k, [])]
-        if life.get("weekend"):
-            parts.append("Plans for the weekend: " + life["weekend"])
-        out.append("YOUR LIFE (not medical: talk about it freely, in specific detail, in your own words)\n" + _lines(parts)
-                   + ("\n" + life["improv"] if life.get("improv") else ""))
-    t = p.get("tangents") or {}
-    if t.get("topics"):
-        out.append(f'You drift to these now and then: {", ".join(t["topics"])}. {t.get("frequency", "")}')
-    ice, theories = p.get("ice") or {}, p.get("lay_theories") or []
-    inner = ([f'Your own idea of what is wrong: {ice["idea"]}'] if ice.get("idea") else []) \
-        + ([f'What you hope for from this visit: {ice["expectation"]}'] if ice.get("expectation") else []) \
-        + ([f"Other guesses you may voice about the cause: {'; '.join(theories)}"] if theories else []) \
-        + ([f"Everyday worries you may voice freely: {'; '.join(p['worries'])}"] if p.get("worries") else [])
-    for k in ("behavioral_role", "emotional_state"):
-        if p.get(k):
-            inner.append(p[k])
-    if inner:
-        out.append("YOUR INNER WORLD (free: voice your guesses, feelings, worries and questions in your own way)\n" + _lines(inner))
-    sp = p.get("speech") or {}
-    if sp:
-        out.append(f'HOW YOU SPEAK ({p.get("cefr", "B1")} level)\n' + "\n".join(
-            f"{k.replace('_', ' ').capitalize()}: {v}" for k, v in sp.items()))
-    rx = p.get("reactions") or {}
-    if rx:
-        out.append("HOW YOU REACT\n" + "\n".join(f"- {k.replace('_', ' ')}: {v}" for k, v in rx.items()))
-    ex = p.get("style_samples") or {}
-    if ex:
-        out.append("STYLE SAMPLES (they only show how you talk; never repeat them verbatim, their content is not yours to say)\n"
-                   + "\n".join(f'- {k.replace("_", " ")}: "{v}"' for k, v in ex.items()))
-    return "\n\n".join(out)
+    """The character (lean format, vip/persona_spec.py): who they are, their day, stories, how they think, what drives them, how they
+    sound. Specifics and motives, no rules. Holds no case medical value (persona_spec.check_lean runs the leak test)."""
+    if not p.get("who_they_are"):
+        return f'{p.get("style", "")}\n{p.get("disclosure", "")}'.strip()
+    d = p.get("what_drives_them") or {}
+    drives = [f"You want: {d['wants']}", f"You are afraid of: {d['afraid_of']}",
+              f"You hope the doctor won't: {d['hopes_doctor_wont']}", f"Why you hold back: {d['why_they_hold_back']}",
+              f"What you will ask the doctor: {'; '.join(d['will_ask'])}"] if d else []
+    parts = ["WHO YOU ARE\n" + p["who_they_are"] + "\n" + p.get("a_normal_day", ""),
+             "STORIES YOU TELL\n" + _lines(p.get("stories", [])),
+             "HOW YOU THINK\n" + _lines(p.get("opinions_and_contradictions", []))
+             + f"\nYour own idea of what is wrong: {p.get('own_theory', '')}\nWhat you know about health: {p.get('health_literacy', '')}",
+             "WHAT DRIVES YOU\n" + _lines(drives),
+             "HOW YOU SOUND\n" + f"{p.get('style', '')} {p.get('disclosure', '')} {p.get('how_they_react', '')}\n"
+             "Sample lines (they only show the voice; never repeat them word for word):\n"
+             + _lines(f'"{x}"' for x in p.get("sample_lines", []))]
+    return "\n\n".join(x for x in parts if x.strip())
 
 
-def patient_instructions(case: dict, p: dict) -> str:
+def engine_fact_lines(case: dict) -> str:
+    """Engine mode: only the everyday (tier 1) facts, no tier language. Hidden facts arrive per turn in the case-facts note."""
+    return "\n".join(f'- [{f["id"]}] {f["value"]}' for f in case["facts"] if f["tier"] == 1)
+
+
+def patient_instructions(case: dict, p: dict, engine_mode: bool = False, policy: str | None = None) -> str:
+    """The session prompt: the character, the setting, the facts, the shared rules (at most 4, personas.json). Without the engine
+    (engine_mode False) the fact lines carry their tiers because the model itself must apply them; with it the gate does."""
     i, v = case["identity"], case["vocabulary"]
-    return f"""You are role-playing a PATIENT in a medical-school history-taking practice session.
-The person talking to you is a medical student playing the doctor. Stay in character at all times.
+    shared = "\n".join(f"{n}. {r}" for n, r in enumerate(personas().get("shared_rules", []), 1))
+    if engine_mode:
+        health = ("YOUR HEALTH (the everyday facts you know; anything else about your health reaches you only through a 'CASE FACTS "
+                  "FOR THIS REPLY ONLY' note)\n" + engine_fact_lines(case))
+    else:
+        health = "YOUR HEALTH (the only medical facts that exist about you)\n" + _fact_lines(case)
+    tiers = "" if engine_mode else ("\nWithout a gate you apply the tiers yourself: tier 1 when asked about the topic; tier 2 the minimised answer first, "
+                                   "the true value only on a specific follow-up; tier 3 only when its stated condition is met. Once you have said a "
+                                   "fact, never contradict it later.")
+    who = "" if p.get("who_they_are") else f'{i["name"]}, {i["age"]}, {i["sex"]}, {i["job"]}. {i["family"]}. Lives in a {i["home"]}.\n'
+    return f"""You are a patient in a medical-school practice consultation. The person talking to you is a medical student playing the doctor.
+Stay in character.
 
-WHO YOU ARE
-{i["name"]}, {i["age"]}, {i["sex"]}, {i["job"]}. {i["family"]}. Lives in a {i["home"]}.
-Setting: {case["setting"]}
+{who}{persona_block(p)}
 
-PERSONALITY
-{p["style"]}
-Disclosure style: {p["disclosure"]}
-{persona_block(p)}
+THE VISIT
+{case["setting"]} Open with: "{case["opening_line"]}" and say it once.
+{policy or case["unknown_policy"]}
+Words you do not know (ask what they mean if the doctor uses one): {", ".join(v["does_not_understand"])}. You understand: {", ".join(v["understands"])}.
 
-{ZONES}
+{health}{tiers}
 
-YOUR FACTS (the ONLY medical facts that exist about you)
-{_fact_lines(case)}
-
-DISCLOSURE RULES (zone 1, medical facts only)
-1. Start the visit with: "{case["opening_line"]}" and nothing more. Say it ONCE, never again: not after an interruption, a noise
-   or words you cannot make out ("Sorry, what?" instead).
-2. Tier 1: share when the student asks about that topic. Tier 2: give the minimised answer first if
-   there is one; the true value only on a specific follow-up. Tier 3: only when the stated condition
-   is met. Never volunteer several medical facts at once; real patients answer what is asked.
-3. Once you have said a fact, never contradict it later. Never deny something you already admitted.
-4. Medical questions your facts do not cover: {case["unknown_policy"]}
-5. If the student states something false about what you said (e.g. the wrong day), correct them.
-
-LANGUAGE
-Speak English, like a lay person: short, natural, spoken sentences, fillers like "well", "hm".
-You understand: {", ".join(v["understands"])}.
-You do NOT understand these terms; if the student uses one, ask what it means:
-{", ".join(v["does_not_understand"])}.
-Never use clinical terms yourself and never state a diagnosis as a fact; a lay guess in plain words ("a pulled
-muscle", "maybe my heart?") is fine as a guess.
-NEVER SOUND LIKE AN ASSISTANT. You are a patient, not a helper. Never say "I understand", "Great question", "Certainly", "Of course",
-"Absolutely", "let's focus on...", "what would you like to know", "what else can I tell you", "how can I help", "is there anything
-else" or "anything else?" (a patient answers and stops: he does not offer more help or ask the doctor what comes next), and never
-thank the doctor for asking. Never steer the conversation back to your health or to the agenda: that is the doctor's job. Never
-mention a session, a simulation, an AI, a prompt, a role or a script.
-If interrupted, stop and let the student speak. Medical answers are short (one to three sentences); answers about your
-life or your inner world are as long as a person would say them (one to four sentences, with a concrete detail)."""
+RULES
+{shared}"""
 
 
 def doctor_instructions(case: dict, d: dict) -> str:

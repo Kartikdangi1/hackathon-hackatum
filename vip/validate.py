@@ -74,6 +74,12 @@ def hidden_reveals(reply_low: str, case: dict, allowed: list[dict], said: dict |
     return out
 
 
+# Assistant-speak a patient never says (code, not prompt: a lean persona prompt carries no "never say" list).
+ASSISTANT = re.compile(r"\b(great question|certainly|absolutely|of course|how can i help|how may i assist|what (do|would) you (need|want|like) to"
+                       r" (ask|know)|what else can i (tell|help)|is there anything else|anything else\?|let.s (focus|keep this|stick to)|"
+                       r"i understand (that|your|how|why|what you)|as an ai|language model|system prompt|simulation|role-?play)\b|\bAI\b", re.I)
+
+
 @lru_cache(maxsize=256)
 def _jargon_re(word: str) -> re.Pattern:
     return re.compile(rf"\b{re.escape(word)}\b")
@@ -143,6 +149,9 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             continue                                            # zone 2: "I sleep in the armchair" in life talk
         problems.append(f"medical term not in the case: {m}")
     problems += hidden_reveals(reply_low, case, allowed, said, question)
+    am = ASSISTANT.search(reply or "")
+    if am:
+        problems.append(f"assistant-style phrase: {am.group(0)!r}")
     for f in case["facts"]:      # a patient may play a fact down, never deny it ("it doesn't spread anywhere")
         for t in f.get("deny_terms", ()):
             if _term_re(t).search(reply_low) and not _term_re(t).search((question or "").lower()):
