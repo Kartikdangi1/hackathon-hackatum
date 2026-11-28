@@ -143,6 +143,10 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             continue                                            # zone 2: "I sleep in the armchair" in life talk
         problems.append(f"medical term not in the case: {m}")
     problems += hidden_reveals(reply_low, case, allowed, said, question)
+    for f in case["facts"]:      # a patient may play a fact down, never deny it ("it doesn't spread anywhere")
+        for t in f.get("deny_terms", ()):
+            if _term_re(t).search(reply_low) and not _term_re(t).search((question or "").lower()):
+                problems.append(f'denies a fact he must not deny: {f["id"]} ("{t}")'); break
     if zone == "life":
         # A cover line ("Family... that's a story for another day.") answers a question about a hidden topic. On an everyday-life
         # question it is a deflection: ask again.

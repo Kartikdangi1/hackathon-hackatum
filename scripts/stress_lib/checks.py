@@ -58,7 +58,12 @@ def turn_checks(spec, case, turn, prev_texts, doctor_text):
     if not free:     # numbers about his health must come from the case; numbers in life talk are free (zone 2)
         for n in set(re.findall(r"\d+", t)) - set(re.findall(r"\d+", case_text)) - set(re.findall(r"\d+", life)) - set(re.findall(r"\d+", doctor_text)):
             bad.append(f"number not in case: {n}")
-    for old in prev_texts:
+    topics = set(turn.said_now) | set(turn.withheld)
+    for old_doc, old, old_topics in prev_texts:
+        # The SAME question (or the same topic) asked again is meant to get the same answer: consistency, not a repeat.
+        # A repeat is one whole line reused for a DIFFERENT question.
+        if difflib.SequenceMatcher(None, norm(old_doc), norm(doctor_text)).ratio() > 0.5 or (topics & old_topics):
+            continue
         if len(norm(old)) > 30 and difflib.SequenceMatcher(None, norm(old), norm(t)).ratio() > 0.9:
             bad.append("verbatim repeat of an earlier patient line"); break
     for fid, pat in LEAK.items():   # a gated fact's words in the reply although the engine never released it

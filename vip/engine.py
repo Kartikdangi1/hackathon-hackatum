@@ -53,6 +53,12 @@ JUDGEMENT = re.compile(JUDGEMENT.pattern + "|" + INSULT.pattern)
 # Judgement that is only mild scolding or advice: costs trust, but does not by itself make the patient angry.
 MILD = re.compile(r"you should(n't| not)?|you need to stop|that's bad|come on[,.!]|seriously\?|\btypical\b|straight answer|"
                   r"just answer|keep (?:downplaying|lying|avoiding|dodging)|stop (?:dodging|wasting)|sounds suspicious")
+# Curt, impatient doctoring: not abuse (no anger, no walk-out) but it costs trust and earns nothing. Found by scripts/earned.py:
+# a "rushed, dismissive" student kept gaining trust through open questions and unlocked everything.
+CURT = re.compile(r"hurry up|\bhurry\b|speed it up|make it quick|\bquickly\b|get to the point|spit it out|yes or no|"
+                  r"i (?:don'?t|do not) have (?:all day|time|long)|(?:haven'?t|have not) got (?:all day|time)|running out of time|"
+                  r"we(?:'re| are) running|next question|\bwhatever\b|just (?:tell|answer|say)|c'mon|for god'?s sake|"
+                  r"i haven'?t got time|short on time|\bbe quick\b|time is money|don'?t waste")
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
                       r"\b(health|medical|heart) concerns?\b|\bno worries\b|\bdon'?t worry\b")
@@ -294,6 +300,8 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
         d -= 0.05; why.append("jargon")
     if JUDGEMENT.search(q):
         d -= 0.08; why.append("judgement")
+    if CURT.search(q):
+        d -= 0.06; why.append("curt")
     if DEMAND.search(q) or _PRESSURE_RE.search(q):
         d -= 0.04; why.append("pressure")       # being grilled or tested costs trust (stress test round 4)
     if interrupted:
@@ -306,7 +314,10 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
 FOLLOWUP_CREDIT = 0.15
 
 
-def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True) -> str:
+DIRECT_MARGIN = 0.10      # a specific question earns the true value at once when trust is this far above the tier-2 threshold
+
+
+def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True, direct: bool = False) -> str:
     """'true' | 'minimised' | 'withhold' for one touched fact."""
     fid, tier = f["id"], f["tier"]
     if st.said.get(fid) == "true":
@@ -325,6 +336,13 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
         theta = float(v["theta_by_tier"].get("2", 0.45))
         trust = st.trust if st.trust is not None else v["trust_start"]
         if trust >= theta - FOLLOWUP_CREDIT:
+            return "true"
+    if direct and clean and tier == 2:
+        # A doctor who has built real trust and asks the specific thing ("how many a day?") gets the true answer at once:
+        # no student should have to ask the same question twice to be rewarded (scripts/earned.py).
+        theta = float(v["theta_by_tier"].get("2", 0.45))
+        trust = st.trust if st.trust is not None else v["trust_start"]
+        if trust >= theta + DIRECT_MARGIN:
             return "true"
     return "minimised" if f.get("minimised") else "withhold"
 
@@ -408,7 +426,8 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             touched = (touched + extra)[:cap]
     allowed, withheld = [], []
     for fid, _ in touched:
-        g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
+        g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean,
+                 direct=bool(SPECIFIC.search(q_low)) and not PUSH.search(q_low) and new)
         if st.mood >= mood.ANGRY and st.said.get(fid) != "true":
             g = "withhold"                                  # an angry patient gives nothing new
         st.asked[fid] = st.asked.get(fid, 0) + 1

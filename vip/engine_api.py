@@ -146,7 +146,8 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
     g = engine.turn(case, t.patient, t.state, question)
     if g["left"]:                           # walked out: the scripted exit line, no model call
-        return {"speech": g["mood"]["exit_line"], "fact_ids": [], "state": g["state"], "problems": [], "left": True,
+        return {"speech": "" if t.state.get("left") else g["mood"]["exit_line"],    # the exit line once; silence after
+                "fact_ids": [], "state": g["state"], "problems": [], "left": True,
                 "mood": g["mood"], "allowed": [], "withheld": [], "proximity": "left", "trust": g["state"]["trust"],
                 "ms": 0}
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
@@ -167,6 +168,11 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question, g["zone"])
         if not sp:
             probs.append("empty reply")
+        elif g["zone"] == "medical" and len(sp.split()) > (cap := max(14 if any(a["variant"] == "true" for a in g["allowed"]) else 8,
+                                                                       2 * plan.get("words", 99))):
+            # Length is style, but a medical answer far over its sampled target is the bot tell the PriMock57 comparison measures.
+            # Enforced here (text path); live voice only gets the directive.
+            probs.append(f"too long: that was {len(sp.split())} words. Give the SAME answer in at most {cap - 2} words, nothing extra")
         elif _core(sp) in earlier:
             probs.append(f'repeats an earlier line word for word ("{sp}"); say it differently')
         else:
@@ -180,7 +186,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     if problems and not llm.text_fake():
         retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
         out = await llm.chat_json(retry, _messages(t.history))
-        problems = issues(out)
+        problems = [x for x in issues(out) if not x.startswith("too long")]     # length is soft: after one retry, keep the answer
         if problems and g["zone"] in engine.FREE_ZONES:
             # A free-zone answer failed twice (empty, repeated, cover line): one more, hotter attempt before repairing or canning.
             out = await llm.chat_json(retry, _messages(t.history), temperature=1.0)

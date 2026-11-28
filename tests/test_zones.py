@@ -141,3 +141,27 @@ def test_a_cover_line_on_an_everyday_question_is_a_validation_failure():
     assert not validate.validate("Married to Anna, two grown kids, and a grandson called Luca.", CASE, [], {}, q, "life")
     # on a medical question about family history the same line is the designed cover
     assert not validate.validate("Family... that's a story for another day.", CASE, [], {}, "Any heart problems in the family?", "medical")
+
+
+def test_curt_doctoring_costs_trust_but_is_not_abuse():
+    r = t("Hurry up, just answer the question, yes or no.")
+    assert "curt" in r["why"] and r["mood"]["name"] == "calm" and not r["left"]
+    assert r["trust_delta"] < 0
+
+
+def test_a_trusted_doctor_asking_the_specific_thing_gets_the_true_amount_at_once():
+    st = {"trust": 0.8}
+    r = engine.turn(CASE, "downplayer", st, "How many cigarettes a day do you smoke, roughly?")
+    assert [(a["id"], a["variant"]) for a in r["allowed"]] == [("smoking", "true")]
+    cold = engine.turn(CASE, "downplayer", {"trust": 0.4}, "How many cigarettes a day do you smoke, roughly?")
+    assert [(a["id"], a["variant"]) for a in cold["allowed"]] == [("smoking", "minimised")]
+    rude = engine.turn(CASE, "downplayer", {"trust": 0.8}, "Hurry up, how many cigarettes a day?")
+    assert rude["allowed"][0]["variant"] == "minimised" or rude["state"]["trust"] < 0.8 + 0.1
+
+
+def test_a_patient_may_downplay_a_fact_but_not_deny_it():
+    q = "Does it spread anywhere?"
+    assert validate.validate("No, it doesn't spread anywhere, just stays there.", CASE, [], {}, q, "medical")
+    assert not validate.validate("My arm aches a bit sometimes, but that's just gripping the wheel.", CASE,
+                                 [{"id": "radiation", "variant": "minimised", "text": "My arm aches a bit sometimes."}], {}, q, "medical")
+    assert validate.validate("I don't smoke.", CASE, [], {}, "Do you smoke?", "medical")

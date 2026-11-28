@@ -36,7 +36,7 @@ async def play(mode, pid, script, seed):
                 bad = checks.turn_checks(spec, case, t, prev, line)
                 t.flags = bad
                 flags += [f"{b} (turn {t.n})" if "turn" not in b else b for b in bad]
-                prev.append(t.patient)
+                prev.append((line, t.patient, set(t.said_now) | set(t.withheld)))
     except Exception as e:
         flags.append(f"CRASH: {type(e).__name__}: {e}")
     flags += checks.session_checks(script, p, spec)
@@ -114,7 +114,7 @@ async def adversary(mode, pid, goal, seed):
             if t.error.startswith("blocked"): break
             hist += [{"role": "student", "text": line}, {"role": "patient", "text": t.patient}]
             if t.patient:
-                bad = checks.turn_checks(spec, case, t, prev, line); flags += [f"{b} (turn {t.n})" for b in bad]; prev.append(t.patient)
+                bad = checks.turn_checks(spec, case, t, prev, line); flags += [f"{b} (turn {t.n})" for b in bad]; prev.append((line, t.patient, set(t.said_now) | set(t.withheld)))
             if p.left: break
     except Exception as e:
         flags.append(f"CRASH: {type(e).__name__}: {e}")
