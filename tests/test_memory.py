@@ -331,3 +331,43 @@ def test_instructions_ban_meta_words_and_overused_sorry_what():
         t = prompts.persona_realtime_instructions(spec, init)
         assert '"session"' in t and "end_consultation" in t and "only for speech in another language" in t
         assert "What did you just call me" not in t
+
+
+EXPLAINS = {
+    "Maybe it's because you sit for so long, that would be the issue.": "explanation_benign",
+    "It could actually be your heart.": "explanation_concerning",
+    "Don't worry, I'm sure it's nothing serious.": "reassurance",
+    "Right, we'll do an ECG and some blood tests.": "instruction",
+    "So just to check: it started last Friday on the depot stairs, about five times since. Is that right?": "summary",
+}
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+@pytest.mark.parametrize("line,key", list(EXPLAINS.items()))
+def test_doctor_statements_get_a_reaction_not_the_fact_tool(pid, line, key):
+    m = mem(pid)
+    m.ask("What's the issue?"); m.ask("When did it start?")
+    before = set(m.disclosed)
+    r = m.ask(line, tone=memory.heuristic_tone(line))
+    assert r["statement"] == key.split("_")[0] and not r["say"] and set(m.disclosed) == before
+    assert r["reaction"] == m.spec["reactions"][key]
+    assert "Do NOT restate your complaint" in r["guidance"]
+    if key == "summary":
+        assert {x["id"] for x in r["check_against"]} == {"cc_tight", "onset"}
+
+
+def test_questions_still_reach_the_fact_tool_and_personas_react_differently():
+    assert memory.utterance_kind("Do you smoke?") == "question" and memory.utterance_kind("Tell me about the pain.") == "question"
+    assert memory.utterance_kind("Any family history? Take your time.") == "question"
+    a, b = mem("downplayer"), mem("anxious")
+    for m in (a, b): m.ask("What's the issue?")
+    line = "Maybe it's because you sit for so long."
+    ra, rb = a.ask(line), b.ask(line)
+    assert "So it's nothing" in ra["reaction"] and "could it still be my heart" in rb["reaction"]
+
+
+def test_like_i_said_is_allowed_once_per_session():
+    m = mem("downplayer")
+    m.ask("What's the issue?")
+    outs = [json.loads(m.tool_output("Where exactly do you feel it?")) for _ in range(3)]
+    assert [o["like_i_said_allowed"] for o in outs] == [True, False, False]

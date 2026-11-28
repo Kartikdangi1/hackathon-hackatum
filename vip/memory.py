@@ -45,6 +45,19 @@ BACKCHANNEL = {"yeah","yes","yep","mm","mhm","hm","hmm","okay","ok","right","sur
 REPEAT = re.compile(r"\b(repeat|say that again|say it again|once more|didn t hear|did not hear|couldn t hear|"
                     r"didn t catch|missed (that|what)|didn t listen|did not listen|what did you say|pardon|one more time)\b", re.I)
 FROM_START = re.compile(r"\b(beginning|start|first thing|from the top|at the outset)\b", re.I)
+SUMMARY = re.compile(r"\b(to summari[sz]e|to sum up|let me summari[sz]e|just to (check|confirm|recap)|so what you re saying|"
+                     r"so you ve told me|so let me check|recap)\b", re.I)
+INTERROG = {"what", "when", "where", "why", "how", "who", "which", "do", "does", "did", "is", "are", "was", "were", "have", "has",
+            "can", "could", "would", "will", "any", "tell", "describe", "explain", "go", "and", "also", "okay", "ok", "so"}
+INSTRUCTION = re.compile(r"\b(we ll|we will|i ll order|i will order|let s do|we need to|i m going to|you need to|you should|"
+                         r"i want you to|i d like to|ecg|blood tests?|x ray|referral|come back|follow up|prescribe|arrange|"
+                         r"send you|book you)\b", re.I)
+REASSURE = re.compile(r"\b(don t worry|nothing to worry|not serious|nothing serious|you ll be fine|you re going to be fine|"
+                      r"no need to worry|i m sure it s nothing|it s probably nothing|it s not your heart|good news|"
+                      r"nothing alarming|nothing to be afraid|it s fine)\b", re.I)
+EXPLAIN = re.compile(r"\b(maybe|perhaps|could be|might be|may be|(could|might|may) (\w+ )?be|it s your|it is your|this is your|that would be|probably because|because|that s why|the reason|"
+                     r"sounds like|looks like|i think it s|i suspect|it s likely|that explains|due to)\b", re.I)
+CONCERNING = re.compile(r"\b(heart|angina|cardiac|coronary|arter\w+|blocked|blockage|serious|attack)\b", re.I)
 SYMPTOMS = ("breathless", "radiation", "onset", "duration", "rest_pain")   # next associated symptom for a broad question
 SMALLTALK = re.compile(r"\b(married|your husband|your kids|children|grandchildren|your job|for a living|hobbies|"
                        r"for fun|weather|busy day|how are you|nice day|waiting room|football|holiday|weekend)\b", re.I)
@@ -64,6 +77,23 @@ def load(case_id: str, persona_id: str) -> tuple[dict, dict, dict]:
 
 def band(rapport: int) -> str:
     return "tense" if rapport < 0 else "baseline" if rapport == 0 else "open"
+
+
+def utterance_kind(question: str) -> str:
+    """summary / question / instruction / reassurance / explanation / statement. Only 'question' goes to the fact tool."""
+    q = normalized(question)
+    words = q.split()
+    if SUMMARY.search(q):
+        return "summary"
+    if "?" in question or (words and words[0] in INTERROG):
+        return "question"
+    if INSTRUCTION.search(q):
+        return "instruction"
+    if REASSURE.search(q):
+        return "reassurance"
+    if EXPLAIN.search(q):
+        return "explanation"
+    return "statement"
 
 
 def heuristic_tone(question: str) -> str:
@@ -110,6 +140,7 @@ class PatientMemory:
     last_unknown: str = ""
     opened: bool = False          # the patient has spoken at least once: the opening line is spent
     utterances: list = field(default_factory=list)   # what the patient actually said (client transcripts)
+    like_said_used: bool = False   # "like I said" is allowed once per session
     order: list = field(default_factory=list)                # fact ids in the order they were said
     said: dict[str, str] = field(default_factory=dict)       # fact id -> the text the patient was last given
 
@@ -229,6 +260,21 @@ class PatientMemory:
         if tone in ("insult", "absurd"):
             out["guidance"] = ("The doctor was out of order or made no sense. React as your persona does, in your "
                                "current mood. Do not answer a health question and do not steer back to the consultation.")
+            return out
+        kind = utterance_kind(question) if tone in ("neutral", "warm", "blunt", "smalltalk") else "question"
+        if kind in ("summary", "explanation", "reassurance", "instruction") or (kind == "statement" and not self.match(question)
+                                                                              and len(q.split()) > 2 and tone not in ("smalltalk", "blunt")
+                                                                              and "cc_tight" in self.disclosed):
+            rx = self.spec["reactions"]
+            key = kind if kind != "explanation" else ("explanation_concerning" if CONCERNING.search(question) else "explanation_benign")
+            if kind == "reassurance" and self.mood < 2:
+                self.rapport = min(2, self.rapport + 1)
+                out["rapport_band"] = band(self.rapport)
+            out["statement"], out["reaction"] = kind, rx.get(key, rx["statement"])
+            if kind == "summary":
+                out["check_against"] = [{"id": i, "text": t} for i, t in self.said.items()]
+            out["guidance"] = ("The doctor made a STATEMENT (" + kind + "), not a question. React in character as 'reaction' says. "
+                               "Do NOT restate your complaint or symptoms and do not say 'like I said'. Add no new facts.")
             return out
         if tone == "repeat":
             pool = self.order[:3] if FROM_START.search(question) else self.order[-2:]
@@ -350,6 +396,10 @@ class PatientMemory:
     def tool_output(self, question: str, matched: list[str] | None = None, tone: str | None = None) -> str:
         res = self.ask(question, matched, tone)
         now = {x["id"] for x in res.get("say", [])}
+        allowed = (not self.like_said_used) and any(x.get("repeat") for x in res.get("say", []))
+        if allowed:
+            self.like_said_used = True
+        res["like_i_said_allowed"] = allowed
         res["your_last_lines"] = self.utterances[-3:]
         res["already_said"] = [{"id": i, "text": t} for i, t in self.said.items() if i not in now]
         res["rule"] = ("Say only what is in 'say', in your own words and persona voice; do not read it out. Add no "

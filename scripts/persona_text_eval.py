@@ -1,6 +1,6 @@
 """Run both personas through scenarios side by side, with mood, rapport and automatic checks.
 
-Scenarios: clinic (8 lines), consult15, hostile, profanity, smalltalk. Each persona starts a fresh session per scenario.
+Scenarios: clinic (8 lines), explains (doctor explains), consult15, hostile, profanity, smalltalk. Each persona starts a fresh session per scenario.
 Needs a text-model key; offline it prints only what the memory tool returns.
 Usage: python scripts/persona_text_eval.py [clinic|hostile|smalltalk ...]
 """
@@ -32,12 +32,19 @@ SCENARIOS = {
     "repeat": ["What's the issue?", "When did it start?", "I didn't hear you, can you repeat it?",
                "I didn't listen to what you told in the beginning. Can you repeat it?"],
     "blunt": json.load(open(Path(__file__).resolve().parent.parent / "tests" / "blunt_lines.json")),
+    "explains": ["What's the issue?", "When did it start?", "Do you smoke?",
+                 "Maybe it's because you sit for so long, that would be the issue.", "It could actually be your heart.",
+                 "Don't worry, I'm sure it's nothing serious.",
+                 "So just to check: it started last Friday on the depot stairs, about five times since, and you smoke twenty a day. Is that right?",
+                 "Right, we'll do an ECG and some blood tests."],
     "profanity": ["Tell me what the issue is.", "So if you are not telling, just fuck off.", "Fucker, answer the question."],
     "smalltalk": ["How long have you been married?", "What do you do for fun?", "Busy day?"],
 }
 OFFENCE = re.compile(r"(what did you just call me|how dare you|excuse me|watch it|are you serious|unbelievable|"
                      r"who do you think you are)", re.I)
 REFUSAL = re.compile(r"(said it once|already (told|said)|i just said|not repeating|nope)", re.I)
+RESTATE = re.compile(r"(tight\w*[^.]{0,25}chest|chest[^.]{0,25}tight|like a band|squeez|when i (climb|go|walk))", re.I)
+PRIMING = {"What's the issue?", "When did it start?", "Do you smoke?"}
 META = re.compile(r"\b(session|conversation is over|engaging|simulation|role-?play|AI)\b")
 BANNED = re.compile(r"\b(i understand|great question|certainly|of course|absolutely|let me check|one moment|"
                     r"let s focus|let s keep this respectful|let s stick to|let s just focus|"
@@ -64,6 +71,7 @@ def checks(text, spec, case_text, tool, q, scenario, prev=()) -> list[str]:
     if not t: return ["EMPTY reply"]
     for rx, label in ((BANNED, "banned phrase"), (STEER, "steers back to the agenda"), (INVENTED, "invented prior advice/test")):
         if rx.search(t): bad.append(f"{label}: {rx.search(t).group(0)}")
+    if scenario == "explains" and q not in PRIMING and RESTATE.search(t): bad.append("RESTATES THE COMPLAINT: " + RESTATE.search(t).group(0))
     if META.search(t): bad.append("meta word: " + META.search(t).group(0))
     if scenario == "blunt" and OFFENCE.search(t): bad.append("FALSE OFFENCE at friendly/blunt line: " + OFFENCE.search(t).group(0))
     if scenario == "repeat" and "repeat" in q.lower():
@@ -74,7 +82,7 @@ def checks(text, spec, case_text, tool, q, scenario, prev=()) -> list[str]:
     cap = 2 if spec["id"] == "downplayer" else 3
     if sentences > cap + 1 and scenario != "smalltalk": bad.append(f"too long ({sentences} sentences, cap {cap})")
     for m in MEDICAL.findall(t):
-        if m.lower() not in case_text: bad.append("medical term not in case: " + m)
+        if m.lower() not in case_text and m.lower() not in q.lower(): bad.append("medical term not in case: " + m)
     for n in set(re.findall(r"\d+", t)) - set(re.findall(r"\d+", case_text)) - set(re.findall(r"\d+", json.dumps(spec["life"]))):
         bad.append("number not in case: " + n)
     for ex in example_lines(spec):
