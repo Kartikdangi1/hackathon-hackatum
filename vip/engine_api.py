@@ -48,6 +48,11 @@ def _plan(patient: str, question: str, trust: float, voice: dict, jargon) -> dic
 def engine_turn(r: EngineTurn) -> dict:
     case = _case(r.case)
     out = engine.turn(case, r.patient, r.state, r.question, r.interrupted)
+    # Voice has no reply to inspect yet: count what he is allowed to say as said (over-counts), so that
+    # an admission is never walked back. Text mode records only what the reply discloses.
+    for a in out["allowed"]:
+        if out["state"]["said"].get(a["id"]) != "true":
+            out["state"]["said"][a["id"]] = a["variant"]
     out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice,
                         case["vocabulary"]["does_not_understand"])
     bluffing = any(a["variant"] == "minimised" for a in out["allowed"])

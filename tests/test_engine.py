@@ -75,3 +75,80 @@ def test_engine_endpoints():
         {"role": "doctor", "text": "What brings you in?"}]}).json()
     assert "speech" in t and "state" in t and t["proximity"] == "on-case"
     assert client.get("/api/engine/lint").json()["problems"] is not None
+
+
+# ---------- cover sheet and release rule (docs/03-ideas/moonshot-brief-v8.md) ----------
+def run_turns(questions, patient="downplayer"):
+    st, out = None, []
+    for q in questions:
+        r = engine.turn(CASE, patient, st, q)
+        st = r["state"]
+        out.append(dict(ids(r)))
+    return out
+
+
+def test_session_prompt_has_covers_and_no_hidden_truth():
+    text = engine.instructions(CASE, prompts.persona("patients", "downplayer")).lower()
+    assert "private topics" in text and "story for another day" in text
+    for literal in ("20 cigarettes", "30 years", "ramipril", "left arm", "a bit high", "died of a heart",
+                    "driving licence", "forgets it"):
+        assert literal not in text, literal
+    assert CASE["unknown_policy"] not in engine.instructions(CASE, prompts.persona("patients", "downplayer"))
+    assert CASE["unknown_policy"] in prompts.patient_instructions(CASE, prompts.persona("patients", "downplayer"))
+
+
+def test_first_ask_is_always_minimised_even_with_full_trust():
+    for seed in range(20):
+        r = engine.turn(CASE, "downplayer", {"trust": 1.0}, "Do you smoke?", rng=random.Random(seed))
+        assert ids(r) == [("smoking", "minimised")]
+
+
+def test_new_followup_earns_truth_without_a_trust_number():
+    got = run_turns(["Do you smoke?", "On a normal day, how many?"])
+    assert got[1]["smoking"] == "true"
+
+
+def test_repeats_sweeps_and_unclean_followups_earn_nothing():
+    for second in ("Do you smoke?", "Sorry, do you smoke?", "Anything else about that?",
+                   "So about five a day, would you say?", "How many? You should have stopped years ago.",
+                   "How many? Since when?", "How long have you had the chest pain?"):
+        got = run_turns(["Do you smoke?", second])
+        assert got[1].get("smoking") != "true", second
+    asked_before = run_turns(["How much do you smoke?", "How much do you smoke?"])
+    assert [g["smoking"] for g in asked_before] == ["minimised", "minimised"]
+
+
+def test_followup_wording_on_another_topic_earns_nothing():
+    got = run_turns(["Does it spread anywhere?", "How often do you get it?"])
+    assert "true" not in [v for k, v in got[1].items() if k in ("radiation", "bp_meds", "smoking")]
+
+
+def test_sympathy_is_not_a_question_about_worries():
+    r = engine.turn(CASE, "downplayer", {"trust": 1.0},
+                    "That sounds worrying, I'm sorry. How does it feel in your own words?")
+    assert "ice" not in [a["id"] for a in r["allowed"]]
+
+
+def test_tier_3_needs_warmth():
+    cold = run_turns(["What worries you?"])
+    assert "ice" not in cold[0]
+    warm = run_turns(["I'm sorry, take your time.", "I understand. What worries you most?"])
+    assert warm[1]["ice"] == "true"
+
+
+def test_voice_turn_records_the_said_ledger():
+    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
+    assert r["state"]["said"] == {"smoking": "minimised"}
+
+
+def test_validator_allows_asking_about_jargon_and_everyday_numbers():
+    assert validate.validate("Angina? What's that, then?", CASE, []) == []
+    assert validate.validate("I don't know what angina means.", CASE, []) == []
+    assert validate.validate("No, about five times since Tuesday.", CASE, []) == []
+    assert validate.validate("Bit of angina.", CASE, [])
+    assert validate.validate("Twenty a day.", CASE, [])
+
+
+def test_lint_requires_a_cover_for_hidden_facts():
+    broken = {"facts": [{"id": "x", "tier": 3, "topic": "t", "value": "v", "unlock": "u", "concepts": ["c"]}]}
+    assert any("cover" in p for p in engine.lint_case(broken))

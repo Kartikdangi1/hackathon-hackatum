@@ -84,6 +84,8 @@
    "concepts": [
     "spread",
     "radiat",
+    "limb",
+    "brachial",
     "arm",
     "jaw",
     "neck",
@@ -94,7 +96,9 @@
     "travel",
     "go anywhere"
    ],
-   "minimised": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+   "minimised": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+   "private": "where the tightness goes, your arm",
+   "followups": ["which arm", "which side", "where exactly", "how it spreads", "where does it go", "how far", "~describe", "~where"]
   },
   {
    "id": "breathless",
@@ -115,7 +119,9 @@
     "~anything else",
     "associated"
    ],
-   "minimised": "Bit puffed on the stairs, but I'm not a young man any more."
+   "minimised": "Bit puffed on the stairs, but I'm not a young man any more.",
+   "private": "your breathing",
+   "followups": ["how breathless", "how short of breath", "have to stop", "catch your breath", "your breathing like", "~how many stairs", "~how far", "~describe"]
   },
   {
    "id": "rest_pain",
@@ -140,7 +146,9 @@
    "tier": 2,
    "topic": "medication",
    "value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts.",
-   "minimised": "Nothing special.",
+   "minimised": "Just the usual from the doctor, nothing special.",
+   "private": "tablets the doctor gave you, your blood pressure tablets",
+   "followups": ["what are they", "what is it", "what's it", "medicine called", "name of", "which tablet", "what do you take", "manage to take", "remember to take", "take them", "how regularly", "~how often", "~every day", "~forget", "~miss"],
    "unlock": "Asked specifically about tablets, blood pressure or how regularly he takes them.",
    "concepts": [
     "tablet",
@@ -149,6 +157,7 @@
     "medicine",
     "blood pressure",
     "ramipril",
+    "antihypert",
     "take anything",
     "prescri",
     "regularly",
@@ -160,7 +169,7 @@
    "id": "other_meds",
    "tier": 1,
    "topic": "medication",
-   "value": "Occasional ibuprofen for his back. No other regular medicines.",
+   "value": "For his back he also takes the odd ibuprofen.",
    "unlock": "Asked about other medicines.",
    "concepts": [
     "other medic",
@@ -190,11 +199,16 @@
    "topic": "social",
    "value": "20 cigarettes a day for 30 years.",
    "minimised": "Now and then.",
+   "private": "your smoking",
+   "followups": ["pack-year", "pack year", "how long have you smoked", "~how much", "~how many", "~how long", "~how heavy", "~a day", "~per day", "~since when"],
    "unlock": "Asked about smoking; full amount only if asked how much or how long without judgement.",
    "concepts": [
     "smok",
     "cigar",
     "tobacco",
+    "nicotine",
+    "pack-year",
+    "pack year",
     "vape",
     "~how much",
     "~how many",
@@ -267,15 +281,23 @@
     "cholesterol",
     "blood test",
     "lipid",
+    "hyperchol",
+    "dyslipid",
+    "hyperlipid",
     "fat"
    ],
-   "minimised": "Someone mentioned it once, years back. Nothing came of it."
+   "minimised": "Someone mentioned it once, years back. Nothing came of it.",
+   "private": "your cholesterol",
+   "followups": ["what did they say", "what they said", "the result", "what was the number", "~when was", "~how long ago", "~what was it", "~remember"]
   },
   {
    "id": "family_hx",
    "tier": 3,
    "topic": "family history / hidden fear",
    "value": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away.",
+   "private": "your family's health, your father",
+   "cover": "Family... that's a story for another day.",
+   "worry_unlocks": true,
    "unlock": "Asked about family history AND the student has been warm and non-judgemental, or asked directly what worries him.",
    "concepts": [
     "family",
@@ -287,6 +309,8 @@
     "brother",
     "sister",
     "relative",
+    "first-degree",
+    "close to you",
     "run in",
     "inherit"
    ]
@@ -296,6 +320,8 @@
    "tier": 3,
    "topic": "ideas, concerns, expectations",
    "value": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence.",
+   "private": "what you think is going on, what worries you",
+   "cover": "Pulled muscle, probably.",
    "unlock": "Asked what he thinks is going on, what worries him, or what he hopes for.",
    "concepts": [
     "worr",
@@ -358,5 +384,6 @@
   ]
  },
  "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy_gated": "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
  "_concepts_doc": "concepts: lowercase stems matched at a word start (endings allowed, e.g. 'smok' = smoking); '~' marks a weak/generic concept (counts 0.4). Used by vip/engine.py tag()."
 }

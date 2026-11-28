@@ -9,7 +9,15 @@ State across turns (echoed by the client, so the server stays stateless):
              judgement, interruptions, rapid-fire questions
   unlocked   fact id -> variant the doctor has earned ("true" | "minimised")
   said       fact id -> variant actually spoken (write-once: never contradicted later)
-  asked      fact id -> times the doctor has asked about it (a follow-up earns the true value)
+  asked      fact id -> times the doctor has asked about it
+  asked_q    wording keys of earlier doctor turns (a repeat never earns anything)
+  warm       warm doctor turns since the last judgemental one
+  last       hidden facts the latest on-topic turn touched ("how many?" refers back to them)
+
+Release: a tier-2 truth needs a NEW, narrower follow-up (case "followups") on a topic already raised,
+asked cleanly (no judgement, rapid fire, jargon or leading wording). Tier 3 needs trust, or a sincere
+worry question after warmth, or two warm turns. Held-back topics keep a cover line in the session
+prompt, so a missed tag gives a vague answer and not an invented "no".
 
 Persona = parameter vector in personas.json: trust_start, theta_by_tier, bluff, openness, ...
 Same case + different vector = same facts, different person.
@@ -28,6 +36,19 @@ OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|c
                     r"describe|talk me through|in your own words)\b", re.I)
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault", re.I)
+# The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
+SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b[^.,!?]*", re.I)
+WARM = re.compile(r"understand|sorry|must be|take your time|that sounds|no rush|\bi see\b|no judge?ment|"
+                  r"no lecture|thank|appreciate|completely normal|it'?s (ok|okay)\b", re.I)
+# Words the doctor puts in the patient's mouth: agreeing or correcting them earns nothing.
+LEADING = re.compile(r"\b(right|correct|yes|agreed|okay|true)\s*\?\s*$|\byou (said|told)\b|as you told|"
+                     r"would you say|\bi'?ll (write|put)\b|i take it|\b(wasn'?t|isn'?t) (it|that)\b|"
+                     r"\b(do|did|have|are|were) you\?|\breception\b|\brecords say\b", re.I)
+SINCERE = re.compile(r"worr|afraid|scared|\bfear|on your mind|what do you think|"
+                     r"think (is|it'?s) (causing|going on|behind)|\bhop(e|ing)\b|concern", re.I)
+TAIL = re.compile(r"\band (for )?(how long|since when)\b", re.I)
+WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern", re.I)
+FILLER = {"a", "and", "the", "so", "do", "you", "your", "sorry", "please", "just", "well", "again"}
 # Closed list of medical words: a doctor question containing one but touching no case fact is a
 # "gap" (answer with unknown_policy); a patient reply containing one not in the case is a violation.
 MEDICAL = re.compile(r"\b(pain|ache|symptom|cough|fever|rash|vomit|nausea|dizz|faint|bleed|blood|urine|"
@@ -44,6 +65,9 @@ class EngineState:
     said: dict = field(default_factory=dict)
     asked: dict = field(default_factory=dict)
     turn: int = 0
+    asked_q: list = field(default_factory=list)
+    warm: int = 0
+    last: list = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
@@ -61,6 +85,11 @@ def vector(patient: str) -> dict:
     v.setdefault("bluff", 0.5)
     v.setdefault("theta_by_tier", {"1": 0.0, "2": 0.45, "3": 0.65})
     return v
+
+
+def cover_line(f: dict) -> str:
+    """What he says while holding a hidden fact back."""
+    return f.get("cover") or f.get("minimised") or ""
 
 
 # ---------- case lint (lint_profile equivalent) ----------
@@ -93,7 +122,14 @@ def lint_case(case: dict) -> list[str]:
         if mini and not numbers(mini) <= numbers(f.get("value", "")):
             out.append(f"{fid}: minimised phrasing has numbers the true value lacks")
         if f.get("tier") == 2 and not mini:
-            out.append(f"warn: {fid}: tier-2 fact without a minimised phrasing (below trust it is withheld)")
+            out.append(f"warn: {fid}: tier-2 fact without a minimised phrasing (it is withheld until earned)")
+        if f.get("tier") in (2, 3):
+            if not cover_line(f):
+                out.append(f"{fid}: hidden fact needs a cover or minimised line")
+            elif not numbers(cover_line(f)) <= numbers(f.get("value", "")):
+                out.append(f"{fid}: cover line has numbers the true value lacks")
+            if f.get("tier") == 2 and not f.get("followups"):
+                out.append(f"warn: {fid}: no followups: the true value can never be earned")
     return out
 
 
@@ -124,6 +160,35 @@ def tag(question: str, case: dict) -> list[tuple[str, float]]:
     return [(fid, sc) for fid, sc, _ in picked]
 
 
+def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str, float]]) -> list[str]:
+    """Raised hidden facts this question follows up on. A plain followup phrase names its topic by
+    itself. A "~" phrase ("how long") is generic: it counts only if the question also names the fact,
+    or refers back to it and strongly names no other fact."""
+    q, hit = question.lower(), []
+    facts = {f["id"]: f for f in case["facts"]}
+    # "how many, and for how long?": the tail asks about the same thing, not about another fact
+    names = {fid for fid, sc in tag(TAIL.sub(" ", question), case) if sc >= 1}
+    for fid, f in facts.items():
+        raised = st.asked.get(fid, 0) >= 1 or fid in st.said
+        if f["tier"] != 2 or not raised:
+            continue
+        for phrase in f.get("followups", []):
+            if not _bounded(phrase.lstrip("~")).search(q):
+                continue
+            if phrase.startswith("~"):
+                if not (fid in names or (fid in st.last and not names)):
+                    continue
+            elif not (fid in st.last or fid in dict(tagged)):
+                continue
+            hit.append(fid)
+            break
+    return hit
+
+
+def question_key(question: str) -> str:
+    return " ".join(sorted(set(re.findall(r"[a-z']+", question.lower())) - FILLER))
+
+
 def trust_delta(question: str, interrupted: bool, jargon) -> tuple[float, list[str]]:
     q, why, d = question.strip(), [], 0.0
     f = delivery.features(q, jargon)
@@ -142,30 +207,28 @@ def trust_delta(question: str, interrupted: bool, jargon) -> tuple[float, list[s
     return d, why
 
 
-def gate(f: dict, st: EngineState, v: dict, rng: random.Random) -> str:
+def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True,
+         sincere: bool = False) -> str:
     """'true' | 'minimised' | 'withhold' for one touched fact."""
     fid, tier = f["id"], f["tier"]
     if st.said.get(fid) == "true":
         return "true"                                   # write-once: never walk back
     if tier == 1:
         return "true"
-    theta = float(v["theta_by_tier"].get(str(tier), 0.5))
-    trust = st.trust if st.trust is not None else v["trust_start"]
     if tier == 3:
-        return "true" if trust >= theta else "withhold"
-    mini = f.get("minimised")
-    if trust < theta:
-        return "minimised" if mini else "withhold"
-    followup = st.asked.get(fid, 0) >= 1 or st.said.get(fid) == "minimised"
-    if mini and not followup and rng.random() < float(v["bluff"]):
-        return "minimised"                              # bluff = the pre-approved minimised phrasing
-    return "true"
+        theta = float(v["theta_by_tier"].get("3", 0.65))
+        trust = st.trust if st.trust is not None else v["trust_start"]
+        earned = trust >= theta or st.warm >= 2 or (sincere and st.warm >= 1)
+        return "true" if clean and earned else "withhold"
+    if followup and clean:
+        return "true"
+    return "minimised" if f.get("minimised") else "withhold"
 
 
 def turn(case: dict, patient: str, state: dict | None, question: str, interrupted: bool = False,
          rng: random.Random | None = None) -> dict:
-    """One doctor turn -> what the patient may say. Pure function of its inputs (+ rng)."""
-    rng = rng or random.Random()
+    """One doctor turn -> what the patient may say. Pure function of its inputs (rng is unused, kept
+    for callers)."""
     v, st = vector(patient), EngineState.from_dict(state)
     if st.trust is None:
         st.trust = v["trust_start"]
@@ -174,10 +237,25 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
 
     facts = {f["id"]: f for f in case["facts"]}
-    touched = tag(question, case)[:MAX_FACTS_PER_TURN]
+    asks = SYMPATHY.sub(" ", question)                      # what he asks, without his sympathy
+    tagged = tag(asks, case)
+    followed = followups(asks, case, st, tagged)
+    touched = ([(fid, 1.0) for fid in followed] +
+               [t for t in tagged if t[0] not in followed])[:MAX_FACTS_PER_TURN]
+    judged = "judgement" in why or "rapid-fire" in why
+    st.warm = 0 if judged else st.warm + bool(WARM.search(question))
+    sincere = bool(SINCERE.search(asks))
+    key = question_key(question)
+    clean = not (judged or "jargon" in why or interrupted or LEADING.search(question))
+    new = key not in st.asked_q
+    st.asked_q = st.asked_q + [key]
+    if clean and st.warm and WORRY.search(asks):  # case author: a direct, kind worry question also opens these
+        extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks")]
+        if any(facts[fid]["tier"] == 3 for fid, _ in touched):
+            touched = (touched + [t for t in extra if t[0] not in dict(touched)])[:MAX_FACTS_PER_TURN]
     allowed, withheld = [], []
     for fid, _ in touched:
-        g = gate(facts[fid], st, v, rng)
+        g = gate(facts[fid], st, v, followup=fid in followed and new, clean=clean, sincere=sincere)
         st.asked[fid] = st.asked.get(fid, 0) + 1
         if g == "withhold":
             withheld.append(fid)
@@ -186,6 +264,9 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             allowed.append({"id": fid, "variant": g, "text": text})
             if st.unlocked.get(fid) != "true":
                 st.unlocked[fid] = g
+    hidden = [fid for fid, _ in touched if facts[fid]["tier"] >= 2]
+    if touched:
+        st.last = hidden
     if touched:
         proximity = "on-case"
     elif delivery.features(question, jargon)["jargon"]:
@@ -203,21 +284,35 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict)
     parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
     if allowed:
         for a in allowed:
-            how = (f'say only the downplayed version, in your own words: "{a["text"]}"' if a["variant"] == "minimised"
+            how = (f'say only the downplayed version, adding nothing and denying nothing: "{a["text"]}"'
+                   if a["variant"] == "minimised"
                    else f"you may say: {a['text']}")
             parts.append(f"- [{a['id']}] {how}")
     if withheld:
-        topics = ", ".join(facts[w]["topic"] for w in withheld)
-        parts.append(f"- Holding back on {topics}: deflect naturally (vague, a joke, change of subject); "
-                     "do not reveal it and do not deny it.")
+        for w in withheld:
+            parts.append(f"- Holding back on {facts[w]['topic']}: answer vaguely, close to "
+                         f'"{cover_line(facts[w])}". Do not reveal it. Never say no, nothing or fine.')
     if proximity == "jargon":
         parts.append("- The doctor used a word you don't understand: ask what it means, in your own words.")
     elif proximity == "gap":
-        parts.append(f"- Not in your facts: {case['unknown_policy']}")
+        parts.append(f"- Not in your facts: {gated_policy(case)}")
     elif proximity == "off-case":
-        parts.append("- Small talk: answer from your everyday life, no medical content.")
+        parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
+                     "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
     return "\n".join(parts)
+
+
+def gated_policy(case: dict) -> str:
+    return case.get("unknown_policy_gated") or case["unknown_policy"]
+
+
+def private_block(case: dict) -> str:
+    """Cover line per hidden fact. Holds no true value."""
+    lines = [f'- {f.get("private") or f["topic"]}: "{cover_line(f)}"' for f in case["facts"] if f["tier"] >= 2]
+    return ("\n\nPRIVATE TOPICS (there can be more to each than the cover line; anything more reaches you only "
+            'through a "CASE FACTS FOR THIS REPLY ONLY" note). Repeated or pushed, give the cover again in '
+            "other words. Do not recite this list or say that you have one.\n" + "\n".join(lines))
 
 
 def instructions(case: dict, persona: dict) -> str:
@@ -229,4 +324,4 @@ def instructions(case: dict, persona: dict) -> str:
         "YOUR FACTS (the ONLY medical facts that exist about you)",
         "YOUR FACTS (the everyday ones; other facts about you come up only when a "
         "\"CASE FACTS FOR THIS REPLY ONLY\" note allows them)")
-    return out
+    return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case)
