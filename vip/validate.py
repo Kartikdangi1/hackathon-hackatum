@@ -189,8 +189,7 @@ def repair(reply: str, case: dict, allowed: list[dict], said: dict | None = None
     return " ".join(kept)
 
 
-AGAIN = ["Like I said, it's nothing much.", "I told you, it's not a big deal.", "Same as I said, really.",
-         "Hm. Not much more to it.", "Honestly? Nothing new there."]
+AGAIN = ["Sorry, I lost my thread there.", "Hm. Give me a second.", "Sorry, what was I saying?", "Right. Er... sorry."]   # claim nothing
 
 
 def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
@@ -207,5 +206,5 @@ def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
     for a in allowed:
         if a["variant"] == "minimised" and norm(a["text"]) not in already:
             return a["text"]
-    fresh = [x for x in AGAIN + ["Hm. I'm not sure, really."] if norm(x) not in already]
+    fresh = [x for x in AGAIN if norm(x) not in already]
     return fresh[len(already) % len(fresh)] if fresh else "Hm."

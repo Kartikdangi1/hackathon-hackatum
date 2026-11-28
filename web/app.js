@@ -373,7 +373,7 @@ async function startLive() {
   let gateState = { said: sess.said || {}, ...(sess.trust_start != null ? { trust: sess.trust_start } : {}) };
   let cutIn = false, pttHeard = () => {};
   // No gate answer is safe: the session prompt holds only cover lines.
-  const GATE_DOWN = "No new medical facts for this reply. If the question touches a PRIVATE TOPIC, use its cover line and deny nothing. Questions about your everyday life, your own guesses or your feelings are free: answer them specifically, in your own words, never with a cover line.";
+  const GATE_DOWN = "No new medical facts for this reply: a private topic gets its cover line, deny nothing. Everyday questions, your own guesses and feelings: just answer as yourself, concretely.";
   // Echo = most of the transcript's words come from the transcriber's hint text (it can start mid-hint).
   const hintWords = new Set((sess.transcribe_prompt || "").toLowerCase().match(/[a-z]+/g) || []);
   const echoesPrompt = (t = "") => { const w = t.toLowerCase().match(/[a-z]+/g) || [];
