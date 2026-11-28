@@ -26,6 +26,16 @@ from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, p
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
 app = FastAPI(title="VIP – Virtual Interview Patient")
+
+
+@app.middleware("http")
+async def no_stale_client(request, call_next):
+    """Never let the browser reuse an old page or script: a cached app.js silently ran a test
+    session without the patient engine (2026-11-28)."""
+    resp = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/") and request.url.path.endswith((".js", ".html", ".css")):
+        resp.headers["Cache-Control"] = "no-store"
+    return resp
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 app.include_router(engine_api.router)  # patient engine: /api/engine/* (vip/engine_api.py)
 

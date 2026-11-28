@@ -35,7 +35,8 @@ MAX_FACTS_PER_TURN = 2
 OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|can you (tell|describe)|"
                     r"describe|talk me through|in your own words)\b", re.I)
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
-                       r"that's stupid|are you lying|you're lying|irresponsible|your fault", re.I)
+                       r"that's stupid|are you lying|you're lying|irresponsible|your fault|"
+                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|idiot|shut up", re.I)
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
                       r"\b(health|medical|heart) concerns?\b|\bno worries\b", re.I)
