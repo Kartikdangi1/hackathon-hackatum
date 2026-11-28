@@ -56,7 +56,7 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
 - [ ] **Latency numbers for the pitch**: `--bench` once with the final model (30 realtime turns,
   costs credit) plus the live panel's perceived P50/P95.
 
-- [ ] **Embodied first-person inner state** (~1 h, next): [patient-realism-roadmap.md](patient-realism-roadmap.md) §1.
+- [x] **Embodied first-person inner state** (2026-11-28): `vip/inner_life.py` + `vip/data/inner_life.json`, every feeling cites a case fact (test-enforced), persona-specific "how you carry it", in the live voice prompt. Not yet heard by ear. Roadmap §1.
 - [ ] **Memory of the doctor across visits + teacher difficulty switch** (~2–3 h): roadmap §2.
 - [ ] **Naturalness score vs PriMock57** (~1–2 h): roadmap §3.
 - [ ] Game mechanics (silence timer, doctor timing → trust, "will remember that", live trust meter):

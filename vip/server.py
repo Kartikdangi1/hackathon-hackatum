@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import delivery, llm, prompts
+from vip import delivery, inner_life, llm, prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -189,6 +189,7 @@ async def realtime_session(lv: Live) -> dict:
         vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
     instructions = (prompts.patient_instructions(case, p) + VOICE_RULES
+                    + inner_life.block(lv.case, lv.patient)
                     + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],

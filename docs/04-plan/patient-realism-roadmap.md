@@ -4,7 +4,10 @@ Discussed 2026-11-28 (Kartik + Claude). Owner: Person A (voice, demo), with hook
 engine ([patient-engine-from-resume-pipeline.md](patient-engine-from-resume-pipeline.md)).
 Game-design precedents: [../03-ideas/game-dialogue-mechanics.md](../03-ideas/game-dialogue-mechanics.md).
 
-## 1. A patient who believes he is real and feels it (build first, ~1 h)
+## 1. A patient who believes he is real and feels it (built 2026-11-28)
+
+Code: `vip/inner_life.py`, data `vip/data/inner_life.json` (each line cites its evidence; checked by
+`tests/test_inner_life.py`), appended to the live voice prompt in `/api/realtime/session`.
 
 Write the persona as a lived moment in first person, present tense, not as a fact list:
 "You came straight from the depot, your shift starts at two. The stairs up here made your chest go
