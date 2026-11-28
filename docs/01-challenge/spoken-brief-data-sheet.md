@@ -2,7 +2,7 @@
 
 # hackaTUM 2026: Avelios VIP (Virtual Interview Patient), everything we know
 
-Compiled 2026-11-27 for the team's chosen challenge. Everything under "Challenge" comes from the spoken brief in [avelios-vip-challenge.md](avelios-vip-challenge.md) (verbatim text there). "Company" comes from public sources. "Domain background" and "Build plan" are my own general knowledge and suggestions, clearly labelled, and are not Avelios requirements.
+Compiled 2026-11-27 for the team's chosen challenge. Everything under "Challenge" comes from the spoken brief in avelios-vip-challenge.md (spoken-brief transcript; not in this repo yet, send it to add) (verbatim text there). "Company" comes from public sources. "Domain background" and "Build plan" are my own general knowledge and suggestions, clearly labelled, and are not Avelios requirements.
 
 ## 1. Challenge (from the spoken brief)
 
