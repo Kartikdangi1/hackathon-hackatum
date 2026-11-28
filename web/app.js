@@ -2,7 +2,6 @@
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
 import { createPatientAvatar } from "/static/avatar-sdk.js";
 import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
-import { createAnimatedStage } from "/static/animated.js";
 
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
@@ -637,24 +636,6 @@ function rewindToSnapshot(snapIdx) {
     : `↺ Rewound to turn #${snapIdx + 1} — ask a better question!`);
 }
 
-// Walk-out (server-decided, vip/mood.py): the exit line is a PRE-RECORDED clip (web/exit/), never model-generated.
-function playExitClip(mood, patient) {
-  return new Promise((res) => {
-    const fallback = () => browserSpeak(mood.exit_line, patient).then(res, res);
-    if (!mood.exit_audio) return fallback();
-    const a = new Audio("/static/" + mood.exit_audio);
-    a.onended = () => res(); a.onerror = fallback;
-    a.play().catch(fallback);
-  });
-}
-function leftBanner(mood) {
-  const note = `Patient left the consultation. ${mood.reason || ""} Press Restart consultation for a new one.`;
-  $("banner").textContent = note; $("banner").hidden = false;
-  status(note);
-  $("restart").focus();
-}
-function setMood(m) { if (m?.name) $("mood").textContent = m.name; }
-
 async function api(path, body) {
   if (body && body.patient && !body.case) body = { ...body, case: caseOf(body.patient) };
   const r = await fetch(apiUrl(path), body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -742,7 +723,7 @@ function markLeaks(ids = []) {
 function status(s) { $("status").textContent = s; }
 function busy(on, mode) {
   state.mode = on ? mode : "idle";
-  $("live").disabled = $("auto").disabled = $("anim").disabled = on;
+  $("live").disabled = $("auto").disabled = on;
   $("stop").disabled = !on;
   syncCallBadge();
   updateCoachPanel();
@@ -818,7 +799,7 @@ async function startLive() {
     api("/api/realtime/session", {
       patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
       threshold: +$("threshold").value, noise: $("mic").value,
-      visit: $("visit").value, doctor: $("doctor_name").value, engine: true, profile: $("profile").value,
+      visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
     }).then((r) => r.json()),
     micSetup,
   ]);
@@ -834,7 +815,7 @@ async function startLive() {
   let gateState = { said: sess.said || {}, ...(sess.trust_start != null ? { trust: sess.trust_start } : {}) };
   let cutIn = false, pttHeard = () => {};
   // No gate answer is safe: the session prompt holds only cover lines.
-  const GATE_DOWN = "No new medical facts for this reply: a private topic gets its cover line, deny nothing. Everyday questions, your own guesses and feelings: just answer as yourself, concretely.";
+  const GATE_DOWN = "No new facts for this reply. If the question touches a PRIVATE TOPIC, use its cover line and deny nothing.";
   // Echo = most of the transcript's words come from the transcriber's hint text (it can start mid-hint).
   const hintWords = new Set((sess.transcribe_prompt || "").toLowerCase().match(/[a-z]+/g) || []);
   const echoesPrompt = (t = "") => { const w = t.toLowerCase().match(/[a-z]+/g) || [];
@@ -855,21 +836,6 @@ async function startLive() {
   const dc = pc.createDataChannel("oai-events");
   const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
   const audio = $("remote");
-  let leave = null;
-  // Server-decided walk-out: cut the model off FIRST (cancel pending/streaming response, clear its audio, mic off),
-  // play the pre-recorded exit clip, then hard stop (web/exit.js). The model never generates the exit.
-  const exit = makeExitController({
-    cancelModel: () => {
-      clearTimeout(hold); hold = null; clearTimeout(gapTimer); gapTimer = null; turnSeq++; waiting = false;
-      send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" });
-      pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
-    },
-    muteRemote: () => { audio.muted = true; },
-    showExitLine: () => say("patient", leave.exit_line, patient),
-    playClip: () => playExitClip(leave, patient),
-    hardStop: () => { stopAll(); leftBanner(leave); },
-  });
-  const walkOut = (mood) => { if (exit.started) return; leave = mood; setMood(mood); exit.trigger(); };
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
   let userSpeaking = false, turnSeq = 0, closingCall = false;
@@ -1017,7 +983,6 @@ async function startLive() {
     send({ type: "response.create" });
   };
   const respondAfterGap = async (question) => {
-    if (exit.started) return;
     const seq = ++turnSeq;
     const interrupted = cutIn; cutIn = false;
     const resumedFrom = cutOffDraft; cutOffDraft = "";
@@ -1030,7 +995,6 @@ async function startLive() {
       if (interrupted) cutIn = true;
       return;
     }
-    if (gate?.left) { walkOut(gate.mood); return; }   // the server decided: no model reply, exit clip, hard stop
     const plan = gate?.plan || (await planFor(question));
     if (seq !== turnSeq || userSpeaking) {
       if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
@@ -1053,7 +1017,6 @@ async function startLive() {
   };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
-    if (exit.started) return;          // once the exit starts, nothing the model still does is processed or heard
     switch (ev.type) {
       case "input_audio_buffer.speech_started":
         userSpeaking = true;
@@ -1181,7 +1144,6 @@ async function startLive() {
             .then((r) => {
               const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
               markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
-              if (r.assistant) { state.critical = (state.critical || []).concat([{ phrase: r.assistant, text: ev.transcript || "" }]); status(`Assistant-style phrase from the patient: "${r.assistant}" (logged).`); }
               if (r.fact_ids?.length) {
                 state.avatar?.update({
                   trust: state.trustState.trust,
@@ -1247,9 +1209,7 @@ async function startLive() {
         setAvatarPhase("thinking");
         status("Patient thinking…");
         heard.then(async (q) => {
-          if (q) freshText = `${freshText} ${q}`.trim();
           const gate = q ? await gateFor(q, false) : null;
-          if (gate?.left) { walkOut(gate.mood); return; }
           const plan = gate?.plan || (await planFor(q));
           target = plan?.gap_ms ?? sampleGap();
           const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
@@ -1350,81 +1310,12 @@ async function runAuto() {
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
-    setMood(p.mood);
-    if (p.left) { await walkOutText(p.mood, patient); break; }
     await speak(p.speech, "patients", patient);
     if (/goodbye/i.test(d.speech)) break;
   }
   setAvatarPhase("idle");
   status(state.stop ? "Stopped." : "Auto demo finished.");
   busy(false);
-}
-
-
-// ---------- animated photoreal patient (web/animated.js, vip/animated_api.py) ----------
-// Same persona engine as text mode: the socket carries the engine's reply, its state, facts, trust and mood; the server adds speech +
-// lip-synced frames. Here we only wire those events into the page's existing transcript, facts, HUD and latency panels.
-let anim = null;
-
-function animSubmit(text, how) {
-  text = (text || "").trim();
-  if (!text || state.left || !anim?.isActive()) return;
-  say("doctor", text, how);
-  anim.say(state.history, state.gateText || {});
-}
-
-async function startAnimated() {
-  resetSession();
-  let st;
-  try { st = await (await api("/api/animated/status")).json(); } catch { status("Animated patient backend not reachable."); return; }
-  const ids = Object.keys(st.patients || {});
-  if (!st.available || !ids.length) {
-    status("Animated patient is not installed here. Run it with the isolated environment: see docs/06-prototype/animated-patient.md.");
-    return;
-  }
-  if (!ids.includes($("patient").value)) {            // only patients with a portrait can be animated
-    $("patient").value = ids[0];
-    $("patient").onchange();
-    status(`Animated video is available for: ${ids.map((i) => st.patients[i].label).join(", ")}. Switched.`);
-  }
-  busy(true, "anim");
-  state.stop = false;
-  const { patient } = sel();
-  await syncPersonaAndVisitPreview();
-  state.voice.live = true;
-  const opening = { value: true };
-  anim = createAnimatedStage({ api, hooks: {
-    caseOf, status,
-    phase: (p) => setAvatarPhase(p === "speaking" ? "speaking" : p === "listening" ? "listening" : p === "thinking" ? "thinking" : "idle"),
-    onHeard: (t) => animSubmit(t, "you"),
-    onTurn: (ev) => {
-      if (ev.state) state.gateText = ev.state;
-      if (ev.avatar?.trust != null) applyTextAvatarTurn({ avatar: ev.avatar });
-      setMood(ev.mood);
-      markFacts(ev.fact_ids);
-      $("avatar-emotion").textContent = `${ev.plan?.dominant || "attentive"} → face: ${ev.plan?.emotion}${ev.plan?.intensity ? ` ${Math.round(ev.plan.intensity * 100)}%` : ""}`;
-    },
-    onSpeechStart: (t) => {                                  // show the words when the student can hear them, not before
-      if (opening.value && !state.history.length) say("doctor", "(enters)");
-      opening.value = false;
-      const ev = t.ev;
-      say("patient", ev.speech, `${patient} · ${(ev.fact_ids || []).join(", ") || "no facts"}`);
-      latency(Math.round(t.tAudible - t.speechEnd), "student stops → patient audible");
-    },
-    onTurnEnd: (t) => {
-      const m = t.metrics || {};
-      const first = t.tFrame ? Math.round(t.tFrame - t.speechEnd) : null;
-      $("anim-stats").textContent = `engine ${m.engine_ms ?? "–"} ms · first speech sent ${m.audio_sent_ms ?? "–"} ms · first frame ${m.first_frame_ms ?? "–"} ms (server) · face moving ${first ?? "–"} ms after you stopped · held frames ${t.held || 0} · phrase gaps ${t.stalls || 0} · render ≈ ${Math.round(anim.renderRate)} fps`;
-      if (first != null) latency(first, "student stops → face moving");
-      if (t.ev?.left) return;
-    },
-    onInterrupted: () => { state.history.length && status("Interrupted. Patient stopped talking."); },
-    onLeft: (mood) => { state.left = true; $("textin").disabled = true; stopAll(); leftBanner(mood); },
-  } });
-  await anim.start(patient, { mic: true, headphones: $("anim-headphones").checked });
-  status("Animated patient ready: just talk (Chrome), or type below. Esc interrupts.");
-  anim.reset();
-  anim.say([], state.gateText || {});                        // the patient's opening line
 }
 
 // ---------- text fallback ----------
@@ -1440,9 +1331,8 @@ async function sendText(e) {
   e.preventDefault();
   if (state.mode === "auto") { status("Auto demo is running: stop it before typing."); return; }
   const q = $("textin").value.trim();
-  if (!q || state.left) return;
+  if (!q) return;
   $("textin").value = "";
-  if (anim?.isActive()) { animSubmit(q, "typed"); return; }
   const { patient } = sel();
   if (!state.history.length) {
     const o = await patientTurn({ patient, history: [], state: state.trustState });
@@ -1584,7 +1474,6 @@ async function init() {
     : !cfg.openai_voice
       ? `No OpenAI key: replies come from ${cfg.text_provider} (${cfg.text_model}); voice uses the browser's built-in speech (free, more delay, no barge-in).`
       : "";
-  state.bannerNote = note;
   $("banner").textContent = note;
   $("banner").hidden = !note;
   if ($("conn-label")) {

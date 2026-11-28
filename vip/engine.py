@@ -30,7 +30,7 @@ import re
 from dataclasses import dataclass, field, fields
 from functools import lru_cache
 
-from vip import acts, delivery, mood, persona_spec, prompts
+from vip import delivery, prompts
 
 MAX_FACTS_PER_TURN = 2
 # All patterns below are lowercase ASCII and applied to lowercased text (faster than re.I).
@@ -44,21 +44,6 @@ JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|yo
                        r"\btypical\b|wasting (?:my|our) time|took your health seriously|keep (?:downplaying|lying|avoiding|dodging)|"
                        r"no wonder|your own fault|you only (?:notice|care|come)|sounds suspicious|"
                        r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up")
-# Hard insults: one source for trust (below) and for the mood machine / walk-out (vip/mood.py). Written for a doctor
-# talking AT the patient: screening questions ("do you ever feel hopeless?") must not match.
-INSULT = re.compile(r"\b(idiot|moron|imbecile|asshole|bastard|prick|twat|loser)\b|fuck|piss off|shut up|go to hell|screw you|"
-                    r"bugger off|waste of space|you(?:'re| are) (?:a |an |so |such a )?(?:dumb|stupid|useless|pathetic|lazy|coward|"
-                    r"disgusting|worthless|hopeless|liar|fool)\b")
-JUDGEMENT = re.compile(JUDGEMENT.pattern + "|" + INSULT.pattern)
-# Judgement that is only mild scolding or advice: costs trust, but does not by itself make the patient angry.
-MILD = re.compile(r"you should(n't| not)?|you need to stop|that's bad|come on[,.!]|seriously\?|\btypical\b|straight answer|"
-                  r"just answer|keep (?:downplaying|lying|avoiding|dodging)|stop (?:dodging|wasting)|sounds suspicious")
-# Curt, impatient doctoring: not abuse (no anger, no walk-out) but it costs trust and earns nothing. Found by scripts/earned.py:
-# a "rushed, dismissive" student kept gaining trust through open questions and unlocked everything.
-CURT = re.compile(r"hurry up|\bhurry\b|speed it up|make it quick|\bquickly\b|get to the point|spit it out|yes or no|"
-                  r"i (?:don'?t|do not) have (?:all day|time|long)|(?:haven'?t|have not) got (?:all day|time)|running out of time|"
-                  r"we(?:'re| are) running|next question|\bwhatever\b|just (?:tell|answer|say)|c'mon|for god'?s sake|"
-                  r"i haven'?t got time|short on time|\bbe quick\b|time is money|don'?t waste")
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
                       r"\b(health|medical|heart) concerns?\b|\bno worries\b|\bdon'?t worry\b")
@@ -96,21 +81,6 @@ MEDICAL = re.compile(r"\b(pain|ache|symptom|cough|fever|rash|vomit|nausea|dizz|f
                      r"bowel|stool|headache|vision|numb|tingl|weak|swell|lump|weight|appetite|sleep|tired|"
                      r"fatigue|medic|tablet|pill|drug|allerg|operation|surgery|diabetes|asthma|cancer|"
                      r"stroke|seizure|infection|virus|vaccin|pregnan|period|anxiety|depress|mood|x-ray|scan)")
-
-
-# Zones (docs/06-prototype/combined-personas.md): 1 medical = locked to the case, gated by trust; 2 life = free
-# (biography, improvised consistently); 3 inner world = free (feelings, lay theories, questions, reactions), referring
-# to medical facts only once they are disclosed. A turn's zone decides what the per-reply note allows.
-FREE_ZONES = frozenset({"life", "inner", "reaction"})
-
-
-def free_length(out: dict) -> bool:
-    """Does this turn get the longer, concrete free-zone reply length (vip/delivery.py free=True)? Not for a sound, a request to
-    repeat or garbled input (a few words), and not while he is irritated or angry (his mood state caps him at two short sentences)."""
-    return out["zone"] in FREE_ZONES and out["kind"] not in ("backchannel", "unclear", "repeat") and out["mood"]["name"] == "calm"
-REACTION_ONLY = frozenset({"summary", "explanation", "reassurance", "instruction", "invite", "repeat", "unclear"})
-ACT_KINDS = frozenset({"explanation", "reassurance", "summary", "instruction", "invite", "repeat", "backchannel", "statement", "unclear"})
-CONCERNING = re.compile(r"\b(heart|angina|cardiac|coronary|arter\w+|blocked|blockage|serious|attack|failure|cancer)\b")
 
 
 @dataclass
@@ -222,27 +192,6 @@ def tag(question: str, case: dict) -> list[tuple[str, float]]:
     return [(fid, sc) for fid, sc, strong in scores if strong]   # a weak/generic word alone triggers nothing
 
 
-# Concept words that also mean ordinary life: "Tell me about your family" is small talk, "Any heart problems in the family?"
-# is a history question. A HIDDEN fact whose only strong hit is such a word is not touched unless the question also names a
-# health topic (acts.is_health_question) or the previous turn was already about that fact.
-LIFE_ONLY_CONCEPTS = frozenset({"family"})
-RELATIVES = frozenset({"father", "dad", "mother", "mum", "parent", "brother", "sister", "relative"})
-
-
-def life_only(fid: str, question: str, case: dict, st: "EngineState") -> bool:
-    f = next((x for x in case["facts"] if x["id"] == fid), None)
-    if not f or f["tier"] < 2 or fid in st.last:
-        return False
-    q = question.lower()
-    hits = {c.lstrip("~").lower() for c in f.get("concepts", ()) if not c.startswith("~")
-            and c.lower() in q and _bounded(c.lstrip("~").lower()).search(q)}
-    # "Come on, brother" / "Brother." is a way of addressing him, not a question about his brother: a relative word
-    # that nobody possesses ("your brother", "his father", "the mother") is a vocative.
-    hits = {h for h in hits if not (h in RELATIVES and not re.search(
-        r"\b(your|his|her|their|my|the|a|any|did|does|has|have|had|was|were|about|of)\s+(?:\w+\s+)?" + re.escape(h), q))}
-    return not acts.is_health_question(question) and (not hits or hits <= LIFE_ONLY_CONCEPTS)
-
-
 def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str, float]]) -> list[str]:
     """Raised hidden facts this question follows up on. A plain followup phrase names its topic by
     itself. A "~" phrase ("how long") is generic: it counts only if the question also names the fact,
@@ -293,8 +242,6 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
         d -= 0.05; why.append("jargon")
     if JUDGEMENT.search(q):
         d -= 0.08; why.append("judgement")
-    if CURT.search(q):
-        d -= 0.06; why.append("curt")
     if DEMAND.search(q) or _PRESSURE_RE.search(q):
         d -= 0.04; why.append("pressure")       # being grilled or tested costs trust (stress test round 4)
     if interrupted:
@@ -307,10 +254,7 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
 FOLLOWUP_CREDIT = 0.15
 
 
-DIRECT_MARGIN = 0.02      # a specific question earns the true value at once when trust is this far above the tier-2 threshold
-
-
-def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True, direct: bool = False) -> str:
+def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True) -> str:
     """'true' | 'minimised' | 'withhold' for one touched fact."""
     fid, tier = f["id"], f["tier"]
     if st.said.get(fid) == "true":
@@ -330,45 +274,16 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
         trust = st.trust if st.trust is not None else v["trust_start"]
         if trust >= theta - FOLLOWUP_CREDIT:
             return "true"
-    if direct and clean and tier == 2:
-        # A doctor who has built real trust and asks the specific thing ("how many a day?") gets the true answer at once:
-        # no student should have to ask the same question twice to be rewarded (scripts/earned.py).
-        theta = float(v["theta_by_tier"].get("2", 0.45))
-        trust = st.trust if st.trust is not None else v["trust_start"]
-        if trust >= theta + DIRECT_MARGIN:
-            return "true"
     return "minimised" if f.get("minimised") else "withhold"
-
-
-def _state_dict(st: EngineState) -> dict:
-    return {
-        "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
-        "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
-        "warm": st.warm, "last": list(st.last),
-        "mood": st.mood, "grudge": st.grudge, "cold": st.cold, "cool": st.cool, "rude": st.rude,
-        "warned": st.warned, "left": st.left, "leave_reason": st.leave_reason,
-    }
-
-
-def _mood_out(st: EngineState, patient: str) -> dict:
-    ex = persona_spec.exit_spec(patient)
-    return {"name": mood.name(st), "left": st.left, "reason": st.leave_reason,
-            "exit_line": ex["line"], "exit_audio": f"exit/exit_{patient}.wav"}
 
 
 def turn(case: dict, patient: str, state: dict | None, question: str, interrupted: bool = False,
          rng: random.Random | None = None, reply_gap_ms: int | None = None) -> dict:
     """One doctor turn -> what the patient may say. Pure function of its inputs (rng is unused, kept
-    for callers). `fresh` = only the words the doctor has added since the last turn that was applied (the
-    live client joins fragments into `question`); the mood machine counts those, never the joined text."""
+    for callers)."""
     v, st = vector(patient), EngineState.from_dict(state)
     if st.trust is None:
         st.trust = v["trust_start"]
-    if st.left:                                             # the visit is over: nothing more is said
-        st.turn += 1
-        return {"allowed": [], "withheld": [], "proximity": "left", "kind": "left", "zone": "none", "trust_delta": 0.0,
-                "why": [], "left": True, "mood": _mood_out(st, patient), "state": _state_dict(st),
-                "note": "THE PATIENT HAS LEFT THE CONSULTATION. Say nothing."}
     q_low = question.lower()
     q_strip = q_low.strip()
     jargon = case["vocabulary"]["does_not_understand"]
@@ -381,22 +296,11 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
         d -= 0.03
         why.append("awkward silence")
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
-    if st.left:
-        st.turn += 1
-        return {"allowed": [], "withheld": [], "proximity": "left", "kind": "left", "zone": "none",
-                "trust_delta": round(d, 3), "why": why, "left": True, "mood": _mood_out(st, patient),
-                "state": _state_dict(st), "note": "THE PATIENT HAS LEFT THE CONSULTATION. Say nothing."}
 
     facts = {f["id"]: f for f in case["facts"]}
     asks = SYMPATHY.sub(" ", q_low)                         # what he asks, without his sympathy
-    tagged = [t for t in tag(asks, case) if not life_only(t[0], asks, case, st)]
+    tagged = tag(asks, case)
     followed = followups(asks, case, st, tagged)
-    heard = fresh if fresh is not None else question
-    kind = acts.kind(heard)
-    if kind in REACTION_ONLY:
-        # The doctor explains, reassures, summarises, plans or invites: he is not asking, so no fact is gated in. The patient reacts
-        # (his reactions table) and never restates his symptoms because the doctor's sentence happened to name a topic.
-        tagged, followed = [], []
     # A good doctor bundles questions ("smoke or drink? and your family?"): allow one fact per ask, max 4.
     cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(_ALSO_ABOUT_RE.findall(asks))))
     followed_set = set(followed)
@@ -438,7 +342,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
 
     key = " ".join(sorted(set(_WORD_RE.findall(q_low)) - FILLER))
     leading = bool(LEADING.search(q_low) or (CLAIM.search(q_low) and not REQUEST.search(q_low)))
-    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low)) and st.mood < mood.IRRITATED
+    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low))
     new = key not in st.asked_q
     st.asked_q = st.asked_q + [key]
     if clean and st.warm and WORRY.search(asks):  # case author: a direct, kind worry question also opens these
@@ -465,18 +369,12 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     hidden = [fid for fid, _ in touched if facts[fid]["tier"] >= 2]
     if touched:
         st.last = hidden
-    if kind in ("theory", "feelings"):
-        proximity, zone = ("on-case" if touched else "off-case"), "inner"     # zone 3: his own guesses and feelings
-    elif touched:
-        proximity, zone = "on-case", "medical"
+    if touched:
+        proximity = "on-case"
     elif feats["jargon"]:
-        proximity, zone = "jargon", "medical"                                 # he asks what the word means (brief: lay language)
-    elif kind in ACT_KINDS:
-        proximity, zone = "off-case", "reaction"                              # a statement is answered by reacting to it
-    elif MEDICAL.search(q_low) or acts.is_health_question(heard):
-        proximity, zone = "gap", "medical"                                    # zone 1, not in the case: a plain "no", never an invention
+        proximity = "jargon"                       # he asks what the word means (brief: lay language)
     else:
-        proximity, zone = "off-case", "life"                                  # zone 2: everyday life, free
+        proximity = "gap" if MEDICAL.search(q_low) else "off-case"
     st.turn += 1
     st_dict = {
         "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
@@ -496,41 +394,41 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
 
 
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,
-         why: list | None = None, question: str = "", mood_note: str = "", *, kind: str = "question",
-         zone: str = "medical", patient: str = "", st: EngineState | None = None, vec: dict | None = None,
-         heard: str = "") -> str:
-    """The per-reply case-facts note: the only medical content for this turn plus ONE line about what kind of turn it is. Characters,
-    not rules: who he is comes from the persona; what must never fail is enforced in code (gate, validator, mood machine)."""
+         why: list | None = None, question: str = "") -> str:
+    """The per-reply instruction for the LLM: the only medical content it may use this turn."""
     parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
-    for a in allowed:
-        if a["variant"] == "minimised":
-            parts.append(f'- [{a["id"]}] say only this downplayed version, in fresh words, denying nothing: "{a["text"]}"')
-        elif facts[a["id"]]["tier"] >= 2:
-            parts.append(f"- [{a['id']}] the doctor has earned this. Say it in THIS reply, in your own words, no cover line: {a['text']}")
-        else:
-            parts.append(f"- [{a['id']}] you may say, in your own words, only the part asked: {a['text']}")
-    for w in withheld:
-        if zone == "inner":
-            parts.append(f"- {facts[w]['topic']}: not now. Answer from who you are instead.")
-        else:
-            parts.append(f'- {facts[w]["topic"]}: stay vague, close to "{cover_line(facts[w])}".')
+    if allowed:
+        for a in allowed:
+            if a["variant"] == "minimised":
+                how = (f'say only the downplayed version, in fresh words each time (never word-for-word '
+                       f'what you said before), adding nothing and denying nothing: "{a["text"]}". If asked '
+                       f'straight out, stay vague ("more or less", "mostly"); never claim the opposite of the '
+                       f'truth (no "every day", "always", "never", "none")')
+            elif facts[a["id"]]["tier"] >= 2:
+                how = ("the student has earned this. Say it in THIS reply, in your own words; do not fall back "
+                       "to the cover line. This time do not deflect or say 'another time': you finally tell it: "
+                       f"{a['text']}")
+            else:
+                how = f"you may say, in your own words (first person, only the part asked): {a['text']}"
+            parts.append(f"- [{a['id']}] {how}")
+    if withheld:
+        for w in withheld:
+            parts.append(f"- Holding back on {facts[w]['topic']}: answer vaguely, close to "
+                         f'"{cover_line(facts[w])}". Do not reveal it. Never say no, nothing or fine.')
     if proximity == "jargon":
-        parts.append("The doctor used a word you don't know: ask what it means.")
+        parts.append("- The doctor used a word you don't understand: ask what it means, in your own words.")
     elif proximity == "gap":
-        parts.append("Your health facts don't cover this. " + gated_policy(case))
-    elif zone == "life":
-        parts.append("An everyday question: answer it concretely from your life (a name, a place, a thing), and if the detail "
-                     "isn't written down, make up something small that fits. If it is really why you came, your main complaint is fine to say.")
-    locked = [f["topic"] for f in facts.values() if f["tier"] >= 2 and st is not None and st.said.get(f["id"]) != "true"
-              and f["id"] not in {a["id"] for a in allowed}]
-    hold = f" Private for now: {', '.join(locked)}." if locked else ""
-    if zone == "reaction" and st is not None:
-        parts.append(_reaction_line(kind, heard or question, patient, st, vec) + ("" if kind in ("backchannel", "unclear", "repeat") else hold))
-    if zone == "inner":
-        parts.append("The doctor asks for your own view or feelings: answer as yourself, with something specific. "
-                     "A guess is a guess; mention your symptoms only if you already have." + hold)
+        parts.append(f"- Not in your facts: {gated_policy(case)}")
+    elif proximity == "off-case":
+        if "?" not in question and len(question.split()) <= 4:
+            parts.append("- This is not a question: reply with one or two words ('Mm-hm.', 'Yeah.', 'Sorry?'). "
+                         "No facts.")
+        else:
+            parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
+                         "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
     if "judgement" in (why or []):
-        parts.append("The doctor was rude: react the way you do under pressure, short, nothing new.")
+        parts.append("- The doctor was rude or hurtful. React like a real person: hurt or annoyed, short; you may "
+                     "say you would rather leave. Reveal nothing new.")
     if leading:
         parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
                      "true. If it gets your name, age, or something you already said wrong, correct that "
@@ -554,11 +452,18 @@ def gated_policy(case: dict) -> str:
 def private_block(case: dict) -> str:
     """Cover line per hidden fact. Holds no true value."""
     lines = [f'- {f.get("private") or f["topic"]}: "{cover_line(f)}"' for f in case["facts"] if f["tier"] >= 2]
-    return ("\n\nPRIVATE TOPICS (the medical side of each; anything more reaches you only through a case-facts note). Asked about one, "
-            "answer close to its line, in other words. Everyday life that merely mentions the same people or things (your wife, your "
-            "kids, your meals) is free.\n" + "\n".join(lines))
+    return ("\n\nPRIVATE TOPICS (there can be more to each than the cover line; anything more reaches you only "
+            'through a "CASE FACTS FOR THIS REPLY ONLY" note). Repeated or pushed, give the cover again in '
+            "other words. Do not recite this list or say that you have one.\n" + "\n".join(lines))
 
 
 def instructions(case: dict, persona: dict) -> str:
     """Session prompt with hidden (tier 2/3) facts removed: they arrive per turn, only when earned."""
-    return prompts.patient_instructions(case, persona, engine_mode=True, policy=gated_policy(case)) + private_block(case)
+    full = prompts.patient_instructions(case, persona)
+    hidden = {f["id"] for f in case["facts"] if f["tier"] >= 2}
+    keep = [ln for ln in full.split("\n") if not any(ln.startswith(f"- [{h}]") for h in hidden)]
+    out = "\n".join(keep).replace(
+        "YOUR FACTS (the ONLY medical facts that exist about you)",
+        "YOUR FACTS (the everyday ones; other facts about you come up only when a "
+        "\"CASE FACTS FOR THIS REPLY ONLY\" note allows them)")
+    return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case)

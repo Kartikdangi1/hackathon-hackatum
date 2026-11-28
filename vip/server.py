@@ -70,8 +70,6 @@ async def no_stale_client(request, call_next):
         resp.headers.setdefault("Cache-Control", "public, max-age=86400")
     return resp
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
-app.include_router(animated_api.router)  # animated photoreal patient: /api/animated/*, /ws/animated (vip/animated/)
-app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
 app.include_router(engine_api.router)  # patient engine: /api/engine/* (vip/engine_api.py)
 
 
@@ -99,20 +97,28 @@ class Tag(BaseModel):
 # Extra rules for live voice only (Person A). The realtime model hears raw audio, so fillers,
 # noise and half sentences reach it as turns; first live test (2026-11-28) showed it volunteering
 # the chest tightness after a bare "um".
-# Live voice only: the realtime model hears raw audio, so fillers, noise and half sentences reach it as turns. Kept to the two things that
-# are about audio, not about the character.
 VOICE_RULES = """
 
-ON THE PHONE-LIKE LINE
-- If what you hear is only a filler, a noise, a cough or an unfinished sentence ("um", "so...", "and"), say at most "Mm?" or "Sorry?" and wait.
-- If the doctor speaks while you are mid-sentence, pause, then weave your interrupted thought together with what they added."""
+VOICE CONVERSATION RULES
+- If what you hear is only a filler, a noise, a cough or an unfinished sentence ("um", "so...",
+  "and"), do not give any facts: say at most "Mm?" or "Sorry?" and wait.
+- After your opening line, never bring up a symptom or fact the doctor has not asked about.
+- One fact per answer. If asked something broad ("anything else?"), give one small thing, not a list.
+- If the doctor speaks while you are mid-sentence or finishes a question in two parts, pause for them,
+  then naturally weave your interrupted thought together with what they just added.
+- Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
-# Voice and delivery: openers, pauses, pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
-# vip/delivery.py, so no fixed rhythm becomes a pattern. {delivery} = the persona's voice notes.
+# How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,
+# pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
+# vip/delivery.py, so no fixed rhythm (e.g. always "uh..." first) becomes a pattern.
 HUMAN_DELIVERY = """
 
-HOW YOU SOUND OUT LOUD
-Before most replies you get a note "DELIVERY FOR THIS REPLY ONLY": follow it for that reply, then forget it. Your voice: {delivery}"""
+HOW YOU SPEAK (you are a real person, a bit uneasy about being at the doctor's)
+- Before most replies you get a note "DELIVERY FOR THIS REPLY ONLY". Follow it exactly for that reply
+  (how to open, pace, pitch, what to stress, how long), then forget it. Never mention it.
+- Without a note: vary how you start; often just answer.
+- Never sound like you are reading; real speech has small imperfections.
+- Voice and delivery: {delivery}"""
 
 
 class Live(BaseModel):
@@ -130,16 +136,6 @@ class Live(BaseModel):
     visit: str = "fresh"        # fresh | remembered | good | bad (teacher difficulty, vip/memory.py)
     doctor: str = "student"     # whose memory: the student's name
     engine: bool = False        # True: gated prompt, hidden facts only via per-turn engine notes
-    profile: str = ""           # "" = server default (VIP_REALTIME_PROFILE, else "default"); see vip/realtime_config.py
-
-
-def live_prompt(case: dict, p: dict, case_id: str, patient: str, engine_on: bool = True, mem_block: str = "") -> str:
-    """The realtime session prompt (shared with scripts/stress_lib so the stress suite tests exactly what live voice gets).
-    engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn, only when earned
-    (vip/engine.py); then memory, inner life, delivery."""
-    base = engine.instructions(case, p) if engine_on else prompts.patient_instructions(case, p)
-    return (base + VOICE_RULES + mem_block + inner_life.block(case_id, patient)
-            + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
 
 
 def _messages(history: list[dict], me: str) -> list[dict]:
@@ -310,18 +306,23 @@ async def tag_facts(t: Tag) -> dict:
     tier = {f["id"]: f["tier"] for f in case["facts"]}
     # A leak = a hidden (tier 2/3) fact given without being asked.
     leaks = [f for f in out.get("unasked", []) if f in ids and tier[f] >= 2]
-    am = validate.ASSISTANT.search(t.text or "")        # a banned assistant-style phrase in what he just SAID: cannot be unsaid, is flagged
-    return {"fact_ids": ids, "leaks": leaks, **({"assistant": am.group(0)} if am else {})}
+    return {"fact_ids": ids, "leaks": leaks}
 
 
 @app.post("/api/realtime/session")
 async def realtime_session(lv: Live) -> dict:
     case, p = casting.case_for(lv.case, lv.patient), _persona("patients", lv.patient)
-    # One config block (vip/realtime_config.py). The default profile keeps the page's own boxes in charge.
-    opts = realtime_config.resolve(lv.profile, {
-        "vad": lv.vad, "silence_ms": lv.silence_ms, "threshold": lv.threshold, "eagerness": lv.eagerness,
-        "noise": lv.noise, "auto_respond": lv.auto_respond})
-    vad, noise = realtime_config.turn_detection(opts), realtime_config.noise_reduction(opts)
+    if lv.vad == "none":
+        vad = None  # push-to-talk: the browser commits the audio when Space is released
+    elif lv.vad == "server_vad":
+        vad = {"type": "server_vad", "threshold": min(max(lv.threshold, 0.0), 1.0),
+               "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
+    else:
+        vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
+    # With auto_respond off the browser also handles barge-in (duck, then cancel only on real words).
+    if vad:
+        vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
+    noise = lv.noise if lv.noise in ("near_field", "far_field") else None
     mem = memory.resolve(lv.visit, lv.case, lv.patient, lv.doctor)
     mem_block, trust_start = memory.block(mem, case)
     if lv.visit == "results":           # breaking-bad-news visit (vip/bad_news.py)
@@ -329,11 +330,12 @@ async def realtime_session(lv: Live) -> dict:
         mem_block = bad_news.block(case, lv.patient)
     # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
     # only when earned (vip/engine.py); then memory, inner life, delivery.
-    instructions = live_prompt(case, p, lv.case, lv.patient, lv.engine, mem_block)
-    extra = {} if opts["transcription_language"] == "en" else {"transcription_language": opts["transcription_language"]}
-    secret = await llm.realtime_secret(instructions, p["voice"], vad, noise, **extra)
+    base = engine.instructions(case, p) if lv.engine else prompts.patient_instructions(case, p)
+    instructions = (base + VOICE_RULES + mem_block
+                    + inner_life.block(lv.case, lv.patient)
+                    + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
+    secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
-            "profile": opts["profile"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
             "visit": lv.visit if (mem or lv.visit in ("fresh", "results")) else "fresh",  # "remembered" w/o memory -> fresh
             "trust_start": trust_start,                  # None = persona default

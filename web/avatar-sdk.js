@@ -2801,7 +2801,7 @@ export class PatientAvatar {
 
   _loop = () => {
     if (this.destroyed) return;
-    if (typeof document !== "undefined" && (document.hidden || window.VIP_PAUSE_3D)) {
+    if (typeof document !== "undefined" && document.hidden) {
       this.clock.lastT = performance.now();
       this._raf = requestAnimationFrame(this._loop);
       return;

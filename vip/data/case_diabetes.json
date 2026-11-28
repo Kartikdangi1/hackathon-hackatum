@@ -123,13 +123,6 @@
     "lost weight",
     "how much",
     "~diet"
-   ],
-   "leak_terms": [
-    "energy drinks",
-    "fast food",
-    "lost 4",
-    "lost four",
-    "unintentionally"
    ]
   },
   {
@@ -153,14 +146,7 @@
    ],
    "cover": "I'm sure I just need some iron tablets or vitamins.",
    "private": "your brother's diabetes and your fear of needles or amputation",
-   "worry_unlocks": true,
-   "leak_terms": [
-    "my brother",
-    "lost a toe",
-    "needles",
-    "lose my foot",
-    "losing my foot"
-   ]
+   "worry_unlocks": true
   }
  ],
  "vocabulary": {
@@ -182,8 +168,8 @@
    "glycosuria"
   ]
  },
- "unknown_policy": "If asked about your health something that is not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
- "unknown_policy_gated": "If asked about your health something that is not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy_gated": "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
  "source_reference": {
   "source": "osce_library",
   "title": "diabetes",

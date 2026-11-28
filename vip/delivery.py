@@ -175,21 +175,6 @@ OPENERS = {
 }
 
 
-# Reply length quantiles of real patients (PriMock57, docs/05-research/data/primock57_style.json): (cumulative share, words).
-_WORD_Q = [(0.0, 1.0), (0.25, 2.0), (0.5, 6.0), (0.75, 15.0), (0.95, 40.0), (1.0, 70.0)]
-
-
-def sample_words(rng: random.Random, scale: float = 1.0, floor: int = 1) -> int:
-    """A reply length drawn from the real distribution (interpolated in log space), scaled, at least `floor` words."""
-    import math
-    u = rng.random()
-    for (u0, w0), (u1, w1) in zip(_WORD_Q, _WORD_Q[1:]):
-        if u <= u1:
-            w = math.exp(math.log(w0) + (u - u0) / (u1 - u0) * (math.log(w1) - math.log(w0)))
-            return max(floor, round(w * scale))
-    return max(floor, round(_WORD_Q[-1][1] * scale))
-
-
 def _opener_weights(t: Traits, sensitive: bool, long_gap: bool, trust: float) -> dict[str, float]:
     w = {
         "direct": 0.35 + 0.25 * (1 - t.anxiety) - (0.15 if sensitive else 0),
@@ -206,11 +191,8 @@ def _opener_weights(t: Traits, sensitive: bool, long_gap: bool, trust: float) ->
 
 
 def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple = (),
-              rng: random.Random | None = None, feats: dict | None = None, free: bool = False) -> dict:
-    """Plan the next reply. Pure function of (traits, state, question features, rng).
-    free=True: the question is about his life or inner world (zones 2/3, vip/engine.py), not a case fact. The
-    1-3-word cap fitted real answers to medical closed questions (PriMock57), but it flattened every life answer
-    into "Maybe a quiet one.", so free replies get a sentence or two with one concrete detail instead."""
+              rng: random.Random | None = None, feats: dict | None = None) -> dict:
+    """Plan the next reply. Pure function of (traits, state, question features, rng)."""
     rng = rng or random.Random()
     f = feats if feats is not None else features(question, jargon)
     trust = update_trust(t.trust_start if s.trust is None else s.trust, f)
@@ -258,15 +240,13 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
     if dis and not any("uh" in c for c in cues[:2]):
         notes.append(dis)
 
-    # Length: a target sampled from how real patients answer (PriMock57 quartiles 2 / 6 / 15 words, 38% of turns <= 3 words),
-    # scaled by this persona's verbosity and openness and by the current trust. A number is obeyed far better than "one short
-    # sentence" (stress runs: medical answers sat at a median of 13 words, real 6). Free zones (life, inner world) are longer.
-    scale = (0.6 + 1.4 * t.verbosity) * (0.8 + 0.3 * t.openness) * (0.85 + 0.3 * trust)
-    words = sample_words(rng, scale * (2.2 if free else 1.0), floor=10 if free else 1)
-    if words <= 3:
-        notes.append("Reply in 1 to 3 words only (e.g. 'Yeah.', 'Not really.', 'Tuesday morning.').")
-    else:
-        notes.append(f"Length of this reply: about {words} words" + (", with one concrete personal detail." if free else ": answer only the part asked."))
+    # Length and guard follow verbosity, openness and current trust.
+    talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.3, 0.3)
+    # Real patients (PriMock57): median 6 words per turn, 38% of turns are <= 3 words ("Yeah.",
+    # "No, never."). So very short answers must be common, not the exception.
+    notes.append("Reply in 1 to 3 words only (e.g. 'Yeah.', 'Not really.', 'Tuesday morning.')." if talk < 0.28 else
+                 "One short sentence (under 8 words)." if talk < 0.48 else
+                 "One or two short sentences." if talk < 0.68 else "Two or three sentences, a little rambling.")
     level = "low" if trust < 0.35 else "medium" if trust < 0.65 else "high"
     notes.append(f"Your trust in this doctor is {level}; let that shape how much you share.")
     if t.vocabulary < 0.4:
@@ -274,7 +254,7 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
 
     directive = "DELIVERY FOR THIS REPLY ONLY: " + " ".join(notes)
     hist = (s.history + [opener])[-4:]
-    return {"directive": directive, "gap_ms": gap, "opener": opener, "sensitive": sensitive, "words": words,
+    return {"directive": directive, "gap_ms": gap, "opener": opener, "sensitive": sensitive,
             "speed": speed, "emotion": emo, "voice_levels": shade["levels"],
             "state": {"trust": trust, "last_opener": opener, "turn": s.turn + 1, "history": hist,
                       "voice": shade["memory"], "emotion": ""}}

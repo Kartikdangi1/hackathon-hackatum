@@ -39,13 +39,13 @@ def _case(case_id: str, patient: str = "") -> dict:
 
 
 def _plan(patient: str, question: str, trust: float, voice: dict, jargon,
-          traits: delivery.Traits | None = None, feats: dict | None = None, free: bool = False) -> dict:
+          traits: delivery.Traits | None = None, feats: dict | None = None) -> dict:
     """Delivery plan using the ENGINE's trust (empathy/jargon already counted there: no double count)."""
     t = traits if traits is not None else delivery.persona_traits(patient)
     f = feats if feats is not None else delivery.features(question, jargon)
     vs = delivery.State.from_dict(voice)
     vs.trust = trust
-    return delivery.plan_turn(t, vs, feats={"sensitive": f["sensitive"], "empathy": False, "jargon": False}, free=free)
+    return delivery.plan_turn(t, vs, feats={"sensitive": f["sensitive"], "empathy": False, "jargon": False})
 
 
 @router.post("/api/engine/turn")
@@ -60,8 +60,7 @@ async def engine_turn(r: EngineTurn) -> dict:
     jargon = tuple(case["vocabulary"]["does_not_understand"])
     traits = delivery.persona_traits(r.patient)
     feats = delivery.features(r.question, jargon)
-    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats,
-                        free=engine.free_length(out))
+    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats)
     bluffing = any(a["variant"] == "minimised" for a in out["allowed"])
     out["avatar"] = avatar.build_avatar_state(
         r.case, r.patient,
@@ -189,23 +188,13 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return probs
 
     out = await llm.chat_json(system, _messages(t.history))
-    problems, repaired = issues(out), False
+    problems = issues(out)
     if problems and not llm.text_fake():
         retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
         out = await llm.chat_json(retry, _messages(t.history))
-        problems = [x for x in issues(out) if not x.startswith("too long")]     # length is soft: after one retry, keep the answer
-        if problems and g["zone"] in engine.FREE_ZONES:
-            # A free-zone answer failed twice (empty, repeated, cover line): one more, hotter attempt before repairing or canning.
-            out = await llm.chat_json(retry, _messages(t.history), temperature=1.0)
-            problems = issues(out)
+        problems = issues(out)
         if problems:
-            # Repair before canning: drop only the sentences that break zone 1 or repeat an earlier one, keep the rest.
-            fixed = validate.repair(out.get("speech") or "", case, g["allowed"], g["state"]["said"], question, g["zone"], g["kind"])
-            fixed = " ".join(x.strip() for x in _SENT.findall(fixed) if x.strip() and _core(x) not in earlier_sents)
-            if len(fixed.split()) >= 2 and _core(fixed) not in earlier and not issues({"speech": fixed}):
-                out, problems, repaired = {**out, "speech": fixed}, [], True
-            else:
-                out = {"speech": validate.fallback(g["allowed"], earlier), "fact_ids": [a["id"] for a in g["allowed"]]}
+            out = {"speech": validate.fallback(g["allowed"], earlier), "fact_ids": [a["id"] for a in g["allowed"]]}
     allowed_ids = {a["id"]: a["variant"] for a in g["allowed"]}
     said_now = [f for f in out.get("fact_ids", []) if f in allowed_ids]
     st = g["state"]

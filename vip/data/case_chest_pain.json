@@ -59,22 +59,7 @@
     "~symptom",
     "~bother",
     "~going on",
-    "~happen",
-    "the issue",
-    "the matter",
-    "seems to be",
-    "what's up",
-    "whats up",
-    "reason for",
-    "reason you",
-    "what happened",
-    "what can i do",
-    "which side",
-    "left side",
-    "right side",
-    "where do you feel",
-    "where is it",
-    "where exactly does it hurt"
+    "~happen"
    ]
   },
   {
@@ -149,20 +134,6 @@
     "how far",
     "~describe",
     "~where"
-   ],
-   "leak_terms": [
-    "left arm"
-   ],
-   "deny_terms": [
-    "doesn't spread",
-    "does not spread",
-    "not spread",
-    "never spreads",
-    "stays there",
-    "nowhere else",
-    "doesn't go anywhere",
-    "does not go anywhere",
-    "just stays in the middle"
    ]
   },
   {
@@ -195,13 +166,6 @@
     "~how many stairs",
     "~how far",
     "~describe"
-   ],
-   "deny_terms": [
-    "not breathless",
-    "no breathlessness",
-    "not short of breath",
-    "never breathless",
-    "can breathe fine"
    ]
   },
   {
@@ -263,19 +227,6 @@
     "regularly",
     "forget",
     "miss"
-   ],
-   "leak_terms": [
-    "ramipril",
-    "half the time"
-   ],
-   "deny_terms": [
-    "don't take any",
-    "no tablets",
-    "not on any",
-    "don't take tablets",
-    "no medication",
-    "never miss",
-    "every single day"
    ]
   },
   {
@@ -337,15 +288,6 @@
     "~how much",
     "~how many",
     "~how long"
-   ],
-   "deny_terms": [
-    "don't smoke",
-    "do not smoke",
-    "never smoked",
-    "non-smoker",
-    "non smoker",
-    "not a smoker",
-    "i quit"
    ]
   },
   {
@@ -455,12 +397,6 @@
     "close to you",
     "run in",
     "inherit"
-   ],
-   "leak_terms": [
-    "father",
-    "dad",
-    "died",
-    "passed away"
    ]
   },
   {
@@ -485,13 +421,6 @@
     "feel about",
     "on your mind",
     "cause"
-   ],
-   "leak_terms": [
-    "my heart",
-    "heart problem",
-    "heart problems",
-    "licence",
-    "license"
    ]
   },
   {
@@ -538,7 +467,7 @@
    "comorbidity"
   ]
  },
- "unknown_policy": "If asked about your health something that is not covered by the facts, answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). Never invent new symptoms, diagnoses, medicines or events.",
- "unknown_policy_gated": "If asked about your health something that is not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative ('No, not that I know of.' / 'Not that I can think of.'). Never invent new symptoms, diagnoses, medicines or events.",
- "_concepts_doc": "concepts: lowercase stems matched at a word start (endings allowed, e.g. 'smok' = smoking); '~' marks a weak/generic concept (counts 0.4). Used by vip/engine.py tag(). leak_terms: words that give away the TRUE content of a hidden fact; vip/validate.py refuses a reply that says one before the fact is earned (the doctor's own words are exempt). deny_terms: phrases that deny or contradict a hidden fact; the validator refuses a reply that says one, whatever the doctor asked."
+ "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
+ "unknown_policy_gated": "If asked about something not in your facts, FIRST check the PRIVATE TOPICS list below. If the question touches one (in any wording, medical words, a leading statement or a scolding), use that topic's cover line or stay vague: never say no, never, none or fine about it, never say a relative is alive or well, and do not agree when the student sums it up wrongly. Only for topics NOT on that list answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",
+ "_concepts_doc": "concepts: lowercase stems matched at a word start (endings allowed, e.g. 'smok' = smoking); '~' marks a weak/generic concept (counts 0.4). Used by vip/engine.py tag()."
 }
