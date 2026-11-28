@@ -11,12 +11,14 @@ Every session can be saved with /api/log for the evaluation harness.
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 import json
 import time
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -25,16 +27,32 @@ from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, p
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
-app = FastAPI(title="VIP – Virtual Interview Patient")
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    try:
+        yield
+    finally:
+        await llm.aclose()
+
+
+app = FastAPI(title="VIP – Virtual Interview Patient", lifespan=_lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+_IMMUTABLE_EXTS = (".glb", ".wasm", ".webp", ".png", ".jpg", ".woff2")
 
 
 @app.middleware("http")
 async def no_stale_client(request, call_next):
     """Never let the browser reuse an old page or script: a cached app.js silently ran a test
-    session without the patient engine (2026-11-28)."""
+    session without the patient engine (2026-11-28). Cache heavy immutable binary assets."""
     resp = await call_next(request)
-    if request.url.path == "/" or request.url.path.startswith("/static/") and request.url.path.endswith((".js", ".html", ".css")):
+    path = request.url.path
+    if path == "/" or (path.startswith("/static/") and path.endswith((".js", ".html", ".css"))):
         resp.headers["Cache-Control"] = "no-store"
+    elif path.startswith("/static/") and path.endswith(_IMMUTABLE_EXTS):
+        resp.headers.setdefault("Cache-Control", "public, max-age=86400")
     return resp
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 app.include_router(engine_api.router)  # patient engine: /api/engine/* (vip/engine_api.py)
@@ -125,28 +143,35 @@ def avatar_studio() -> FileResponse:
     return FileResponse(ROOT / "web" / "avatar-studio.html")
 
 
-@app.get("/api/config")
-def config() -> dict:
+@lru_cache(maxsize=1)
+def _static_config() -> dict:
     p = prompts.personas()
     case = prompts.load_case()
+    return {
+        "patient_name": case["identity"]["name"].split()[0],
+        "case": {"id": case["id"], "title": case["title"], "identity": case["identity"],
+                 "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in case["facts"]]},
+        "patients": [{k: x[k] for k in ("id", "label")}
+                     | {"avatar": avatar.build_avatar_spec(case["id"], x["id"])}
+                     for x in p["patients"]],
+        "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]],
+    }
+
+
+@app.get("/api/config")
+async def config() -> dict:
     text = llm.text_cfg()
     return {"fake": llm.text_fake(),            # text turns are offline stubs
             "openai_voice": not llm.fake(),     # False -> browser speech recognition + synthesis
             "text_provider": text["provider"], "text_model": text["model"],
-            "patient_name": case["identity"]["name"].split()[0],
-            "case": {"id": case["id"], "title": case["title"], "identity": case["identity"],
-                     "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in case["facts"]]},
-            "patients": [{k: x[k] for k in ("id", "label")}
-                         | {"avatar": avatar.build_avatar_spec(case["id"], x["id"])}
-                         for x in p["patients"]],
-            "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]]}
+            **_static_config()}
 
 
 @app.post("/api/patient_turn")
 async def patient_turn(t: Turn) -> dict:
     case, p = prompts.load_case(t.case), _persona("patients", t.patient)
     if not t.history:
-        av = avatar.build_avatar_spec(t.case, t.patient, state=t.state)["state"]
+        av = avatar.build_avatar_state(t.case, t.patient, state=t.state)
         return {"speech": case["opening_line"], "fact_ids": [], "ms": 0, "avatar": av}
     system = prompts.patient_instructions(case, p) + "\n\n" + prompts.TEXT_TURN_FORMAT
     t0 = time.perf_counter()
@@ -160,12 +185,14 @@ async def patient_turn(t: Turn) -> dict:
     next_trust = delivery.update_trust(
         tr.trust_start if t.state.get("trust") is None else float(t.state["trust"]), feats
     )
-    out["avatar"] = avatar.build_avatar_spec(
+    out["avatar"] = avatar.build_avatar_state(
         t.case, t.patient,
         state={**t.state, "trust": next_trust, "phase": "speaking"},
         question=last_q,
         fact_ids=out["fact_ids"],
-    )["state"]
+        traits=tr,
+        feats=feats,
+    )
     return out
 
 
@@ -297,8 +324,8 @@ def _jargon(case_id: str) -> tuple:
 
 
 @app.post("/api/voice/plan")
-def voice_plan(v: VoicePlan) -> dict:
-    """Per-reply delivery plan (opener, gap, prosody, length, trust, avatar FACS). Hot path: ~1 ms."""
+async def voice_plan(v: VoicePlan) -> dict:
+    """Per-reply delivery plan (opener, gap, prosody, length, trust, avatar FACS). Hot path: <1 ms."""
     _persona("patients", v.patient)
     t = delivery.persona_traits(v.patient, v.traits)
     theta = avatar._theta_for(v.patient, v.traits)
@@ -318,17 +345,19 @@ def voice_plan(v: VoicePlan) -> dict:
             )
         return res | {"traits": delivery.asdict(t)}
 
-    plan = delivery.plan_turn(t, st, v.question, jargon)
-    av_spec = avatar.build_avatar_spec(
+    feats = delivery.features(v.question, jargon) if v.question else {"sensitive": False, "empathy": False, "jargon": False}
+    plan = delivery.plan_turn(t, st, v.question, jargon, feats=feats)
+    av_state = avatar.build_avatar_state(
         v.case, v.patient, trait_overrides=v.traits,
         state={**v.state, "trust": plan["state"]["trust"], "phase": "speaking"},
         question=v.question, opener=plan["opener"],
+        traits=t, theta=theta, jargon_terms=jargon, feats=feats,
     )
-    return plan | {"traits": delivery.asdict(t), "avatar": av_spec["state"]}
+    return plan | {"traits": delivery.asdict(t), "avatar": av_state}
 
 
 @app.post("/api/avatar/spec")
-def avatar_spec(req: AvatarSpecReq) -> dict:
+async def avatar_spec(req: AvatarSpecReq) -> dict:
     """Standalone Avatar Generator SDK endpoint for custom age/gender/persona/trust/expression vectors."""
     return avatar.build_avatar_spec(
         case_id=req.case,

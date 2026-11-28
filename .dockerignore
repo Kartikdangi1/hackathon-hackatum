@@ -8,3 +8,7 @@ __pycache__/
 .pytest_cache/
 logs/
 docs/
+README.md
+CLAUDE.md
+container.bash
+container.ps1

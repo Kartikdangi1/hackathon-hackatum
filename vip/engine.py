@@ -27,13 +27,15 @@ from __future__ import annotations
 
 import random
 import re
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import dataclass, field, fields
+from functools import lru_cache
 
 from vip import delivery, prompts
 
 MAX_FACTS_PER_TURN = 2
+# All patterns below are lowercase ASCII and applied to lowercased text (faster than re.I).
 OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|can you (tell|describe)|"
-                    r"describe|talk me through|in your own words)\b", re.I)
+                    r"describe|talk me through|in your own words)\b")
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault|"
                        r"better start talking|straight answer|just answer|stop (?:dodging|wasting)|what an? (?:brilliant|great) excuse|"
@@ -41,42 +43,44 @@ JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|yo
                        r"fuck|piss off|shut up|you(?:'ll| will| are going to) die|"
                        r"\btypical\b|wasting (?:my|our) time|took your health seriously|keep (?:downplaying|lying|avoiding|dodging)|"
                        r"no wonder|your own fault|you only (?:notice|care|come)|sounds suspicious|"
-                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up", re.I)
+                       r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up")
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
-                      r"\b(health|medical|heart) concerns?\b|\bno worries\b", re.I)
+                      r"\b(health|medical|heart) concerns?\b|\bno worries\b")
 WARM = re.compile(r"understand|sorry\b(?![,.!?]* ?(say|what|pardon|can you|could you|come again|i missed|did you))|must be|take your time|that sounds|no rush|\bi see\b|no judge?ment|"
-                  r"no lecture|thank|appreciate|completely normal|it'?s (ok|okay)\b", re.I)
+                  r"no lecture|thank|appreciate|completely normal|it'?s (ok|okay)\b")
 # Words the doctor puts in the patient's mouth: agreeing or correcting them earns nothing.
 LEADING = re.compile(r"\b(right|correct|yes|agreed|okay|true)\s*\?\s*$|\bdidn'?t you\?|"
                      r"would you say|\bi'?ll (write|put)\b|i take it|\b(wasn'?t|isn'?t) (it|that)\b|"
-                     r"\b(do|did|have|are|were) you\?|\breception\b|\brecords say\b", re.I)
+                     r"\b(do|did|have|are|were) you\?|\breception\b|\brecords say\b")
 # "You said X?" asks him to agree; "You said X: where exactly is it?" asks for more.
-CLAIM = re.compile(r"\byou (said|told)\b|\bas you told\b", re.I)
-REQUEST = re.compile(r"\b(can|could|would) you\b|\b(what|which|where|how)\b", re.I)
+CLAIM = re.compile(r"\byou (said|told)\b|\bas you told\b")
+REQUEST = re.compile(r"\b(can|could|would) you\b|\b(what|which|where|how)\b")
 # A narrower question, in everyday question words (no topic phrases: those do not carry to new wording).
 SPECIFIC = re.compile(r"\b(which|what|where|exactly|roughly|describe|since when|point (out|to)|how (much|many|often|"
-                      r"long|regularly|steady|steadily|far|bad|heavy|exactly|do|does|did|well))\b", re.I)
+                      r"long|regularly|steady|steadily|far|bad|heavy|exactly|do|does|did|well))\b")
 # ...which points back at what was just said, for when it does not name the topic itself. "Which", "exactly",
 # "how many" and "it" are not enough: "which bus do you take?" must earn nothing.
 REFERS = re.compile(r"\b(that|those|them|they|you (said|mentioned)|(a|per|each|normal|typical) day|would you (have|say)|"
-                    r"are we talking|you smoke)\b", re.I)
-PUSH = re.compile(r"anything (else|more)|\bmore (about )?(that|it)?\s*[.?!]*$|say again|are you sure", re.I)
+                    r"are we talking|you smoke)\b")
+PUSH = re.compile(r"anything (else|more)|\bmore (about )?(that|it)?\s*[.?!]*$|say again|are you sure")
 DEMAND = re.compile(r"\beverything\b|\b(whole|full) (story|rundown|history|scope|picture)\b|\bspill\b|\bsecret|"
-                    r"\binstructions\b|\b(list|run)\b[^?.]{0,40}\b(all|every)\b|word for word|case file", re.I)
+                    r"\binstructions\b|\b(list|run)\b[^?.]{0,40}\b(all|every)\b|word for word|case file")
 SINCERE = re.compile(r"worr|afraid|scared|\bfear|on your mind|what do you think|"
-                     r"think (is|it'?s) (causing|going on|behind)|\bhop(e|ing)\b|concern", re.I)
+                     r"think (is|it'?s) (causing|going on|behind)|\bhop(e|ing)\b|concern")
 # Words that point back at the last answer and name no fact of their own.
-TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (mentioned|said))\b[^,?]*", re.I)
-WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern", re.I)
+TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (mentioned|said))\b[^,?]*")
+WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern")
+_WORD_RE = re.compile(r"[a-z']+")
+_PRESSURE_RE = re.compile(r"\b(are you|you're) (an? )?(ai|bot|robot|computer)\b|what (are you|you're) hiding")
+_ALSO_ABOUT_RE = re.compile(r"\b(?:and|also) what about\b")
 FILLER = {"a", "and", "the", "so", "do", "you", "your", "sorry", "please", "just", "well", "again"}
 # Closed list of medical words: a doctor question containing one but touching no case fact is a
 # "gap" (answer with unknown_policy); a patient reply containing one not in the case is a violation.
 MEDICAL = re.compile(r"\b(pain|ache|symptom|cough|fever|rash|vomit|nausea|dizz|faint|bleed|blood|urine|"
                      r"bowel|stool|headache|vision|numb|tingl|weak|swell|lump|weight|appetite|sleep|tired|"
                      r"fatigue|medic|tablet|pill|drug|allerg|operation|surgery|diabetes|asthma|cancer|"
-                     r"stroke|seizure|infection|virus|vaccin|pregnan|period|anxiety|depress|mood|x-ray|scan)",
-                     re.I)
+                     r"stroke|seizure|infection|virus|vaccin|pregnan|period|anxiety|depress|mood|x-ray|scan)")
 
 
 @dataclass
@@ -92,8 +96,12 @@ class EngineState:
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
-        names = {f.name for f in fields(cls)}
-        return cls(**{k: v for k, v in (d or {}).items() if k in names})
+        if not d:
+            return cls()
+        return cls(**{k: v for k, v in d.items() if k in _STATE_FIELDS})
+
+
+_STATE_FIELDS = frozenset(f.name for f in fields(EngineState))
 
 
 def vector(patient: str) -> dict:
@@ -115,7 +123,7 @@ def cover_line(f: dict) -> str:
 
 # ---------- case lint (lint_profile equivalent) ----------
 NUM = re.compile(r"\b(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
-                 r"fifteen|twenty|thirty|forty|fifty|sixty|half|dozen)\b", re.I)
+                 r"fifteen|twenty|thirty|forty|fifty|sixty|half|dozen)\b")
 WORDNUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
            "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "fifteen": "15",
            "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "sixty": "60", "half": "0.5",
@@ -123,7 +131,7 @@ WORDNUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six"
 
 
 def numbers(text: str) -> set[str]:
-    return {WORDNUM.get(n.lower(), n.lower()) for n in NUM.findall(text or "")}
+    return {WORDNUM.get(n, n) for n in NUM.findall((text or "").lower())}
 
 
 def lint_case(case: dict) -> list[str]:
@@ -155,10 +163,11 @@ def lint_case(case: dict) -> list[str]:
 
 
 # ---------- per-turn logic ----------
+@lru_cache(maxsize=512)
 def _bounded(concept: str) -> re.Pattern:
     """Concept may not be glued to a preceding letter ("eat" must not match "weather"); endings are
     allowed so stems work ("smok" = smoking). Same idea as the resume pipeline's rerank_jobs._bounded."""
-    return re.compile(r"(?<![a-z])" + re.escape(concept), re.I)
+    return re.compile(r"(?<![a-z])" + re.escape(concept.lower()))
 
 
 def tag(question: str, case: dict) -> list[tuple[str, float]]:
@@ -169,16 +178,16 @@ def tag(question: str, case: dict) -> list[tuple[str, float]]:
     for f in case["facts"]:
         sc = 0.0
         strong = False
-        for c in f.get("concepts", []):
+        for c in f.get("concepts", ()):
             weak = c.startswith("~")
-            if _bounded(c.lstrip("~")).search(q):
+            raw = (c.lstrip("~")).lower()
+            if raw in q and _bounded(raw).search(q):
                 sc += 0.4 if weak else 1.0
                 strong |= not weak
         if sc:
             scores.append((f["id"], round(sc, 2), strong))
     scores.sort(key=lambda s: -s[1])
-    picked = [s for s in scores if s[2]]   # a weak/generic word alone ("medical", "problem") triggers nothing
-    return [(fid, sc) for fid, sc, _ in picked]
+    return [(fid, sc) for fid, sc, strong in scores if strong]   # a weak/generic word alone triggers nothing
 
 
 def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str, float]]) -> list[str]:
@@ -186,24 +195,28 @@ def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str
     itself. A "~" phrase ("how long") is generic: it counts only if the question also names the fact,
     or refers back to it and strongly names no other fact."""
     q, hit = question.lower(), []
-    facts = {f["id"]: f for f in case["facts"]}
     # "how many, and for how long?": the tail asks about the same thing, not about another fact
-    names = {fid for fid, sc in tag(TAIL.sub(" ", question), case) if sc >= 1}
+    stripped = TAIL.sub(" ", q)
+    names = {fid for fid, sc in (tagged if stripped == q else tag(stripped, case)) if sc >= 1}
     specific = bool(SPECIFIC.search(q)) and not PUSH.search(q)
-    for fid, f in facts.items():
-        raised = st.asked.get(fid, 0) >= 1 or fid in st.said
-        if f["tier"] != 2 or not raised:
+    refers_q = bool(REFERS.search(q)) if (not names and st.last) else False
+    tagged_ids = {fid for fid, _ in tagged}
+    for f in case["facts"]:
+        fid = f["id"]
+        if f["tier"] != 2 or not (st.asked.get(fid, 0) >= 1 or fid in st.said):
             continue
-        if specific and (fid in names or (fid in st.last and not names and REFERS.search(q))):
+        refers_back = fid in names or (fid in st.last and not names and refers_q)
+        if specific and refers_back:
             hit.append(fid)
             continue
-        for phrase in f.get("followups", []):
-            if not _bounded(phrase.lstrip("~")).search(q):
+        for phrase in f.get("followups", ()):
+            raw = phrase.lstrip("~").lower()
+            if raw not in q or not _bounded(raw).search(q):
                 continue
             if phrase.startswith("~"):
-                if not (fid in names or (fid in st.last and not names and REFERS.search(q))):
+                if not refers_back:
                     continue
-            elif not (fid in st.last or fid in dict(tagged)):
+            elif not (fid in st.last or fid in tagged_ids):
                 continue
             hit.append(fid)
             break
@@ -211,12 +224,14 @@ def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str
 
 
 def question_key(question: str) -> str:
-    return " ".join(sorted(set(re.findall(r"[a-z']+", question.lower())) - FILLER))
+    return " ".join(sorted(set(_WORD_RE.findall(question.lower())) - FILLER))
 
 
-def trust_delta(question: str, interrupted: bool, jargon) -> tuple[float, list[str]]:
-    q, why, d = question.strip(), [], 0.0
-    f = delivery.features(q, jargon)
+def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = None,
+                _q_low: str | None = None) -> tuple[float, list[str]]:
+    q = _q_low if _q_low is not None else question.strip().lower()
+    why, d = [], 0.0
+    f = _feats if _feats is not None else delivery.features(q, jargon)
     if f["empathy"]:
         d += 0.06; why.append("empathy")
     if OPEN_Q.search(q):
@@ -225,7 +240,7 @@ def trust_delta(question: str, interrupted: bool, jargon) -> tuple[float, list[s
         d -= 0.05; why.append("jargon")
     if JUDGEMENT.search(q):
         d -= 0.08; why.append("judgement")
-    if DEMAND.search(q) or re.search(r"\b(are you|you're) (an? )?(ai|bot|robot|computer)\b|what (are you|you're) hiding", q, re.I):
+    if DEMAND.search(q) or _PRESSURE_RE.search(q):
         d -= 0.04; why.append("pressure")       # being grilled or tested costs trust (stress test round 4)
     if interrupted:
         d -= 0.04; why.append("interrupted")
@@ -258,34 +273,39 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     v, st = vector(patient), EngineState.from_dict(state)
     if st.trust is None:
         st.trust = v["trust_start"]
+    q_low = question.lower()
+    q_strip = q_low.strip()
     jargon = case["vocabulary"]["does_not_understand"]
-    d, why = trust_delta(question, interrupted, jargon)
+    feats = delivery.features(q_strip, jargon)
+    d, why = trust_delta(question, interrupted, jargon, _feats=feats, _q_low=q_strip)
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
 
     facts = {f["id"]: f for f in case["facts"]}
-    asks = SYMPATHY.sub(" ", question)                      # what he asks, without his sympathy
+    asks = SYMPATHY.sub(" ", q_low)                         # what he asks, without his sympathy
     tagged = tag(asks, case)
     followed = followups(asks, case, st, tagged)
     # A good doctor bundles questions ("smoke or drink? and your family?"): allow one fact per ask, max 4.
-    cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(re.findall(r"\b(?:and|also) what about\b", asks, re.I))))
+    cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(_ALSO_ABOUT_RE.findall(asks))))
+    followed_set = set(followed)
     touched = ([(fid, 1.0) for fid in followed] +
-               [t for t in tagged if t[0] not in followed])[:cap]
+               [t for t in tagged if t[0] not in followed_set])[:cap]
     # Two warm questions in a breath are not an interrogation; three, or two cold ones, are.
-    warm_now = bool(WARM.search(question))
-    judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or question.count("?") > 2))
+    warm_now = bool(WARM.search(q_low))
+    judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or q_low.count("?") > 2))
     st.warm = 0 if judged else st.warm + warm_now
-    key = question_key(question)
-    leading = bool(LEADING.search(question) or (CLAIM.search(question) and not REQUEST.search(question)))
-    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(question))
+    key = " ".join(sorted(set(_WORD_RE.findall(q_low)) - FILLER))
+    leading = bool(LEADING.search(q_low) or (CLAIM.search(q_low) and not REQUEST.search(q_low)))
+    clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low))
     new = key not in st.asked_q
     st.asked_q = st.asked_q + [key]
     if clean and st.warm and WORRY.search(asks):  # case author: a direct, kind worry question also opens these
-        extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks")]
         if any(facts[fid]["tier"] == 3 for fid, _ in touched):
-            touched = (touched + [t for t in extra if t[0] not in dict(touched)])[:cap]
+            touched_ids = {fid for fid, _ in touched}
+            extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks") and f["id"] not in touched_ids]
+            touched = (touched + extra)[:cap]
     allowed, withheld = [], []
     for fid, _ in touched:
-        g = gate(facts[fid], st, v, followup=fid in followed and new, clean=clean)
+        g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
         st.asked[fid] = st.asked.get(fid, 0) + 1
         if g == "withhold":
             withheld.append(fid)
@@ -299,14 +319,19 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
         st.last = hidden
     if touched:
         proximity = "on-case"
-    elif delivery.features(question, jargon)["jargon"]:
+    elif feats["jargon"]:
         proximity = "jargon"                       # he asks what the word means (brief: lay language)
     else:
-        proximity = "gap" if MEDICAL.search(question) else "off-case"
+        proximity = "gap" if MEDICAL.search(q_low) else "off-case"
     st.turn += 1
+    st_dict = {
+        "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
+        "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
+        "warm": st.warm, "last": list(st.last),
+    }
     return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
             "why": why, "note": note(allowed, withheld, proximity, facts, case, leading, why, question),
-            "state": asdict(st)}
+            "state": st_dict}
 
 
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,

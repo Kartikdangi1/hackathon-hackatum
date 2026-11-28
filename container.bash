@@ -50,10 +50,21 @@ _ensure_env() {
     [[ -f "$ENV_FILE" ]] || bash "$DOCKER_DIR/env_setup.sh"
 }
 
+_checksum() {
+    # cksum is POSIX (macOS has no md5sum).
+    cat "$DOCKER_DIR/Dockerfile" "$REPO_ROOT/requirements.txt" 2>/dev/null | cksum | cut -d' ' -f1
+}
+
+_is_running_current() {
+    [[ "${FORCE_BUILD:-0}" != "1" ]] || return 1
+    [[ -f "$CHECKSUM_FILE" ]] || return 1
+    [[ "$(_checksum)" == "$(cat "$CHECKSUM_FILE" 2>/dev/null)" ]] || return 1
+    [[ "$(docker inspect -f '{{.State.Running}}' "$SERVICE" 2>/dev/null || true)" == "true" ]]
+}
+
 _build_if_needed() {
     local current cached=""
-    # cksum is POSIX (macOS has no md5sum).
-    current=$(cat "$DOCKER_DIR/Dockerfile" "$REPO_ROOT/requirements.txt" 2>/dev/null | cksum | cut -d' ' -f1)
+    current=$(_checksum)
     [[ -f "$CHECKSUM_FILE" ]] && cached=$(cat "$CHECKSUM_FILE")
     if [[ "$current" != "$cached" ]] || [[ "${FORCE_BUILD:-0}" == "1" ]]; then
         _info "Building image (Dockerfile or requirements.txt changed)..."
@@ -68,14 +79,15 @@ _build_if_needed() {
 }
 
 _ensure_running() {
+    _is_running_current && return 0
     _compose up -d "$SERVICE"
 }
 
 _wait_healthy() {
     local i
-    for i in $(seq 1 30); do
+    for i in $(seq 1 120); do
         if curl -fsS "$URL/api/config" -o /dev/null 2>/dev/null; then return 0; fi
-        sleep 1
+        sleep 0.25
     done
     _compose logs --tail 40 "$SERVICE"
     _err "App did not answer on $URL within 30 s (logs above)"
@@ -113,9 +125,13 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-_check_docker
 _ensure_env
 export FORCE_BUILD CLEAN_BUILD
+# Fast path: if the container is already running and up-to-date, skip slow `docker info` / `compose version`.
+case "$MODE" in
+    start|terminal|test|bench) _is_running_current || _check_docker ;;
+    *) _check_docker ;;
+esac
 
 # -- Execute -------------------------------------------------------------------
 case "$MODE" in
@@ -137,27 +153,23 @@ case "$MODE" in
         _build_if_needed
         ;;
     terminal)
-        _build_if_needed
-        _ensure_running
+        _is_running_current || { _build_if_needed; _ensure_running; }
         _info "Opening a shell in the VIP container..."
-        _compose exec "$SERVICE" bash
+        docker exec -it "$SERVICE" bash
         ;;
     test)
-        _build_if_needed
-        _ensure_running
+        _is_running_current || { _build_if_needed; _ensure_running; }
         _info "Running tests in the container..."
-        _compose exec -T -e VIP_FAKE=1 "$SERVICE" python -m pytest -q
+        docker exec -e VIP_FAKE=1 "$SERVICE" python -m pytest -q
         ;;
     bench)
-        _build_if_needed
-        _ensure_running
+        _is_running_current || { _build_if_needed; _ensure_running; }
         grep -qE '^OPENAI_API_KEY=.+' "$ENV_FILE" || _err "No OPENAI_API_KEY in $ENV_FILE - run ./container.bash -r"
         _info "Running latency benchmark (3 runs)..."
-        _compose exec -T "$SERVICE" python -m vip.bench_latency --runs 3
+        docker exec "$SERVICE" python -m vip.bench_latency --runs 3
         ;;
     start)
-        _build_if_needed
-        _ensure_running
+        _is_running_current || { _build_if_needed; _ensure_running; }
         _wait_healthy
         if grep -qE '^OPENAI_API_KEY=.+' "$ENV_FILE"; then :
         elif PROVIDER=$(grep -E '^VIP_TEXT_PROVIDER=.+' "$ENV_FILE" | cut -d= -f2-); [[ -n "$PROVIDER" ]]; then

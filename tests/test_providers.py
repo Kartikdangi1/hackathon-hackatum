@@ -45,7 +45,7 @@ def stub():
             pass
 
     srv = HTTPServer(("127.0.0.1", 0), H)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True).start()
     yield {"url": f"http://127.0.0.1:{srv.server_port}/v1", "seen": seen, "opts": opts}
     srv.shutdown()
 

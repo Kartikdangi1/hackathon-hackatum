@@ -15,23 +15,22 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass, field, fields
+from functools import lru_cache
 
 from vip import delivery, prompts
 
 OPEN_QUESTION = re.compile(
-    r"^\s*(what|how|tell me|walk me|describe|could you tell|can you tell|in your own words|anything else)",
-    re.I,
+    r"^\s*(what|how|tell me|walk me|describe|could you tell|can you tell|in your own words|anything else)"
 )
 JUDGEMENTAL = re.compile(
-    r"\b(why didn't you|you should have|bad habit|too much|seriously\?|really\?|still smoking|your fault)\b",
-    re.I,
+    r"\b(why didn't you|you should have|bad habit|too much|seriously\?|really\?|still smoking|your fault)\b"
 )
-CHEST_SYMPTOM_WORDS = re.compile(r"\b(chest|tight|band|pain|arm|stairs|breath|squeeze|heavy|ache|crush|hurt|sharp)\b", re.I)
-SKEPTICAL_WORDS = re.compile(r"\b(are you sure|really think|doubt|just stress|pulled muscle|necessary)\b", re.I)
-FRUSTRATED_WORDS = re.compile(r"\b(already told|already said|listen|hurry|interrupt|again\?)\b", re.I)
-SURPRISED_WORDS = re.compile(r"\b(hospital|ambulance|emergency|admit|heart attack|urgent|right now)\b", re.I)
-FATIGUE_WORDS = re.compile(r"\b(tired|exhausted|worn out|sleep|drained|early shift|long hours)\b", re.I)
-RECALL_WORDS = re.compile(r"\b(when exactly|how many times|what day|which tablet|dose|how long ago)\b", re.I)
+CHEST_SYMPTOM_WORDS = re.compile(r"\b(chest|tight|band|pain|arm|stairs|breath|squeeze|heavy|ache|crush|hurt|sharp)\b")
+SKEPTICAL_WORDS = re.compile(r"\b(are you sure|really think|doubt|just stress|pulled muscle|necessary)\b")
+FRUSTRATED_WORDS = re.compile(r"\b(already told|already said|listen|hurry|interrupt|again\?)\b")
+SURPRISED_WORDS = re.compile(r"\b(hospital|ambulance|emergency|admit|heart attack|urgent|right now)\b")
+FATIGUE_WORDS = re.compile(r"\b(tired|exhausted|worn out|sleep|drained|early shift|long hours)\b")
+RECALL_WORDS = re.compile(r"\b(when exactly|how many times|what day|which tablet|dose|how long ago)\b")
 
 CHEST_DISTRESS = {"cc_tight", "radiation", "breathless"}
 DEEP_FEAR_FACTS = {"family_hx", "ice"}
@@ -143,10 +142,15 @@ EXPRESSION_PROTOTYPES: dict[str, dict] = {
 }
 
 
+_PROTOTYPE_KEYS = tuple(k for k in EXPRESSION_PROTOTYPES["attentive"] if k != "gaze")
+_EXPRESSION_NAMES = list(EXPRESSION_PROTOTYPES.keys())
+
+
 def _clamp(v: float, lo: float = 0.0, hi: float = 1.0) -> float:
     return max(lo, min(hi, float(v)))
 
 
+@lru_cache(maxsize=64)
 def normalize_gender(raw: str | None) -> str:
     s = (raw or "male").strip().lower()
     if s in ("f", "female", "woman", "girl", "she", "her"):
@@ -173,6 +177,7 @@ def _age_bracket_blend(age: float, anchors: list[tuple[int, str]]) -> tuple[str,
     return anchors[0][1], anchors[0][1], 0.0
 
 
+@lru_cache(maxsize=256)
 def compute_demographic_morph(age: int | float = 58, gender: str = "male") -> dict:
     """Map continuous (age, gender) into dual-rig portrait morph weights + aging shader dials."""
     age_val = _clamp(age, 18.0, 92.0)
@@ -225,14 +230,16 @@ class TrustVector:
                   anxiety: float = 0.3, bluff: float = 0.5) -> "TrustVector":
         if not d:
             return cls.from_start(fallback_trust, anxiety, bluff)
-        names = {f.name for f in fields(cls)}
-        known = {k: _clamp(v) for k, v in d.items() if k in names and isinstance(v, (int, float))}
+        known = {k: _clamp(v) for k, v in d.items() if k in _TVEC_FIELDS and isinstance(v, (int, float))}
         if not known:
             return cls.from_start(fallback_trust, anxiety, bluff)
         base = cls.from_start(fallback_trust, anxiety, bluff)
         for k, v in known.items():
             setattr(base, k, round(v, 3))
         return base
+
+
+_TVEC_FIELDS = frozenset(f.name for f in fields(TrustVector))
 
 
 @dataclass
@@ -316,8 +323,7 @@ def _blend_prototypes(mix: dict[str, float]) -> dict[str, float]:
     total = sum(valid.values())
     norm = max(1.0, total)
     out: dict[str, float | list[float]] = {}
-    keys = [k for k in EXPRESSION_PROTOTYPES["attentive"].keys() if k != "gaze"]
-    for fk in keys:
+    for fk in _PROTOTYPE_KEYS:
         out[fk] = sum(EXPRESSION_PROTOTYPES[ek][fk] * (w / norm) for ek, w in valid.items())
     gx = sum(EXPRESSION_PROTOTYPES[ek]["gaze"][0] * (w / norm) for ek, w in valid.items())
     gy = sum(EXPRESSION_PROTOTYPES[ek]["gaze"][1] * (w / norm) for ek, w in valid.items())
@@ -346,16 +352,16 @@ def compute_avatar_state(
 
     t_val = round(base_trust if trust is not None else tvec.composite, 3)
 
-    q_str = ctx.question or ""
-    fact_set = set(ctx.fact_ids or [])
+    q_str = (ctx.question or "").lower()
+    fact_set = set(ctx.fact_ids or ())
     deep_fear = bool(fact_set & DEEP_FEAR_FACTS)
     shame_topic = bool(fact_set & SHAME_FACTS)
-    chest_pain_now = bool(fact_set & CHEST_DISTRESS) or bool(CHEST_SYMPTOM_WORDS.search(q_str))
-    skeptical_cue = bool(SKEPTICAL_WORDS.search(q_str))
-    frustrated_cue = bool(FRUSTRATED_WORDS.search(q_str))
-    surprised_cue = bool(SURPRISED_WORDS.search(q_str))
-    fatigue_cue = bool(FATIGUE_WORDS.search(q_str))
-    recall_cue = bool(RECALL_WORDS.search(q_str)) or ctx.phase == "thinking"
+    chest_pain_now = bool(fact_set & CHEST_DISTRESS) or (bool(q_str) and bool(CHEST_SYMPTOM_WORDS.search(q_str)))
+    skeptical_cue = bool(q_str) and bool(SKEPTICAL_WORDS.search(q_str))
+    frustrated_cue = bool(q_str) and bool(FRUSTRATED_WORDS.search(q_str))
+    surprised_cue = bool(q_str) and bool(SURPRISED_WORDS.search(q_str))
+    fatigue_cue = bool(q_str) and bool(FATIGUE_WORDS.search(q_str))
+    recall_cue = ctx.phase == "thinking" or (bool(q_str) and bool(RECALL_WORDS.search(q_str)))
 
     is_bluffing = ctx.bluffing or (
         traits.bluff >= 0.55 and (ctx.sensitive or shame_topic) and tvec.emotional_safety < theta.get("2", 0.45) + 0.1
@@ -530,7 +536,11 @@ def compute_avatar_state(
         },
         "gesture": gesture,
         "trust": t_val,
-        "trust_vector": asdict(tvec),
+        "trust_vector": {
+            "rapport": tvec.rapport,
+            "emotional_safety": tvec.emotional_safety,
+            "clinical_confidence": tvec.clinical_confidence,
+        },
         "unlocks": {
             "tier_2": t_val >= theta.get("2", 0.48),
             "tier_3": t_val >= theta.get("3", 0.70),
@@ -572,6 +582,68 @@ def wryW_val(v: float) -> float:
     return v
 
 
+def build_avatar_state(
+    case_id: str = "chest_pain",
+    patient: str = "downplayer",
+    trait_overrides: dict | None = None,
+    state: dict | None = None,
+    question: str = "",
+    opener: str = "direct",
+    fact_ids: list[str] | None = None,
+    bluffing: bool = False,
+    emotion: str = "auto",
+    emotion_mix: dict[str, float] | None = None,
+    expression_intensity: float = 1.0,
+    facs_overrides: dict[str, float] | None = None,
+    *,
+    traits: delivery.Traits | None = None,
+    theta: dict[str, float] | None = None,
+    jargon_terms: tuple[str, ...] | None = None,
+    feats: dict | None = None,
+) -> dict:
+    """Fast path returning only the avatar `state` dict (skips morph/identity/asdict overhead)."""
+    if traits is None:
+        traits = delivery.persona_traits(patient, trait_overrides)
+    if theta is None:
+        theta = _theta_for(patient, trait_overrides)
+    st = state or {}
+    q_low = question.lower() if question else ""
+    if feats is None:
+        if q_low:
+            if jargon_terms is None:
+                try:
+                    jargon_terms = tuple(prompts.load_case(case_id).get("vocabulary", {}).get("does_not_understand", ()))
+                except FileNotFoundError:
+                    jargon_terms = ()
+            feats = delivery.features(q_low, jargon_terms)
+        else:
+            feats = {"sensitive": False, "empathy": False, "jargon": False}
+    ctx = AvatarTurnContext(
+        question=q_low,
+        sensitive=feats["sensitive"],
+        empathy=feats["empathy"],
+        jargon=feats["jargon"],
+        open_question=bool(OPEN_QUESTION.search(q_low)) if q_low else False,
+        judgemental=bool(JUDGEMENTAL.search(q_low)) if q_low else False,
+        opener=opener,
+        phase=st.get("phase", "idle"),
+        bluffing=bluffing,
+        fact_ids=list(fact_ids or ()),
+        turn=int(st.get("turn", 0)),
+        emotion=emotion if emotion != "auto" else st.get("emotion", "auto"),
+        emotion_mix=dict(emotion_mix or st.get("emotion_mix") or {}),
+        expression_intensity=float(st.get("expression_intensity", expression_intensity)),
+        facs_overrides=dict(facs_overrides or st.get("facs_overrides") or {}),
+    )
+    return compute_avatar_state(
+        traits=traits,
+        theta_by_tier=theta,
+        trust=st.get("trust"),
+        trust_vector=st.get("trust_vector"),
+        ctx=ctx,
+    )
+
+
 def build_avatar_spec(
     case_id: str = "chest_pain",
     patient: str = "downplayer",
@@ -609,39 +681,29 @@ def build_avatar_spec(
     except KeyError:
         pass
 
-    st = state or {}
     jargon_terms = tuple(case.get("vocabulary", {}).get("does_not_understand", ()))
-    feats = delivery.features(question, jargon_terms) if question else {"sensitive": False, "empathy": False, "jargon": False}
-    ctx = AvatarTurnContext(
+    avatar_state = build_avatar_state(
+        case_id=case_id,
+        patient=patient,
+        trait_overrides=trait_overrides,
+        state=state,
         question=question,
-        sensitive=feats["sensitive"],
-        empathy=feats["empathy"],
-        jargon=feats["jargon"],
-        open_question=bool(OPEN_QUESTION.search(question)) if question else False,
-        judgemental=bool(JUDGEMENTAL.search(question)) if question else False,
         opener=opener,
-        phase=st.get("phase", "idle"),
+        fact_ids=fact_ids,
         bluffing=bluffing,
-        fact_ids=list(fact_ids or []),
-        turn=int(st.get("turn", 0)),
-        emotion=emotion if emotion != "auto" else st.get("emotion", "auto"),
-        emotion_mix=dict(emotion_mix or st.get("emotion_mix") or {}),
-        expression_intensity=float(st.get("expression_intensity", expression_intensity)),
-        facs_overrides=dict(facs_overrides or st.get("facs_overrides") or {}),
-    )
-
-    avatar_state = compute_avatar_state(
+        emotion=emotion,
+        emotion_mix=emotion_mix,
+        expression_intensity=expression_intensity,
+        facs_overrides=facs_overrides,
         traits=traits,
-        theta_by_tier=theta,
-        trust=st.get("trust"),
-        trust_vector=st.get("trust_vector"),
-        ctx=ctx,
+        theta=theta,
+        jargon_terms=jargon_terms,
     )
 
     return {
         "identity": {"name": name, "age": age, "gender": gender, "job": job},
-        "morph": compute_demographic_morph(age, gender),
+        "morph": dict(compute_demographic_morph(age, gender)),
         "persona": {"id": patient, "label": persona_label, **asdict(traits), "theta_by_tier": theta},
         "state": avatar_state,
-        "available_expressions": list(EXPRESSION_PROTOTYPES.keys()),
+        "available_expressions": list(_EXPRESSION_NAMES),
     }

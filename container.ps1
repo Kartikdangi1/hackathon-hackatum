@@ -71,14 +71,26 @@ function Test-HasKey {
     [bool](Get-Content $EnvFile | Where-Object { $_ -match '^OPENAI_API_KEY=.+' })
 }
 
-function Build-IfNeeded {
+function Get-BuildChecksum {
     $dockerfileContent = Get-Content (Join-Path $DockerDir 'Dockerfile') -Raw -ErrorAction SilentlyContinue
     $reqContent = Get-Content (Join-Path $RepoRoot 'requirements.txt') -Raw -ErrorAction SilentlyContinue
-    $current = [System.BitConverter]::ToString(
+    [System.BitConverter]::ToString(
         [System.Security.Cryptography.MD5]::Create().ComputeHash(
             [System.Text.Encoding]::UTF8.GetBytes("$dockerfileContent$reqContent")
         )
     ) -replace '-', ''
+}
+
+function Test-RunningCurrent {
+    if ($env:FORCE_BUILD -eq '1') { return $false }
+    if (-not (Test-Path $ChecksumFile)) { return $false }
+    if ((Get-BuildChecksum) -ne (Get-Content $ChecksumFile -Raw).Trim()) { return $false }
+    $running = (Invoke-Native docker inspect -f '{{.State.Running}}' $Service 2>$null | Out-String).Trim()
+    return ($LASTEXITCODE -eq 0 -and $running -eq 'true')
+}
+
+function Build-IfNeeded {
+    $current = Get-BuildChecksum
     $cached = if (Test-Path $ChecksumFile) { (Get-Content $ChecksumFile -Raw).Trim() } else { '' }
     if (($current -ne $cached) -or $env:FORCE_BUILD -eq '1') {
         Info "Building image (Dockerfile or requirements.txt changed)..."
@@ -89,6 +101,7 @@ function Build-IfNeeded {
 }
 
 function Ensure-Running {
+    if (Test-RunningCurrent) { return }
     Invoke-ComposeChecked up -d $Service
 }
 
@@ -96,12 +109,12 @@ function Wait-Healthy {
     # No proxy for this local check: WinHTTP proxy auto-detection can stall the first request
     # in a fresh PowerShell 5.1 process for several seconds.
     [System.Net.WebRequest]::DefaultWebProxy = New-Object System.Net.WebProxy
-    for ($i = 0; $i -lt 30; $i++) {
+    for ($i = 0; $i -lt 120; $i++) {
         try {
             $r = Invoke-WebRequest -Uri "$Url/api/config" -UseBasicParsing -TimeoutSec 5
             if ($r.StatusCode -eq 200) { return }
         } catch {}
-        Start-Sleep -Seconds 1
+        Start-Sleep -Milliseconds 250
     }
     Invoke-Compose logs --tail 40 $Service
     Err "App did not answer on $Url within 30 s (logs above)"
@@ -135,8 +148,13 @@ foreach ($a in $args) {
     }
 }
 
-Check-Docker
 Ensure-Env
+# Fast path: if the container is already running and up-to-date, skip slow `docker info` / `compose version`.
+if ($Mode -in @('start', 'terminal', 'test', 'bench')) {
+    if (-not (Test-RunningCurrent)) { Check-Docker }
+} else {
+    Check-Docker
+}
 
 switch ($Mode) {
     'stop' {
@@ -159,29 +177,25 @@ switch ($Mode) {
         Build-IfNeeded
     }
     'terminal' {
-        Build-IfNeeded
-        Ensure-Running
+        if (-not (Test-RunningCurrent)) { Build-IfNeeded; Ensure-Running }
         Info "Opening a shell in the VIP container..."
-        Invoke-Compose exec $Service bash
+        Invoke-Native docker exec -it $Service bash
     }
     'test' {
-        Build-IfNeeded
-        Ensure-Running
+        if (-not (Test-RunningCurrent)) { Build-IfNeeded; Ensure-Running }
         Info "Running tests in the container..."
-        Invoke-Compose exec -T -e VIP_FAKE=1 $Service python -m pytest -q
+        Invoke-Native docker exec -e VIP_FAKE=1 $Service python -m pytest -q
         exit $LASTEXITCODE
     }
     'bench' {
-        Build-IfNeeded
-        Ensure-Running
+        if (-not (Test-RunningCurrent)) { Build-IfNeeded; Ensure-Running }
         if (-not (Test-HasKey)) { Err "No OPENAI_API_KEY in $EnvFile - run .\container.ps1 -r" }
         Info "Running latency benchmark (3 runs)..."
-        Invoke-Compose exec -T $Service python -m vip.bench_latency --runs 3
+        Invoke-Native docker exec $Service python -m vip.bench_latency --runs 3
         exit $LASTEXITCODE
     }
     'start' {
-        Build-IfNeeded
-        Ensure-Running
+        if (-not (Test-RunningCurrent)) { Build-IfNeeded; Ensure-Running }
         Wait-Healthy
         $prov = Get-Content $EnvFile | Where-Object { $_ -match '^VIP_TEXT_PROVIDER=.+' } | Select-Object -First 1
         if (Test-HasKey) { }

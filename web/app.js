@@ -97,20 +97,28 @@ async function syncPersonaAndVisitPreview() {
 
 // ---------- mic cleaning (design: docs/04-plan/voice-noise.md) ----------
 const NS = "/static/vendor/noise-suppressor/";
+let _nsLibPromise = null;
+let _rnnoiseWasmPromise = null;
 async function cleanMic(raw, mode) {
   if (mode === "browser" || mode === "off") return { stream: raw, info: { label: mode === "off" ? "raw" : "browser filter", close() {} } };
   try {
-    const lib = await import(NS + "index.js");
+    _nsLibPromise = _nsLibPromise || import(NS + "index.js");
+    const lib = await _nsLibPromise;
     const ctx = new AudioContext({ sampleRate: 48000 });           // RNNoise expects 48 kHz
     const src = ctx.createMediaStreamSource(raw);
     const dest = ctx.createMediaStreamDestination();
     const chain = [];
     if (mode === "rnnoise") {
-      await ctx.audioWorklet.addModule(NS + "rnnoise/workletProcessor.js");
-      const wasmBinary = await lib.loadRnnoise({ url: NS + "rnnoise.wasm", simdUrl: NS + "rnnoise_simd.wasm" });
+      _rnnoiseWasmPromise = _rnnoiseWasmPromise || lib.loadRnnoise({ url: NS + "rnnoise.wasm", simdUrl: NS + "rnnoise_simd.wasm" });
+      const [, , wasmBinary] = await Promise.all([
+        ctx.audioWorklet.addModule(NS + "rnnoise/workletProcessor.js"),
+        ctx.audioWorklet.addModule(NS + "noiseGate/workletProcessor.js"),
+        _rnnoiseWasmPromise,
+      ]);
       chain.push(new lib.RnnoiseWorkletNode(ctx, { maxChannels: 1, wasmBinary }));
+    } else {
+      await ctx.audioWorklet.addModule(NS + "noiseGate/workletProcessor.js");
     }
-    await ctx.audioWorklet.addModule(NS + "noiseGate/workletProcessor.js");
     chain.push(new lib.NoiseGateWorkletNode(ctx, { openThreshold: +$("gateDb").value, closeThreshold: +$("gateDb").value - 7, holdMs: 350, maxChannels: 1 }));
     chain.reduce((a, n) => (a.connect(n), n), src).connect(dest);
     return { stream: dest.stream, info: { label: mode === "rnnoise" ? "RNNoise + gate" : "gate", close() { chain.forEach((n) => n.destroy?.()); ctx.close(); } } };
@@ -129,7 +137,7 @@ function sampleGap() {
   }
   return GAP_Q[GAP_Q.length - 1][1];
 }
-let modelMs = 300;
+let modelMs = 550;
 
 const HOLD_MS = 1800;
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
@@ -150,11 +158,12 @@ function micMeter(stream) {
   const buf = new Float32Array(an.fftSize);
   const m = { lastVoice: 0, paused: false, floor: 0.01, timer: null, ctx };
   m.timer = setInterval(() => {
+    if (m.paused) return;
     an.getFloatTimeDomainData(buf);
-    let sum = 0; for (const x of buf) sum += x * x;
+    let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
     const rms = Math.sqrt(sum / buf.length);
     m.floor = Math.min(0.05, m.floor * 0.995 + (rms < m.floor * 2 ? rms * 0.005 : 0));
-    if (!m.paused && rms > Math.max(0.02, m.floor * 3)) m.lastVoice = performance.now();
+    if (rms > Math.max(0.02, m.floor * 3)) m.lastVoice = performance.now();
   }, 20);
   return m;
 }
@@ -189,14 +198,19 @@ function latency(ms, label) {
   $("lat").textContent = `last ${ms} ms (${label}) · P50 ${pct(0.5)} · P95 ${pct(0.95)} · n=${xs.length}`;
 }
 
+const factNodes = new Map();
 function markFacts(ids = []) {
-  ids.forEach((id) => state.facts.add(id));
-  document.querySelectorAll("#facts li").forEach((li) => li.classList.toggle("on", state.facts.has(li.dataset.id)));
+  for (const id of ids) {
+    state.facts.add(id);
+    factNodes.get(id)?.classList.add("on");
+  }
 }
 
 function markLeaks(ids = []) {
-  ids.forEach((id) => { if (!state.leaks.includes(id)) state.leaks.push(id); });
-  document.querySelectorAll("#facts li").forEach((li) => li.classList.toggle("leak", state.leaks.includes(li.dataset.id)));
+  for (const id of ids) {
+    if (!state.leaks.includes(id)) state.leaks.push(id);
+    factNodes.get(id)?.classList.add("leak");
+  }
 }
 
 function status(s) { $("status").textContent = s; }
@@ -246,13 +260,14 @@ async function speak(text, kind, persona) {
   const r = await api("/api/tts", { text, kind, persona });
   const blob = await r.blob();
   if (!blob.size) return browserSpeak(text, persona, null, kind);
-  const audio = new Audio(URL.createObjectURL(blob));
+  const url = URL.createObjectURL(blob);
+  const audio = new Audio(url);
   if (kind === "patients") {
     state.avatar?.connectAudioElement(audio);
     setAvatarPhase("speaking");
   }
   await new Promise((res) => {
-    const done = () => { if (kind === "patients") setAvatarPhase("idle"); res(); };
+    const done = () => { URL.revokeObjectURL(url); if (kind === "patients") setAvatarPhase("idle"); res(); };
     audio.onended = done; audio.onerror = done; audio.play().catch(done);
   });
 }
@@ -261,44 +276,53 @@ async function speak(text, kind, persona) {
 async function startLive() {
   if (!state.cfg.openai_voice) return startBrowserLive();
   busy(true, "live");
-  status("Requesting session…");
+  status("Requesting session & mic…");
   const { patient } = sel();
-  await syncPersonaAndVisitPreview();
   const ptt = $("turnmode").value === "ptt";
-  const sess = await (await api("/api/realtime/session", {
-    patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
-    threshold: +$("threshold").value, noise: $("mic").value,
-    visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
-  })).json();
+  const filter = $("filter").value;
+  // Parallelize session minting, persona preview, and mic setup to cut connection latency.
+  const micSetup = navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: filter === "browser", autoGainControl: true },
+  }).then((raw) => cleanMic(raw, filter).then((cleaned) => ({ raw, ...cleaned })));
+  const [, sess, micRes] = await Promise.all([
+    syncPersonaAndVisitPreview(),
+    api("/api/realtime/session", {
+      patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
+      threshold: +$("threshold").value, noise: $("mic").value,
+      visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
+    }).then((r) => r.json()),
+    micSetup,
+  ]);
+  const { stream: mic, info, raw } = micRes;
+  if (sess.secret.fake) {
+    info.close();
+    raw.getTracks().forEach((t) => t.stop());
+    status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box.");
+    busy(false);
+    return;
+  }
   // Disclosure gate (vip/engine.py): its state is echoed back each turn; memory facts start as said.
   let gateState = { said: sess.said || {}, ...(sess.trust_start != null ? { trust: sess.trust_start } : {}) };
   let cutIn = false, pttHeard = () => {};
   // No gate answer is safe: the session prompt holds only cover lines.
   const GATE_DOWN = "No new facts for this reply. If the question touches a PRIVATE TOPIC, use its cover line and deny nothing.";
-  const gateFor = (question, interrupted) => Promise.race([
-    api("/api/engine/turn", { patient, question, interrupted, state: gateState }).then((r) => r.json()),
-    new Promise((r) => setTimeout(() => r(null), 600)),
-  ]).catch(() => null);
   // Echo = most of the transcript's words come from the transcriber's hint text (it can start mid-hint).
   const hintWords = new Set((sess.transcribe_prompt || "").toLowerCase().match(/[a-z]+/g) || []);
   const echoesPrompt = (t = "") => { const w = t.toLowerCase().match(/[a-z]+/g) || [];
     return w.length >= 4 && w.filter((x) => hintWords.has(x)).length / w.length >= 0.7; };
-  if (sess.secret.fake) { status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box."); busy(false); return; }
   const pc = new RTCPeerConnection();
   state.pc = pc;
   pc.ontrack = (e) => {
     $("remote").srcObject = e.streams[0];
     state.avatar?.connectAudioStream(e.streams[0]);
   };
-  const filter = $("filter").value;
-  const raw = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: filter === "browser", autoGainControl: true } });
-  const { stream: mic, info } = await cleanMic(raw, filter);
-  state.cleanup = info.close;
-  status(`Mic: ${info.label}. Requesting connection…`);
+  state.cleanup = () => { info.close(); raw.getTracks().forEach((t) => t.stop()); };
+  status(`Mic: ${info.label}. Connecting…`);
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
   const meter = micMeter(mic);
   state.meter = meter;
   let patientTalking = false;
+  let lastSentSpeed = null;
   const dc = pc.createDataChannel("oai-events");
   const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
   const audio = $("remote");
@@ -307,6 +331,10 @@ async function startLive() {
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
   let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
   let planN = 0, liveDirective = null, prefetch = null, pending = "";
+  const gateFor = (question, interrupted) => Promise.race([
+    api("/api/engine/turn", { patient, question, interrupted, state: gateState, voice: voiceState }).then((r) => r.json()),
+    new Promise((r) => setTimeout(() => r(null), 600)),
+  ]).catch(() => null);
   const fallbackStart = state.trustState?.trust ?? null;
   state.voice = {
     live: true,
@@ -341,22 +369,26 @@ async function startLive() {
     clearTimeout(hold); hold = null; pending = "";
     if (gate?.state) gateState = gate.state;
     if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
+    const av = gate?.avatar || plan?.avatar;
     if (plan) {
       const before = state.voice.trust ?? state.voice.trustStart;
-      voiceState = { ...plan.state, trust_vector: plan.avatar?.trust_vector };
+      voiceState = { ...plan.state, trust_vector: av?.trust_vector };
+      if (state.voice.trustStart == null) state.voice.trustStart = plan.state.trust;
       state.voice.trust = plan.state.trust;
-      state.trustState = { trust: plan.state.trust, trust_vector: plan.avatar?.trust_vector };
+      state.trustState = { trust: plan.state.trust, trust_vector: av?.trust_vector };
       trustMeter();
       if (before != null && Math.abs(plan.state.trust - before) >= 0.05) remember();
-      if (plan.avatar) {
-        state.avatar?.applyServerSpec(plan.avatar);
-        renderAvatarHud(plan.avatar);
+      if (av) {
+        state.avatar?.applyServerSpec(av);
+        renderAvatarHud(av);
       }
-      if (plan.speed && !patientTalking) send({ type: "session.update",
-        session: { type: "realtime", audio: { output: { speed: plan.speed } } } });
+      if (plan.speed && plan.speed !== lastSentSpeed && !patientTalking) {
+        lastSentSpeed = plan.speed;
+        send({ type: "session.update", session: { type: "realtime", audio: { output: { speed: plan.speed } } } });
+      }
       state.plans.push({
         speed: plan.speed, voice_emotion: plan.emotion, opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust,
-        sensitive: plan.sensitive, emotion: plan.avatar?.emotion,
+        sensitive: plan.sensitive, emotion: av?.emotion,
       });
     }
     // A conversation item, not response.create instructions: those would replace the session prompt.
@@ -369,12 +401,19 @@ async function startLive() {
   };
   const respondAfterGap = async (question) => {
     const interrupted = cutIn; cutIn = false;
-    const [plan, gate] = await Promise.all([planFor(question), gateFor(question, interrupted)]);
+    // /api/engine/turn already returns the synchronized delivery plan + avatar state; fall back to
+    // prefetched variants only if the gate timed out.
+    const gate = await gateFor(question, interrupted);
+    const plan = gate?.plan || (await planFor(question));
     target = plan?.gap_ms ?? sampleGap();
     const realEnd = speechStopped - (+$("silence").value || 550);
     const extra = Math.max(0, target - (performance.now() - realEnd) - modelMs);
-    setAvatarPhase("thinking");
-    setTimeout(() => respond(plan, gate), extra);
+    if (extra > 0) {
+      setAvatarPhase("thinking");
+      setTimeout(() => respond(plan, gate), extra);
+    } else {
+      respond(plan, gate);
+    }
   };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
@@ -386,7 +425,6 @@ async function startLive() {
         status("Listening…"); break;
       case "input_audio_buffer.speech_stopped":
         speechStopped = performance.now();
-        if (!ptt) fetchVariants();
         userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
         break;
       case "conversation.item.input_audio_transcription.completed": {
@@ -509,10 +547,12 @@ async function startLive() {
         setAvatarPhase("thinking");
         status("Patient thinking…");
         heard.then(async (q) => {
-          const [plan, gate] = await Promise.all([planFor(q), q ? gateFor(q, false) : null]);
+          const gate = q ? await gateFor(q, false) : null;
+          const plan = gate?.plan || (await planFor(q));
           target = plan?.gap_ms ?? sampleGap();
           const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
-          setTimeout(() => respond(plan, gate), extra);
+          if (extra > 0) setTimeout(() => respond(plan, gate), extra);
+          else respond(plan, gate);
         });
       }, 200);
     };
@@ -548,7 +588,7 @@ async function startBrowserLive() {
     rec.start();
   });
   if (!state.history.length) {
-    const o = await (await patientTurn({ patient, history: [], state: state.trustState })).json();
+    const o = await patientTurn({ patient, history: [], state: state.trustState });
     if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
     await browserSpeak(o.speech, patient, null, "patients");
@@ -562,7 +602,7 @@ async function startBrowserLive() {
     say("doctor", heard, "you");
     setAvatarPhase("thinking");
     status("Patient thinking…");
-    const p = await (await patientTurn({ patient, history: state.history, state: state.trustState })).json();
+    const p = await patientTurn({ patient, history: state.history, state: state.trustState });
     if (state.stop) break;
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
@@ -602,7 +642,7 @@ async function runAuto() {
     setAvatarPhase("thinking");
     status("Patient thinking…");
     const t0 = performance.now();
-    const p = await (await patientTurn({ patient, doctor, history: state.history, state: state.trustState })).json();
+    const p = await patientTurn({ patient, doctor, history: state.history, state: state.trustState });
     latency(Math.round(performance.now() - t0), "text turn");
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
@@ -619,10 +659,9 @@ async function runAuto() {
 // Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
 // vip/engine_api.py); the engine's state is kept here and echoed back each turn.
 async function patientTurn(body) {
-  const r = await api("/api/engine/patient_turn", { ...body, state: state.gateText || {} });
-  const j = await r.clone().json();
+  const j = await (await api("/api/engine/patient_turn", { ...body, state: state.gateText || {} })).json();
   if (j.state) state.gateText = j.state;
-  return r;
+  return j;
 }
 
 async function sendText(e) {
@@ -632,14 +671,14 @@ async function sendText(e) {
   $("textin").value = "";
   const { patient } = sel();
   if (!state.history.length) {
-    const o = await (await patientTurn({ patient, history: [], state: state.trustState })).json();
+    const o = await patientTurn({ patient, history: [], state: state.trustState });
     if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
   }
   say("doctor", q, "typed");
   setAvatarPhase("thinking");
   const t0 = performance.now();
-  const p = await (await patientTurn({ patient, history: state.history, state: state.trustState })).json();
+  const p = await patientTurn({ patient, history: state.history, state: state.trustState });
   latency(Math.round(performance.now() - t0), "text turn");
   applyTextAvatarTurn(p);
   say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
@@ -720,7 +759,7 @@ async function init() {
   $("banner").hidden = !note;
   cfg.patients.forEach((p) => $("patient").add(new Option(p.label, p.id)));
   cfg.doctors.forEach((d) => $("doctor").add(new Option(d.label, d.id)));
-  cfg.case.facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; $("facts").append(li); });
+  cfg.case.facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; factNodes.set(f.id, li); $("facts").append(li); });
 
   const firstSpec = cfg.patients[0]?.avatar;
   state.avatar = await createPatientAvatar($("avatar-mount"), {

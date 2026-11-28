@@ -9,13 +9,13 @@ LABEL description="VIP - Virtual Interview Patient (hackaTUM 2026, Avelios chall
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PYTHONPATH=/app
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install -r requirements.txt
 
 # Non-root user. Docker Desktop (Mac and Windows) maps bind-mount ownership for us, so the
 # defaults work there; on Linux the scripts pass your host UID/GID so files in logs/ stay yours.

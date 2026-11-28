@@ -11,6 +11,7 @@ Fail -> the caller regenerates once, then falls back to the pre-written phrasing
 
 from __future__ import annotations
 
+from functools import lru_cache
 import re
 
 from vip.engine import MEDICAL, numbers
@@ -18,9 +19,17 @@ from vip.engine import MEDICAL, numbers
 IGNORE_NUMS = {"1", "2", "0.5"}  # "one thing", "a couple of", "half the time" are everyday speech
 
 
-# A sentence that asks about or disowns a word may repeat it.
+# A sentence that asks about or disowns a word may repeat it (applied to lowercased text).
 ASKS = re.compile(r"\?|\bwhat(?:'s| is| does| do you mean)\b|not sure what|do(?:n't| not) (?:know|understand|get)|"
-                  r"no idea|\bmeans?\b", re.I)
+                  r"no idea|\bmeans?\b")
+_NEG_RE = re.compile(r"\b(no|not|never|nothing|n't|without|any)\b[\w\s,']*$")
+_SENT_RE = re.compile(r"[^.!?]+[.!?]*")
+_WORD_RE = re.compile(r"[a-z']+")
+
+
+@lru_cache(maxsize=256)
+def _jargon_re(word: str) -> re.Pattern:
+    return re.compile(rf"\b{re.escape(word)}\b")
 
 
 def case_text(case: dict) -> str:
@@ -29,6 +38,7 @@ def case_text(case: dict) -> str:
                     + v.get("understands", []) + [case.get("opening_line", "")]).lower()
 
 
+@lru_cache(maxsize=8)
 def _inner_life_text(case_id: str) -> str:
     try:
         from vip import inner_life
@@ -49,20 +59,27 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     for fid, variant in (said or {}).items():
         if fid in facts:
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
-    problems = [f"number not allowed: {n}" for n in sorted(numbers(reply) - ok_nums - IGNORE_NUMS)]
-    known = case_text(case)
-    known += " " + _inner_life_text(case.get("id", ""))       # his feelings (e.g. tired) are part of the case
-    for mm in MEDICAL.finditer(reply):
-        m = mm.group(0).lower()
-        before = reply.lower()[max(0, mm.start() - 25):mm.start()]
-        if m in known or re.search(r"\b(no|not|never|nothing|n't|without|any)\b[\w\s,']*$", before):
+    reply_low = (reply or "").lower()
+    problems = [f"number not allowed: {n}" for n in sorted(numbers(reply_low) - ok_nums - IGNORE_NUMS)]
+    known = case_text(case) + " " + _inner_life_text(case.get("id", ""))  # his feelings (e.g. tired) are part of the case
+    for mm in MEDICAL.finditer(reply_low):
+        m = mm.group(0)
+        before = reply_low[max(0, mm.start() - 25):mm.start()]
+        if m in known or _NEG_RE.search(before):
             continue                                            # a plausible negative ("no dizziness") is allowed
         problems.append(f"medical term not in the case: {m}")
-    sentences = re.findall(r"[^.!?]+[.!?]*", reply.lower())
-    for j in case["vocabulary"]["does_not_understand"]:
-        word = rf"\b{re.escape(j.lower())}\b"
-        if any(re.search(word, s) and not ASKS.search(s) for s in sentences):
-            problems.append(f"jargon the patient does not know: {j}")
+    jargon_list = case["vocabulary"]["does_not_understand"]
+    if jargon_list:
+        sentences = None
+        for j in jargon_list:
+            j_low = j.lower()
+            if j_low not in reply_low:
+                continue
+            if sentences is None:
+                sentences = _SENT_RE.findall(reply_low)
+            pat = _jargon_re(j_low)
+            if any(pat.search(s) and not ASKS.search(s) for s in sentences):
+                problems.append(f"jargon the patient does not know: {j}")
     return problems
 
 
@@ -74,7 +91,7 @@ def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
     """Pre-written phrasing when the LLM keeps failing: the downplayed line, or a safe non-answer.
     Never the same canned line twice (the stress test caught the fallback repeating itself)."""
     already = already or set()
-    norm = lambda x: " ".join(re.findall(r"[a-z']+", x.lower()))  # noqa: E731
+    norm = lambda x: " ".join(_WORD_RE.findall(x.lower()))  # noqa: E731
     for a in allowed:
         if a["variant"] == "minimised" and norm(a["text"]) not in already:
             return a["text"]

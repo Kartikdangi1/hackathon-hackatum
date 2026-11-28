@@ -13,12 +13,37 @@ Two independent backends:
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
+import weakref
 
 import httpx
 
 from vip import voices
+
+_CLIENTS: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, httpx.AsyncClient] = weakref.WeakKeyDictionary()
+
+
+def _client() -> httpx.AsyncClient:
+    """Reuse a persistent keep-alive AsyncClient per event loop to avoid TCP+TLS handshakes on every call."""
+    loop = asyncio.get_running_loop()
+    client = _CLIENTS.get(loop)
+    if client is None or client.is_closed:
+        client = httpx.AsyncClient(
+            timeout=60,
+            limits=httpx.Limits(max_keepalive_connections=20, max_connections=40, keepalive_expiry=60.0),
+        )
+        _CLIENTS[loop] = client
+    return client
+
+
+async def aclose() -> None:
+    """Close the current event loop's pooled HTTP client (called on server shutdown)."""
+    loop = asyncio.get_running_loop()
+    client = _CLIENTS.pop(loop, None)
+    if client is not None and not client.is_closed:
+        await client.aclose()
 
 BASE = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 TTS_MODEL = os.environ.get("VIP_TTS_MODEL", "gpt-4o-mini-tts")
@@ -97,14 +122,14 @@ async def chat_json(system: str, messages: list[dict], temperature: float = 0.7,
     # OpenAI wants max_completion_tokens (max_tokens is refused by its newer models); the other
     # OpenAI-compatible providers all accept max_tokens.
     body["max_completion_tokens" if cfg["provider"] == "openai" else "max_tokens"] = max_tokens or MAX_REPLY_TOKENS
-    async with httpx.AsyncClient(timeout=60) as c:
+    c = _client()
+    r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body)
+    if r.status_code == 400:
+        # Some providers/models reject JSON mode (or fail its validation): retry as plain text,
+        # the prompts already ask for JSON.
+        body.pop("response_format")
         r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body)
-        if r.status_code == 400:
-            # Some providers/models reject JSON mode (or fail its validation): retry as plain text,
-            # the prompts already ask for JSON.
-            body.pop("response_format")
-            r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body)
-        r.raise_for_status()
+    r.raise_for_status()
     text = r.json()["choices"][0]["message"]["content"] or ""
     return parse_json_reply(text)
 
@@ -133,9 +158,8 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
     body = {"model": TTS_MODEL, "voice": voice, "input": text,
             "instructions": voices.tts_style(instructions, voice),
             "response_format": "mp3"}
-    async with httpx.AsyncClient(timeout=60) as c:
-        r = await c.post(f"{BASE}/audio/speech", headers=_headers(), json=body)
-        r.raise_for_status()
+    r = await _client().post(f"{BASE}/audio/speech", headers=_headers(), json=body)
+    r.raise_for_status()
     return r.content
 
 
@@ -164,8 +188,7 @@ async def realtime_secret(instructions: str, voice: str, vad: dict, noise: str |
     if fake():
         return {"value": "fake-ephemeral-key", "fake": True}
     session = realtime_session_config(instructions, voice, vad, noise, speed)
-    async with httpx.AsyncClient(timeout=30) as c:
-        r = await c.post(f"{BASE}/realtime/client_secrets", headers=_headers(),
-                         json={"session": session})
-        r.raise_for_status()
+    r = await _client().post(f"{BASE}/realtime/client_secrets", headers=_headers(),
+                             json={"session": session}, timeout=30)
+    r.raise_for_status()
     return r.json()

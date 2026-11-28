@@ -36,17 +36,18 @@ def _case(case_id: str) -> dict:
         raise HTTPException(404, f"no case {case_id}") from e
 
 
-def _plan(patient: str, question: str, trust: float, voice: dict, jargon) -> dict:
+def _plan(patient: str, question: str, trust: float, voice: dict, jargon,
+          traits: delivery.Traits | None = None, feats: dict | None = None) -> dict:
     """Delivery plan using the ENGINE's trust (empathy/jargon already counted there: no double count)."""
-    t = delivery.persona_traits(patient)
-    f = delivery.features(question, jargon)
+    t = traits if traits is not None else delivery.persona_traits(patient)
+    f = feats if feats is not None else delivery.features(question, jargon)
     vs = delivery.State.from_dict(voice)
     vs.trust = trust
     return delivery.plan_turn(t, vs, feats={"sensitive": f["sensitive"], "empathy": False, "jargon": False})
 
 
 @router.post("/api/engine/turn")
-def engine_turn(r: EngineTurn) -> dict:
+async def engine_turn(r: EngineTurn) -> dict:
     case = _case(r.case)
     out = engine.turn(case, r.patient, r.state, r.question, r.interrupted)
     # Voice has no reply to inspect yet: count what he is allowed to say as said (over-counts), so that
@@ -54,10 +55,12 @@ def engine_turn(r: EngineTurn) -> dict:
     for a in out["allowed"]:
         if out["state"]["said"].get(a["id"]) != "true":
             out["state"]["said"][a["id"]] = a["variant"]
-    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice,
-                        case["vocabulary"]["does_not_understand"])
+    jargon = tuple(case["vocabulary"]["does_not_understand"])
+    traits = delivery.persona_traits(r.patient)
+    feats = delivery.features(r.question, jargon)
+    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice, jargon, traits=traits, feats=feats)
     bluffing = any(a["variant"] == "minimised" for a in out["allowed"])
-    out["avatar"] = avatar.build_avatar_spec(
+    out["avatar"] = avatar.build_avatar_state(
         r.case, r.patient,
         state={"trust": out["state"]["trust"], "trust_vector": r.state.get("trust_vector"),
                "phase": "speaking", "turn": out["state"]["turn"]},
@@ -65,7 +68,10 @@ def engine_turn(r: EngineTurn) -> dict:
         opener=out["plan"]["opener"],
         fact_ids=[a["id"] for a in out["allowed"]],
         bluffing=bluffing,
-    )["state"]
+        traits=traits,
+        jargon_terms=jargon,
+        feats=feats,
+    )
     return out
 
 
@@ -77,12 +83,12 @@ class Check(BaseModel):
 
 
 @router.post("/api/engine/check")
-def engine_check(c: Check) -> dict:
+async def engine_check(c: Check) -> dict:
     return {"problems": validate.validate(c.reply, _case(c.case), c.allowed, c.said)}
 
 
 @router.get("/api/engine/lint")
-def engine_lint(case: str = "chest_pain") -> dict:
+async def engine_lint(case: str = "chest_pain") -> dict:
     return {"problems": engine.lint_case(_case(case))}
 
 
@@ -93,8 +99,11 @@ class TextTurn(BaseModel):
     state: dict = {}
 
 
+_NORM_RE = re.compile(r"[a-z']+")
+
+
 def _norm(text: str) -> str:
-    return " ".join(re.findall(r"[a-z']+", (text or "").lower()))
+    return " ".join(_NORM_RE.findall((text or "").lower()))
 
 
 def _messages(history: list[dict]) -> list[dict]:
@@ -147,14 +156,14 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     for f in said_now:                      # write-once: "true" never goes back to "minimised"
         if st["said"].get(f) != "true":
             st["said"][f] = allowed_ids[f]
-    av = avatar.build_avatar_spec(
+    av = avatar.build_avatar_state(
         t.case, t.patient,
         state={"trust": st["trust"], "trust_vector": t.state.get("trust_vector"),
                "phase": "speaking", "turn": st["turn"]},
         question=question,
         fact_ids=said_now,
         bluffing=any(allowed_ids.get(f) == "minimised" for f in said_now),
-    )["state"]
+    )
     return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
             "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
             "trust": st["trust"], "avatar": av, "ms": round((time.perf_counter() - t0) * 1000)}
