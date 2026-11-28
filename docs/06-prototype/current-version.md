@@ -7,7 +7,7 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 
 ## Architecture diagram
 
-**For the 3-minute pitch:** [architecture-pitch.png](architecture-pitch.png) (5 boxes + 3 bar charts of the proof numbers, 16:9;
+**For the 3-minute pitch:** [architecture-pitch.png](architecture-pitch.png) (5 boxes; the engine box shows example trust bars with tier thresholds;
 source `scripts/arch_pitch.py`). The challenge asks for a live demo (video backup allowed) and at most a slide or
 two or a quick architecture sketch, all within 3 minutes.
 

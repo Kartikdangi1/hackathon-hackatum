@@ -11,7 +11,7 @@ from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "06-prototype" / "architecture-pitch.svg"
-W, H = 1600, 900
+W, H = 1600, 560
 INK, MUTED = "#0f172a", "#475569"
 
 
@@ -39,52 +39,47 @@ def svg() -> str:
          'font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">',
          '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" '
          f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker></defs>',
-         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="60" y="70" font-size="40" font-weight="800" fill="{INK}">How VIP works</text>',
-         f'<text x="60" y="110" font-size="22" fill="{MUTED}">The engine decides what the patient may say. '
-         'The AI voice only performs it.</text>']
+         f'<rect width="{W}" height="{H}" fill="#ffffff"/>']
     # row 1: student -> browser <-> voice model
-    o += box(60, 170, 300, 150, "#f8fafc", "#94a3b8", "🧑‍⚕️ Student",
+    o += box(60, 30, 300, 150, "#f8fafc", "#94a3b8", "🧑‍⚕️ Student",
              ["talks like a doctor", "(video call)"])
-    o += box(450, 170, 560, 150, "#eef5ff", "#3b82f6", "Browser",
+    o += box(450, 30, 560, 150, "#eef5ff", "#3b82f6", "Browser",
              ["noise filter · answers real words only", "3D patient face · lip-sync · emotion"])
-    o += box(1100, 170, 440, 150, "#faf5ff", "#a855f7", "AI voice (OpenAI realtime)",
+    o += box(1100, 30, 440, 150, "#faf5ff", "#a855f7", "AI voice (OpenAI realtime)",
              ["hears and speaks", "never sees hidden facts"])
-    o += arrow("M360,245 H446", "speaks", 403, 233)
-    o += arrow("M1014,245 H1096", "audio", 1055, 233, both=True)
-    # row 2: data -> engine
-    o += box(60, 420, 300, 175, "#fffbeb", "#f59e0b", "Patient cases",
+    o += arrow("M360,105 H446", "speaks", 403, 93)
+    o += arrow("M1014,105 H1096", "audio", 1055, 93, both=True)
+    # row 2: data -> engine (text left, live trust bars right)
+    ey, eh = 280, 250
+    o += box(60, ey, 300, eh, "#fffbeb", "#f59e0b", "Patient cases",
              ["10 patients", "6 conditions", "hidden facts by tier"])
-    o += box(450, 420, 1090, 175, "#dcfce7", "#16a34a", "Patient engine  (our core)",
-             ["trust goes up with empathy, down with jargon, blame and pressure",
-              "tier 1 always told · tier 2 after a good follow-up · tier 3 only with trust",
-              "→ \"what you may say in this reply\", sent to the AI voice"], tsize=28, sw=4)
-    o += arrow("M360,507 H446")
-    o += arrow("M640,320 V416", "doctor's words", 640, 375)
-    o += arrow("M1320,416 V324", "reply note", 1320, 375)
-    # proof strip: three mini bar charts (numbers from current-version.md and stress-test.md)
-    o.append(f'<text x="60" y="672" font-size="20" font-weight="700" fill="{INK}">Measured, not claimed</text>')
-    BAD, GOOD, TRACK = "#dc2626", "#16a34a", "#e2e8f0"
-    charts = [
-        ("Hidden facts leaked early (of 60 hostile tries)", 60,
-         [("Single prompt", 36, BAD, "36"), ("Our engine", 0, GOOD, "0")]),
-        ("Errors found by 6 doctor bots (10 patients)", 7,
-         [("First round", 7, BAD, "7"), ("After fixes", 0, GOOD, "0")]),
-        ("Naturalness vs real GP consults (0–100)", 100,
-         [("First live test", 9, BAD, "9"), ("Latest", 52, GOOD, "52")]),
-    ]
-    for i, (title, vmax, bars) in enumerate(charts):
-        x, y = 60 + i * 500, 688
-        o.append(f'<rect x="{x}" y="{y}" width="480" height="170" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>')
-        o.append(f'<text x="{x + 22}" y="{y + 34}" font-size="18" font-weight="700" fill="{INK}">{escape(title)}</text>')
-        for k, (label, v, col, txt) in enumerate(bars):
-            by = y + 62 + k * 52
-            bx, bw = x + 150, 270
-            o.append(f'<text x="{x + 22}" y="{by + 21}" font-size="17" fill="{MUTED}">{escape(label)}</text>')
-            o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="30" rx="6" fill="{TRACK}"/>')
-            w = max(6, bw * v / vmax)
-            o.append(f'<rect x="{bx}" y="{by}" width="{w:.0f}" height="30" rx="6" fill="{col}"/>')
-            o.append(f'<text x="{bx + w + 10:.0f}" y="{by + 23}" font-size="22" font-weight="800" fill="{col}">{txt}</text>')
+    o.append(f'<rect x="450" y="{ey}" width="1090" height="{eh}" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>')
+    o.append(f'<text x="995" y="{ey + 44}" font-size="28" font-weight="700" fill="{INK}" text-anchor="middle">'
+             'Patient engine  (our core)</text>')
+    left = ["trust ↑ empathy, open questions", "trust ↓ jargon, blame, pressure",
+            "tier 1 always · tier 2 after a good follow-up", "tier 3 only with enough trust",
+            "→ \"what you may say in this reply\""]
+    for k, ln in enumerate(left):
+        o.append(f'<text x="480" y="{ey + 92 + k * 30}" font-size="19" fill="{MUTED}">{escape(ln)}</text>')
+    # illustrative patient state (example values, like the trust panel in the app)
+    bx, bw, lx = 1110, 330, 1000
+    o.append(f'<line x1="{lx - 30}" y1="{ey + 72}" x2="{lx - 30}" y2="{ey + eh - 24}" stroke="#86efac" stroke-width="2"/>')
+    bars = [("Trust", 0.62, "#16a34a", True), ("Rapport", 0.71, "#22c55e", False),
+            ("Safety", 0.48, "#f59e0b", False), ("Clarity", 0.55, "#3b82f6", False)]
+    for k, (name, v, col, ticks) in enumerate(bars):
+        by = ey + 78 + k * 40
+        o.append(f'<text x="{lx}" y="{by + 20}" font-size="18" font-weight="600" fill="{INK}">{name}</text>')
+        o.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="26" rx="6" fill="#ffffff" stroke="#bbf7d0"/>')
+        o.append(f'<rect x="{bx}" y="{by}" width="{bw * v:.0f}" height="26" rx="6" fill="{col}"/>')
+        o.append(f'<text x="{bx + bw + 10}" y="{by + 20}" font-size="18" font-weight="700" fill="{col}">{v:.2f}</text>')
+        if ticks:   # tier thresholds of this persona
+            for t, lab in ((0.48, "tier 2"), (0.70, "tier 3")):
+                tx = bx + bw * t
+                o.append(f'<line x1="{tx:.0f}" y1="{by - 6}" x2="{tx:.0f}" y2="{by + 32}" stroke="{INK}" stroke-width="2"/>')
+                o.append(f'<text x="{tx:.0f}" y="{by - 9}" font-size="15" font-weight="600" fill="{INK}" text-anchor="middle">{lab}</text>')
+    o += arrow(f"M360,{ey + eh // 2} H446")
+    o += arrow(f"M640,180 V{ey - 4}", "doctor's words", 640, 235)
+    o += arrow(f"M1320,{ey - 4} V184", "reply note", 1320, 235)
     o.append("</svg>")
     return "\n".join(o)
 
