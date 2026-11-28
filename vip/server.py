@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, roster
+from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, realtime_config, roster
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -127,6 +127,7 @@ class Live(BaseModel):
     visit: str = "fresh"        # fresh | remembered | good | bad (teacher difficulty, vip/memory.py)
     doctor: str = "student"     # whose memory: the student's name
     engine: bool = False        # True: gated prompt, hidden facts only via per-turn engine notes
+    profile: str = ""           # "" = server default (VIP_REALTIME_PROFILE, else "default"); see vip/realtime_config.py
 
 
 def _messages(history: list[dict], me: str) -> list[dict]:
@@ -283,17 +284,11 @@ async def tag_facts(t: Tag) -> dict:
 @app.post("/api/realtime/session")
 async def realtime_session(lv: Live) -> dict:
     case, p = casting.case_for(lv.case, lv.patient), _persona("patients", lv.patient)
-    if lv.vad == "none":
-        vad = None  # push-to-talk: the browser commits the audio when Space is released
-    elif lv.vad == "server_vad":
-        vad = {"type": "server_vad", "threshold": min(max(lv.threshold, 0.0), 1.0),
-               "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
-    else:
-        vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
-    # With auto_respond off the browser also handles barge-in (duck, then cancel only on real words).
-    if vad:
-        vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
-    noise = lv.noise if lv.noise in ("near_field", "far_field") else None
+    # One config block (vip/realtime_config.py). The default profile keeps the page's own boxes in charge.
+    opts = realtime_config.resolve(lv.profile, {
+        "vad": lv.vad, "silence_ms": lv.silence_ms, "threshold": lv.threshold, "eagerness": lv.eagerness,
+        "noise": lv.noise, "auto_respond": lv.auto_respond})
+    vad, noise = realtime_config.turn_detection(opts), realtime_config.noise_reduction(opts)
     mem = memory.resolve(lv.visit, lv.case, lv.patient, lv.doctor)
     mem_block, trust_start = memory.block(mem, case)
     # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
@@ -302,8 +297,10 @@ async def realtime_session(lv: Live) -> dict:
     instructions = (base + VOICE_RULES + mem_block
                     + inner_life.block(lv.case, lv.patient)
                     + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
-    secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
+    extra = {} if opts["transcription_language"] == "en" else {"transcription_language": opts["transcription_language"]}
+    secret = await llm.realtime_secret(instructions, p["voice"], vad, noise, **extra)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
+            "profile": opts["profile"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
             "visit": lv.visit if (mem or lv.visit == "fresh") else "fresh",  # "remembered" w/o memory -> fresh
             "trust_start": trust_start,                  # None = persona default

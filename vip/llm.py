@@ -164,7 +164,7 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
 
 
 def realtime_session_config(instructions: str, voice: str, vad: dict, noise: str | None = "far_field",
-                            speed: float | None = None) -> dict:
+                            speed: float | None = None, transcription_language: str | None = "en") -> dict:
     """The realtime session. For a patient it also gets the stable voice identity and base speed
     (vip/voices.py); an explicit ``speed`` wins."""
     instructions, own_speed = voices.session_voice(instructions, voice)
@@ -174,7 +174,8 @@ def realtime_session_config(instructions: str, voice: str, vad: dict, noise: str
         output["speed"] = min(max(speed, voices.API_SPEED[0]), voices.API_SPEED[1])
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
                "max_output_tokens": MAX_VOICE_TOKENS,
-               "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL, "language": "en",
+               "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL,
+                                                     **({"language": transcription_language} if transcription_language else {}),
                                                      "prompt": TRANSCRIBE_PROMPT},
                                    "noise_reduction": {"type": noise} if noise else None,
                                    "turn_detection": vad},
@@ -183,11 +184,11 @@ def realtime_session_config(instructions: str, voice: str, vad: dict, noise: str
 
 
 async def realtime_secret(instructions: str, voice: str, vad: dict, noise: str | None = "far_field",
-                          speed: float | None = None) -> dict:
+                          speed: float | None = None, transcription_language: str | None = "en") -> dict:
     """Mint a short-lived client secret so the browser can open a WebRTC session directly."""
     if fake():
         return {"value": "fake-ephemeral-key", "fake": True}
-    session = realtime_session_config(instructions, voice, vad, noise, speed)
+    session = realtime_session_config(instructions, voice, vad, noise, speed, transcription_language)
     r = await _client().post(f"{BASE}/realtime/client_secrets", headers=_headers(),
                              json={"session": session}, timeout=30)
     r.raise_for_status()

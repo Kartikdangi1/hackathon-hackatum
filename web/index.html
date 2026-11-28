@@ -61,6 +61,12 @@
       </select>
     </label>
     <details id="tuning"><summary>Voice tuning</summary>
+    <label>Realtime profile <small>(vip/realtime_config.py)</small>
+      <select id="profile">
+        <option value="">server default (silence VAD, Kartik)</option>
+        <option value="semantic">semantic VAD, eagerness low (Samarth)</option>
+      </select>
+    </label>
     <label>Turn detection
       <select id="vad">
         <option value="server_vad">silence (fast, recommended)</option>

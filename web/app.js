@@ -334,7 +334,7 @@ async function startLive() {
     api("/api/realtime/session", {
       patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
       threshold: +$("threshold").value, noise: $("mic").value,
-      visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
+      visit: $("visit").value, doctor: $("doctor_name").value, engine: true, profile: $("profile").value,
     }).then((r) => r.json()),
     micSetup,
   ]);
