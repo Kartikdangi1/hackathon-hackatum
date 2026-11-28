@@ -2,7 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
 const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
-  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null, leaks: [] };
+  tok: { in: 0, cached: 0, out: 0 }, liveTimer: null, leaks: [], plans: [] };
 // Cost guard: a live OpenAI voice session ends itself after this long (a forgotten open mic in a
 // noisy room keeps triggering paid replies).
 const LIVE_MAX_MS = 10 * 60 * 1000;
@@ -198,7 +198,42 @@ async function startLive() {
   // we reply only when the transcript of the doctor's turn holds real words. That (1) drops noise,
   // breaths and fillers, (2) waits when the sentence is unfinished, (3) adds a human-sized gap.
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, target = 0;
-  const respond = () => { clearTimeout(hold); hold = null; asked = performance.now(); waiting = true; status("Patient thinking…"); send({ type: "response.create" }); };
+  // Per-reply delivery plan (vip/delivery.py via /api/voice/plan): opener, gap, prosody, length, trust.
+  // Sent as a temporary system note right before response.create and deleted after the reply, so the
+  // conversation context stays clean and no extra round trip to OpenAI is needed.
+  let voiceState = {}, planN = 0, liveDirective = null, prefetch = null, pending = "";
+  // Fetched as soon as the doctor stops (or presses Space): all 8 plans keyed by question features.
+  // When the transcript arrives we only pick one locally, so planning adds nothing to the reply time.
+  const fetchVariants = () => (prefetch = api("/api/voice/plan", { patient, state: voiceState, variants: true })
+    .then((r) => r.json()).catch(() => null));
+  const planFor = async (question) => {
+    const pv = await Promise.race([prefetch, new Promise((r) => setTimeout(() => r(null), 120))]);
+    if (!pv) return null;                                          // late or failed: reply without a note
+    const q = question.toLowerCase(), pt = pv.patterns;
+    const key = [new RegExp(pt.sensitive, "i").test(q), new RegExp(pt.empathy, "i").test(q),
+      pt.jargon.some((j) => q.includes(j.toLowerCase()))].map(Number).join("");
+    return pv.variants[key];
+  };
+  const respond = (plan) => {
+    clearTimeout(hold); hold = null; pending = "";
+    if (plan) {
+      voiceState = plan.state;
+      liveDirective = `vd${++planN}`;
+      send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
+        content: [{ type: "input_text", text: plan.directive }] } });
+      state.plans.push({ opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust, sensitive: plan.sensitive });
+    }
+    asked = performance.now(); waiting = true; status("Patient thinking…");
+    send({ type: "response.create" });
+  };
+  // Hands-free: wait only the part of the planned human gap that the pipeline has not used yet.
+  const respondAfterGap = async (question) => {
+    const plan = await planFor(question);
+    target = plan?.gap_ms ?? sampleGap();
+    const realEnd = speechStopped - (+$("silence").value || 550);   // VAD fires after the silence window
+    const extra = Math.max(0, target - (performance.now() - realEnd) - modelMs);
+    setTimeout(() => respond(plan), extra);
+  };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
@@ -208,6 +243,7 @@ async function startLive() {
         status("Listening…"); break;
       case "input_audio_buffer.speech_stopped":
         speechStopped = performance.now();
+        if (!ptt) fetchVariants();                                     // plans ready before the transcript
         userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
         break;
       case "conversation.item.input_audio_transcription.completed": {
@@ -223,8 +259,9 @@ async function startLive() {
         say("doctor", ev.transcript.trim(), "you");
         if (patientTalking) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); } // real barge-in
         audio.volume = 1;
-        if (kind === "incomplete") { status("Listening… (sounds unfinished)"); hold = setTimeout(respond, HOLD_MS); }
-        else respond();
+        pending = (pending + " " + ev.transcript.trim()).trim();      // unfinished parts join up
+        if (kind === "incomplete") { status("Listening… (sounds unfinished)"); const q = pending; hold = setTimeout(() => respondAfterGap(q), HOLD_MS); }
+        else respondAfterGap(pending);
         break;
       }
       case "output_audio_buffer.stopped": case "output_audio_buffer.cleared": patientTalking = false; meter.paused = false; audio.volume = 1; break;
@@ -249,7 +286,10 @@ async function startLive() {
           api("/api/tag_facts", { text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => { markFacts(r.fact_ids); markLeaks(r.leaks); }).catch(() => {}); }
         break;
-      case "response.done": if (ev.response?.usage) tokens(ev.response.usage); break;
+      case "response.done":
+        if (ev.response?.usage) tokens(ev.response.usage);
+        if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
+        break;
       case "error":
         if (!/cancel|not.?active|no active/i.test(ev.error?.message || "")) status(`Error: ${ev.error?.message || "unknown"}`);
         break;
@@ -274,6 +314,7 @@ async function startLive() {
       downAt = performance.now();
       if (patientTalking || waiting) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); waiting = false; }
       send({ type: "input_audio_buffer.clear" });
+      fetchVariants();
       track.enabled = true;
       $("ptt").classList.add("on"); status("● Recording… release Space to send");
     };
@@ -288,10 +329,12 @@ async function startLive() {
         send({ type: "input_audio_buffer.commit" });     // transcription starts now
         userEnd = speechStopped = transcribed = releasedAt;
         // Human-like gap: draw a target from real consultations, wait only the part the model won't fill.
-        target = sampleGap();
-        const extra = Math.max(0, target - 200 - modelMs);
         status("Patient thinking…");
-        setTimeout(respond, extra);
+        planFor("").then((plan) => {                     // transcript not ready yet: plan without it
+          target = plan?.gap_ms ?? sampleGap();
+          const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
+          setTimeout(() => respond(plan), extra);
+        });
       }, 200);
     };
     const typing = (e) => /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
@@ -401,7 +444,7 @@ function stopAll() {
 }
 
 async function save() {
-  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts], leaks: state.leaks, tokens: state.tok })).json();
+  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts], leaks: state.leaks, tokens: state.tok, plans: state.plans })).json();
   status(`Saved logs/${r.saved}`);
 }
 

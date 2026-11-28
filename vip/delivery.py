@@ -1,0 +1,217 @@
+"""Voice delivery engine (Person A): persona traits + conversation state -> a plan for the next reply.
+
+Why: a fixed "pause, then 'uh...', then answer" rhythm is a pattern listeners spot within a minute.
+Each reply gets its own sampled plan instead: how it opens (straight answer, "uh", "um", "well", an
+echo of the question, a sigh, a laugh), how long the gap is (drawn from real consultations), pace,
+pitch, which word to stress, how long the answer is, and how guarded. The plan is sent to the realtime
+model as a short temporary system note (see web/app.js), so it costs no extra round trip.
+
+Integration contract (for evaluation metrics later): `Traits` are the persona's stable dials (0..1);
+`State` is what changes during a consultation (trust, last opener, turn). Both arrive in
+POST /api/voice/plan, so metrics can override any trait or the current trust without code changes.
+Docs: docs/04-plan/voice-persona-delivery.md.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+import time
+from dataclasses import asdict, dataclass, field, fields
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data" / "voice_traits.json"
+
+# Real patient reply gaps after a doctor's question (PriMock57, docs/05-research/turn-gaps.md):
+# quantile -> ms. The p10 overlap is floored: the model cannot start before the question ends.
+GAP_Q = [(0.10, 235), (0.25, 235), (0.50, 517), (0.75, 904), (0.90, 1353)]
+
+SENSITIVE = re.compile(r"heart|father|dad|die|death|attack|serious|worr|scared|afraid|concern|"
+                       r"smok|cigar|drink|alcohol|weight|tablet|forget|famil", re.I)
+EMPATHY = re.compile(r"understand|sorry|must be|take your time|how do you feel|worr|concern|"
+                     r"that sounds|it's okay|no rush|i see", re.I)
+
+
+@dataclass
+class Traits:
+    """Stable persona dials, 0..1. Names match the planned evaluation metrics."""
+    trust_start: float = 0.4  # trust in the doctor at the start of the visit (engine plan: trust_start)
+    bluff: float = 0.5        # tendency to minimise, deflect or deny
+    vocabulary: float = 0.2   # medical vocabulary (0 = lay person, 1 = clinician)
+    openness: float = 0.4     # how readily he elaborates and volunteers
+    anxiety: float = 0.3      # emotionality: stress, pitch, pace
+    humour: float = 0.3       # jokes / deflection by humour
+    verbosity: float = 0.4    # answer length
+    voice: str = "ash"        # realtime voice id
+    delivery: str = ""        # base voice notes (timbre, age, accent)
+
+    @classmethod
+    def from_dict(cls, d: dict | None) -> "Traits":
+        names = {f.name for f in fields(cls)}
+        t = cls(**{k: v for k, v in (d or {}).items() if k in names})
+        for f in fields(cls):
+            v = getattr(t, f.name)
+            if isinstance(v, (int, float)) and f.type in ("float", float):
+                setattr(t, f.name, min(1.0, max(0.0, float(v))))
+        return t
+
+
+@dataclass
+class State:
+    """What changes during the consultation. The client echoes it back each turn."""
+    trust: float | None = None   # current trust; None -> Traits.trust_start. The patient engine
+                                 # (docs/04-plan/patient-engine-plan.md) will own it and send it here
+    last_opener: str = ""
+    turn: int = 0
+    history: list = field(default_factory=list)  # last few openers, to avoid patterns
+
+    @classmethod
+    def from_dict(cls, d: dict | None) -> "State":
+        names = {f.name for f in fields(cls)}
+        return cls(**{k: v for k, v in (d or {}).items() if k in names})
+
+
+_CACHE: dict = {"at": -1e9, "data": {}}
+
+
+def _voice_traits() -> dict:
+    """voice_traits.json, re-read at most every 2 s: file access on Docker Desktop bind mounts costs
+    tens of ms, too much for the reply hot path; edits still apply almost at once."""
+    now = time.monotonic()
+    if now - _CACHE["at"] > 2.0:
+        _CACHE["data"] = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
+        _CACHE["at"] = now
+    return _CACHE["data"]
+
+
+def persona_traits(patient: str, overrides: dict | None = None) -> Traits:
+    """Traits for a patient, layered: voice_traits.json defaults (Person A) <- the persona entry in
+    personas.json (voice, tts_instructions, and the engine's vector once Person B adds it: any key
+    named like a Traits field, at top level or under "vector") <- overrides (e.g. live metrics)."""
+    base = _voice_traits().get(patient, {})
+    persona: dict = {}
+    try:
+        from vip import prompts
+        p = prompts.persona("patients", patient)
+        persona = {**{k: v for k, v in p.items() if k != "vector"}, **p.get("vector", {})}
+        if "tts_instructions" in p:
+            persona["delivery"] = p["tts_instructions"]
+    except KeyError:
+        pass
+    return Traits.from_dict({**base, **persona, **(overrides or {})})
+
+
+def sample_gap(rng: random.Random, scale: float = 1.0) -> int:
+    u = 0.10 + rng.random() * 0.80
+    for (q0, g0), (q1, g1) in zip(GAP_Q, GAP_Q[1:]):
+        if u <= q1:
+            return round((g0 + (g1 - g0) * (u - q0) / (q1 - q0)) * scale)
+    return round(GAP_Q[-1][1] * scale)
+
+
+def features(question: str, jargon: list[str] | tuple = ()) -> dict:
+    """What about the doctor's turn shapes the reply. The client computes the same three flags with
+    the patterns from /api/voice/plan (variants mode), so the logic lives here only."""
+    q = question.lower()
+    return {"sensitive": bool(SENSITIVE.search(q)), "empathy": bool(EMPATHY.search(q)),
+            "jargon": any(j.lower() in q for j in jargon)}
+
+
+def update_trust(trust: float, f: dict) -> float:
+    """Small, explainable trust dynamics; the patient engine can replace this by sending `state.trust`."""
+    trust += (0.06 if f.get("empathy") else 0) - (0.05 if f.get("jargon") else 0)
+    return round(min(1.0, max(0.0, trust)), 3)
+
+
+# Opener catalogue: name -> (instruction, base weight). Weights are reshaped by traits below.
+OPENERS = {
+    "direct": "Answer straight away, no filler.",
+    "uh": 'Start with a short "uh" (a tiny hesitation), then answer.',
+    "um": 'Start with "um..." and a real pause, as if searching for the words.',
+    "well": 'Start with "Well..." as a hedge.',
+    "echo": "Start by echoing two or three words of the question back, slightly rising, then answer.",
+    "sigh": "Start with a small audible sigh or breath out, then answer.",
+    "laugh": "Start with a short, slightly awkward laugh, then answer.",
+    "deflect": "Start with a dry little joke or brush-off, then give the real answer.",
+    "oh": 'Start with "Oh," as if mildly surprised by the question.',
+}
+
+
+def _opener_weights(t: Traits, sensitive: bool, long_gap: bool, trust: float) -> dict[str, float]:
+    w = {
+        "direct": 0.35 + 0.25 * (1 - t.anxiety) - (0.15 if sensitive else 0),
+        "uh": 0.12 + 0.20 * t.anxiety,
+        "um": (0.25 + 0.10 * t.anxiety) if long_gap else 0.02,  # "um" signals a longer delay (Clark & Fox Tree)
+        "well": 0.08 + 0.20 * t.bluff,
+        "echo": 0.10,
+        "sigh": (0.15 if sensitive else 0.02) + 0.10 * t.anxiety,
+        "laugh": (0.10 if sensitive else 0.02) + 0.10 * t.humour * (1 - trust),
+        "deflect": (0.15 if sensitive else 0.03) * t.humour * t.bluff * 2,
+        "oh": 0.06,
+    }
+    return {k: max(0.0, v) for k, v in w.items()}
+
+
+def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple = (),
+              rng: random.Random | None = None, feats: dict | None = None) -> dict:
+    """Plan the next reply. Pure function of (traits, state, question features, rng)."""
+    rng = rng or random.Random()
+    f = feats if feats is not None else features(question, jargon)
+    trust = update_trust(t.trust_start if s.trust is None else s.trust, f)
+    sensitive = f["sensitive"]
+
+    # Gap: real distribution, nudged by persona. Anxious people answer a bit quicker; a bluffer
+    # buys time on sensitive questions. Sensitivity mostly shows inside the answer, not in the gap.
+    scale = 1.0 - 0.15 * t.anxiety + (0.20 * t.bluff if sensitive else 0.0)
+    gap = sample_gap(rng, scale)
+    long_gap = gap > 800
+
+    w = _opener_weights(t, sensitive, long_gap, trust)
+    for recent in s.history[-2:]:          # never the same opener twice in a row, rarely within 3
+        if recent in w:
+            w[recent] *= 0.0 if recent == s.last_opener else 0.35
+    opener = rng.choices(list(w), weights=list(w.values()))[0]
+
+    notes = [OPENERS[opener]]
+    # Prosody: at most two cues, so it stays natural rather than acted.
+    cues = []
+    if rng.random() < 0.6:
+        cues.append("Stress the one word in your answer that matters most.")
+    if sensitive and t.anxiety > 0.5:
+        cues.append("Your pitch rises a little and you speed up on the worrying part.")
+    elif sensitive and t.bluff > 0.5:
+        cues.append("Say the key fact quickly and flatly, as if it were nothing, then trail off.")
+    elif t.anxiety > 0.6 and rng.random() < 0.4:
+        cues.append("Slightly fast, a little breathless.")
+    elif t.anxiety < 0.4 and rng.random() < 0.4:
+        cues.append("Unhurried, low and relaxed.")
+    if rng.random() < 0.15 + 0.35 * t.anxiety:
+        cues.append('Add one small "uh" or restart in the middle of a sentence.')
+    notes += cues[:2]
+
+    # Length and guard follow verbosity, openness and current trust.
+    talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.15, 0.15)
+    notes.append("One short sentence." if talk < 0.35 else
+                 "One or two sentences." if talk < 0.6 else "Two or three sentences, a little rambling.")
+    level = "low" if trust < 0.35 else "medium" if trust < 0.65 else "high"
+    notes.append(f"Your trust in this doctor is {level}; let that shape how much you share.")
+    if t.vocabulary < 0.4:
+        notes.append("Use only everyday words.")
+
+    directive = "DELIVERY FOR THIS REPLY ONLY: " + " ".join(notes)
+    hist = (s.history + [opener])[-4:]
+    return {"directive": directive, "gap_ms": gap, "opener": opener, "sensitive": sensitive,
+            "state": asdict(State(trust=trust, last_opener=opener, turn=s.turn + 1, history=hist))}
+
+
+def plan_variants(t: Traits, s: State, jargon: list[str] | tuple = (), rng: random.Random | None = None) -> dict:
+    """All 8 plans (sensitive x empathy x jargon) for the next reply, fetched before the transcript
+    exists so choosing one costs nothing on the reply path. Key: "sej" as 0/1, e.g. "100"."""
+    rng = rng or random.Random()
+    out = {}
+    for k in range(8):
+        f = {"sensitive": bool(k & 4), "empathy": bool(k & 2), "jargon": bool(k & 1)}
+        out[f"{int(f['sensitive'])}{int(f['empathy'])}{int(f['jargon'])}"] = plan_turn(t, s, rng=rng, feats=f)
+    return {"variants": out,
+            "patterns": {"sensitive": SENSITIVE.pattern, "empathy": EMPATHY.pattern, "jargon": list(jargon)}}

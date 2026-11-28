@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import time
+from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -20,7 +21,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import llm, prompts
+from vip import delivery, llm, prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -59,16 +60,16 @@ VOICE CONVERSATION RULES
 - One fact per answer. If asked something broad ("anything else?"), give one small thing, not a list.
 - Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
-# How a real, slightly nervous patient talks (live voice). {delivery} = the persona's voice notes.
+# How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,
+# pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
+# vip/delivery.py, so no fixed rhythm (e.g. always "uh..." first) becomes a pattern.
 HUMAN_DELIVERY = """
 
 HOW YOU SPEAK (you are a real person, a bit uneasy about being at the doctor's)
-- Start most answers with a short, natural hesitation: "Uh...", "Hm, well...", "Oh, um...", a small
-  sigh, a little laugh. Vary it, never the same one twice in a row; skip it for a plain yes or no.
-- Think out loud a little: brief pauses ("..."), the odd restart ("It's... well, it's more of a squeeze").
-- Sound more stressed when the doctor gets near your heart, your father or anything serious:
-  quieter, quicker breath, a nervous laugh, shorter sentences.
-- Never sound like you are reading. Never perfectly fluent.
+- Before most replies you get a note "DELIVERY FOR THIS REPLY ONLY". Follow it exactly for that reply
+  (how to open, pace, pitch, what to stress, how long), then forget it. Never mention it.
+- Without a note: vary how you start; often just answer.
+- Never sound like you are reading; real speech has small imperfections.
 - Voice and delivery: {delivery}"""
 
 
@@ -192,6 +193,32 @@ async def realtime_session(lv: Live) -> dict:
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT}  # the client drops transcripts that echo it
+
+
+class VoicePlan(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    question: str = ""      # the doctor's turn (empty in push-to-talk before the transcript)
+    state: dict = {}        # delivery.State echoed back by the client (trust, openers so far)
+    traits: dict = {}       # overrides, e.g. from evaluation metrics: {"trust_start": .2, "bluff": .9}
+    variants: bool = False  # True: all 8 plans keyed by question features (client picks, zero latency)
+
+
+@lru_cache(maxsize=8)
+def _jargon(case_id: str) -> tuple:
+    return tuple(prompts.load_case(case_id)["vocabulary"]["does_not_understand"])
+
+
+@app.post("/api/voice/plan")
+def voice_plan(v: VoicePlan) -> dict:
+    """Per-reply delivery plan (opener, gap, prosody, length, trust). Hot path: pure Python, ~1 ms."""
+    _persona("patients", v.patient)
+    t = delivery.persona_traits(v.patient, v.traits)
+    jargon = _jargon(v.case)
+    st = delivery.State.from_dict(v.state)
+    if v.variants:
+        return delivery.plan_variants(t, st, jargon) | {"traits": delivery.asdict(t)}
+    return delivery.plan_turn(t, st, v.question, jargon) | {"traits": delivery.asdict(t)}
 
 
 @app.post("/api/log")

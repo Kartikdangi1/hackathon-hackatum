@@ -1,0 +1,7 @@
+{
+ "_doc": "Person A voice/persona dials, 0..1 (vip/delivery.py Traits). personas.json and live overrides win over these. trust_start, bluff, openness, vocabulary, voice follow the patient-engine plan; anxiety, humour, verbosity are delivery-only.",
+ "downplayer": {"trust_start": 0.35, "bluff": 0.75, "vocabulary": 0.2, "openness": 0.25,
+                "anxiety": 0.25, "humour": 0.8, "verbosity": 0.2},
+ "anxious":    {"trust_start": 0.55, "bluff": 0.35, "vocabulary": 0.3, "openness": 0.7,
+                "anxiety": 0.85, "humour": 0.15, "verbosity": 0.75}
+}

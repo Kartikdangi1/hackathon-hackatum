@@ -20,6 +20,9 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
 - [x] **Mic cleaning before the model**: RNNoise + noise gate in the browser (vendored, offline),
   browser denoiser off to avoid stacking. Design + papers: [voice-noise.md](voice-noise.md).
   Verified on synthetic noise only.
+- [x] **Persona-driven delivery** (2026-11-28): per-reply plan (opener, gap, prosody, length,
+  trust) from persona traits; no fixed "pause + uh" pattern; zero added latency; metrics plug in via
+  `/api/voice/plan`. [voice-persona-delivery.md](voice-persona-delivery.md). Verified in simulation.
 - [ ] **Retest live voice with the new defaults** (silence detector 500 ms, noise threshold 0.6,
   headset noise reduction). Done when: 3 minutes of talking in a quiet room with no reply nobody
   asked for, and the latency panel's "you stopped → patient audio" P50 is written into
@@ -54,6 +57,10 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   costs credit) plus the live panel's perceived P50/P95.
 
 ## P1: Saturday, engine and evaluation (B)
+
+- [ ] Patient engine per [patient-engine-plan.md](patient-engine-plan.md); send its trust and persona
+  vector to the voice via `state.trust` / `personas.json` (contract in
+  [voice-persona-delivery.md](voice-persona-delivery.md)).
 
 - [ ] Mentor review of the case file (`vip/data/case_chest_pain.json`).
 - [ ] Validator outside the LLM: reject or repair replies whose `fact_ids` are not unlocked;
