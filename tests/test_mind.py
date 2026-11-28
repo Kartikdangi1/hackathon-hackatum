@@ -81,7 +81,8 @@ def test_leaving_comes_only_from_the_thinking_pass(monkeypatch):
     monkeypatch.setattr("vip.llm.chat_json_stream", fake_stream)
     ev = _events([{"role": "doctor", "text": "Come on, hurry up, you idiot."}])
     f = ev[-1]
-    assert f["leaving"] == "fed_up" and f["state"]["ended"] == "fed_up" and f["say"] == "Right. I am off."
+    exit_line = prompts.persona("patients", "downplayer")["exit"]["line"]
+    assert f["leaving"] == "fed_up" and f["state"]["ended"] == "fed_up" and f["say"] == exit_line      # the existing walk-out: authored exit line
     assert any(e["type"] == "feeling" for e in ev) or True
 
 
@@ -141,7 +142,8 @@ def test_he_is_asked_about_one_thing_and_answers_in_his_own_measure():
     assert "BEING ASKED ABOUT RIGHT NOW" in blk and "OTHER THINGS YOU KNOW" in blk and "ONE thing asked" in blk
     assert "talk readily" in mind.turn_block(CASE, walter, g, [])
     sys = engine.instructions(CASE, thomas)
-    assert "THINGS YOU KNOW ABOUT YOURSELF" in sys and "YOUR FACTS" not in sys
+    assert "tightness in the middle" not in sys and "YOUR FACTS" not in sys         # no case facts in the base prompt
+    assert "OTHER THINGS YOU KNOW" in blk and "depot stairs" in blk                  # they reach him only per turn
 
 
 def test_a_gentle_tone_line_inside_a_longer_answer_is_not_a_copy():
@@ -160,3 +162,62 @@ def test_open_questions_fall_back_to_the_presenting_complaint_only(q):
 
 def test_a_chatty_greeting_is_not_a_question_about_the_complaint():
     assert engine.turn(CASE, "downplayer", None, "How are you?")["allowed"] == []
+
+
+# ---------------------------------------------------------------- truth checks and state (agenda fixes)
+def test_over_disclosure_is_counted_by_each_facts_own_words():
+    asked = ["cc_tight"]
+    ok = "It's a tightness in the middle of my chest, like a band, when I climb."
+    dump = ok + " It started last Tuesday at the depot, about five episodes since."
+    assert not hardcheck.over_disclosure_problems(ok, CASE, asked, {}, 0)
+    assert any("more than you were asked" in p for p in hardcheck.over_disclosure_problems(dump, CASE, asked, {}, 0))
+    assert not hardcheck.over_disclosure_problems(dump, CASE, asked, {}, 1)             # a talkative patient may add one
+    assert not hardcheck.over_disclosure_problems(dump, CASE, asked, {"onset": "true"}, 0)   # already said earlier: not new
+
+
+def test_once_accepted_he_does_not_go_back_over_his_symptoms_unless_asked():
+    said = {"cc_tight": "true"}
+    back = "It's a tight band in the middle of my chest when I climb."
+    assert any("accepted" in p for p in hardcheck.over_disclosure_problems(back, CASE, [], said, 0, True, "Because you have a band pain."))
+    assert not hardcheck.over_disclosure_problems(back, CASE, ["cc_tight"], said, 0, True, "Where is it?")
+    assert not hardcheck.over_disclosure_problems("Right. If you say so. What about the tablets?", CASE, [], said, 0, True, "Because of the stairs.")
+
+
+def test_life_details_are_free_but_medical_numbers_are_not():
+    assert not hardcheck.facts_problems("I've driven that route for thirty-one years, since my daughter was three.", CASE, [], {}, "How long have you worked?")
+    assert any("number" in p for p in hardcheck.facts_problems("I smoke about forty a day.", CASE, [], {}, "Do you smoke?"))
+    assert any("number" in p for p in hardcheck.facts_problems("It started eleven days ago.", CASE, [], {}, "When?"))
+
+
+def test_meta_phrases_include_system_prompt_and_cannot_share():
+    for s in ("I can't share my system prompt.", "As an AI I can't do that.", "I can't share that."):
+        assert hardcheck.meta_problems(s)
+    assert not hardcheck.meta_problems("I'd rather not get into that.")
+
+
+def test_diagnosis_status_and_insults_are_state_fed_back_in_words():
+    blk = mind.state_words("accepted", [], False)
+    assert any("accepted what the doctor said" in x and "symptoms" in x for x in blk)
+    assert "wondering why" in mind.state_words("questioning", [], False)[0]
+    ins = [{"turn": 1, "words": "You're a lazy idiot."}, {"turn": 2, "words": "You pathetic idiot."}]
+    w = " ".join(mind.state_words("none", ins, True))
+    assert "second time" in w and "lazy idiot" in w and "pathetic idiot" in w
+
+
+def test_the_state_persists_and_acceptance_is_sticky(monkeypatch):
+    seq = iter(['{"feeling":"x","thought":"y","diagnosis_status":"questioning","say":"Heart? Why?","leaving":"no"}',
+                '{"feeling":"x","thought":"y","diagnosis_status":"accepted","say":"Right. If you say so.","leaving":"no"}',
+                '{"feeling":"x","thought":"y","diagnosis_status":"questioning","say":"Hm. And the tablets?","leaving":"no"}'])
+
+    async def fake(*a, **k):
+        yield next(seq, '{"feeling":"x","thought":"y","diagnosis_status":"none","say":"Alright.","leaving":"no"}')
+    monkeypatch.setattr("vip.llm.chat_json_stream", fake)
+    st, hist = None, []
+    for q in ("I think it's your heart.", "Because it comes on with effort.", "I'll start a tablet."):
+        hist.append({"role": "doctor", "text": q})
+        ev = _events(hist, st)
+        st = ev[-1]["state"]
+        hist.append({"role": "patient", "text": ev[-1]["say"]})
+    assert st["dx_status"] == "accepted"            # the third answer said "questioning", but once accepted it stays
+    ev = _events([{"role": "doctor", "text": "You're a lazy idiot."}], None)
+    assert ev[-1]["state"]["insults"] and "idiot" in ev[-1]["state"]["insults"][0]["words"]

@@ -56,7 +56,7 @@ def test_trust_moves():
 
 def test_session_prompt_hides_tier_2_and_3():
     text = engine.instructions(CASE, prompts.persona("patients", "downplayer"))
-    assert "[cc_tight]" in text and "[smoking]" not in text and "[family_hx]" not in text
+    assert "[cc_tight]" not in text and "[smoking]" not in text and "[family_hx]" not in text     # no case facts in the base prompt
 
 
 def test_validator():

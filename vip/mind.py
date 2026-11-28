@@ -28,7 +28,8 @@ from vip import bad_news, companion, engine, hardcheck, inner_life, llm, prompts
 
 THINK_FORMAT = """THIS REPLY (everything below is about you, never read it out)
 Reply ONLY with a JSON object whose keys come in exactly this order:
-{"feeling": "a few plain words for how this lands on you right now", "thought": "one short private sentence: what you really think, which you do not say", "say": "what you say aloud", "leaving": "no"}
+{"feeling": "a few plain words for how this lands on you right now", "thought": "one short private sentence: what you really think, which you do not say", "diagnosis_status": "none", "say": "what you say aloud", "leaving": "no"}
+"diagnosis_status": "none" = the doctor has not told you what he thinks it is; "questioning" = he has, and you are still wondering why; "accepted" = he has given you a reason and you take it on board, your own way.
 "leaving": "no" = you stay; "satisfied" = you have what you came for, or the doctor has wrapped up (said goodbye, thanked you for coming) and you have nothing more to ask, so your "say" is your goodbye; "fed_up" = you have had enough and walk out, your "say" is your parting words."""
 
 _FEELING = re.compile(r'"feeling"\s*:\s*"((?:[^"\\]|\\.)*)"')
@@ -60,8 +61,32 @@ def verbosity_words(persona: dict) -> str:
             "You answer what was asked in a sentence or two, nothing more.")
 
 
-def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str]) -> str:
-    """What the gate allows now and what he keeps to himself, with the persona's own reason (never hidden values)."""
+ORD = {1: "first", 2: "second", 3: "third"}
+DX_WORDS = {
+    "none": "The doctor has not yet told you what he thinks is wrong.",
+    "questioning": "The doctor has told you what he thinks it is, and you are still wondering why.",
+    "accepted": "You have accepted what the doctor said; you are thinking about what happens next (the medicine, your own life). "
+                "You do not argue it again and you do not go back over your symptoms.",
+}
+
+
+def state_words(dx_status: str, insults: list[dict], just_insulted: bool) -> list[str]:
+    """Where he is, in plain words: the diagnosis, and what the doctor has said to insult him (session state fed back every turn)."""
+    out = [DX_WORDS.get(dx_status, DX_WORDS["none"])]
+    if insults:
+        n = len(insults)
+        if just_insulted:
+            out.append(f'The doctor just insulted you ("{insults[-1]["words"]}"); this is the {ORD.get(n, str(n) + "th")} time.'
+                       + (" Earlier he also said: " + "; ".join(f'"{i["words"]}"' for i in insults[:-1]) + "." if n > 1 else ""))
+        else:
+            out.append(f"Earlier in this visit the doctor insulted you {n} time(s): " + "; ".join(f'"{i["words"]}"' for i in insults) + ".")
+    return out
+
+
+def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str], dx_status: str = "none", insults: list | None = None,
+               just_insulted: bool = False) -> str:
+    """What the gate allows now and what he keeps to himself, with the persona's own reason (never hidden values). The case facts
+    reach him ONLY here: the ones being asked about now, and the other everyday things he knows (only if asked)."""
     facts = {f["id"]: f for f in case["facts"]}
     lines = ["WHAT YOU ARE BEING ASKED ABOUT RIGHT NOW (the gate matched it to these facts; say them in your own words, only the part asked):"]
     if gate["allowed"]:
@@ -72,7 +97,11 @@ def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str]) -> st
                 lines.append(f"- {a['text']}")
     else:
         lines.append("- nothing specific is matched: answer only what was asked, briefly, from what you know about yourself.")
-    lines.append("OTHER THINGS YOU KNOW (see above): only if the doctor asks about them; never volunteer them or list them.")
+    asked = {a["id"] for a in gate["allowed"]}
+    others = [f for f in case["facts"] if f.get("tier", 1) == 1 and f["id"] not in asked]
+    if others:
+        lines.append("OTHER THINGS YOU KNOW, only if the doctor asks about them (never volunteer them, never list them): "
+                     + " | ".join(f["value"] for f in others))
     lines.append(verbosity_words(persona))
     if gate["withheld"]:
         why = (persona.get("what_drives_them") or {}).get("why_they_hold_back", "")
@@ -81,6 +110,7 @@ def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str]) -> st
         lines.append(f"WHAT YOU KEEP TO YOURSELF FOR NOW: {topics}." + (f" Why: {why}" if why else "")
                      + (f" If it comes up, stay vague, something like {covers}; never say no or nothing about it." if covers else ""))
     lines.append(f"How you feel about this doctor: {trust_words(gate['state']['trust'])}.")
+    lines += state_words(dx_status, insults or [], just_insulted)
     if thoughts:
         lines.append("What you thought earlier in this visit (private): " + " | ".join(thoughts[-3:]))
     return "\n".join(lines)
@@ -95,8 +125,10 @@ def _clean(o: dict) -> dict:
     say = re.sub(r"\s+", " ", str(o.get("say") or "")).strip()
     say = re.sub(r"\*[^*\n]{1,40}\*|\[[^\]\n]{1,40}\]", " ", say).strip()
     leaving = str(o.get("leaving") or "no").lower()
+    status = str(o.get("diagnosis_status") or "").lower()
     return {"feeling": re.sub(r"\d+", "", str(o.get("feeling") or "")).strip()[:80],
             "thought": str(o.get("thought") or "").strip()[:400], "say": say,
+            "diagnosis_status": status if status in ("none", "questioning", "accepted") else "",
             "leaving": leaving if leaving in ("no", "satisfied", "fed_up") else "no"}
 
 
@@ -129,7 +161,11 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
     question = next((h["text"] for h in reversed(history) if h.get("role") == "doctor"), "")
     doctor_text = " ".join(h["text"] for h in history if h.get("role") == "doctor")
     g = engine.turn(case, patient, state, question)
-    block = turn_block(case, persona, g, g["state"].get("thoughts") or st0.thoughts)
+    # State, not rules: what the doctor said that was an insult (the gate's judgement signal records it), and where he is with
+    # the diagnosis, are kept and fed back to the thinking pass every turn in plain words.
+    just_insulted = "judgement" in g["why"]
+    insults = list(st0.insults) + ([{"turn": g["state"]["turn"], "words": question[:140]}] if just_insulted else [])
+    block = turn_block(case, persona, g, g["state"].get("thoughts") or st0.thoughts, st0.dx_status, insults, just_insulted)
     cnote, cids = "", []
     if visit == "companion":
         cnote, cids = companion.note(case, g["allowed"], {f["id"]: f for f in case["facts"]}, g["state"].get("asked", {}), question)
@@ -149,9 +185,17 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
     t1 = time.perf_counter()
     samples = persona.get("sample_lines") or []
     first_reply = not any(h.get("role") == "patient" and h.get("text") != case.get("opening_line") for h in history)
-    chk = lambda say: (hardcheck.check(say, case, allowed, said, question, doctor_text, samples, case.get("opening_line", ""), first_reply)
-                       if say else ["empty reply"])
-    problems = chk(o["say"])
+    asked_ids = [a["id"] for a in allowed] + list(g["withheld"])
+    max_extra = 1 if float((persona.get("vector") or {}).get("verbosity", 0.4)) >= 0.65 else 0       # a talkative one may add a fact
+
+    def chk(oo: dict) -> list[str]:
+        say = oo["say"]
+        if not say:
+            return ["empty reply"]
+        accepted = st0.dx_status == "accepted" or oo.get("diagnosis_status") == "accepted"
+        return (hardcheck.check(say, case, allowed, said, question, doctor_text, samples, case.get("opening_line", ""), first_reply)
+                + hardcheck.over_disclosure_problems(say, case, asked_ids, said, max_extra, accepted, question))
+    problems = chk(o)
     first_problems, retried, fell_back = list(problems), False, False
     if problems and not llm.text_fake():
         retried = True
@@ -159,11 +203,14 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
         o2, t2 = await _think(retry, msgs, model)
         timings["think"] += t2["think"]
         o = _clean(o2) | {"feeling": o["feeling"] or _clean(o2)["feeling"]}
-        problems = chk(o["say"])
+        problems = chk(o)
     if problems and not llm.text_fake():
         fell_back = True
         o["say"] = hardcheck.fallback([h["text"] for h in history if h.get("role") == "patient"])
         o["leaving"] = "no"
+    if o["leaving"] == "fed_up":                            # the existing walk-out: his authored exit line, then the visit hard-ends
+        o["say"] = (persona.get("exit") or {}).get("line") or "Right. I'm not doing this. I'll find another doctor."
+        problems = []
     timings["check"] = round((time.perf_counter() - t1) * 1000)
     st = g["state"]
     for a in allowed:                                       # what he may say counts as said (never walked back)
@@ -172,9 +219,11 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
     st["thoughts"] = (st.get("thoughts") or [])[-5:] + ([o["thought"]] if o["thought"] else [])
     if o["leaving"] != "no":
         st["ended"] = o["leaving"]
+    st["dx_status"] = "accepted" if st0.dx_status == "accepted" else (o.get("diagnosis_status") or st0.dx_status)   # once accepted, it stays
+    st["insults"] = insults
     yield {"type": "final", **o, "say_token": sign(o["say"]) if o["say"] else "", "ended": st["ended"], "state": st, "allowed": allowed, "withheld": g["withheld"],
            "proximity": g["proximity"], "trust": st["trust"], "trust_delta": g["trust_delta"], "why": g["why"],
-           "problems": [] if not fell_back else ["fell back: " + "; ".join(problems)], "first_draft_problems": first_problems,
+           "dx_status": st["dx_status"], "problems": [] if not fell_back else ["fell back: " + "; ".join(problems)], "first_draft_problems": first_problems,
            "retried": retried, "fell_back": fell_back, "timings": timings}
 
 

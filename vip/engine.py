@@ -106,6 +106,8 @@ class EngineState:
     warm: int = 0
     last: list = field(default_factory=list)
     ended: str = ""          # "satisfied" | "fed_up": the visit is over (set by the thinking pass; no more replies)
+    dx_status: str = "none"  # none | questioning | accepted: where he is with the doctor's diagnosis (set by the thinking pass)
+    insults: list = field(default_factory=list)   # [{"turn", "words"}]: what the doctor said that was an insult
     thoughts: list = field(default_factory=list)   # his recent private thoughts, for his own continuity
 
     @classmethod
@@ -400,6 +402,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
         "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
         "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
         "warm": st.warm, "last": list(st.last), "ended": st.ended, "thoughts": list(st.thoughts)[-6:],
+        "dx_status": st.dx_status, "insults": list(st.insults),
     }
     # The gate decides ONLY which facts he may use (and which he keeps to himself); how he answers, what he feels and
     # whether he leaves are decided by the one thinking pass (vip/mind.py).
@@ -420,14 +423,13 @@ def private_block(case: dict) -> str:
 
 
 def instructions(case: dict, persona: dict) -> str:
-    """Session prompt with hidden (tier 2/3) facts removed: they arrive per turn, only when earned."""
+    """Session prompt with NO case facts at all: the everyday (tier 1) facts reach the thinking pass only per turn, as "asked
+    about now" or "other things you know, only if asked" (vip/mind.py); hidden (tier 2/3) facts only when earned."""
     full = prompts.patient_instructions(case, persona, gated=True)
-    hidden = {f["id"] for f in case["facts"] if f["tier"] >= 2}
-    keep = [ln for ln in full.split("\n") if not any(ln.startswith(f"- [{h}]") for h in hidden)]
-    out = "\n".join(keep).replace(
-        "YOUR FACTS (the ONLY medical facts that exist about you)",
-        "THINGS YOU KNOW ABOUT YOURSELF (background, never a list to recite: use one only if what you are asked touches it, "
-        "and then only the part asked; the rest stays unsaid)")
+    ids = {f["id"] for f in case["facts"]}
+    keep = [ln for ln in full.split("\n") if not any(ln.startswith(f"- [{h}]") for h in ids)]
+    out = "\n".join(keep)
+    out = re.sub(r"YOUR FACTS \(the ONLY medical facts that exist about you\)\n+", "", out)
     return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case) + record_block(case)
 
 

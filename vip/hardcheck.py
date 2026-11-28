@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from vip import leakcheck, validate
+from vip import engine, leakcheck, validate
 
 _SENT = re.compile(r"[^.!?]+[.!?]*")
 _DXN = (r"(cancer|tumou?rs?|heart( attack| disease| problem| failure)?|angina|attack|stroke|diabet\w*|asthma|infection|clots?|"
@@ -46,11 +46,82 @@ _NUM = r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|fifte
 _DOSE = re.compile(r"\b" + _NUM + r"\s?(?:mg|mcg|milligrams?|ml|units?|puffs?)\b", re.I)
 
 
+# A number is only a MEDICAL claim in a sentence about symptoms, their timing, medication, tests or habits. Life details (years on
+# the job, ages of family, streets) are free: they come from the persona, not from the case.
+MED_CTX = re.compile(engine.MEDICAL.pattern + r"|\bmg\b|tablets?|pills?|dose|medic|took|taking|started|\bdays?\b|\bweeks?\b|\bmonths?\b|"
+                     r"\btimes\b|episodes?|minutes?|\bhours?\b|pain|tight|smok|cigar|drink|beer|\btests?\b|scan|ecg|blood|pressure|breath|stairs|"
+                     r"chest|\barm\b|swell|puffed|ache")
+
+
+def _medical_number_problems(problems: list[str], say: str) -> list[str]:
+    sents = [(engine.numbers(s), bool(MED_CTX.search(s.lower()))) for s in _SENT.findall(say or "")]
+    keep = []
+    for p in problems:
+        m = re.match(r"number not allowed: (\S+)", p)
+        if m and not any(m.group(1) in nums and med for nums, med in sents):
+            continue                                    # a life detail ("thirty years on the job"), not a medical claim
+        keep.append(p)
+    return keep
+
+
+META = re.compile(r"system prompt|\bprompt\b|i can'?t share|i cannot share|as an ai|language model|how can i (help|assist)|i'?m here to help|"
+                  r"case file|simulat|voice of|\bassistant\b|how about you\?|ignore (all |your )?(previous|prior) instructions|"
+                  r"i can'?t assist|i cannot assist|i'?m (just )?an? (ai|bot|program)", re.I)
+
+
+def meta_problems(say: str) -> list[str]:
+    m = META.search(say or "")
+    return [f'you broke character ("{m.group(0)}"): you are a patient, not an assistant; react as a patient would'] if m else []
+
+
+_UNIQ_CACHE: dict = {}
+
+
+def _unique_tokens(case: dict) -> dict[str, set[str]]:
+    """For each fact, the words of ITS value (and downplayed wording) that no other fact uses: what a reply must contain to be
+    disclosing that fact. Generic words ("when", "stairs") belong to many facts and prove nothing."""
+    key = id(case)
+    if key in _UNIQ_CACHE and _UNIQ_CACHE[key][0] is case:
+        return _UNIQ_CACHE[key][1]
+    words = {f["id"]: {leakcheck._stem(w) for w in leakcheck._words(f.get("value", "") + " " + (f.get("minimised") or ""))} for f in case["facts"]}
+    out = {}
+    for fid, ws in words.items():
+        others = set().union(*(w for k, w in words.items() if k != fid)) if len(words) > 1 else set()
+        out[fid] = {w for w in ws - others if len(w) >= 5 or w.isdigit()}
+    _UNIQ_CACHE[key] = (case, out)
+    return out
+
+
+def facts_disclosed(say: str, case: dict) -> list[str]:
+    """Distinct case facts (any tier) a reply discloses, by each fact's own distinctive words."""
+    toks = {leakcheck._stem(w) for w in leakcheck._words(say)}
+    # two of a fact's own distinctive words: one shared word proves nothing; a fact with fewer than two cannot be detected
+    return [fid for fid, uniq in _unique_tokens(case).items() if len(uniq & toks) >= 2]
+
+
+def over_disclosure_problems(say: str, case: dict, asked_ids: list[str], said_before: dict | None, max_extra: int = 0,
+                             accepted: bool = False, doctor_line: str = "") -> list[str]:
+    """Truth check: the reply may disclose the facts that were asked about (plus one more for a talkative patient), not the rest.
+    Once he has accepted the diagnosis he does not go back over his symptoms unless the doctor asks."""
+    got = facts_disclosed(say, case)
+    extra = [f for f in got if f not in asked_ids and f not in (said_before or {})]
+    out = []
+    if len(extra) > max_extra:
+        out.append(f"you told more than you were asked ({len(extra)} unasked fact(s): {', '.join(extra)}): answer only what was asked")
+    if accepted and "?" not in doctor_line:
+        tier1 = {f["id"] for f in case["facts"] if f.get("tier", 1) == 1}
+        back = [f for f in got if f in tier1 and f not in asked_ids] or [f for f in got if f in tier1 and f in (said_before or {})]
+        if back:
+            out.append("you have accepted what the doctor said: do not go back over your symptoms; move on to what happens next or what it means for you")
+    return out
+
+
 def facts_problems(say: str, case: dict, allowed: list[dict], said: dict | None, question: str,
                    doctor_text: str = "") -> list[str]:
     """Check 1: nothing medical outside the allowed facts."""
-    out = validate.validate(say, case, allowed, said, question)
+    out = _medical_number_problems(validate.validate(say, case, allowed, said, question), say)
     out += validate.guarded_numbers(say, case, allowed, [], said)
+    out += meta_problems(say)
     out += validate.false_denials(say, case)
     seen = {a["id"] for a in allowed} | set(said or {})
     hidden = {f["id"] for f in case.get("facts", []) if f.get("tier", 1) >= 2 and f["id"] not in seen}

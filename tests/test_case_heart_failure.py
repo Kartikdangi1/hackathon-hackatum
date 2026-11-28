@@ -57,7 +57,7 @@ def test_followup_earns_the_truth():
 
 def test_session_prompt_hides_hidden_truths():
     text = engine.instructions(CASE, prompts.persona("patients", P)).lower()
-    assert "[cc_breathless]" in text and "[water_tablets]" not in text and "[fall]" not in text
+    assert "[cc_breathless]" not in text and "[water_tablets]" not in text and "[fall]" not in text   # no case facts in the base prompt
     for literal in ("furosemide", "church", "accident", "an hour", "care home", "put her in a home"):
         assert literal not in text, literal
 
