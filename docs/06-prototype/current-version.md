@@ -55,6 +55,22 @@ personas plus a browser run of every panel), then fixed:
 - The validator accepts a spelled-out age ("seventy-six"); `null` history text no longer causes a 500.
 - Left as is: leaks KPI moves only in live voice (in text the gate cannot leak by construction); a Teacher template chip in `web/avatar-studio.html` points "Lukas 26M" at the `anxious` persona (Thomas): fix that in the Teacher Studio.
 
+## Roster, avatar loading, video call (2026-11-28, ~16:00)
+
+- **Roster: 10 patients, 6 conditions.** New: Sofia Romano 34F (asthma, easy), Leah Fischer 31F
+  (migraine, standard), Lukas Weber 26M (appendicitis, challenging), Mehmet Yilmaz 54M (diabetes, hard).
+  Cases are in `vip/data/case_<condition>.json`, built from the Patient Constructor's offline OSCE
+  blueprints with unique names; the patients are in `vip/data/roster_extra.json`; `vip/roster.py`
+  registers them at server start. "🎲 Surprise me" in the patient dropdown picks a random patient
+  (a different one each time). Voices: only 10 API voices exist and the doctors keep theirs, so Sofia and
+  Mehmet share a voice with Nadia and Thomas, with a different accent.
+- **Avatar switching:** a first switch (Thomas → Margarete) spent ~2.6 s downloading a 14 MB GLB plus
+  the face map and model preparation (~5–6 s in total). `preloadModels3D()` (`web/avatar-3d.js`) now downloads and parses
+  every roster rig and face map in the background after the first avatar shows (all done ~5.5 s after
+  page load on localhost); a switch then downloads nothing. Next step if still slow: compress the GLBs
+  (meshopt/KTX2 textures, 14 MB → ~2–3 MB).
+- The call button says "Start Video Call".
+
 ## Open items (next)
 
 - Live voice retest of the latest fixes (earned-truth "don't deflect", non-question replies, abuse reactions).

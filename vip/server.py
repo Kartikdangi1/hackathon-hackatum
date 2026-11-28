@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts
+from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, roster
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -203,6 +203,11 @@ async def config() -> dict:
             "openai_voice": not llm.fake(),     # False -> browser speech recognition + synthesis
             "text_provider": text["provider"], "text_model": text["model"],
             **_static_config()}
+
+
+# More variety in the student roster: asthma, migraine, appendicitis, diabetes patients (vip/roster.py).
+if roster.register():
+    _static_config.cache_clear()
 
 
 @app.post("/api/patient_turn")

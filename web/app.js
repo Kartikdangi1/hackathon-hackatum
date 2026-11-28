@@ -1,6 +1,7 @@
 // VIP v0 client: live voice over WebRTC (realtime model), auto demo (AI doctor <-> AI patient), text fallback,
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
 import { createPatientAvatar } from "/static/avatar-sdk.js";
+import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
 
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
@@ -885,6 +886,8 @@ async function init() {
   $("banner").textContent = note;
   $("banner").hidden = !note;
   cfg.patients.forEach((p) => $("patient").add(new Option(p.label, p.id)));
+  // Random pick: a different patient (any case) each time it is chosen.
+  $("patient").add(new Option("🎲 Surprise me: random patient", "__random__"));
   cfg.doctors.forEach((d) => $("doctor").add(new Option(d.label, d.id)));
   const renderFacts = () => {
     factNodes.clear(); $("facts").replaceChildren();
@@ -900,8 +903,27 @@ async function init() {
   });
   await syncPersonaAndVisitPreview();
 
+  // Warm every roster patient's 3D rig + face in the background, so switching patient is near-instant
+  // (a cold switch spent seconds downloading a 14 MB GLB). Current patient first, then the rest.
+  const warm = async () => {
+    const ids = [];
+    for (const p of cfg.patients) {
+      const ident = p?.avatar?.identity;
+      if (!ident) continue;
+      ids.push(ident.avatar_model || await pickModel3D(ident).catch(() => null));
+    }
+    await preloadModels3D(ids.filter(Boolean));
+  };
+  (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => warm().catch(() => {}), { timeout: 3000 });
+
   // Live persona & visit-difficulty preview without page reload
+  let lastPatient = $("patient").value;
   $("patient").onchange = () => {
+    if ($("patient").value === "__random__") {
+      const pool = cfg.patients.map((p) => p.id).filter((id) => id !== lastPatient);
+      $("patient").value = pool[Math.floor(Math.random() * pool.length)] || lastPatient;
+    }
+    lastPatient = $("patient").value;
     if (state.mode === "idle") resetSession();
     renderFacts();
     syncPersonaAndVisitPreview();

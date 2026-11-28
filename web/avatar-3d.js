@@ -188,6 +188,32 @@ export function buildVisemeTimeline(text, totalMs) {
 }
 
 const _gltfCache = new Map();
+let _preloader = null;
+
+/**
+ * Warm the caches for patients the student may pick next: download + parse each base-rig GLB once
+ * (shared by every patient on that rig) and decode their face maps. A first switch Thomas -> Margarete
+ * spent ~2.6 s downloading avaturn.glb (14 MB) before anything changed on screen; after preloading, a
+ * switch only re-binds cached data. Runs sequentially so it never competes with the visible avatar.
+ */
+export async function preloadModels3D(modelIds = []) {
+  _preloader = _preloader || new GLTFLoader();
+  for (const id of new Set(modelIds)) {
+    const entry = AVATAR_3D_MODELS[id];
+    if (!entry) continue;
+    try {
+      if (!_gltfCache.has(entry.url)) {
+        const p = new Promise((resolve, reject) => _preloader.load(entry.url, resolve, undefined, reject));
+        _gltfCache.set(entry.url, p);
+        p.catch(() => _gltfCache.delete(entry.url));
+        await p;
+      }
+      if (entry.faceMap) await loadFaceMap(entry.faceMap);
+    } catch (err) {
+      console.warn("avatar-3d: preload failed", id, err);
+    }
+  }
+}
 
 export class Real3DAvatarRenderer {
   constructor(mount, options = {}) {
