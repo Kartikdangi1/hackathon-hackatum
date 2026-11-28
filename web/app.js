@@ -183,6 +183,22 @@ function caseOf(patientId) {  // each patient persona belongs to one case (confi
   return state.cfg?.patients?.find((p) => p.id === patientId)?.case || "chest_pain";
 }
 
+// The case as the selected persona lives it (server: config.patient_cases, vip/casting.py).
+function caseView(patientId) {
+  return state.cfg?.patient_cases?.[patientId] || state.cfg?.cases?.[caseOf(patientId)] || state.cfg?.case;
+}
+
+// A new consultation: switching patient (or visit) or starting a call / auto demo must not carry the
+// previous patient's transcript, facts, leaks or engine state over.
+function resetSession() {
+  Object.assign(state, { history: [], latencies: [], leaks: [], plans: [], gateText: undefined,
+                         tok: { in: 0, cached: 0, out: 0 } });
+  state.facts.clear();
+  factNodes.forEach((li) => li.classList.remove("on", "leak"));
+  $("transcript")?.replaceChildren();
+  for (const id of ["lat", "nat", "trust", "tok"]) if ($(id)) $(id).textContent = "–";
+}
+
 async function api(path, body) {
   if (body && body.patient && !body.case) body = { ...body, case: caseOf(body.patient) };
   const r = await fetch((window.VIP_API || "") + path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -301,6 +317,7 @@ async function speak(text, kind, persona) {
 
 // ---------- live voice: browser <-> realtime model over WebRTC ----------
 async function startLive() {
+  resetSession();
   if (!state.cfg.openai_voice) return startBrowserLive();
   busy(true, "live");
   status("Requesting session & mic…");
@@ -572,7 +589,7 @@ async function startLive() {
         currentPatientTranscript = ev.transcript || currentPatientTranscript;
         say("patient", ev.transcript || "…", patient);
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
-          api("/api/tag_facts", { text: ev.transcript || "", question: q }).then((r) => r.json())
+          api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => {
               const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
               markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
@@ -722,6 +739,7 @@ function applyTextAvatarTurn(p) {
 
 // ---------- auto demo: AI doctor <-> AI patient, two voices ----------
 async function runAuto() {
+  resetSession();
   busy(true, "auto");
   state.stop = false;
   const { patient, doctor } = sel();
@@ -745,7 +763,7 @@ async function runAuto() {
     if (/goodbye/i.test(d.speech)) break;
   }
   setAvatarPhase("idle");
-  status("Auto demo finished.");
+  status(state.stop ? "Stopped." : "Auto demo finished.");
   busy(false);
 }
 
@@ -760,6 +778,7 @@ async function patientTurn(body) {
 
 async function sendText(e) {
   e.preventDefault();
+  if (state.mode === "auto") { status("Auto demo is running: stop it before typing."); return; }
   const q = $("textin").value.trim();
   if (!q) return;
   $("textin").value = "";
@@ -812,7 +831,7 @@ function trustMeter() {
 }
 function remember() {
   const t = $("toast");
-  t.textContent = `${(state.cfg.cases?.[caseOf($("patient").value)]?.identity.name.split(" ")[0]) || state.cfg.patient_name || "The patient"} will remember that.`;
+  t.textContent = `${(caseView($("patient").value)?.identity?.name?.split(" ")[0]) || state.cfg.patient_name || "The patient"} will remember that.`;
   t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2200);
 }
 async function saveVisit() {
@@ -869,7 +888,7 @@ async function init() {
   cfg.doctors.forEach((d) => $("doctor").add(new Option(d.label, d.id)));
   const renderFacts = () => {
     factNodes.clear(); $("facts").replaceChildren();
-    (cfg.cases?.[caseOf($("patient").value)] || cfg.case).facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; factNodes.set(f.id, li); $("facts").append(li); });
+    caseView($("patient").value).facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; factNodes.set(f.id, li); $("facts").append(li); });
   };
   renderFacts();
 
@@ -883,11 +902,12 @@ async function init() {
 
   // Live persona & visit-difficulty preview without page reload
   $("patient").onchange = () => {
+    if (state.mode === "idle") resetSession();
     renderFacts();
     syncPersonaAndVisitPreview();
     if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
   };
-  $("visit").onchange = () => { syncPersonaAndVisitPreview(); };
+  $("visit").onchange = () => { if (state.mode === "idle") resetSession(); syncPersonaAndVisitPreview(); };
 
   const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
   $("live").onclick = guard(startLive);

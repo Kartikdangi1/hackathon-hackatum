@@ -33,6 +33,10 @@ _TO_FEMALE = {"he": "she", "him": "her", "his": "her", "himself": "herself", "He
 _TO_MALE = {"she": "he", "her": "his", "hers": "his", "herself": "himself", "She": "He", "Her": "His",
             "Herself": "Himself"}
 _WORD = re.compile(r"\b[A-Za-z]+\b")
+# Object "her" ("talked her into") must become "him", not "his".
+_HER_OBJ = re.compile(r"\b([Hh])er\b(?=\s+(?:into|in|to|out|up|down|on|off|from|for|and|that|feel)\b|\s*[.,;!?]|\s*$)")
+_REL_TO_FEMALE = {"wife": "husband", "Wife": "Husband"}
+_REL_TO_MALE = {"husband": "wife", "Husband": "Wife", "widow": "widower"}
 
 
 @lru_cache(maxsize=1)
@@ -43,8 +47,14 @@ def _overrides() -> dict:
 def swap_pronouns(text: str, to: str) -> str:
     """he/his/him <-> she/her. 'her' as an object becomes 'his' (rare in case text; rewrite it in
     persona_cases.json where it matters)."""
-    table = _TO_FEMALE if to == "female" else _TO_MALE
-    return _WORD.sub(lambda m: table.get(m.group(0), m.group(0)), text or "") if text else text
+    if not text:
+        return text
+    if to == "female":
+        table = {**_TO_FEMALE, **_REL_TO_FEMALE}
+    else:
+        text = _HER_OBJ.sub(lambda m: "him" if m.group(1) == "h" else "Him", text)
+        table = {**_TO_MALE, **_REL_TO_MALE}
+    return _WORD.sub(lambda m: table.get(m.group(0), m.group(0)), text)
 
 
 def _sex(x: str | None) -> str:
@@ -68,7 +78,18 @@ def cast(case: dict, persona: dict) -> dict:
         i["sex"] = persona.get("gender")
     if persona.get("job"):
         i["job"] = persona["job"]
+    other = bool(persona.get("name")) and persona["name"] != case["identity"].get("name")
+    if other and "family" not in over.get("identity", {}):
+        # Not the case's own person and no hand-written life: drop the case owner's named relatives
+        # ("married to Anna", "a daughter in Hamburg") rather than hand them to a stranger.
+        i["family"] = "has family nearby"
+    if other and not over.get("title"):
+        c["title"] = re.split(r"\s+in an?\s+", c.get("title", ""))[0]     # "...in a bus driver"
+    if over.get("title"):
+        c["title"] = over["title"]
     if p_sex and case_sex and p_sex != case_sex:
+        c["opening_line"] = swap_pronouns(c.get("opening_line", ""), p_sex)
+        c["title"] = swap_pronouns(c.get("title", ""), p_sex)
         c["setting"] = swap_pronouns(c.get("setting", ""), p_sex)
         c["true_condition_hidden"] = swap_pronouns(c.get("true_condition_hidden", ""), p_sex)
         for f in c["facts"]:

@@ -80,3 +80,23 @@ def test_fallback_never_repeats_a_said_minimised_line():
     already = {_core("Uh, " + line)}
     out = validate.fallback([{"id": "w", "variant": "minimised", "text": line}], already)
     assert _core(out) not in already
+
+
+def test_custom_female_on_male_case_gets_no_wife_or_relatives():
+    c = casting.cast(prompts.load_case("chest_pain"),
+                     {"id": "custom_x", "name": "Lena Roth", "age": 50, "gender": "female", "job": "nurse"})
+    assert "husband" in c["opening_line"].lower() and "wife" not in c["opening_line"].lower()
+    assert "anna" not in c["identity"]["family"].lower()
+    assert "bus driver" not in c["title"].lower()
+    assert "her wife" not in c["setting"].lower()
+
+
+def test_custom_male_on_female_case_object_pronoun():
+    c = casting.cast(prompts.load_case("heart_failure"),
+                     {"id": "custom_y", "name": "Karl Moser", "age": 70, "gender": "male", "job": "baker"})
+    assert "talked him into" in c["setting"] and "hamburg" not in c["identity"]["family"].lower()
+
+
+def test_spelled_out_age_passes():
+    c = casting.cast(prompts.load_case("heart_failure"), {"id": "z", "name": "Grete H", "age": 76, "gender": "female"})
+    assert validate.validate("I'm seventy-six.", c, [], {}) == []

@@ -123,11 +123,13 @@ def _core(text: str) -> str:
 
 
 def _messages(history: list[dict]) -> list[dict]:
-    return [{"role": "assistant" if h["role"] == "patient" else "user", "content": h["text"]} for h in history]
+    return [{"role": "assistant" if h.get("role") == "patient" else "user", "content": h.get("text") or ""}
+            for h in history]
 
 
 @router.post("/api/engine/patient_turn")
 async def engine_patient_turn(t: TextTurn) -> dict:
+    t.history = [{"role": h.get("role", "doctor"), "text": h.get("text") or ""} for h in t.history]
     """Text-mode turn loop from the engine plan: gate -> one LLM call with ONLY allowed facts ->
     validator -> regenerate once -> fallback phrasing -> said ledger."""
     case = _case(t.case, t.patient)

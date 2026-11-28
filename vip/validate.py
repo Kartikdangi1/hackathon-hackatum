@@ -52,6 +52,11 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
              question: str = "") -> list[str]:
     facts = {f["id"]: f for f in case["facts"]}
     ok_nums = numbers(str(case["identity"].get("age", "")))
+    try:                                             # "seventy-six" parses as "6": allow the age's parts
+        age = int(case["identity"].get("age"))
+        ok_nums |= {str(age % 10), str(age - age % 10)}
+    except (TypeError, ValueError):
+        pass
     for f in case["facts"]:
         if f["tier"] == 1:
             ok_nums |= numbers(f["value"])

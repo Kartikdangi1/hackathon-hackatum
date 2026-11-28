@@ -80,6 +80,7 @@ class Speak(BaseModel):
 
 class Tag(BaseModel):
     case: str = "chest_pain"
+    patient: str = ""       # persona: tag against the case as this persona lives it
     text: str
     question: str = ""  # the doctor's last utterance; lets the tagger spot facts nobody asked for
 
@@ -155,6 +156,27 @@ def avatar_studio() -> FileResponse:
 def _static_config() -> dict:
     p = prompts.personas()
     cases = {}
+
+    def view(c: dict) -> dict:
+        return {
+            "id": c["id"],
+            "title": c["title"],
+            "identity": c["identity"],
+            "setting": c.get("setting", ""),
+            "opening_line": c.get("opening_line", ""),
+            "medical_record": c.get("medical_record", {}),
+            "custom": bool(c.get("custom", False)),
+            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+        }
+
+    # The case each persona actually lives (vip/casting.py): own identity, pronouns, triage note, so the
+    # Chart / Coach / facts panels show Emma's record and not Thomas's.
+    patient_cases = {}
+    for x in p["patients"]:
+        try:
+            patient_cases[x["id"]] = view(casting.case_for(x.get("case", "chest_pain"), x["id"]))
+        except FileNotFoundError:
+            pass
     for x in p["patients"]:
         cid = x.get("case", "chest_pain")
         if cid not in cases:
@@ -166,6 +188,7 @@ def _static_config() -> dict:
         "patient_name": case["identity"]["name"].split()[0],
         "case": case,       # default case; each patient entry names its own in "case"
         "cases": cases,
+        "patient_cases": patient_cases,   # persona id -> case as that persona lives it (preferred by the UI)
         "patients": [{k: x[k] for k in ("id", "label")} | {"case": x.get("case", "chest_pain")}
                      | {"avatar": avatar.build_avatar_spec(x.get("case", "chest_pain"), x["id"])}
                      for x in p["patients"]],
@@ -213,7 +236,7 @@ async def patient_turn(t: Turn) -> dict:
 
 @app.post("/api/doctor_turn")
 async def doctor_turn(t: Turn) -> dict:
-    case, d = prompts.load_case(t.case), _persona("doctors", t.doctor)
+    case, d = casting.case_for(t.case, t.patient), _persona("doctors", t.doctor)
     system = prompts.doctor_instructions(case, d) + '\nReply ONLY with JSON: {"speech": "..."}'
     t0 = time.perf_counter()
     msgs = _messages(t.history, "doctor") or [{"role": "user", "content": "(The patient sits down.)"}]
@@ -231,7 +254,7 @@ async def tts(s: Speak) -> Response:
 @app.post("/api/tag_facts")
 async def tag_facts(t: Tag) -> dict:
     """Which case facts does this patient utterance disclose? Runs after the audio, off the hot path."""
-    case = prompts.load_case(t.case)
+    case = casting.case_for(t.case, t.patient) if t.patient else prompts.load_case(t.case)
     facts = "\n".join(f'[{f["id"]}] ({f["topic"]}) {f["value"]}' for f in case["facts"])
     system = ("You label a simulated patient's utterance. Return the ids of the facts below whose "
               "CONTENT the utterance states or confirms (minimised versions count). Be strict: "

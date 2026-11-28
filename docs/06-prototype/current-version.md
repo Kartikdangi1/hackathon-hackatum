@@ -42,6 +42,19 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 5. Moonshot briefs v1–v9 (fresh agents) + merged grading (B overall); v7–v9 measured the gate in text.
 6. Live tests found: cached app.js (fixed with no-store), repeats, unreachable family history, random facts on non-questions, weak reactions to abuse → fixed; stress harness (7 rounds) found the multi-question cap, text/voice parity, empty replies, validator negatives, backspace-broken regexes → fixed.
 
+## UI ↔ backend wiring check (2026-11-28, ~15:30)
+
+Every section was checked against the backend by a separate verifier agent (backend calls for all 6
+personas plus a browser run of every panel), then fixed:
+- `/api/config` returns `patient_cases` (the case each persona lives, via `vip/casting.py`); the UI's `caseView()` uses it for the facts list, Chart (EHR), Coach and the "will remember" toast.
+- Live voice fact tagging (`/api/tag_facts`) now sends the patient, so Grete and Arthur are tagged against heart failure, not chest pain. `/api/doctor_turn` uses the persona's case too.
+- `resetSession()`: switching patient or visit, or starting a call or auto demo, starts a fresh consultation (transcript, facts, leaks, engine state, metrics).
+- Chart and name card switch immediately instead of waiting 5–8 s for the 3D head to load.
+- Typing is blocked while the auto demo runs; stopping shows "Stopped."
+- Casting for any persona, including custom Teacher Studio ones: no inherited "my wife" or named relatives, "talked him into", the case title loses "in a bus driver".
+- The validator accepts a spelled-out age ("seventy-six"); `null` history text no longer causes a 500.
+- Left as is: leaks KPI moves only in live voice (in text the gate cannot leak by construction); a Teacher template chip in `web/avatar-studio.html` points "Lukas 26M" at the `anxious` persona (Thomas): fix that in the Teacher Studio.
+
 ## Open items (next)
 
 - Live voice retest of the latest fixes (earned-truth "don't deflect", non-question replies, abuse reactions).
