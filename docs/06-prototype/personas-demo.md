@@ -28,3 +28,6 @@ Deviations from the brief, on purpose:
 4. The latency line "to tool result" is speech end to memory answer. Barge-in: talk over the patient, it must stop.
 5. Voices by ear: `python scripts/voice_samples.py` writes `out/voices/<persona>_<voice>_<n>.wav` (all 10 voices).
 6. Side-by-side text: `python scripts/persona_text_eval.py`. Classifier: `python scripts/classifier_eval.py [--llm]`.
+
+## Stress tests
+Never run stress tests during a live demo or recording: the Realtime token limit (200k per minute on this key) is shared, and a stress run makes live replies fail (`rate_limit_exceeded`). Run them only when no one is talking to the patient. `scripts/stress_test.py` throttles itself to 85% of the limit.

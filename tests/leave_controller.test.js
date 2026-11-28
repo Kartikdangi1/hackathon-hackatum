@@ -8,7 +8,7 @@ function rig() {
 // 1) model walked out itself while its exit line is still playing: stop only when the audio ends
 let r = rig(); r.c.audio("output_audio_buffer.started"); r.c.leave(false);
 assert.strictEqual(r.stops(), 0); r.c.audio("output_audio_buffer.stopped"); assert.strictEqual(r.stops(), 1);
-// 2) exit line already finished when end_consultation arrives: stop after a short settle, not before
+// 2) exit line already finished when the exit is requested: stop after a short settle, not before
 r = rig(); r.c.leave(false); assert.strictEqual(r.stops(), 0); r.fire(1200); assert.strictEqual(r.stops(), 1);
 // 3) server-decided walk-out: earlier audio ending must NOT stop; the exit line's audio ending does
 r = rig(); r.c.audio("output_audio_buffer.started"); r.c.leave(true);

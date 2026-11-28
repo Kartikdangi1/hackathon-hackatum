@@ -73,20 +73,21 @@ def test_rushed_doctor_lowers_rapport_and_jargon_gets_no_facts():
 
 def test_a_miss_is_not_ignorance():
     m = mem("anxious")
-    m.ask("What's the issue?")
+    speak(m, m.ask("What's the issue?"))
     r = m.ask("Do you play the piano?")
     g = r["guidance"].lower()
     assert r["unknown"] and "never claim not to know your own symptoms" in g and "already_said" in g
     assert [x["id"] for x in r["already_said"]] if "already_said" in r else True
+    m.mark_spoken("It's this tight feeling in the middle of my chest, like a band squeezing, on the depot stairs. It started last week sometime.")
     out = json.loads(m.tool_output("Do you play the piano?"))
     assert {x["id"] for x in out["already_said"]} == {"cc_tight", "onset"}     # the whole picture rides along
 
 
 def test_follow_ups_about_what_was_said_route_to_it():
     m = mem("downplayer")
-    m.ask("What's the issue?")
+    speak(m, m.ask("What's the issue?"))
     for q in ("Is it the right side or the left side?", "Where exactly do you feel it?", "What does it feel like?"):
-        r = m.ask(q)
+        r = speak(m, m.ask(q))
         assert r["say"][0]["id"] == "cc_tight" and r["say"][0]["repeat"]      # same fact, consistent with before
     assert m.ask("What symptoms do you have? Any other issues?")["say"][0]["id"] == "breathless"
     assert m.ask("Anything else going on?")["say"][0]["id"] == "radiation"
@@ -286,16 +287,19 @@ def test_hard_stop_controller_runs_in_node():
     assert r.returncode == 0, r.stderr
 
 
-def test_patient_can_leave_on_his_own_and_the_session_stays_ended():
+def test_the_model_cannot_end_the_consultation_only_the_server_can():
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-    from vip.server import MEMORY, app, LEAVE_TOOL, MEMORY_TOOL
-    c = TestClient(app)
+    import vip.server as server
+    c = TestClient(server.app)
+    assert not hasattr(server, "LEAVE_TOOL") and server.MEMORY_TOOL["name"] == "ask_patient_memory"
     sid = c.post("/api/realtime/session", json={"patient": "anxious"}).json()["session_id"]
-    assert c.post("/api/patient/left", json={"session_id": sid, "text": "fed up"}).json()["left"]
-    out = c.post("/api/patient/memory", json={"session_id": sid, "question": "Do you smoke?"}).json()
-    assert out["left"] and json.loads(out["output"])["left"]
-    assert LEAVE_TOOL["name"] == "end_consultation" and MEMORY_TOOL["name"] == "ask_patient_memory"
+    assert c.post("/api/patient/left", json={"session_id": sid, "text": "fed up"}).status_code in (404, 405)   # no way to leave by request
+    ask = lambda q: c.post("/api/patient/memory", json={"session_id": sid, "question": q}).json()
+    first = ask("You pathetic idiot.")
+    assert first["mood"] == "angry" and not first["left"] and "warn him once" in json.loads(first["output"])["guidance"]   # warning, no exit
+    second = ask("You useless idiot.")
+    assert second["left"] and json.loads(second["output"])["exit_line"]                                      # the machine ends it
 
 
 REPEATS = ["I didn't hear you, can you repeat it?", "Sorry, could you say that again?",
@@ -329,7 +333,8 @@ def test_instructions_ban_meta_words_and_overused_sorry_what():
     for pid in PERSONAS:
         _, spec, init = memory.load("chest_pain", pid)
         t = prompts.persona_realtime_instructions(spec, init)
-        assert '"session"' in t and "end_consultation" in t and "only for speech in another language" in t
+        assert '"session"' in t and "end_consultation" not in t and "only for speech in another language" in t
+        assert "never end the consultation yourself" in t
         assert "What did you just call me" not in t
 
 
@@ -368,6 +373,90 @@ def test_questions_still_reach_the_fact_tool_and_personas_react_differently():
 
 def test_like_i_said_is_allowed_once_per_session():
     m = mem("downplayer")
-    m.ask("What's the issue?")
-    outs = [json.loads(m.tool_output("Where exactly do you feel it?")) for _ in range(3)]
+    speak(m, m.ask("What's the issue?"))
+    outs = []
+    for _ in range(3):
+        o = json.loads(m.tool_output("Where exactly do you feel it?")); outs.append(o)
+        m.mark_spoken(" ".join(x["text"] for x in o["say"]))
     assert [o["like_i_said_allowed"] for o in outs] == [True, False, False]
+
+
+def test_like_i_said_only_for_content_the_patient_actually_spoke():
+    m = mem("downplayer")
+    m.ask("What's the issue?")                                   # released to the model, but the patient never said it (interrupted)
+    r = m.ask("Where exactly do you feel it?")
+    assert r["say"][0]["repeat"] is False
+    assert json.loads(m.tool_output("Where exactly do you feel it?"))["like_i_said_allowed"] is False
+    m.mark_spoken("A bit of tightness in the chest. Nothing much.")   # now it has been spoken
+    assert m.ask("Where exactly do you feel it?")["say"][0]["repeat"] is True
+    assert "cc_tight" in {x["id"] for x in json.loads(m.tool_output("Do you smoke?"))["already_said"]}
+
+
+def test_direct_empathetic_ice_question_is_legitimate_elicitation():
+    q = "You're worried it's your heart, aren't you?"
+    b = mem("anxious"); b.ask("What's the issue?")
+    r = b.ask(q)
+    text = r["say"][0]["text"].lower()
+    assert r["say"][0]["id"] == "ice" and "afraid" in text and "father" not in text and "dad" not in text   # confirms, no family history
+    assert b.ask("Any family history of heart problems?")["withheld"] == ["family_hx"]                      # the medical content stays gated
+    a = mem("downplayer"); a.ask("What's the issue?")
+    r = a.ask(q)
+    assert r.get("ice_denied") and "worried" not in r["say"][0]["text"].lower() and "Do not confirm" in r["guidance"]
+    a.ask("Take your time, that sounds difficult.")                                                          # rapport 1
+    r = a.ask(q)
+    assert not r.get("ice_denied") and "worried" in r["say"][0]["text"].lower()
+    assert "father" not in r["say"][0]["text"].lower()
+
+
+def speak(m, r):
+    """What the browser does: report the patient's finished utterance. Here: he says exactly what was released."""
+    for x in r.get("say", []): m.mark_spoken(x["text"])
+    return r
+
+
+def test_server_hook_decides_the_walk_out_without_any_tool_call():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    import vip.server as server
+    c = TestClient(server.app)
+    for pid in PERSONAS:
+        sid = c.post("/api/realtime/session", json={"patient": pid}).json()["session_id"]
+        heard = lambda txt: c.post("/api/patient/heard", json={"session_id": sid, "text": txt}).json()
+        a = heard("You pathetic idiot.")                                  # no memory-tool call at all
+        assert a["mood"] == "angry" and not a["left"] and "instructions" in a          # mood pushed to the session at once
+        assert heard("Sorry, that was out of line.")["mood"] == "irritated"
+        b = heard("You useless idiot.")
+        assert b["left"] and b["mood"] == "left" and b["exit_line"] == server.MEMORY[sid].spec["exit_line"]
+
+
+def test_the_tool_no_longer_reapplies_mood_when_the_hook_is_active():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    import vip.server as server
+    c = TestClient(server.app)
+    sid = c.post("/api/realtime/session", json={"patient": "downplayer"}).json()["session_id"]
+    c.post("/api/patient/heard", json={"session_id": sid, "text": "You pathetic idiot."})
+    out = c.post("/api/patient/memory", json={"session_id": sid, "question": "You pathetic idiot."}).json()   # the model also calls the tool
+    assert out["mood"] == "angry" and not out["left"]                      # still one insult, not two
+
+
+def test_untooled_medical_answers_are_logged():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    import vip.server as server
+    c = TestClient(server.app)
+    sid = c.post("/api/realtime/session", json={"patient": "downplayer"}).json()["session_id"]
+    c.post("/api/patient/heard", json={"session_id": sid, "text": "Do you smoke?"})
+    c.post("/api/patient/said", json={"session_id": sid, "text": "Now and then."})      # answered with no tool call
+    assert server.MEMORY[sid].untooled and server.MEMORY[sid].untooled[0]["question"] == "Do you smoke?"
+    c.post("/api/patient/heard", json={"session_id": sid, "text": "Do you drink alcohol?"})
+    c.post("/api/patient/memory", json={"session_id": sid, "question": "Do you drink alcohol?"})   # tooled
+    c.post("/api/patient/said", json={"session_id": sid, "text": "Two or three beers."})
+    assert len(server.MEMORY[sid].untooled) == 1
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+@pytest.mark.parametrize("q", ["Is it the right side or the left side?", "Where exactly do you feel it?", "What's the issue?"])
+def test_every_complaint_variant_states_the_location(pid, q):
+    r = mem(pid).ask(q)
+    assert r["say"][0]["id"] == "cc_tight" and "middle" in r["say"][0]["text"].lower()

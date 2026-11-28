@@ -108,6 +108,8 @@ async function startLive() {
   const dc = pc.createDataChannel("oai-events");
   let speechStopped = 0, waiting = false;
   const handled = new Set();
+  let exitPending = false, exitFallbackSent = false;
+  let retriesThisTurn = 0;
   let leaveReason = "";
   // Hard stop: close the peer connection and mic for good; nothing else the model says is heard.
   const leave = makeLeaveController({ hardStop: () => {
@@ -119,14 +121,22 @@ async function startLive() {
     $("restart").focus();
   } });
   // Realtime function call -> our memory endpoint -> function_call_output + response.create (OpenAI Realtime docs: function calling).
-  async function walkOut(item) {
-    let why = "";
-    try { why = JSON.parse(item.arguments || "{}").reason || ""; } catch (_) {}
-    leaveReason = why || "The patient chose to leave.";
-    pc.getSenders().forEach((snd) => snd.track && snd.track.stop());      // mic off: nothing more can trigger him
-    dc.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: item.call_id, output: "ok" } }));
-    api("/api/patient/left", { session_id: sess.session_id, text: leaveReason }).catch(() => {});
-    leave.leave(false);                                                    // the exit line was already spoken
+  // Every final doctor transcript goes to the server. It alone decides mood and the walk-out; mood changes reach the
+  // live session at once. On a walk-out: cancel the model's reply, speak the scripted exit line once, then hard stop.
+  function heardByServer(text) {
+    if (!text.trim() || leave.leaving) return;
+    api("/api/patient/heard", { session_id: sess.session_id, text }).then((r) => r.json()).then((r) => {
+      if (r.mood) { $("mood").textContent = r.mood; $("rapport").textContent = r.rapport; }
+      if (r.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: r.instructions, audio: { output: { speed: r.speed } } } }));
+      if (r.left && !leave.leaving) {
+        leaveReason = r.reason; exitPending = true; exitFallbackSent = true;
+        pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
+        dc.send(JSON.stringify({ type: "response.cancel" }));
+        dc.send(JSON.stringify({ type: "output_audio_buffer.clear" }));
+        dc.send(JSON.stringify({ type: "response.create", response: { instructions: "Say exactly this and nothing else: " + r.exit_line } }));
+        leave.leave(true);
+      }
+    }).catch(() => {});
   }
   async function askMemory(item) {
     let question = "";
@@ -140,6 +150,7 @@ async function startLive() {
     if (out.mood) { $("mood").textContent = out.mood; $("rapport").textContent = out.rapport; }
     if (out.left) {  // server-decided walk-out: he speaks the exit line once, then the connection closes for good
       leaveReason = out.reason;
+      exitPending = true;                                              // the server mood machine decided; the model only speaks the exit line
       pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
       leave.leave(true);
     }
@@ -157,7 +168,10 @@ async function startLive() {
       case "response.audio.delta":
         if (waiting) { waiting = false; latency(Math.round(performance.now() - speechStopped), "voice→voice"); status("Patient speaking…"); }
         break;
-      case "conversation.item.input_audio_transcription.completed": say("doctor", ev.transcript || "…", "you"); break;
+      case "conversation.item.input_audio_transcription.completed":
+        say("doctor", ev.transcript || "…", "you");
+        heardByServer(ev.transcript || "");     // the server mood machine sees every doctor line, tool call or not
+        break;
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         say("patient", ev.transcript || "…", patient);
@@ -167,7 +181,25 @@ async function startLive() {
           if (r.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: r.instructions } }));
         }).catch(() => {});
         break;
-      case "response.done":
+      case "response.done": {
+        // dead-air guard: a failed (e.g. rate-limited) or empty response is asked for again, at most twice per turn
+        const r = ev.response || {};
+        // a silent exit is impossible: if the exit-line response came back empty, speak the scripted exit line
+        const hasWords = (r.output || []).some((o) => (o.content || []).some((c) => c.transcript || c.text));
+        const hasCall = (r.output || []).some((o) => o.type === "function_call");
+        if (exitPending && r.status === "completed" && !hasWords && !hasCall && !exitFallbackSent) {
+          exitFallbackSent = true;
+          dc.send(JSON.stringify({ type: "response.create", response: { instructions: "Say exactly this and nothing else: " + sess.exit_line } }));
+          break;
+        }
+        const empty = r.status === "completed" && !(r.output || []).some((o) => o.type === "function_call" || (o.content || []).some((c) => c.transcript || c.text));
+        if ((r.status === "failed" || empty) && retriesThisTurn < 2 && !leave.leaving) {
+          retriesThisTurn++;
+          status(r.status === "failed" ? "Rate limited, asking again…" : "No reply, asking again…");
+          setTimeout(() => dc.send(JSON.stringify({ type: "response.create" })), 1500 * retriesThisTurn);
+          break;
+        }
+        if (r.status === "completed") retriesThisTurn = 0;
         if (ev.response?.usage) tokens(ev.response.usage);
         // a cancelled response (barge-in) must not run its tool call again; each call_id runs once
         if (ev.response?.status === "completed")
@@ -175,10 +207,10 @@ async function startLive() {
             if (item.type === "function_call" && !handled.has(item.call_id)) {
               handled.add(item.call_id);
               if (item.name === "ask_patient_memory" && !leave.leaving) askMemory(item);
-              if (item.name === "end_consultation") walkOut(item);   // the patient decided to leave himself
             }
         break;
-      case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
+      }
+      case "error": if (!/cancel/i.test(ev.error?.message || "")) status(`Error: ${ev.error?.message || "unknown"}`); break;
     }
   };
   const offer = await pc.createOffer();

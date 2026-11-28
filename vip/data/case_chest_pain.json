@@ -77,7 +77,7 @@
     "where does it hurt",
     "does it hurt"
    ],
-   "minimised": "A bit of tightness in the chest. Nothing much."
+   "minimised": "A bit of tightness in the middle of the chest. Nothing much."
   },
   {
    "id": "onset",
@@ -408,7 +408,19 @@
     "your thoughts",
     "your ideas",
     "hoping",
-    "hope"
+    "hope",
+    "worried it",
+    "afraid it",
+    "scared it",
+    "is it your heart",
+    "think it s your heart",
+    "you re worried",
+    "you re afraid",
+    "you re scared",
+    "are you worried",
+    "are you scared",
+    "are you afraid",
+    "fear"
    ]
   },
   {

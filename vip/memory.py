@@ -58,6 +58,8 @@ REASSURE = re.compile(r"\b(don t worry|nothing to worry|not serious|nothing seri
 EXPLAIN = re.compile(r"\b(maybe|perhaps|could be|might be|may be|(could|might|may) (\w+ )?be|it s your|it is your|this is your|that would be|probably because|because|that s why|the reason|"
                      r"sounds like|looks like|i think it s|i suspect|it s likely|that explains|due to)\b", re.I)
 CONCERNING = re.compile(r"\b(heart|angina|cardiac|coronary|arter\w+|blocked|blockage|serious|attack)\b", re.I)
+STOP = {"the", "and", "that", "this", "with", "for", "was", "has", "have", "had", "his", "her", "are", "not", "but", "you", "your", "from", "when", "what"}
+DIRECT_CONCERN = re.compile(r"\b(worried|worry|afraid|scared|frightened|fear|concerned|nervous)\b|\byour heart\b", re.I)
 SYMPTOMS = ("breathless", "radiation", "onset", "duration", "rest_pain")   # next associated symptom for a broad question
 SMALLTALK = re.compile(r"\b(married|your husband|your kids|children|grandchildren|your job|for a living|hobbies|"
                        r"for fun|weather|busy day|how are you|nice day|waiting room|football|holiday|weekend)\b", re.I)
@@ -140,6 +142,12 @@ class PatientMemory:
     last_unknown: str = ""
     opened: bool = False          # the patient has spoken at least once: the opening line is spent
     utterances: list = field(default_factory=list)   # what the patient actually said (client transcripts)
+    released: dict = field(default_factory=dict)  # fact id -> every text released for it (to match what he actually said)
+    spoken: set = field(default_factory=set)     # facts the patient has actually SPOKEN (from client transcripts)
+    hook_active: bool = False      # the browser reports every doctor transcript (hear): the mood machine runs there, not in the tool
+    last_manner: str = "neutral"
+    pending_medical: str = ""      # a medical question was heard and no tool call has happened yet
+    untooled: list = field(default_factory=list)   # medical questions the model answered without calling the memory tool
     like_said_used: bool = False   # "like I said" is allowed once per session
     order: list = field(default_factory=list)                # fact ids in the order they were said
     said: dict[str, str] = field(default_factory=dict)       # fact id -> the text the patient was last given
@@ -166,10 +174,10 @@ class PatientMemory:
     def _level(self) -> int:
         return max(self.mood, 2 if self.cold > 0 else 0)
 
-    def _text(self, fid: str) -> tuple[str, str]:
+    def _text(self, fid: str, direct: bool = False) -> tuple[str, str]:
         fact, variants = self._facts[fid], self.init.get("variants", {}).get(fid, {})
         if fid == "ice":
-            return self._ice(), "ice"
+            return self._ice(direct), "ice"
         count, calm = self.asked.get(fid, 0), self.rapport >= 1
         # PWP level semantics: for H and C a HIGHER level means a LOWER trait (1 = honest / exact recall).
         h_level, c_level = self.init["hexaco"]["H"], self.init["hexaco"]["C"]
@@ -179,10 +187,12 @@ class PatientMemory:
             return variants["fuzzy"], "fuzzy"
         return fact["value"], "truthful"
 
-    def _ice(self) -> str:
+    def _ice(self, direct: bool = False) -> str:
         ice = self.spec["ice"]
         parts = [ice["idea"], ice["expectation"]]
-        deep = (self.rapport >= self.spec["gating"]["concern_rapport"] and self.touched.get("ice", 0) >= 1
+        # a direct question about the worry ("you're worried it's your heart?") is real elicitation: no second touch needed,
+        # but the persona's rapport threshold still applies (the downplayer denies until rapport is high)
+        deep = (self.rapport >= self.spec["gating"]["concern_rapport"] and (self.touched.get("ice", 0) >= 1 or direct)
                 and self._level() < 2)
         if deep:   # the hidden worry: needs rapport AND the doctor coming back to it
             parts.insert(1, ice["concern_short"])
@@ -229,6 +239,44 @@ class PatientMemory:
             self.mood, self.cool = self.mood - 1, 0
         return None
 
+    def advance(self, question: str, tone: str) -> str:
+        """Run the mood machine and rapport on one doctor utterance. Returns the manner label."""
+        self.grudge, self.cold = max(0, self.grudge - 1), max(0, self.cold - 1)
+        manner = self._apply_tone(tone) or "neutral"
+        if self.left:
+            return manner
+        q = normalized(question)
+        if tone not in ("insult", "absurd", "apology", "unclear"):
+            if any(contains(q, p) for p in WARM) and self.mood < 2:
+                self.rapport, manner = min(2, self.rapport + 1), "warm"
+            if any(contains(q, p) for p in RUSHED):
+                self.rapport, manner = max(-2, self.rapport - 1), "rushed"
+        return manner
+
+    def hear(self, text: str) -> dict:
+        """Every final doctor transcript lands here, whether or not the model calls the memory tool."""
+        self.hook_active = True
+        tone = heuristic_tone(text)
+        if self.left or tone == "backchannel":
+            return {"mood": "left" if self.left else self.mood_name, "left": self.left, "rapport": self.rapport, "tone": tone}
+        self.turn += 1
+        self.last_manner = self.advance(text, tone)
+        kind = utterance_kind(text)
+        if kind == "question" and tone in ("neutral", "warm", "blunt") and (self.match(text) or any(contains(normalized(text), p) for p in BROAD)):
+            self.pending_medical = text         # if the patient answers without calling the tool, note_patient_utterance logs it
+        return {"mood": "left" if self.left else self.mood_name, "left": self.left, "reason": self.leave_reason,
+                "rapport": self.rapport, "band": band(self.rapport), "tone": tone, "exit_line": self.spec["exit_line"]}
+
+    def note_patient_utterance(self, text: str) -> None:
+        opening = normalized(self.spec["opening_line"])[:25]
+        if opening and normalized(text).startswith(opening):    # the scripted opening line is allowed without the tool
+            self.pending_medical = ""
+            return
+        if self.pending_medical and text.strip():
+            self.untooled.append({"question": self.pending_medical, "answer": text[:160]})
+            print(f"[untooled medical answer] {self.pending_medical!r} -> {text[:80]!r}", flush=True)
+        self.pending_medical = ""
+
     def ask(self, question: str, matched: list[str] | None = None, tone: str | None = None) -> dict:
         self.turn += 1
         if self.left:
@@ -240,16 +288,14 @@ class PatientMemory:
                     "guidance": ("They only said a word or two (an acknowledgement or an interruption). Do not restart or "
                                  "repeat your answer or your opening line. React in a few words ('Hm?') or pick up where you "
                                  "stopped ('...as I was saying'). No new facts.")}
-        self.grudge, self.cold = max(0, self.grudge - 1), max(0, self.cold - 1)
-        manner = self._apply_tone(tone) or "neutral"
+        if self.hook_active:        # the mood machine already ran on the transcript (hear); the tool only reads it
+            manner = self.last_manner
+        else:
+            manner = self.advance(question, tone)
         if self.left:
             return self._left_out()
+        self.pending_medical = ""   # the model did call the tool for this turn
         q = normalized(question)
-        if tone not in ("insult", "absurd", "apology", "unclear"):
-            if any(contains(q, p) for p in WARM) and self.mood < 2:
-                self.rapport, manner = min(2, self.rapport + 1), "warm"
-            if any(contains(q, p) for p in RUSHED):
-                self.rapport, manner = max(-2, self.rapport - 1), "rushed"
         out: dict = {"manner": manner, "rapport_band": band(self.rapport), "mood": self.mood_name,
                      "say": [], "withheld": []}
         if tone == "unclear":
@@ -260,6 +306,9 @@ class PatientMemory:
         if tone in ("insult", "absurd"):
             out["guidance"] = ("The doctor was out of order or made no sense. React as your persona does, in your "
                                "current mood. Do not answer a health question and do not steer back to the consultation.")
+            if tone == "insult":
+                out["guidance"] += (" You are angry now but you do NOT leave: you may say you are fed up and warn him once, in your "
+                                    f"own words, e.g. '{self.spec['warning_line']}'. Leaving is not up to you; the system tells you when.")
             return out
         kind = utterance_kind(question) if tone in ("neutral", "warm", "blunt", "smalltalk") else "question"
         if kind in ("summary", "explanation", "reassurance", "instruction") or (kind == "statement" and not self.match(question)
@@ -272,12 +321,13 @@ class PatientMemory:
                 out["rapport_band"] = band(self.rapport)
             out["statement"], out["reaction"] = kind, rx.get(key, rx["statement"])
             if kind == "summary":
-                out["check_against"] = [{"id": i, "text": t} for i, t in self.said.items()]
+                out["check_against"] = [{"id": i, "text": t} for i, t in self.said.items() if i in self.spoken or not self.spoken]
             out["guidance"] = ("The doctor made a STATEMENT (" + kind + "), not a question. React in character as 'reaction' says. "
                                "Do NOT restate your complaint or symptoms and do not say 'like I said'. Add no new facts.")
             return out
         if tone == "repeat":
-            pool = self.order[:3] if FROM_START.search(question) else self.order[-2:]
+            heard = [i for i in self.order if i in self.spoken] or self.order
+            pool = heard[:3] if FROM_START.search(question) else heard[-2:]
             out["repeat_request"] = True
             out["restate"] = [{"id": i, "text": self.said[i]} for i in pool if i in self.said]
             out["guidance"] = ("They did not catch it or asked to hear it again. Restate the content of 'restate' in DIFFERENT "
@@ -368,14 +418,20 @@ class PatientMemory:
             return out
         for fid in ids[:MAX_FACTS]:
             gate = self._gate(fid)
-            text, variant = self._text(fid) if gate == "say" else ("", "")   # before touched: "second touch" is relative
+            direct = fid == "ice" and bool(DIRECT_CONCERN.search(question))
+            text, variant = self._text(fid, direct) if gate == "say" else ("", "")
+            if fid == "ice" and gate == "say" and direct and self.rapport < self.spec["gating"]["concern_rapport"]:
+                out["ice_denied"] = True
+                out["guidance"] = ("They asked directly whether you are worried. You are not ready to admit it: dismiss it in "
+                                   "character ('Heart? No. It's nothing.'). Do not confirm any worry.")   # before touched: "second touch" is relative
             self.touched[fid] = self.touched.get(fid, 0) + 1
             if gate != "say":
                 out["withheld"].append(fid)
                 continue
-            out["say"].append({"id": fid, "text": text, "variant": variant, "repeat": fid in self.disclosed})
+            out["say"].append({"id": fid, "text": text, "variant": variant, "repeat": fid in self.spoken})
             self.disclosed.add(fid)
             self.said[fid] = text
+            self.released.setdefault(fid, []).append(text)
             if fid not in self.order:
                 self.order.append(fid)
             self.asked[fid] = self.asked.get(fid, 0) + 1
@@ -390,6 +446,16 @@ class PatientMemory:
                 "say": [], "withheld": [], "exit_line": self.spec["exit_line"],
                 "guidance": "You are leaving. Say your exit line in character, once, and nothing else."}
 
+    def mark_spoken(self, text: str) -> None:
+        """Which released facts did the patient actually say? ('like I said' is only for spoken content.)"""
+        toks = lambda t: {w for w in re.findall(r"[a-z]{3,}", (t or "").lower()) if w not in STOP}
+        said = toks(text)
+        for fid, texts in self.released.items():
+            for t in texts:
+                want = toks(t)
+                if fid not in self.spoken and want and len(want & said) >= min(2, len(want)) and len(want & said) / len(want) >= 0.3:
+                    self.spoken.add(fid)
+
     def opening(self) -> str:
         return self.spec["opening_line"]
 
@@ -401,7 +467,8 @@ class PatientMemory:
             self.like_said_used = True
         res["like_i_said_allowed"] = allowed
         res["your_last_lines"] = self.utterances[-3:]
-        res["already_said"] = [{"id": i, "text": t} for i, t in self.said.items() if i not in now]
+        res["already_said"] = [{"id": i, "text": t} for i, t in self.said.items() if i not in now and i in self.spoken]
+        res["released_not_yet_spoken"] = [i for i in self.said if i not in now and i not in self.spoken]
         res["rule"] = ("Say only what is in 'say', in your own words and persona voice; do not read it out. Add no "
                        "medical fact. Items marked repeat: refer back in a few words, never say them in full again. Never repeat any of "
                        "your_last_lines word for word. Everything in already_said is true and settled: never contradict it, answer follow-ups about it naturally.")

@@ -5,7 +5,7 @@ function makeLeaveController({ hardStop, timer = setTimeout, capMs = 10000, sett
   const finish = () => { if (!done) { done = true; hardStop(); } };
   return {
     // expectExitLine: true when we are about to ask the model to speak the exit line (server-decided walk-out);
-    // false when the model already spoke it and called end_consultation itself.
+    // false when the exit line has already been spoken (not used now: only the server ends a consultation).
     leave(expectExitLine) {
       if (leaving) return;
       leaving = true; expectExit = !!expectExitLine;
