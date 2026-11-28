@@ -17,6 +17,9 @@
 
 const DEFAULT_MANIFEST_URL = "/static/avatars/manifest.json";
 
+import { Real3DAvatarRenderer, AVATAR_3D_MODELS, pickModel3D, buildVisemeTimeline, OCULUS_VISEMES } from "/static/avatar-3d.js";
+export { AVATAR_3D_MODELS, OCULUS_VISEMES, buildVisemeTimeline };
+
 export const PERSONA_PRESETS = {
   downplayer: {
     id: "downplayer",
@@ -185,6 +188,49 @@ export const EXPRESSION_PROTOTYPES = {
 
 const MALE_ANCHORS = [[26, "male_26"], [58, "male_58"], [76, "male_76"]];
 const FEMALE_ANCHORS = [[26, "female_26"], [45, "female_45"], [76, "female_76"]];
+
+/** Build 9-band 2nd-order Spherical Harmonics RGB coefficients from directional key light (azimuthDeg, elevDeg) + ambient. */
+export function buildDirectionalSH(azimuthDeg = -38, elevDeg = 22, keyRGB = [1.12, 1.06, 0.98], ambRGB = [0.64, 0.66, 0.70]) {
+  const az = (azimuthDeg * Math.PI) / 180;
+  const el = (elevDeg * Math.PI) / 180;
+  const lx = Math.sin(az) * Math.cos(el);
+  const ly = -Math.sin(el);
+  const lz = Math.cos(az) * Math.cos(el);
+  // Clamped-cosine Lambertian zonal harmonics: A0=pi, A1=2*pi/3, A2=pi/4 (normalized to unit peak)
+  const c0 = 0.282095;
+  const c1 = 0.488603 * 0.6667;
+  const c2 = 0.25;
+  const b = [
+    c0,
+    c1 * ly,
+    c1 * lz,
+    c1 * lx,
+    1.092548 * c2 * lx * ly,
+    1.092548 * c2 * ly * lz,
+    0.315392 * c2 * (3 * lz * lz - 1),
+    1.092548 * c2 * lx * lz,
+    0.546274 * c2 * (lx * lx - ly * ly),
+  ];
+  const out = [];
+  for (let i = 0; i < 9; i++) {
+    const amb = i === 0 ? 1.0 / 0.282095 : 0.0;
+    out.push([
+      +(amb * ambRGB[0] + b[i] * keyRGB[0] * 3.1).toFixed(4),
+      +(amb * ambRGB[1] + b[i] * keyRGB[1] * 3.1).toFixed(4),
+      +(amb * ambRGB[2] + b[i] * keyRGB[2] * 3.1).toFixed(4),
+    ]);
+  }
+  return out;
+}
+
+export const SH_LIGHT_PRESETS = {
+  fitted: null, // Uses exact Analysis-by-Synthesis fitted GP office SH from manifest.json!
+  left_window: buildDirectionalSH(-58, 18, [1.28, 1.22, 1.12], [0.42, 0.45, 0.50]),
+  right_rim: buildDirectionalSH(62, 16, [1.18, 1.14, 1.20], [0.38, 0.40, 0.46]),
+  warm_lamp: buildDirectionalSH(-34, 28, [1.32, 1.04, 0.78], [0.48, 0.44, 0.40]),
+  cool_clinic: buildDirectionalSH(10, 38, [0.96, 1.08, 1.24], [0.56, 0.60, 0.66]),
+  overhead: buildDirectionalSH(0, 68, [1.26, 1.22, 1.16], [0.36, 0.38, 0.42]),
+};
 
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, Number.isFinite(+v) ? +v : lo));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -592,7 +638,7 @@ function blendLandmarks(lmA, lmB, t) {
   };
 }
 
-// ---------------- WebGL2 Shaders (100% NaN-Free on D3D11/ANGLE, Metal, Vulkan & OpenGL) ----------------
+// ---------------- WebGL2 3D Parametric Face Shaders: P = (alpha, beta, delta, gamma, R, t) ----------------
 const VERT_SRC = `#version 300 es
 precision highp float;
 
@@ -600,11 +646,20 @@ in vec2 aGrid;
 
 uniform vec2 uLeftEye;
 uniform vec2 uRightEye;
+uniform vec2 uBrowArchL;
+uniform vec2 uBrowArchR;
 uniform vec2 uNoseTip;
+uniform float uNoseBaseY;
+uniform float uNoseHalfW;
 uniform vec2 uMouthCenter;
+uniform float uMouthHalfW;
+uniform float uUpperLipH;
+uniform float uLowerLipH;
+uniform float uCrownY;
 uniform float uChinY;
 uniform float uNeckY;
 uniform float uHeadHalfW;
+uniform float uJawHalfW;
 
 uniform vec2 uMouthDeltaA;
 uniform vec2 uMouthDeltaB;
@@ -617,7 +672,9 @@ uniform vec2 uEyeLDeltaB;
 uniform vec2 uEyeRDeltaA;
 uniform vec2 uEyeRDeltaB;
 
-uniform vec4 uHeadPose;   // yaw(deg), pitch(deg), roll(deg), lean
+// 3DMM Parametric Controls: alpha (identity shape), delta (3D expression), R,t (3D pose)
+uniform vec4 uAlpha;       // (faceWidth, jawStrength, noseProminence, cheekFullness)
+uniform vec4 uHeadPose;    // yaw(deg), pitch(deg), roll(deg), lean(Z)
 uniform vec2 uChairShift;
 uniform float uBreath;
 uniform float uShoulderTension;
@@ -625,11 +682,24 @@ uniform vec2 uShrugLR;
 uniform float uChestGuard;
 uniform vec2 uCamDrift;
 
+uniform float uAu1;
+uniform float uAu2;
+uniform float uAu4;
+uniform float uAu6;
+uniform float uAu9;
+uniform float uAu12;
+uniform float uAu18;
+uniform float uBrowAsym;
+uniform float uMouthOpen;
+
 out vec2 vCanon;
 out vec2 vUvA;
 out vec2 vUvB;
 out float vHeadMask;
+out float vFaceMask;
 out float vTorsoMask;
+out vec3 vNormal0;
+out vec3 vNormal;
 
 float sq(float x) { return x * x; }
 
@@ -648,6 +718,77 @@ vec2 corrOffset(vec2 p, vec2 dEyeL, vec2 dEyeR, vec2 dNose, vec2 dMouth, float d
   return off;
 }
 
+// Parametric 3D craniofacial surface Z(u, v; alpha, delta) — matches scripts/fit_3dmm.py!
+vec2 evalFaceDepth(vec2 p, vec4 alpha, float applyDelta) {
+  float cx = 0.5 * (uLeftEye.x + uRightEye.x);
+  float ey = 0.5 * (uLeftEye.y + uRightEye.y);
+  float hw = max(0.12, uHeadHalfW) * (1.0 + 0.10 * alpha.x);
+  float jhw = max(0.095, uJawHalfW) * (1.0 + 0.12 * alpha.y);
+
+  float faceCy = 0.5 * (uCrownY + uChinY);
+  float faceHy = max(0.18, 0.5 * (uChinY - uCrownY));
+  float jawT = clamp((p.y - ey) / max(0.05, uChinY - ey), 0.0, 1.0);
+  float localHw = hw * (1.0 - 0.30 * jawT * sqrt(jawT)) + (jhw - hw * 0.78) * jawT;
+
+  float rxN = (p.x - cx) / max(0.08, localHw);
+  float ryN = (p.y - faceCy) / faceHy;
+  float r2 = rxN * rxN + ryN * ryN;
+  float headDome = sqrt(max(0.0, 1.0 - min(1.0, r2))) * 0.145;
+  float faceMask = clamp(1.0 - clamp((r2 - 0.72) / 0.30, 0.0, 1.0), 0.0, 1.0);
+
+  float browY = 0.5 * (uBrowArchL.y + uBrowArchR.y);
+  float browRidge = 0.018 * (gauss(p, vec2(uLeftEye.x, browY), vec2(0.048, 0.018))
+                           + gauss(p, vec2(uRightEye.x, browY), vec2(0.048, 0.018)));
+  float eyeSocket = -0.020 * (gauss(p, uLeftEye, vec2(0.032, 0.020)) + gauss(p, uRightEye, vec2(0.032, 0.020)));
+  float eyeball = 0.015 * (gauss(p, uLeftEye, vec2(0.016, 0.014)) + gauss(p, uRightEye, vec2(0.016, 0.014)));
+
+  float noseScale = 1.0 + 0.18 * alpha.z;
+  float noseBridge = 0.034 * noseScale * gauss(p, vec2(uNoseTip.x, 0.5 * (ey + uNoseTip.y)), vec2(uNoseHalfW * 0.62, max(0.03, (uNoseTip.y - ey) * 0.65)));
+  float noseTip = 0.052 * noseScale * gauss(p, uNoseTip, vec2(uNoseHalfW * 0.72, 0.024));
+  float alar = 0.018 * noseScale * (gauss(p, vec2(uNoseTip.x - uNoseHalfW * 0.85, uNoseBaseY - 0.006), vec2(0.016, 0.014))
+                                  + gauss(p, vec2(uNoseTip.x + uNoseHalfW * 0.85, uNoseBaseY - 0.006), vec2(0.016, 0.014)));
+
+  float cheekScale = 1.0 + 0.22 * alpha.w;
+  float cheeks = 0.022 * cheekScale * (gauss(p, uLeftEye + vec2(-0.025, 0.075), vec2(0.055, 0.048))
+                                     + gauss(p, uRightEye + vec2(0.025, 0.075), vec2(0.055, 0.048)));
+
+  float upperLip = 0.016 * gauss(p, uMouthCenter + vec2(0.0, -uUpperLipH * 0.6), vec2(uMouthHalfW * 0.78, 0.012));
+  float lowerLip = 0.018 * gauss(p, uMouthCenter + vec2(0.0, uLowerLipH * 0.65), vec2(uMouthHalfW * 0.72, 0.014));
+  float lipGroove = -0.009 * gauss(p, uMouthCenter, vec2(uMouthHalfW * 0.90, 0.0045));
+  float chinBoss = (0.024 + 0.008 * alpha.y) * gauss(p, vec2(uMouthCenter.x, uChinY - 0.025), vec2(0.045, 0.030));
+
+  float z = headDome + browRidge + eyeSocket + eyeball + noseBridge + noseTip + alar
+          + cheeks + upperLip + lowerLip + lipGroove + chinBoss;
+
+  // 3D Expression Basis E_exp * delta: physical 3D volume change (cheeks bulge, brow ridge knits, lips protrude!)
+  if (applyDelta > 0.5) {
+    float cBulge = 0.015 * (0.75 * uAu6 + 0.45 * uAu12) * (gauss(p, uLeftEye + vec2(-0.014, 0.062), vec2(0.044, 0.034))
+                                                         + gauss(p, uRightEye + vec2(0.014, 0.062), vec2(0.044, 0.034)));
+    float glabPinch = -0.010 * uAu4 * gauss(p, vec2(cx, browY + 0.004), vec2(0.020, 0.022));
+    float browBump = 0.009 * (uAu1 + 0.5 * uAu2) * (gauss(p, uBrowArchL, vec2(0.036, 0.018))
+                                                  + gauss(p, uBrowArchR, vec2(0.036, 0.018)));
+    float lipPout = 0.012 * uAu18 * gauss(p, uMouthCenter, vec2(uMouthHalfW * 0.85, 0.022));
+    float painScrunch = 0.010 * uAu9 * (gauss(p, vec2(uNoseTip.x - uNoseHalfW, uNoseBaseY - 0.015), vec2(0.022, 0.022))
+                                      + gauss(p, vec2(uNoseTip.x + uNoseHalfW, uNoseBaseY - 0.015), vec2(0.022, 0.022)));
+    // Subtle 3D mandible recess on jaw open
+    float mandOpen = -0.014 * uMouthOpen * smoothstep(uMouthCenter.y, uMouthCenter.y + 0.035, p.y)
+                   * gauss(p, vec2(uMouthCenter.x, mix(uMouthCenter.y, uChinY, 0.5)), vec2(uMouthHalfW * 1.35, 0.065));
+    z += cBulge + glabPinch + browBump + lipPout + painScrunch + mandOpen;
+  }
+
+  return vec2(z * clamp(faceMask + 0.15, 0.0, 1.0), faceMask);
+}
+
+mat3 rot3D(float yawRad, float pitchRad, float rollRad) {
+  float cy = cos(yawRad), sy = sin(yawRad);
+  float cp = cos(pitchRad), sp = sin(pitchRad);
+  float cr = cos(rollRad), sr = sin(rollRad);
+  mat3 ry = mat3(cy, 0.0, sy,  0.0, 1.0, 0.0,  -sy, 0.0, cy);
+  mat3 rx = mat3(1.0, 0.0, 0.0,  0.0, cp, -sp,  0.0, sp, cp);
+  mat3 rz = mat3(cr, -sr, 0.0,  sr, cr, 0.0,  0.0, 0.0, 1.0);
+  return rz * ry * rx;
+}
+
 void main() {
   vec2 p = aGrid;
   vCanon = p;
@@ -658,9 +799,22 @@ void main() {
   float edgePin = smoothstep(0.02, 0.16, p.x) * (1.0 - smoothstep(0.84, 0.98, p.x))
                 * smoothstep(0.02, 0.10, p.y);
 
+  // 1. Evaluate 3D parametric surface Z(u, v) and exact 3D surface normals (rest & deformed)
+  float eps = 0.0045;
+  vec2 zf0 = evalFaceDepth(p, vec4(0.0), 0.0);
+  float z0x = evalFaceDepth(p + vec2(eps, 0.0), vec4(0.0), 0.0).x - evalFaceDepth(p - vec2(eps, 0.0), vec4(0.0), 0.0).x;
+  float z0y = evalFaceDepth(p + vec2(0.0, eps), vec4(0.0), 0.0).x - evalFaceDepth(p - vec2(0.0, eps), vec4(0.0), 0.0).x;
+  vec3 nRest = normalize(vec3(-z0x / (2.0 * eps), -(z0y / (2.0 * eps)) * 0.75, 1.0));
+
+  vec2 zf1 = evalFaceDepth(p, uAlpha, 1.0);
+  float z1x = evalFaceDepth(p + vec2(eps, 0.0), uAlpha, 1.0).x - evalFaceDepth(p - vec2(eps, 0.0), uAlpha, 1.0).x;
+  float z1y = evalFaceDepth(p + vec2(0.0, eps), uAlpha, 1.0).x - evalFaceDepth(p - vec2(0.0, eps), uAlpha, 1.0).x;
+  vec3 nDef = normalize(vec3(-z1x / (2.0 * eps), -(z1y / (2.0 * eps)) * 0.75, 1.0));
+
+  float faceMask = zf1.y * edgePin;
   float hw = max(0.145, uHeadHalfW * 1.08);
   vec2 hc = (p - vec2(0.50, 0.36)) / vec2(hw, 0.255);
-  float headMask = exp(-0.5 * dot(hc, hc) * 1.30) * edgePin;
+  float headMask = exp(-0.5 * dot(hc, hc) * 1.25) * edgePin;
 
   float bx = (p.x - 0.50) / 0.235;
   float bx2 = bx * bx;
@@ -669,10 +823,16 @@ void main() {
   float subjectMask = clamp(headMask + torsoMask * 0.90, 0.0, 1.0);
 
   vHeadMask = headMask;
+  vFaceMask = faceMask;
   vTorsoMask = torsoMask;
+  vNormal0 = nRest;
 
+  // 2. 3D Identity Shape alpha lateral/jaw sculpting on the mesh
   vec2 disp = vec2(0.0);
+  float cx = 0.5 * (uLeftEye.x + uRightEye.x);
+  disp.x += (p.x - cx) * (0.085 * uAlpha.x * faceMask + 0.095 * uAlpha.y * smoothstep(uNoseBaseY, uChinY, p.y) * faceMask);
 
+  // Subtle chair sway, breathing, shoulder shrug & protective chest guard
   disp += uChairShift * subjectMask;
   disp.y -= (0.0036 * uBreath + 0.0052 * uShoulderTension) * torsoMask;
   disp.x += (p.x - 0.50) * (0.0028 * uBreath) * torsoMask;
@@ -687,24 +847,27 @@ void main() {
   disp.x += 0.016 * uChestGuard * guardZone;
   disp.y -= 0.015 * uChestGuard * guardZone;
 
-  vec2 posed = p + disp;
-  vec2 pivot = vec2(0.50, uNeckY);
+  // 3. True 3D Rigid Rotation R(yaw, pitch, roll) + Perspective Projection around 3D neck pivot!
+  float yawRad = radians(clamp(uHeadPose.x, -16.0, 16.0)) * headMask;
+  float pitchRad = radians(clamp(uHeadPose.y, -13.0, 13.0)) * headMask;
+  float rollRad = radians(clamp(uHeadPose.z, -10.0, 10.0)) * (headMask * 0.90 + 0.10 * torsoMask);
+  mat3 R = rot3D(yawRad, pitchRad, rollRad);
 
-  float leanScale = 1.0 + 0.018 * clamp(uHeadPose.w, -0.5, 0.6) * subjectMask;
-  posed = pivot + (posed - pivot) * leanScale;
+  // Rotate surface normals into live 3D camera frame for physically accurate 9-band SH relighting!
+  vNormal = normalize(R * nDef);
 
-  float rollDeg = clamp(uHeadPose.z, -7.0, 7.0);
-  float rollRad = radians(rollDeg) * (headMask * 0.88 + 0.12 * torsoMask);
-  float cr = cos(rollRad), sr = sin(rollRad);
-  vec2 rel = posed - pivot;
-  posed = pivot + vec2(rel.x * cr - rel.y * sr, rel.x * sr + rel.y * cr);
+  vec2 p2 = p + disp;
+  vec3 pivot3 = vec3(0.50, uNeckY, -0.03);
+  vec3 pos3 = vec3(p2.x, p2.y, zf1.x * headMask);
+  // Convert to isotropic 3D space (aspect 4:3 -> scale y by 0.75 before 3D rotation, then restore)
+  vec3 rel3 = vec3(pos3.x - pivot3.x, (pos3.y - pivot3.y) * 0.75, pos3.z - pivot3.z);
+  vec3 rot3 = R * rel3;
+  float zWorld = rot3.z + pivot3.z + 0.045 * clamp(uHeadPose.w, -0.5, 0.6) * subjectMask;
 
-  float yawRad = radians(clamp(uHeadPose.x, -8.5, 8.5));
-  float pitchRad = radians(clamp(uHeadPose.y, -7.5, 7.5));
-  float faceEllip = gauss(p, vec2(0.50, 0.42), vec2(0.155, 0.21)) * headMask;
-  float noseRelief = 0.22 * gauss(p, uNoseTip, vec2(0.055, 0.065)) * headMask;
-  posed.x += yawRad * 0.026 * (faceEllip + noseRelief);
-  posed.y -= pitchRad * 0.022 * (faceEllip + noseRelief);
+  // True 3D perspective camera projection (camDist = 2.6)
+  float camDist = 2.60;
+  float persp = camDist / max(1.2, camDist - zWorld);
+  vec2 posed = vec2(pivot3.x + rot3.x * persp, pivot3.y + (rot3.y / 0.75) * persp);
 
   posed += uCamDrift * smoothstep(0.0, 0.14, p.x) * (1.0 - smoothstep(0.86, 1.0, p.x))
                      * smoothstep(0.0, 0.14, p.y) * (1.0 - smoothstep(0.86, 1.0, p.y));
@@ -720,7 +883,10 @@ in vec2 vCanon;
 in vec2 vUvA;
 in vec2 vUvB;
 in float vHeadMask;
+in float vFaceMask;
 in float vTorsoMask;
+in vec3 vNormal0;
+in vec3 vNormal;
 
 uniform sampler2D uTexA;
 uniform sampler2D uTexB;
@@ -730,6 +896,9 @@ uniform float uMorphBlend;
 uniform float uHasTalkTex;
 uniform float uHasMouthTex;
 uniform vec3 uTalkMeta;
+uniform vec3 uSHRest[9];
+uniform vec3 uSHLive[9];
+uniform int uRenderMode; // 0=photo, 1=clay 3DMM, 2=3D normals, 3=Analysis-by-Synthesis split
 
 uniform vec2 uLeftEye;
 uniform vec4 uLeftEyeBounds;
@@ -786,6 +955,19 @@ uniform vec4 uAging;
 out vec4 outColor;
 
 float sq(float x) { return x * x; }
+
+vec3 evalSH(vec3 n, vec3 sh[9]) {
+  vec3 r = sh[0] * 0.282095;
+  r += sh[1] * (0.488603 * n.y);
+  r += sh[2] * (0.488603 * n.z);
+  r += sh[3] * (0.488603 * n.x);
+  r += sh[4] * (1.092548 * n.x * n.y);
+  r += sh[5] * (1.092548 * n.y * n.z);
+  r += sh[6] * (0.315392 * (3.0 * n.z * n.z - 1.0));
+  r += sh[7] * (1.092548 * n.x * n.z);
+  r += sh[8] * (0.546274 * (n.x * n.x - n.y * n.y));
+  return max(r, vec3(0.08));
+}
 
 float gauss(vec2 p, vec2 c, vec2 r) {
   vec2 d = (p - c) / r;
@@ -1159,8 +1341,35 @@ void main() {
     col = mix(col, vec3(luma * 1.01, luma * 1.02, luma * 1.03), 0.20 * uPallor * vHeadMask);
   }
 
+  // ---------------- 7. Physically-Based 9-Band Spherical Harmonics Relighting & 3DMM Render Modes ----------------
+  vec3 n0 = normalize(vNormal0);
+  vec3 nLive = normalize(vNormal);
+  vec3 shRest = evalSH(n0, uSHRest);
+  vec3 shLive = evalSH(nLive, uSHLive);
+  vec3 shRatio = clamp(shLive / max(shRest, vec3(0.22)), vec3(0.52), vec3(1.52));
+  // Apply physical SH relighting ratio cleanly across the 3D face/head surface!
+  col *= mix(vec3(1.0), shRatio, clamp(vFaceMask * 0.92 + vHeadMask * 0.18, 0.0, 1.0));
+
   float vig = 1.0 - smoothstep(0.38, 1.15, length((p - vec2(0.5, 0.48)) * vec2(1.0, 0.9)));
   col *= mix(0.92, 1.01, vig);
+
+  if (uRenderMode == 1) {
+    // 3DMM Matte Clay geometry view shaded purely by 9-band Spherical Harmonics SH(n, gamma)
+    vec3 clay = vec3(0.76, 0.74, 0.72) * clamp(shLive * 0.85, vec3(0.08), vec3(1.45));
+    col = mix(col * 0.25 + vec3(0.06, 0.09, 0.14), clay, smoothstep(0.04, 0.35, vFaceMask));
+  } else if (uRenderMode == 2) {
+    // RGB 3D Surface Normal Map view
+    vec3 nVis = nLive * 0.5 + 0.5;
+    col = mix(col * 0.25 + vec3(0.05, 0.07, 0.12), nVis, smoothstep(0.04, 0.35, vFaceMask));
+  } else if (uRenderMode == 3) {
+    // Analysis-by-Synthesis Split Screen (Left: Photorealistic | Right: Fitted 3DMM Clay + SH)
+    vec3 clay = vec3(0.78, 0.75, 0.72) * clamp(shLive * 0.86, vec3(0.08), vec3(1.45));
+    float splitMask = smoothstep(0.498, 0.502, p.x);
+    vec3 rightCol = mix(col * 0.45, clay, smoothstep(0.05, 0.35, vFaceMask));
+    col = mix(col, rightCol, splitMask);
+    float seamLine = exp(-sq((p.x - 0.50) / 0.0022));
+    col = mix(col, vec3(0.18, 0.90, 0.71), seamLine * 0.85);
+  }
 
   outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -1229,6 +1438,17 @@ export class PatientAvatar {
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
     this.expressionIntensity = clamp(options.expressionIntensity ?? 1.0, 0.2, 1.8);
     this.facsOverrides = null;
+    this.shapeParams = { width: 0, jaw: 0, nose: 0, cheeks: 0 };
+    this.lightingPreset = "fitted";
+    this.customSH = null;
+    this.pose3DOverride = null;
+    this.renderMode = 0; // 0=photo, 1=clay, 2=normals, 3=split
+    this.engineMode = options.engine || "3d"; // "3d" (Real 3D ARKit-52 + 15-Viseme GLB) | "photo" (2D/3DMM)
+    this.explicitModel3D = options.model3d || null;
+    this.renderer3d = null;
+    this.visemeTimeline = [];
+    this.visemeStartAt = 0;
+    this.visemeOverride = null;
     this.state = options.initialState || computeClientAvatarState(this.persona, { trust: options.trust });
 
     this.cur = {
@@ -1301,12 +1521,26 @@ export class PatientAvatar {
 
     this.gl = null;
     this.textures = new Map();
-    try {
-      this._initGL();
-    } catch (err) {
-      console.error("PatientAvatar WebGL init error:", err);
-      this.gl = null;
-      this.ctx2d = this.canvas.getContext("2d");
+    if (this.engineMode === "3d") {
+      try {
+        this.renderer3d = new Real3DAvatarRenderer(this.mount, { width: w, height: h, realism: options.realism });
+        this.canvas = this.renderer3d.canvas;
+        this.canvas.setAttribute("role", "img");
+        this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old 3D patient video call`);
+        this.mount.replaceChildren(this.canvas, this.badge);
+      } catch (err) {
+        console.warn("PatientAvatar 3D init failed, falling back to 2D/3DMM:", err);
+        this.engineMode = "photo";
+      }
+    }
+    if (this.engineMode !== "3d") {
+      try {
+        this._initGL();
+      } catch (err) {
+        console.error("PatientAvatar WebGL init error:", err);
+        this.gl = null;
+        this.ctx2d = this.canvas.getContext("2d");
+      }
     }
   }
 
@@ -1329,7 +1563,7 @@ export class PatientAvatar {
     this.prog = prog;
     gl.useProgram(prog);
 
-    const N = 64;
+    const N = 96;
     const verts = new Float32Array((N + 1) * (N + 1) * 2);
     let vi = 0;
     for (let y = 0; y <= N; y++) {
@@ -1371,7 +1605,8 @@ export class PatientAvatar {
     const count = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < count; i++) {
       const info = gl.getActiveUniform(prog, i);
-      this.u[info.name] = gl.getUniformLocation(prog, info.name);
+      const baseName = info.name.replace(/\[0\]$/, "");
+      this.u[baseName] = gl.getUniformLocation(prog, info.name);
     }
     gl.uniform1i(this.u.uTexA, 0);
     gl.uniform1i(this.u.uTexB, 1);
@@ -1395,20 +1630,91 @@ export class PatientAvatar {
   }
 
   async ready() {
-    try {
+    if (this.engineMode === "3d" && this.renderer3d) {
+      try {
+        const modelId = this.explicitModel3D || (await pickModel3D(this.identity));
+        await this.renderer3d.loadModel(modelId);
+      } catch (err) {
+        console.warn("PatientAvatar: 3D GLB load failed, falling back to photo mode:", err);
+        this.engineMode = "photo";
+        this._switchToPhotoCanvas();
+      }
+    }
+    if (this.engineMode !== "3d") {
+      try {
+        this.manifest = await loadManifest(this.manifestUrl);
+        if (this.manifest.mouth_interior_url) {
+          const mImg = await loadImage(this.manifest.mouth_interior_url);
+          this._uploadTex("__mouth__", mImg);
+        }
+        await this._ensurePortraitsLoaded();
+      } catch (err) {
+        console.warn("PatientAvatar: falling back to 2D canvas mode:", err);
+        this.gl = null;
+        this.ctx2d = this.canvas.getContext("2d");
+      }
+    }
+    this._applyTargetInstant();
+    if (!this._raf) this._loop();
+    return this;
+  }
+
+  _switchToPhotoCanvas() {
+    const w = this.options.width || 896;
+    const h = this.options.height || 672;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = w;
+    this.canvas.height = h;
+    this.canvas.className = "vip-avatar-canvas";
+    this.canvas.style.cssText = "width:100%;height:100%;display:block;object-fit:cover;background:#1b2436;";
+    this.mount.replaceChildren(this.canvas, this.badge);
+    this.textures = new Map();
+    try { this._initGL(); } catch { this.gl = null; this.ctx2d = this.canvas.getContext("2d"); }
+  }
+
+  /** Switch live between 3D ARKit-52 GLB models ("avaturn" | "avatarsdk" | "brunette") or "photo" mode. */
+  async setAvatarModel(modelId = "avaturn") {
+    if (modelId === "photo") {
+      this.engineMode = "photo";
+      this.explicitModel3D = null;
+      if (!this.gl) this._switchToPhotoCanvas();
       this.manifest = await loadManifest(this.manifestUrl);
       if (this.manifest.mouth_interior_url) {
         const mImg = await loadImage(this.manifest.mouth_interior_url);
         this._uploadTex("__mouth__", mImg);
       }
       await this._ensurePortraitsLoaded();
-    } catch (err) {
-      console.warn("PatientAvatar: falling back to 2D canvas mode:", err);
-      this.gl = null;
-      this.ctx2d = this.canvas.getContext("2d");
+      this._emit();
+      return this;
     }
-    this._applyTargetInstant();
-    if (!this._raf) this._loop();
+    this.engineMode = "3d";
+    this.explicitModel3D = modelId;
+    if (!this.renderer3d) {
+      this.renderer3d = new Real3DAvatarRenderer(this.mount, {
+        width: this.options.width || 896,
+        height: this.options.height || 672,
+        realism: this.options.realism,
+      });
+    }
+    this.canvas = this.renderer3d.canvas;
+    this.mount.replaceChildren(this.canvas, this.badge);
+    await this.renderer3d.loadModel(modelId);
+    this._emit();
+    return this;
+  }
+
+  /** Photoreal 3D pipeline (IBL skin, procedural ageing, webcam look) on/off; on by default. */
+  setRealism(on = true) {
+    this.options.realism = !!on;
+    if (this.renderer3d) this.renderer3d.setRealism(!!on);
+    this._emit();
+    return this;
+  }
+
+  /** Pin specific Oculus viseme weights (e.g. `{ viseme_TH: 1.0 }` or `{ viseme_FF: 1.0 }`), or `null` to clear. */
+  setVisemeOverride(visemes = null) {
+    this.visemeOverride = visemes;
+    if (this.renderer3d) this.renderer3d.visemeOverride = visemes;
     return this;
   }
 
@@ -1482,7 +1788,14 @@ export class PatientAvatar {
     }
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
     this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient video call`);
-    await this._ensurePortraitsLoaded();
+    if (this.engineMode === "3d" && this.renderer3d && !this.explicitModel3D) {
+      const targetModel = await pickModel3D(this.identity);
+      if (this.renderer3d.currentModelId !== targetModel) {
+        await this.renderer3d.loadModel(targetModel);
+      }
+    } else if (this.engineMode !== "3d") {
+      await this._ensurePortraitsLoaded();
+    }
     this._emit();
     return this;
   }
@@ -1519,6 +1832,54 @@ export class PatientAvatar {
   /** Directly override individual FACS muscles & head pose (pass `null` to clear overrides). */
   setFacsOverride(overrides = null) {
     this.facsOverrides = overrides ? { ...(this.facsOverrides || {}), ...overrides } : null;
+    this._emit();
+    return this;
+  }
+
+  /** Set 3DMM Identity Shape parameters `alpha` ({ width, jaw, nose, cheeks } in [-1.5, +1.5]). */
+  setShapeParams(alpha = {}) {
+    this.shapeParams = {
+      width: clamp(alpha.width ?? this.shapeParams.width, -1.5, 1.5),
+      jaw: clamp(alpha.jaw ?? this.shapeParams.jaw, -1.5, 1.5),
+      nose: clamp(alpha.nose ?? this.shapeParams.nose, -1.5, 1.5),
+      cheeks: clamp(alpha.cheeks ?? this.shapeParams.cheeks, -1.5, 1.5),
+    };
+    this._emit();
+    return this;
+  }
+
+  /** Set 9-band Spherical Harmonics illumination `gamma` by preset name or `{ azimuth, elevation }`. */
+  setLightingSH(presetOrAngles = "fitted") {
+    if (typeof presetOrAngles === "string") {
+      this.lightingPreset = presetOrAngles;
+      this.customSH = SH_LIGHT_PRESETS[presetOrAngles] || null;
+      if (this.renderer3d) this.renderer3d.setLightingPreset(presetOrAngles);
+    } else if (presetOrAngles && typeof presetOrAngles === "object") {
+      this.lightingPreset = "custom";
+      this.customSH = buildDirectionalSH(
+        presetOrAngles.azimuth ?? -38,
+        presetOrAngles.elevation ?? 22,
+        presetOrAngles.keyRGB || [1.22, 1.16, 1.08],
+        presetOrAngles.ambRGB || [0.46, 0.48, 0.52]
+      );
+      if (this.renderer3d) this.renderer3d.setLightingAngles(presetOrAngles.azimuth ?? -38, presetOrAngles.elevation ?? 22, true);
+    }
+    this._emit();
+    return this;
+  }
+
+  /** Set direct 3D rigid pose `R, t` ({ yaw, pitch, roll, lean }) or pass `null` to resume automatic pose. */
+  setPose3D(pose = null) {
+    this.pose3DOverride = pose ? { ...(this.pose3DOverride || {}), ...pose } : null;
+    this._emit();
+    return this;
+  }
+
+  /** Switch 3DMM visualization mode: "photo" | "clay" | "normals" | "split". */
+  setRenderMode(mode = "photo") {
+    const map = { photo: 0, clay: 1, normals: 2, split: 3 };
+    this.renderMode = map[mode] ?? 0;
+    if (this.renderer3d) this.renderer3d.setRenderMode(mode);
     this._emit();
     return this;
   }
@@ -1692,12 +2053,15 @@ export class PatientAvatar {
     const rate = utterance?.rate || 1.0;
     const estMs = Math.min(22000, Math.max(700, (words * 340 + 260) / Math.max(0.65, rate)));
     const schedule = buildSyllableSchedule(rawText, estMs);
+    const visTimeline = buildVisemeTimeline(rawText, estMs);
 
     const start = () => {
       const t0 = performance.now();
       this.clock.synthStartAt = t0;
       this.clock.synthSpeakingUntil = t0 + estMs;
       this.clock.synthSchedule = schedule;
+      this.visemeStartAt = t0;
+      this.visemeTimeline = visTimeline;
       this.setPhase("speaking");
     };
     const end = () => {
@@ -1731,6 +2095,8 @@ export class PatientAvatar {
     this.clock.synthStartAt = t0;
     this.clock.synthSpeakingUntil = t0 + durationMs;
     this.clock.synthSchedule = buildSyllableSchedule(text, durationMs);
+    this.visemeStartAt = t0;
+    this.visemeTimeline = buildVisemeTimeline(text, durationMs);
     this.setPhase("speaking");
     setTimeout(() => {
       if (performance.now() >= this.clock.synthSpeakingUntil - 20) this.setPhase("idle");
@@ -2037,14 +2403,15 @@ export class PatientAvatar {
     const guardedCounterGaze = (st.trust ?? 0.5) < 0.38 ? 0.16 * (1 - (st.trust ?? 0.5) * 2) : 0;
     const chestLookDown = this.cur.chestGuard > 0.25 ? -2.6 * this.cur.chestGuard : 0;
 
-    const targetYaw = (ov.head_yaw ?? hp.yaw ?? 0) + swayYaw + this.cur.headFollowX - guardedCounterGaze * 6.0;
-    const targetPitch = (ov.head_pitch ?? hp.pitch ?? 0) + swayPitch + this.cur.headFollowY + chestLookDown;
-    const targetRoll = (ov.head_roll ?? hp.roll ?? 0) + swayRoll + this.cur.headFollowX * 0.22;
+    const po = this.pose3DOverride || {};
+    const targetYaw = po.yaw !== undefined ? po.yaw : ((ov.head_yaw ?? hp.yaw ?? 0) + swayYaw + this.cur.headFollowX - guardedCounterGaze * 6.0);
+    const targetPitch = po.pitch !== undefined ? po.pitch : ((ov.head_pitch ?? hp.pitch ?? 0) + swayPitch + this.cur.headFollowY + chestLookDown);
+    const targetRoll = po.roll !== undefined ? po.roll : ((ov.head_roll ?? hp.roll ?? 0) + swayRoll + this.cur.headFollowX * 0.22);
 
     this.cur.yaw = lerp(this.cur.yaw, targetYaw, poseRate);
     this.cur.pitch = lerp(this.cur.pitch, targetPitch, poseRate);
     this.cur.roll = lerp(this.cur.roll, targetRoll, poseRate);
-    this.cur.lean = lerp(this.cur.lean, (hp.lean || 0) + 0.14 * this.cur.chestGuard, poseRate);
+    this.cur.lean = lerp(this.cur.lean, po.lean !== undefined ? po.lean : ((hp.lean || 0) + 0.14 * this.cur.chestGuard), poseRate);
     this.cur.shoulderTension = lerp(this.cur.shoulderTension, nv.shoulder_tension ?? 0.3, poseRate);
     this.cur.flush = lerp(this.cur.flush, nv.skin_flush || 0, poseRate * 0.5);
     this.cur.pallor = lerp(this.cur.pallor, nv.skin_pallor || 0, poseRate * 0.5);
@@ -2138,9 +2505,29 @@ export class PatientAvatar {
     gl.uniform1f(u.uMouthHalfW, lm.mouth.half_w);
     gl.uniform1f(u.uUpperLipH, lm.mouth.upper_lip_h);
     gl.uniform1f(u.uLowerLipH, lm.mouth.lower_lip_h);
+    gl.uniform1f(u.uCrownY, lm.head.crown_y);
     gl.uniform1f(u.uChinY, lm.head.chin_y);
     gl.uniform1f(u.uNeckY, lm.head.neck_y);
     gl.uniform1f(u.uHeadHalfW, lm.head.head_half_w || 0.16);
+    gl.uniform1f(u.uJawHalfW, lm.head.jaw_half_w || 0.13);
+
+    // Upload fitted 9-band SH rest illumination & live 9-band SH target illumination (reused buffers)
+    const defaultSH = SH_LIGHT_PRESETS.left_window;
+    const shA = pA.model_3dmm?.sh_coeffs || defaultSH;
+    const shB = pB.model_3dmm?.sh_coeffs || shA;
+    const shRestFlat = this._shRestFlat || (this._shRestFlat = new Float32Array(27));
+    const shLiveFlat = this._shLiveFlat || (this._shLiveFlat = new Float32Array(27));
+    for (let i = 0; i < 9; i++) {
+      for (let ch = 0; ch < 3; ch++) {
+        const restV = lerp(shA[i][ch], shB[i][ch], blend);
+        shRestFlat[i * 3 + ch] = restV;
+        shLiveFlat[i * 3 + ch] = this.customSH ? this.customSH[i][ch] : restV;
+      }
+    }
+    gl.uniform3fv(u.uSHRest, shRestFlat);
+    gl.uniform3fv(u.uSHLive, shLiveFlat);
+    gl.uniform1i(u.uRenderMode, this.renderMode || 0);
+    gl.uniform4f(u.uAlpha, this.shapeParams.width, this.shapeParams.jaw, this.shapeParams.nose, this.shapeParams.cheeks);
 
     gl.uniform2f(u.uMouthDeltaA, lmA.mouth.center[0] - lm.mouth.center[0], lmA.mouth.center[1] - lm.mouth.center[1]);
     gl.uniform2f(u.uMouthDeltaB, lmB.mouth.center[0] - lm.mouth.center[0], lmB.mouth.center[1] - lm.mouth.center[1]);
@@ -2203,12 +2590,106 @@ export class PatientAvatar {
     if (pA?._img) ctx.drawImage(pA._img, 0, 0, w, h);
   }
 
+  _sampleOculusVisemes(now) {
+    const out = this._vis3d || (this._vis3d = Object.create(null));
+    for (const k in out) out[k] = 0;
+    out._speechEnergy = 0; out._jaw = 0; out._pucker = 0; out._funnel = 0;
+
+    if (this.visemeOverride) {
+      let maxV = 0;
+      for (const [k, v] of Object.entries(this.visemeOverride)) {
+        out[k] = clamp(v, 0, 1);
+        maxV = Math.max(maxV, out[k]);
+      }
+      out._speechEnergy = maxV;
+      out._jaw = (out.viseme_aa || 0) * 0.42 + (out.viseme_O || 0) * 0.34 + (out.viseme_E || 0) * 0.25 + (out.viseme_TH || 0) * 0.16;
+      out._pucker = (out.viseme_U || 0) * 0.65 + (out.viseme_O || 0) * 0.40;
+      out._funnel = (out.viseme_O || 0) * 0.55 + (out.viseme_CH || 0) * 0.45;
+      return out;
+    }
+
+    // 1. Live WebRTC / TTS audio formant -> multi-viseme classifier
+    if (this.audio.analyser && this.audio.freqBuf) {
+      this.audio.analyser.getByteFrequencyData(this.audio.freqBuf);
+      const b = this.audio.freqBuf;
+      let f1 = 0, f2 = 0, hi = 0;
+      for (let i = 2; i <= 8; i++) f1 += b[i];
+      for (let i = 9; i <= 26; i++) f2 += b[i];
+      for (let i = 27; i <= 62; i++) hi += b[i];
+      f1 /= (7 * 255); f2 /= (18 * 255); hi /= (36 * 255);
+      const rawE = f1 * 0.60 + f2 * 0.40;
+      this.audio.floor = Math.min(0.06, this.audio.floor * 0.995 + (rawE < this.audio.floor * 1.8 ? rawE * 0.005 : 0));
+      const cleanE = Math.max(0, rawE - Math.max(0.032, this.audio.floor * 1.5));
+
+      if (cleanE > 0.008) {
+        const amp = clamp(cleanE * 2.4, 0, 0.95);
+        out._speechEnergy = amp;
+        if (hi > 0.17 && f1 < 0.18) {
+          out.viseme_SS = clamp(hi * 2.6, 0, 0.85);
+          out.viseme_FF = clamp((hi - f2) * 1.6, 0, 0.55);
+          out._jaw = 0.08;
+        } else if (f1 > f2 * 1.45) {
+          out.viseme_O = clamp(amp * 0.85, 0, 0.85);
+          out.viseme_U = clamp((f1 - f2 * 1.4) * 1.5, 0, 0.65);
+          out._jaw = amp * 0.34;
+          out._pucker = 0.45;
+          out._funnel = 0.50;
+        } else if (f2 > f1 * 1.25) {
+          out.viseme_I = clamp(amp * 0.78, 0, 0.80);
+          out.viseme_E = clamp(amp * 0.50, 0, 0.60);
+          out._jaw = amp * 0.24;
+        } else {
+          out.viseme_aa = clamp(amp * 0.88, 0, 0.88);
+          out._jaw = amp * 0.40;
+        }
+        return out;
+      }
+    }
+
+    // 2. Exact Grapheme-to-Phoneme -> 15 Oculus Visemes with coarticulation overlap
+    if (now < this.clock.synthSpeakingUntil && this.visemeTimeline.length) {
+      const el = Math.max(0, now - this.visemeStartAt);
+      const tl = this.visemeTimeline;
+      for (let i = 0; i < tl.length; i++) {
+        const item = tl[i];
+        const pad = (item.t1 - item.t0) * 0.28; // natural coarticulation overlap between adjacent phonemes!
+        if (item.t0 - pad > el) break;
+        if (el <= item.t1 + pad && item.amp > 0.01) {
+          const span = Math.max(1, (item.t1 - item.t0) + 2 * pad);
+          const u = clamp((el - (item.t0 - pad)) / span, 0, 1);
+          const env = Math.sin(u * Math.PI);
+          const w = item.amp * env;
+          out[item.viseme] = Math.max(out[item.viseme] || 0, w);
+          out._speechEnergy = Math.max(out._speechEnergy, w);
+        }
+      }
+      out._jaw = (out.viseme_aa || 0) * 0.38 + (out.viseme_O || 0) * 0.30 + (out.viseme_E || 0) * 0.22
+               + (out.viseme_I || 0) * 0.14 + (out.viseme_TH || 0) * 0.14 + (out.viseme_DD || 0) * 0.12;
+      out._pucker = (out.viseme_U || 0) * 0.58 + (out.viseme_O || 0) * 0.36;
+      out._funnel = (out.viseme_O || 0) * 0.50 + (out.viseme_CH || 0) * 0.42;
+    }
+    return out;
+  }
+
   _loop = () => {
     if (this.destroyed) return;
+    if (typeof document !== "undefined" && document.hidden) {
+      this.clock.lastT = performance.now();
+      this._raf = requestAnimationFrame(this._loop);
+      return;
+    }
     const now = performance.now();
+    const prevT = this.clock.lastT;
+    const dt = Math.min(0.05, Math.max(0.001, (now - prevT) * 0.001));
     this._stepPhysics(now);
-    if (this.gl && this.manifest) this._renderGL();
-    else this._render2DFallback();
+    if (this.engineMode === "3d" && this.renderer3d && this.renderer3d.avatarRoot) {
+      const vis3d = this._sampleOculusVisemes(now);
+      this.renderer3d.renderFrame(dt, this.cur, vis3d, this.breathVal, this.shapeParams, this.identity);
+    } else if (this.gl && this.manifest) {
+      this._renderGL();
+    } else {
+      this._render2DFallback();
+    }
     this._raf = requestAnimationFrame(this._loop);
   };
 }
@@ -2268,6 +2749,8 @@ if (typeof window !== "undefined") {
     createPatientAvatar,
     PERSONA_PRESETS,
     EXPRESSION_PROTOTYPES,
+    SH_LIGHT_PRESETS,
+    buildDirectionalSH,
     computeDemographicMorph,
     computeClientAvatarState,
   };

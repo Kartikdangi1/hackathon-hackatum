@@ -49,6 +49,31 @@
   <!-- Column 1: Live WebGL2 Human Patient Stage + Real-Time FACS Telemetry -->
   <section class="stage-box">
     <div id="studio-mount" class="stage-mount"></div>
+    <div class="chip-row" id="model-3d-chips" style="margin:10px 0 4px;">
+      <button class="chip active" data-model="avatarsdk">3D Realistic Male</button>
+      <button class="chip" data-model="avaturn">3D Realistic Female (Tongue)</button>
+      <button class="chip" data-model="brunette">3D Stylized Female</button>
+      <button class="chip" data-model="thomas_58">Thomas 58 (scan)</button>
+      <button class="chip" data-model="female_45">Woman 45 (scan)</button>
+      <button class="chip" data-model="female_76">Woman 76 (scan)</button>
+      <button class="chip" data-model="photo">Photo + 3DMM</button>
+    </div>
+    <div class="chip-row" id="viseme-chips" style="margin:4px 0 4px;">
+      <button class="chip active" data-vis="none">Rest</button>
+      <button class="chip" data-vis="viseme_PP">M/B/P (Lips)</button>
+      <button class="chip" data-vis="viseme_FF">F/V (Teeth)</button>
+      <button class="chip" data-vis="viseme_TH">TH (Tongue)</button>
+      <button class="chip" data-vis="viseme_DD">T/D/N (Palate)</button>
+      <button class="chip" data-vis="viseme_aa">AA (Open)</button>
+      <button class="chip" data-vis="viseme_O">O (Round)</button>
+    </div>
+    <div class="chip-row" id="render-modes" style="margin:4px 0 6px;">
+      <button class="chip active" data-mode="photoreal">Photoreal</button>
+      <button class="chip" data-mode="classic">Classic 3D</button>
+      <button class="chip" data-mode="clay">3D Clay</button>
+      <button class="chip" data-mode="normals">3D Normals</button>
+      <button class="chip" data-mode="split">Split (Photo mode)</button>
+    </div>
     <div class="avatar-meta" style="padding:12px 2px 0;">
       <div class="avatar-title-row">
         <strong id="st-title">Thomas Berger · 58 · male</strong>
@@ -87,6 +112,19 @@
             <option value="male">male</option>
             <option value="female">female</option>
             <option value="nonbinary">nonbinary (dual-rig blend)</option>
+          </select>
+        </label>
+      </div>
+      <div>
+        <label style="margin-bottom:2px">Skin tone (photoreal)
+          <select id="in-skin">
+            <option value="">rig default</option>
+            <option value="light">light</option>
+            <option value="fair">fair</option>
+            <option value="medium">medium</option>
+            <option value="olive">olive</option>
+            <option value="brown">brown</option>
+            <option value="dark">dark</option>
           </select>
         </label>
       </div>
@@ -154,6 +192,35 @@
         <button class="mini-btn" id="reset-facs" type="button">Reset Overrides</button>
       </div>
       <div class="slider-grid" id="sculptor-sliders"></div>
+    </details>
+
+    <details class="sculptor" id="panel-3dmm" open>
+      <summary>3D Parametric Face Model: P = (α Shape, γ 9-Band SH Light, R/t 3D Pose)</summary>
+      <div class="sculptor-head">
+        <span>Fitted via Analysis-by-Synthesis (E_sparse + E_dense + E_reg).</span>
+        <button class="mini-btn" id="reset-3dmm" type="button">Reset 3DMM</button>
+      </div>
+      <div class="slider-grid">
+        <div class="slider-item"><label><span>α₀ Face width</span><b id="v-a0">0.00</b></label><input id="a-width" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+        <div class="slider-item"><label><span>α₁ Jaw &amp; chin</span><b id="v-a1">0.00</b></label><input id="a-jaw" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+        <div class="slider-item"><label><span>α₂ Nose 3D depth</span><b id="v-a2">0.00</b></label><input id="a-nose" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+        <div class="slider-item"><label><span>α₃ Cheek fullness</span><b id="v-a3">0.00</b></label><input id="a-cheeks" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+        <div>
+          <label style="margin-bottom:2px">γ Illumination (9-Band SH)
+            <select id="sh-preset">
+              <option value="fitted">Fitted GP Office (Analysis-by-Synthesis)</option>
+              <option value="left_window">Left Daylight Window (dramatic)</option>
+              <option value="right_rim">Right Side Key Light</option>
+              <option value="warm_lamp">Warm Consultation Lamp</option>
+              <option value="cool_clinic">Cool Clinical Overhead</option>
+              <option value="overhead">Top Dramatic Light</option>
+            </select>
+          </label>
+        </div>
+        <div class="slider-item"><label><span>γ Light Azimuth (°)</span><b id="v-sh-az">auto</b></label><input id="sh-az" type="range" min="-85" max="85" step="5" value="-38"></div>
+        <div class="slider-item"><label><span>R 3D Head Yaw (°)</span><b id="v-ryaw">auto</b></label><input id="r-yaw" type="range" min="-15" max="15" step="1" value="0"></div>
+        <div class="slider-item"><label><span>R 3D Head Pitch (°)</span><b id="v-rpitch">auto</b></label><input id="r-pitch" type="range" min="-12" max="12" step="1" value="0"></div>
+      </div>
     </details>
 
     <div class="section-head">3. Persona Vector &amp; Adaptive Trust Dials</div>
@@ -324,7 +391,7 @@ async function syncAll(extraTurn = {}, fireImpulses = true) {
   $("v-cli").textContent = tv.clinical_confidence.toFixed(2);
 
   avatar.persona = { ...avatar.persona, ...p };
-  await avatar.setIdentity({ name: currentName, age, gender });
+  await avatar.setIdentity({ name: currentName, age, gender, skinTone: $("in-skin").value || undefined });
   avatar.update({
     trust: tv.composite,
     trust_vector: tv,
@@ -442,7 +509,7 @@ document.querySelectorAll("#persona-presets .chip").forEach((btn) => {
   btn.onclick = () => { loadPersonaPreset(btn.dataset.p); syncAll(); };
 });
 
-["in-age", "in-gender", "in-intensity", "in-blend-em", "in-blend-w",
+["in-age", "in-gender", "in-skin", "in-intensity", "in-blend-em", "in-blend-w",
  "p-bluff", "p-anxiety", "p-openness", "p-humour", "p-theta3",
  "tv-rapport", "tv-safety", "tv-clinical"].forEach((id) => {
   $(id).oninput = () => syncAll({}, false);
@@ -451,6 +518,78 @@ document.querySelectorAll("#persona-presets .chip").forEach((btn) => {
 $("micro-worry").onclick = () => avatar.flashMicroExpression("suppressed_worry", 0.88, 360);
 $("micro-pain").onclick = () => avatar.flashMicroExpression("pain_twinge", 0.90, 380);
 $("micro-skep").onclick = () => avatar.flashMicroExpression("skeptical_flash", 0.90, 420);
+
+document.querySelectorAll("#model-3d-chips .chip").forEach((btn) => {
+  btn.onclick = async () => {
+    document.querySelectorAll("#model-3d-chips .chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    await avatar.setAvatarModel(btn.dataset.model);
+  };
+});
+
+document.querySelectorAll("#viseme-chips .chip").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll("#viseme-chips .chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    const v = btn.dataset.vis;
+    avatar.setVisemeOverride(v === "none" ? null : { [v]: 0.95 });
+  };
+});
+
+function applyRenderMode(mode) {
+  if (mode === "photoreal" || mode === "classic") {
+    avatar.setRealism(mode === "photoreal");
+    avatar.setRenderMode("photo");
+  } else {
+    avatar.setRenderMode(mode);
+  }
+}
+
+document.querySelectorAll("#render-modes .chip").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll("#render-modes .chip").forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    applyRenderMode(btn.dataset.mode);
+  };
+});
+
+function syncShapeAlpha() {
+  const width = +$("a-width").value, jaw = +$("a-jaw").value, nose = +$("a-nose").value, cheeks = +$("a-cheeks").value;
+  $("v-a0").textContent = width.toFixed(2);
+  $("v-a1").textContent = jaw.toFixed(2);
+  $("v-a2").textContent = nose.toFixed(2);
+  $("v-a3").textContent = cheeks.toFixed(2);
+  avatar.setShapeParams({ width, jaw, nose, cheeks });
+}
+["a-width", "a-jaw", "a-nose", "a-cheeks"].forEach((id) => { $(id).oninput = syncShapeAlpha; });
+
+$("sh-preset").onchange = () => {
+  $("v-sh-az").textContent = $("sh-preset").value === "fitted" ? "fitted" : $("sh-preset").value;
+  avatar.setLightingSH($("sh-preset").value);
+};
+$("sh-az").oninput = () => {
+  const az = +$("sh-az").value;
+  $("v-sh-az").textContent = `${az}°`;
+  avatar.setLightingSH({ azimuth: az, elevation: 20 });
+};
+["r-yaw", "r-pitch"].forEach((id) => {
+  $(id).oninput = () => {
+    const yaw = +$("r-yaw").value, pitch = +$("r-pitch").value;
+    $("v-ryaw").textContent = `${yaw}°`;
+    $("v-rpitch").textContent = `${pitch}°`;
+    avatar.setPose3D({ yaw, pitch });
+  };
+});
+$("reset-3dmm").onclick = () => {
+  ["a-width", "a-jaw", "a-nose", "a-cheeks", "r-yaw", "r-pitch"].forEach((id) => { $(id).value = 0; });
+  $("sh-preset").value = "fitted";
+  $("v-sh-az").textContent = "fitted";
+  $("v-ryaw").textContent = "auto";
+  $("v-rpitch").textContent = "auto";
+  syncShapeAlpha();
+  avatar.setLightingSH("fitted");
+  avatar.setPose3D(null);
+};
 
 function speakSample(line) {
   if ("speechSynthesis" in window) {
@@ -521,6 +660,8 @@ if (qp.has("age") || qp.has("gender") || qp.has("name")) {
     c.classList.toggle("active", c.dataset.name.toLowerCase().startsWith(currentName.split(" ")[0].toLowerCase()));
   });
 }
+if (qp.has("skin")) $("in-skin").value = qp.get("skin");
+if (qp.has("realism")) applyRenderMode(qp.get("realism") === "0" ? "classic" : "photoreal");
 if (qp.has("intensity")) $("in-intensity").value = qp.get("intensity");
 if (qp.has("emotion")) selectEmotionChip(qp.get("emotion"));
 if (qp.has("blend")) {
@@ -535,6 +676,29 @@ if (qp.has("trust")) {
   $("tv-clinical").value = Math.min(1, tr + 0.08);
 }
 await syncAll();
+if (qp.has("model")) {
+  const md = qp.get("model");
+  await avatar.setAvatarModel(md);
+  document.querySelectorAll("#model-3d-chips .chip").forEach((c) => c.classList.toggle("active", c.dataset.model === md));
+}
+if (qp.has("viseme")) {
+  const vv = qp.get("viseme");
+  avatar.setVisemeOverride({ [vv]: 0.95 });
+  document.querySelectorAll("#viseme-chips .chip").forEach((c) => c.classList.toggle("active", c.dataset.vis === vv));
+}
+if (qp.has("mode")) {
+  const m = qp.get("mode");
+  applyRenderMode(m);
+  document.querySelectorAll("#render-modes .chip").forEach((c) => c.classList.toggle("active", c.dataset.mode === m));
+}
+if (qp.has("light")) {
+  const lt = qp.get("light");
+  if (/^-?\d+$/.test(lt)) avatar.setLightingSH({ azimuth: +lt, elevation: 20 });
+  else avatar.setLightingSH(lt);
+}
+if (qp.has("yaw") || qp.has("pitch")) {
+  avatar.setPose3D({ yaw: +(qp.get("yaw") || 0), pitch: +(qp.get("pitch") || 0) });
+}
 if (qp.has("gesture")) avatar.triggerGesture(qp.get("gesture"), 0.92);
 if (qp.has("talk") && +qp.get("talk") > 0.01) {
   avatar.setPhase("speaking");
