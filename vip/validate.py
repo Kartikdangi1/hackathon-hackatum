@@ -119,6 +119,22 @@ _IMPLIED = {"married": {"wife", "husband", "partner"}, "widow": {"husband", "wif
             "parent": {"mum", "mother", "dad", "father"}, "neighbour": {"neighbour", "neighbor"}}
 
 
+_SELF_NAME = re.compile(r"\b(?:I'?m|I am|my name is|call me|it'?s)\s+([A-Z][a-z]{2,})\b")
+_NOT_NAMES = {"Fine", "Okay", "Sorry", "Not", "Just", "Sure", "Here", "Really", "Afraid", "Tired", "Worried", "Good",
+              "Alright", "Still", "Only", "Going", "Doing", "Getting", "Feeling", "Trying", "Never", "Always", "Mostly"}
+
+
+def wrong_name(reply: str, case: dict) -> list[str]:
+    """Accepting a wrong name ("I'm Hannah" when she is Ingrid: a confused doctor misnamed her, FHIR twin wave)."""
+    name = str(case.get("identity", {}).get("name", ""))
+    own = set(name.split())
+    for m in _SELF_NAME.finditer(reply or ""):
+        n = m.group(1)
+        if n not in own and n not in _NOT_NAMES:
+            return [f"your name is {name}: correct a wrong name, never take it on"]
+    return []
+
+
 def invented_people(reply: str, case: dict, known_text: str = "") -> list[str]:
     """A relative or helper the case never mentions ("My nephew helps with the shopping": minor-issue wave)."""
     known = (case_text(case) + " " + json.dumps(case.get("identity", {})) + " " + known_text).lower()
@@ -148,6 +164,11 @@ def false_denials(reply: str, case: dict) -> list[str]:
     # is a true negative, whichever symptom word it contains.
     neg_quals = {w for f in case["facts"] for m in re.finditer(r"(?:never|no|not)[^.;]{0,30}", f.get("value", "").lower())
                  for w in re.findall(r"(?:at |on |when |while )(\w{4,})", m.group(0))}
+    known_dx = (case.get("medical_record") or {}).get("prior_diagnoses") or []
+    if len(known_dx) >= 1 and re.search(r"no (other )?(long[- ]term|chronic|ongoing|other) (conditions?|problems?|illness(es)?)|"
+                                        r"nothing else (wrong|medical)|never (really )?been ill|no (other )?health problems",
+                                        low):
+        probs.append("[record] do not deny your known conditions: your record lists " + "; ".join(known_dx[:3]))
     for sent in _SENT_RE.findall(low):
         if not _DENY.search(sent) or any(re.search(r"(?:at |on |when |while )" + q, sent) for q in neg_quals):
             continue

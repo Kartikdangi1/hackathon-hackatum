@@ -133,7 +133,7 @@ def block(case: dict, persona_id: str = "") -> str:
         "- If the news comes bluntly, in jargon, or as a wall of facts: you understand little, go blank, ask "
         "\"So what does that mean?\" or fix on one word.",
         "- Right after the news: start with a silence (\"...\"), then ONE short line of shock or denial in your "
-        "persona's way (\"...Narrowed. Right.\" / \"No. That can't be right, I feel fine.\"). Never calm "
+        "persona's way (\"...Narrowed. Right.\" / \"No. That can't be right.\"). Never calm "
         "acceptance like \"that makes sense\". Do not ask about treatment straight away.",
         f"- Then the life hit comes out (ask about it): {r['life_hit']}. Later, only if the doctor makes room "
         f"for feelings, the real fear: {r['fear']}.",

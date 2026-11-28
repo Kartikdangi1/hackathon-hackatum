@@ -94,7 +94,8 @@ def parse(bundle: dict) -> dict:
                 out["omitted"] = out.get("omitted", 0) + 1     # oncology: out of scope for a GP history twin
                 continue
             year = str(r.get("onsetDateTime", ""))[:4]
-            label = f"{item} (since {year})" if year.isdigit() else item
+            ago = max(1, now.year - int(year)) if year.isdigit() else 0
+            label = f"{item} (since {year}, about {ago} years ago)" if year.isdigit() else item
             status = _status(r, "clinicalStatus")
             if _status(r, "verificationStatus") in ("provisional", "differential"):
                 out["working_dx"].append(item)
@@ -112,7 +113,9 @@ def parse(bundle: dict) -> dict:
                 if entry not in out["meds"]:
                     out["meds"].append(entry)
         elif t == "AllergyIntolerance":
-            a = _text(r.get("code")) or _notes(r)
+            a = re.sub(r"\s*\((finding|substance|product|organism)\)$", "", _text(r.get("code")) or _notes(r)).strip()
+            if re.search(r"(?i)disposition|allergic state|propensity", a):
+                continue                                # chart wording, not an allergen
             if a and a not in out["allergies"]:
                 out["allergies"].append(a)
         elif t == "FamilyMemberHistory":
@@ -159,7 +162,7 @@ def parse(bundle: dict) -> dict:
         out["observations"].insert(0, {"topic": "tobacco smoking status", "value": out["smoking"], "smoking": True,
                                        "social": True})
     out["conditions"] = out["conditions"][:10]
-    out["meds"] = out["meds"][:8]
+    out["meds"] = out["meds"][:12]
     return out
 
 
@@ -238,6 +241,9 @@ PROMPT = ("You are a senior OSCE case author. Turn this DE-IDENTIFIED clinical r
           "background the student must uncover: put at least 2 tier-1 facts about the complaint itself, one of "
           "them the timeline (when it started, how often, how long it lasts, in concrete words like 'about three "
           "weeks ago'). Do not invent fever or other acute findings that the record does not show. "
+          "Medication facts may only name medicines from the record's 'meds' list (in lay words, e.g. 'my "
+          "heart tablets'); never add a medicine class the list does not contain (no 'water tablets' without a "
+          "diuretic). Never imply events the record does not show (no 'in hospital again' without a recorded admission). "
           "Add one tier-1 fact with id 'past_history': what the patient knows about their own past (known "
           "conditions in lay words with roughly when, and that they had blood tests recently if labs are listed). "
           "Every tier-2 fact needs its own topic-specific 'minimised' line WITHOUT numbers, and the tier-3 fact "

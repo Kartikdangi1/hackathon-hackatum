@@ -230,6 +230,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question)
         probs += validate.guarded_numbers(sp, case, g["allowed"], g["withheld"], g["state"]["said"])
         probs += validate.false_denials(sp, case)
+        probs += validate.wrong_name(sp, case)
         probs += validate.invented_people(sp, case, inner_life.block(t.case, t.patient) + " " + question)
         if t.visit == "results" and (w := bad_news.leaked_news(case, sp, t.history)):
             probs.append(f'you said the test result ("{w}") before the doctor told you; you do not know it yet')

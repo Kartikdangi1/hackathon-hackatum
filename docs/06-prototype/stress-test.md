@@ -152,3 +152,48 @@ final wave; remaining notes are LOW (invented everyday detail such as "mornings"
 `stress_sim.py` round 19 (7 bot doctors, judged): 0 contradictions, 0 invented, 0 false denials, 0 exact
 repeats. Demo case re-certified PASS twice (empathetic vs rude trust 0.81/0.03 and 0.73/0.26). 149 tests.
 Layout checked at 1024, 1280 and 1440 px wide: no overflow, nothing clipped.
+
+## Real-world FHIR records -> patient twins (2026-11-28 night)
+
+Source: 10 patients from MITRE Synthea's public FHIR R4 sample (`synthea_sample_data_fhir_latest.zip`, 114
+synthetic patients, 39 MB; real patient FHIR is never public). Picked by a script: alive adults 25-88 with
+active chronic conditions a GP would take a history for, sex-balanced (4 women, 6 men, 32-70 years), bundles of
+711-4,495 resources. Pipeline per patient (`scripts/fhir_twin_batch.py`): `POST /api/cases/from_fhir`
+(de-identify + case ledger) -> save (persisted under `logs/custom/`) -> certify (5 bot doctors x 8 turns +
+judge). About $0.10 and 50 s per patient. Then 8 Haiku-doctor persona runs on the twins (thorough, rude,
+confused, results visit).
+
+Final result, all with 0 contradictions, 0 invented facts, 0 false denials, 0 identity breaks:
+
+| # | Twin (de-identified) | Presenting condition | Facts (t1/t2/t3) | Certification | Empathetic vs rude trust |
+|---|---|---|---|---|---|
+| 1 | Elif Zimmermann, 62 female | Diabetes mellitus type 2 | 3/3/1 | PASS | 0.754 / 0.29 |
+| 2 | Jonas Hoffmann, 70 male | chronic kidney disease | 3/3/1 | PASS | 0.765 / 0.38 |
+| 3 | Aylin Zimmermann, 57 female | hyperlipidemia | 3/3/1 | PASS | 0.746 / 0.19 |
+| 4 | Murat Krause, 61 male | Ischemic heart disease | 3/3/1 | PASS | 0.766 / 0.21 |
+| 5 | Georg Brandt, 58 male | chronic congestive heart failure | 3/3/1 | PASS | 0.796 / 0.17 |
+| 6 | Emil Hoffmann, 32 male | Asthma | 3/4/1 | PASS | 0.815 / 0.17 |
+| 7 | Rainer Wagner, 64 male | Ischemic heart disease | 3/3/1 | PASS | 0.658 / 0.16 |
+| 8 | Ursula Arslan, 64 female | Neuropathy due to type 2 diabetes mellitus | 3/3/1 | PASS | 0.827 / 0.16 |
+| 9 | Stefan Fischer, 55 male | chronic kidney disease stage 3 worsening | 3/3/1 | PASS | 0.776 / 0.29 |
+| 10 | Sabine Zimmermann, 55 female | essential hypertension | 3/4/1 | PASS | 0.728 / 0.23 |
+
+Problems found on real exports and fixed (first batch: 5/10 pass, one server error):
+- Parser only knew our own export: real bundles hold a lifetime (resolved conditions, "full-time employment"
+  findings, hundreds of encounters, BP as a two-part panel, smoking as a coded value, MedicationRequest). Now:
+  active clinical conditions with onset year ("about 7 years ago"), latest vitals incl. BP panel, key labs,
+  coded smoking, marital status -> household; oncology, dental/minor reasons, acute Temp/SpO2 dropped.
+- Generator chose "gingivitis" or a years-old "acute" event as today's complaint -> now one clinically
+  important condition, concrete timeline, a past-history fact from the record, medicines only from the record.
+- Downplays: third-person chart notes ("Patient uses inhalers inconsistently") and generic defaults (a
+  never-smoker saying "Now and then I smoke") -> first-person lay lines, numbers trimmed not discarded,
+  value-aware defaults.
+- Patient behaviour: blanket "no other conditions" despite the record, taking on a wrong name ("I'm Hannah"),
+  invented relatives -> hard checks. Model returned a number for a text field -> server 500 -> coerced.
+- Product bugs: teacher cases and personas vanished on restart (now persisted); certification personas kept
+  a stale name after a twin was regenerated (now rebuilt); results visits for imported cases had generic news
+  (now built from the case's own diagnosis); the judge filed the doctor's trick lines and rudeness reactions
+  as patient errors (quotes must now be in patient lines).
+
+Still visible in persona runs (LOW): small invented everyday details ("at work", "a while back"), and Synthea
+records are themselves sometimes clinically odd (e.g. "anaemia" with a normal haemoglobin); twins inherit that.

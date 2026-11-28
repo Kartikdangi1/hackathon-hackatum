@@ -156,3 +156,10 @@ def test_emphasis_keeps_its_word_and_new_people_are_flagged():
     case = _case("demo_angina", "demo_og")
     assert validate.invented_people("My brother smokes too.", case)
     assert not validate.invented_people("My wife worries, the kids are grown.", case)
+
+
+def test_patient_never_takes_on_a_wrong_name():
+    c = {"identity": {"name": "Ingrid Zimmermann"}}
+    assert validate.wrong_name("I'm Hannah, and I just want to know.", c)
+    for ok in ("I'm Ingrid, actually.", "I'm fine, thanks.", "I'm worried."):
+        assert not validate.wrong_name(ok, c), ok
