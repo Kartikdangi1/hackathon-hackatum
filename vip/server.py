@@ -275,6 +275,10 @@ class AvatarSpecReq(BaseModel):
     opener: str = "direct"
     fact_ids: list[str] = []
     bluffing: bool = False
+    emotion: str = "auto"
+    emotion_mix: dict[str, float] = {}
+    expression_intensity: float = 1.0
+    facs_overrides: dict[str, float] = {}
 
 
 @lru_cache(maxsize=8)
@@ -315,7 +319,7 @@ def voice_plan(v: VoicePlan) -> dict:
 
 @app.post("/api/avatar/spec")
 def avatar_spec(req: AvatarSpecReq) -> dict:
-    """Standalone Avatar Generator SDK endpoint for custom age/gender/persona/trust vectors."""
+    """Standalone Avatar Generator SDK endpoint for custom age/gender/persona/trust/expression vectors."""
     return avatar.build_avatar_spec(
         case_id=req.case,
         patient=req.patient,
@@ -326,6 +330,10 @@ def avatar_spec(req: AvatarSpecReq) -> dict:
         opener=req.opener,
         fact_ids=req.fact_ids,
         bluffing=req.bluffing,
+        emotion=req.emotion,
+        emotion_mix=req.emotion_mix,
+        expression_intensity=req.expression_intensity,
+        facs_overrides=req.facs_overrides,
     )
 
 

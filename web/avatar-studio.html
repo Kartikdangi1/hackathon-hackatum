@@ -10,8 +10,8 @@
   @media (max-width: 1180px) { .studio-grid { grid-template-columns: 1fr; } }
   .stage-box { position:sticky; top:16px; }
   .stage-mount { width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#1b2436; box-shadow:0 16px 40px rgba(0,0,0,0.45); position:relative; }
-  .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
-  .chip { padding:6px 10px; font-size:12px; border-radius:999px; background:#0e1430; color:var(--ink); border:1px solid var(--line); font-weight:500; cursor:pointer; }
+  .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+  .chip { padding:5px 10px; font-size:12px; border-radius:999px; background:#0e1430; color:var(--ink); border:1px solid var(--line); font-weight:500; cursor:pointer; }
   .chip:hover, .chip.active { border-color:var(--accent); background:rgba(46,230,182,0.14); color:var(--accent); }
   .slider-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px 14px; }
   .slider-item label { margin-bottom:2px; display:flex; justify-content:space-between; font-size:12px; }
@@ -22,7 +22,7 @@
   .code-box { background:#080c18; border:1px solid var(--line); border-radius:8px; padding:12px; font:11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; color:#cfe3ff; white-space:pre-wrap; word-break:break-word; margin:8px 0 14px; }
   .facs-bars { display:grid; grid-template-columns: 1fr 1fr; gap:6px 12px; font-size:11px; color:var(--quiet); margin-top:10px; }
   .facs-bar { display:flex; align-items:center; gap:6px; }
-  .facs-bar span:first-child { width:92px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .facs-bar span:first-child { width:96px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .facs-track { flex:1; height:5px; background:#0e1430; border-radius:99px; overflow:hidden; }
   .facs-fill { height:100%; background:var(--doc); }
   .unlock-badges { display:flex; gap:8px; margin-top:10px; }
@@ -30,18 +30,23 @@
   .ubadge.open { border-color:rgba(46,230,182,0.5); color:var(--accent); background:rgba(46,230,182,0.08); }
   .section-head { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
   .section-head:first-child { margin-top:0; }
+  details.sculptor { margin-top:12px; background:#0e1430; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  details.sculptor summary { cursor:pointer; font-size:12.5px; font-weight:600; color:var(--ink); }
+  .sculptor-head { display:flex; justify-content:space-between; align-items:center; margin:10px 0 8px; font-size:11.5px; color:var(--quiet); }
+  .mini-btn { padding:4px 9px; font-size:11px; border-radius:6px; background:#1c284b; color:var(--ink); border:1px solid var(--line); cursor:pointer; }
+  .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
 </style>
 </head>
 <body>
 <header class="topbar">
   <div>
-    <h1>VIP Avatar Generator &amp; SDK <span>Human Embodiment · Persona &amp; Adaptive Trust Engine</span></h1>
+    <h1>VIP Avatar Generator &amp; SDK <span>Human Embodiment · 16 Expressions &amp; Flexible FACS Engine</span></h1>
   </div>
   <a class="studio-link" href="/">← Back to Live Consultation</a>
 </header>
 
 <div class="studio-grid">
-  <!-- Column 1: Live WebGL2 Human Patient Stage + Real-Time FACS & Nonverbal Telemetry -->
+  <!-- Column 1: Live WebGL2 Human Patient Stage + Real-Time FACS Telemetry -->
   <section class="stage-box">
     <div id="studio-mount" class="stage-mount"></div>
     <div class="avatar-meta" style="padding:12px 2px 0;">
@@ -59,7 +64,7 @@
     </div>
   </section>
 
-  <!-- Column 2: Generator Controls (Age, Gender, Persona Vector, Adaptive Trust Vector, Conversation Triggers) -->
+  <!-- Column 2: Demographics, Persona Vector, 16-Expression Mixer & Direct FACS Sculptor -->
   <section>
     <div class="section-head">1. Patient Demographics Generator (Age &amp; Gender)</div>
     <div class="chip-row" id="patient-presets">
@@ -87,7 +92,71 @@
       </div>
     </div>
 
-    <div class="section-head">2. Persona Parameter Vector (Patient Engine Dials)</div>
+    <div class="section-head">2. 16-Expression Palette, Blend Mixer &amp; Intensity</div>
+    <div class="chip-row" id="emotion-chips">
+      <button class="chip active" data-em="auto">Auto (vectors)</button>
+      <button class="chip" data-em="attentive">Attentive</button>
+      <button class="chip" data-em="guarded">Guarded</button>
+      <button class="chip" data-em="wry_deflecting">Wry Smirk</button>
+      <button class="chip" data-em="anxious">Anxious</button>
+      <button class="chip" data-em="puzzled">Puzzled</button>
+      <button class="chip" data-em="skeptical">Skeptical</button>
+      <button class="chip" data-em="in_pain">In Pain</button>
+      <button class="chip" data-em="frustrated">Frustrated</button>
+      <button class="chip" data-em="surprised">Surprised</button>
+      <button class="chip" data-em="exhausted">Exhausted</button>
+      <button class="chip" data-em="tearful">Tearful</button>
+      <button class="chip" data-em="ashamed">Ashamed</button>
+      <button class="chip" data-em="vulnerable">Vulnerable</button>
+      <button class="chip" data-em="relieved">Relieved</button>
+      <button class="chip" data-em="warm_laugh">Warm Laugh</button>
+      <button class="chip" data-em="thinking">Thinking</button>
+    </div>
+
+    <div class="slider-grid">
+      <div class="slider-item">
+        <label><span>Expression intensity</span><b id="v-intensity">1.00×</b></label>
+        <input id="in-intensity" type="range" min="0.3" max="1.6" step="0.05" value="1.0">
+      </div>
+      <div>
+        <label style="margin-bottom:2px">Blend secondary emotion
+          <select id="in-blend-em">
+            <option value="none">none (single expression)</option>
+            <option value="in_pain">in_pain (wince)</option>
+            <option value="wry_deflecting">wry_deflecting (smirk)</option>
+            <option value="skeptical">skeptical (asym brow)</option>
+            <option value="anxious">anxious</option>
+            <option value="tearful">tearful</option>
+            <option value="exhausted">exhausted</option>
+            <option value="frustrated">frustrated</option>
+            <option value="relieved">relieved</option>
+            <option value="warm_laugh">warm_laugh</option>
+            <option value="surprised">surprised</option>
+            <option value="thinking">thinking</option>
+          </select>
+        </label>
+      </div>
+      <div class="slider-item">
+        <label><span>Secondary blend weight</span><b id="v-blend-w">0%</b></label>
+        <input id="in-blend-w" type="range" min="0" max="1" step="0.05" value="0">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:6px;padding-bottom:6px;">
+        <button class="mini-btn" id="micro-worry" type="button">Flash Worry</button>
+        <button class="mini-btn" id="micro-pain" type="button">Flash Pain</button>
+        <button class="mini-btn" id="micro-skep" type="button">Flash Brow</button>
+      </div>
+    </div>
+
+    <details class="sculptor" id="facs-sculptor">
+      <summary>Direct FACS &amp; Asymmetric Muscle Sculptor (Custom Overrides)</summary>
+      <div class="sculptor-head">
+        <span>Drag any muscle slider to sculpt custom expressions on top of the active state.</span>
+        <button class="mini-btn" id="reset-facs" type="button">Reset Overrides</button>
+      </div>
+      <div class="slider-grid" id="sculptor-sliders"></div>
+    </details>
+
+    <div class="section-head">3. Persona Vector &amp; Adaptive Trust Dials</div>
     <div class="chip-row" id="persona-presets">
       <button class="chip active" data-p="downplayer">Dry-humoured downplayer</button>
       <button class="chip" data-p="anxious">Anxious catastrophiser</button>
@@ -100,54 +169,34 @@
       <div class="slider-item"><label><span>anxiety (AU1+4, blink/breath)</span><b id="v-anxiety">0.25</b></label><input id="p-anxiety" type="range" min="0" max="1" step="0.01" value="0.25"></div>
       <div class="slider-item"><label><span>openness (posture/eye contact)</span><b id="v-openness">0.25</b></label><input id="p-openness" type="range" min="0" max="1" step="0.01" value="0.25"></div>
       <div class="slider-item"><label><span>humour (wry deflection)</span><b id="v-humour">0.80</b></label><input id="p-humour" type="range" min="0" max="1" step="0.01" value="0.80"></div>
-      <div class="slider-item"><label><span>vocabulary (jargon clarity)</span><b id="v-vocabulary">0.20</b></label><input id="p-vocabulary" type="range" min="0" max="1" step="0.01" value="0.20"></div>
-      <div class="slider-item"><label><span>θ₃ (Tier-3 fear threshold)</span><b id="v-theta3">0.70</b></label><input id="p-theta3" type="range" min="0.2" max="0.95" step="0.01" value="0.70"></div>
-    </div>
-
-    <div class="section-head">3. Live Adaptive Trust Vector &amp; Emotion State</div>
-    <div class="slider-grid">
       <div class="slider-item"><label><span>Rapport (warmth / open Qs)</span><b id="v-rap">0.35</b></label><input id="tv-rapport" type="range" min="0" max="1" step="0.01" value="0.35"></div>
-      <div class="slider-item"><label><span>Emotional safety (non-judgement)</span><b id="v-saf">0.32</b></label><input id="tv-safety" type="range" min="0" max="1" step="0.01" value="0.32"></div>
-      <div class="slider-item"><label><span>Clinical confidence (plain words)</span><b id="v-cli">0.47</b></label><input id="tv-clinical" type="range" min="0" max="1" step="0.01" value="0.47"></div>
-      <div>
-        <label style="margin-bottom:2px">Emotion mode
-          <select id="in-emotion">
-            <option value="auto">auto (computed from vectors)</option>
-            <option value="guarded">guarded</option>
-            <option value="wry_deflecting">wry_deflecting (dry smirk)</option>
-            <option value="anxious">anxious (worry AU1+4)</option>
-            <option value="puzzled">puzzled (jargon confusion)</option>
-            <option value="ashamed">ashamed (gaze aversion)</option>
-            <option value="vulnerable">vulnerable (Tier-3 fear)</option>
-            <option value="relieved">relieved (warmth AU6+12)</option>
-            <option value="attentive">attentive</option>
-          </select>
-        </label>
-      </div>
+      <div class="slider-item"><label><span>Emotional safety</span><b id="v-saf">0.32</b></label><input id="tv-safety" type="range" min="0" max="1" step="0.01" value="0.32"></div>
+      <div class="slider-item"><label><span>Clinical confidence</span><b id="v-cli">0.47</b></label><input id="tv-clinical" type="range" min="0" max="1" step="0.01" value="0.47"></div>
+      <div class="slider-item"><label><span>θ₃ (Tier-3 fear threshold)</span><b id="v-theta3">0.70</b></label><input id="p-theta3" type="range" min="0.2" max="0.95" step="0.01" value="0.70"></div>
     </div>
 
     <div class="section-head">4. Simulate Real Conversation Events</div>
     <div class="event-grid">
-      <button class="event-btn" id="ev-speak">🗣️ Speak opening line (lip-sync)</button>
-      <button class="event-btn" id="ev-chest">🫀 Chest tightness + arm guard</button>
+      <button class="event-btn" id="ev-speak">🗣️ Speak opening line (smooth lip-sync)</button>
+      <button class="event-btn" id="ev-chest">🫀 Acute chest tightness (pain wince)</button>
       <button class="event-btn" id="ev-empathy">💚 Doctor shows empathy (+trust)</button>
-      <button class="event-btn" id="ev-jargon">🩺 Doctor uses jargon ("dyspnoea?")</button>
-      <button class="event-btn" id="ev-bluff">🚬 Sensitive Q: bluff + shrug</button>
-      <button class="event-btn" id="ev-tier3">💔 Unlock Tier-3 fear (father died at 58)</button>
-      <button class="event-btn" id="ev-sigh">😮‍💨 Audible sigh + chest heave</button>
+      <button class="event-btn" id="ev-jargon">🩺 Doctor uses jargon (puzzled tilt)</button>
+      <button class="event-btn" id="ev-bluff">🚬 Sensitive Q: bluff + wry shrug</button>
+      <button class="event-btn" id="ev-tier3">💔 Tier-3 fear (tearful / vulnerable)</button>
+      <button class="event-btn" id="ev-laugh">😄 Shared dry joke (warm laugh)</button>
       <button class="event-btn" id="ev-listen">👂 Doctor speaking (listening nods)</button>
     </div>
   </section>
 
-  <!-- Column 3: Easy Copy-Paste SDK Snippets (JS + Web Component + Python Patient Engine) -->
+  <!-- Column 3: Easy Copy-Paste SDK Snippets -->
   <section>
-    <div class="section-head">Plug-and-Play JS SDK (3 Lines)</div>
+    <div class="section-head">Plug-and-Play JS SDK</div>
     <pre class="code-box" id="code-js"></pre>
 
     <div class="section-head">HTML Web Component (1 Line)</div>
     <pre class="code-box" id="code-html"></pre>
 
-    <div class="section-head">Future Patient Engine (`vip/engine.py`) Hook</div>
+    <div class="section-head">Patient Engine (`vip/avatar.py`) Hook</div>
     <pre class="code-box" id="code-py"></pre>
   </section>
 </div>
@@ -157,23 +206,71 @@ import { createPatientAvatar, PERSONA_PRESETS } from "/static/avatar-sdk.js";
 
 const $ = (id) => document.getElementById(id);
 let currentName = "Thomas Berger";
-let lastTurnFlags = {};
+let selectedEmotion = "auto";
+let activeOverrides = {};
 
 const avatar = await createPatientAvatar($("studio-mount"), {
   identity: { name: currentName, age: 58, gender: "male" },
   persona: "downplayer",
 });
 
-const FACS_KEYS = [
+const FACS_DISPLAY = [
   ["au1_inner_brow_raise", "AU1 Inner brow"],
+  ["au2_outer_brow_raise", "AU2 Outer brow"],
   ["au4_brow_lowerer", "AU4 Brow knit"],
-  ["au6_cheek_raiser", "AU6 Cheek warm"],
-  ["au7_lid_tightener", "AU7 Lid squint"],
+  ["au6_cheek_raiser", "AU6 Cheek/Crow"],
+  ["au9_nose_wrinkler", "AU9 Pain wince"],
   ["au12_lip_corner_puller", "AU12 Smile"],
   ["au12_asymmetric_smirk", "Smirk (bluff)"],
   ["au15_lip_corner_depressor", "AU15 Sadness"],
-  ["au23_lip_tightener", "AU23 Lip press"],
+  ["au20_lip_stretcher", "AU20 Grimace"],
+  ["au43_lid_droop", "AU43 Lid droop"],
 ];
+
+const SCULPT_DEFS = [
+  ["brow_asymmetry", "Brow Asym (L↔R)", -1, 1, 0.05, 0],
+  ["au1_inner_brow_raise", "AU1 Inner Brow", 0, 1, 0.05, 0],
+  ["au2_outer_brow_raise", "AU2 Arch Lift", 0, 1, 0.05, 0],
+  ["au4_brow_lowerer", "AU4 Brow Knit", 0, 1, 0.05, 0],
+  ["au5_upper_lid_raiser", "AU5 Eyes Wide", 0, 1, 0.05, 0],
+  ["au43_lid_droop", "AU43 Heavy Lids", 0, 0.85, 0.05, 0],
+  ["au6_cheek_raiser", "AU6 Cheek/Crow", 0, 1, 0.05, 0],
+  ["au9_nose_wrinkler", "AU9 Nose Wince", 0, 1, 0.05, 0],
+  ["au12_lip_corner_puller", "AU12 Smile", 0, 1, 0.05, 0],
+  ["au12_asymmetric_smirk", "Asym Smirk", 0, 1, 0.05, 0],
+  ["au15_lip_corner_depressor", "AU15 Sadness", 0, 1, 0.05, 0],
+  ["au20_lip_stretcher", "AU20 Grimace", 0, 1, 0.05, 0],
+  ["au23_lip_tightener", "AU23 Lip Press", 0, 1, 0.05, 0],
+  ["au26_jaw_drop", "AU26 Jaw Part", 0, 0.6, 0.03, 0],
+  ["tear_film", "Wet Tear Film", 0, 1, 0.05, 0],
+  ["head_roll", "Head Tilt (°)", -7, 7, 0.5, 0],
+];
+
+$("sculptor-sliders").innerHTML = SCULPT_DEFS.map(([k, label, min, max, step, def]) =>
+  `<div class="slider-item"><label><span>${label}</span><b id="sv-${k}">${def}</b></label><input id="sc-${k}" data-fk="${k}" type="range" min="${min}" max="${max}" step="${step}" value="${def}"></div>`
+).join("");
+
+SCULPT_DEFS.forEach(([k]) => {
+  $(`sc-${k}`).oninput = (e) => {
+    const val = +e.target.value;
+    $(`sv-${k}`).textContent = val.toFixed(2);
+    activeOverrides[k] = val;
+    avatar.setFacsOverride(activeOverrides);
+    renderTelemetry();
+    renderCodeSnippets();
+  };
+});
+
+$("reset-facs").onclick = () => {
+  activeOverrides = {};
+  avatar.setFacsOverride(null);
+  SCULPT_DEFS.forEach(([k, , , , , def]) => {
+    $(`sc-${k}`).value = def;
+    $(`sv-${k}`).textContent = def;
+  });
+  renderTelemetry();
+  renderCodeSnippets();
+};
 
 function readPersonaFromSliders() {
   return {
@@ -184,7 +281,7 @@ function readPersonaFromSliders() {
     anxiety: +$("p-anxiety").value,
     openness: +$("p-openness").value,
     humour: +$("p-humour").value,
-    vocabulary: +$("p-vocabulary").value,
+    vocabulary: 0.25,
   };
 }
 
@@ -196,20 +293,31 @@ function readTrustVector() {
   return { rapport, emotional_safety, clinical_confidence, composite };
 }
 
+function buildEmotionMix() {
+  const sec = $("in-blend-em").value;
+  const secW = +$("in-blend-w").value;
+  if (sec !== "none" && secW > 0.01) {
+    const base = selectedEmotion === "auto" ? "attentive" : selectedEmotion;
+    return { [base]: 1.0, [sec]: secW };
+  }
+  return null;
+}
+
 async function syncAll(extraTurn = {}, fireImpulses = true) {
-  lastTurnFlags = extraTurn;
   const age = +$("in-age").value;
   const gender = $("in-gender").value;
   const p = readPersonaFromSliders();
   const tv = readTrustVector();
-  const emotion = $("in-emotion").value;
+  const intensity = +$("in-intensity").value;
+  const mix = buildEmotionMix();
 
   $("v-age").textContent = age;
+  $("v-intensity").textContent = `${intensity.toFixed(2)}×`;
+  $("v-blend-w").textContent = `${Math.round(+$("in-blend-w").value * 100)}%`;
   $("v-bluff").textContent = p.bluff.toFixed(2);
   $("v-anxiety").textContent = p.anxiety.toFixed(2);
   $("v-openness").textContent = p.openness.toFixed(2);
   $("v-humour").textContent = p.humour.toFixed(2);
-  $("v-vocabulary").textContent = p.vocabulary.toFixed(2);
   $("v-theta3").textContent = p.theta_by_tier[3].toFixed(2);
   $("v-rap").textContent = tv.rapport.toFixed(2);
   $("v-saf").textContent = tv.emotional_safety.toFixed(2);
@@ -220,12 +328,14 @@ async function syncAll(extraTurn = {}, fireImpulses = true) {
   avatar.update({
     trust: tv.composite,
     trust_vector: tv,
-    emotion,
+    emotion: selectedEmotion,
+    emotion_mix: mix || undefined,
+    expressionIntensity: intensity,
     ...extraTurn,
   }, { impulses: fireImpulses });
 
   renderTelemetry();
-  renderCodeSnippets(age, gender, p, tv);
+  renderCodeSnippets();
 }
 
 function renderTelemetry() {
@@ -238,36 +348,48 @@ function renderTelemetry() {
     ? `${m.primary} ↔ ${m.secondary} (${Math.round(m.blend * 100)}%)`
     : `${m.primary} (100%)`;
   $("st-morph-info").textContent =
-    `Morph: ${morphLabel} · Blink ${Math.round(st.nonverbal.blink_rate_per_min)}/m · Breath ${Math.round(st.nonverbal.breath_rate_per_min)}/m · Eye contact ${Math.round(st.nonverbal.eye_contact * 100)}%`;
+    `Morph: ${morphLabel} · Intensity ${snap.expressionIntensity.toFixed(2)}× · Blink ${Math.round(st.nonverbal.blink_rate_per_min)}/m · Eye contact ${Math.round(st.nonverbal.eye_contact * 100)}%`;
 
   $("ub-t2").className = "ubadge" + (st.unlocks.tier_2 ? " open" : "");
   $("ub-t2").textContent = `Tier 2 · ${st.unlocks.tier_2 ? "Unlocked" : "Locked"}`;
   $("ub-t3").className = "ubadge" + (st.unlocks.tier_3 ? " open" : "");
   $("ub-t3").textContent = `Tier 3 (≥${st.unlocks.theta_by_tier[3]}) · ${st.unlocks.tier_3 ? "Unlocked" : "Locked"}`;
 
-  $("facs-list").innerHTML = FACS_KEYS.map(([k, label]) => {
-    const val = Math.round((st.facs[k] || 0) * 100);
+  $("facs-list").innerHTML = FACS_DISPLAY.map(([k, label]) => {
+    const raw = activeOverrides[k] ?? st.facs[k] ?? 0;
+    const val = Math.min(100, Math.round(raw * 100));
     return `<div class="facs-bar"><span>${label}</span><div class="facs-track"><div class="facs-fill" style="width:${val}%"></div></div><b>${val}%</b></div>`;
   }).join("");
 }
 
-function renderCodeSnippets(age, gender, p, tv) {
+function renderCodeSnippets() {
+  const age = +$("in-age").value;
+  const gender = $("in-gender").value;
+  const p = readPersonaFromSliders();
+  const tv = readTrustVector();
+  const intensity = +$("in-intensity").value;
+  const mix = buildEmotionMix();
+  const exprCall = mix
+    ? `avatar.blendExpressions(${JSON.stringify(mix)}, { intensity: ${intensity} });`
+    : selectedEmotion !== "auto"
+      ? `avatar.setExpression("${selectedEmotion}", { intensity: ${intensity} });`
+      : `avatar.updateConversation({ trust: ${tv.composite}, trustVector: { rapport: ${tv.rapport}, emotionalSafety: ${tv.emotional_safety}, clinicalConfidence: ${tv.clinical_confidence} } });`;
+  const ovLine = Object.keys(activeOverrides).length
+    ? `\navatar.setFacsOverride(${JSON.stringify(activeOverrides)});`
+    : "";
+
   $("code-js").textContent =
 `import { createPatientAvatar } from "/static/avatar-sdk.js";
 
 const avatar = await createPatientAvatar("#mount", {
   identity: { name: "${currentName}", age: ${age}, gender: "${gender}" },
-  persona: { bluff: ${p.bluff}, anxiety: ${p.anxiety}, openness: ${p.openness}, humour: ${p.humour}, vocabulary: ${p.vocabulary} },
+  persona: { bluff: ${p.bluff}, anxiety: ${p.anxiety}, openness: ${p.openness}, humour: ${p.humour} },
 });
-avatar.connectAudioStream(remoteStream); // WebRTC / TTS lip-sync
-avatar.updateConversation({
-  trust: ${tv.composite},
-  trustVector: { rapport: ${tv.rapport}, emotionalSafety: ${tv.emotional_safety}, clinicalConfidence: ${tv.clinical_confidence} },
-});`;
+${exprCall}${ovLine}`;
 
   $("code-html").textContent =
 `<script type="module" src="/static/avatar-sdk.js"><\/script>
-<patient-avatar name="${currentName}" age="${age}" gender="${gender}" trust="${tv.composite}"></patient-avatar>`;
+<patient-avatar name="${currentName}" age="${age}" gender="${gender}" emotion="${selectedEmotion}" intensity="${intensity}"></patient-avatar>`;
 
   $("code-py").textContent =
 `from vip import avatar
@@ -275,12 +397,15 @@ avatar.updateConversation({
 spec = avatar.build_avatar_spec(
     case_id="chest_pain",
     identity_overrides={"name": "${currentName}", "age": ${age}, "gender": "${gender}"},
-    trait_overrides={"bluff": ${p.bluff}, "anxiety": ${p.anxiety}, "openness": ${p.openness}},
-    state={"trust": ${tv.composite}, "trust_vector": {
-        "rapport": ${tv.rapport}, "emotional_safety": ${tv.emotional_safety}, "clinical_confidence": ${tv.clinical_confidence}
-    }},
-    question=doctor_utterance,
+    emotion="${selectedEmotion}",
+    ${mix ? `emotion_mix=${JSON.stringify(mix)},\n    ` : ""}expression_intensity=${intensity},
+    state={"trust": ${tv.composite}},
 )`;
+}
+
+function selectEmotionChip(em) {
+  selectedEmotion = em;
+  document.querySelectorAll("#emotion-chips .chip").forEach((c) => c.classList.toggle("active", c.dataset.em === em));
 }
 
 function loadPersonaPreset(pid) {
@@ -289,12 +414,11 @@ function loadPersonaPreset(pid) {
   $("p-anxiety").value = p.anxiety;
   $("p-openness").value = p.openness;
   $("p-humour").value = p.humour;
-  $("p-vocabulary").value = p.vocabulary;
   $("p-theta3").value = p.theta_by_tier[3];
   $("tv-rapport").value = p.trust_start;
   $("tv-safety").value = Math.max(0.1, +(p.trust_start - 0.05 * p.bluff).toFixed(2));
   $("tv-clinical").value = Math.min(0.95, +(p.trust_start + 0.12).toFixed(2));
-  $("in-emotion").value = "auto";
+  selectEmotionChip("auto");
   document.querySelectorAll("#persona-presets .chip").forEach((c) => c.classList.toggle("active", c.dataset.p === pid));
 }
 
@@ -310,14 +434,23 @@ document.querySelectorAll("#patient-presets .chip").forEach((btn) => {
   };
 });
 
+document.querySelectorAll("#emotion-chips .chip").forEach((btn) => {
+  btn.onclick = () => { selectEmotionChip(btn.dataset.em); syncAll(); };
+});
+
 document.querySelectorAll("#persona-presets .chip").forEach((btn) => {
   btn.onclick = () => { loadPersonaPreset(btn.dataset.p); syncAll(); };
 });
 
-["in-age", "in-gender", "p-bluff", "p-anxiety", "p-openness", "p-humour", "p-vocabulary", "p-theta3",
- "tv-rapport", "tv-safety", "tv-clinical", "in-emotion"].forEach((id) => {
+["in-age", "in-gender", "in-intensity", "in-blend-em", "in-blend-w",
+ "p-bluff", "p-anxiety", "p-openness", "p-humour", "p-theta3",
+ "tv-rapport", "tv-safety", "tv-clinical"].forEach((id) => {
   $(id).oninput = () => syncAll({}, false);
 });
+
+$("micro-worry").onclick = () => avatar.flashMicroExpression("suppressed_worry", 0.88, 360);
+$("micro-pain").onclick = () => avatar.flashMicroExpression("pain_twinge", 0.90, 380);
+$("micro-skep").onclick = () => avatar.flashMicroExpression("skeptical_flash", 0.90, 420);
 
 function speakSample(line) {
   if ("speechSynthesis" in window) {
@@ -335,7 +468,7 @@ function speakSample(line) {
 
 $("ev-speak").onclick = () => speakSample("Honestly, it's probably nothing. My wife made me book this appointment.");
 $("ev-chest").onclick = () => {
-  $("in-emotion").value = "auto";
+  selectEmotionChip("in_pain");
   syncAll({ sensitive: true, chestDistress: true, fact_ids: ["cc_tight"] });
   avatar.triggerGesture("chest_touch", 0.85);
   speakSample("It feels like a tight band right across the middle of my chest when I climb the depot stairs.");
@@ -343,17 +476,17 @@ $("ev-chest").onclick = () => {
 $("ev-empathy").onclick = () => {
   $("tv-rapport").value = Math.min(1, +$("tv-rapport").value + 0.12);
   $("tv-safety").value = Math.min(1, +$("tv-safety").value + 0.14);
-  $("in-emotion").value = "auto";
+  selectEmotionChip("relieved");
   syncAll({ empathy: true, openQuestion: true });
 };
 $("ev-jargon").onclick = () => {
   $("tv-clinical").value = Math.max(0, +$("tv-clinical").value - 0.16);
-  $("in-emotion").value = "auto";
+  selectEmotionChip("puzzled");
   syncAll({ jargon: true });
   speakSample("Sorry, doctor... what does exertional dyspnoea mean?");
 };
 $("ev-bluff").onclick = () => {
-  $("in-emotion").value = "auto";
+  selectEmotionChip("wry_deflecting");
   syncAll({ sensitive: true, bluffing: true, opener: "deflect", fact_ids: ["smoking"] });
   avatar.triggerGesture("shrug", 0.85);
   speakSample("Smoking? Oh, just now and then, nothing crazy.");
@@ -361,23 +494,23 @@ $("ev-bluff").onclick = () => {
 $("ev-tier3").onclick = () => {
   $("tv-rapport").value = Math.max(+$("tv-rapport").value, 0.78);
   $("tv-safety").value = Math.max(+$("tv-safety").value, 0.76);
-  $("in-emotion").value = "auto";
+  selectEmotionChip("tearful");
   syncAll({ sensitive: true, empathy: true, fact_ids: ["family_hx"], opener: "sigh" });
   avatar.triggerGesture("chest_touch", 0.70);
   speakSample("My dad died of a heart attack at fifty-eight... the exact age I am now.");
 };
-$("ev-sigh").onclick = () => {
-  $("in-emotion").value = "auto";
-  syncAll({ opener: "sigh", sensitive: true });
+$("ev-laugh").onclick = () => {
+  selectEmotionChip("warm_laugh");
+  syncAll({ empathy: true, opener: "laugh" });
 };
 $("ev-listen").onclick = () => {
   avatar.setPhase("listening");
   renderTelemetry();
 };
 
-syncAll();
+await syncAll();
 
-// Optional URL query-param hooks for automated visual inspection (?preset=Emma&emotion=puzzled&talk=0.65&gesture=chest_touch)
+// URL query-param hooks for automated visual testing (?name=Thomas&emotion=in_pain&intensity=1.2&blend=wry_deflecting:0.4)
 const qp = new URLSearchParams(location.search);
 if (qp.has("age") || qp.has("gender") || qp.has("name")) {
   if (qp.has("name")) currentName = qp.get("name");
@@ -387,21 +520,25 @@ if (qp.has("age") || qp.has("gender") || qp.has("name")) {
   document.querySelectorAll("#patient-presets .chip").forEach((c) => {
     c.classList.toggle("active", c.dataset.name.toLowerCase().startsWith(currentName.split(" ")[0].toLowerCase()));
   });
-  await syncAll();
+}
+if (qp.has("intensity")) $("in-intensity").value = qp.get("intensity");
+if (qp.has("emotion")) selectEmotionChip(qp.get("emotion"));
+if (qp.has("blend")) {
+  const [bEm, bW] = qp.get("blend").split(":");
+  $("in-blend-em").value = bEm;
+  $("in-blend-w").value = bW || "0.5";
 }
 if (qp.has("trust")) {
   const tr = +qp.get("trust");
   $("tv-rapport").value = tr;
   $("tv-safety").value = tr;
   $("tv-clinical").value = Math.min(1, tr + 0.08);
-  await syncAll({ empathy: tr > 0.65, judgemental: tr < 0.22 });
 }
-if (qp.has("emotion")) { $("in-emotion").value = qp.get("emotion"); await syncAll({ jargon: qp.get("emotion") === "puzzled" }); }
+await syncAll();
 if (qp.has("gesture")) avatar.triggerGesture(qp.get("gesture"), 0.92);
 if (qp.has("talk") && +qp.get("talk") > 0.01) {
-  const openVal = +qp.get("talk");
   avatar.setPhase("speaking");
-  avatar.setMouthOverride({ open: openVal, spread: +(qp.get("spread") || 0.2), pucker: +(qp.get("pucker") || 0.05) });
+  avatar.setMouthOverride({ open: +qp.get("talk"), spread: +(qp.get("spread") || 0.2), pucker: +(qp.get("pucker") || 0.05) });
 }
 </script>
 </body>

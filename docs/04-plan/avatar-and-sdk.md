@@ -58,6 +58,10 @@ avatar.updateConversation({
   sensitive: true,
 });
 avatar.triggerGesture("chest_touch", 0.8); // "shrug" | "chest_touch" | "sigh"
+avatar.setExpression("skeptical", { intensity: 1.15 }); // 16 rich clinical/human presets
+avatar.blendExpressions({ in_pain: 0.7, wry_deflecting: 0.5 }); // mix any emotions seamlessly
+avatar.setFacsOverride({ brow_asymmetry: 0.85, tear_film: 0.6 }); // direct muscle control
+avatar.flashMicroExpression("pain_twinge", 0.85, 320); // Ekman micro-expression leak
 ```
 
 ### 2. HTML Web Component (1 line)

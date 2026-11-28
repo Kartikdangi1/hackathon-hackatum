@@ -111,3 +111,34 @@ def test_patient_engine_turn_drives_avatar_bluff_and_trust():
     assert r["avatar"]["trust"] == r["state"]["trust"]
     assert r["avatar"]["flags"]["bluffing"] is True  # smoking gated as minimised on first ask
 
+
+def test_expanded_expressions_blending_intensity_and_facs_overrides():
+    from fastapi.testclient import TestClient
+    from vip.server import app
+
+    # 1. Skeptical triggers strong asymmetric single-brow raise
+    skep = avatar.build_avatar_spec("chest_pain", "downplayer", emotion="skeptical")
+    assert skep["state"]["emotion"] == "skeptical"
+    assert skep["state"]["facs"]["brow_asymmetry"] > 0.65
+    assert len(skep["available_expressions"]) >= 16
+
+    # 2. Acute pain wince activates AU9 nose wrinkle, AU20 grimace, and AU38 nostril flare
+    pain = avatar.build_avatar_spec("chest_pain", "anxious", emotion="in_pain", expression_intensity=1.2)
+    assert pain["state"]["facs"]["au9_nose_wrinkler"] > 0.6
+    assert pain["state"]["facs"]["au20_lip_stretcher"] > 0.6
+    assert pain["state"]["facs"]["au38_nostril_dilator"] > 0.5
+
+    # 3. Multi-emotion blend (smiling through pain) + direct per-channel FACS override via HTTP API
+    client = TestClient(app)
+    res = client.post("/api/avatar/spec", json={
+        "patient": "downplayer",
+        "emotion_mix": {"in_pain": 0.7, "wry_deflecting": 0.6},
+        "expression_intensity": 1.15,
+        "facs_overrides": {"tear_film": 0.85},
+    }).json()
+    facs = res["state"]["facs"]
+    assert facs["au9_nose_wrinkler"] > 0.25
+    assert facs["au12_asymmetric_smirk"] > 0.25
+    assert facs["tear_film"] == 0.85
+
+
