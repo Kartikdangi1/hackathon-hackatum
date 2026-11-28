@@ -274,3 +274,60 @@ def test_transcription_is_english_with_context():
     from vip.realtime_config import TUNING
     t = TUNING["transcription"]
     assert t["language"] == "en" and "consultation" in t["prompt"]
+
+
+def test_hard_stop_controller_runs_in_node():
+    import shutil, subprocess
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    r = subprocess.run([node, str(__import__("pathlib").Path(__file__).parent / "leave_controller.test.js")],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+
+
+def test_patient_can_leave_on_his_own_and_the_session_stays_ended():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from vip.server import MEMORY, app, LEAVE_TOOL, MEMORY_TOOL
+    c = TestClient(app)
+    sid = c.post("/api/realtime/session", json={"patient": "anxious"}).json()["session_id"]
+    assert c.post("/api/patient/left", json={"session_id": sid, "text": "fed up"}).json()["left"]
+    out = c.post("/api/patient/memory", json={"session_id": sid, "question": "Do you smoke?"}).json()
+    assert out["left"] and json.loads(out["output"])["left"]
+    assert LEAVE_TOOL["name"] == "end_consultation" and MEMORY_TOOL["name"] == "ask_patient_memory"
+
+
+REPEATS = ["I didn't hear you, can you repeat it?", "Sorry, could you say that again?",
+           "I didn't listen to what you told in the beginning. Can you repeat it?", "What did you say?", "Pardon?"]
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+def test_repeat_requests_restate_content_never_refuse(pid):
+    m = mem(pid)
+    m.ask("What's the issue?"); m.ask("When did it start?")
+    for line in REPEATS:
+        assert memory.heuristic_tone(line) == "repeat", line
+        r = m.ask(line, tone=memory.heuristic_tone(line))
+        assert r["repeat_request"] and r["restate"] and not r["say"], line
+        assert "never refuse" in r["guidance"].lower() and "DIFFERENT" in r["guidance"]
+    first = m.ask(REPEATS[2], tone="repeat")["restate"]
+    assert [x["id"] for x in first][0] == "cc_tight"                # "from the beginning" restates the earliest facts
+    assert mem(pid).ask(REPEATS[0], tone="repeat")["say"][0]["id"] == "cc_tight"   # nothing said yet: say why you came
+
+
+def test_friendly_address_variants_pass_the_whitelist():
+    for line in ("Brother.", "Bro.", "Mate.", "Man.", "Buddy.", "My friend, I need to know.", "Brother, come on."):
+        assert memory.heuristic_tone(line) == "blunt", line
+        r = mem("downplayer").ask(line, tone=memory.heuristic_tone(line))
+        if len(line.split()) <= 4:
+            assert "not an insult" in r["guidance"] and "Never take offence" in r["guidance"], line
+        assert mem("downplayer").mood_name == "calm"
+
+
+def test_instructions_ban_meta_words_and_overused_sorry_what():
+    for pid in PERSONAS:
+        _, spec, init = memory.load("chest_pain", pid)
+        t = prompts.persona_realtime_instructions(spec, init)
+        assert '"session"' in t and "end_consultation" in t and "only for speech in another language" in t
+        assert "What did you just call me" not in t

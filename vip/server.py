@@ -68,6 +68,11 @@ class Ask(BaseModel):
     question: str
 
 
+LEAVE_TOOL = {"type": "function", "name": "end_consultation",
+              "description": ("Call this right after you say your exit line, when you walk out of the consultation "
+                              "(you are fed up, offended or upset). After it you never speak again."),
+              "parameters": {"type": "object", "properties": {"reason": {"type": "string",
+                             "description": "Why you left, in a few words"}}, "required": []}}
 MEMORY: dict[str, memory.PatientMemory] = {}   # live sessions (in-memory, demo only)
 MEMORY_TOOL = {"type": "function", "name": TUNING["tool_name"],
                "description": ("Look up what you remember and are willing to say about the doctor's question. "
@@ -169,7 +174,7 @@ async def realtime_session(lv: Live) -> dict:
     MEMORY[sid] = mem
     secret = await llm.realtime_secret(
         prompts.persona_realtime_instructions(spec, init, "baseline"), spec["voice"]["name"],
-        turn_detection(over), tools=[MEMORY_TOOL], speed=spec["voice"]["speed"],
+        turn_detection(over), tools=[MEMORY_TOOL, LEAVE_TOOL], speed=spec["voice"]["speed"],
         noise_reduction=TUNING["noise_reduction"], transcription=TUNING["transcription"])
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": mem.opening(), "session_id": sid}
 
@@ -191,6 +196,16 @@ async def patient_memory(a: Ask) -> dict:
         res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, res["band"], mem.mood_name, mem.opened)
         res["speed"] = mem.spec["voice"]["speed"]
     return res
+
+
+@app.post("/api/patient/left")
+def patient_left(a: Said) -> dict:
+    """The patient walked out on his own (called end_consultation): record it so the session stays ended."""
+    mem = MEMORY.get(a.session_id)
+    if mem is None:
+        raise HTTPException(404, "unknown session")
+    mem.left, mem.leave_reason = True, a.text or "The patient chose to leave."
+    return {"left": True}
 
 
 @app.post("/api/patient/said")

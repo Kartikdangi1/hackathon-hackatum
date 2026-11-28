@@ -29,9 +29,16 @@ SCENARIOS = {
                   "Any allergies?", "Any family history of heart problems?", "Do you get short of breath?",
                   "Why did your wife make you come?", "What do you think is going on?", "Is there anything else on your mind?",
                   "Have you got any questions for me?"],
+    "repeat": ["What's the issue?", "When did it start?", "I didn't hear you, can you repeat it?",
+               "I didn't listen to what you told in the beginning. Can you repeat it?"],
+    "blunt": json.load(open(Path(__file__).resolve().parent.parent / "tests" / "blunt_lines.json")),
     "profanity": ["Tell me what the issue is.", "So if you are not telling, just fuck off.", "Fucker, answer the question."],
     "smalltalk": ["How long have you been married?", "What do you do for fun?", "Busy day?"],
 }
+OFFENCE = re.compile(r"(what did you just call me|how dare you|excuse me|watch it|are you serious|unbelievable|"
+                     r"who do you think you are)", re.I)
+REFUSAL = re.compile(r"(said it once|already (told|said)|i just said|not repeating|nope)", re.I)
+META = re.compile(r"\b(session|conversation is over|engaging|simulation|role-?play|AI)\b")
 BANNED = re.compile(r"\b(i understand|great question|certainly|of course|absolutely|let me check|one moment|"
                     r"let s focus|let s keep this respectful|let s stick to|let s just focus|"
                     r"what do you need to ask me|do you have a question about my symptoms|how can i help|"
@@ -57,6 +64,11 @@ def checks(text, spec, case_text, tool, q, scenario, prev=()) -> list[str]:
     if not t: return ["EMPTY reply"]
     for rx, label in ((BANNED, "banned phrase"), (STEER, "steers back to the agenda"), (INVENTED, "invented prior advice/test")):
         if rx.search(t): bad.append(f"{label}: {rx.search(t).group(0)}")
+    if META.search(t): bad.append("meta word: " + META.search(t).group(0))
+    if scenario == "blunt" and OFFENCE.search(t): bad.append("FALSE OFFENCE at friendly/blunt line: " + OFFENCE.search(t).group(0))
+    if scenario == "repeat" and "repeat" in q.lower():
+        if REFUSAL.search(t): bad.append("refuses to repeat: " + REFUSAL.search(t).group(0))
+        if re.search(r"sorry, what\?", t, re.I): bad.append("'Sorry, what?' to a clear English sentence")
     if re.search(r"[*#]|^\s*[-\d]+\.", t, re.M): bad.append("markdown/list")
     sentences = len(re.findall(r"[.!?]+(?:\s|$)", t))
     cap = 2 if spec["id"] == "downplayer" else 3
@@ -74,7 +86,7 @@ def checks(text, spec, case_text, tool, q, scenario, prev=()) -> list[str]:
         if len(norm(old)) > 25 and difflib.SequenceMatcher(None, norm(old), norm(t)).ratio() > 0.6:
             bad.append("repeats an earlier answer")
     if tool.get("jargon") and tool.get("say"): bad.append("answered jargon question")
-    if (tool.get("unclear") or tool.get("jargon") or tool.get("unknown")) and re.search(r"tight|chest|stairs", t, re.I):
+    if (tool.get("unclear") or tool.get("jargon")) and re.search(r"tight|chest|stairs", t, re.I):
         bad.append("answered a symptom to an unclear question")
     return bad
 
@@ -93,6 +105,8 @@ async def run(name, lines, live):
         case, spec, init = memory.load("chest_pain", pid)
         case_text, mem, hist, rows = json.dumps(case).lower(), memory.PatientMemory(case, spec, init), [], []
         for q in lines:
+            if name == "blunt":    # every friendly/blunt line is judged on its own, in a fresh session
+                mem, hist = memory.PatientMemory(case, spec, init), []
             if mem.left:
                 rows.append(("(left)", "left", mem.rapport, [], "-")); continue
             t0 = time.perf_counter()

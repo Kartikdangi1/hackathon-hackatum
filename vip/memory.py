@@ -25,7 +25,7 @@ INVITE = ("any questions", "questions for me", "anything you want to ask", "anyt
           "anything you would like to ask")
 MORE = ("tell me more", "more about that", "go on", "can you elaborate", "anything more", "what else")
 MOODS = ("calm", "confused", "irritated", "angry")
-TONES = ("backchannel", "neutral", "warm", "absurd", "insult", "apology", "unclear", "smalltalk", "blunt")
+TONES = ("repeat", "backchannel", "neutral", "warm", "absurd", "insult", "apology", "unclear", "smalltalk", "blunt")
 MAX_FACTS = 2
 ORDER = ["cc_tight", "onset", "duration", "radiation", "breathless", "rest_pain", "bp_meds", "other_meds",
          "allergies", "smoking", "alcohol", "exercise_diet", "pmh", "cholesterol", "family_hx", "ice",
@@ -34,7 +34,7 @@ INSULT = re.compile(r"\b(idiot|stupid|useless|pathetic|moron|shut up|liar|waste 
                     r"fool|loser|imbecile|jerk|asshole|bastard|fuck off|fuck you|fucker|piss off|go to hell|"
                     r"screw you|bugger off|prick|twat|lazy|coward|disgusting|worthless|hopeless|waste of space|"
                     r"excuse for a)\b", re.I)
-BLUNT = re.compile(r"\b(brother|bro|man|mate|buddy|pal|sir|come on|it s your body|overreact\w*|be honest|"
+BLUNT = re.compile(r"\b(brother|bro|man|mate|buddy|pal|sir|my friend|come on|it s your body|overreact\w*|be honest|"
                    r"speak up|beating around the bush|take this seriously|can t be that bad|straight answer|"
                    r"seriously)\b", re.I)
 BROAD = ("any other symptoms", "any other issues", "any other problems", "other symptoms", "what symptoms",
@@ -42,6 +42,9 @@ BROAD = ("any other symptoms", "any other issues", "any other problems", "other 
          "how is your health otherwise", "any other complaints", "anything else bothering you",
          "anything else troubling you", "any other concerns about your health")
 BACKCHANNEL = {"yeah","yes","yep","mm","mhm","hm","hmm","okay","ok","right","sure","hey","wait","uh","huh","oh","well","no","nope","what","sorry","go"}
+REPEAT = re.compile(r"\b(repeat|say that again|say it again|once more|didn t hear|did not hear|couldn t hear|"
+                    r"didn t catch|missed (that|what)|didn t listen|did not listen|what did you say|pardon|one more time)\b", re.I)
+FROM_START = re.compile(r"\b(beginning|start|first thing|from the top|at the outset)\b", re.I)
 SYMPTOMS = ("breathless", "radiation", "onset", "duration", "rest_pain")   # next associated symptom for a broad question
 SMALLTALK = re.compile(r"\b(married|your husband|your kids|children|grandchildren|your job|for a living|hobbies|"
                        r"for fun|weather|busy day|how are you|nice day|waiting room|football|holiday|weekend)\b", re.I)
@@ -71,6 +74,8 @@ def heuristic_tone(question: str) -> str:
     words = q.split()
     if words and len(words) <= 2 and all(w in BACKCHANNEL for w in words):
         return "backchannel"     # a word or two of acknowledgement or interruption: never a new question
+    if REPEAT.search(q):
+        return "repeat"
     if INSULT.search(question) or INSULT.search(q):
         return "insult"
     if APOLOGY.search(q):
@@ -105,6 +110,7 @@ class PatientMemory:
     last_unknown: str = ""
     opened: bool = False          # the patient has spoken at least once: the opening line is spent
     utterances: list = field(default_factory=list)   # what the patient actually said (client transcripts)
+    order: list = field(default_factory=list)                # fact ids in the order they were said
     said: dict[str, str] = field(default_factory=dict)       # fact id -> the text the patient was last given
 
     def __post_init__(self):
@@ -224,6 +230,21 @@ class PatientMemory:
             out["guidance"] = ("The doctor was out of order or made no sense. React as your persona does, in your "
                                "current mood. Do not answer a health question and do not steer back to the consultation.")
             return out
+        if tone == "repeat":
+            pool = self.order[:3] if FROM_START.search(question) else self.order[-2:]
+            out["repeat_request"] = True
+            out["restate"] = [{"id": i, "text": self.said[i]} for i in pool if i in self.said]
+            out["guidance"] = ("They did not catch it or asked to hear it again. Restate the content of 'restate' in DIFFERENT "
+                               "words, briefly and in your own style. Never refuse, never say you already said it, add no new "
+                               "facts. If 'restate' is empty, say what brought you in, minimised or not as your style is. "
+                               "Your style for this: " + self.spec["reactions"]["repeat_request"])
+            if not out["restate"]:
+                out["restate"], tone = [], "neutral"
+                ids0 = ["cc_tight"]
+                text, variant = self._text("cc_tight")
+                out["say"].append({"id": "cc_tight", "text": text, "variant": variant, "repeat": False})
+                self.disclosed.add("cc_tight"); self.said["cc_tight"] = text; self.order.append("cc_tight")
+            return out
         ids = matched if matched is not None else self.match(question)
         jargon = [t for t in self._jargon if contains(q, t)]
         if jargon:
@@ -240,7 +261,13 @@ class PatientMemory:
         if not ids and any(contains(q, p) for p in MORE) and self.last:
             nxt = [i for i in ORDER[ORDER.index(self.last) + 1:] if i not in self.disclosed and self._facts[i]["tier"] == 1]
             ids = nxt[:1] or [self.last]
-        if not ids and len(q.split()) <= 2 and "?" not in question and tone in ("neutral", "blunt", "smalltalk", "warm"):
+        if not ids and tone == "blunt" and len(q.split()) <= 4:
+            out["unknown"] = True
+            out["guidance"] = ("That was friendly or blunt address, not an insult ('brother', 'mate', 'man' are normal). "
+                               "Ignore it or answer; at most mildly defensive. Never take offence, never ask what they "
+                               "just called you. No new facts.")
+            return out
+        if not ids and len(q.split()) <= 2 and "?" not in question and tone in ("neutral", "smalltalk", "warm"):
             out["backchannel"] = True      # a stray word or two that matches nothing (e.g. a mis-heard "Hej.")
             out["guidance"] = ("They only said a word or two. Do not restart or repeat your answer or your opening line: "
                                "'Hm?' or 'Sorry, what?', or pick up where you stopped. No new facts.")
@@ -303,6 +330,8 @@ class PatientMemory:
             out["say"].append({"id": fid, "text": text, "variant": variant, "repeat": fid in self.disclosed})
             self.disclosed.add(fid)
             self.said[fid] = text
+            if fid not in self.order:
+                self.order.append(fid)
             self.asked[fid] = self.asked.get(fid, 0) + 1
             self.last = fid
         if out["withheld"] and not out["say"]:

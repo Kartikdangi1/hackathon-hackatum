@@ -108,7 +108,26 @@ async function startLive() {
   const dc = pc.createDataChannel("oai-events");
   let speechStopped = 0, waiting = false;
   const handled = new Set();
+  let leaveReason = "";
+  // Hard stop: close the peer connection and mic for good; nothing else the model says is heard.
+  const leave = makeLeaveController({ hardStop: () => {
+    pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
+    try { dc.close(); } catch (_) {}
+    stopAll();
+    status(`Patient left the consultation. ${leaveReason} Press Restart consultation for a new one.`);
+    say("patient", "(leaves the consultation)", leaveReason);
+    $("restart").focus();
+  } });
   // Realtime function call -> our memory endpoint -> function_call_output + response.create (OpenAI Realtime docs: function calling).
+  async function walkOut(item) {
+    let why = "";
+    try { why = JSON.parse(item.arguments || "{}").reason || ""; } catch (_) {}
+    leaveReason = why || "The patient chose to leave.";
+    pc.getSenders().forEach((snd) => snd.track && snd.track.stop());      // mic off: nothing more can trigger him
+    dc.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: item.call_id, output: "ok" } }));
+    api("/api/patient/left", { session_id: sess.session_id, text: leaveReason }).catch(() => {});
+    leave.leave(false);                                                    // the exit line was already spoken
+  }
   async function askMemory(item) {
     let question = "";
     try { question = JSON.parse(item.arguments || "{}").question || ""; } catch (_) {}
@@ -119,16 +138,17 @@ async function startLive() {
     dc.send(JSON.stringify({ type: "response.create" }));
     if (out.facts) markFacts(out.facts);
     if (out.mood) { $("mood").textContent = out.mood; $("rapport").textContent = out.rapport; }
-    if (out.left) {  // the patient says the exit line once; the mic is cut so nothing more triggers a reply
+    if (out.left) {  // server-decided walk-out: he speaks the exit line once, then the connection closes for good
+      leaveReason = out.reason;
       pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
-      status(`Patient left the consultation: ${out.reason}`);
-      say("patient", "(leaves the consultation)", out.reason);
-      setTimeout(() => { stopAll(); status(`Patient left the consultation. Reason: ${out.reason}`); }, 6000);
+      leave.leave(true);
     }
     latency(Math.round(performance.now() - speechStopped), "to tool result");
   }
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
+    if (leave.done) return;            // after the walk-out nothing else is processed
+    leave.audio(ev.type);
     switch (ev.type) {
       case "input_audio_buffer.speech_started": status("Listening…"); break;
       case "input_audio_buffer.speech_stopped": speechStopped = performance.now(); waiting = true; status("Patient thinking…"); break;
@@ -152,7 +172,11 @@ async function startLive() {
         // a cancelled response (barge-in) must not run its tool call again; each call_id runs once
         if (ev.response?.status === "completed")
           for (const item of ev.response?.output || [])
-            if (item.type === "function_call" && item.name === "ask_patient_memory" && !handled.has(item.call_id)) { handled.add(item.call_id); askMemory(item); }
+            if (item.type === "function_call" && !handled.has(item.call_id)) {
+              handled.add(item.call_id);
+              if (item.name === "ask_patient_memory" && !leave.leaving) askMemory(item);
+              if (item.name === "end_consultation") walkOut(item);   // the patient decided to leave himself
+            }
         break;
       case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
     }
