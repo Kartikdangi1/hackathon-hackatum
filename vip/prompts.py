@@ -39,13 +39,18 @@ def _fact_lines(case: dict) -> str:
     return "\n".join(out)
 
 
+def _spec(pid: str) -> dict:
+    return json.loads((DATA / "persona_specs" / f"{pid}.json").read_text())
+
+
 def patient_instructions(case: dict, p: dict) -> str:
     i, v = case["identity"], case["vocabulary"]
+    who = _spec(p["id"])["identity"]   # name and family live in the persona spec, not the case
     return f"""You are role-playing a PATIENT in a medical-school history-taking practice session.
 The person talking to you is a medical student playing the doctor. Stay in character at all times.
 
 WHO YOU ARE
-{i["name"]}, {i["age"]}, {i["sex"]}, {i["job"]}. {i["family"]}. Lives in a {i["home"]}.
+{who["name"]}, {i["age"]}, {i["sex"]}, {i["job"]}. {who["family"]}. Lives in a {i["home"]}.
 Setting: {case["setting"]}
 
 PERSONALITY

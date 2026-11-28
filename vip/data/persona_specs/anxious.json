@@ -21,8 +21,7 @@
  },
  "gating": {
   "concern_rapport": 0,
-  "family_hx_rapport": 0,
-  "minimised_first": false
+  "family_hx_rapport": 0
  },
  "speech": {
   "answer_length": "Open questions: four to six sentences that wander. Closed questions: the answer, then one extra thought. Over-explains and drifts, then catches himself.",

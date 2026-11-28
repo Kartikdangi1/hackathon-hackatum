@@ -2,11 +2,9 @@
  "id": "chest_pain",
  "title": "Exertional chest tightness in a bus driver",
  "identity": {
-  "name": "Thomas Berger",
   "age": 58,
   "sex": "male",
   "job": "bus driver at the city depot, early shifts",
-  "family": "married to Anna; two grown children",
   "home": "third-floor flat, no lift"
  },
  "setting": "GP practice. His wife made him book the appointment.",

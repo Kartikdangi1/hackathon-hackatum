@@ -67,3 +67,26 @@ def test_memory_endpoint():
     out = c.post("/api/patient/memory", json={"session_id": s["session_id"], "question": "Do you smoke?"}).json()
     assert json.loads(out["output"])["say"][0]["id"] == "smoking"
     assert c.post("/api/patient/memory", json={"session_id": "x", "question": "hi"}).status_code == 404
+
+
+def test_pwp_levels_agree_with_trait_vector_and_behaviour():
+    """PWP: for H and C a higher level = lower trait. Low H -> lifestyle downplayed; low C -> details fuzzy."""
+    for pid in PERSONAS:
+        _, _, init = memory.load("chest_pain", pid)
+        for axis in ("H", "C"):
+            assert (init["hexaco"][axis] >= 2) == (init["hexaco_unit"][axis] < 0.5), (pid, axis)
+    a, b = mem("downplayer"), mem("anxious")
+    assert a.ask("Do you smoke?")["say"][0]["variant"] == "downplayed"    # low H
+    assert b.ask("Do you smoke?")["say"][0]["variant"] == "truthful"      # high H
+    assert a.ask("When did it start?")["say"][0]["variant"] == "truthful"  # high C: exact recall
+    assert b.ask("When did it start?")["say"][0]["variant"] == "fuzzy"     # low C
+    assert memory.load("chest_pain", "downplayer")[2]["hexaco_unit"]["H"] < memory.load("chest_pain", "anxious")[2]["hexaco_unit"]["H"]
+
+
+def test_case_is_name_free():
+    case_text = json.dumps(memory.load("chest_pain", "anxious")[0]).lower()
+    names = {"thomas", "berger", "anna", "walter", "brandt", "gisela"}   # every persona's name and partner
+    for pid in PERSONAS:
+        ident = memory.load("chest_pain", pid)[1]["identity"]
+        assert any(n in (ident["name"] + ident["family"]).lower() for n in names)  # the list stays in sync
+    assert not [n for n in names if re.search(rf"\b{n}\b", case_text)]

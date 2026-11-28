@@ -21,8 +21,7 @@
  },
  "gating": {
   "concern_rapport": 1,
-  "family_hx_rapport": 1,
-  "minimised_first": true
+  "family_hx_rapport": 1
  },
  "speech": {
   "answer_length": "Closed questions: one to five words. Open questions: one or two short sentences, never more than three.",

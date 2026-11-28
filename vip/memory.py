@@ -68,9 +68,11 @@ class PatientMemory:
             return self._ice(), "ice"
         count = self.asked.get(fid, 0)
         calm = self.rapport >= 1
-        if "downplayed" in variants and self.spec["gating"]["minimised_first"] and count == 0 and not calm:
+        # PWP level semantics: for H and C a HIGHER level means a LOWER trait (1 = honest / exact recall).
+        h_level, c_level = self.init["hexaco"]["H"], self.init["hexaco"]["C"]
+        if "downplayed" in variants and h_level >= 2 and count == 0 and not calm:
             return variants["downplayed"], "downplayed"
-        if "fuzzy" in variants and not calm:
+        if "fuzzy" in variants and c_level >= 2 and not calm:
             return variants["fuzzy"], "fuzzy"
         return fact["value"], "truthful"
 

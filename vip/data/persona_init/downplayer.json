@@ -8,6 +8,7 @@
   "C": 1,
   "O": 2
  },
+ "level_semantics": "PWP levels 1-3. H and C: level 1 = honest / exact recall (HIGH trait), 3 = LOW trait (hides / fuzzy). E, X, O, A: higher level = more of the described behaviour. hexaco_unit is the trait itself (0 low, 1 high).",
  "hexaco_unit": {
   "H": 0.15,
   "E": 0.1,
