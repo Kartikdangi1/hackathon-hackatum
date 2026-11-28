@@ -9,7 +9,8 @@ model as a short temporary system note (see web/app.js), so it costs no extra ro
 Integration contract (for evaluation metrics later): `Traits` are the persona's stable dials (0..1);
 `State` is what changes during a consultation (trust, last opener, turn). Both arrive in
 POST /api/voice/plan, so metrics can override any trait or the current trust without code changes.
-Docs: docs/04-plan/voice-persona-delivery.md.
+Each plan also shades the patient's own voice a little (vip/voices.py).
+Docs: docs/04-plan/voice-persona-delivery.md, docs/04-plan/voice-diversity.md.
 """
 
 from __future__ import annotations
@@ -20,6 +21,10 @@ import re
 import time
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
+
+from vip import voices
+
+voices.hydrate()  # patients added without voice settings get a fitting voice (vip/voices.py)
 
 DATA = Path(__file__).resolve().parent / "data" / "voice_traits.json"
 
@@ -45,6 +50,8 @@ class Traits:
     verbosity: float = 0.4    # answer length
     voice: str = "ash"        # realtime voice id
     delivery: str = ""        # base voice notes (timbre, age, accent)
+    age: int = 58             # years; drives voice choice and how early fatigue sets in
+    speed: float | None = None  # base playback speed; None -> 1.0
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "Traits":
@@ -65,6 +72,7 @@ class State:
     last_opener: str = ""
     turn: int = 0
     history: list = field(default_factory=list)  # last few openers, to avoid patterns
+    voice: dict = field(default_factory=dict)    # voice shading memory: arousal, drift, last cues
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "State":
@@ -91,6 +99,8 @@ def persona_traits(patient: str, overrides: dict | None = None) -> Traits:
     named like a Traits field, at top level or under "vector") <- overrides (e.g. live metrics)."""
     base = _voice_traits().get(patient, {})
     persona: dict = {}
+    prof = voices.profile(patient) or {}
+    auto = {k: prof[k] for k in ("voice", "speed", "age") if k in prof}
     try:
         from vip import prompts
         p = prompts.persona("patients", patient)
@@ -99,7 +109,7 @@ def persona_traits(patient: str, overrides: dict | None = None) -> Traits:
             persona["delivery"] = p["tts_instructions"]
     except KeyError:
         pass
-    return Traits.from_dict({**base, **persona, **(overrides or {})})
+    return Traits.from_dict({**base, **persona, **auto, **(overrides or {})})
 
 
 def sample_gap(rng: random.Random, scale: float = 1.0) -> int:
@@ -182,13 +192,16 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
         cues.append("Your pitch rises a little and you speed up on the worrying part.")
     elif sensitive and t.bluff > 0.5:
         cues.append("Say the key fact quickly and flatly, as if it were nothing, then trail off.")
-    elif t.anxiety > 0.6 and rng.random() < 0.4:
-        cues.append("Slightly fast, a little breathless.")
-    elif t.anxiety < 0.4 and rng.random() < 0.4:
-        cues.append("Unhurried, low and relaxed.")
     if rng.random() < 0.15 + 0.35 * t.anxiety:
         cues.append('Add one small "uh" or restart in the middle of a sentence.')
     notes += cues[:2]
+    # The patient's own voice, shaded for this moment. A worry cue above already sets the pace.
+    paced = any("speed up" in c or "quickly" in c for c in cues[:2])
+    shade = voices.vary(anxiety=t.anxiety, trust=trust, age=t.age, speed=t.speed or 1.0, turn=s.turn,
+                        sensitive=sensitive, empathy=bool(f.get("empathy")), memory=s.voice, rng=rng,
+                        skip=("pace",) if paced else ())
+    notes.append("Your voice right now (still clearly the same voice, only slightly changed): "
+                 + "; ".join(shade["cues"]) + ".")
 
     # Length and guard follow verbosity, openness and current trust.
     talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.3, 0.3)
@@ -205,7 +218,9 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
     directive = "DELIVERY FOR THIS REPLY ONLY: " + " ".join(notes)
     hist = (s.history + [opener])[-4:]
     return {"directive": directive, "gap_ms": gap, "opener": opener, "sensitive": sensitive,
-            "state": asdict(State(trust=trust, last_opener=opener, turn=s.turn + 1, history=hist))}
+            "speed": shade["speed"], "voice_levels": shade["levels"],
+            "state": asdict(State(trust=trust, last_opener=opener, turn=s.turn + 1, history=hist,
+                                  voice=shade["memory"]))}
 
 
 def plan_variants(t: Traits, s: State, jargon: list[str] | tuple = (), rng: random.Random | None = None) -> dict:

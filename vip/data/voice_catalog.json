@@ -1,0 +1,27 @@
+{
+ "_doc": "Voice-profile layer (vip/voices.py, docs/04-plan/voice-diversity.md). The 10 ids were accepted by a minted gpt-realtime session on 2026-11-28 [V]. gender/age/energy/warmth are NOT published by OpenAI: they are starting guesses for automatic assignment [H]. Tune them by ear.",
+ "voices": {
+  "ash":     {"gender": "male",    "age": 52, "energy": 0.35, "warmth": 0.45},
+  "ballad":  {"gender": "male",    "age": 62, "energy": 0.30, "warmth": 0.75},
+  "cedar":   {"gender": "male",    "age": 45, "energy": 0.40, "warmth": 0.65},
+  "echo":    {"gender": "male",    "age": 32, "energy": 0.50, "warmth": 0.35},
+  "verse":   {"gender": "male",    "age": 30, "energy": 0.80, "warmth": 0.60},
+  "coral":   {"gender": "female",  "age": 32, "energy": 0.65, "warmth": 0.80},
+  "marin":   {"gender": "female",  "age": 40, "energy": 0.50, "warmth": 0.70},
+  "sage":    {"gender": "female",  "age": 60, "energy": 0.30, "warmth": 0.60},
+  "shimmer": {"gender": "female",  "age": 28, "energy": 0.60, "warmth": 0.55},
+  "alloy":   {"gender": "neutral", "age": 35, "energy": 0.50, "warmth": 0.45}
+ },
+ "age_bands": [
+  {"max_age": 34,  "name": "young",   "speed": 0.03,   "note": "a young voice: light, quick, casual rhythm, sentence ends relaxed"},
+  {"max_age": 54,  "name": "adult",   "speed": 0.0,    "note": "a full, steady adult voice"},
+  {"max_age": 69,  "name": "older",   "speed": -0.015, "note": "a late-middle-aged voice: a little drier and rougher, in no hurry"},
+  {"max_age": 200, "name": "elderly", "speed": -0.07,  "note": "an old voice: thinner and a bit breathy, slightly unsteady on long vowels, slower, pausing for breath inside longer sentences"}
+ ],
+ "default_accent": "everyday conversational English, not a presenter or narrator voice",
+ "timbre": {
+  "register": ["speaks low in the voice's range", "speaks in the middle of the voice's range", "speaks a little high in the voice's range"],
+  "texture": ["dry, slightly gravelly", "plain and clear", "soft, a little breathy", "slightly nasal", "a bit husky"],
+  "habit": ["lets the ends of sentences trail off", "ends sentences firmly", "lifts the pitch slightly at the end when unsure", "gets quieter on personal things", "runs short words together"]
+ }
+}

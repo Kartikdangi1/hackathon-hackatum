@@ -18,6 +18,8 @@ import os
 
 import httpx
 
+from vip import voices
+
 BASE = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 TTS_MODEL = os.environ.get("VIP_TTS_MODEL", "gpt-4o-mini-tts")
 REALTIME_MODEL = os.environ.get("VIP_REALTIME_MODEL", "gpt-realtime")
@@ -128,7 +130,8 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
     """MP3 from OpenAI TTS; empty bytes without an OpenAI key (the browser then speaks instead)."""
     if fake():
         return b""
-    body = {"model": TTS_MODEL, "voice": voice, "input": text, "instructions": instructions,
+    body = {"model": TTS_MODEL, "voice": voice, "input": text,
+            "instructions": voices.tts_style(instructions, voice),
             "response_format": "mp3"}
     async with httpx.AsyncClient(timeout=60) as c:
         r = await c.post(f"{BASE}/audio/speech", headers=_headers(), json=body)
@@ -136,17 +139,31 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
     return r.content
 
 
-async def realtime_secret(instructions: str, voice: str, vad: dict, noise: str | None = "far_field") -> dict:
-    """Mint a short-lived client secret so the browser can open a WebRTC session directly."""
-    if fake():
-        return {"value": "fake-ephemeral-key", "fake": True}
+def realtime_session_config(instructions: str, voice: str, vad: dict, noise: str | None = "far_field",
+                            speed: float | None = None) -> dict:
+    """The realtime session. For a patient it also gets the stable voice identity and base speed
+    (vip/voices.py); an explicit ``speed`` wins."""
+    instructions, own_speed = voices.session_voice(instructions, voice)
+    speed = own_speed if speed is None else speed
+    output = {"voice": voice}
+    if speed is not None:
+        output["speed"] = min(max(speed, voices.API_SPEED[0]), voices.API_SPEED[1])
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
                "max_output_tokens": MAX_VOICE_TOKENS,
                "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL, "language": "en",
                                                      "prompt": TRANSCRIBE_PROMPT},
                                    "noise_reduction": {"type": noise} if noise else None,
                                    "turn_detection": vad},
-                         "output": {"voice": voice}}}
+                         "output": output}}
+    return session
+
+
+async def realtime_secret(instructions: str, voice: str, vad: dict, noise: str | None = "far_field",
+                          speed: float | None = None) -> dict:
+    """Mint a short-lived client secret so the browser can open a WebRTC session directly."""
+    if fake():
+        return {"value": "fake-ephemeral-key", "fake": True}
+    session = realtime_session_config(instructions, voice, vad, noise, speed)
     async with httpx.AsyncClient(timeout=30) as c:
         r = await c.post(f"{BASE}/realtime/client_secrets", headers=_headers(),
                          json={"session": session})

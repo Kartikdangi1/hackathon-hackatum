@@ -32,6 +32,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [patient-realism-roadmap.md](04-plan/patient-realism-roadmap.md): embodied first-person patient, memory of the doctor (teacher difficulty switch), naturalness vs real patients; House M.D. training rejected
 - [voice-persona-delivery.md](04-plan/voice-persona-delivery.md): per-reply delivery plans from persona traits (varied openers, gaps, prosody); metrics contract
 - [voice-model-choice.md](04-plan/voice-model-choice.md): OpenAI realtime vs Sesame CSM / CosyVoice 2 (keep realtime); temperature not supported, voice choice
+- [voice-diversity.md](04-plan/voice-diversity.md): voice profiles: a distinct stable voice and speed per patient (automatic for new ones) plus per-reply variation; verified API voices and limits
 - [voice-noise.md](04-plan/voice-noise.md): mic cleaning before the model (RNNoise + gate), measurements, papers
 - [voice-turn-taking.md](04-plan/voice-turn-taking.md): live voice turn-taking design (noise gate, unfinished-sentence hold, barge-in)
 - [tasks.md](04-plan/tasks.md): **task board: what to do next, by priority and owner, with deadlines**
