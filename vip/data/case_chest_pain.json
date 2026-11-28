@@ -53,7 +53,8 @@
     "how often",
     "~times",
     "episodes",
-    "frequency"
+    "frequency",
+    "often"
    ]
   },
   {
@@ -98,7 +99,16 @@
    ],
    "minimised": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
    "private": "where the tightness goes, your arm",
-   "followups": ["which arm", "which side", "where exactly", "how it spreads", "where does it go", "how far", "~describe", "~where"]
+   "followups": [
+    "which arm",
+    "which side",
+    "where exactly",
+    "how it spreads",
+    "where does it go",
+    "how far",
+    "~describe",
+    "~where"
+   ]
   },
   {
    "id": "breathless",
@@ -121,7 +131,16 @@
    ],
    "minimised": "Bit puffed on the stairs, but I'm not a young man any more.",
    "private": "your breathing",
-   "followups": ["how breathless", "how short of breath", "have to stop", "catch your breath", "your breathing like", "~how many stairs", "~how far", "~describe"]
+   "followups": [
+    "how breathless",
+    "how short of breath",
+    "have to stop",
+    "catch your breath",
+    "your breathing like",
+    "~how many stairs",
+    "~how far",
+    "~describe"
+   ]
   },
   {
    "id": "rest_pain",
@@ -148,7 +167,25 @@
    "value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts.",
    "minimised": "Just the usual from the doctor, nothing special.",
    "private": "tablets the doctor gave you, your blood pressure tablets",
-   "followups": ["what are they", "what is it", "what's it", "medicine called", "name of", "which tablet", "what do you take", "manage to take", "remember to take", "take them", "how regularly", "forget them", "do you forget", "miss any", "miss a dose", "~how often", "~every day"],
+   "followups": [
+    "what are they",
+    "what is it",
+    "what's it",
+    "medicine called",
+    "name of",
+    "which tablet",
+    "what do you take",
+    "manage to take",
+    "remember to take",
+    "take them",
+    "how regularly",
+    "forget them",
+    "do you forget",
+    "miss any",
+    "miss a dose",
+    "~how often",
+    "~every day"
+   ],
    "unlock": "Asked specifically about tablets, blood pressure or how regularly he takes them.",
    "concepts": [
     "tablet",
@@ -201,7 +238,18 @@
    "value": "20 cigarettes a day for 30 years.",
    "minimised": "Now and then.",
    "private": "your smoking",
-   "followups": ["pack-year", "pack year", "how long have you smoked", "~how much", "~how many", "~how long", "~how heavy", "~a day", "~per day", "~since when"],
+   "followups": [
+    "pack-year",
+    "pack year",
+    "how long have you smoked",
+    "~how much",
+    "~how many",
+    "~how long",
+    "~how heavy",
+    "~a day",
+    "~per day",
+    "~since when"
+   ],
    "unlock": "Asked about smoking; full amount only if asked how much or how long without judgement.",
    "concepts": [
     "smok",
@@ -289,7 +337,16 @@
    ],
    "minimised": "Someone mentioned it once, years back. Nothing came of it.",
    "private": "your cholesterol",
-   "followups": ["what did they say", "what they said", "the result", "what was the number", "~when was", "~how long ago", "~what was it", "~remember"]
+   "followups": [
+    "what did they say",
+    "what they said",
+    "the result",
+    "what was the number",
+    "~when was",
+    "~how long ago",
+    "~what was it",
+    "~remember"
+   ]
   },
   {
    "id": "family_hx",

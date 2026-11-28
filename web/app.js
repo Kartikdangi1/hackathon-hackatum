@@ -352,7 +352,7 @@ async function startLive() {
     // A conversation item, not response.create instructions: those would replace the session prompt.
     liveDirective = `vd${++planN}`;
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: [plan?.directive, gate?.note || GATE_DOWN].filter(Boolean).join("\n\n") }] } });
+      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
     setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
@@ -432,7 +432,8 @@ async function startLive() {
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => {
-              markFacts(r.fact_ids); markLeaks(r.leaks);
+              const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
+              markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
               if (r.fact_ids?.length) {
                 state.avatar?.update({
                   trust: state.trustState.trust,
