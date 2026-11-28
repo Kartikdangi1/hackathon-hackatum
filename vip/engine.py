@@ -314,7 +314,7 @@ def trust_delta(question: str, interrupted: bool, jargon, _feats: dict | None = 
 FOLLOWUP_CREDIT = 0.15
 
 
-DIRECT_MARGIN = 0.10      # a specific question earns the true value at once when trust is this far above the tier-2 threshold
+DIRECT_MARGIN = 0.02      # a specific question earns the true value at once when trust is this far above the tier-2 threshold
 
 
 def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool = True, direct: bool = False) -> str:
