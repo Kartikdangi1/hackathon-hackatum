@@ -1748,5 +1748,26 @@ if (qp.has("talk") && +qp.get("talk") > 0.01) {
   avatar.setMouthOverride({ open: +qp.get("talk"), spread: +(qp.get("spread") || 0.2), pucker: +(qp.get("pucker") || 0.05) });
 }
 </script>
+<section id="head-panel" style="max-width:900px;margin:24px auto;padding:16px;font:14px/1.45 system-ui">
+  <h3>🧠 Inside his head <small style="font-weight:400">(teacher only, after a session)</small></h3>
+  <select id="head-sel"></select> <button id="head-load" type="button">Show</button>
+  <div id="head-out" style="margin-top:10px"></div>
+</section>
+<script>
+(function () {
+  const key = (() => { try { return localStorage.getItem("vip_teacher_key") || ""; } catch { return ""; } })();
+  const H = key ? { "X-Teacher-Key": key } : {};
+  const api = (p) => (typeof apiUrl === "function" ? apiUrl(p) : p);
+  const esc = (t) => String(t ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  fetch(api("/api/sessions"), { headers: H }).then((r) => r.json()).then((d) => {
+    document.getElementById("head-sel").innerHTML = (d.sessions || []).filter((s) => s.turns).map((s) => `<option value="${esc(s.name)}">${esc(s.name)} · ${esc(s.patient)} · ${s.turns} turns</option>`).join("");
+  }).catch(() => {});
+  document.getElementById("head-load").onclick = async () => {
+    const n = document.getElementById("head-sel").value; if (!n) return;
+    const d = await (await fetch(api(`/api/sessions/${encodeURIComponent(n)}/head`), { headers: H })).json();
+    document.getElementById("head-out").innerHTML = (d.head || []).map((h) => `<div style="border-top:1px solid #ccc;padding:6px 0"><div><b>Doctor</b> ${esc(h.doctor)}</div><div><b>Patient</b> ${esc(h.say)} ${h.leaving && h.leaving !== "no" ? "(" + esc(h.leaving) + ")" : ""}</div><div style="opacity:.75"><b>Thought</b> <i>${esc(h.thought)}</i> · <b>feeling</b> ${esc(h.feeling)}</div></div>`).join("");
+  };
+})();
+</script>
 </body>
 </html>

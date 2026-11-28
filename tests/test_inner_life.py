@@ -38,11 +38,11 @@ def test_block_is_persona_specific_and_in_character():
 def test_inner_life_reaches_the_realtime_prompt(monkeypatch):
     captured = {}
 
-    async def fake_secret(instructions, voice, vad, noise):
-        captured["i"] = instructions
-        return {"value": "x", "fake": True}
+    async def fake_stream(system, messages, **k):
+        captured["i"] = system
+        yield '{"feeling": "x", "thought": "y", "say": "Hm.", "leaving": "no"}'
 
-    monkeypatch.setattr("vip.llm.realtime_secret", fake_secret)
-    TestClient(app).post("/api/realtime/session", json={"patient": "anxious", "engine": True})
+    monkeypatch.setattr("vip.llm.chat_json_stream", fake_stream)
+    TestClient(app).post("/api/engine/patient_turn", json={"patient": "anxious", "history": [{"role": "doctor", "text": "Hi"}]})
     assert "YOUR INNER LIFE" in captured["i"] and "heart" in captured["i"]
     assert "20 cigarettes" not in captured["i"] and "died of a heart attack" not in captured["i"]  # gate holds

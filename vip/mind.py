@@ -92,7 +92,7 @@ async def _think(system: str, msgs: list[dict], model: str | None, on_feeling=No
 
 
 async def run_turn(case: dict, patient: str, persona: dict, history: list[dict], state: dict | None, visit: str = "fresh",
-                   case_id: str = "", model: str | None = None) -> AsyncIterator[dict]:
+                   case_id: str = "", model: str | None = None, memory_block: str = "") -> AsyncIterator[dict]:
     """The whole reply as events: {"type": "thinking"} at once, {"type": "feeling"} as soon as it exists, then
     {"type": "final", ...} with the checked "say". Nothing here speaks; the caller voices the final "say"."""
     yield {"type": "thinking"}
@@ -112,7 +112,7 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
             if a["id"] in cids:
                 a["variant"], a["text"] = "true", next(f["value"] for f in case["facts"] if f["id"] == a["id"])
     extra = (bad_news.block(case, patient) if visit == "results" else companion.block(case) if visit == "companion" else "")
-    system = (engine.instructions(case, persona) + extra + inner_life.block(case_id or case.get("id", ""), patient) + "\n\n"
+    system = (engine.instructions(case, persona) + extra + memory_block + inner_life.block(case_id or case.get("id", ""), patient) + "\n\n"
               + block + (("\n" + cnote) if cnote else "") + "\n\n" + THINK_FORMAT)
     msgs = _messages(history) or [{"role": "user", "content": "(the doctor looks at you)"}]
     feelings: list[str] = []
@@ -150,10 +150,10 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
 
 
 async def reply(case: dict, patient: str, persona: dict, history: list[dict], state: dict | None, visit: str = "fresh",
-                case_id: str = "", model: str | None = None) -> dict:
+                case_id: str = "", model: str | None = None, memory_block: str = "") -> dict:
     """Non-streaming convenience: the final event."""
     final = {}
-    async for ev in run_turn(case, patient, persona, history, state, visit, case_id, model):
+    async for ev in run_turn(case, patient, persona, history, state, visit, case_id, model, memory_block):
         if ev["type"] == "final":
             final = ev
     return final

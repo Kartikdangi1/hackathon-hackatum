@@ -108,7 +108,11 @@ VOICE CONVERSATION RULES
   then naturally weave your interrupted thought together with what they just added.
 - Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
-# How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,
+VOICE_ACTOR = """You are only the VOICE of {name}, a patient at the doctor's. You never decide what to say: each time you are
+asked, you are given the exact words, and you say exactly those words, nothing added, changed or dropped, then stop. Never
+answer the doctor on your own, never greet, never fill a silence. Delivery: {delivery}"""
+
+# (old) How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,
 # pitch and length vary per reply via a temporary "DELIVERY FOR THIS REPLY ONLY" note planned by
 # vip/delivery.py, so no fixed rhythm (e.g. always "uh..." first) becomes a pattern.
 HUMAN_DELIVERY = """
@@ -319,23 +323,17 @@ async def realtime_session(lv: Live) -> dict:
                "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
     else:
         vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
-    # With auto_respond off the browser also handles barge-in (duck, then cancel only on real words).
+    # Automatic replies are OFF for good (create_response and interrupt_response false): one doctor turn -> at most one patient
+    # reply, produced by the single thinking pass (vip/mind.py), checked, and only then voiced verbatim by an out-of-band
+    # response (response.create with conversation "none"). The Realtime model is only a voice.
     if vad:
-        vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
+        vad |= {"create_response": False, "interrupt_response": False}
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
     mem = memory.resolve(lv.visit, lv.case, lv.patient, lv.doctor)
     mem_block, trust_start = memory.block(mem, case)
-    if lv.visit == "results":           # breaking-bad-news visit (vip/bad_news.py)
+    if lv.visit == "results":
         case = bad_news.cast(case, lv.patient)
-        mem_block = bad_news.block(case, lv.patient)
-    elif lv.visit == "companion":       # spouse in the room, speaking through the patient (vip/companion.py)
-        mem_block = companion.block(case)
-    # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
-    # only when earned (vip/engine.py); then memory, inner life, delivery.
-    base = engine.instructions(case, p) if lv.engine else prompts.patient_instructions(case, p)
-    instructions = (base + VOICE_RULES + mem_block
-                    + inner_life.block(lv.case, lv.patient)
-                    + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
+    instructions = VOICE_ACTOR.format(name=case["identity"]["name"], delivery=p.get("tts_instructions", ""))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
@@ -659,6 +657,31 @@ async def api_clinical_note(req: ClinicalNoteReq) -> dict:
         doctor_name=req.doctor_name,
         walked_out=req.walked_out,
     )
+
+
+@app.get("/api/sessions")
+def sessions_list(request: Request) -> dict:
+    """Saved sessions, newest first (teacher only: they hold the patient's private thoughts)."""
+    access.require_teacher(request)
+    files = sorted(LOGS.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[:60] if LOGS.exists() else []
+    out = []
+    for f in files:
+        try:
+            d = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        out.append({"name": f.stem, "patient": d.get("patient"), "mode": d.get("mode"), "turns": len(d.get("head") or [])})
+    return {"sessions": out}
+
+
+@app.get("/api/sessions/{name}/head")
+def session_head(name: str, request: Request) -> dict:
+    """Inside his head: per turn doctor said / patient said / patient thought / feeling (teacher only, after the session)."""
+    access.require_teacher(request)
+    if not re.fullmatch(r"[\w-]{1,60}", name) or not (LOGS / f"{name}.json").exists():
+        raise HTTPException(404, "no such session")
+    d = json.loads((LOGS / f"{name}.json").read_text())
+    return {"name": name, "patient": d.get("patient"), "head": d.get("head") or [], "voice_timings": d.get("voice_timings") or []}
 
 
 @app.post("/api/log")

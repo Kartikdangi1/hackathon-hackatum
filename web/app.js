@@ -2,6 +2,7 @@
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
 import { createPatientAvatar } from "/static/avatar-sdk.js";
 import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
+import { Thinking } from "/static/thinking.js";
 
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
@@ -331,7 +332,7 @@ function resetSession() {
     history: [], latencies: [], leaks: [], plans: [], trustState: {}, voice: null,
     gateText: undefined, tok: { in: 0, cached: 0, out: 0 },
     snapshots: [], flow: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
-    agenda: null, agendaEnd: null, mindPending: null,
+    agendaEnd: null, head: [],
   });
   state.facts.clear();
   factNodes.forEach((li) => li.classList.remove("on", "leak"));
@@ -411,6 +412,17 @@ function openDebriefModal(autoReveal = false) {
   }
 }
 
+// "Inside his head": shown only here, after the visit, never during the call.
+function renderHead() {
+  const box = $("db-head"), rows = $("db-head-rows");
+  if (!box || !rows) return;
+  const esc = (t) => String(t ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  box.hidden = !(state.head || []).length;
+  rows.innerHTML = (state.head || []).map((h) => `<div style="padding:6px 0;border-top:1px solid var(--line,#ddd)">
+    <div><b>Doctor</b> ${esc(h.doctor)}</div><div><b>Patient</b> ${esc(h.say)}${h.leaving && h.leaving !== "no" ? ` <em>(${esc(h.leaving)})</em>` : ""}</div>
+    <div style="color:var(--ink-soft)"><b>Thought</b> <i>${esc(h.thought)}</i> · <b>feeling</b> ${esc(h.feeling)}</div></div>`).join("");
+}
+
 async function renderDebriefResults(studentDx = "") {
   const { patient } = sel();
   try {
@@ -421,8 +433,7 @@ async function renderDebriefResults(studentDx = "") {
       trust_start: state.voice?.trustStart ?? null,
       trust_end: state.voice?.trust ?? state.trustState?.trust ?? null,
       walked_out: !!state.walkedOut,
-      student_diagnosis: studentDx || state.agenda?.dx || "",
-      agenda: state.agenda || state.gateText?.agenda || null,
+      student_diagnosis: studentDx,
     })).json();
     $("dx-form").hidden = true;
     $("debrief-results").hidden = false;
@@ -434,6 +445,7 @@ async function renderDebriefResults(studentDx = "") {
     } else {
       sEl.hidden = true;
     }
+    renderHead();
     const curCase = caseView(patient);
     const total = curCase?.facts?.length || 0;
     $("db-facts").textContent = `${state.facts.size}/${total}`;
@@ -630,8 +642,6 @@ async function simulatePostVisit(openCoachTab = false) {
       trust_start: state.voice?.trustStart ?? null,
       trust_end: state.voice?.trust ?? state.trustState?.trust ?? null,
       walked_out: !!state.walkedOut,
-      student_diagnosis: state.agenda?.dx || "",
-      agenda: state.agenda || state.gateText?.agenda || null,
     })).json();
     box.className = `postvisit-card ${r.tone || "warn"}`;
     box.hidden = false;
@@ -659,7 +669,7 @@ function rewindToSnapshot(snapIdx) {
   state.facts = new Set(snap.facts);
   state.leaks = [...snap.leaks];
   state.gateText = snap.gateText ? JSON.parse(JSON.stringify(snap.gateText)) : undefined;
-  state.agenda = state.gateText?.agenda || null; state.agendaEnd = null;
+  state.agendaEnd = null;
   state.trustState = JSON.parse(JSON.stringify(snap.trustState || {}));
   state.voice = snap.voice ? JSON.parse(JSON.stringify(snap.voice)) : state.voice;
   if (wasLive && state.voice) state.voice.live = true;
@@ -923,7 +933,6 @@ async function startLive() {
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
   let userSpeaking = false, turnSeq = 0;
-  let agendaLatest = state.agenda || null, pendingFollow = null, closeAfter = false, lastMindTurn = -1;   // the patient's own agenda (vip/agenda.py)
   let currentPatientTranscript = "", cutOffDraft = "", lastDoctorTurn = { text: "", at: 0 };
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
   let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
@@ -953,7 +962,6 @@ async function startLive() {
       send({ type: "conversation.item.delete", item_id });
     }
     if (snap.liveGateState) gateState = JSON.parse(JSON.stringify(snap.liveGateState));
-    agendaLatest = gateState.agenda || null; state.agenda = agendaLatest; pendingFollow = null; closeAfter = false;
     if (snap.liveVoiceState) voiceState = JSON.parse(JSON.stringify(snap.liveVoiceState));
     waiting = false; patientTalking = false; meter.paused = false; audio.volume = 1;
     pending = ""; cutOffDraft = ""; cutIn = false; currentPatientTranscript = "";
@@ -962,57 +970,8 @@ async function startLive() {
     state.silenceCount = 0;
     setAvatarPhase("idle");
   };
-  const gateFor = (question, interrupted) => {
-    const replyGapMs = state.lastPatientDoneAt ? Math.round(performance.now() - state.lastPatientDoneAt) : null;
-    return Promise.race([
-      api("/api/engine/turn", { patient, question, interrupted, reply_gap_ms: replyGapMs, state: { ...gateState, agenda: agendaLatest || gateState.agenda }, voice: voiceState, visit: $("visit")?.value || "fresh" }).then((r) => r.json()),
-      new Promise((r) => setTimeout(() => r(null), 600)),
-    ]).catch(() => null);
-  };
-  // The mind step: ONE fast structured call per doctor turn, in parallel with the reply; it updates the state for
-  // the NEXT reply and may hand back a follow-up line (teach-back, closing) for after the reply.
-  const runMind = (gate) => {
-    if (state.visitMode === "results" || $("visit")?.value === "results") return;
-    state.mindPending = api("/api/engine/mind", { patient, history: state.history, trust: gate?.state?.trust ?? gateState.trust,
-        state: { ...gateState, agenda: agendaLatest || gateState.agenda, trust: gate?.state?.trust ?? gateState.trust } })
-      .then((r) => r.json()).then((m) => {
-        if (!m?.agenda) return;
-        agendaLatest = m.agenda; state.agenda = m.agenda; gateState = { ...gateState, agenda: m.agenda };
-        renderAgenda(m);
-        if (m.follow_up?.speech) { pendingFollow = m.follow_up; deliverFollow(); }
-        else if (m.follow_up && m.follow_up.kind !== "teachback") {       // his reply already was the goodbye, unless a question
-          if (!currentPatientTranscript.includes("?")) { closeAfter = true; if (!patientTalking && !waiting) { closeAfter = false; stopAll(true); } }
-        }
-      }).catch(() => {}).finally(() => { state.mindPending = null; });
-  };
-  const deliverFollow = () => {
-    if (!pendingFollow || userSpeaking || waiting || patientTalking || state.stop) return;
-    const fu = pendingFollow; pendingFollow = null;
-    closeAfter = fu.kind !== "teachback";
-    liveDirective = `vd${++planN}`;
-    send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: `Say this now, in your own voice, exactly as written, and nothing else: "${fu.speech}"` }] } });
-    currentPatientTranscript = "";
-    state.avatar?.resetSpeechText?.();
-    setAvatarPhase("thinking");
-    asked = performance.now(); waiting = true; status("Patient has one more thing to say…");
-    send({ type: "response.create" });
-  };
-  const armSilenceTimer = () => {
-    clearTimeout(state.silenceTimer); state.silenceTimer = null;
-    if (ptt || state.walkedOut || state.silenceCount >= 2 || state.mode !== "live") return;
-    const tr = state.cfg?.patients?.find((p) => p.id === patient)?.avatar?.persona || {};
-    const waitMs = (tr.anxiety ?? 0.3) >= 0.6 ? 6500 : (tr.bluff ?? 0.4) >= 0.65 ? 11000 : 8500;
-    state.silenceTimer = setTimeout(() => {
-      if (state.mode !== "live" || patientTalking || userSpeaking || waiting || state.walkedOut) return;
-      state.silenceCount++;
-      const nudgeId = `sil${state.silenceCount}`;
-      send({ type: "conversation.item.create", item: { id: nudgeId, type: "message", role: "system",
-        content: [{ type: "input_text", text: "The doctor has gone silent for a long pause. Break the silence naturally in character in ONE short sentence (under 10 words) — e.g. asking if it's serious or making a wry remark. Reveal NO new medical facts." }] } });
-      send({ type: "response.create" });
-      showToast("Patient broke the awkward silence…");
-    }, waitMs);
-  };
+  // No silence nudges: after one doctor turn there is at most one patient reply, and nothing unsolicited, ever.
+  const armSilenceTimer = () => {};
   const fallbackStart = state.trustState?.trust ?? null;
   state.voice = {
     live: true,
@@ -1032,103 +991,87 @@ async function startLive() {
   if (sess.visit && sess.visit !== "fresh") status(`Returning patient (${sess.visit}); trust starts at ${sess.trust_start}.`);
   trustMeter();
 
-  const fetchVariants = () => (prefetch = api("/api/voice/plan", { patient, state: voiceState, variants: true })
-    .then((r) => r.json()).catch(() => null));
-  const planFor = async (question) => {
-    const pv = await Promise.race([prefetch, new Promise((r) => setTimeout(() => r(null), 120))]);
-    if (!pv) return null;
-    const q = question.toLowerCase(), pt = pv.patterns;
-    const key = [new RegExp(pt.sensitive, "i").test(q), new RegExp(pt.empathy, "i").test(q),
-      pt.jargon.some((j) => q.includes(j.toLowerCase()))].map(Number).join("");
-    if (state.voice.trustStart == null) state.voice.trustStart = pv.traits?.trust_start ?? null;
-    return pv.variants[key];
+  const fetchVariants = () => {};
+  // ---- THINK -> CHECK -> SPEAK (vip/mind.py). Automatic Realtime replies are off (create_response: false); the reply is
+  // produced by ONE server pass, checked in code, and only then voiced verbatim by an out-of-band Realtime response.
+  const personaTraits = state.cfg?.patients?.find((p) => p.id === patient)?.avatar?.persona || {};
+  const thinking = new Thinking(state.avatar, personaTraits);
+  const voiceName = state.cfg?.patient_cases?.[patient]?.identity?.name || "the patient";
+  let thinkAbort = null, thinkInFlight = false, leaveAfter = "no", sessionEnded = false, lastTiming = null;
+  const speakInstructions = (fin) => [
+    `You are the voice of ${voiceName}, a patient at the doctor. Say EXACTLY the text after "Say this:", word for word, adding, changing or dropping nothing, and then stop.`,
+    `He feels: ${fin.feeling || "calm"}. Let that colour the voice: angry or offended = clipped and sharper; scared or shocked = quieter, slower, a catch in the voice; relieved = softer, a breath out; unsure = hesitant, trailing; embarrassed = low and quick.`,
+    `Say this: ${fin.say}`].filter(Boolean).join("\n");
+  const endVisit = (how) => {
+    sessionEnded = true;
+    if (how === "fed_up") {
+      state.walkedOut = true;
+      showToast(`🚪 Patient walked out`);
+      setTimeout(() => { if (state.mode === "live") { stopAll(); simulatePostVisit(true); openDebriefModal(true); } }, 600);
+    } else {
+      status("The patient says goodbye and leaves.");
+      setTimeout(() => { if (state.mode === "live") stopAll(true); }, 400);
+    }
   };
-  const respond = (plan, gate, resumedFrom = "") => {
-    clearTimeout(hold); hold = null;
-    clearTimeout(gapTimer); gapTimer = null;
-    pending = "";
-    if (gate?.state) gateState = { ...gate.state, agenda: agendaLatest || gate.state.agenda };
-    if ((agendaLatest || gate?.state?.agenda)?.stage === "closing") closeAfter = true;   // this reply is his goodbye
-    if (gate) {
-      const lastQ = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
-      recordFlowNode(lastQ, gate.trust_delta || 0, gate.why || [], (gate.allowed || []).map((a) => a.id), gate.exit_action);
-      if (gate.exit_action === "warn") showToast(`⚠ ${gate.exit_line}`);
-      if (gate.exit_action === "walkout") {
-        state.walkedOut = true;
-        showToast(`🚪 Patient walked out: "${gate.exit_line}"`);
-        setTimeout(() => { if (state.mode === "live") { stopAll(); simulatePostVisit(true); } }, 4500);
-      }
-    }
-    if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
-    const av = gate?.avatar || plan?.avatar;
-    if (plan) {
-      const before = state.voice.trust ?? state.voice.trustStart;
-      voiceState = { ...plan.state, trust_vector: av?.trust_vector };
-      if (state.voice.trustStart == null) state.voice.trustStart = plan.state.trust;
-      state.voice.trust = plan.state.trust;
-      state.trustState = { trust: plan.state.trust, trust_vector: av?.trust_vector };
-      trustMeter();
-      if (before != null && Math.abs(plan.state.trust - before) >= 0.05) remember();
-      if (av) {
-        state.avatar?.applyServerSpec(av);
-        renderAvatarHud(av);
-      }
-      if (plan.speed && plan.speed !== lastSentSpeed && !patientTalking) {
-        lastSentSpeed = plan.speed;
-        send({ type: "session.update", session: { type: "realtime", audio: { output: { speed: plan.speed } } } });
-      }
-      state.plans.push({
-        speed: plan.speed, voice_emotion: plan.emotion, opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust,
-        sensitive: plan.sensitive, emotion: av?.emotion,
-      });
-    }
-    const continuityNote = resumedFrom
-      ? `The doctor spoke while you were mid-sentence (you had started saying: "${resumedFrom}"). Pause-and-flow naturally: address what the doctor just added AND smoothly finish your interrupted thought without awkwardly repeating words you already said.`
-      : "";
-    // A conversation item, not response.create instructions: those would replace the session prompt.
-    liveDirective = `vd${++planN}`;
-    send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
+  const onFinal = (fin, tl, t0) => {
+    thinkInFlight = false;
+    gateState = fin.state || gateState;
+    (state.head ||= []).push({ turn: state.head.length + 1, doctor: [...state.history].reverse().find((h) => h.role === "doctor")?.text || "",
+      say: fin.say, thought: fin.thought, feeling: fin.feeling, leaving: fin.leaving });
+    const lastQ = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
+    recordFlowNode(lastQ, fin.trust_delta || 0, fin.why || [], (fin.allowed || []).map((a) => a.id), fin.leaving === "fed_up" ? "walkout" : null);
+    if (fin.avatar) { state.avatar?.applyServerSpec(fin.avatar); renderAvatarHud(fin.avatar); }
+    if (fin.trust != null) { state.voice.trust = fin.trust; state.trustState = { trust: fin.trust, trust_vector: fin.avatar?.trust_vector }; trustMeter(); }
+    if (fin.problems?.length) console.warn("hard check fell back:", fin.problems, fin.first_draft_problems);
+    if (!fin.say) { waiting = false; setAvatarPhase("idle"); if (fin.ended) endVisit(fin.ended); return; }
+    leaveAfter = fin.leaving || "no";
+    thinking.release();                                   // gaze returns to the doctor right before the first audio
+    lastTiming = { think_ms: fin.timings?.think, check_ms: fin.timings?.check, feeling_ms: tl.feeling, first_token_ms: fin.timings?.first_token,
+      sent_at: performance.now(), doctor_stopped_at: userEnd || speechStopped, retried: !!fin.retried, fell_back: !!fin.fell_back };
     currentPatientTranscript = "";
     state.avatar?.resetSpeechText?.();
-    setAvatarPhase("thinking");
-    asked = performance.now(); waiting = true; status("Patient thinking…");
-    send({ type: "response.create" });
+    asked = performance.now(); waiting = true;
+    send({ type: "response.create", response: { conversation: "none", output_modalities: ["audio"], instructions: speakInstructions(fin) } });
+    if (leaveAfter !== "no") setTimeout(() => { if (!sessionEnded && !patientTalking) endVisit(leaveAfter); }, 12000);   // safety net
   };
-  const respondAfterGap = async (question) => {
+  const think = async (question, resumedFrom = "") => {
+    if (sessionEnded) return;
+    clearTimeout(hold); hold = null; clearTimeout(gapTimer); gapTimer = null; pending = "";
     const seq = ++turnSeq;
-    const interrupted = cutIn; cutIn = false;
-    const resumedFrom = cutOffDraft; cutOffDraft = "";
-    // /api/engine/turn already returns the synchronized delivery plan + avatar state; fall back to
-    // prefetched variants only if the gate timed out.
-    const gate = await gateFor(question, interrupted);
-    if (gate?.state?.turn !== undefined && gate.state.turn !== lastMindTurn) { lastMindTurn = gate.state.turn; runMind(gate); }
-    if (seq !== turnSeq || userSpeaking) {
-      // Doctor started speaking again while gate was in-flight: preserve continuity & wait for them.
-      if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
-      if (interrupted) cutIn = true;
+    thinkAbort?.abort(); thinkAbort = new AbortController(); thinkInFlight = true;
+    thinking.start(); status("Patient thinking…");
+    const t0 = performance.now(), tl = {};
+    let fin = null;
+    try {
+      const r = await fetch(apiUrl("/api/mind/turn"), { method: "POST", headers: { "Content-Type": "application/json" }, signal: thinkAbort.signal,
+        body: JSON.stringify({ case: caseOf(patient), patient, history: state.history, state: gateState, visit: $("visit")?.value || "fresh", doctor: $("doctor_name")?.value || "student" }) });
+      if (!r.ok) throw new Error(`mind ${r.status}`);
+      const rd = r.body.getReader(), dec = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await rd.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let i;
+        while ((i = buf.indexOf("\n\n")) >= 0) {
+          const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+          if (!chunk.startsWith("data:")) continue;
+          const ev = JSON.parse(chunk.slice(5));
+          if (ev.type === "feeling" && seq === turnSeq) { tl.feeling = Math.round(performance.now() - t0); thinking.feeling(ev.feeling); }
+          if (ev.type === "final") fin = ev;
+        }
+      }
+    } catch (e) {
+      thinkInFlight = false;
+      if (e.name !== "AbortError") { status(`Patient could not answer: ${e.message}`); thinking.cancel(); }
       return;
     }
-    const plan = gate?.plan || (await planFor(question));
-    if (seq !== turnSeq || userSpeaking) {
-      if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
-      if (interrupted) cutIn = true;
-      return;
-    }
-    target = plan?.gap_ms ?? sampleGap();
-    const realEnd = speechStopped - (+$("silence").value || 550);
-    const extra = Math.max(0, target - (performance.now() - realEnd) - modelMs);
-    if (extra > 0) {
-      setAvatarPhase("thinking");
-      clearTimeout(gapTimer);
-      gapTimer = setTimeout(() => {
-        gapTimer = null;
-        if (seq === turnSeq && !userSpeaking) respond(plan, gate, resumedFrom);
-      }, extra);
-    } else {
-      respond(plan, gate, resumedFrom);
-    }
+    // The doctor started talking again while he was thinking: nothing is spoken, he waits for the whole turn and thinks again.
+    if (seq !== turnSeq || userSpeaking || !fin) { thinkInFlight = false; return; }
+    onFinal(fin, tl, t0);
   };
+  const respondAfterGap = (question) => think(question);
+
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
@@ -1138,10 +1081,14 @@ async function startLive() {
         clearTimeout(state.silenceTimer); state.silenceTimer = null;
         clearTimeout(hold); hold = null;
         clearTimeout(gapTimer); gapTimer = null;
+        if (thinkInFlight) {                       // he was still thinking: drop it, wait for the whole turn, think again
+          thinkAbort?.abort(); thinkInFlight = false; thinking.cancel();
+        }
         if (waiting && !patientTalking) {
           // Model hasn't started speaking yet: cancel silently so it never talks over the doctor.
           send({ type: "response.cancel" });
           waiting = false;
+          thinking.cancel();
         }
         if (patientTalking) audio.volume = 0.08; // nearly silent pause while doctor speaks
         setAvatarPhase("listening");
@@ -1218,12 +1165,10 @@ async function startLive() {
         state.lastPatientDoneAt = performance.now();
         state.avatar?.resetSpeechText?.();
         setAvatarPhase("idle");
-        if (closeAfter && ev.type === "output_audio_buffer.stopped") {
-          closeAfter = false;                       // the patient said his closing line: the visit ends, debrief opens
-          stopAll(true);
-        } else {
-          deliverFollow();
-          armSilenceTimer();
+        if (lastTiming && !lastTiming.logged) { lastTiming.logged = true; }
+        if (leaveAfter !== "no" && ev.type === "output_audio_buffer.stopped" && !sessionEnded) {
+          const how = leaveAfter; leaveAfter = "no";
+          endVisit(how);                            // he said his goodbye / parting words: the visit hard-ends, no more replies
         }
         break;
       case "output_audio_buffer.started":
@@ -1234,6 +1179,12 @@ async function startLive() {
           waiting = false;
           const now = performance.now();
           modelMs = Math.round(0.7 * modelMs + 0.3 * (now - asked));
+          if (lastTiming && !lastTiming.audio_at) {
+            lastTiming.audio_at = now;
+            lastTiming.first_audio_ms = Math.round(now - lastTiming.sent_at);
+            lastTiming.total_ms = Math.round(now - (lastTiming.doctor_stopped_at || userEnd));
+            (state.timings ||= []).push(lastTiming);
+          }
           latency(Math.round(now - userEnd), ptt
             ? `release→patient audio (human target ${target} ms; model ${Math.round(now - asked)} ms)`
             : `you stopped→patient audio: silence ${Math.round(speechStopped - userEnd)} + transcript ${Math.round(transcribed - speechStopped)} + model ${Math.round(now - asked)} ms`);
@@ -1251,10 +1202,6 @@ async function startLive() {
         currentPatientTranscript = ev.transcript || currentPatientTranscript;
         state.avatar?.endSpeechText?.(ev.transcript || null);
         say("patient", ev.transcript || "…", patient);
-        // Live voice cannot regenerate a spoken reply: audit it against the invariants, violations are logged as critical.
-        api("/api/engine/audit", { patient, history: state.history.slice(0, -1), reply: ev.transcript || "", state: gateState })
-          .then((r) => r.json()).then((a) => { if (a.critical) { (state.violations ||= []).push(...a.problems); console.error("PATIENT INVARIANT VIOLATED", a.problems); } })
-          .catch(() => {});
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => {
@@ -1324,14 +1271,7 @@ async function startLive() {
         userEnd = speechStopped = transcribed = releasedAt;
         setAvatarPhase("thinking");
         status("Patient thinking…");
-        heard.then(async (q) => {
-          const gate = q ? await gateFor(q, false) : null;
-          const plan = gate?.plan || (await planFor(q));
-          target = plan?.gap_ms ?? sampleGap();
-          const extra = Math.max(0, target - (performance.now() - releasedAt) - modelMs);
-          if (extra > 0) setTimeout(() => respond(plan, gate), extra);
-          else respond(plan, gate);
-        });
+        heard.then((q) => { if (q) think(q); else { thinking.cancel(); setAvatarPhase("idle"); } });
       }, 200);
     };
     const typing = (e) => /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
@@ -1427,7 +1367,6 @@ async function runAuto() {
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
     await speak(p.speech, "patients", patient);
-    if (state.mindPending) await state.mindPending;
     if (state.agendaEnd) break;
   }
   setAvatarPhase("idle");
@@ -1439,53 +1378,15 @@ async function runAuto() {
 // Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
 // vip/engine_api.py); the engine's state is kept here and echoed back each turn.
 async function patientTurn(body) {
-  if (state.mindPending) await state.mindPending;          // the previous turn's mind step (normally long done)
   const visit = $("visit")?.value || "fresh";
-  const st = state.gateText || {};
-  const reply = api("/api/engine/patient_turn", { ...body, visit, state: st }).then((r) => r.json());
-  // The patient's mind step runs IN PARALLEL with the reply: it updates his state for the NEXT reply, so the
-  // reply is never waiting for it. A follow-up (teach-back, closing line) appears after the reply.
-  if (body.history?.length && visit !== "results") {
-    state.mindPending = api("/api/engine/mind", { patient: body.patient, history: body.history, state: st }).then((r) => r.json())
-      .then((m) => onMind(m)).catch(() => null).finally(() => { state.mindPending = null; });
+  const j = await (await api("/api/engine/patient_turn", { ...body, visit, state: state.gateText || {} })).json();
+  if (j.state) state.gateText = j.state;
+  if (j.ended) state.agendaEnd = j.ended;                  // he left: no further patient replies, ever
+  if (j.thought !== undefined && body.history?.length) {
+    (state.head ||= []).push({ turn: state.head.length + 1, doctor: [...body.history].reverse().find((h) => h.role === "doctor")?.text || "",
+      say: j.speech, thought: j.thought, feeling: j.feeling, leaving: j.leaving });
   }
-  state.replyPending = reply;
-  const j = await reply;
-  if (j.state) state.gateText = { ...j.state, agenda: state.agenda || j.state.agenda };
-  if (j.closing) state.agendaEnd = state.agenda?.done === "giving up" ? "giving_up" : "closing";   // this reply is his goodbye
   return j;
-}
-
-// A mind-step result: new agenda state, maybe a follow-up line (teach-back / closing / polite exit).
-async function onMind(m) {
-  if (!m?.agenda) return;
-  state.agenda = m.agenda;
-  state.gateText = { ...(state.gateText || {}), agenda: m.agenda };
-  renderAgenda(m);
-  const fu = m.follow_up;
-  if (!fu || state.stop) return;
-  const { patient } = sel();
-  if (!fu.speech && fu.kind !== "teachback") {            // his reply already was the goodbye, unless it was a question
-    const r = await state.replyPending?.catch(() => null);
-    if ((r?.speech || "").includes("?")) return;           // he asked something: the doctor answers first
-  }
-  if (fu.speech) {
-    say("patient", fu.speech, `${patient} · ${fu.kind}`);
-    if ($("speak")?.checked) await speak(fu.speech, "patients", patient);
-  }
-  if (fu.kind === "closing" || fu.kind === "giving_up") {
-    state.agendaEnd = fu.kind;
-    if (state.mode === "auto") return;                       // the auto loop ends itself
-    status(fu.kind === "closing" ? "The patient is satisfied and leaves." : "The patient leaves, unconvinced.");
-    openDebriefModal(false);
-  }
-}
-
-function renderAgenda(m) {
-  const el = $("agenda-line");
-  if (!el || !m?.needs) return;
-  el.textContent = Object.entries(m.needs).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(" · ")
-    + ` · ${m.done === "not yet" ? "listening" : m.done}`;
 }
 
 async function sendText(e) {
@@ -1493,6 +1394,7 @@ async function sendText(e) {
   if (state.mode === "auto") { status("Auto demo is running: stop it before typing."); return; }
   const q = $("textin").value.trim();
   if (!q) return;
+  if (state.agendaEnd || state.walkedOut) { status("The visit is over. Start a new consultation to talk to him again."); return; }
   $("textin").value = "";
   const { patient } = sel();
   if (!state.history.length) {
@@ -1508,7 +1410,7 @@ async function sendText(e) {
   applyTextAvatarTurn(p);
   if (p.closing) setTimeout(() => { status("The patient has said goodbye."); openDebriefModal(false); }, 600);
   recordFlowNode(q, p.trust_delta || 0, p.why || [], p.fact_ids || [], p.exit_action);
-  say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
+  if (p.speech) say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
   markFacts(p.fact_ids);
   if (p.exit_action === "warn") showToast(`⚠ ${p.exit_line}`);
   if (p.exit_action === "walkout") {
@@ -1593,6 +1495,8 @@ function logPayload() {
     history: state.history, latencies: state.latencies, facts: [...state.facts],
     leaks: state.leaks, tokens: state.tok, plans: state.plans,
     avatar_final: state.avatar?.getSnapshot()?.state || null,
+    head: state.head || [],            // per turn: doctor said / patient said / patient thought / feeling (teacher view)
+    voice_timings: state.timings || [],
   };
 }
 const hasDoctorTurn = () => state.history.some((h) => h.role === "doctor" && h.text !== "(enters)");

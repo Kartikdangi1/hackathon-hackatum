@@ -55,7 +55,8 @@ class TextTurn(BaseModel):
     patient: str = "downplayer"
     history: list[dict] = []   # [{"role": "doctor"|"patient", "text": ...}]
     state: dict = {}
-    visit: str = "fresh"       # "results" = breaking-bad-news visit, "companion" = spouse in the room
+    visit: str = "fresh"       # "results" = breaking-bad-news visit, "companion" = spouse in the room, or a memory visit
+    doctor: str = "student"    # whose memory (vip/memory.py) for a returning patient
 
 
 def _prep(t: TextTurn):
@@ -68,6 +69,14 @@ def _prep(t: TextTurn):
     except KeyError as e:
         raise HTTPException(404, str(e)) from e
     return case, persona
+
+
+def _memory_block(t: TextTurn, case: dict) -> str:
+    """A returning patient remembers the doctor (vip/memory.py): part of what the thinking pass is told."""
+    if t.visit in ("results", "companion", "fresh"):
+        return ""
+    from vip import memory
+    return memory.block(memory.resolve(t.visit, t.case, t.patient, t.doctor), case)[0]
 
 
 def _avatar(t: TextTurn, st: dict, question: str, fin: dict) -> dict:
@@ -87,7 +96,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0,
                 "closing": False, "ended": "", "thought": "", "feeling": ""}
     t0 = time.perf_counter()
-    fin = await mind.reply(case, t.patient, persona, t.history, t.state, t.visit, case_id=t.case)
+    fin = await mind.reply(case, t.patient, persona, t.history, t.state, t.visit, case_id=t.case, memory_block=_memory_block(t, case))
     st = fin["state"] or {}
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
     out = {"speech": fin["say"], "thought": fin["thought"], "feeling": fin["feeling"], "leaving": fin["leaving"],
@@ -112,7 +121,8 @@ async def mind_turn(t: TextTurn) -> StreamingResponse:
 
     async def events():
         t0 = time.perf_counter()
-        async for ev in mind.run_turn(case, t.patient, persona, t.history, t.state, t.visit, case_id=t.case):
+        async for ev in mind.run_turn(case, t.patient, persona, t.history, t.state, t.visit, case_id=t.case,
+                                      memory_block=_memory_block(t, case)):
             ev["at_ms"] = round((time.perf_counter() - t0) * 1000)
             if ev["type"] == "final" and ev.get("say") and ev.get("state"):
                 ev["avatar"] = _avatar(t, ev["state"], question, ev)

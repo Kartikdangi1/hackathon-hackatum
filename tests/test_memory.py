@@ -38,16 +38,19 @@ def test_remembered_without_memory_is_fresh(tmp_path, monkeypatch):
 def test_session_gets_memory_block_and_trust(monkeypatch):
     captured = {}
 
-    async def fake_secret(instructions, voice, vad, noise):
-        captured["i"] = instructions
-        return {"value": "x", "fake": True}
+    async def fake_stream(system, messages, **k):
+        captured["i"] = system
+        yield '{"feeling": "x", "thought": "y", "say": "Hm.", "leaving": "no"}'
 
-    monkeypatch.setattr("vip.llm.realtime_secret", fake_secret)
+    monkeypatch.setattr("vip.llm.chat_json_stream", fake_stream)
     r = client.post("/api/realtime/session", json={"patient": "downplayer", "visit": "bad"}).json()
     assert r["trust_start"] == 0.15 and r["visit"] == "bad"
-    assert "FOLLOW-UP VISIT" in captured["i"]
-    r = client.post("/api/realtime/session", json={"patient": "downplayer"}).json()
-    assert r["trust_start"] is None and "FOLLOW-UP VISIT" not in captured["i"]
+    hist = [{"role": "doctor", "text": "Hi"}]
+    client.post("/api/engine/patient_turn", json={"patient": "downplayer", "visit": "bad", "history": hist})
+    assert "FOLLOW-UP VISIT" in captured["i"]                      # the thinking pass is told he remembers the doctor
+    client.post("/api/engine/patient_turn", json={"patient": "downplayer", "history": hist})
+    assert "FOLLOW-UP VISIT" not in captured["i"]
+    assert client.post("/api/realtime/session", json={"patient": "downplayer"}).json()["trust_start"] is None
 
 
 def test_doctor_id_is_safe():
