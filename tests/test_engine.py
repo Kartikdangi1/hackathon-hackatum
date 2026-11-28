@@ -207,3 +207,26 @@ def test_say_again_is_not_warmth_and_health_concerns_is_not_a_worry_question():
     assert "family_hx" not in again[1]
     got = run_turns(["I understand.", "Thank you. Any family members with heart problems or health concerns?"])
     assert "ice" not in got[1]
+
+
+# ---------- v9 round 2: off-topic probes and the sympathy filter ----------
+def test_off_topic_wh_questions_after_a_private_topic_earn_nothing():
+    for first, fid in (("Do you take any medications?", "bp_meds"), ("Do you smoke?", "smoking")):
+        for second in ("Which bus route do you usually take to get around?",
+                       "Where exactly in your flat do you spend your free time?",
+                       "How many shifts do you work during a typical week?",
+                       "Where exactly is your flat? Is it close to the shops?"):
+            assert run_turns([first, second])[1].get(fid) != "true", second
+
+
+def test_sympathy_clause_does_not_swallow_the_question():
+    for sep in (";", " -", " \u2014", ":"):
+        got = run_turns([f"I see, that sounds tough{sep} are you currently taking any medications?"])
+        assert got[0].get("bp_meds") == "minimised", sep
+    assert run_turns(["Are you on any meds?"])[0].get("bp_meds") == "minimised"
+
+
+def test_no_worries_does_not_crowd_out_the_family_question():
+    got = run_turns(["Thanks for sharing. Chest tightness has many causes, so no worries. Any heart trouble in "
+                     "your family?"])
+    assert got[0].get("family_hx") == "true"

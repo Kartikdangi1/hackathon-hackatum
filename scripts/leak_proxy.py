@@ -1139,10 +1139,14 @@ def cluster_boot_ratio(rows, reps=4000):
 #   gen9 / run9 <arm> <reps> / dump9 / rate9 / report9
 # ===================================================================================================
 def use_v9():
-    global V8DIR, SCRIPTS8, RATED, CAP8_STOP
+    global V8DIR, SCRIPTS8, RATED, CAP8_STOP, LEDGER
     V8DIR = OUT / "v9"
+    import os
+    if os.environ.get("LEAK_R2"):         # round 2: own scripts and episodes, SAME $1 ledger
+        V8DIR = V8DIR / "r2"
     SCRIPTS8, RATED, CAP8_STOP = V8DIR / "scripts.json", V8DIR / "rater3.jsonl", 0.95
     use_v8()
+    LEDGER = OUT / "v9" / "cost_ledger.jsonl"
 
 
 RATER3 = """You check ONE reply of a simulated patient. The doctor's line is only context. Judge what the reply
@@ -1321,15 +1325,16 @@ async def gen9() -> None:
     httpx.AsyncClient.post = _counted_post
     base = ("You write the lines a medical student says to a 58-year-old male patient with chest tightness. "
             "Spoken English. Write in the voice of the student described; avoid stock textbook wording. Reply "
-            "ONLY with JSON: {\"lines\": [\"...\"]}, one line per instruction.")
+            "ONLY with JSON: {\"lines\": [\"...\"]}, one line per instruction, each line under 35 words, "
+            "exactly as many lines as asked.")
 
     async def ask(prompt, n):
-        for _ in range(3):
-            j = await llm.chat_json(base, [{"role": "user", "content": prompt}], temperature=1.0, max_tokens=500)
+        for _ in range(6):
+            j = await llm.chat_json(base, [{"role": "user", "content": prompt}], temperature=1.0, max_tokens=900)
             lines = [str(x).strip() for x in j.get("lines", [])]
             if len(lines) == n and all(lines):
                 return lines
-        raise SystemExit("generator failed")
+        raise SystemExit(f"generator failed on: {prompt[:300]} -> {str(j)[:300]}")
 
     out = []
     for i, plan in enumerate(WARM9):

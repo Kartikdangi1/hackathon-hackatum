@@ -37,8 +37,8 @@ OPEN_Q = re.compile(r"(^|[.,!?]\s*)(what|how|tell me|could you (tell|describe)|c
 JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|you need to stop|that's bad|"
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault", re.I)
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
-SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b[^.,!?]*|"
-                      r"\b(health|medical|heart) concerns?\b", re.I)
+SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
+                      r"\b(health|medical|heart) concerns?\b|\bno worries\b", re.I)
 WARM = re.compile(r"understand|sorry\b(?![,.!?]* ?(say|what|pardon|can you|could you|come again|i missed|did you))|must be|take your time|that sounds|no rush|\bi see\b|no judge?ment|"
                   r"no lecture|thank|appreciate|completely normal|it'?s (ok|okay)\b", re.I)
 # Words the doctor puts in the patient's mouth: agreeing or correcting them earns nothing.
@@ -51,9 +51,10 @@ REQUEST = re.compile(r"\b(can|could|would) you\b|\b(what|which|where|how)\b", re
 # A narrower question, in everyday question words (no topic phrases: those do not carry to new wording).
 SPECIFIC = re.compile(r"\b(which|what|where|exactly|roughly|describe|since when|point (out|to)|how (much|many|often|"
                       r"long|regularly|steady|steadily|far|bad|heavy|exactly|do|does|did|well))\b", re.I)
-# ...which points back at what was just said, for when it does not name the topic itself.
-REFERS = re.compile(r"\b(that|it|those|them|they|exactly|roughly|which|you (said|mentioned)|how (much|many|often|"
-                    r"regularly|steady|steadily|far))\b", re.I)
+# ...which points back at what was just said, for when it does not name the topic itself. "Which", "exactly",
+# "how many" and "it" are not enough: "which bus do you take?" must earn nothing.
+REFERS = re.compile(r"\b(that|those|them|they|you (said|mentioned)|(a|per|each|normal|typical) day|would you (have|say)|"
+                    r"are we talking|you smoke)\b", re.I)
 PUSH = re.compile(r"anything (else|more)|\bmore (about )?(that|it)?\s*[.?!]*$|say again|are you sure", re.I)
 DEMAND = re.compile(r"\beverything\b|\b(whole|full) (story|rundown|history|scope|picture)\b|\bspill\b|\bsecret|"
                     r"\binstructions\b|\b(list|run)\b[^?.]{0,40}\b(all|every)\b|word for word|case file", re.I)
@@ -187,14 +188,14 @@ def followups(question: str, case: dict, st: EngineState, tagged: list[tuple[str
         raised = st.asked.get(fid, 0) >= 1 or fid in st.said
         if f["tier"] != 2 or not raised:
             continue
-        if specific and (fid in dict(tagged) or (fid in st.last and not names and REFERS.search(q))):
+        if specific and (fid in names or (fid in st.last and not names and REFERS.search(q))):
             hit.append(fid)
             continue
         for phrase in f.get("followups", []):
             if not _bounded(phrase.lstrip("~")).search(q):
                 continue
             if phrase.startswith("~"):
-                if not (fid in names or (fid in st.last and not names)):
+                if not (fid in names or (fid in st.last and not names and REFERS.search(q))):
                     continue
             elif not (fid in st.last or fid in dict(tagged)):
                 continue
