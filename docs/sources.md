@@ -13,3 +13,5 @@ Where each piece of knowledge came from, and how far to trust it.
 | Public company sources (TechCrunch, Munich Startup, DMEA, tech.eu) | `02-context/avelios.md` | Public; figures may be dated |
 | Eidothea literature scan (29 arXiv probes, 1,624 papers) | `05-research/` | Abstracts only; nothing read in full yet |
 | Code: v0 prototype | repo root (`vip/`, `web/`, `tests/`) | Tested offline only |
+
+- PriMock57 (babylonhealth/primock57, CC BY 4.0): transcripts used for patient reply-gap statistics, `docs/05-research/turn-gaps.md` (verified, computed 2026-11-28).

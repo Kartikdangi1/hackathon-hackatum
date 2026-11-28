@@ -36,6 +36,21 @@ async function cleanMic(raw, mode) {
   }
 }
 
+// Human reply gap, measured on 1,819 doctor questions in PriMock57 (real mock GP consultations,
+// scripts/primock_gaps.py): quantile -> ms from end of question to the patient's first sound.
+// Overlaps (p10 < 0) are dropped: the model cannot start before the question ends.
+// p10 is an overlap (-32 ms) in the data, so the p10..p25 band is floored at 235 ms; median stays 517.
+const GAP_Q = [[0.1, 235], [0.25, 235], [0.5, 517], [0.75, 904], [0.9, 1353]];
+function sampleGap() {
+  const u = 0.1 + Math.random() * 0.8;                         // inside p10..p90
+  for (let i = 1; i < GAP_Q.length; i++) {
+    const [q0, g0] = GAP_Q[i - 1], [q1, g1] = GAP_Q[i];
+    if (u <= q1) return Math.round(g0 + (g1 - g0) * (u - q0) / (q1 - q0));
+  }
+  return GAP_Q[GAP_Q.length - 1][1];
+}
+let modelMs = 300;                                             // running estimate of model time-to-audio
+
 // How long to wait for the rest of an unfinished sentence ("Do you have a...") before replying anyway.
 const HOLD_MS = 1800;
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
@@ -179,7 +194,7 @@ async function startLive() {
   // Turn-taking (design: docs/04-plan/voice-turn-taking.md). The session never replies on its own;
   // we reply only when the transcript of the doctor's turn holds real words. That (1) drops noise,
   // breaths and fillers, (2) waits when the sentence is unfinished, (3) adds a human-sized gap.
-  let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null;
+  let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, target = 0;
   const respond = () => { clearTimeout(hold); hold = null; asked = performance.now(); waiting = true; status("Patient thinking…"); send({ type: "response.create" }); };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
@@ -217,7 +232,10 @@ async function startLive() {
         if (waiting) {
           waiting = false;
           const now = performance.now();
-          latency(Math.round(now - userEnd), `you stopped→patient audio: silence ${Math.round(speechStopped - userEnd)} + transcript ${Math.round(transcribed - speechStopped)} + model ${Math.round(now - asked)} ms`);
+          modelMs = Math.round(0.7 * modelMs + 0.3 * (now - asked));
+          latency(Math.round(now - userEnd), ptt
+            ? `release→patient audio (human target ${target} ms; model ${Math.round(now - asked)} ms)`
+            : `you stopped→patient audio: silence ${Math.round(speechStopped - userEnd)} + transcript ${Math.round(transcribed - speechStopped)} + model ${Math.round(now - asked)} ms`);
           status("Patient speaking…");
         }
         break;
@@ -260,12 +278,17 @@ async function startLive() {
       if (!downAt) return;
       const held = performance.now() - downAt; downAt = 0;
       $("ptt").classList.remove("on");
+      const releasedAt = performance.now();
       setTimeout(() => {                                 // keep 200 ms so the last syllable is not cut
         track.enabled = false;
         if (held < 300) { send({ type: "input_audio_buffer.clear" }); status("Too short. Hold Space while you speak."); return; }
-        send({ type: "input_audio_buffer.commit" });
-        userEnd = speechStopped = transcribed = performance.now() - 200;
-        respond();
+        send({ type: "input_audio_buffer.commit" });     // transcription starts now
+        userEnd = speechStopped = transcribed = releasedAt;
+        // Human-like gap: draw a target from real consultations, wait only the part the model won't fill.
+        target = sampleGap();
+        const extra = Math.max(0, target - 200 - modelMs);
+        status("Patient thinking…");
+        setTimeout(respond, extra);
       }, 200);
     };
     const typing = (e) => /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);

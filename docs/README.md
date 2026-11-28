@@ -34,6 +34,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [decisions.md](04-plan/decisions.md): decision log
 
 ## 05 Research
+- [turn-gaps.md](05-research/turn-gaps.md): how fast real patients answer (PriMock57, 2,435 replies; median 517 ms after a question)
 - [literature-scan-summary.md](05-research/literature-scan-summary.md): findings that change the plan
 - [LANDSCAPE.md](05-research/LANDSCAPE.md): full write-up by area
 - [probes-ranked-listing.md](05-research/probes-ranked-listing.md): most-cited papers per probe
