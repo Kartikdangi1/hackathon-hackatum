@@ -124,6 +124,7 @@ function updateCoachPanel() {
         "Use SPIKES: Setting · Perception (what do they know?) · Invitation · Knowledge (warning shot, plain words) · Emotions (pause, name the feeling) · Strategy & summary.");
     }
   }
+  if (state.osce?.running) tips.splice(0, tips.length, "OSCE station in progress: hints are hidden until the examiner sheet.");
   tipsEl.innerHTML = tips.map((t) => `<li>${t}</li>`).join("");
   if ($("coach-status")) {
     $("coach-status").textContent = state.mode === "idle" && docTurns > 0 ? "Session Summary" : "Live";
@@ -323,6 +324,7 @@ function caseView(patientId) {
 // previous patient's transcript, facts, leaks, engine state or metrics over.
 function resetSession() {
   clearTimeout(state.silenceTimer); state.silenceTimer = null;
+  stopOsceTimer(); state.osce = null;
   autosave(true);            // flush the previous consultation before its state is cleared
   state.sessionId = null;
   Object.assign(state, {
@@ -448,11 +450,67 @@ async function renderDebriefResults(studentDx = "") {
     $("db-pv-grade").className = badge.className;
     $("db-pv-headline").textContent = r.headline;
     if ($("visit")?.value === "results") renderSpikes(patient);
+    if (state.osce) renderOsce(patient);
     $("db-pv-outcomes").innerHTML = (r.outcomes || []).map((o) =>
       `<div class="pv-item"><strong><span>${o.task}</span><span class="pv-tag ${o.status}">${o.status}</span></strong><p>${o.detail}</p></div>`
     ).join("");
   } catch (err) {
     status(`Debrief failed: ${err.message}`);
+  }
+}
+
+// ---------- OSCE station mode (vip/osce.py): timer, hidden hints, Calgary-Cambridge examiner sheet ----------
+function stopOsceTimer() {
+  if (state.osce?.timer) clearInterval(state.osce.timer);
+  if (state.osce) state.osce.running = false;
+  const b = $("call-badge"); if (b) b.classList.remove("osce");
+}
+function startOsce(minutes) {
+  state.osce = { minutes, endsAt: performance.now() + minutes * 60000, startedAt: performance.now(), running: true };
+  const tick = () => {
+    const left = Math.max(0, state.osce.endsAt - performance.now());
+    const mm = String(Math.floor(left / 60000)).padStart(2, "0"), ss = String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
+    if ($("call-badge-text")) $("call-badge-text").textContent = `OSCE ${mm}:${ss}`;
+    if (left <= 60000 && $("call-badge")) $("call-badge").classList.add("osce");
+    if (left <= 0) {
+      stopOsceTimer();
+      status("Time is up: the station has ended.");
+      stopAll(true);
+    }
+  };
+  state.osce.timer = setInterval(tick, 500);
+  tick();
+  updateCoachPanel();
+}
+async function renderOsce(patient) {
+  stopOsceTimer();
+  let box = $("db-osce");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "db-osce";
+    box.className = "postvisit-card";
+    $("db-postvisit").before(box);
+  }
+  const minutes = state.osce ? Math.round((performance.now() - state.osce.startedAt) / 6000) / 10 : null;
+  box.innerHTML = "<div class='postvisit-head'><h4>📝 OSCE examiner sheet</h4><span class='diff-tag'>marking…</span></div>";
+  try {
+    const r = await (await api("/api/osce/mark", {
+      patient, history: state.history, facts: [...state.facts], leaks: state.leaks, walked_out: !!state.walkedOut, minutes,
+    })).json();
+    const esc = (t) => String(t || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const tag = r.result.status === "pass" ? "easy" : r.result.status === "borderline" ? "challenging" : "hard";
+    const rows = r.domains.map((d) => `<div class="pv-item"><strong><span>${d.name}</span><span class="pv-tag ${d.score === 2 ? "passed" : d.score === 1 ? "partial" : "missed"}">${d.score}/2</span></strong>`
+      + (d.evidence ? `<p>“${esc(d.evidence)}”</p>` : "") + (d.tip ? `<p><em>Next time:</em> ${esc(d.tip)}</p>` : "") + "</div>").join("");
+    const c = r.content;
+    box.innerHTML = `<div class="postvisit-head"><h4>📝 OSCE examiner sheet</h4><span class="diff-tag ${tag}">${r.result.status.toUpperCase()}</span></div>`
+      + `<p style="margin:0;font-size:12.5px;">Communication ${r.process_total}/${r.process_max}${r.global ? ` · global ${r.global}/5` : ""} · history ${Math.round(c.coverage * 100)}% (${c.elicited}/${c.total}; tier 2 ${c.tiers["2"]}, tier 3 ${c.tiers["3"]})`
+      + `${minutes != null ? ` · ${minutes} min` : ""}${c.leaks ? ` · ${c.leaks} leak(s)` : ""}</p>`
+      + (r.result.reasons.length ? `<p style="margin:4px 0 0;font-size:12px;">${esc(r.result.reasons.join("; "))}</p>` : "")
+      + (r.feedback ? `<p style="margin:4px 0 0;font-size:12px;color:var(--ink-soft);">${esc(r.feedback)}</p>` : "")
+      + (c.missed.length ? `<p style="margin:4px 0 0;font-size:12px;">Not explored: ${esc(c.missed.join(", "))}</p>` : "")
+      + `<div class="postvisit-list">${rows}</div>`;
+  } catch (err) {
+    box.innerHTML = `<p>OSCE marking failed: ${err.message}</p>`;
   }
 }
 
@@ -478,6 +536,26 @@ async function renderSpikes(patient) {
   } catch (err) {
     box.innerHTML = `<p>SPIKES scoring failed: ${err.message}</p>`;
   }
+}
+
+// AI-scribe check (vip/scribe.py): a scribe model writes the record from the transcript alone; VIP grades it
+// against ground truth (recall, invented findings, real values leaked from downplayed answers).
+async function scribeCheck() {
+  const { patient } = sel();
+  const pre = $("ehr-note-preview");
+  if (pre) { pre.textContent = "AI scribe is writing the record…"; pre.style.display = "block"; }
+  const r = await (await api("/api/scribe/check", {
+    patient, history: state.history, facts: [...state.facts], said: state.gateText?.said || {},
+  })).json();
+  const lines = [
+    `AI SCRIBE CHECK  ·  recall ${r.recall == null ? "n/a" : Math.round(r.recall * 100) + "%"} of ${r.n_disclosed} disclosed facts`
+      + `  ·  ${r.unsupported} invented  ·  ${r.truth_leaks} truth leaks  ·  downplays flagged ${r.minimising_caught}`,
+    "",
+    ...r.findings.map((f) => `${f.supported ? (f.truth_leak ? "⚠" : "✓") : "✗"} [${f.section}] ${f.statement}${f.minimising ? "  (patient downplaying)" : ""}${f.fact !== "none" ? `  → ${f.fact}` : ""}`),
+    ...(r.missed.length ? ["", `Missed by the scribe: ${r.missed.map((m) => m.topic).join(", ")}`] : []),
+  ];
+  if (pre) pre.textContent = lines.join("\n");
+  status(`AI scribe: recall ${r.recall == null ? "n/a" : Math.round(r.recall * 100) + "%"}, ${r.unsupported} invented, ${r.truth_leaks} truth leaks.`);
 }
 
 // Structured history extraction: the elicited facts as an HL7 FHIR R4 document bundle (vip/fhir.py).
@@ -645,6 +723,7 @@ async function api(path, body) {
 
 function say(role, text, note = "", skipSnap = false) {
   autosave();
+  if (role === "doctor" && text !== "(enters)" && $("osce")?.value && !state.osce) startOsce(+$("osce").value);
   const hint = $("empty-hint");
   if (hint) hint.remove();
   let snapIdx = -1;
@@ -879,7 +958,7 @@ async function startLive() {
   const gateFor = (question, interrupted) => {
     const replyGapMs = state.lastPatientDoneAt ? Math.round(performance.now() - state.lastPatientDoneAt) : null;
     return Promise.race([
-      api("/api/engine/turn", { patient, question, interrupted, reply_gap_ms: replyGapMs, state: gateState, voice: voiceState }).then((r) => r.json()),
+      api("/api/engine/turn", { patient, question, interrupted, reply_gap_ms: replyGapMs, state: gateState, voice: voiceState, visit: $("visit")?.value || "fresh" }).then((r) => r.json()),
       new Promise((r) => setTimeout(() => r(null), 600)),
     ]).catch(() => null);
   };
@@ -1511,7 +1590,7 @@ async function init() {
   if (qp.has("patient") && cfg.patients.some((p) => p.id === qp.get("patient"))) {
     $("patient").value = qp.get("patient");
   }
-  if (qp.has("visit") && ["fresh", "remembered", "good", "bad", "results"].includes(qp.get("visit"))) {
+  if (qp.has("visit") && ["fresh", "remembered", "good", "bad", "results", "companion"].includes(qp.get("visit"))) {
     $("visit").value = qp.get("visit");
   }
 
@@ -1579,6 +1658,7 @@ async function init() {
     if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
   };
   $("visit").onchange = () => { if (state.mode === "idle") resetSession(); syncPersonaAndVisitPreview(); updateCoachPanel(); };
+  if ($("osce")) $("osce").onchange = () => { if (state.mode === "idle") resetSession(); updateCoachPanel(); };
 
   const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
   $("live").onclick = guard(startLive);
@@ -1616,6 +1696,7 @@ async function init() {
   };
   if ($("btn-dl-note")) $("btn-dl-note").onclick = downloadClinicalNote;
   if ($("btn-fhir")) $("btn-fhir").onclick = guard(downloadFhir);
+  if ($("btn-scribe")) $("btn-scribe").onclick = guard(scribeCheck);
   $("textform").onsubmit = (e) => sendText(e).catch((err) => status(err.message));
 }
 init();

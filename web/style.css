@@ -857,6 +857,7 @@ details.drawer[open] summary::after { content: "▴"; }
 .pv-item strong { display: flex; justify-content: space-between; color: var(--ink); margin-bottom: 2px; }
 .pv-item p { margin: 0; color: var(--ink-soft); line-height: 1.4; }
 .pv-tag { font-size: 10.5px; text-transform: uppercase; font-weight: 700; }
+#call-badge.osce { background: rgba(248, 113, 113, 0.18); color: #f87171; }
 .pv-tag.passed { color: #34d399; }
 .pv-tag.partial { color: var(--warn); }
 .pv-tag.missed { color: var(--danger); }

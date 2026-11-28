@@ -55,6 +55,7 @@ TRANSCRIBE_PROMPT = ("A medical student interviews a patient about chest pain: h
                      "medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.")
 # Token caps (cost guards). Patient replies are a few sentences; the caps stop runaway answers.
 MAX_REPLY_TOKENS = int(os.environ.get("VIP_MAX_REPLY_TOKENS", "300"))        # text turns
+CHAT_TIMEOUT_S = float(os.environ.get("VIP_CHAT_TIMEOUT_S", "20"))          # per attempt, one retry
 MAX_VOICE_TOKENS = int(os.environ.get("VIP_MAX_VOICE_TOKENS", "1000"))       # realtime, per response
 
 # provider -> (OpenAI-compatible base URL, default chat model). Model names change often: override
@@ -123,7 +124,10 @@ async def chat_json(system: str, messages: list[dict], temperature: float = 0.7,
     # OpenAI-compatible providers all accept max_tokens.
     body["max_completion_tokens" if cfg["provider"] == "openai" else "max_tokens"] = max_tokens or MAX_REPLY_TOKENS
     c = _client()
-    r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body)
+    try:   # one stalled request once took 52 s: cap each attempt, retry once
+        r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body, timeout=CHAT_TIMEOUT_S)
+    except httpx.TimeoutException:
+        r = await c.post(f"{cfg['base']}/chat/completions", headers=headers, json=body, timeout=CHAT_TIMEOUT_S)
     if r.status_code == 400:
         # Some providers/models reject JSON mode (or fail its validation): retry as plain text,
         # the prompts already ask for JSON.

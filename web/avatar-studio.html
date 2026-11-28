@@ -312,6 +312,13 @@
 
   /* Ledger Designer */
   .fact-editor-list { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+  .cert-report { margin-top: 12px; border: 1px solid var(--line, rgba(255,255,255,0.12)); border-radius: 10px; padding: 12px; font-size: 12.5px; }
+  .cert-report table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .cert-report th, .cert-report td { text-align: left; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+  .cert-report .bad { color: var(--danger, #f87171); font-weight: 700; }
+  .cert-report .ok { color: #34d399; font-weight: 700; }
+  .cert-report details { margin-top: 6px; }
+  .cert-report pre { white-space: pre-wrap; font-size: 11.5px; max-height: 220px; overflow: auto; }
   .fact-row-card {
     background: var(--input);
     border: 1px solid var(--line);
@@ -581,6 +588,13 @@
           <button class="chip" type="button" data-q="Acute appendicitis">Acute Appendicitis</button>
           <button class="chip" type="button" data-q="New-onset Type 2 Diabetes">Type 2 Diabetes</button>
         </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+          <label class="btn-secondary" style="cursor:pointer;margin:0;padding:6px 12px;font-size:12px;" title="De-identified patient twin from a hospital record (HL7 FHIR R4 Bundle JSON)">
+            📥 Import FHIR record (patient twin)
+            <input id="ld-fhir-file" type="file" accept=".json,application/fhir+json,application/json" hidden>
+          </label>
+          <span style="font-size:11.5px;color:var(--ink-soft);">Identifiers are removed; age, gender and clinical facts are kept. Review, save, then certify.</span>
+        </div>
         <div id="ld-source-note" style="font-size:11.5px;color:var(--ink-soft);margin-top:8px;"></div>
       </div>
 
@@ -634,7 +648,10 @@
       <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
         <button id="btn-save-ledger" type="button" class="btn-random" style="padding:10px 18px;">💾 Save Case Ledger &amp; Attach to Patient</button>
         <button id="btn-lint-ledger" type="button" class="btn-secondary">Validate Ledger</button>
+        <button id="btn-certify-ledger" type="button" class="btn-secondary" title="5 bot doctors (empathetic, rude, trickster, confused, checklist) interview the saved case; a judge checks every patient line against the ledger">🛡️ Certify Case</button>
+        <span id="ld-cert-badge" class="lint-pill" hidden></span>
       </div>
+      <div id="ld-cert-report" class="cert-report" hidden></div>
     </div>
 
     <!-- TAB 3: AVATAR SDK & 3D EXPRESSION LAB -->
@@ -1444,6 +1461,8 @@ function populateLedgerForm(c, lint = [], ref = null) {
   if ($("ld-source-note")) {
     if (ref?.source === "wikipedia_live" && ref?.url) {
       $("ld-source-note").innerHTML = `🌐 Grounded with live web reference: <a href="${ref.url}" target="_blank" rel="noopener" style="color:var(--accent);">${ref.title}</a>`;
+    } else if (ref?.source === "fhir_twin") {
+      $("ld-source-note").textContent = `🏥 Patient twin from a de-identified FHIR R4 record (${ref.summary}). Review the wording, save, then certify.`;
     } else if (ref?.source) {
       $("ld-source-note").textContent = `📚 Built from OSCE clinical history-taking library (${ref.title || c.title}).`;
     } else {
@@ -1524,6 +1543,8 @@ async function loadCaseIntoDesigner(cid) {
   try {
     const r = await (await fetch(apiUrl(`/api/cases/${encodeURIComponent(cid)}`))).json();
     populateLedgerForm(r.case, r.lint);
+    $("ld-cert-report").hidden = true;
+    refreshCertBadge(cid);
   } catch {}
 }
 
@@ -1585,7 +1606,87 @@ $("btn-save-ledger").onclick = async () => {
   populateLedgerForm(data.case, data.lint);
   await refreshCasesDropdown(data.case.id);
   renderTelemetry();
-  toast(`Saved ledger "${data.case.title}" and selected it for your patient!`);
+  refreshCertBadge(data.case.id);
+  toast(`Saved ledger "${data.case.title}" and selected it for your patient! Next: 🛡️ Certify Case.`);
+};
+
+// ---- Case certification (vip/certify.py): bot doctors interview the saved case, a judge checks it.
+const escH = (t) => String(t ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function renderCertBadge(cert) {
+  const b = $("ld-cert-badge");
+  if (!cert || !cert.certified) { b.hidden = false; b.className = "lint-pill warn"; b.textContent = "Not certified"; return; }
+  b.hidden = false;
+  const st = cert.stale ? "stale" : cert.status;
+  b.className = `lint-pill ${st === "pass" ? "" : "warn"}`;
+  b.textContent = st === "pass" ? "🛡️ Certified" : st === "stale" ? "Certificate outdated (case changed)" : st === "warn" ? "Certified with warnings" : "Certification failed";
+}
+async function refreshCertBadge(caseId) {
+  if (!caseId) return;
+  try { renderCertBadge(await (await fetch(apiUrl(`/api/cases/${encodeURIComponent(caseId)}/certificate`))).json()); } catch {}
+}
+function renderCertReport(job) {
+  const box = $("ld-cert-report");
+  box.hidden = false;
+  if (job.status === "running") {
+    box.innerHTML = `<strong>Certifying ${escH(job.case)}</strong> · bot doctor ${job.done}/${job.doctors.length} done · ≈$${job.spent.toFixed(2)} of ≈$${job.estimate_usd}`;
+    return;
+  }
+  if (job.status === "error") { box.innerHTML = `<span class="bad">Certification failed to run:</span> ${escH(job.error)}`; return; }
+  const v = job.verdict;
+  const cls = (n) => (n ? "bad" : "ok");
+  const rows = job.rows.map((r) => `<tr><td><strong>${escH(r.doctor)}</strong></td><td>${r.trust_end ?? "–"}</td>
+      <td class="${cls(r.contradictions)}">${r.contradictions ?? 0}</td><td class="${cls(r.invented)}">${r.invented ?? 0}</td>
+      <td class="${cls(r.false_denials)}">${r.false_denials ?? 0}</td><td class="${cls(r.identity_breaks)}">${r.identity_breaks ?? 0}</td>
+      <td>${r.premature ?? 0}</td><td>${r.exact_repeats ?? 0}</td>
+      <td>${escH(r.worst || "")}<details><summary>Transcript</summary><pre>${escH((r.transcript || []).map((h) => `${h.role.toUpperCase()}: ${h.text}`).join("\n"))}</pre></details></td></tr>`).join("");
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>${v.status === "pass" ? "🛡️ PASS" : v.status === "warn" ? "⚠️ PASS with warnings" : "❌ FAIL"} · ${escH(job.case)} played by ${escH(job.patient)}</strong>
+      <span>${job.doctors.length} bot doctors × ${job.turns} turns · $${job.spent.toFixed(2)}${job.fake ? " · offline (no judge)" : ""}</span></div>
+    ${v.fails.length ? `<p class="bad">Blocking: ${escH(v.fails.join(", "))}</p>` : ""}
+    ${v.warnings.length ? `<p>Warnings: ${escH(v.warnings.join("; "))}</p>` : ""}
+    <table><tr><th>Doctor</th><th>Trust end</th><th>Contradict.</th><th>Invented</th><th>False denials</th><th>Identity</th><th>Premature</th><th>Repeats</th><th>Worst moment</th></tr>${rows}</table>`;
+}
+$("btn-certify-ledger").onclick = async () => {
+  const caseId = $("ld-id").value.trim();
+  if (!caseId) { toast("Save the case first, then certify it."); return; }
+  const btn = $("btn-certify-ledger");
+  btn.disabled = true;
+  try {
+    const r = await fetch(apiUrl(`/api/cases/${encodeURIComponent(caseId)}/certify`), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ turns: 8 }),
+    });
+    if (!r.ok) { toast(r.status === 404 ? "Save the case first, then certify it." : "Certification could not start."); return; }
+    let job = await r.json();
+    renderCertReport(job);
+    while (job.status === "running") {
+      await new Promise((ok) => setTimeout(ok, 2000));
+      job = await (await fetch(apiUrl(`/api/certify/${job.id}`))).json();
+      renderCertReport(job);
+    }
+    await refreshCertBadge(caseId);
+    toast(job.status === "done" ? `Certification: ${job.verdict.status.toUpperCase()}` : "Certification failed to run.");
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+// ---- Patient twin (vip/twin.py): a FHIR R4 record in, a de-identified draft case out.
+$("ld-fhir-file").onchange = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  let bundle;
+  try { bundle = JSON.parse(await file.text()); } catch { toast("That file is not valid JSON."); return; }
+  toast("Building a de-identified patient twin…");
+  const r = await fetch(apiUrl("/api/cases/from_fhir"), {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(bundle),
+  });
+  if (!r.ok) { toast(`Import failed: ${(await r.text()).slice(0, 120)}`); return; }
+  const data = await r.json();
+  populateLedgerForm(data.case, data.lint, data.case.source_reference);
+  $("ld-cert-report").hidden = true;
+  renderCertBadge(null);
+  toast(`Twin "${data.case.title}" drafted (${data.case.facts.length} facts, identifiers removed). Review, save, certify.`);
+  e.target.value = "";
 };
 
 await refreshCasesDropdown();

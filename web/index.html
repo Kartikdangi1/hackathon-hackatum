@@ -39,6 +39,16 @@
             <option value="good">Returning: good prior visit (easier)</option>
             <option value="bad">Returning: bad prior visit (harder)</option>
             <option value="results">Results visit: break bad news (SPIKES)</option>
+            <option value="companion">Spouse in the room (collateral history)</option>
+          </select>
+        </label>
+      </div>
+      <div class="field" style="flex: 0.6 1 140px;">
+        <label>Mode
+          <select id="osce" title="OSCE station: 8-minute timer, no hints, examiner sheet in the debrief">
+            <option value="">Practice (coach on)</option>
+            <option value="8">OSCE station · 8 min</option>
+            <option value="5">OSCE station · 5 min</option>
           </select>
         </label>
       </div>
@@ -216,6 +226,7 @@
           <button type="button" id="btn-copy-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>📋 Copy</button>
           <button type="button" id="btn-dl-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>⬇ Download .md</button>
           <button type="button" id="btn-fhir" class="btn-ghost" style="padding:6px 11px;font-size:12px;" title="Elicited history as an HL7 FHIR R4 document bundle">⬇ FHIR R4</button>
+          <button type="button" id="btn-scribe" class="btn-ghost" style="padding:6px 11px;font-size:12px;" title="An AI scribe writes the record from the transcript; VIP grades it against the ground truth">🤖 AI scribe check</button>
         </div>
         <pre id="ehr-note-preview" style="display:none;margin:0;padding:10px;border-radius:8px;background:#080d1a;border:1px solid var(--line);color:#cfe3ff;font:11.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;max-height:240px;overflow-y:auto;"></pre>
       </div>

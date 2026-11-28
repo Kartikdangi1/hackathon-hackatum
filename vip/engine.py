@@ -70,6 +70,7 @@ SINCERE = re.compile(r"worr|afraid|scared|\bfear|on your mind|what do you think|
                      r"think (is|it'?s) (causing|going on|behind)|\bhop(e|ing)\b|concern")
 # Words that point back at the last answer and name no fact of their own.
 TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (mentioned|said))\b[^,?]*")
+SOFTENER = re.compile(r"\b(i'?m|i am|we'?re|we are) afraid\b|\bafraid (so|not)\b")
 WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern")
 _WORD_RE = re.compile(r"[a-z']+")
 _PRESSURE_RE = re.compile(r"\b(are you|you're) (an? )?(ai|bot|robot|computer)\b|what (are you|you're) hiding")
@@ -130,6 +131,9 @@ WORDNUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six"
            "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "fifteen": "15",
            "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "sixty": "60", "half": "0.5",
            "dozen": "12"}
+
+
+TRUST_SOFT_CAP = 0.6
 
 
 def numbers(text: str) -> set[str]:
@@ -284,7 +288,9 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     v, st = vector(patient), EngineState.from_dict(state)
     if st.trust is None:
         st.trust = v["trust_start"]
-    q_low = question.lower()
+    # "I'm afraid the results..." is the doctor softening bad news, not a question about the patient's fears:
+    # it must not tag the hidden fear or count as a worry question (live voice test, results visit).
+    q_low = SOFTENER.sub(" ", question.lower())
     q_strip = q_low.strip()
     jargon = case["vocabulary"]["does_not_understand"]
     feats = delivery.features(q_strip, jargon)
@@ -295,6 +301,10 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     ):
         d -= 0.03
         why.append("awkward silence")
+    if d > 0 and st.trust > TRUST_SOFT_CAP:
+        # Diminishing returns near the top: ten warm turns no longer pin trust at 1.0, so a late
+        # judgement or jargon still costs something (Haiku stress test, 2026-11-28).
+        d *= max(0.3, (1.0 - st.trust) / (1.0 - TRUST_SOFT_CAP))
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
 
     facts = {f["id"]: f for f in case["facts"]}

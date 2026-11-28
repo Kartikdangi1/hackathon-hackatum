@@ -26,7 +26,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, bad_news, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
+from vip import avatar, bad_news, casting, companion, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -328,6 +328,8 @@ async def realtime_session(lv: Live) -> dict:
     if lv.visit == "results":           # breaking-bad-news visit (vip/bad_news.py)
         case = bad_news.cast(case, lv.patient)
         mem_block = bad_news.block(case, lv.patient)
+    elif lv.visit == "companion":       # spouse in the room, speaking through the patient (vip/companion.py)
+        mem_block = companion.block(case)
     # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
     # only when earned (vip/engine.py); then memory, inner life, delivery.
     base = engine.instructions(case, p) if lv.engine else prompts.patient_instructions(case, p)
@@ -337,7 +339,7 @@ async def realtime_session(lv: Live) -> dict:
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
-            "visit": lv.visit if (mem or lv.visit in ("fresh", "results")) else "fresh",  # "remembered" w/o memory -> fresh
+            "visit": lv.visit if (mem or lv.visit in ("fresh", "results", "companion")) else "fresh",  # "remembered" w/o memory -> fresh
             "trust_start": trust_start,                  # None = persona default
             "said": {f: "true" for f in (mem or {}).get("facts", [])}}  # engine said ledger carries over
 

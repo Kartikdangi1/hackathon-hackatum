@@ -15,7 +15,7 @@ import time
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from vip import avatar, bad_news, casting, delivery, engine, fhir, inner_life, llm, prompts, validate
+from vip import avatar, bad_news, casting, companion, delivery, engine, fhir, inner_life, llm, prompts, validate
 
 router = APIRouter()
 
@@ -28,6 +28,7 @@ class EngineTurn(BaseModel):
     reply_gap_ms: int | None = None
     state: dict = {}        # engine.EngineState echoed by the client
     voice: dict = {}        # delivery.State echoed by the client (openers so far)
+    visit: str = "fresh"    # "companion" = spouse in the room (vip/companion.py)
 
 
 def _case(case_id: str, patient: str = "") -> dict:
@@ -52,6 +53,14 @@ def _plan(patient: str, question: str, trust: float, voice: dict, jargon,
 async def engine_turn(r: EngineTurn) -> dict:
     case = _case(r.case, r.patient)
     out = engine.turn(case, r.patient, r.state, r.question, r.interrupted, reply_gap_ms=r.reply_gap_ms)
+    if r.visit == "companion":
+        cnote, cids = companion.note(case, out["allowed"], {f["id"]: f for f in case["facts"]},
+                                     out["state"].get("asked", {}), r.question)
+        if cnote:
+            out["note"] += "\n" + cnote
+            for a in out["allowed"]:
+                if a["id"] in cids:
+                    a["variant"] = "true"
     # Voice has no reply to inspect yet: count what he is allowed to say as said (over-counts), so that
     # an admission is never walked back. Text mode records only what the reply discloses.
     for a in out["allowed"]:
@@ -148,6 +157,15 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0}
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
     g = engine.turn(case, t.patient, t.state, question)
+    companion_ids: list[str] = []
+    if t.visit == "companion":
+        cnote, companion_ids = companion.note(case, g["allowed"], {f["id"]: f for f in case["facts"]},
+                                              g["state"].get("asked", {}), question)
+        if cnote:
+            g["note"] += "\n" + cnote
+            for a in g["allowed"]:
+                if a["id"] in companion_ids:       # the companion tells the real version: validator allows it
+                    a["variant"], a["text"] = "true", next(f["value"] for f in case["facts"] if f["id"] == a["id"])
     if g.get("exit_action") == "walkout":
         av = avatar.build_avatar_state(
             t.case, t.patient,
@@ -161,9 +179,12 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
                  case["vocabulary"]["does_not_understand"])
-    news = bad_news.block(case, t.patient) if t.visit == "results" else ""
+    news = (bad_news.block(case, t.patient) if t.visit == "results"
+            else companion.block(case) if t.visit == "companion" else "")
     system = (engine.instructions(case, persona) + news + inner_life.block(t.case, t.patient) + "\n\n"
               + g["note"] + "\n\n" + plan["directive"] + "\n\n" + prompts.TEXT_TURN_FORMAT)
+    if companion_ids:                                   # last = most salient: the companion speaks first
+        system += "\n\nTHIS REPLY: " + cnote
     t0 = time.perf_counter()
     earlier = {_core(h["text"]) for h in t.history if h["role"] == "patient"}
     # Sentence-level too: round 11 heard "probably just too much screen time and stress, right?" come
@@ -249,3 +270,87 @@ class HistoryExport(BaseModel):
 def fhir_history(r: HistoryExport) -> dict:
     """The elicited history as an HL7 FHIR R4 document Bundle (vip/fhir.py)."""
     return fhir.bundle(_case(r.case, r.patient), r.facts, r.said, r.student_diagnosis, r.doctor_name)
+
+
+class CertifyReq(BaseModel):
+    patient: str = ""              # persona to play the case ("" = one cast on it, or a fresh constructor persona)
+    doctors: list[str] = []        # bot doctor styles (vip/certify.py DOCTORS); [] = the default five
+    turns: int = 8
+
+
+@router.post("/api/cases/{case_id}/certify")
+async def certify_case(case_id: str, r: CertifyReq) -> dict:
+    """Start a certification run: bot doctors interview the case, a judge checks it (poll /api/certify/{id})."""
+    from vip import certify
+    try:
+        return certify.start(case_id, r.patient, r.doctors, r.turns)
+    except (KeyError, FileNotFoundError) as e:
+        raise HTTPException(404, f"unknown case: {case_id}") from e
+
+
+@router.get("/api/certify/{job_id}")
+def certify_status(job_id: str) -> dict:
+    from vip import certify
+    job = certify.JOBS.get(job_id)
+    if not job:
+        raise HTTPException(404, "unknown certification job")
+    return certify.public(job)
+
+
+@router.get("/api/cases/{case_id}/certificate")
+def case_certificate(case_id: str) -> dict:
+    """The latest certificate of a case, and whether it still matches the case's current sealed hash."""
+    from vip import certify, post_visit
+    cert = certify.latest_certificate(case_id)
+    if not cert:
+        return {"case": case_id, "certified": False}
+    try:
+        current = post_visit.sealed_case_hash(prompts.load_case(case_id))
+    except (KeyError, FileNotFoundError):
+        current = None
+    return {"case": case_id, "certified": True, "status": cert.get("verdict", {}).get("status"),
+            "stale": current is not None and current != cert.get("case_hash"), "finished": cert.get("finished"),
+            "verdict": cert.get("verdict"), "doctors": cert.get("doctors"), "spent": cert.get("spent")}
+
+
+@router.post("/api/cases/from_fhir")
+async def case_from_fhir(bundle: dict) -> dict:
+    """Patient twin: a FHIR R4 Bundle in, a de-identified draft case ledger out (review, save, certify)."""
+    from vip import twin
+    try:
+        return await twin.from_fhir(bundle)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+class ScribeReq(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    history: list[dict] = []
+    facts: list[str] = []          # elicited fact ids (client); used when no engine ledger is given
+    said: dict = {}                # engine ledger: fact id -> "true" | "minimised"
+
+
+@router.post("/api/scribe/check")
+async def scribe_check(r: ScribeReq) -> dict:
+    """AI-scribe check: extract a structured history from the talk, grade it against VIP ground truth."""
+    from vip import scribe
+    disclosed = dict(r.said) or {fid: "true" for fid in r.facts}
+    return await scribe.check(_case(r.case, r.patient), r.history, disclosed)
+
+
+class OsceReq(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    history: list[dict] = []
+    facts: list[str] = []
+    leaks: list[str] = []
+    walked_out: bool = False
+    minutes: float | None = None
+
+
+@router.post("/api/osce/mark")
+async def osce_mark(r: OsceReq) -> dict:
+    """OSCE examiner sheet: Calgary-Cambridge process marks + history content coverage + pass/borderline/fail."""
+    from vip import osce
+    return await osce.mark(_case(r.case, r.patient), r.history, r.facts, r.leaks, r.walked_out, r.minutes)

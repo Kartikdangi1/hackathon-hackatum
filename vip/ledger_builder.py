@@ -439,6 +439,24 @@ def _generic_blueprint(condition: str, web_ref: dict[str, str], age: int, gender
     }
 
 
+# Downplayed wording when an author gives none: vague but never a denial ("nothing", "no") of a true fact,
+# and never the same line for every topic (stress test: smoking and tablets both got "Nothing major").
+_DOWNPLAY = [
+    (("smok", "cigar", "tobacco", "vape"), "Now and then."),
+    (("alcohol", "drink", "beer", "wine"), "The odd drink, like anyone."),
+    (("medic", "tablet", "pill", "inhaler", "dose", "adheren"), "I take what the doctor gave me, mostly."),
+    (("diet", "eat", "food", "sugar", "weight"), "I eat pretty normally, more or less."),
+    (("work", "job", "stress", "shift"), "Work's busy, same as always."),
+    (("sleep", "night"), "I sleep okay, mostly."),
+    (("drug", "cannabis"), "Not really my thing, mostly."),
+]
+
+
+def default_downplay(text: str) -> str:
+    low = text.lower()
+    return next((line for keys, line in _DOWNPLAY if any(k in low for k in keys)), "A bit, I suppose. Hard to say.")
+
+
 def normalize_case(raw: dict[str, Any]) -> dict[str, Any]:
     """Ensure any generated or teacher-edited case strictly conforms to the VIP engine schema."""
     cid = _slug(raw.get("id") or raw.get("title") or f"case_{int(time.time()) % 10000}")
@@ -481,7 +499,7 @@ def normalize_case(raw: dict[str, Any]) -> dict[str, Any]:
             mini = str(f.get("minimised") or "").strip()
             # Ensure minimised never introduces numbers absent from value (engine.lint_case rule)
             if not mini or not (engine.numbers(mini) <= engine.numbers(value)):
-                mini = "Nothing major, just the usual really."
+                mini = default_downplay(topic + " " + value)
             item["minimised"] = mini
             item["private"] = str(f.get("private") or f"your {topic}").strip()
             fups = [str(x).strip().lower() for x in (f.get("followups") or []) if str(x).strip()]

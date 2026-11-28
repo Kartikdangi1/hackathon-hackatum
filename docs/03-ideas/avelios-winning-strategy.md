@@ -35,12 +35,12 @@ AI to write the record."*
 
 | # | Problem | Impact | Status / mitigation |
 | --- | --- | --- | --- |
-| 1 | **Latency** 1.56 s median vs 0.5 s human (VAD silence ~0.8 s + transcript ~0.45 s + model ~0.67 s). Rare text-turn outliers up to 52 s (API stall) | Judged ("fast responses") | Lower VAD silence for demo; timeout + retry on the text path (open); show latency live on screen |
+| 1 | **Latency** 1.56 s median vs 0.5 s human (VAD silence ~0.8 s + transcript ~0.45 s + model ~0.67 s). Rare text-turn outliers up to 52 s (API stall) | Judged ("fast responses") | Lower VAD silence for demo; text path now 20 s per attempt + one retry (`VIP_CHAT_TIMEOUT_S`); show latency live on screen |
 | 2 | **Two engines**: live voice = realtime model + per-turn gate note (600 ms race); text = full gate → LLM → validator → retry. Voice has no hard validator after generation | Voice can still leak or contradict under pressure | Text proxy stress-tested; voice spot-checked. Post-hoc `tag_facts` flags leaks live |
 | 3 | **Fact tagger is keyword/concept-based** | Paraphrased questions can miss the fact; volunteered facts not tracked (orthopnoea) | Concept lists per fact; overflow fix; embedding tagger would be the real fix |
 | 4 | **LLM judges are not ground truth** | Naturalness/SPIKES numbers can be gamed or unfair | SPIKES judge now verified in code (quotes must exist, S/P/I must precede the news); hand adjudication for leak numbers |
 | 5 | **Generated cases are thin** (5–6 facts, no meds/allergy/family) | Patients improvise "no" | Fix in `ledger_builder.py`; demo uses hand-written cases |
-| 6 | **Trust saturates** at 1.0 after ~10 warm turns | No headroom for late mistakes | Cap/decay (open) |
+| 6 | **Trust saturated** at 1.0 after ~10 warm turns | No headroom for late mistakes | Fixed: gains shrink above 0.6 (`engine.TRUST_SOFT_CAP`) |
 | 7 | **Single vendor** (OpenAI realtime + gpt-4.1-mini) and capped key | Outage = no demo | Text fallback, recorded backup video, provider switch in `llm.py` |
 | 8 | **Cost** per 10-min voice session not yet measured on the final model | Scale story | Measure with `--bench`; text mode is ~1/10 the cost |
 | 9 | **English only**, one accent per persona | Fine for the brief; German hospitals need more | Persona voices; multilingual later |
@@ -68,21 +68,30 @@ AI to write the record."*
 5. **Agent stress testing** with random doctor styles (rude, dumb, tricky, checklist, warm) and
    autosaved logs; false denials 6 → 0 after fixes (see `docs/06-prototype/stress-test.md`).
 
-## 4. More ideas, ranked (effort for us / value to Avelios)
+## 4. Built in round two (2026-11-28 night), all integrated in the app
+
+| Feature | Where | Proof |
+| --- | --- | --- |
+| **Case certification** (`vip/certify.py`, shared with `stress_sim.py`): 5 bot doctors (empathetic, rude, trickster, confused, checklist) interview a case through the real engine; a judge checks every patient line; pass / warn / fail tied to the case's sealed hash (goes "outdated" when the case changes); offline runs never issue a certificate | Teacher studio → Case ledger → 🛡️ Certify Case (live progress, per-doctor table, transcripts) | Demo case PASS (0 contradictions / invented / false denials / identity breaks; trust empathetic 0.72 vs rude 0.19; 22 s, $0.08). Asthma PASS from the UI ($0.10) |
+| **Patient twins** (`vip/twin.py`): FHIR R4 Bundle in → de-identified draft case out (new name, age/gender kept, dates dropped; facts in lay first-person wording, downplays, hidden fear; deterministic fallback offline) | Teacher studio → 📥 Import FHIR record → review → save → certify | Round trip of VIP's own export: lint-clean twin with the same hidden diagnosis |
+| **AI-scribe check** (`vip/scribe.py`): a scribe model writes the record from the transcript alone; a grader compares with ground truth: recall, invented findings, "truth leaks" (real value of a fact the patient only downplayed), downplays flagged | EHR pane → 🤖 AI scribe check; bulk: `scripts/eval_scribe.py` | 12 benchmark conversations: recall 87.5 %, 10 invented findings, 15 truth leaks, 9/16 downplays flagged (gpt-4.1-mini as scribe): exactly the failure an AI-scribe team must measure |
+| **OSCE station mode** (`vip/osce.py`): 8- or 5-min timer, hints hidden, auto-end; examiner sheet = Calgary-Cambridge six domains 0-2 with quoted, code-verified evidence + history coverage + pass / borderline / fail | Mode → "OSCE station · 8 min"; sheet in the debrief | 2-question, 30-second station → FAIL (4/12, 33 %), with evidence and next-time lines |
+| **Spouse in the room** (`vip/companion.py`): collateral history wired into the gate: the companion may only correct a tier-2 downplay, and only when the student addresses them or returns to the topic; tier-3 fears stay the patient's | Visit → "Spouse in the room" (text and live voice) | "Do you smoke?" → "Now and then."; "Anna, what have you noticed?" → "20 a day for 30 years"; family fear stays hidden. Limit: the model rarely uses reported speech ("Anna says…") |
+| **Live voice, results visit** | Visit → Results visit, Start Video Call | End-to-end WebRTC test with synthesized doctor speech: "I figured it's probably my blood pressure" → "So... how bad is it, then?" Found and fixed: the doctor's "I'm afraid the results…" unlocked the hidden fear (`engine.SOFTENER`) |
+| Engine limits | `engine.py`, `llm.py`, `ledger_builder.py` | Trust soft cap; 20 s timeout + retry; topic-aware default downplays (no more "Nothing major" for every topic) |
+
+## 5. Still open ideas (effort / value to Avelios)
 
 | Idea | Why Avelios cares | Effort |
 | --- | --- | --- |
-| **Case certification button** for teachers: run 7 bot doctors against a new case before release, show leaks/contradictions/false denials | Faculty trust in AI patients; same QA they need for clinical AI | S (wrap `stress_sim.py`) |
-| **Patient twins from real records**: FHIR bundle in → VIP case out (reverse of tonight's export), de-identified | Every real case in Avelios OS becomes a practice patient; content scales with their customer base | M |
-| **Scribe-in-the-loop demo**: run an extraction model on the live transcript and score it against VIP ground truth in real time | Shows Avelios their own AI-scribe evaluation working | M |
-| **OSCE station mode**: 8-min timer, examiner checklist (Calgary-Cambridge), pass/fail, cohort view | Universities buy assessment, not just practice | M |
-| **Third person in the room**: the wife (Anna) joins and answers for him, or an interpreter | Real consults are rarely one-to-one; nobody else will build it | M |
+| **Cohort dashboard** across OSCE stations (weakest Calgary-Cambridge domain per student group) | Faculty reporting | M |
+| **Second voice** for the companion (two realtime voices) and an interpreter variant | More natural three-way talk | M |
 | **Handover / SBAR to the next doctor** scored against ground truth | Communication in the hospital = Avelios' world | S (SBAR exists) |
 | **Spaced practice plan**: weak SPIKES/history steps → next suggested patient | "Practice on demand" becomes a curriculum | S |
 | **Emotion from voice** (pitch/energy of the student) feeding trust | "Emotion in the voice" both ways | M |
 | **Multilingual patient** (German/Turkish grandmother via interpreter) | German hospitals; Avelios' home market | M |
 
-## 5. Demo script additions (3 minutes)
+## 6. Demo script additions (3 minutes)
 
 1. 0:00 Thomas, first visit, voice, avatar lip-sync (exact words, lips close on M/B/P).
 2. 0:50 Show disclosure: "Do you smoke?" → "Now and then." Warm follow-up → "Twenty a day, thirty years."
