@@ -171,6 +171,9 @@ async function startLive() {
     patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
     threshold: +$("threshold").value, noise: $("mic").value,
   })).json();
+  // On near-silent audio the transcriber sometimes returns its own hint text; never treat that as speech.
+  const hint = (sess.transcribe_prompt || "").toLowerCase().slice(0, 30);
+  const echoesPrompt = (t = "") => !!hint && t.toLowerCase().includes(hint);
   if (sess.secret.fake) { status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box."); busy(false); return; }
   const pc = new RTCPeerConnection();
   state.pc = pc;
@@ -209,8 +212,8 @@ async function startLive() {
         break;
       case "conversation.item.input_audio_transcription.completed": {
         transcribed = performance.now();
-        if (ptt) { if (turnKind(ev.transcript) !== "noise") say("doctor", ev.transcript.trim(), "you"); break; } // reply already requested on release
-        const kind = turnKind(ev.transcript);
+        if (ptt) { if (!echoesPrompt(ev.transcript) && turnKind(ev.transcript) !== "noise") say("doctor", ev.transcript.trim(), "you"); break; } // reply already requested on release
+        const kind = echoesPrompt(ev.transcript) ? "noise" : turnKind(ev.transcript);
         if (kind === "noise") {                                     // breath, "um", other language
           send({ type: "conversation.item.delete", item_id: ev.item_id });
           audio.volume = 1;

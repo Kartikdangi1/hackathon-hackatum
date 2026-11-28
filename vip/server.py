@@ -153,12 +153,14 @@ async def tts(s: Speak) -> Response:
 async def tag_facts(t: Tag) -> dict:
     """Which case facts does this patient utterance disclose? Runs after the audio, off the hot path."""
     case = prompts.load_case(t.case)
-    facts = "\n".join(f'[{f["id"]}] {f["value"]}' for f in case["facts"])
+    facts = "\n".join(f'[{f["id"]}] ({f["topic"]}) {f["value"]}' for f in case["facts"])
     system = ("You label a simulated patient's utterance. Return the ids of the facts below whose "
               "CONTENT the utterance states or confirms (minimised versions count). Be strict: "
               "mentioning a person, a feeling or a reason for coming is not a fact unless it matches "
-              "a fact's content. Also return `unasked`: the subset of those ids that the doctor's "
-              "question did not ask about (all of them if there was no real question, e.g. only 'um'). "
+              "a fact's content. Also return `unasked`: the subset of those ids whose TOPIC the doctor's "
+              "question did not ask about, in any wording (all of them if there was no real question, e.g. "
+              "only 'um'). Open questions count for their topic: 'How do you feel about this?' or 'What "
+              "worries you?' ask about ideas/concerns/expectations; 'Anything else?' asks about symptoms. "
               "Facts:\n" + facts +
               '\nReply ONLY with JSON: {"fact_ids": [...], "unasked": [...]}')
     msg = f"Doctor's question: {t.question or '(none)'}\nPatient's utterance: {t.text}"
@@ -188,7 +190,8 @@ async def realtime_session(lv: Live) -> dict:
     instructions = (prompts.patient_instructions(case, p) + VOICE_RULES
                     + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
-    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"]}
+    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
+            "transcribe_prompt": llm.TRANSCRIBE_PROMPT}  # the client drops transcripts that echo it
 
 
 @app.post("/api/log")
