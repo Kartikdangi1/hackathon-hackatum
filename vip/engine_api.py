@@ -15,7 +15,7 @@ import time
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from vip import avatar, casting, delivery, engine, inner_life, llm, prompts, validate
+from vip import avatar, bad_news, casting, delivery, engine, fhir, inner_life, llm, prompts, validate
 
 router = APIRouter()
 
@@ -25,6 +25,7 @@ class EngineTurn(BaseModel):
     patient: str = "downplayer"
     question: str = ""
     interrupted: bool = False
+    reply_gap_ms: int | None = None
     state: dict = {}        # engine.EngineState echoed by the client
     voice: dict = {}        # delivery.State echoed by the client (openers so far)
 
@@ -50,7 +51,7 @@ def _plan(patient: str, question: str, trust: float, voice: dict, jargon,
 @router.post("/api/engine/turn")
 async def engine_turn(r: EngineTurn) -> dict:
     case = _case(r.case, r.patient)
-    out = engine.turn(case, r.patient, r.state, r.question, r.interrupted)
+    out = engine.turn(case, r.patient, r.state, r.question, r.interrupted, reply_gap_ms=r.reply_gap_ms)
     # Voice has no reply to inspect yet: count what he is allowed to say as said (over-counts), so that
     # an admission is never walked back. Text mode records only what the reply discloses.
     for a in out["allowed"]:
@@ -100,8 +101,12 @@ class TextTurn(BaseModel):
     patient: str = "downplayer"
     history: list[dict] = []   # [{"role": "doctor"|"patient", "text": ...}]
     state: dict = {}
+    visit: str = "fresh"       # "results" = breaking-bad-news visit (vip/bad_news.py)
 
 
+# Replies people really do repeat; anything else said twice word for word sounds scripted.
+BACKCHANNEL = {"no", "yes", "yeah", "yep", "nope", "no no", "not really", "i dont know", "not sure", "mm hm",
+               "mhm", "right", "okay", "ok", "sure", "i guess", "maybe", "sometimes", "no not really"}
 _NORM_RE = re.compile(r"[a-z']+")
 _SENT = re.compile(r"[^.!?]+[.!?]*")
 
@@ -133,6 +138,8 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     """Text-mode turn loop from the engine plan: gate -> one LLM call with ONLY allowed facts ->
     validator -> regenerate once -> fallback phrasing -> said ledger."""
     case = _case(t.case, t.patient)
+    if t.visit == "results":
+        case = bad_news.cast(case, t.patient)
     try:
         persona = prompts.persona("patients", t.patient)
     except KeyError as e:
@@ -141,10 +148,21 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0}
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
     g = engine.turn(case, t.patient, t.state, question)
+    if g.get("exit_action") == "walkout":
+        av = avatar.build_avatar_state(
+            t.case, t.patient,
+            state={"trust": g["state"]["trust"], "phase": "speaking", "turn": g["state"]["turn"]},
+            question=question, emotion="frustrated",
+        )
+        return {"speech": g["exit_line"], "fact_ids": [], "state": g["state"], "problems": [],
+                "allowed": [], "withheld": [], "proximity": "walkout", "trust": g["state"]["trust"],
+                "trust_delta": g["trust_delta"], "why": g["why"], "mood": g["mood"],
+                "exit_action": "walkout", "exit_line": g["exit_line"], "avatar": av, "ms": 0}
     # Same ingredients as live voice, so text tests carry over: inner life + per-reply delivery plan.
     plan = _plan(t.patient, question, g["state"]["trust"], t.state.get("voice", {}),
                  case["vocabulary"]["does_not_understand"])
-    system = (engine.instructions(case, persona) + inner_life.block(t.case, t.patient) + "\n\n"
+    news = bad_news.block(case, t.patient) if t.visit == "results" else ""
+    system = (engine.instructions(case, persona) + news + inner_life.block(t.case, t.patient) + "\n\n"
               + g["note"] + "\n\n" + plan["directive"] + "\n\n" + prompts.TEXT_TURN_FORMAT)
     t0 = time.perf_counter()
     earlier = {_core(h["text"]) for h in t.history if h["role"] == "patient"}
@@ -157,9 +175,11 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         """Validator + two failure modes the stress test found: empty replies and word-for-word repeats."""
         sp = (o.get("speech") or "").strip()
         probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question)
+        if t.visit == "results" and (w := bad_news.leaked_news(case, sp, t.history)):
+            probs.append(f'you said the test result ("{w}") before the doctor told you; you do not know it yet')
         if not sp:
             probs.append("empty reply")
-        elif _core(sp) in earlier and len(_core(sp).split()) >= 4:   # "No." / "Not really." may recur
+        elif _core(sp) in earlier and _core(sp) not in BACKCHANNEL:   # "No." / "Not really." may recur
             probs.append(f'repeats an earlier line word for word ("{sp}"); say it differently')
         else:
             again = [s.strip() for s in _SENT.findall(sp) if _core(s) in earlier_sents]
@@ -192,4 +212,40 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     )
     return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
             "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
-            "trust": st["trust"], "avatar": av, "ms": round((time.perf_counter() - t0) * 1000)}
+            "trust": st["trust"], "trust_delta": g["trust_delta"], "why": g["why"],
+            "mood": g["mood"], "exit_action": g["exit_action"], "exit_line": g["exit_line"],
+            "avatar": av, "ms": round((time.perf_counter() - t0) * 1000)}
+
+
+class NewsScore(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    history: list[dict] = []
+
+
+@router.post("/api/bad_news/score")
+async def bad_news_score(r: NewsScore) -> dict:
+    """SPIKES debrief for a results visit (breaking bad news), with evidence quotes per step."""
+    return await bad_news.score(_case(r.case, r.patient), r.history)
+
+
+@router.get("/api/bad_news/{case_id}")
+def bad_news_brief(case_id: str) -> dict:
+    """Teacher/student brief for a results visit: what the tests showed and the plan (the student's script)."""
+    return {"case": case_id, **bad_news.result_for(case_id), "spikes": [
+        {"key": k, "name": n, "rubric": d} for k, n, d in bad_news.SPIKES]}
+
+
+class HistoryExport(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    facts: list[str] = []          # fact ids the student elicited
+    said: dict = {}                # optional engine ledger: fact id -> "true" | "minimised"
+    student_diagnosis: str = ""
+    doctor_name: str = "Student Doctor"
+
+
+@router.post("/api/fhir/history")
+def fhir_history(r: HistoryExport) -> dict:
+    """The elicited history as an HL7 FHIR R4 document Bundle (vip/fhir.py)."""
+    return fhir.bundle(_case(r.case, r.patient), r.facts, r.said, r.student_diagnosis, r.doctor_name)

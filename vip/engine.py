@@ -93,6 +93,8 @@ class EngineState:
     asked_q: list = field(default_factory=list)
     warm: int = 0
     last: list = field(default_factory=list)
+    strikes: int = 0
+    walked_out: bool = False
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
@@ -276,7 +278,7 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
 
 
 def turn(case: dict, patient: str, state: dict | None, question: str, interrupted: bool = False,
-         rng: random.Random | None = None) -> dict:
+         rng: random.Random | None = None, reply_gap_ms: int | None = None) -> dict:
     """One doctor turn -> what the patient may say. Pure function of its inputs (rng is unused, kept
     for callers)."""
     v, st = vector(patient), EngineState.from_dict(state)
@@ -287,6 +289,12 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     jargon = case["vocabulary"]["does_not_understand"]
     feats = delivery.features(q_strip, jargon)
     d, why = trust_delta(question, interrupted, jargon, _feats=feats, _q_low=q_strip)
+    # 007 First Light timing mechanic: awkward long silence (>7 s) right after a vulnerable Tier-3 confession
+    if reply_gap_ms is not None and reply_gap_ms > 7000 and any(
+        f["tier"] == 3 and f["id"] in st.last for f in case["facts"]
+    ):
+        d -= 0.03
+        why.append("awkward silence")
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
 
     facts = {f["id"]: f for f in case["facts"]}
@@ -306,6 +314,32 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     warm_now = bool(WARM.search(q_low))
     judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or q_low.count("?") > 2))
     st.warm = 0 if judged else st.warm + warm_now
+
+    # Mood machine & walk-out enforcement (PWP exit.warning_line / exit.line)
+    if "judgement" in why:
+        st.strikes += 1
+    elif warm_now and st.strikes > 0:
+        st.strikes = max(0, st.strikes - 1)
+
+    p_doc: dict = {}
+    try:
+        p_doc = prompts.persona("patients", patient)
+    except KeyError:
+        pass
+    exit_cfg = p_doc.get("exit") or {}
+    exit_action = None
+    exit_line = ""
+    if st.walked_out or st.strikes >= 3:
+        st.walked_out = True
+        exit_action = "walkout"
+        exit_line = exit_cfg.get("line") or "Right. I'm not doing this. I'll find another doctor."
+    elif st.strikes == 2 and "judgement" in why:
+        exit_action = "warn"
+        exit_line = exit_cfg.get("warning_line") or "One more like that and I'm off."
+
+    mood = "tense" if (st.trust < 0.25 or st.strikes >= 1) else ("open" if st.trust >= 0.62 else "baseline")
+    mood_band = (p_doc.get("delivery_bands") or {}).get(mood, "")
+
     key = " ".join(sorted(set(_WORD_RE.findall(q_low)) - FILLER))
     leading = bool(LEADING.search(q_low) or (CLAIM.search(q_low) and not REQUEST.search(q_low)))
     clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low))
@@ -317,19 +351,21 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks") and f["id"] not in touched_ids]
             touched = (touched + extra)[:cap]
     allowed, withheld = [], []
-    for fid, _ in touched:
-        g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
-        st.asked[fid] = st.asked.get(fid, 0) + 1
-        if g == "withhold":
-            withheld.append(fid)
-        else:
-            text = facts[fid]["minimised"] if g == "minimised" else facts[fid]["value"]
-            allowed.append({"id": fid, "variant": g, "text": text})
-            if st.unlocked.get(fid) != "true":
-                st.unlocked[fid] = g
-    for fid in overflow:
-        if fid not in withheld and not st.unlocked.get(fid):
-            withheld.append(fid)
+    if not st.walked_out:
+        for fid, _ in touched:
+            g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
+            st.asked[fid] = st.asked.get(fid, 0) + 1
+            if g == "withhold":
+                withheld.append(fid)
+            else:
+                text = facts[fid]["minimised"] if g == "minimised" else facts[fid]["value"]
+                allowed.append({"id": fid, "variant": g, "text": text})
+                if st.unlocked.get(fid) != "true":
+                    st.unlocked[fid] = g
+    if not st.walked_out:
+        for fid in overflow:
+            if fid not in withheld and not st.unlocked.get(fid):
+                withheld.append(fid)
     hidden = [fid for fid, _ in touched if facts[fid]["tier"] >= 2]
     if touched:
         st.last = hidden
@@ -343,11 +379,18 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     st_dict = {
         "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
         "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
-        "warm": st.warm, "last": list(st.last),
+        "warm": st.warm, "last": list(st.last), "strikes": st.strikes, "walked_out": st.walked_out,
     }
+    turn_note = note(allowed, withheld, proximity, facts, case, leading, why, question)
+    if mood_band:
+        turn_note += f"\n- Vocal mood ({mood}): {mood_band}"
+    if exit_action == "warn":
+        turn_note += f'\n- WARNING: You have had enough of being spoken to like this. Say something close to: "{exit_line}" and reveal nothing new.'
+    elif exit_action == "walkout":
+        turn_note = f'The patient is walking out of the consultation. Say ONLY: "{exit_line}"'
     return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
-            "why": why, "note": note(allowed, withheld, proximity, facts, case, leading, why, question),
-            "state": st_dict}
+            "why": why, "mood": mood, "exit_action": exit_action, "exit_line": exit_line,
+            "note": turn_note, "state": st_dict}
 
 
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,

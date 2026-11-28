@@ -2,6 +2,8 @@
 
     python scripts/agent_turn.py <run_id> <patient> "<doctor line>"     # first call starts the run
     python scripts/agent_turn.py <run_id> --show                        # print the conversation so far
+    VIP_VISIT=results python scripts/agent_turn.py ...                  # first call: breaking-bad-news visit
+    python scripts/agent_turn.py <run_id> --spikes                      # SPIKES score of a results visit
 
 Every call autosaves the whole conversation (with per-turn engine metadata and latency) to
 logs/haiku_stress/<run_id>.json, so no run is lost. Server: http://localhost:8000 (override with VIP_URL).
@@ -35,6 +37,10 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{run_id}.json"
     run = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    if sys.argv[2] == "--spikes":
+        print(json.dumps(post("/api/bad_news/score", {"case": run["case"], "patient": run["patient"],
+                                                      "history": run["history"]}), indent=1))
+        return
     if sys.argv[2] == "--show":
         for h in (run or {}).get("history", []):
             print(f"{h['role'].upper()}: {h['text']}")
@@ -45,7 +51,8 @@ def main() -> None:
         cfg = json.loads(urllib.request.urlopen(URL + "/api/config", timeout=20).read())
         patient = sys.argv[2]
         case = cfg["patient_cases"][patient]["id"] if patient in cfg["patient_cases"] else "chest_pain"
-        run = {"run_id": run_id, "patient": patient, "case": case, "history": [], "state": {}, "turns": []}
+        run = {"run_id": run_id, "patient": patient, "case": case, "visit": os.environ.get("VIP_VISIT", "fresh"),
+               "history": [], "state": {}, "turns": []}
         line = sys.argv[3]
     else:
         line = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == run["patient"] else sys.argv[2]
@@ -53,7 +60,8 @@ def main() -> None:
     t0 = time.perf_counter()
     try:
         r = post("/api/engine/patient_turn", {"case": run["case"], "patient": run["patient"],
-                                              "history": run["history"], "state": run["state"]})
+                                              "history": run["history"], "state": run["state"],
+                                              "visit": run.get("visit", "fresh")})
     except Exception as e:  # keep the run file even when the server fails
         run["turns"].append({"doctor": line, "error": repr(e)})
         path.write_text(json.dumps(run, indent=1), encoding="utf-8")

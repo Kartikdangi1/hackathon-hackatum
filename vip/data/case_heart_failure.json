@@ -12,6 +12,35 @@
  "setting": "GP practice. Her neighbour talked her into booking the appointment.",
  "opening_line": "Oh, it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come.",
  "true_condition_hidden": "Decompensated chronic heart failure after stopping her diuretic. Never state a diagnosis.",
+ "medical_record": {
+  "triage_note": "Accompanied to lobby by neighbour — reports feeling slightly puffed on stairs over recent weeks. Alert and polite.",
+  "vitals": {
+   "BP": "134/82 mmHg",
+   "HR": "92 bpm (regular)",
+   "RR": "20 /min",
+   "SpO2": "95% RA",
+   "Temp": "36.5 °C",
+   "Weight": "68.4 kg (+3.2 kg vs 6 months ago)"
+  },
+  "prior_diagnoses": [
+   "Chronic heart failure with reduced ejection fraction (HFrEF, NYHA II, dx 2022)",
+   "Hypertension (long-standing)",
+   "Osteoarthritis of both knees"
+  ],
+  "medications_on_file": [
+   "Furosemide 40 mg PO once daily (last pharmacy refill 9 weeks ago)",
+   "Bisoprolol 2.5 mg PO once daily",
+   "Ramipril 2.5 mg PO once daily"
+  ],
+  "past_labs": [
+   "NT-proBNP (6 months ago): 620 pg/mL (stable baseline)",
+   "eGFR (6 months ago): 64 mL/min · K+ 4.2 mmol/L"
+  ],
+  "allergies": "NKDA (No known drug allergies)",
+  "previous_visits": [
+   "2026-05-10 · Cardiology Outpatient: Clinically euvolaemic, weight 65.2 kg. Continue Furosemide, Bisoprolol, Ramipril."
+  ]
+ },
  "facts": [
   {
    "id": "cc_breathless",

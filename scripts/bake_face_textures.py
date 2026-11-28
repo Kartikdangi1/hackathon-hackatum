@@ -51,8 +51,13 @@ MODEL_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/fac
 
 PATIENTS = {
     "thomas_58": {"rig": "avatarsdk.glb", "head": "AvatarHead", "eyes": ("AvatarLeftEyeball", "AvatarRightEyeball")},
-    "female_45": {"rig": "avaturn.glb", "head": "Head_Mesh", "eyes": ("Eye_Mesh",)},
-    "female_76": {"rig": "avaturn.glb", "head": "Head_Mesh", "eyes": ("Eye_Mesh",)},
+    "walter_58": {"rig": "avatarsdk.glb", "head": "AvatarHead", "eyes": ("AvatarLeftEyeball", "AvatarRightEyeball")},
+    "male_26":   {"rig": "avatarsdk.glb", "head": "AvatarHead", "eyes": ("AvatarLeftEyeball", "AvatarRightEyeball")},
+    "male_74":   {"rig": "avatarsdk.glb", "head": "AvatarHead", "eyes": ("AvatarLeftEyeball", "AvatarRightEyeball")},
+    "female_29": {"rig": "avaturn.glb",   "head": "Head_Mesh",  "eyes": ("Eye_Mesh",)},
+    "female_34": {"rig": "avaturn.glb",   "head": "Head_Mesh",  "eyes": ("Eye_Mesh",)},   # Sofia Romano
+    "female_45": {"rig": "avaturn.glb",   "head": "Head_Mesh",  "eyes": ("Eye_Mesh",)},
+    "female_76": {"rig": "avaturn.glb",   "head": "Head_Mesh",  "eyes": ("Eye_Mesh",)},
 }
 
 # MediaPipe 478-landmark topology loops
@@ -283,29 +288,49 @@ def bake(pid: str):
     _, uvpass, uhit = rasterize(uv * T, np.zeros(len(pos), np.float32), attrs, tris, T, T, use_depth=False)
     sx, sy, sz, snz = (uvpass[..., k] for k in range(4))
     ix, iy = np.clip(sx.astype(int), 0, R - 1), np.clip(sy.astype(int), 0, R - 1)
-    visible = uhit & (sz >= zbuf[iy, ix] - 0.004)
+    # Relax depth tolerance slightly (0.010) so recessed nostrils & eye corners stay covered cleanly.
+    visible = uhit & (sz >= zbuf[iy, ix] - 0.010)
 
     mapped = interp(np.stack([sx.ravel(), sy.ravel()], 1)).reshape(T, T, 2)
     mapped = np.nan_to_num(mapped, nan=-1)
     photo_uv = sample(photo, mapped[..., 0], mapped[..., 1])
 
+    # Photo background segmentation (flood-fill from corners) so wall pixels NEVER bleed onto temples/forehead.
+    ph_h, ph_w = photo.shape[:2]
+    ph_bg = np.median(np.concatenate([
+        photo[:32, :32].reshape(-1, 3),
+        photo[:32, -32:].reshape(-1, 3),
+    ], 0), 0)
+    bg_cand = (np.abs(photo - ph_bg).sum(2) < 62).astype(np.uint8)
+    ff_mask = np.zeros((ph_h + 2, ph_w + 2), np.uint8)
+    bg_flood = bg_cand.copy()
+    for sx0, sy0 in ((0, 0), (ph_w - 1, 0), (0, ph_h - 1), (ph_w - 1, ph_h - 1)):
+        if bg_flood[sy0, sx0] == 1:
+            cv2.floodFill(bg_flood, ff_mask, (sx0, sy0), 2)
+    bg_only = (bg_flood == 2).astype(np.uint8)
+    bg_only = cv2.dilate(bg_only, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
+    bg_soft = cv2.GaussianBlur(bg_only.astype(np.float32), (0, 0), 5.0)
+    bg_uv = sample(bg_soft[..., None], mapped[..., 0], mapped[..., 1])
+    bg_uv = bg_uv[..., 0] if bg_uv.ndim == 3 else bg_uv
+
     # 4. Masks (built in render space, sampled per texel)
     oval = lr[FACE_OVAL]
     up = (lr[10] - lr[152]) / np.linalg.norm(lr[10] - lr[152])
     top = oval[np.argsort(-(oval - c) @ up)[:14]]
-    hair_cap = np.concatenate([oval, top + up * rad * 0.62])  # forehead + hairline
-    face_m = poly_mask((R, R), cv2.convexHull(hair_cap.astype(np.float32))[:, 0], blur=rad * 0.07)
+    # Tight forehead extension (0.18*rad instead of 0.62*rad): covers forehead wrinkles without hitting hairline/wall.
+    hair_cap = np.concatenate([oval, top + up * rad * 0.18])
+    face_m = poly_mask((R, R), cv2.convexHull(hair_cap.astype(np.float32))[:, 0], blur=rad * 0.11)
     holes = np.maximum.reduce([
-        poly_mask((R, R), lr[EYE_A], dilate=2, blur=1.5),
-        poly_mask((R, R), lr[EYE_B], dilate=2, blur=1.5),
-        poly_mask((R, R), lr[LIPS_INNER], dilate=1, blur=1.2),
+        poly_mask((R, R), lr[EYE_A], dilate=4, blur=2.5),
+        poly_mask((R, R), lr[EYE_B], dilate=4, blur=2.5),
+        poly_mask((R, R), lr[LIPS_INNER], dilate=2, blur=1.8),
     ])
     m_render = face_m * (1 - holes)
     m = sample(m_render[..., None], sx, sy)
     m = m[..., 0] if m.ndim == 3 else m
-    facing = np.clip((snz - 0.12) / 0.35, 0, 1)
-    mask = np.where(visible, m * facing, 0).astype(np.float32)
-    mask = cv2.GaussianBlur(mask, (0, 0), T / 512)
+    facing = np.clip((snz - 0.02) / 0.28, 0, 1)
+    mask = np.where(visible, m * facing * (1.0 - bg_uv), 0).astype(np.float32)
+    mask = cv2.GaussianBlur(mask, (0, 0), T / 384)
 
     # 5. Colour: transfer rig skin -> photo skin (Lab mean/std) on the whole texture
     skin_r = np.zeros((R, R), np.float32)

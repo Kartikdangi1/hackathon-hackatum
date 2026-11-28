@@ -52,7 +52,7 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
      one round trip. This puts B's validator in the voice loop.
 - [x] **Fact tagger accuracy**: stricter prompt + doctor's question as context; "She made me come" → no facts (checked live). Was: it tagged `ice` on "She made me come". Check 10 replies, tighten the
   tag prompt (only facts actually stated).
-- [ ] **Persona contrast**: same questions to downplayer and anxious; must feel different within 30 s.
+- [x] **Persona contrast** (2026-11-28): `scripts/persona_contrast.py`, numbers in [persona-contrast.md](../06-prototype/persona-contrast.md) (5.5 vs 15.1 words/reply; minimising 18.2 vs 5.0 per 100 words).
 - [ ] **Emotion in the voice** (must-have): if flat, add tone cues to the persona `style`.
 - [x] **Judge-facing screen**: done: bigger transcript, tuning behind a "Voice tuning" toggle, live persona switch without reload, and live human patient avatar + adaptive trust HUD (`web/index.html`, `/avatar-studio`).
 - [x] **Human patient avatar + Avatar Generator SDK** (2026-11-28): WebGL2 dual-mesh portrait rig (`web/avatar-sdk.js`, `vip/avatar.py`, `/avatar-studio`) with continuous age/gender morphing, FACS emotions, Ekman bluff micro-expressions, 3D adaptive trust vectors, and WebRTC/TTS/SpeechSynthesis lip-sync ([avatar-and-sdk.md](avatar-and-sdk.md)).
@@ -79,13 +79,11 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   [voice-persona-delivery.md](voice-persona-delivery.md)).
 
 - [ ] Mentor review of the case file (`vip/data/case_chest_pain.json`).
-- [ ] Validator outside the LLM: reject or repair replies whose `fact_ids` are not unlocked;
-  write-once ledger of new claims (v1 task 1).
-- [ ] False-premise and jargon tests ("You said Monday, right?" — onset is Tuesday;
-  "exertional dyspnoea?").
+- [x] Validator outside the LLM: `vip/validate.py` + engine keeps only allowed `fact_ids`, write-once said ledger; results visit adds a news-leak check (2026-11-28).
+- [x] False-premise and jargon tests (`tests/test_haiku_stress_fixes.py`, 2026-11-28).
 - [ ] Port PatientsWithPersonality's disclosure grid / HEXACO persona parameters (MIT) where they
   beat ours; run it as the baseline we must beat.
-- [ ] Evaluation harness: doctor personas × patient personas × N runs, metrics from
+- [x] Evaluation harness (2026-11-28: `stress_sim.py` 7 doctors, Haiku agent doctors via `agent_turn.py`, see stress-test.md): doctor personas × patient personas × N runs, metrics from
   [`demo-and-evaluation.md`](demo-and-evaluation.md). **Second backbone is now cheap:**
   `VIP_TEXT_PROVIDER=groq|gemini|ollama` ([`08-setup/no-openai-key.md`](../08-setup/no-openai-key.md)),
   which answers "Lost in Simulation" (run on ≥ 2 backbones).

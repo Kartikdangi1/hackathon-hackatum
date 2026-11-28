@@ -1510,6 +1510,7 @@ export class PatientAvatar {
 
     this.badge = document.createElement("div");
     this.badge.style.cssText = "position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(11,16,32,0.62);backdrop-filter:blur(6px);color:#e8ecf8;font:600 11px/1.3 system-ui,sans-serif;pointer-events:none;border:1px solid rgba(255,255,255,0.12);";
+    if (options.showBadge === false) this.badge.style.display = "none";
     this.badgeDot = document.createElement("span");
     this.badgeDot.style.cssText = "width:7px;height:7px;border-radius:50%;background:#2ee6b6;box-shadow:0 0 6px #2ee6b6;";
     this.badgeText = document.createElement("span");
@@ -1789,12 +1790,18 @@ export class PatientAvatar {
       return this;
     }
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
+    const nextModel = identity.avatar_model ?? identity.avatarModel;
+    if (nextModel !== undefined) {
+      this.identity.avatar_model = nextModel || undefined;
+      this.explicitModel3D = null;
+    }
     this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient video call`);
     if (this.engineMode === "3d" && this.renderer3d && !this.explicitModel3D) {
       const targetModel = await pickModel3D(this.identity);
       if (this.renderer3d.currentModelId !== targetModel) {
         await this.renderer3d.loadModel(targetModel);
       }
+      this.renderer3d.setIdentity(this.identity);
     } else if (this.engineMode !== "3d") {
       await this._ensurePortraitsLoaded();
     }
