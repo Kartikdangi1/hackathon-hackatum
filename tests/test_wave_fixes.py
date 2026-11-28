@@ -116,3 +116,9 @@ def test_false_denials_are_caught_and_true_negatives_are_not():
     assert validate.false_denials("No, I do not smoke.", case)
     for ok in ("Never at rest.", "Not at night, no.", "No rash.", "No chest pain at rest.", "I do not drink much."):
         assert not validate.false_denials(ok, case), ok
+
+
+def test_earned_fact_numbers_must_match_the_truth():
+    case = _case("chest_pain", "anxious")
+    assert validate.guarded_numbers("That day I had maybe 15 cigarettes.", case, [], [], {"smoking": "true"})
+    assert not validate.guarded_numbers("About 20 a day, for 30 years.", case, [], [], {"smoking": "true"})

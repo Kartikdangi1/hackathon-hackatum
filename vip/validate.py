@@ -148,11 +148,11 @@ def guarded_numbers(reply: str, case: dict, allowed: list[dict], withheld: list[
     fact the patient has not fully disclosed yet may only carry numbers from its downplayed or cover wording."""
     facts = {f["id"]: f for f in case["facts"]}
     said = said or {}
-    guarded = {fid: (f.get("minimised") or f.get("cover") or "") for fid, f in facts.items()
-               if f.get("tier", 1) >= 2 and said.get(fid) != "true"}
-    for a in allowed:                          # earned this turn: its true value may be said
-        if a.get("variant") == "true":
-            guarded.pop(a["id"], None)
+    earned = {fid for fid, v in said.items() if v == "true"} | {a["id"] for a in allowed if a.get("variant") == "true"}
+    # Not earned: only the downplayed/cover wording's numbers. Earned: only the true value's numbers
+    # (wave 4: after "20 a day" he later said "maybe 15", and 15 passed because of "15 minutes" elsewhere).
+    guarded = {fid: (f["value"] if fid in earned else (f.get("minimised") or f.get("cover") or ""))
+               for fid, f in facts.items() if f.get("tier", 1) >= 2}
     probs = []
     for sent in _SENT_RE.findall((reply or "").lower()):
         nums = numbers(sent) - IGNORE_NUMS
@@ -162,7 +162,9 @@ def guarded_numbers(reply: str, case: dict, allowed: list[dict], withheld: list[
             stems = [c.lower() for c in facts.get(fid, {}).get("concepts", []) if len(c) >= 4]
             stems += [w for st in list(stems) for key, ws in _SYNONYMS.items() if st.startswith(key) for w in ws]
             if any(st in sent for st in stems) and (nums - numbers(wording.lower())):
-                probs.append(f"[{fid}] no exact number for {facts[fid].get('topic', fid)} yet: stay vague in your own words")
+                probs.append(f"[{fid}] wrong number for {facts[fid].get('topic', fid)}: use only the numbers you already said"
+                             if fid in earned else
+                             f"[{fid}] no exact number for {facts[fid].get('topic', fid)} yet: stay vague in your own words")
                 break
     return probs
 

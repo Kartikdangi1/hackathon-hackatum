@@ -259,8 +259,11 @@ async def engine_patient_turn(t: TextTurn) -> dict:
                 # so the topic is still answered ("Now and then.") rather than silently skipped (wave 3).
                 fid = next((m.group(1) for b in bad if (m := re.match(r"\[(\w+)\] no exact number", b))), None)
                 f = next((x for x in case["facts"] if x["id"] == fid), None) if fid else None
-                alt = (f or {}).get("minimised") or (f or {}).get("cover") or ""
-                if alt and _core(alt) not in earlier and alt not in kept:
+                earned_f = fid and (g["state"]["said"].get(fid) == "true"
+                                    or any(a["id"] == fid and a["variant"] == "true" for a in g["allowed"]))
+                alt = "" if earned_f else ((f or {}).get("minimised") or (f or {}).get("cover") or "")
+                said_before = _core(alt) in earlier or any(_core(x) in earlier_sents for x in _SENT.findall(alt))
+                if alt and not said_before and alt not in kept:
                     kept.append(alt)
             fixed = {"speech": " ".join(kept), "fact_ids": out.get("fact_ids", [])}
             if kept and not issues(fixed):

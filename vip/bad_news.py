@@ -203,7 +203,8 @@ def verify(out: dict, student: list[str]) -> dict:
     before = " ".join(student[:max(0, news - 1)]).lower()
     caps = {
         "S": bool(re.search(r"(sit|seat|private|quiet room|anyone (with you|here)|someone with you|bring someone)", before)),
-        "P": bool(re.search(r"(what do you (know|understand|think|expect)|what have you been told|what('s| is) your understanding|"
+        "P": bool(re.search(r"(what (do )?you (already )?(know|understand|think|expect|were told)|what have you been told|"
+                            r"what('s| is) your understanding|how much do you know|"
                             r"what did you (think|expect)|why (we|you) (did|had) the)", before)),
         "S2": bool(re.search(r"(come back|call|follow[- ]?up|appointment|next week|see you|if (it|things|the pain) get|any questions)", said)),
     }

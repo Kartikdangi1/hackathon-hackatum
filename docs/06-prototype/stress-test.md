@@ -126,3 +126,29 @@ all four rounds; Haiku agents ran on the Claude subscription.
 
 Still open: the patient goes along with wrong summaries that do not touch its own facts; trust can
 saturate at 1.0 after ~10 warm turns; tagger misses some facts the model volunteers (orthopnoea).
+
+## Agent waves 1-4 (2026-11-28 night): 13 personas x all visit types, ground-truth audits
+
+Each Haiku doctor got a random style (thorough, rushed-jargon, rude, impatient, confused, tricky, checklist,
+warm, bundling, number-demanding) and audited its own transcript afterwards against
+`python scripts/agent_turn.py <run> --facts` (`/api/engine/ground_truth`). Wave 1 = 13 runs, wave 2 = 13 runs
+after fixes, waves 3-4 = 10 targeted re-runs. Every reported issue was traced in the logs before fixing.
+
+| Root cause (found by) | Fix |
+| --- | --- |
+| Invented numbers for hidden facts ("five a day" for 20/day): numbers were checked case-wide, "five"/"15" existed in other facts; "fags" was no smoking concept; a 0-10 question allowed any 0-10 | `validate.guarded_numbers`: sentence about a not-earned hidden fact may only carry numbers from its downplay; earned facts only from the truth; synonym list; the dropped sentence is replaced by the fact's own downplay ("Now and then.") |
+| Flat false denials ("No shortness of breath", "I don't smoke") | `validate.false_denials`, with true negatives exempt ("never at rest", "no rash", "not much") |
+| Canned non-answers ("Hm. Hard to say.") replacing whole replies | Sentence-level repair before any fallback; fallback uses the same repeat key (it used to differ, causing verbatim repeats) |
+| Deepest fear on the first direct ask | Tier 3 needs clear trust, or trust + warmth / a second ask; warm worry questions count double |
+| No reaction to rudeness; then over-sensitive walk-outs | Insults vs impatience split (impatience never a strike); rudeness/false premise/bundle/reassurance lines repeated at the end of the prompt; the last warning is always spoken before a walk-out |
+| Record contradictions ("last month", "BP was okay") | Patient knows own record (visits, conditions, tests) without medicine names |
+| Stage directions ("*sigh*"), opening line resurfacing, cover lines on loop | `sanitize`; opening line counts as said; "deflect differently" note once a cover/downplay was used |
+| Case data: asthma timeline, migraine "almost every day / 16 days", heart failure hip vs knees and already-known diagnosis, diabetes cover inventing "iron tablets" | Data fixed; results-visit news for heart failure = worsening |
+| Server 500 introduced mid-wave (variable used before assignment) | Fixed + regression test; all failed turns re-run |
+| SPIKES judge generous | Deterministic caps from the student's own cue words (setting, perception, follow-up) |
+
+Result: wave-1 HIGH issues (invented numbers, record contradictions, early fears, false denials) gone in the
+final wave; remaining notes are LOW (invented everyday detail such as "mornings", filler tics).
+`stress_sim.py` round 19 (7 bot doctors, judged): 0 contradictions, 0 invented, 0 false denials, 0 exact
+repeats. Demo case re-certified PASS twice (empathetic vs rude trust 0.81/0.03 and 0.73/0.26). 149 tests.
+Layout checked at 1024, 1280 and 1440 px wide: no overflow, nothing clipped.
