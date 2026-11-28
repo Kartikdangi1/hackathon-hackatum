@@ -1,0 +1,6 @@
+# Animated photoreal patient (optional, Apple silicon, Python 3.12). Installed by scripts/animated_setup.sh into .venv-ap.
+# The base app (requirements.txt) does not need any of this; without it the page simply hides the animated mode.
+-r requirements.txt
+# Ampixa TalkingHead, Apache-2.0, pinned to the commit that was benchmarked (weights download from Hugging Face on first run, ~173 MB).
+ampixa-talkinghead @ git+https://github.com/Ampixa/talkinghead.git@a61c5e346dc5ac40f1149bebaefcf87ac477e2b2
+playwright>=1.50        # only for scripts/animated_e2e.py (uses the installed Chrome, downloads nothing)

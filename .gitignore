@@ -7,3 +7,6 @@ logs/
 .docker/.env
 .docker_checksum
 _site/
+.venv-ap/
+.uv-cache/
+out/animated/

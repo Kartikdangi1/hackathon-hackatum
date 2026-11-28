@@ -1,0 +1,7 @@
+{
+  "persona": "anxious",
+  "label": "Thomas, 58: anxious catastrophiser (animated)",
+  "portrait": "portrait.png",
+  "source": "AI-generated portrait supplied by the team (original: ~/Downloads/Silver-Haired Man in Glasses.png, 1254x1254 RGB)",
+  "notes": "Frontal, mouth closed, glasses, grey background: matches Ampixa's input advice. No preprocessing needed; the model crops and registers the face itself."
+}
