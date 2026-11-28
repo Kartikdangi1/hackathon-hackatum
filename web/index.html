@@ -249,18 +249,9 @@
         <div id="pv-outcomes" class="postvisit-list"></div>
       </div>
 
-      <!-- Detroit-style Consultation Flowchart -->
-      <div class="facts-header" id="flow-header" hidden>
-        <span>Consultation Decision Flowchart</span>
-        <span style="font-size:11px;">Click ↺ Rewind in Transcript to branch</span>
-      </div>
-      <div id="flowchart" class="flowchart" hidden></div>
-
-      <div class="facts-header">
-        <span>Case fact ledger (selective disclosure)</span>
-        <span id="facts-tier-summary">Tier 1 · Tier 2 · Tier 3</span>
-      </div>
-      <ul id="facts"></ul>
+      <!-- ONE growing tree: case facts (locked topics) + every turn's effect on trust, Rewind branches, walk-out -->
+      <div class="facts-header"><span>Consultation tree</span><span style="font-size:11px;">Grey = still locked · ↺ Rewind in the transcript starts a new branch</span></div>
+      <div id="case-tree" class="case-tree" aria-live="polite"></div>
     </div>
 
     <!-- Tab 4: Judge & Evaluation Telemetry -->

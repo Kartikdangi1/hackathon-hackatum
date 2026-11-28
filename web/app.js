@@ -1,5 +1,6 @@
 // VIP v0 client: live voice over WebRTC (realtime model), auto demo (AI doctor <-> AI patient), text fallback,
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
+import { buildTreeModel, renderTree } from "/static/case-tree.js";
 import { createPatientAvatar } from "/static/avatar-sdk.js";
 import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
 
@@ -12,7 +13,7 @@ const state = {
   history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
   tok: { in: 0, cached: 0, out: 0 }, liveTimer: null, leaks: [], plans: [],
   avatar: null, trustState: {}, voice: null,
-  snapshots: [], flow: [], walkedOut: false, silenceTimer: null, silenceCount: 0, lastPatientDoneAt: 0,
+  snapshots: [], flow: [], said: {}, ghosts: [], walkedOut: false, silenceTimer: null, silenceCount: 0, lastPatientDoneAt: 0,
 };
 // Cost guard: a live OpenAI voice session ends itself after this long (a forgotten open mic in a
 // noisy room keeps triggering paid replies).
@@ -84,6 +85,7 @@ function syncCallBadge() {
 }
 
 function updateCoachPanel() {
+  renderFlowchart();
   const curCase = caseView($("patient").value);
   const totalFacts = curCase?.facts?.length || 0;
   const got = state.facts.size;
@@ -328,10 +330,9 @@ function resetSession() {
   Object.assign(state, {
     history: [], latencies: [], leaks: [], plans: [], trustState: {}, voice: null,
     gateText: undefined, tok: { in: 0, cached: 0, out: 0 },
-    snapshots: [], flow: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
+    snapshots: [], flow: [], said: {}, ghosts: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
   });
   state.facts.clear();
-  factNodes.forEach((li) => li.classList.remove("on", "leak"));
   const tr = $("transcript");
   if (tr && !$("empty-hint")) {
     tr.replaceChildren();
@@ -355,29 +356,22 @@ function showToast(msg) {
   t._h = setTimeout(() => { t.hidden = true; }, 2600);
 }
 
+// The ledger and the flowchart are one tree now (web/case-tree.js). Same name so existing callers keep working;
+// rAF-debounced so a burst of state changes costs one render and never slows the call.
+let _treeRaf = 0;
 function renderFlowchart() {
-  const el = $("flowchart");
-  const hdr = $("flow-header");
-  if (!el || !hdr) return;
-  if (!state.flow.length) {
-    el.hidden = true; hdr.hidden = true; el.replaceChildren();
-    return;
-  }
-  hdr.hidden = false; el.hidden = false;
-  el.innerHTML = state.flow.map((n, i) => {
-    const sign = n.delta >= 0 ? "+" : "";
-    const cls = n.delta < 0 ? "neg" : "pos";
-    const whyTxt = n.why?.length ? ` (${n.why.join(", ")})` : "";
-    const factsTxt = n.facts?.length ? ` · unlocked: ${n.facts.join(", ")}` : "";
-    const warnTxt = n.exit_action === "walkout" ? " · 🚪 WALKED OUT" : n.exit_action === "warn" ? " · ⚠ WARNING" : "";
-    return `<div class="flow-node ${cls}">
-      <div class="flow-meta">
-        <span>Turn ${i + 1}${factsTxt}${warnTxt}</span>
-        <span class="flow-delta ${cls}">${sign}${(n.delta || 0).toFixed(2)}${whyTxt}</span>
-      </div>
-      <div>${n.question}</div>
-    </div>`;
-  }).join("");
+  if (_treeRaf) return;
+  _treeRaf = requestAnimationFrame(() => {
+    _treeRaf = 0;
+    const el = $("case-tree");
+    const c = caseView($("patient")?.value);
+    if (!el || !c) return;
+    const trust = state.voice?.trust ?? state.trustState?.trust ?? null;
+    renderTree(el, buildTreeModel({
+      facts: c.facts, unlocked: state.facts, said: state.said, flow: state.flow, ghosts: state.ghosts,
+      leaks: state.leaks, trust, walkedOut: state.walkedOut || state.flow.some((n) => n.exit_action === "walkout"),
+    }));
+  });
 }
 
 function recordFlowNode(question, delta = 0, why = [], facts = [], exit_action = null) {
@@ -580,6 +574,12 @@ function rewindToSnapshot(snapIdx) {
   state.trustState = JSON.parse(JSON.stringify(snap.trustState || {}));
   state.voice = snap.voice ? JSON.parse(JSON.stringify(snap.voice)) : state.voice;
   if (wasLive && state.voice) state.voice.live = true;
+  // The path being abandoned stays on the tree as a faded ghost hanging from the rewind point.
+  const kept = (snap.flow || []).length;
+  state.ghosts = (state.ghosts || []).map((g) => ({ ...g, afterTurn: Math.min(g.afterTurn, kept) }));
+  const abandoned = state.flow.slice(kept);
+  if (abandoned.length) state.ghosts.push({ afterTurn: kept, turns: JSON.parse(JSON.stringify(abandoned)) });
+  state.said = JSON.parse(JSON.stringify(snap.said || {}));
   state.flow = JSON.parse(JSON.stringify(snap.flow || []));
   state.snapshots = state.snapshots.slice(0, snapIdx);
   state.walkedOut = false;
@@ -615,10 +615,6 @@ function rewindToSnapshot(snapIdx) {
   state.snapshots = savedSnaps;
 
   // Rebuild fact checklist & avatar
-  factNodes.forEach((li, fid) => {
-    li.classList.toggle("on", state.facts.has(fid));
-    li.classList.toggle("leak", state.leaks.includes(fid));
-  });
   if (state.trustState?.trust != null) {
     state.avatar?.update({ trust: state.trustState.trust, trust_vector: state.trustState.trust_vector });
     renderAvatarHud(state.avatar?.getSnapshot()?.state);
@@ -660,6 +656,7 @@ function say(role, text, note = "", skipSnap = false) {
       trustState: JSON.parse(JSON.stringify(state.trustState || {})),
       voice: state.voice ? JSON.parse(JSON.stringify(state.voice)) : null,
       flow: JSON.parse(JSON.stringify(state.flow || [])),
+      said: JSON.parse(JSON.stringify(state.said || {})),
       ...liveInfo,
     });
   }
@@ -703,21 +700,22 @@ function latency(ms, label) {
   $("lat").textContent = `last ${ms} ms (${label}) · P50 ${pct(0.5)} · P95 ${pct(0.95)} · n=${xs.length}`;
 }
 
-const factNodes = new Map();
-function markFacts(ids = []) {
+// `speech` = what the patient actually said when the fact came out; the ledger shows that, never the case's internal value.
+function markFacts(ids = [], speech = "") {
   for (const id of ids) {
+    if (!state.facts.has(id) && speech) state.said[id] = { text: speech };
     state.facts.add(id);
-    factNodes.get(id)?.classList.add("on");
   }
   updateCoachPanel();
+  renderFlowchart();
 }
 
 function markLeaks(ids = []) {
   for (const id of ids) {
     if (!state.leaks.includes(id)) state.leaks.push(id);
-    factNodes.get(id)?.classList.add("leak");
   }
   updateCoachPanel();
+  renderFlowchart();
 }
 
 function status(s) { $("status").textContent = s; }
@@ -1143,7 +1141,7 @@ async function startLive() {
           api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => {
               const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
-              markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
+              markFacts(r.fact_ids, ev.transcript); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
               if (r.fact_ids?.length) {
                 state.avatar?.update({
                   trust: state.trustState.trust,
@@ -1268,7 +1266,7 @@ async function startBrowserLive() {
     if (state.stop) break;
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
-    markFacts(p.fact_ids);
+    markFacts(p.fact_ids, p.speech);
     status("Patient speaking…");
     await browserSpeak(p.speech, patient, () => latency(Math.round(performance.now() - ended), "voice→voice (browser)"), "patients");
   }
@@ -1309,7 +1307,7 @@ async function runAuto() {
     latency(Math.round(performance.now() - t0), "text turn");
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
-    markFacts(p.fact_ids);
+    markFacts(p.fact_ids, p.speech);
     await speak(p.speech, "patients", patient);
     if (/goodbye/i.test(d.speech)) break;
   }
@@ -1347,7 +1345,7 @@ async function sendText(e) {
   applyTextAvatarTurn(p);
   recordFlowNode(q, p.trust_delta || 0, p.why || [], p.fact_ids || [], p.exit_action);
   say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
-  markFacts(p.fact_ids);
+  markFacts(p.fact_ids, p.speech);
   if (p.exit_action === "warn") showToast(`⚠ ${p.exit_line}`);
   if (p.exit_action === "walkout") {
     state.walkedOut = true;
@@ -1525,17 +1523,7 @@ async function init() {
     };
   });
 
-  const renderFacts = () => {
-    factNodes.clear(); $("facts").replaceChildren();
-    caseView($("patient").value).facts.forEach((f) => {
-      const li = document.createElement("li");
-      li.dataset.id = f.id;
-      li.innerHTML = `<span>${f.topic} <small style="color:var(--quiet)">(${f.id})</small></span><span class="diff-tag">Tier ${f.tier}</span>`;
-      factNodes.set(f.id, li);
-      $("facts").append(li);
-    });
-    updateCoachPanel();
-  };
+  const renderFacts = () => { updateCoachPanel(); renderFlowchart(); };
   renderFacts();
 
   const initialEntry = cfg.patients.find((p) => p.id === $("patient").value) || cfg.patients[0];
