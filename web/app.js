@@ -151,8 +151,9 @@ async function startLive() {
   busy(true, "live");
   status("Requesting session…");
   const { patient } = sel();
+  const ptt = $("turnmode").value === "ptt";
   const sess = await (await api("/api/realtime/session", {
-    patient, vad: $("vad").value, silence_ms: +$("silence").value,
+    patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
     threshold: +$("threshold").value, noise: $("mic").value,
   })).json();
   if (sess.secret.fake) { status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box."); busy(false); return; }
@@ -193,6 +194,7 @@ async function startLive() {
         break;
       case "conversation.item.input_audio_transcription.completed": {
         transcribed = performance.now();
+        if (ptt) { if (turnKind(ev.transcript) !== "noise") say("doctor", ev.transcript.trim(), "you"); break; } // reply already requested on release
         const kind = turnKind(ev.transcript);
         if (kind === "noise") {                                     // breath, "um", other language
           send({ type: "conversation.item.delete", item_id: ev.item_id });
@@ -240,7 +242,40 @@ async function startLive() {
   });
   if (!r.ok) { status(`WebRTC setup failed: ${r.status}`); stopAll(); return; }
   await pc.setRemoteDescription({ type: "answer", sdp: await r.text() });
-  status("Connected. Greet your patient.");
+  status(ptt ? "Connected. Hold Space and greet your patient." : "Connected. Greet your patient.");
+  if (ptt) {
+    // Push-to-talk: the mic only sends while Space is held; release = commit the turn + reply.
+    const track = mic.getAudioTracks()[0];
+    track.enabled = false;
+    let downAt = 0;
+    const down = () => {
+      if (downAt) return;
+      downAt = performance.now();
+      if (patientTalking || waiting) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); waiting = false; }
+      send({ type: "input_audio_buffer.clear" });
+      track.enabled = true;
+      $("ptt").classList.add("on"); status("● Recording… release Space to send");
+    };
+    const up = () => {
+      if (!downAt) return;
+      const held = performance.now() - downAt; downAt = 0;
+      $("ptt").classList.remove("on");
+      setTimeout(() => {                                 // keep 200 ms so the last syllable is not cut
+        track.enabled = false;
+        if (held < 300) { send({ type: "input_audio_buffer.clear" }); status("Too short. Hold Space while you speak."); return; }
+        send({ type: "input_audio_buffer.commit" });
+        userEnd = speechStopped = transcribed = performance.now() - 200;
+        respond();
+      }, 200);
+    };
+    const typing = (e) => /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+    const kd = (e) => { if (e.code === "Space" && !typing(e)) { e.preventDefault(); if (!e.repeat) down(); } };
+    const ku = (e) => { if (e.code === "Space" && !typing(e)) { e.preventDefault(); up(); } };
+    window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
+    $("ptt").hidden = false;
+    $("ptt").onpointerdown = down; $("ptt").onpointerup = up; $("ptt").onpointerleave = up;
+    state.pttOff = () => { window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); $("ptt").hidden = true; };
+  }
   state.liveTimer = setTimeout(() => { stopAll(); status("Live voice stopped after 10 min to save credits. Start again to continue."); }, LIVE_MAX_MS);
 }
 
@@ -329,6 +364,7 @@ async function sendText(e) {
 function stopAll() {
   state.stop = true;
   clearTimeout(state.liveTimer); state.liveTimer = null;
+  if (state.pttOff) { state.pttOff(); state.pttOff = null; }
   if (state.cleanup) { state.cleanup(); state.cleanup = null; }
   if (state.meter) { clearInterval(state.meter.timer); state.meter.ctx.close(); state.meter = null; }
   if (state.rec) { state.rec.abort(); state.rec = null; }

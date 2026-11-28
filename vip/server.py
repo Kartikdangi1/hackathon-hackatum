@@ -59,6 +59,18 @@ VOICE CONVERSATION RULES
 - One fact per answer. If asked something broad ("anything else?"), give one small thing, not a list.
 - Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
+# How a real, slightly nervous patient talks (live voice). {delivery} = the persona's voice notes.
+HUMAN_DELIVERY = """
+
+HOW YOU SPEAK (you are a real person, a bit uneasy about being at the doctor's)
+- Start most answers with a short, natural hesitation: "Uh...", "Hm, well...", "Oh, um...", a small
+  sigh, a little laugh. Vary it, never the same one twice in a row; skip it for a plain yes or no.
+- Think out loud a little: brief pauses ("..."), the odd restart ("It's... well, it's more of a squeeze").
+- Sound more stressed when the doctor gets near your heart, your father or anything serious:
+  quieter, quicker breath, a nervous laugh, shorter sentences.
+- Never sound like you are reading. Never perfectly fluent.
+- Voice and delivery: {delivery}"""
+
 
 class Live(BaseModel):
     case: str = "chest_pain"
@@ -162,15 +174,19 @@ async def tag_facts(t: Tag) -> dict:
 @app.post("/api/realtime/session")
 async def realtime_session(lv: Live) -> dict:
     case, p = prompts.load_case(lv.case), _persona("patients", lv.patient)
-    if lv.vad == "server_vad":
+    if lv.vad == "none":
+        vad = None  # push-to-talk: the browser commits the audio when Space is released
+    elif lv.vad == "server_vad":
         vad = {"type": "server_vad", "threshold": min(max(lv.threshold, 0.0), 1.0),
                "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
     else:
         vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
     # With auto_respond off the browser also handles barge-in (duck, then cancel only on real words).
-    vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
+    if vad:
+        vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
-    instructions = prompts.patient_instructions(case, p) + VOICE_RULES
+    instructions = (prompts.patient_instructions(case, p) + VOICE_RULES
+                    + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"]}
 

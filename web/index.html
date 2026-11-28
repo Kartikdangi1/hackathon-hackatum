@@ -15,6 +15,12 @@
   <section class="controls">
     <label>Patient <select id="patient"></select></label>
     <label>Doctor (auto mode) <select id="doctor"></select></label>
+    <label>Talking
+      <select id="turnmode">
+        <option value="ptt">hold Space to talk (test mode)</option>
+        <option value="auto">hands-free</option>
+      </select>
+    </label>
     <details id="tuning"><summary>Voice tuning</summary>
     <label>Turn detection
       <select id="vad">
@@ -48,6 +54,7 @@
       <button id="stop" disabled>Stop</button>
       <button id="save">Save log</button>
     </div>
+    <button id="ptt" hidden>Hold Space (or press here) to talk</button>
     <p id="status">Idle.</p>
   </section>
   <section class="talk">

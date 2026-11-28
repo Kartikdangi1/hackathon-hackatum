@@ -50,3 +50,16 @@ simulated event flow (noise, unfinished, barge-in, hold). **Not yet verified by 
 - `auto_respond: true` in the session request restores the old server-driven behaviour.
 - If unfinished sentences still get answered: replace the word heuristic with the open smart-turn
   model (see `../05-research/github-repos.md`).
+
+## Push-to-talk test mode (default, 2026-11-28)
+
+"Talking: hold Space to talk". The session has no turn detection (`vad: "none"`); the mic track is
+enabled only while Space (or the big button) is held; release + 200 ms tail = `input_audio_buffer.commit`
++ `response.create`. Space while the patient talks cancels his reply (barge-in). Presses under 300 ms
+are ignored. Removes every phantom turn, so voice and persona can be judged on their own. "Hands-free"
+keeps the transcript-gated design above.
+
+Delivery: `HUMAN_DELIVERY` in `vip/server.py` makes the patient start most answers with a short,
+varied hesitation ("Uh...", "Hm, well...", a sigh), restart sentences now and then, and sound more
+stressed near his heart or his father, plus the persona's own voice notes (`tts_instructions`).
+Verified: session accepted by the live API; simulated hold/release/barge-in. Not yet by ear.

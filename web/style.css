@@ -29,3 +29,5 @@ button:disabled { opacity:.4; cursor:default; }
 #tuning label { margin-top: 6px; }
 .msg { font-size: 17px; line-height: 1.4; }
 #facts li.leak { color: #ff6b6b; font-weight: 600; } #facts li.leak::after { content: " (leaked)"; }
+#ptt { width: 100%; padding: 18px; font-size: 16px; margin-top: 8px; }
+#ptt.on { background: #c0392b; color: #fff; }
