@@ -2,6 +2,7 @@
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
 import { createPatientAvatar } from "/static/avatar-sdk.js";
 import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
+import { createAnimatedStage } from "/static/animated.js";
 
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
@@ -283,7 +284,7 @@ function markLeaks(ids = []) {
 function status(s) { $("status").textContent = s; }
 function busy(on, mode) {
   state.mode = on ? mode : "idle";
-  $("live").disabled = $("auto").disabled = on;
+  $("live").disabled = $("auto").disabled = $("anim").disabled = on;
   $("stop").disabled = !on;
 }
 const sel = () => ({ patient: $("patient").value, doctor: $("doctor").value });
@@ -817,6 +818,73 @@ async function runAuto() {
   busy(false);
 }
 
+
+// ---------- animated photoreal patient (web/animated.js, vip/animated_api.py) ----------
+// Same persona engine as text mode: the socket carries the engine's reply, its state, facts, trust and mood; the server adds speech +
+// lip-synced frames. Here we only wire those events into the page's existing transcript, facts, HUD and latency panels.
+let anim = null;
+
+function animSubmit(text, how) {
+  text = (text || "").trim();
+  if (!text || state.left || !anim?.isActive()) return;
+  say("doctor", text, how);
+  anim.say(state.history, state.gateText || {});
+}
+
+async function startAnimated() {
+  resetSession();
+  let st;
+  try { st = await (await api("/api/animated/status")).json(); } catch { status("Animated patient backend not reachable."); return; }
+  const ids = Object.keys(st.patients || {});
+  if (!st.available || !ids.length) {
+    status("Animated patient is not installed here. Run it with the isolated environment: see docs/06-prototype/animated-patient.md.");
+    return;
+  }
+  if (!ids.includes($("patient").value)) {            // only patients with a portrait can be animated
+    $("patient").value = ids[0];
+    $("patient").onchange();
+    status(`Animated video is available for: ${ids.map((i) => st.patients[i].label).join(", ")}. Switched.`);
+  }
+  busy(true, "anim");
+  state.stop = false;
+  const { patient } = sel();
+  await syncPersonaAndVisitPreview();
+  state.voice.live = true;
+  const opening = { value: true };
+  anim = createAnimatedStage({ api, hooks: {
+    caseOf, status,
+    phase: (p) => setAvatarPhase(p === "speaking" ? "speaking" : p === "listening" ? "listening" : p === "thinking" ? "thinking" : "idle"),
+    onHeard: (t) => animSubmit(t, "you"),
+    onTurn: (ev) => {
+      if (ev.state) state.gateText = ev.state;
+      if (ev.avatar?.trust != null) applyTextAvatarTurn({ avatar: ev.avatar });
+      setMood(ev.mood);
+      markFacts(ev.fact_ids);
+      $("avatar-emotion").textContent = `${ev.plan?.dominant || "attentive"} → face: ${ev.plan?.emotion}${ev.plan?.intensity ? ` ${Math.round(ev.plan.intensity * 100)}%` : ""}`;
+    },
+    onSpeechStart: (t) => {                                  // show the words when the student can hear them, not before
+      if (opening.value && !state.history.length) say("doctor", "(enters)");
+      opening.value = false;
+      const ev = t.ev;
+      say("patient", ev.speech, `${patient} · ${(ev.fact_ids || []).join(", ") || "no facts"}`);
+      latency(Math.round(t.tAudible - t.speechEnd), "student stops → patient audible");
+    },
+    onTurnEnd: (t) => {
+      const m = t.metrics || {};
+      const first = t.tFrame ? Math.round(t.tFrame - t.speechEnd) : null;
+      $("anim-stats").textContent = `engine ${m.engine_ms ?? "–"} ms · first speech sent ${m.audio_sent_ms ?? "–"} ms · first frame ${m.first_frame_ms ?? "–"} ms (server) · face moving ${first ?? "–"} ms after you stopped · held frames ${t.held || 0} · phrase gaps ${t.stalls || 0} · render ≈ ${Math.round(anim.renderRate)} fps`;
+      if (first != null) latency(first, "student stops → face moving");
+      if (t.ev?.left) return;
+    },
+    onInterrupted: () => { state.history.length && status("Interrupted. Patient stopped talking."); },
+    onLeft: (mood) => { state.left = true; $("textin").disabled = true; stopAll(); leftBanner(mood); },
+  } });
+  await anim.start(patient, { mic: true, headphones: $("anim-headphones").checked });
+  status("Animated patient ready: just talk (Chrome), or type below. Esc interrupts.");
+  anim.reset();
+  anim.say([], state.gateText || {});                        // the patient's opening line
+}
+
 // ---------- text fallback ----------
 // Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
 // vip/engine_api.py); the engine's state is kept here and echoed back each turn.
@@ -832,6 +900,7 @@ async function sendText(e) {
   const q = $("textin").value.trim();
   if (!q || state.left) return;
   $("textin").value = "";
+  if (anim?.isActive()) { animSubmit(q, "typed"); return; }
   const { patient } = sel();
   if (!state.history.length) {
     const o = await patientTurn({ patient, history: [], state: state.trustState });
@@ -863,6 +932,7 @@ async function walkOutText(mood, patient) {
 
 function stopAll() {
   state.stop = true;
+  if (anim?.isActive()) anim.stop();
   clearTimeout(state.liveTimer); state.liveTimer = null;
   if (state.pttOff) { state.pttOff(); state.pttOff = null; }
   if (state.cleanup) { state.cleanup(); state.cleanup = null; }
@@ -995,8 +1065,12 @@ async function init() {
   const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
   $("live").onclick = guard(startLive);
   $("auto").onclick = guard(runAuto);
+  $("anim").onclick = guard(startAnimated);
+  $("anim-interrupt").onclick = () => anim?.interrupt();
+  $("anim-headphones").onchange = (e) => anim?.setMicMode(e.target.checked);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") anim?.interrupt(); });
   $("stop").onclick = stopAll;
-  $("restart").onclick = () => { stopAll(); resetSession(); status("New consultation. Press Start live voice, Run auto demo, or type."); };
+  $("restart").onclick = () => { stopAll(); resetSession(); anim = null; status("New consultation. Press Start live voice, Run auto demo, or type."); };
   $("save").onclick = guard(save);
   $("textform").onsubmit = (e) => sendText(e).catch((err) => status(err.message));
 }

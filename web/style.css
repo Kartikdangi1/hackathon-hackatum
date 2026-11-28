@@ -57,3 +57,22 @@ button:disabled { opacity:.4; cursor:default; }
 #ptt.on { background: #c0392b; color: #fff; }
 #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #222b3a;
   color: #fff; padding: 10px 18px; border-radius: 8px; border-left: 3px solid var(--accent); font-style: italic; z-index: 50; }
+
+/* Animated photoreal patient (web/animated.js): a video-call stage above the transcript. */
+.anim-panel { display:grid; grid-template-columns:minmax(220px, 420px) 1fr; gap:16px; margin-bottom:14px; }
+.anim-panel[hidden] { display:none; }
+.anim-stage { position:relative; aspect-ratio:1/1; background:#1b2436; border-radius:12px; overflow:hidden; border:2px solid var(--line); transition:border-color .25s, box-shadow .25s; }
+.anim-stage img, .anim-stage video, .anim-stage canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.anim-stage canvas { opacity:0; transition:opacity .22s ease; }
+.anim-stage[data-phase="speaking"] { border-color:var(--accent); box-shadow:0 0 0 1px rgba(46,230,182,.35), 0 8px 24px rgba(0,0,0,.35); }
+.anim-stage[data-phase="listening"] { border-color:var(--doc); }
+.anim-stage[data-phase="thinking"], .anim-stage[data-phase="loading"], .anim-stage[data-phase="connecting"] { border-color:#ffcf5a; }
+.anim-state { position:absolute; left:10px; bottom:10px; padding:3px 10px; border-radius:999px; background:rgba(11,16,32,.72); font-size:12px; font-weight:600; }
+.anim-side { display:flex; flex-direction:column; gap:10px; align-self:center; }
+.anim-interim { min-height:2.6em; color:var(--quiet); font-style:italic; }
+.anim-stats { font-size:12px; color:var(--quiet); font-variant-numeric:tabular-nums; margin:0; }
+#anim { background:#7c5cff; color:#fff; }
+#anim-interrupt { background:#ff6b6b; color:#fff; }
+body.anim-on #avatar-mount { display:none; }
+body.anim-on #transcript { height:34vh; }
+@media (max-width: 960px) { .anim-panel { grid-template-columns:1fr; } }

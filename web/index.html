@@ -95,6 +95,7 @@
     </details>
     <div class="buttons">
       <button id="live">📹 Start video call</button>
+      <button id="anim" title="Photoreal animated patient: lip-synced, emotion-aware (local model)">🎥 Animated video consultation</button>
       <button id="auto">Run auto demo</button>
       <button id="stop" disabled>Stop</button>
       <button id="restart">Restart consultation</button>
@@ -104,6 +105,20 @@
     <p id="status">Idle.</p>
   </section>
   <section class="talk">
+    <div id="anim-panel" class="anim-panel" hidden>
+      <div class="anim-stage" id="anim-stage" data-phase="idle">
+        <img id="anim-still" alt="Patient portrait">
+        <video id="anim-idle" muted loop playsinline autoplay></video>
+        <canvas id="anim-canvas" width="640" height="640"></canvas>
+        <div id="anim-state" class="anim-state">Ready</div>
+      </div>
+      <div class="anim-side">
+        <div id="anim-interim" class="anim-interim" aria-live="polite"></div>
+        <button id="anim-interrupt" type="button">✋ Interrupt patient (Esc)</button>
+        <label class="inline"><input id="anim-headphones" type="checkbox"> interrupt by voice (headphones only)</label>
+        <p id="anim-stats" class="anim-stats">–</p>
+      </div>
+    </div>
     <div id="transcript" aria-live="polite"></div>
     <form id="textform">
       <input id="textin" placeholder="Text fallback: type a question as the doctor…" autocomplete="off">
