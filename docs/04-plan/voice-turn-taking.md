@@ -51,7 +51,7 @@ simulated event flow (noise, unfinished, barge-in, hold). **Not yet verified by 
 - If unfinished sentences still get answered: replace the word heuristic with the open smart-turn
   model (see `../05-research/github-repos.md`).
 
-## Push-to-talk test mode (default, 2026-11-28)
+## Push-to-talk test mode (optional, 2026-11-28; default is hands-free for the live demo)
 
 "Talking: hold Space to talk". The session has no turn detection (`vad: "none"`); the mic track is
 enabled only while Space (or the big button) is held; release + 200 ms tail = `input_audio_buffer.commit`
