@@ -22,6 +22,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [research-log-summary-original.md](03-ideas/research-log-summary-original.md): the ChatGPT research log as pasted
 - [team-brief-v1.md](03-ideas/team-brief-v1.md): first team brief and its review
 
+- [moonshot-brief.md](03-ideas/moonshot-brief.md): self-contained moonshot brief for a zero-context agent: challenge spec, idea/paper/repo matrix, phases 1-5, demo + build spec
 - [game-dialogue-mechanics.md](03-ideas/game-dialogue-mechanics.md): game NPC dialogue systems (trust, bluff, timers, memory) mapped to the patient
 
 ## 04 Plan: what we are building
