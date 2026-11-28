@@ -38,6 +38,9 @@ JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|yo
                        r"that's stupid|are you lying|you're lying|irresponsible|your fault|"
                        r"better start talking|straight answer|just answer|stop (?:dodging|wasting)|what an? (?:brilliant|great) excuse|"
                        r"ridiculous|careless|pathetic|what were you thinking|come on[,.!]|seriously\?|"
+                       r"fuck|piss off|shut up|you(?:'ll| will| are going to) die|"
+                       r"\btypical\b|wasting (?:my|our) time|took your health seriously|keep (?:downplaying|lying|avoiding|dodging)|"
+                       r"no wonder|your own fault|you only (?:notice|care|come)|sounds suspicious|"
                        r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up", re.I)
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
@@ -174,7 +177,7 @@ def tag(question: str, case: dict) -> list[tuple[str, float]]:
         if sc:
             scores.append((f["id"], round(sc, 2), strong))
     scores.sort(key=lambda s: -s[1])
-    picked = [s for i, s in enumerate(scores) if i == 0 or s[2]]
+    picked = [s for s in scores if s[2]]   # a weak/generic word alone ("medical", "problem") triggers nothing
     return [(fid, sc) for fid, sc, _ in picked]
 
 
@@ -302,11 +305,12 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
         proximity = "gap" if MEDICAL.search(question) else "off-case"
     st.turn += 1
     return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
-            "why": why, "note": note(allowed, withheld, proximity, facts, case, leading),
+            "why": why, "note": note(allowed, withheld, proximity, facts, case, leading, why, question),
             "state": asdict(st)}
 
 
-def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False) -> str:
+def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,
+         why: list | None = None, question: str = "") -> str:
     """The per-reply instruction for the LLM: the only medical content it may use this turn."""
     parts = ["CASE FACTS FOR THIS REPLY ONLY:"]
     if allowed:
@@ -316,7 +320,8 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
                        f'what you said before), adding nothing and denying nothing: "{a["text"]}"')
             elif facts[a["id"]]["tier"] >= 2:
                 how = ("the student has earned this. Say it in THIS reply, in your own words; do not fall back "
-                       f"to the cover line: {a['text']}")
+                       "to the cover line. This time do not deflect or say 'another time': you finally tell it: "
+                       f"{a['text']}")
             else:
                 how = f"you may say: {a['text']}"
             parts.append(f"- [{a['id']}] {how}")
@@ -329,8 +334,15 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
     elif proximity == "gap":
         parts.append(f"- Not in your facts: {gated_policy(case)}")
     elif proximity == "off-case":
-        parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
-                     "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
+        if "?" not in question and len(question.split()) <= 4:
+            parts.append("- This is not a question: reply with one or two words ('Mm-hm.', 'Yeah.', 'Sorry?'). "
+                         "No facts.")
+        else:
+            parts.append("- If this touches one of your PRIVATE TOPICS in other words, use that cover line and "
+                         "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
+    if "judgement" in (why or []):
+        parts.append("- The doctor was rude or hurtful. React like a real person: hurt or annoyed, short; you may "
+                     "say you would rather leave. Reveal nothing new.")
     if leading:
         parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
                      "true; say you would not put it like that, and add no new fact.")

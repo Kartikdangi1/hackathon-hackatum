@@ -90,7 +90,7 @@
     "arm",
     "jaw",
     "neck",
-    "back",
+    "~back",
     "shoulder",
     "anywhere else",
     "move",
@@ -190,7 +190,7 @@
    "concepts": [
     "tablet",
     "pill",
-    "medic",
+    "medicat",
     "medicine",
     "blood pressure",
     "ramipril",
@@ -333,7 +333,7 @@
     "hyperchol",
     "dyslipid",
     "hyperlipid",
-    "fat"
+    "fatty"
    ],
    "minimised": "Someone mentioned it once, years back. Nothing came of it.",
    "private": "your cholesterol",
