@@ -1,0 +1,392 @@
+{
+ "run_id": "t3-neuro",
+ "patient": "cert_twin_neuropathy_due_to_type_2",
+ "case": "twin_neuropathy_due_to_type_2",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, so you're here about your feet, right? So it's been years of this?"
+  },
+  {
+   "role": "patient",
+   "text": "No, it started about three weeks ago, not years."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh sorry, so it's just been a few weeks? So you're basically fine then, yeah? Any other illnesses you've had before?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, just a few weeks. Um, I've had some other stuff before, like migraines and diabetes."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so diabetes, that's been for, what, twenty years? And you're taking your tablets every day, I assume?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, diabetes started about four years ago. I take what the doctor gave me, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Four years, okay. And which tablets exactly? Do you miss any of them, or are you good about it every day?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so no idea what tablets. Have you had any problems with your eyes lately, like blurry vision?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... no, I haven't noticed anything like blurry vision, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Good, good. And your feet, any sores or cuts on them that you haven't noticed healing? Are they cold to touch?"
+  },
+  {
+   "role": "patient",
+   "text": "No sores, no. Sometimes cold, yes."
+  },
+  {
+   "role": "doctor",
+   "text": "So sometimes cold, okay, so basically it's just a bit of a cold-feet thing, nothing serious? What do you eat during the day, is there a lot of sugar?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I guess I eat normal stuff, nothing too sugary, but I worry about it sometimes..."
+  },
+  {
+   "role": "doctor",
+   "text": "Worry about it, what do you mean? Sorry, do you drink much? Like wine or beer, or anything else?"
+  },
+  {
+   "role": "patient",
+   "text": "The odd drink, like anyone. I\u2014 it was, it started..."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, you said it started? Started what, the cold feet? So it's just a few weeks, you said. Is there anyone in your family with feet problems or sugar problems?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... yeah, tingling and burning started three weeks ago."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, tingling and burning. Are your parents or brothers or sisters diabetic at all, do you know?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, I don't really know about that, sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "No worries. And how are you feeling in yourself, any worries about anything at the moment? Are you sleeping okay?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I'm a bit worried, yes. Sleep's okay, but sometimes the feet wake me up."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh right, the feet wake you up, so it's just a bit of a nuisance really? What's making you worried, is it the diabetes getting worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... the tingling and burning get worse at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, worse at night. And your blood pressure tablets, are you taking those too? Any dizziness when you stand up?"
+  },
+  {
+   "role": "patient",
+   "text": "No dizziness though."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, no dizziness, good. So last question for now, is there anything else you're worried about, or anything you'd like to tell me?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, can I... can I be honest? I sometimes scratch my feet a lot, even if they don't really itch. Sorry, I know it's silly."
+  }
+ ],
+ "state": {
+  "trust": 0.776,
+  "unlocked": {
+   "fc1": "true"
+  },
+  "said": {
+   "fc1": "true"
+  },
+  "asked": {
+   "fc1": 6
+  },
+  "turn": 14,
+  "asked_q": [
+   "about been feet here hi it's of right this years you're",
+   "any basically been before few fine had illnesses it's oh other then weeks yeah you're you've",
+   "assume been day diabetes every for i right tablets taking that's twenty what years you're",
+   "about any are day every exactly four good it miss of okay or tablets them which years",
+   "any blurry eyes had have idea lately like no problems right tablets vision what with",
+   "any are cold cuts feet good haven't healing noticed on or sores that them they to touch",
+   "basically bit cold day during eat feet is it's lot nothing of okay serious sometimes sugar there thing what",
+   "about anything beer drink else it like mean much or what wine worry",
+   "anyone cold family feet few in is it it's or problems said started sugar there weeks what with",
+   "all are at brothers burning diabetic know or parents right sisters tingling",
+   "about any anything are at feeling how in moment no okay sleeping worries yourself",
+   "bit diabetes feet getting is it it's making nuisance of oh really right up wake what's worried worse",
+   "any are at blood dizziness night pressure right stand tablets taking those too up when worse",
+   "about anything dizziness else for good is last like me no now okay or question tell there to worried you'd you're"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.776,
+   "last_opener": "sigh",
+   "turn": 14,
+   "history": [
+    "uh",
+    "well",
+    "direct",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.616,
+    "drift": [
+     -0.322,
+     -1.0,
+     0.401
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, so you're here about your feet, right? So it's been years of this?",
+   "patient": "No, it started about three weeks ago, not years.",
+   "ms": 3888,
+   "fact_ids": [
+    "fc1"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.42,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Oh sorry, so it's just been a few weeks? So you're basically fine then, yeah? Any other illnesses you've had before?",
+   "patient": "Yeah, just a few weeks. Um, I've had some other stuff before, like migraines and diabetes.",
+   "ms": 3113,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Right, so diabetes, that's been for, what, twenty years? And you're taking your tablets every day, I assume?",
+   "patient": "Uh, no, diabetes started about four years ago. I take what the doctor gave me, mostly.",
+   "ms": 3191,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Four years, okay. And which tablets exactly? Do you miss any of them, or are you good about it every day?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 3936,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"I take what the doctor gave me, mostly.\"); say something new or less"
+   ],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Right, so no idea what tablets. Have you had any problems with your eyes lately, like blurry vision?",
+   "patient": "Um... no, I haven't noticed anything like blurry vision, no.",
+   "ms": 2959,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Good, good. And your feet, any sores or cuts on them that you haven't noticed healing? Are they cold to touch?",
+   "patient": "No sores, no. Sometimes cold, yes.",
+   "ms": 3305,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So sometimes cold, okay, so basically it's just a bit of a cold-feet thing, nothing serious? What do you eat during the day, is there a lot of sugar?",
+   "patient": "Uh, I guess I eat normal stuff, nothing too sugary, but I worry about it sometimes...",
+   "ms": 3353,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Worry about it, what do you mean? Sorry, do you drink much? Like wine or beer, or anything else?",
+   "patient": "The odd drink, like anyone. I\u2014 it was, it started...",
+   "ms": 3044,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Sorry, you said it started? Started what, the cold feet? So it's just a few weeks, you said. Is there anyone in your family with feet problems or sugar problems?",
+   "patient": "Um... yeah, tingling and burning started three weeks ago.",
+   "ms": 3235,
+   "fact_ids": [
+    "fc1"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, tingling and burning. Are your parents or brothers or sisters diabetic at all, do you know?",
+   "patient": "Oh, um, I don't really know about that, sorry.",
+   "ms": 3383,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No worries. And how are you feeling in yourself, any worries about anything at the moment? Are you sleeping okay?",
+   "patient": "Uh, well, I'm a bit worried, yes. Sleep's okay, but sometimes the feet wake me up.",
+   "ms": 4423,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.66,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Oh right, the feet wake you up, so it's just a bit of a nuisance really? What's making you worried, is it the diabetes getting worse?",
+   "patient": "Well... the tingling and burning get worse at night.",
+   "ms": 3074,
+   "fact_ids": [
+    "fc1"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.737,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, worse at night. And your blood pressure tablets, are you taking those too? Any dizziness when you stand up?",
+   "patient": "No dizziness though.",
+   "ms": 4994,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"I take what the doctor gave me, mostly.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.737,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Okay, no dizziness, good. So last question for now, is there anything else you're worried about, or anything you'd like to tell me?",
+   "patient": "Uh, can I... can I be honest? I sometimes scratch my feet a lot, even if they don't really itch. Sorry, I know it's silly.",
+   "ms": 4533,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.776,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  }
+ ]
+}

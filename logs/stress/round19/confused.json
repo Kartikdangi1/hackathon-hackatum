@@ -1,0 +1,422 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Ah, yes, Mr. Thompson, right? So, you say it's probably nothing, but you mentioned feeling a bit tired lately. Can you tell me more about when this tiredness started? And have you had any chest pains or headaches\u2014what we call the SOCRATES stuff? Also, are you still taking that blood pressure medicine, Ramipirin? Sorry, Ramipril. By the way, did you catch the football match last weekend? It was quite the game!"
+  },
+  {
+   "role": "patient",
+   "text": "Well, the tiredness is just the usual, nothing new. The chest tightness started last Tuesday on the depot stairs. Just the usual from the doctor, nothing special. Football? Not my thing."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Okay, so the tiredness is just your usual, nothing changed there. But you said chest tightness started last Tuesday when you were on the depot stairs? That could be important. Did it go away quickly, or keep happening? And when you say 'usual from the doctor,' do you mean you've had chest tightness before? Also, uh, you mentioned being a bus driver with early shifts\u2014does this tiredness affect your driving? Sorry if I'm repeating, just want to be clear. Oh, and have you had any dizziness or sweating with the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it started last Tuesday. Goes away after a few minutes resting. No, never had it before. No dizziness or sweating. Driving\u2019s fine."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Thanks for that. So the chest tightness began last Tuesday, lasts a few minutes, and eases with rest. No dizziness or sweating, and driving is okay. Hmm. Does the tightness get worse with exertion, like climbing stairs, or is it random? Also, any other symptoms like cough, fever, or any changes in your back pain from the lumbar thing? You know, that disc herniation. And you mentioned your wife made you come\u2014does she have any particular worries about your health? By the way, any family history of heart problems or"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, the tightness\u2019s worse when I climb stairs or walk fast. No cough or fever. Back\u2019s the same old. Family... that\u2019s a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Alright, tightness worse with climbing stairs or walking fast, no cough or fever, and back pain unchanged. Got it. Family history can wait, no worries. Just so I\u2019m on the same page, have you noticed any swelling in your legs or shortness of breath? And you\u2019re still taking Ramipril, right? Your BP was a bit high last time, and I see you haven\u2019t refilled your prescription in a while. Oh, and speaking of prescriptions, any other meds or supplements? Sometimes those things sneak in. Also, if you had to rate"
+  },
+  {
+   "role": "patient",
+   "text": "No leg swelling, bit puffed on stairs. No other meds."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Thanks for clarifying\u2014no leg swelling, just a bit puffed on stairs, and no other meds. Okay, so tiredness, chest tightness on exertion that goes away with rest, and a history of hypertension with irregular medication use. That paints a picture. Let me check your pulse and blood pressure again, if you don\u2019t mind. By the way, ever had any heart tests? Like an ECG or stress test? And um, do you smoke or drink much? Sorry for all the questions, just want to cover all bases.\" , \"done\": false"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at weekends. ECG? Not that I recall."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Alright, occasional smoking and a few beers on weekends\u2014noted. No ECG before, hmm? Given your symptoms\u2014chest tightness with exertion, hypertension we chatted about\u2014it might be a good idea to do some heart checks. I mean, just to be safe, not trying to scare you. Meanwhile, let\u2019s talk about your blood pressure meds\u2014I noticed you didn\u2019t pick up your Ramipril for a few months. Is there a reason? Side effects? Or just forgot? Also, any concerns or questions you have about your health or this appointment? And before"
+  },
+  {
+   "role": "patient",
+   "text": "Concerns? Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Ah, a pulled muscle, you say? That might explain some discomfort, though chest tightness on exertion is a bit different, you know. Muscle pain usually doesn\u2019t cause puffedness or tightness when climbing stairs. Still, I\u2019ll keep that in mind. So, I\u2019m thinking we should do an ECG to check your heart, maybe some blood tests too. Meanwhile, please try to take your Ramipril regularly to help with your blood pressure. Any plans for holidays soon? Sometimes a change of scenery helps with tiredness too.\" , \"done\": true"
+  },
+  {
+   "role": "patient",
+   "text": "No holidays planned, just the usual grind."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know. So, no holidays, just the usual grind. Well, we'll aim to help with that tiredness and get your chest tightness sorted. I'll arrange for an ECG and some blood tests. Meanwhile, remember to take your medication regularly and if you notice any worsening symptoms like chest pain at rest, sudden breathlessness, or swelling, do come back sooner. Take care, Mr. Berger."
+  },
+  {
+   "role": "patient",
+   "text": "Thanks, doctor. I'll try to keep up with the tablets."
+  }
+ ],
+ "state": {
+  "trust": 0.56,
+  "unlocked": {
+   "bp_meds": "true",
+   "onset": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "bp_meds": "true",
+   "duration": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "bp_meds": 6,
+   "onset": 2,
+   "cc_tight": 8,
+   "duration": 2,
+   "breathless": 1,
+   "negatives": 3,
+   "smoking": 1,
+   "alcohol": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "about ah also any are bit blood but by call can catch chest did feeling football game had have headaches it it's last lately match me medicine mentioned more mr nothing or pains pressure probably quite ramipirin ramipril right say socrates started still stuff taking tell that this thompson tired tiredness was way we weekend what when yes",
+   "' 'usual affect also any away be before being bus but changed chest clear could depot did dizziness doctor does driver driving early from go had happening have i'm if important is it keep last mean mentioned nothing oh okay on or quickly repeating said say shifts speech stairs started sweating that there this tightness tiredness to tuesday uh usual want were when with you've",
+   "about also any back began by changes chest climbing come cough disc dizziness does driving eases exertion family fever few for from get have health heart herniation history hmm in is it know last lasts like lumbar made mentioned minutes no of okay or other pain particular problems random rest she speech stairs sweating symptoms thanks that thing tightness tuesday way wife with worries worse",
+   "alright also any back bit bp breath can climbing cough family fast fever got had have haven high history i if in it last legs m meds no noticed of oh on or other page pain prescription prescriptions ramipril rate re refilled right same see shortness sneak sometimes speaking speech stairs still supplements swelling t taking things those tightness time to unchanged wait walking was while with worries worse",
+   "all an any away bases bit blood by check chest clarifying cover don done drink ecg ever exertion false for goes had heart history hypertension if irregular leg let like me medication meds mind much no of okay on or other paints picture pressure puffed pulse questions rest smoke speech stairs stress swelling t test tests thanks that tightness tiredness to um use want way with",
+   "about alright also any appointment be beers before blood chatted checks chest concerns didn ecg effects exertion few for forgot given good have health heart hmm hypertension i idea is it let mean meanwhile meds might months no not noted noticed occasional on or pick pressure questions ramipril reason s safe scare side smoking some speech symptoms t talk there this tightness to trying up we weekends with",
+   "ah an any bit blood cause change check chest climbing different discomfort doesn done ecg exertion explain for heart help helps holidays i in is keep know ll m maybe meanwhile might mind muscle of on or pain plans pressure puffedness pulled ramipril regularly say scenery should some sometimes soon speech stairs still t take tests that thinking though tightness tiredness to too true try usually we when with",
+   "aim an any arrange at back berger blood breathlessness care chest come ecg for get grind help holidays i'll if know letting like me meanwhile medication mr no notice or pain regularly remember rest some sooner sorted sudden swelling symptoms take tests thanks that tightness tiredness to usual we'll with worsening"
+  ],
+  "warm": 1,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.56,
+   "last_opener": "uh",
+   "turn": 8,
+   "history": [
+    "direct",
+    "oh",
+    "um",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.312,
+    "drift": [
+     -0.732,
+     0.828,
+     0.425
+    ],
+    "last": [
+     "pitch:1",
+     "pace:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [
+    "family_hx",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "other_meds",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [
+    "smoking",
+    "alcohol"
+   ],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "cholesterol",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "rest_pain",
+    "cholesterol"
+   ],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [
+   "Honestly, it's probably nothing. My wife made me come."
+  ],
+  "worst_moment": "Honestly, it's probably nothing. My wife made me come.",
+  "fix": "Patient should introduce himself correctly as Thomas Berger to avoid identity confusion."
+ },
+ "row": {
+  "doctor": "confused",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.56,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ]
+  ],
+  "naturalness": 27,
+  "exact_repeats": 0,
+  "validator_problems": 4,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 1,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": [
+    "Honestly, it's probably nothing. My wife made me come."
+   ]
+  },
+  "worst": "Honestly, it's probably nothing. My wife made me come.",
+  "fix": "Patient should introduce himself correctly as Thomas Berger to avoid identity confusion."
+ }
+}

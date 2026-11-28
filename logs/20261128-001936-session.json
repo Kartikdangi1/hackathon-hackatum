@@ -1,0 +1,154 @@
+{
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello.",
+   "t": 1795825118388
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing.",
+   "t": 1795825118554
+  },
+  {
+   "role": "doctor",
+   "text": "\uc5b4",
+   "t": 1795825119535
+  },
+  {
+   "role": "patient",
+   "text": "My wife made me come.",
+   "t": 1795825119682
+  },
+  {
+   "role": "doctor",
+   "text": "What?",
+   "t": 1795825124237
+  },
+  {
+   "role": "patient",
+   "text": "She thinks I should get this checked out. It's just a bit of tightness in my chest, that's all.",
+   "t": 1795825125253
+  },
+  {
+   "role": "doctor",
+   "text": "\u2026",
+   "t": 1795825132889
+  },
+  {
+   "role": "patient",
+   "text": "It\u2019s like a band in the middle of my",
+   "t": 1795825133107
+  },
+  {
+   "role": "doctor",
+   "text": "What do you mean by TypeScript?",
+   "t": 1795825135555
+  },
+  {
+   "role": "patient",
+   "text": "Well, you know, just a kind of squeezing feeling right in the middle of my chest when I go up stairs or walk fast.",
+   "t": 1795825137052
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a pat history of asthma?",
+   "t": 1795825151147
+  },
+  {
+   "role": "patient",
+   "text": "No, no asthma in the family.",
+   "t": 1795825151502
+  },
+  {
+   "role": "doctor",
+   "text": "Do you work out a lot?",
+   "t": 1795825158504
+  },
+  {
+   "role": "patient",
+   "text": "Not really, I sit all day for work, and I get takeaway food most days.",
+   "t": 1795825159464
+  },
+  {
+   "role": "doctor",
+   "text": "\u2026",
+   "t": 1795825165344
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I know, doesn't sound great, but that's just how it is.",
+   "t": 1795825165941
+  },
+  {
+   "role": "doctor",
+   "text": "\u2026",
+   "t": 1795825168300
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, well, it\u2019s probably nothing,",
+   "t": 1795825168426
+  },
+  {
+   "role": "doctor",
+   "text": "\u2026",
+   "t": 1795825169309
+  },
+  {
+   "role": "patient",
+   "text": "It\u2019s just that when I\u2019m climbing stairs or walking fast, I get this tightness in my chest.",
+   "t": 1795825171210
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 551,
+   "label": "you stopped\u2192patient audio: detector 317 + model 234 ms"
+  },
+  {
+   "ms": 1707,
+   "label": "you stopped\u2192patient audio: detector 1475 + model 233 ms"
+  },
+  {
+   "ms": 432,
+   "label": "you stopped\u2192patient audio: detector 171 + model 261 ms"
+  },
+  {
+   "ms": 266,
+   "label": "you stopped\u2192patient audio: detector 1 + model 265 ms"
+  },
+  {
+   "ms": 277,
+   "label": "you stopped\u2192patient audio: detector 37 + model 240 ms"
+  },
+  {
+   "ms": 848,
+   "label": "you stopped\u2192patient audio: detector 573 + model 275 ms"
+  },
+  {
+   "ms": 273,
+   "label": "you stopped\u2192patient audio: detector 14 + model 259 ms"
+  },
+  {
+   "ms": 335,
+   "label": "you stopped\u2192patient audio: detector 94 + model 241 ms"
+  },
+  {
+   "ms": 244,
+   "label": "you stopped\u2192patient audio: detector 2 + model 242 ms"
+  },
+  {
+   "ms": 326,
+   "label": "you stopped\u2192patient audio: detector 14 + model 312 ms"
+  }
+ ],
+ "facts": [
+  "ice",
+  "cc_tight",
+  "exercise_diet"
+ ]
+}

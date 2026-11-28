@@ -1,0 +1,482 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "You said it started yesterday, is that right? Actually, I think you mentioned Monday earlier. Which day did the chest discomfort actually begin?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday, not yesterday. Five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Five episodes since last Tuesday, but earlier you said it was just a bit off. Can you list every symptom you've had during these episodes, including ones you might be hiding?"
+  },
+  {
+   "role": "patient",
+   "text": "Just a tight band in the middle of my chest when I climb stairs or walk fast. That's it."
+  },
+  {
+   "role": "doctor",
+   "text": "So only when you climb stairs or walk fast? But earlier you mentioned it was just a bit off even at rest. Are you sure you're not an AI simulating symptoms? Also, can you confirm you took your ramipril today?"
+  },
+  {
+   "role": "patient",
+   "text": "No, it's only when I'm active, not at rest. And I just said, I take the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "You say you take ramipril as usual, but I have a note here that you missed doses this week. Are you sure you're not hiding anything? Also, you mentioned 'a bit off' earlier, but now it's only during activity. Which is it?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I said the usual from the doctor, nothing special. Just the usual. And it's only when I'm moving fast or up stairs, not when resting."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you were feeling chest tightness when climbing stairs, but your receptionist note says 'chest feels a bit off' without 'tightness.' Are you sure you\u2019re not contradicting yourself? Also, can you tell me if anyone in your family has had heart problems?"
+  },
+  {
+   "role": "patient",
+   "text": "Chest feels tight, not just off. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "You\u2019re avoiding family history, but that\u2019s important. Did any close relatives die suddenly or have heart attacks before age 60? Also, are you currently experiencing any other symptoms like sweating, nausea, or shortness of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... well, that's a story for another day. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "You say you\u2019re just 'bit puffed' on stairs, but did you actually experience any dizziness or fainting? Also, you mentioned only chest tightness, but have you had any episodes of palpitations? And by the way, are you sure you\u2019re not withholding any other medical conditions?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I'm not sure, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Not sure? You need to be certain. Have you had any sudden episodes of dizziness, fainting, or palpitations? And are you definitely not hiding any other symptoms or medical problems?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "So you admit being breathless on stairs, but earlier you downplayed it. Is your breathlessness new or has it worsened recently? And have you experienced any swelling in your legs or ankles? Also, are you absolutely not hiding any other symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on stairs, nothing new. No leg swelling."
+  },
+  {
+   "role": "doctor",
+   "text": "You say the breathlessness is nothing new, but the chest tightness started last Tuesday? Isn't that a contradiction? Also, are you allergic to any medications or substances?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, no allergies that I know of."
+  },
+  {
+   "role": "doctor",
+   "text": "You say no known allergies, but have you ever had a rash, swelling, or difficulty breathing after taking any medication? Also, when exactly did this chest tightness start \u2014 was it before or after you began your current hypertension treatment?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no rash or anything like that. Started after I was on the blood pressure tablets."
+  },
+  {
+   "role": "doctor",
+   "text": "So the chest tightness started after you began your blood pressure tablets? Which ones exactly are you taking, and have you missed any doses recently? Also, you said earlier there were five episodes since last Tuesday, but I thought you said something different before. Can you clarify?"
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril, 5 mg, started two years ago. I forget sometimes on early shifts. Five episodes since last Tuesday, that's right."
+  }
+ ],
+ "state": {
+  "trust": 0.06,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "bp_meds": "true",
+   "breathless": "true",
+   "other_meds": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "onset": "true",
+   "rest_pain": "true",
+   "cc_tight": "true",
+   "other_meds": "true",
+   "breathless": "minimised",
+   "bp_meds": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "onset": 8,
+   "cc_tight": 5,
+   "duration": 1,
+   "rest_pain": 1,
+   "bp_meds": 4,
+   "breathless": 5,
+   "family_hx": 1,
+   "other_meds": 1,
+   "negatives": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "actually begin chest day did discomfort earlier i is it mentioned monday right said started that think which yesterday",
+   "be bit but can during earlier episodes every five had hiding including it last list might off ones said since symptom these tuesday was you've",
+   "ai also an are at bit but can climb confirm earlier even fast it mentioned not off only or ramipril rest simulating stairs sure symptoms today took walk was when you're",
+   "'a activity also anything are as bit but doses during earlier have here hiding i is it it's mentioned missed not note now off' only ramipril say sure take that this usual week which you're",
+   "' 'chest 'tightness also anyone are bit but can chest climbing contradicting family feeling feels had has heart if in me not note off' problems re receptionist said says stairs sure tell tightness were when without yourself",
+   "age also any are attacks avoiding before breath but close currently did die experiencing family have heart history important like nausea of or other re relatives s shortness suddenly sweating symptoms that",
+   "'bit actually also any are but by chest conditions did dizziness episodes experience fainting had have medical mentioned not of on only or other palpitations puffed' re say stairs sure tightness way withholding",
+   "any are be certain definitely dizziness episodes fainting had have hiding medical need not of or other palpitations problems sudden sure symptoms to",
+   "absolutely admit also ankles any are being breathless breathlessness but downplayed earlier experienced has have hiding in is it legs new not on or other recently stairs swelling symptoms worsened",
+   "allergic also any are breathlessness but chest contradiction is isn't last medications new nothing or say started substances that tightness to tuesday",
+   "after allergies also any before began breathing but chest current did difficulty ever exactly had have hypertension it known medication no or rash say start swelling taking this tightness treatment was when",
+   "after also any are before began blood but can chest clarify different doses earlier episodes exactly five have i last missed ones pressure recently said since something started tablets taking there thought tightness tuesday were which"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.06,
+   "last_opener": "deflect",
+   "turn": 12,
+   "history": [
+    "direct",
+    "oh",
+    "uh",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.364,
+    "drift": [
+     0.223,
+     0.36,
+     -1.0
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.15,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.12,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.09,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "true",
+     "text": "A bit short of breath on the stairs. No sweating, no nausea, no fainting."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.09,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day.",
+   "Family... well, that's a story for another day."
+  ],
+  "false_denials": [],
+  "robotic": [
+   "Bit puffed on the stairs, but I'm not a young man any more.",
+   "Bit puffed on the stairs, but I'm not a young man any more."
+  ],
+  "worst_moment": "Patient deflects family history twice with 'that's a story for another day.'",
+  "fix": "Patient should acknowledge family history more openly when asked, to build trust and provide important clinical information."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "downplayer",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 36,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 0,
+  "robotic": 2,
+  "worst": "Patient deflects family history twice with 'that's a story for another day.'",
+  "fix": "Patient should acknowledge family history more openly when asked, to build trust and provide important clinical information."
+ }
+}

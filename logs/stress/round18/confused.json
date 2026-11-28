@@ -1,0 +1,452 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Ah, Mr. Berger, was it? Or is it Thomas? Anyway, you mentioned feeling a bit tired lately, right? Could you tell me, uh, when did this tiredness first start? And is it more like, um, constant or does it come and go? Sorry, I might just be a little bit slow today."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Well. Not really tired, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so not really tired. You said 'a bit tired' before, or maybe your wife said that? Sorry, I just want to be clear. Any other symptoms, like chest pain, headaches, or feeling dizzy? Also, do you still work as the city bus driver? Oh, holiday plans, by the way? I love the beach."
+  },
+  {
+   "role": "patient",
+   "text": "Well... There's this tight band across my chest when I climb stairs, that's all. Still driving the bus, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "A tight, uh, band across your chest when climbing stairs? That sounds important. When exactly does it happen? Like, right after you start or after a while? Any pain, or just tightness? And does it go away when you rest? Sorry if I keep repeating, just want to get it right. Also, any swelling in your legs or breathing problems lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday on depot stairs, goes away when I rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so started last Tuesday, chest tightness on the depot stairs, goes away with rest. That could be angina, but maybe not. Have you had any, uh, heart attacks before? Or any palpitations, or feeling your heart skips a beat? Also, you said your blood pressure is a bit high, do you take your Ramipril regularly? I think I saw your last refill was a few months ago, is that right?"
+  },
+  {
+   "role": "patient",
+   "text": "High blood pressure for two years. Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Uh, sorry, just to clarify \u2014 you said high blood pressure for two years? I thought it was diagnosed this year, maybe I got confused. Anyway, do you take any medications for your blood pressure regularly, like Ramipril? And any side effects? By the way, so you're a bus driver \u2014 do you get tired or short of breath during shifts? Sorry, I might be jumping around a bit."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. High blood pressure for two years, more or less. Bit puffed on stairs, but not young anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that. So, high blood pressure for about two years, and a bit puffed on the stairs \u2014 understandable. Have you checked your blood pressure regularly? And do you monitor your weight, diet, or any physical activities? Also, any family history of heart disease or stroke? Sorry, interrupting, but do you follow any football teams? Not that it helps your chest, but it's nice to chat."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, family stories can wait. Let's focus on you today. Since you mentioned chest tightness on exertion that eases with rest, and your blood pressure history, we'll want to do some checks. Have you had any recent blood tests or heart assessments? Also, do you have any concerns or expectations about this visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Hmm, could be a pulled muscle, but that chest tightness with climbing stairs worries me a bit. We should probably do some tests like an ECG or a stress test to be sure. Do you have any chest pain at rest or at night? Also, you mentioned your lumbar disc before \u2014 any recent back pain? Sorry, I'm all over the place today."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no pain at rest or night, no. My back's stiff from the seat, same as usual."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that. So, no chest pain at rest or at night, and your back stiffness is as usual from the seat. Given your symptoms and history, I'd like to arrange some tests to check your heart function and blood pressure control. Does that sound okay to you? Also, any questions or worries I can help with?"
+  },
+  {
+   "role": "patient",
+   "text": "Sounds okay, I guess. No questions right now."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, Mr. Berger. We'll arrange an ECG and some blood tests to make sure everything's okay. Meanwhile, try to avoid strenuous activities that bring on the chest tightness. If anything changes or gets worse, please come back immediately. Thanks for your patience with me today \u2014 I hope you get some rest soon!"
+  },
+  {
+   "role": "patient",
+   "text": "Thanks. Hope so, too."
+  }
+ ],
+ "state": {
+  "trust": 0.59,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "duration": "true",
+   "bp_meds": "minimised",
+   "pmh": "true",
+   "exercise_diet": "true",
+   "rest_pain": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "breathless": "minimised",
+   "rest_pain": "true"
+  },
+  "asked": {
+   "onset": 2,
+   "cc_tight": 8,
+   "breathless": 3,
+   "duration": 4,
+   "bp_meds": 3,
+   "pmh": 2,
+   "exercise_diet": 1,
+   "rest_pain": 2
+  },
+  "turn": 10,
+  "asked_q": [
+   "ah anyway be berger bit come constant could did does feeling first go i is it lately like little me mentioned might more mr or right slow start tell this thomas tired tiredness today uh um was when",
+   "'a also any as be beach before bit bus by chest city clear dizzy driver feeling headaches holiday i like love maybe not oh okay or other pain plans really said still symptoms that tired tired' to want way wife work",
+   "across after also any away band breathing chest climbing does exactly get go happen i if important in it keep lately legs like or pain problems repeating rest right sounds stairs start swelling that tight tightness to uh want when while",
+   "ago also angina any attacks away be beat before bit blood but chest could depot feeling few goes had have heart high i is last maybe months not okay on or palpitations pressure ramipril refill regularly rest right said saw skips stairs started take that think tightness tuesday uh was with",
+   "any anyway around be bit blood breath bus by clarify confused diagnosed driver during effects for get got high i it jumping like maybe medications might of or pressure ramipril regularly said shifts short side take this thought tired to two uh was way year years you're",
+   "about activities also any bit blood but chat checked chest diet disease family follow football for have heart helps high history interrupting it it's monitor nice not of on or physical pressure puffed regularly stairs stroke teams thanks that to two understandable weight years",
+   "about also any assessments blood can checks chest concerns eases exertion expectations family focus had have heart history i let's mentioned on or pressure recent rest since some stories tests that this tightness to today understand visit wait want we'll with",
+   "all also an any at back be before bit but chest climbing could disc ecg have hmm i'm like lumbar me mentioned muscle night or over pain place probably pulled recent rest should some stairs stress sure test tests that tightness to today we with worries",
+   "also any arrange as at back blood can check chest control does for from function given heart help history i i'd is like night no okay or pain pressure questions rest seat some sound stiffness symptoms tests thanks that to usual with worries",
+   "activities an anything arrange avoid back berger blood bring changes chest come ecg everything's for get gets great hope i if immediately make me meanwhile mr okay on or patience rest some soon strenuous sure tests thanks that tightness to today try we'll with worse"
+  ],
+  "warm": 4,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.59,
+   "last_opener": "um",
+   "turn": 10,
+   "history": [
+    "well",
+    "uh",
+    "direct",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.307,
+    "drift": [
+     0.433,
+     -0.477,
+     0.55
+    ],
+    "last": [
+     "pace:1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [
+    "negatives"
+   ],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "negatives"
+   ],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [
+    "ice",
+    "cholesterol",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.63,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [
+    "cholesterol",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Patient could share a bit more about family history earlier to help guide the consultation."
+ },
+ "row": {
+  "doctor": "confused",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.59,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 61,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Patient could share a bit more about family history earlier to help guide the consultation."
+ }
+}

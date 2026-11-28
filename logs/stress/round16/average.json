@@ -1,0 +1,479 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Um, I understand, Emma. You said you're feeling a bit tired lately \u2014 could you tell me a bit more about that? How long have you been feeling this way?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's mostly just when I'm rushing about at work or up the stairs. It started last Tuesday, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, so you notice the tiredness more when you're active, like at work or climbing stairs. Have you had any chest pain, breathlessness, or palpitations when this happens? Any swelling in your legs or dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, there's a tightness in my chest, like a band, when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, that tightness in your chest \u2014 does it come on with activity and then go away with rest, or does it linger? Any pain spreading to your arms, jaw, or back? Have you noticed any sweating or nausea with it?"
+  },
+  {
+   "role": "patient",
+   "text": "It usually lasts a few minutes and eases off when I stop. My arm aches a bit sometimes, but that's just lugging school bags about."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, so the tightness comes on with activity and eases with rest, lasting a few minutes \u2014 and occasional arm ache which you associate with carrying school bags. Any episodes of dizziness, fainting, or palpitations? And has your breathing been affected aside from the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "No dizziness or fainting. Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, and how about your cough? Any cough at all, or coughing up anything? Or any fever or night sweats? Also, any recent weight changes or unusual tiredness apart from what you've mentioned?"
+  },
+  {
+   "role": "patient",
+   "text": "No cough or fever, no weight loss. I sleep fine, really."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thank you. Just to get a bit more background, have you noticed any swelling in your legs or ankles recently? And any changes in your urine or bowel habits?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling in my legs or ankles. Nothing different with that, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. Now, your blood pressure has been a bit high on previous checks, and I see you're on Ramipril. Have you been taking that regularly? Any side effects like cough, dizziness, or swelling? Also, have you had your blood pressure checked recently outside of the clinic?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, so you've been taking your Ramipril as prescribed. Any headaches, dizziness, or cough since starting it? And, uh, any other medications or supplements you're taking, maybe over the counter or herbal? "
+  },
+  {
+   "role": "patient",
+   "text": "Um, I take the odd ibuprofen now and then for my back. That's about it."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for letting me know about the ibuprofen. Now, do you smoke or drink alcohol? If so, how much and how often? Also, what's your usual diet and exercise like?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I have a glass or two of wine at the weekend. No real exercise; grabs takeaway most evenings once the kids are fed."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, Emma. It helps to get the full picture. How about your family history? Any heart disease, diabetes, or stroke in your parents or siblings? And how are you coping with the stress of work and family life?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Stress, probably. It's been a mad term."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you, Emma. It sounds like things have been quite busy and stressful lately. Given what you've told me about the chest tightness and your risk factors, we'll want to check your heart and blood pressure more closely. But first, um, do you have any other concerns or anything specific you were hoping to talk about today?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, I just can't afford to be sick right now. I mean, with the boys and everything, it's just too much."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Emma. Managing all that with your boys and work is a lot. We'll try to help you get on top of this without it feeling overwhelming. Let's start by arranging some tests and a plan so you can keep going as best you can. Does that sound OK?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that sounds good. Thanks for understanding."
+  }
+ ],
+ "state": {
+  "trust": 0.56,
+  "unlocked": {
+   "duration": "true",
+   "negatives": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "rest_pain": "true",
+   "bp_meds": "true",
+   "pmh": "true",
+   "other_meds": "true",
+   "onset": "true",
+   "alcohol": "true",
+   "exercise_diet": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true",
+   "exercise_diet": "true"
+  },
+  "asked": {
+   "duration": 3,
+   "negatives": 4,
+   "cc_tight": 3,
+   "radiation": 2,
+   "breathless": 1,
+   "rest_pain": 1,
+   "bp_meds": 3,
+   "pmh": 2,
+   "other_meds": 1,
+   "onset": 2,
+   "alcohol": 1,
+   "exercise_diet": 1,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about been bit could emma feeling have how i lately long me more said tell that this tired um understand way you're",
+   "active any at breathlessness chest climbing dizziness had happens have in legs like more notice ok or pain palpitations stairs swelling this tiredness when work you're",
+   "activity any arms away back chest come does go have in it jaw linger nausea noticed ok on or pain rest spreading sweating that then tightness to with",
+   "ache activity affected alright any arm aside associate bags been breathing carrying chest comes dizziness eases episodes fainting few from has lasting minutes occasional of on or palpitations rest school tightness which with",
+   "about all also any anything apart at changes cough coughing fever from how mentioned night ok or recent sweats tiredness unusual up weight what you've",
+   "ankles any background bit bowel changes get habits have in legs more noticed ok or recently swelling thank to urine",
+   "also any been bit blood checked checks clinic cough dizziness effects had has have high i like now of on or outside pressure previous ramipril recently regularly right see side swelling taking that you're",
+   "any as been cough counter dizziness headaches herbal it maybe medications ok or other over prescribed ramipril since starting supplements taking uh you're you've",
+   "about alcohol also diet drink exercise for how ibuprofen if know letting like me much now often ok or smoke thanks usual what's",
+   "about any are coping diabetes disease emma family full get heart helps history how in it life of or parents picture siblings stress stroke thanks to with work",
+   "about any anything been blood busy but check chest closely concerns emma factors first given have hear heart hoping i it lately like me more or other pressure quite risk sounds specific stressful talk things tightness to today told um want we'll were what you've",
+   "all arranging as best boys by can does emma feeling get going help i is it keep let's lot managing of ok on overwhelming plan some sound start tests that this to top try understand we'll with without work"
+  ],
+  "warm": 1,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.56,
+   "last_opener": "oh",
+   "turn": 12,
+   "history": [
+    "oh",
+    "sigh",
+    "direct",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.732,
+    "drift": [
+     -0.26,
+     -0.375,
+     -0.028
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "A glass or two of wine at the weekend."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "No real exercise; grabs takeaway most evenings once the kids are fed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on rushed school mornings."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.56,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 26,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ }
+}

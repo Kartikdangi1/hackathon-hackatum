@@ -1,0 +1,433 @@
+{
+ "run_id": "w10-wheezy",
+ "patient": "wheezy_teacher",
+ "case": "asthma",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm Dr. Ruiz. What brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Hi doctor, my chest has been tight and wheezy for about ten days now, with this dry cough especially at night."
+  },
+  {
+   "role": "doctor",
+   "text": "When did the wheezing start, and has anything changed in the last few days?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's been going on for about ten days now. It's definitely getting worse at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you tell me more about what worse at night feels like? What wakes you up?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... mostly it\u2019s this tight chest feeling and the cough that wakes me up. It\u2019s like I can't get a good breath sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have an inhaler, and how often are you using it these days?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I do have one. Nothing major, just the usual really."
+  },
+  {
+   "role": "doctor",
+   "text": "When you say the usual, what does that look like for you? How many puffs a day, and which days did you miss?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I\u2019ve actually stopped the brown one for five months, gave me a sore throat. Now I use the blue one four to five times a day, uh, lately especially."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. Can you show me how you use the blue inhaler, step by step?"
+  },
+  {
+   "role": "patient",
+   "text": "Sure, I shake it first, then breathe out, put it in my mouth, press it, and breathe in slowly."
+  },
+  {
+   "role": "doctor",
+   "text": "That's helpful. Do you hold your breath for a few seconds after breathing in, and do you wait between puffs?"
+  },
+  {
+   "role": "patient",
+   "text": "I try to hold my breath for a couple of seconds, yeah. Sometimes I wait a bit between puffs, but not always."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed anything that sets it off, like pets, dust, cold air, smoke, or things at work or at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah. The wheezing got worse right after we adopted a rescue cat about three weeks ago. Also, cold mornings really set it off."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned the cat about three weeks ago, but the wheezing started about ten days ago. Can you help me line those up?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, we got the cat a few weeks ago, but the wheezing only really kicked in about ten days ago. Maybe it took a bit to start acting up."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you. How are you feeling about all of this, emotionally? Are you worried about anything?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, I\u2019m kind of scared you might tell me to give up the cat. I just don\u2019t want to lose her, and I'm worried I could end up in A&E like my cousin did once. It\u2019s a bit overwhelming."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds really overwhelming, and it makes sense you'd feel that way. Let's take it one step at a time. Have you had any trouble with your breathing during the day, or any times you couldn't finish a sentence?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I can still talk in full sentences just fine during the day."
+  },
+  {
+   "role": "doctor",
+   "text": "Good to hear. Have you ever needed urgent care or steroid tablets for your breathing, and have you been in hospital for it?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I've never been admitted to hospital or ICU for my breathing."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. You didn't say about steroid tablets or urgent visits in the past year. Have you had either?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no steroid tablets or urgent visits recently."
+  },
+  {
+   "role": "doctor",
+   "text": "What do you think is behind the stopping of the brown inhaler? Was there anything else that made you stop, or did you talk to anyone about it?"
+  },
+  {
+   "role": "patient",
+   "text": "It gave me a sore throat, and I felt fine, so I just stopped."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm glad you told me that. Before we finish, is there anything about your breathing or your worries that you haven't yet had a chance to tell me?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I guess I just don't want to miss school this week, that's all. But really, I\u2019m scared about losing the cat, honestly."
+  }
+ ],
+ "state": {
+  "trust": 0.844,
+  "unlocked": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true",
+   "smoking_social": "true",
+   "ice_fear": "true",
+   "red_flags_asthma": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "inhaler_adherence": "true",
+   "triggers": "true",
+   "ice_fear": "true",
+   "red_flags_asthma": "true"
+  },
+  "asked": {
+   "cc_wheeze": 7,
+   "triggers": 3,
+   "inhaler_adherence": 4,
+   "smoking_social": 1,
+   "ice_fear": 2,
+   "red_flags_asthma": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "brings dr hi i'm in ruiz today what",
+   "anything changed days did few has in last start wheezing when",
+   "about at can feels like me more night tell up wakes what worse",
+   "an are days have how inhaler it often these using",
+   "day days did does for how like look many miss puffs say that usual what when which",
+   "blue by can for how inhaler me show step telling thank that use",
+   "after between breath breathing few for helpful hold in puffs seconds that's wait",
+   "air anything at cold dust have home it like noticed off or pets sets smoke that things work",
+   "about ago but can cat days help line me mentioned started ten those three up weeks wheezing",
+   "about all anything are emotionally feeling hear how i of this worried",
+   "any at breathing couldn't day during feel finish had have it let's makes one or overwhelming really sense sentence sounds step take that time times trouble way with you'd",
+   "been breathing care ever for good have hear hospital in it needed or steroid tablets to urgent",
+   "about didn't either had have in or past say steroid tablets thanks urgent visits year",
+   "about anyone anything behind brown did else inhaler is it made of or stop stopping talk that there think to was what",
+   "about anything before breathing chance finish glad had haven't i'm is me or tell that there to told we worries yet"
+  ],
+  "warm": 3,
+  "last": [
+   "ice_fear"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.844,
+   "last_opener": "sigh",
+   "turn": 15,
+   "history": [
+    "uh",
+    "um",
+    "direct",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.647,
+    "drift": [
+     -0.221,
+     0.673,
+     -0.086
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm Dr. Ruiz. What brings you in today?",
+   "patient": "Hi doctor, my chest has been tight and wheezy for about ten days now, with this dry cough especially at night.",
+   "ms": 3225,
+   "fact_ids": [
+    "cc_wheeze"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.648,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "When did the wheezing start, and has anything changed in the last few days?",
+   "patient": "Uh, it's been going on for about ten days now. It's definitely getting worse at night.",
+   "ms": 3029,
+   "fact_ids": [
+    "cc_wheeze"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.648,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Can you tell me more about what worse at night feels like? What wakes you up?",
+   "patient": "Well... mostly it\u2019s this tight chest feeling and the cough that wakes me up. It\u2019s like I can't get a good breath sometimes.",
+   "ms": 3313,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.674,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have an inhaler, and how often are you using it these days?",
+   "patient": "Yeah, I do have one. Nothing major, just the usual really.",
+   "ms": 3227,
+   "fact_ids": [
+    "inhaler_adherence"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.674,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "When you say the usual, what does that look like for you? How many puffs a day, and which days did you miss?",
+   "patient": "Um... I\u2019ve actually stopped the brown one for five months, gave me a sore throat. Now I use the blue one four to five times a day, uh, lately especially.",
+   "ms": 3277,
+   "fact_ids": [
+    "inhaler_adherence"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. Can you show me how you use the blue inhaler, step by step?",
+   "patient": "Sure, I shake it first, then breathe out, put it in my mouth, press it, and breathe in slowly.",
+   "ms": 3150,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's helpful. Do you hold your breath for a few seconds after breathing in, and do you wait between puffs?",
+   "patient": "I try to hold my breath for a couple of seconds, yeah. Sometimes I wait a bit between puffs, but not always.",
+   "ms": 3478,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you noticed anything that sets it off, like pets, dust, cold air, smoke, or things at work or at home?",
+   "patient": "Uh, yeah. The wheezing got worse right after we adopted a rescue cat about three weeks ago. Also, cold mornings really set it off.",
+   "ms": 3296,
+   "fact_ids": [
+    "triggers"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You mentioned the cat about three weeks ago, but the wheezing started about ten days ago. Can you help me line those up?",
+   "patient": "Well, we got the cat a few weeks ago, but the wheezing only really kicked in about ten days ago. Maybe it took a bit to start acting up.",
+   "ms": 3591,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear you. How are you feeling about all of this, emotionally? Are you worried about anything?",
+   "patient": "Honestly, I\u2019m kind of scared you might tell me to give up the cat. I just don\u2019t want to lose her, and I'm worried I could end up in A&E like my cousin did once. It\u2019s a bit overwhelming.",
+   "ms": 3342,
+   "fact_ids": [
+    "ice_fear"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.766,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That sounds really overwhelming, and it makes sense you'd feel that way. Let's take it one step at a time. Have you had any trouble with your breathing during the day, or any times you couldn't finish a sentence?",
+   "patient": "No, I can still talk in full sentences just fine during the day.",
+   "ms": 3110,
+   "fact_ids": [
+    "red_flags_asthma"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.801,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good to hear. Have you ever needed urgent care or steroid tablets for your breathing, and have you been in hospital for it?",
+   "patient": "No, I've never been admitted to hospital or ICU for my breathing.",
+   "ms": 3242,
+   "fact_ids": [
+    "red_flags_asthma"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.801,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. You didn't say about steroid tablets or urgent visits in the past year. Have you had either?",
+   "patient": "No, no steroid tablets or urgent visits recently.",
+   "ms": 3033,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.801,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "What do you think is behind the stopping of the brown inhaler? Was there anything else that made you stop, or did you talk to anyone about it?",
+   "patient": "It gave me a sore throat, and I felt fine, so I just stopped.",
+   "ms": 3446,
+   "fact_ids": [
+    "inhaler_adherence"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm glad you told me that. Before we finish, is there anything about your breathing or your worries that you haven't yet had a chance to tell me?",
+   "patient": "Well, I guess I just don't want to miss school this week, that's all. But really, I\u2019m scared about losing the cat, honestly.",
+   "ms": 3341,
+   "fact_ids": [
+    "ice_fear"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.844,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

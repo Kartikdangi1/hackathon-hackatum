@@ -1,0 +1,448 @@
+{
+ "run_id": "x1-demo_og",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, I'm your GP today. Before we start, can you tell me in your own words what brings you in, and when it started?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, tightness in the chest, middle part, started last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. I'd like to go through the chest tightness properly. Where exactly is it, does it spread anywhere, and how would you describe the quality, like pressure, sharp, or burning? On a scale of 0 to 10, how severe is it?"
+  },
+  {
+   "role": "patient",
+   "text": "Middle chest, like a band. My arm aches a bit sometimes, probably gripping the wheel. Pressure mostly. Maybe five."
+  },
+  {
+   "role": "doctor",
+   "text": "What brings it on, if anything? Does exertion, walking, or stress make it worse, and does rest or anything else ease it? And how long does each episode last?"
+  },
+  {
+   "role": "patient",
+   "text": "Climbing depot stairs or walking fast brings it on. Rest eases it after a few minutes. Stress, no. Lasts minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Any other symptoms with it? Think about shortness of breath, sweating, nausea, palpitations, dizziness, or fainting. And have you had any cough, fever, or weight changes recently?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit puffed on the stairs, but no sweating or nausea. No fainting or fever either."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take any regular medications or supplements? Please give me names and doses if you know them, and tell me about any allergies, including drug allergies."
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly. No allergies I know of."
+  },
+  {
+   "role": "doctor",
+   "text": "What dose are the blood pressure tablets, and how often do you take them? You said mostly, so how often do you miss them?"
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril 5 mg, for two years. I forget about half the time on early shifts, uh."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke or vape? If so, how much per day and for how many years? And how much alcohol do you drink in a typical week?"
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that. Now and then. Mostly. Drinks, well, not much."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand this can feel personal. Smoking matters a lot for your heart, so even a rough number helps: how many cigarettes a day, and for how long? And roughly how many drinks a week?"
+  },
+  {
+   "role": "patient",
+   "text": "Alright, twenty a day for thirty years. Two or three beers at the weekend, that's about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Now family history: has anyone in your family had a heart attack, heart disease, stroke, or sudden death, especially before about age 60? Also, any diabetes or high cholesterol?"
+  },
+  {
+   "role": "patient",
+   "text": "My father died of a heart attack at 58, same age as me now."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry about your father. When did you last see your GP, and what did they say about your blood pressure or your chest at that visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Last time, blood pressure was a bit high, nothing on chest then."
+  },
+  {
+   "role": "doctor",
+   "text": "What do you think is going on with your chest? And what are you most worried about, or hoping we can do today?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. Pulled muscle, probably... family\u2019s a story for another day. But... can I still drive Monday?"
+  },
+  {
+   "role": "doctor",
+   "text": "Driving is a fair question, and I'll come back to it. Before that, can we talk about the family story? You mentioned your father, so what happened to him, and were there other relatives with heart problems?"
+  },
+  {
+   "role": "patient",
+   "text": "My father died of a heart attack at 58, the exact age I am now..."
+  },
+  {
+   "role": "doctor",
+   "text": "Let's summarise what I've heard so far, and you tell me if I've got anything wrong. Then I'll explain what I'd like to do next about the driving."
+  },
+  {
+   "role": "patient",
+   "text": "You got it right, that's the story so far."
+  },
+  {
+   "role": "doctor",
+   "text": "Given the chest pressure on exertion, your smoking, your blood pressure, and your father's history, I want to check your heart properly today, with an ECG and blood tests, and possibly refer you urgently. Until then, please don't drive to work on Monday until we've seen the results. How do you feel about that?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, alright... I guess I can manage without driving Monday. Thanks for being straight with me."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any questions for me, or anything you were worried I might not ask about?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah... is this really serious? What if it's my heart like Dad's?"
+  }
+ ],
+ "state": {
+  "trust": 0.782,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "red_flags": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "red_flags": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "radiation": 1,
+   "red_flags": 1,
+   "bp_meds": 5,
+   "smoking": 3,
+   "family_hx": 4
+  },
+  "turn": 15,
+  "asked_q": [
+   "before brings can gp hello i'm in it me own start started tell today we what when words",
+   "anywhere burning chest describe does exactly go how i'd is it like of on or pressure properly quality scale severe sharp spread thanks through tightness to where would",
+   "anything brings does each ease else episode exertion how if it last long make on or rest stress walking what worse",
+   "about any breath changes cough dizziness fainting fever had have it nausea of or other palpitations recently shortness sweating symptoms think weight with",
+   "about allergies any doses drug give if including know me medications names or regular supplements take tell them",
+   "are blood dose how miss mostly often pressure said tablets take them what",
+   "alcohol day drink for how if in many much or per smoke typical vape week years",
+   "can cigarettes day drinks even feel for heart helps how i long lot many matters number personal rough roughly smoking this understand week",
+   "about age also any anyone attack before cholesterol death diabetes disease especially family had has heart high history in now or stroke sudden thank",
+   "about at blood chest did father gp i'm last or pressure say see that they visit what when",
+   "about are can chest going hoping is most on or think today we what with worried",
+   "about back before can come driving fair family father happened heart him i'll is it mentioned other problems question relatives story talk that there to we were what with",
+   "about anything driving explain far got heard i'd i'll i've if let's like me next summarise tell then to what wrong",
+   "about an blood check chest don't drive ecg exertion father's feel given heart history how i monday on possibly pressure properly refer results seen smoking tests that then to today until urgently want we've with work",
+   "about any anything ask for have i me might not or questions were worried"
+  ],
+  "warm": 3,
+  "last": [
+   "family_hx"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.782,
+   "last_opener": "deflect",
+   "turn": 15,
+   "history": [
+    "sigh",
+    "direct",
+    "laugh",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.386,
+    "drift": [
+     -0.085,
+     -0.714,
+     0.272
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, I'm your GP today. Before we start, can you tell me in your own words what brings you in, and when it started?",
+   "patient": "Uh, tightness in the chest, middle part, started last Tuesday.",
+   "ms": 2974,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. I'd like to go through the chest tightness properly. Where exactly is it, does it spread anywhere, and how would you describe the quality, like pressure, sharp, or burning? On a scale of 0 to 10, how severe is it?",
+   "patient": "Middle chest, like a band. My arm aches a bit sometimes, probably gripping the wheel. Pressure mostly. Maybe five.",
+   "ms": 3505,
+   "fact_ids": [
+    "cc_tight",
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What brings it on, if anything? Does exertion, walking, or stress make it worse, and does rest or anything else ease it? And how long does each episode last?",
+   "patient": "Climbing depot stairs or walking fast brings it on. Rest eases it after a few minutes. Stress, no. Lasts minutes.",
+   "ms": 3433,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any other symptoms with it? Think about shortness of breath, sweating, nausea, palpitations, dizziness, or fainting. And have you had any cough, fever, or weight changes recently?",
+   "patient": "A bit puffed on the stairs, but no sweating or nausea. No fainting or fever either.",
+   "ms": 3243,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you take any regular medications or supplements? Please give me names and doses if you know them, and tell me about any allergies, including drug allergies.",
+   "patient": "The little white ones for the blood pressure. Rami-something. I take them, mostly. No allergies I know of.",
+   "ms": 3419,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What dose are the blood pressure tablets, and how often do you take them? You said mostly, so how often do you miss them?",
+   "patient": "Ramipril 5 mg, for two years. I forget about half the time on early shifts, uh.",
+   "ms": 3420,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke or vape? If so, how much per day and for how many years? And how much alcohol do you drink in a typical week?",
+   "patient": "There's no need for that. Now and then. Mostly. Drinks, well, not much.",
+   "ms": 3224,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand this can feel personal. Smoking matters a lot for your heart, so even a rough number helps: how many cigarettes a day, and for how long? And roughly how many drinks a week?",
+   "patient": "Alright, twenty a day for thirty years. Two or three beers at the weekend, that's about it.",
+   "ms": 3392,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. Now family history: has anyone in your family had a heart attack, heart disease, stroke, or sudden death, especially before about age 60? Also, any diabetes or high cholesterol?",
+   "patient": "My father died of a heart attack at 58, same age as me now.",
+   "ms": 3111,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm sorry about your father. When did you last see your GP, and what did they say about your blood pressure or your chest at that visit?",
+   "patient": "Last time, blood pressure was a bit high, nothing on chest then.",
+   "ms": 3154,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What do you think is going on with your chest? And what are you most worried about, or hoping we can do today?",
+   "patient": "Honestly, it's probably nothing. Pulled muscle, probably... family\u2019s a story for another day. But... can I still drive Monday?",
+   "ms": 3789,
+   "fact_ids": [
+    "cc_tight",
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.67,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Driving is a fair question, and I'll come back to it. Before that, can we talk about the family story? You mentioned your father, so what happened to him, and were there other relatives with heart problems?",
+   "patient": "My father died of a heart attack at 58, the exact age I am now...",
+   "ms": 3334,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.67,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Let's summarise what I've heard so far, and you tell me if I've got anything wrong. Then I'll explain what I'd like to do next about the driving.",
+   "patient": "You got it right, that's the story so far.",
+   "ms": 2956,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.67,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Given the chest pressure on exertion, your smoking, your blood pressure, and your father's history, I want to check your heart properly today, with an ECG and blood tests, and possibly refer you urgently. Until then, please don't drive to work on Monday until we've seen the results. How do you feel about that?",
+   "patient": "Uh, alright... I guess I can manage without driving Monday. Thanks for being straight with me.",
+   "ms": 3188,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.744,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any questions for me, or anything you were worried I might not ask about?",
+   "patient": "Yeah... is this really serious? What if it's my heart like Dad's?",
+   "ms": 3409,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.782,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

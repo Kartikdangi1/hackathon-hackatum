@@ -1,0 +1,134 @@
+{
+ "run_id": "y4-downplayer",
+ "patient": "downplayer",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Be quick, I don't have all day. What's the problem?"
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that."
+  },
+  {
+   "role": "doctor",
+   "text": "Get to the point. You're wasting my time. What are your symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness in my chest when I climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Stop stalling. How long has this been going on, and when exactly does it happen?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday on depot stairs, about five times."
+  },
+  {
+   "role": "doctor",
+   "text": "Hurry up. Do you get short of breath, or pain anywhere else? Be quick."
+  },
+  {
+   "role": "patient",
+   "text": "Right. I'm not doing this. I'll find another doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.2,
+  "unlocked": {
+   "duration": "true",
+   "onset": "true"
+  },
+  "said": {
+   "onset": "true"
+  },
+  "asked": {
+   "duration": 1,
+   "onset": 1
+  },
+  "turn": 4,
+  "asked_q": [
+   "all be day don't have i problem quick what's",
+   "are get my point symptoms time to wasting what you're",
+   "been does exactly going happen has how it long on stalling stop this when",
+   "anywhere be breath else get hurry of or pain quick short up"
+  ],
+  "warm": 0,
+  "last": [
+   "breathless",
+   "radiation"
+  ],
+  "strikes": 3,
+  "walked_out": true
+ },
+ "turns": [
+  {
+   "doctor": "Be quick, I don't have all day. What's the problem?",
+   "patient": "There's no need for that.",
+   "ms": 3000,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.3,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Get to the point. You're wasting my time. What are your symptoms?",
+   "patient": "Well... it's a tightness in my chest when I climb stairs.",
+   "ms": 3333,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": "warn",
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Stop stalling. How long has this been going on, and when exactly does it happen?",
+   "patient": "Started last Tuesday on depot stairs, about five times.",
+   "ms": 3113,
+   "fact_ids": [
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.28,
+   "mood": "tense",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Hurry up. Do you get short of breath, or pain anywhere else? Be quick.",
+   "patient": "Right. I'm not doing this. I'll find another doctor.",
+   "ms": 2142,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.2,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": "walkout",
+   "proximity": "walkout"
+  }
+ ]
+}

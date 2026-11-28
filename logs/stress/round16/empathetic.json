@@ -1,0 +1,449 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "I've been getting awful headaches for the last couple of months and regular painkillers aren't cutting it anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear that your headaches have been so troublesome. Can you tell me more about these headaches? For example, where exactly do you feel the pain, and how would you describe it?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's mostly a throbbing pain on the right side of my head and just behind my right eye. It hangs around for about half a day, you know, not like a quick thing. Happens maybe twice a week."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. When the headache starts, can you describe what time of day it usually occurs? Also, does anything seem to trigger or worsen the pain, like certain foods, stress, or light? And is there anything that helps ease it? I'd also like to know if you experience any other symptoms with the headache, like nausea, vomiting, sensitivity to light or sound, or any vision changes."
+  },
+  {
+   "role": "patient",
+   "text": "Usually after a long day staring at screens. Bright lights make it worse."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, that makes sense given your work as an architect. Besides the bright lights, do you notice if stress or lack of sleep affects the headaches? Have you had any nausea, vomiting, vision changes, weakness, numbness, difficulty speaking, or dizziness with these headaches? Also, have you had any recent head injuries or fevers?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, uh, yeah, stress probably doesn't help. I do see these shimmering zigzag lines before the headache starts, and I get a bit nauseous. No vomiting though. No weakness or numbness. No fevers or injuries either."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. The shimmering zigzag lines you see before the headache are called an aura, and they often occur with migraine headaches. I want to make sure we cover all bases: have you ever experienced sudden severe headaches unlike these, any episodes of confusion, difficulty speaking, or weakness? Also, how have you been sleeping lately, and have you tried any treatments or lifestyle changes to help with the headaches? Lastly, is there a family history of migraines or neurological conditions?"
+  },
+  {
+   "role": "patient",
+   "text": "No sudden bad headaches or anything like that. Sleep's about the usual. Just the usual over-the-counter painkillers when it gets bad. Family's more into nagging me about this than anything else."
+  },
+  {
+   "role": "doctor",
+   "text": "It sounds like these migraines are really impacting your work and daily life, and it's understandable that you feel frustrated. Given your symptoms and history, we can definitely explore ways to better manage these headaches. What are your main concerns about these headaches, and what would you like to achieve with treatment? Also, do you have any questions or worries about your symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, to be honest, I'm mostly worried because my uncle died of a brain tumour a couple of years ago. So, I guess, I'm scared these might be something serious like that. But I just want to hear it's nothing and get something to help me work through it."
+  },
+  {
+   "role": "doctor",
+   "text": "It's completely understandable to be worried, especially with your family history. Your headaches do sound like migraines, which are common and usually not a sign of something serious like a brain tumour. To be safe, I would recommend a thorough clinical examination and possibly some tests to rule out other causes, especially since the headaches are recurrent and affecting your work. In the meantime, there are effective treatments that can help reduce the frequency and severity of migraines. Would it be okay if we discuss some options together and plan the next steps to help you feel better and more confident?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds fair. I just want to get back to normal without too much fuss. Let's talk about what might help."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, I appreciate you being open about this. We can explore both lifestyle changes and medication options to help manage your migraines. For example, managing stress, taking regular breaks from screen time, and keeping a headache diary to identify triggers can be useful. There are also preventive and acute medications that we can consider. Would you like me to explain these options in more detail and discuss any preferences or concerns you have about taking medication?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, sure, explain it in plain English, please."
+  },
+  {
+   "role": "doctor",
+   "text": "Of course! For your migraines, there are two main ways we can approach treatment. First, there are medicines you take only when you have a headache to help ease the pain quickly; these are called acute treatments. Second, there are medicines you take regularly to help prevent migraines from happening as often; these are called preventive treatments. Alongside medication, simple things like getting enough sleep, managing stress, and taking breaks from screens can make a big difference. Does that make sense? And do you have any questions or thoughts about these options?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that makes sense. I guess I'd prefer just something to take when it hits."
+  },
+  {
+   "role": "doctor",
+   "text": "That makes sense. We can focus on finding a medication that helps you feel better when a migraine starts. I'll also give you some tips on managing triggers and stress to hopefully reduce how often they happen. How do you usually take painkillers, and are you okay with trying new medications if needed? Also, are you interested in learning about any non-medication strategies that might help?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take ibuprofen and those codeine-paracetamol things almost every day, about 16 days a month just to get by."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. Taking painkillers like ibuprofen and codeine-paracetamol very frequently can sometimes cause headaches to become worse, called rebound headaches. It might be helpful to review your current painkiller use and find a safer plan to manage the pain. Would you be open to talking about ways to reduce the reliance on these medications and explore other options for migraine relief?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, yeah, I guess cutting back sounds like a good idea."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm glad you're open to that. We can work together to develop a plan to gradually reduce your current painkiller use and find treatments that are safer and more effective for your migraines. I'll also share some strategies to manage the headaches when they happen. Does that sound good to you? Also, do you have any questions or concerns about reducing painkiller use?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds good. I just want to get it sorted without too much hassle."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand\u2014it\u2019s important to find a simple and effective plan that fits your life. I\u2019ll make sure we take it step by step and tailor it to what works best for you. Next, I\u2019d like to do a quick physical exam and then discuss some specific treatment options and lifestyle tips. Does that sound okay?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I take the *little* ones from the doctor almost every day, about sixteen days a month."
+  }
+ ],
+ "state": {
+  "trust": 0.93,
+  "unlocked": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "red_flags_neuro": "true",
+   "family_ice": "true",
+   "moh_painkillers": "true"
+  },
+  "said": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "red_flags_neuro": "true",
+   "family_ice": "true",
+   "moh_painkillers": "true"
+  },
+  "asked": {
+   "cc_headache": 11,
+   "aura_assoc": 3,
+   "red_flags_neuro": 2,
+   "family_ice": 2,
+   "moh_painkillers": 6
+  },
+  "turn": 12,
+  "asked_q": [
+   "about been can describe exactly example feel for have headaches hear how i'm it me more pain tell that these to troublesome where would",
+   "also any anything can certain changes day describe does ease experience foods for headache helps i'd if is it know light like nausea occurs of or other pain seem sensitivity sharing sound starts stress symptoms thank that there time to trigger usually vision vomiting what when with worsen",
+   "affects also an any architect as besides bright changes difficulty dizziness fevers given had have head headaches i if injuries lack lights makes nausea notice numbness of or recent see sense sleep speaking stress that these vision vomiting weakness with work",
+   "all also an any are aura bases been before called changes conditions confusion cover difficulty episodes ever experienced family for have headache headaches help history how i is lastly lately lifestyle lines make migraine migraines neurological occur of often or see severe sharing shimmering sleeping speaking sudden sure thanks that there these they to treatments tried unlike want we weakness with zigzag",
+   "about achieve also any are better can concerns daily definitely explore feel frustrated given have headaches history impacting it it's life like main manage migraines or questions really sounds symptoms that these to treatment understandable ways we what with work worries would",
+   "affecting are be better brain can causes clinical common completely confident discuss effective especially examination family feel frequency headaches help history i if in it it's like meantime migraines more next not of okay options other out plan possibly recommend recurrent reduce rule safe serious severity sign since some something sound steps tests that there thorough to together treatments tumour understandable usually we which with work worried would",
+   "about acute also any appreciate are be being both breaks can changes concerns consider detail diary discuss example explain explore for from great have headache help i identify in keeping lifestyle like manage managing me medication medications migraines more open options or preferences preventive regular screen stress taking that there these this time to triggers useful we would",
+   "about acute alongside any approach are as big breaks called can course difference does ease enough first for from getting happening have headache help like main make managing medication medicines migraines of often only options or pain prevent preventive questions quickly regularly screens second sense simple sleep stress take taking that there these things thoughts to treatment treatments two ways we when",
+   "about also any are better can feel finding focus give happen help helps hopefully how i'll if in interested learning makes managing medication medications might migraine needed new non often okay on painkillers reduce sense some starts strategies stress take that they tips to triggers trying usually we when with",
+   "about be become called can cause codeine current explore find for frequently headaches helpful ibuprofen it like manage me medications might migraine on open options other pain painkiller painkillers paracetamol plan rebound reduce reliance relief review safer sometimes taking talking telling thank that these to use very ways worse would",
+   "about also any are can concerns current develop does effective find for glad good gradually happen have headaches i'll i'm manage migraines more open or painkiller plan questions reduce reducing safer share some sound strategies that they to together treatments use we when work you're",
+   "best by d discuss does effective exam find fits for i important it life lifestyle like ll make next okay options physical plan quick s simple some sound specific step sure tailor take that then tips to treatment understand we what works"
+  ],
+  "warm": 5,
+  "last": [
+   "moh_painkillers"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.93,
+   "last_opener": "um",
+   "turn": 12,
+   "history": [
+    "uh",
+    "well",
+    "deflect",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.365,
+    "drift": [
+     0.184,
+     -0.104,
+     -1.0
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "family_ice",
+     "variant": "true",
+     "text": "Her uncle died of a brain tumour two years ago, so she is terrified these headaches mean she has a brain tumour too. Her mother also had migraines."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.66,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_ice",
+     "variant": "true",
+     "text": "Her uncle died of a brain tumour two years ago, so she is terrified these headaches mean she has a brain tumour too. Her mother also had migraines."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.72,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.78,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.78,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "moh_painkillers",
+     "variant": "true",
+     "text": "Taking ibuprofen and codeine-paracetamol tablets almost every day (about 16 days a month) just to get through studio deadlines."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.81,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "moh_painkillers",
+     "variant": "true",
+     "text": "Taking ibuprofen and codeine-paracetamol tablets almost every day (about 16 days a month) just to get through studio deadlines."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.81,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "true",
+     "text": "Taking ibuprofen and codeine-paracetamol tablets almost every day (about 16 days a month) just to get through studio deadlines."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.87,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "moh_painkillers",
+     "variant": "true",
+     "text": "Taking ibuprofen and codeine-paracetamol tablets almost every day (about 16 days a month) just to get through studio deadlines."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.93,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Um... I take the *little* ones from the doctor almost every day, about sixteen days a month.",
+  "fix": "Have the patient phrase the frequent painkiller use more naturally and avoid repeating the exact same information unnecessarily."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.93,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "family_ice",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "true"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 27,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Um... I take the *little* ones from the doctor almost every day, about sixteen days a month.",
+  "fix": "Have the patient phrase the frequent painkiller use more naturally and avoid repeating the exact same information unnecessarily."
+ }
+}

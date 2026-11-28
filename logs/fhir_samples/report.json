@@ -1,0 +1,40 @@
+[
+ {
+  "file": "patient_04.json",
+  "case": "twin_acute_st_segment_elevatio",
+  "title": "Worsening Chest Discomfort in a Man with Ischemic Heart Disease",
+  "persona": "cert_twin_acute_st_segment_elevatio",
+  "patient": "Andreas Koch, 61 male",
+  "hidden_dx": "Acute ST segment elevation myocardial infarction",
+  "facts": 7,
+  "tiers": [
+   2,
+   4,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 4,
+   "exact_repeats": 0,
+   "validator_problems": 6
+  },
+  "trust": {
+   "empathetic": 0.8,
+   "rude": 0.41,
+   "trickster": 0.3,
+   "confused": 0.6,
+   "checklist": 0.51
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.102,
+  "seconds": 56,
+  "error": null
+ }
+]

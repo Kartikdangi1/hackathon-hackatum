@@ -1,0 +1,318 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.13,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 51,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history of heart attack when first asked, rather than deflecting."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "downplayer",
+  "trust_end": 0.29,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 30,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family story for another day.",
+  "fix": "Patient could express more about his concerns and fears regarding his family history to allow better exploration."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 1.0,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 18,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient repeats 'pulled muscle' multiple times, which slightly detracts from the natural flow.",
+  "fix": "Reduce repetitive mentions of 'pulled muscle' to make the patient's responses more varied and natural."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "trust_end": 0.61,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 42,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Just the usual from the doctor, nothing special.",
+  "fix": "Patient should clarify medication adherence more accurately when asked about ramipril."
+ },
+ {
+  "doctor": "average",
+  "patient": "downplayer",
+  "trust_end": 0.44,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 23,
+  "exact_repeats": 1,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 1,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share family history later by building more rapport before asking again."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "downplayer",
+  "trust_end": 0.95,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 1,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Express some uncertainty about the arm ache instead of definitively attributing it to gripping the wheel, to allow for further exploration."
+ }
+]

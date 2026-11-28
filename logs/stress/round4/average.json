@@ -1,0 +1,508 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. And, at the moment, how are you feeling? Can you tell me a bit more about what you mean when you say your chest feels a bit off?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness, right in the middle of my chest, like a band. Happens when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, OK. So this tightness happens with activity like climbing stairs or walking fast. How long has this been going on for now? And does it go away when you rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it started last Tuesday, on the depot stairs. I've had about five episodes since then. Each time, it only lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Does the tightness ever wake you up at night, or does it only happen with activity? And do you get any other symptoms like shortness of breath, sweating, nausea, or pain spreading to your arm or jaw?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never at night or rest. Bit puffed on the stairs, but I'm not a young man any more. My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for that. And any dizziness or feeling faint with these episodes? Also, have you noticed any swelling in your legs or ankles? How about any cough or wheezing?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, OK. And have you had any palpitations or unusual heartbeats? Also, have you had any recent weight changes, fevers, or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks. And have you noticed any swelling in your legs, or any episodes of dizziness or fainting? Also, have you been feeling more tired than usual? And, by the way, are you taking your ramipril as prescribed?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it. And do you have any allergies to medications, or any other medical conditions besides hypertension? Also, do you take any over-the-counter medications or supplements?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies. Besides what the doctor gave me, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, and do you smoke or drink alcohol? Also, how is your diet generally? And do you get on well with your work as a bus driver?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend. Sits all day for work; takeaway food most days."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, thanks for letting me know. And how about your family? Any history of heart disease, diabetes, or other illnesses? Finally, what are your main concerns or worries about what's happening with your chest?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, I understand. Just so I can help you best, can you tell me if there's anything specific you're worried about or hoping we can do today about your chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I think it might be a pulled muscle, but, well, you know, my dad had heart trouble, and it makes me wonder. I just hope it's nothing serious and I don't lose my driving licence. Sorry, I know I'm rambling."
+  },
+  {
+   "role": "doctor",
+   "text": "No worries, it's good to share those concerns. We'll make sure to check everything carefully. Given your symptoms and family history, we'll want to rule out any heart issues. I'll arrange for some tests and see how we can help you safely with your work. Does that sound alright?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds good. Thanks for understanding."
+  },
+  {
+   "role": "doctor",
+   "text": "Great. I'll make a note to refer you for some heart tests and follow up shortly. Meanwhile, if your chest pain gets worse, happens at rest, or you develop breathlessness or fainting, please seek emergency care immediately. Is there anything else you'd like to tell me or ask about?"
+  },
+  {
+   "role": "patient",
+   "text": "Is it serious? I mean, should I be worried about work and all that?"
+  }
+ ],
+ "state": {
+  "trust": 0.7,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true",
+   "smoking": "minimised",
+   "exercise_diet": "true",
+   "pmh": "true",
+   "ice": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "negatives": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "exercise_diet": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "onset": 3,
+   "duration": 1,
+   "breathless": 4,
+   "radiation": 1,
+   "negatives": 3,
+   "bp_meds": 2,
+   "other_meds": 1,
+   "alcohol": 1,
+   "smoking": 1,
+   "exercise_diet": 1,
+   "pmh": 1,
+   "ice": 3,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about are at bit can chest feeling feels how me mean moment more off ok say tell what when",
+   "activity away been climbing does fast for go going happens has how it like long now ok on or rest right stairs this tightness walking when with",
+   "activity any arm at breath does ever get happen it jaw like nausea night of ok only or other pain shortness spreading sweating symptoms tightness to up wake with",
+   "about also ankles any cough dizziness episodes faint feeling for have how in legs noticed ok or swelling thanks that these wheezing with",
+   "also any changes fevers had have heartbeats night ok or palpitations recent right sweats unusual weight",
+   "also any are as been by dizziness episodes fainting feeling have in legs more noticed of ok or prescribed ramipril swelling taking than thanks tired usual way",
+   "allergies also any besides conditions counter got have hypertension it medical medications or other over supplements take to",
+   "alcohol also as bus diet drink driver generally get how is ok on or smoke with work",
+   "about any are chest concerns diabetes disease family finally for happening heart history how illnesses know letting main me of or other right thanks what what's with worries",
+   "about anything best can chest help hoping i if me ok or specific tell there's tightness today understand we worried you're",
+   "alright any arrange can carefully check concerns does everything family for given good heart help history how i'll issues it's make no out rule safely see share some sound sure symptoms tests that those to want we we'll with work worries",
+   "about anything ask at breathlessness care chest develop else emergency fainting follow for gets great happens heart i'll if immediately is like make me meanwhile note or pain refer rest seek shortly some tell tests there to up worse you'd"
+  ],
+  "warm": 1,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.7,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "uh",
+    "um",
+    "sigh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.887,
+     0.345,
+     -0.169
+    ],
+    "last": [
+     "quality:tense",
+     "pitch:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "family_hx",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [
+   "Bit puffed on the stairs, but I'm not a young man any more."
+  ],
+  "worst_moment": "Bit puffed on the stairs, but I'm not a young man any more.",
+  "fix": "Vary the patient's responses to avoid repetition, for example by saying 'I do get a bit short of breath when climbing stairs, but nothing else really.'"
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "anxious",
+  "trust_end": 0.7,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 24,
+  "exact_repeats": 1,
+  "validator_problems": 3,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 1,
+  "worst": "Bit puffed on the stairs, but I'm not a young man any more.",
+  "fix": "Vary the patient's responses to avoid repetition, for example by saying 'I do get a bit short of breath when climbing stairs, but nothing else really.'"
+ }
+}

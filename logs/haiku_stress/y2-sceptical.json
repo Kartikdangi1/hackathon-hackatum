@@ -1,0 +1,140 @@
+{
+ "run_id": "y2-sceptical",
+ "patient": "sceptical",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm Dr. Meyer, I'll be looking after you today. What brings you in?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... tightness in chest."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness in your chest, how long has that been going on? Does it come on when you exert yourself?"
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday. Yeah, when I walk fast or climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?"
+  }
+ ],
+ "state": {
+  "trust": 0.28,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "onset": 1
+  },
+  "turn": 2,
+  "asked_q": [
+   "after be brings dr hi i'll i'm in looking meyer today what",
+   "been chest come does exert going has how in it long on that tightness when yourself"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.28,
+   "last_opener": "uh",
+   "turn": 2,
+   "history": [
+    "um",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.502,
+    "drift": [
+     0.465,
+     -0.016,
+     1.0
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm Dr. Meyer, I'll be looking after you today. What brings you in?",
+   "patient": "Um... tightness in chest.",
+   "ms": 3389,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Tightness in your chest, how long has that been going on? Does it come on when you exert yourself?",
+   "patient": "It started last Tuesday. Yeah, when I walk fast or climb stairs.",
+   "ms": 3823,
+   "fact_ids": [
+    "cc_tight",
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [
+    "duration"
+   ],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thanks. Do you take any medications regularly, anything for your heart or blood pressure?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  }
+ ]
+}

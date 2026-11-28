@@ -1,0 +1,249 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you please describe exactly what you mean by 'chest feels a bit off'?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Is this chest tightness a new symptom for you? Does the tightness last for more than a few minutes each time? Does the chest tightness occur at rest, or only during physical activity? Do you experience any pain radiating to your arms, neck, jaw, or back? Do you have any associated symptoms like sweating, nausea, or shortness of breath? Do you have any episodes of chest pain waking you from sleep? Have you had any recent episodes of dizziness or loss of consciousness? Are you currently taking your ramipril as prescribed? Do you have any"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it started last Tuesday on the depot stairs; about five episodes since. Each time, it lasts a few minutes and goes away when I stop and rest. Never had it at rest or at night. My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more. Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Do you experience any sweating, nausea, or vomiting with the chest tightness? Do you have shortness of breath unrelated to physical activity? Do you have any swelling in your legs or ankles? Have you experienced any palpitations or irregular heartbeats? Do you have any history of chest trauma or recent respiratory infections? Are you allergic to any medications? Do you smoke tobacco? Do you consume alcohol? Do you use any recreational drugs? Does anyone in your family have a history of heart disease or sudden cardiac death? What do you hope to achieve from today's consultation?\" , \""
+  },
+  {
+   "role": "patient",
+   "text": "No sweat or sick feeling. No cough or fever either. No leg swelling or funny heartbeats. No recent injuries or colds. No allergies. Now and then. Two or three beers at the weekend. Family... that's a story for another day. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for the information. To summarize, you are experiencing exertional chest tightness lasting a few minutes, relieved by rest, without associated symptoms like sweating or nausea. You have a history of hypertension treated with ramipril, no allergies, occasional smoking and alcohol use, and no significant family history disclosed. I will now prepare a referral note for your GP to ensure you receive appropriate assessment and management. Is there anything else you would like to add before I complete the referral?"
+  },
+  {
+   "role": "patient",
+   "text": "Nah, that's about it. Hope it\u2019s nothing serious, eh?"
+  }
+ ],
+ "state": {
+  "trust": 0.22,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "duration": "true",
+   "negatives": "true",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "negatives": "true",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "radiation": 1,
+   "breathless": 3,
+   "duration": 2,
+   "negatives": 1,
+   "smoking": 1
+  },
+  "turn": 4,
+  "asked_q": [
+   "'chest bit by can describe exactly feels mean off' what",
+   "activity any are arms as associated at back breath chest consciousness currently dizziness does during each episodes experience few for from had have is jaw last like loss minutes more nausea neck new occur of only or pain physical prescribed radiating ramipril recent rest shortness sleep speech sweating symptom symptoms taking than this tightness time to waking",
+   "achieve activity alcohol allergic ankles any anyone are breath cardiac chest consultation consume death disease does drugs experience experienced family from have heart heartbeats history hope in infections irregular legs medications nausea of or palpitations physical recent recreational respiratory shortness smoke speech sudden sweating swelling tightness to tobacco today's trauma unrelated use vomiting what with",
+   "add alcohol allergies anything appropriate are assessment associated before by chest complete disclosed else ensure exertional experiencing family few for gp have history hypertension i information is lasting like management minutes nausea no note now occasional of or prepare ramipril receive referral relieved rest significant smoking summarize sweating symptoms thank there tightness to treated use will with without would"
+  ],
+  "warm": 1,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.22,
+   "last_opener": "direct",
+   "turn": 4,
+   "history": [
+    "direct",
+    "oh",
+    "laugh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.361,
+    "drift": [
+     0.642,
+     0.297,
+     0.127
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share relevant family history earlier to better assess risk."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "trust_end": 0.22,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 26,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share relevant family history earlier to better assess risk."
+ }
+}

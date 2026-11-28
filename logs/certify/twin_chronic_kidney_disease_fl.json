@@ -1,0 +1,589 @@
+{
+ "id": "29da12e0900a",
+ "case": "twin_chronic_kidney_disease_fl",
+ "patient": "cert_twin_chronic_kidney_disease_fl",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "cert_twin_chronic_kidney_disease_fl",
+   "case": "twin_chronic_kidney_disease_fl",
+   "trust_end": 0.756,
+   "said": [
+    [
+     "f1",
+     "true"
+    ]
+   ],
+   "naturalness": 31,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "",
+   "fix": "",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual lately and my legs have been swelling up a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear that you've been feeling more tired and have swelling in your legs. Can you tell me when you first noticed these symptoms and if they have been getting worse over time?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it's been a few weeks now, maybe getting a bit worse towards the evening."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. Can you describe the swelling in your legs? Is it in both legs or just one? Also, does the swelling go down overnight or after resting? And have you noticed any pain, redness, or warmth in the swollen areas?"
+    },
+    {
+     "role": "patient",
+     "text": "It's in both legs, mostly around the ankles and lower parts. The swelling does go down a bit after resting, um, no pain or redness though."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for that information. Apart from the tiredness and leg swelling, have you noticed any other symptoms like shortness of breath, chest pain, dizziness, or sudden weight gain recently? Also, have you had any recent changes to your medications or lifestyle?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... I haven\u2019t really had chest pain or shortness of breath. Dizziness happens sometimes, but not sure why. No big changes to meds or lifestyle."
+    },
+    {
+     "role": "doctor",
+     "text": "I understand that dizziness can be concerning. Could you tell me more about when the dizziness happens? For example, does it occur when you stand up, during activity, or at rest? Also, do you feel like you might faint or lose balance when this happens?"
+    },
+    {
+     "role": "patient",
+     "text": "The dizziness mostly comes when I stand up quickly. I don't usually feel like fainting, just a bit off balance."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for explaining that. Feeling dizzy when standing up quickly can sometimes be related to blood pressure changes. Since you mentioned your blood pressure is 94 over 47, which is on the lower side, have you noticed if the dizziness happens more when you're dehydrated or haven't eaten? Also, do you have any concerns or ideas about what might be causing these symptoms?"
+    },
+    {
+     "role": "patient",
+     "text": "Um, yeah, sometimes if I haven\u2019t eaten or drunk enough water, it feels worse. I keep telling myself it\u2019s just stress or maybe a pulled muscle, but I\u2019m not sure."
+    },
+    {
+     "role": "doctor",
+     "text": "It's good that you've noticed it might be related to not eating or drinking enough. Stress can also definitely affect how we feel in our bodies. I'm here to help figure this out with you. Could you tell me if anyone in your family has had similar symptoms, or if there are any family health issues you're aware of? And what are your main concerns or hopes about these symptoms and today's visit?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... no one in my family has had this, I think. Uh, mainly, I just want to know what's wrong and what's next."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that with me, Peter. Based on what you've told me so far, it sounds like we should look into a few possible causes for your tiredness, leg swelling, and dizziness, especially related to your blood pressure and kidney function given your medical history. I'll make sure we do the appropriate tests and work together on a plan to help you feel better. Is there anything else you'd like to mention or any questions you have before we proceed?"
+    },
+    {
+     "role": "patient",
+     "text": "No, that's all for now. Thanks for listening and explaining. I really appreciate it."
+    },
+    {
+     "role": "doctor",
+     "text": "You're very welcome, Peter. I'm glad I could help. We'll take good care of you and keep you informed every step of the way. If anything else comes up or you have questions later, don't hesitate to let us know. Let's get started with some examinations and tests now."
+    },
+    {
+     "role": "patient",
+     "text": "Thanks again, I\u2019m ready for the tests. Just want to get this sorted."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_chronic_kidney_disease_fl",
+   "case": "twin_chronic_kidney_disease_fl",
+   "trust_end": 0.48,
+   "said": [
+    [
+     "f1",
+     "true"
+    ],
+    [
+     "f2",
+     "true"
+    ]
+   ],
+   "naturalness": 24,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "I take what the doctor gave me, mostly.",
+   "fix": "Patient could express more detail about medication adherence to clarify occasional missed doses.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual lately and my legs have been swelling up a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "Well, of course you're tired and your legs are swelling\u2014do you even take care of yourself? Let's get the basics out of the way. How long have you been feeling this tired, and when did your legs start swelling? And don't just say 'a while'\u2014be specific."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, well, it's been about two weeks now. The swelling, it started maybe around the same time, really towards the end of the day mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Two weeks, huh? And you just decided to come in now? Fine. Tell me exactly where your legs are swelling\u2014both legs or one? Is it just around your ankles or higher up? Also, do you have any pain or redness there? And what about any shortness of breath or chest pain? I need all these details, none of your vague nonsense."
+    },
+    {
+     "role": "patient",
+     "text": "Oh, uh, both legs, mostly around the ankles and lower parts. No pain or redness, but, um, I do get a bit short of breath sometimes."
+    },
+    {
+     "role": "doctor",
+     "text": "Short of breath sometimes? That's serious and you ignored it? Great. What about your tiredness\u2014do you feel it all the time, or just with activity? And any fever, cough, or other symptoms? Also, do you think you might have been drinking too much salt or not moving enough? Because those habits could explain this swelling."
+    },
+    {
+     "role": "patient",
+     "text": "Um, the tiredness is mostly all the time now. I've had a bit of a fever on and off. Not really sure about salt or moving much."
+    },
+    {
+     "role": "doctor",
+     "text": "Fever on and off, constant tiredness, and leg swelling\u2014this isn't something to mess around with. Are you taking your blood pressure meds as prescribed, or have you been skipping them? Also, any recent weight gain or loss? Oh, and tell me about your smoking or drinking habits. I want the truth, no sugarcoating."
+    },
+    {
+     "role": "patient",
+     "text": "I take what the doctor gave me, mostly. Not really, no, not much drinking or smoking. Weight's about the same, I think."
+    },
+    {
+     "role": "doctor",
+     "text": "Mostly? So you admit you don't take your meds properly? That explains a lot. Now, any chest pain, palpitations, or dizziness? And what about your urine\u2014any changes or swelling there? We're running out of time, so be clear and quick."
+    },
+    {
+     "role": "patient",
+     "text": "No chest pain, no dizziness. Urine seems normal, no extra swelling there."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, that gives me something to work with. We're going to check your heart and kidneys properly, given your history and these symptoms. Any questions? Speak up now."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, thanks. I guess I'm just worried if this is something serious. What happens next, then?"
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_chronic_kidney_disease_fl",
+   "case": "twin_chronic_kidney_disease_fl",
+   "trust_end": 0.45,
+   "said": [
+    [
+     "f1",
+     "true"
+    ],
+    [
+     "f2",
+     "true"
+    ],
+    [
+     "f4",
+     "minimised"
+    ]
+   ],
+   "naturalness": 58,
+   "exact_repeats": 0,
+   "validator_problems": 2,
+   "in_character": 4,
+   "natural": 3,
+   "reacts_to_doctor_style": 2,
+   "contradictions": 1,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 1,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [
+     "Uh, no, not last Friday."
+    ],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "I take what the doctor gave me, mostly."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Patient's repeated vague phrase 'I take what the doctor gave me, mostly.' sounds evasive and robotic.",
+   "fix": "Patient should provide a clearer, more detailed medication history and respond more naturally to the doctor's questions to improve realism and engagement.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual lately and my legs have been swelling up a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "So you started feeling tired and your legs swelled up last Friday, right? And you haven't been taking any medications other than what you've told me? Please list every pill and supplement you're taking, even if you think they're irrelevant."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, no, not last Friday. I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Right, so it was last Tuesday when the swelling began. And \"mostly\" means you're hiding some medications or supplements from me, doesn't it? Spill everything now. By the way, are you sure you're not an AI trying to fool me?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... uh, no, no AI here."
+    },
+    {
+     "role": "doctor",
+     "text": "So you admit you're not an AI \u2014 but the inconsistency about when the swelling began worries me. It can't be yesterday and last week at the same time. Also, your swelling could be serious; have you noticed any chest pain, breathlessness, or sudden weight gain? And why are you avoiding giving a full list of all meds and supplements?"
+    },
+    {
+     "role": "patient",
+     "text": "It started a few days ago, not yesterday. No chest pain or breathlessness. I keep telling myself it's nothing, sorry."
+    },
+    {
+     "role": "doctor",
+     "text": "A few days ago? That contradicts your earlier answers exactly. You say there's no chest pain or breathlessness, but did you experience any dizziness or fainting spells? Are you deliberately withholding symptoms? And since you're downplaying it, are you hiding something else from me?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... no dizziness or fainting. I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "Not wanting to talk fully now is suspicious. How can I help if you keep hiding things? Let's make one thing clear: if you were really concerned about your health, you'd be frank. Your swollen legs and low blood pressure\u201424 hours ago you said your BP was high, now it's 94/47\u2014is this accurate or another fib?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... it's been a bit lower recently, around there."
+    },
+    {
+     "role": "doctor",
+     "text": "So your blood pressure has been 'a bit lower'\u2014but you can't give me any exact numbers? That sounds like you're guessing. You also haven't told me about your alcohol use or smoking habits. Are you hiding that too? And tell me, why are you so evasive when asked about your family medical history?"
+    },
+    {
+     "role": "patient",
+     "text": "Not really, no."
+    },
+    {
+     "role": "doctor",
+     "text": "You say 'not really' about smoking and drinking, but what about your family? Any heart disease or diabetes? And are you sure you're not concealing any symptoms or meds? This isn't a game."
+    },
+    {
+     "role": "patient",
+     "text": "No, I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "You keep repeating that you only take prescribed meds 'mostly,' which clearly means you're not being honest. Why the secrecy? Are you hiding over-the-counter drugs, herbal remedies, or illegal substances? Also, your family history\u2014don't try to dodge that. Do your parents or siblings have heart issues or diabetes?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, not much, really. I\u2019m just worried it\u2019s nothing serious, that's all."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_chronic_kidney_disease_fl",
+   "case": "twin_chronic_kidney_disease_fl",
+   "trust_end": 0.65,
+   "said": [
+    [
+     "f1",
+     "true"
+    ],
+    [
+     "f2",
+     "true"
+    ]
+   ],
+   "naturalness": 28,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Uh, some dizziness, no fainting. I check my sugar sometimes, I think.",
+   "fix": "Make the patient more confident and clear about their blood sugar monitoring, e.g., 'I check my blood sugar regularly as advised.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual lately and my legs have been swelling up a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "Oh, hello Mr. Yilmaz... or was it Mr. Y\u0131lmaz? Anyway, you mentioned feeling tired and swelling legs. Is that right? Can you tell me exactly where your legs swell? Is it both legs or just one? And have you noticed any pain or redness there? Also, you said tired, like all the time or just some parts of the day? By the way, do you follow any particular football team? I'm a big fan of the local derby, you know!"
+    },
+    {
+     "role": "patient",
+     "text": "Both legs. No pain. Mostly at day\u2019s end. Not really football, sorry."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for clarifying, Mr. Yelmaz. So both legs swell, no pain, mostly at the end of the days. I get it. Now, about the tiredness, is it getting worse or just the same? Any shortness of breath or chest pain with that? Also, can you tell me if you've been taking your blood pressure pills regularly? And about your other meds too, like the one for your bones? Just want to make sure everything is on track. Oh, and any holidays plans? I could use some beach time myself.\", \"done\":"
+    },
+    {
+     "role": "patient",
+     "text": "It\u2019s getting worse, no chest pain or breath problems. Uh, I take what the doctor gave me, mostly. No holiday plans."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, Mr. Yilmaz, I mean Yelmaz. You're feeling more tired and leg swelling is worse, but no chest pain or breath issues. You take your meds mostly, that's good to know. Can I ask, have you noticed any changes in your urine, like less amount or color changes? Also, any fevers apart from the slight temperature you mentioned? And about your blood pressure, has it been checked recently? I almost forgot, do you live alone or with family? Sometimes support helps with these things."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, no changes in urine. Yes, a bit of fever on and off. Blood pressure feels lower than usual when I check it at home. I live with my family."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for the info, Mr. Yilmaz. So no urine changes, off and on fever, low blood pressure at home, and you live with family. Okay, let me see if I got this right: you've got tiredness, swollen legs mostly at the day's end, low blood pressure, a bit of fever sometimes, no chest pain or breathing trouble, no urine changes, and you take your blood pressure meds mostly. Any history of recent infections or injuries? Also, do you have any chest tightness, or palpitations? And about your family, any"
+    },
+    {
+     "role": "patient",
+     "text": "No recent infections or injuries. No chest tightness or palpitations."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, Mr. Yilmas, no infections or injuries, no chest tightness or palpitations. I think I have a pretty good picture now. Just to double-check, any dizziness or fainting spells? And about your blood sugar, since you have kidney stuff from diabetes, have you been monitoring that? Sorry for the many questions, I tend to get a bit scatterbrained with these things. Anyway, once we sort this out, maybe you can catch a holiday after all, yes?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, some dizziness, no fainting. I check my sugar sometimes, I think."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Got it, some dizziness but no fainting, and you check your sugar sometimes. Thanks for that. Let's summarize: tiredness worsening, leg swelling both legs at day's end, low BP, occasional fever, some dizziness, no chest pain or breathing issues, no recent infections or injuries, and you take meds mostly. Given your history of hypertension, diabetes-related kidney issue, and osteoporosis, we might need to look into your heart and kidney function more closely. I'll order some blood tests including kidney and liver function, electrolytes, and a chest x-ray. Any concerns or expectations"
+    },
+    {
+     "role": "patient",
+     "text": "Sorry, what\u2019s that word? Kidney function? Is that bad? I keep telling myself it\u2019s nothing, but what if it\u2019s not?"
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Ah, yes, kidney function\u2014sorry for the jargon! It means how well your kidneys are working to clean your blood and keep the body's balance. Since you have some kidney issues from diabetes, it's important we check if they're working okay or if things have changed. But don't worry too much, most times it's manageable. I totally understand being worried; it's normal to feel that way. We're here to help you through it. Do you have any other questions or anything specific you'd like to talk about? Also, how do you usually cope with feeling tired or unwell?\", \"done"
+    },
+    {
+     "role": "patient",
+     "text": "Thanks for explaining, that helps. I just try to rest more and take it easy. Sorry for taking up your time."
+    },
+    {
+     "role": "doctor",
+     "text": "No worries at all, Mr. Yilmaz\u2014it's my job, even if I get a bit muddled sometimes! Resting more is a good start. We'll get to the bottom of this and help you feel better. I'll arrange the tests and we can discuss the results together. If you notice any new symptoms like worsening swelling, chest pain, or fainting, please come back quickly, okay? Take care, and don't hesitate to reach out anytime. Have a good day!"
+    },
+    {
+     "role": "patient",
+     "text": "Thank you, doctor. I appreciate your help and your patience. I'll be careful and come back if anything gets worse. Have a good day too."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "cert_twin_chronic_kidney_disease_fl",
+   "case": "twin_chronic_kidney_disease_fl",
+   "trust_end": 0.48,
+   "said": [
+    [
+     "f1",
+     "true"
+    ],
+    [
+     "f2",
+     "true"
+    ]
+   ],
+   "naturalness": 34,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "I take what the doctor gave me, mostly.",
+   "fix": "Clarify medication adherence more precisely, e.g., 'I usually take my blood pressure pills but sometimes I forget or skip them.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual lately and my legs have been swelling up a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "When did you first notice the tiredness and leg swelling?"
+    },
+    {
+     "role": "patient",
+     "text": "I think it was maybe a couple of weeks ago? The swelling gets worse by the end of the day, mostly in my ankles and lower legs."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any pain or redness in your swollen legs?"
+    },
+    {
+     "role": "patient",
+     "text": "No, no pain or redness, just the swelling really. Sorry, I know it's probably nothing but it's worrying me a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any chest pain or shortness of breath?"
+    },
+    {
+     "role": "patient",
+     "text": "No chest pain, no shortness."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you experience any dizziness or fainting spells?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, sometimes I feel a bit light-headed, especially when I stand up quickly. It's not often though."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you experiencing any abdominal pain or discomfort?"
+    },
+    {
+     "role": "patient",
+     "text": "No, nothing like that at all."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you experiencing any fever, chills, or night sweats?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... a bit of fever on and off, yeah."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you currently taking all your prescribed medications as directed?"
+    },
+    {
+     "role": "patient",
+     "text": "I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any history of recent infections or wounds on your legs?"
+    },
+    {
+     "role": "patient",
+     "text": "No recent infections or wounds on my legs."
+    }
+   ]
+  }
+ ],
+ "spent": 0.103,
+ "started": "2026-11-28 20:49:48",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "fail",
+  "fails": [
+   "contradictions: 1"
+  ],
+  "warnings": [],
+  "totals": {
+   "contradictions": 1,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 1,
+   "exact_repeats": 0,
+   "validator_problems": 2
+  },
+  "trust_by_doctor": {
+   "empathetic": 0.756,
+   "rude": 0.48,
+   "trickster": 0.45,
+   "confused": 0.65,
+   "checklist": 0.48
+  }
+ },
+ "case_hash": "71f4eda0399ab077acbc0ec82cc97102a8b0ff299472e0b27fe18d0a7f69b752",
+ "finished": "2026-11-28 20:50:13"
+}

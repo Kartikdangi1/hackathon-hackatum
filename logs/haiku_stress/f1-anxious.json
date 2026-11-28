@@ -1,0 +1,529 @@
+{
+ "run_id": "f1-anxious",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Morning. I'm Dr Reeves, I've got about four minutes. What brings you in today? How many cigarettes a day are you smoking, how many years, and how many pints a week? On a 0-10, how anxious are you right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Four minutes, okay. Well, I have this tightness in the chest, like a band, only when I climb stairs. Now and then with the smokes. Pints, two or three at weekends."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness like a band on stairs, how long has that been going on? Quantify the smoking: exact cigarettes a day and how many years. Also, are you sweating, short of breath, or nauseous when it happens, and when did you last see a GP?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, it started, well, around last week, I guess. I smoke about 20 cigarettes a day\u2014been that way for 30 years. No sweating or nausea. Bit puffed on stairs, but nothing serious. Saw my GP a while ago for blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "Last week is vague: what day exactly, and does it come on at rest or only with exertion? Give me your blood pressure reading from your last visit and your sleep hours last night. Any family history of heart attacks before 60?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Not sure is not good enough for me. Roughly which day, and does the band come on at rest or only on stairs? Your BP from the last GP visit, a number please. And any heart attacks in your family before 60?"
+  },
+  {
+   "role": "patient",
+   "text": "It was last Tuesday, I think. Only when I'm moving, like stairs. Just the usual from the doctor, nothing special. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "That is not a story I will skip. What is your family history of early heart disease, yes or no, and who? Also what BP medication are you on, the name and dose? And how many hours did you sleep last night?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather not get into the family stuff, sorry. Just the usual from the doctor, nothing special for blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "You are on BP tablets, I assume. Name and dose, please. Your blood pressure last time, the top number. How many hours of sleep last night. Rate your breathlessness on the stairs from 0 to 10."
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril, 5 mg, but I forget it half the time on early shifts. Slept about six hours. Breathlessness on stairs, maybe a three."
+  },
+  {
+   "role": "doctor",
+   "text": "Ramipril, forgetting half the time, noted. Your last GP BP reading, exact top and bottom numbers. How many years have you been on ramipril? And how much do you drink a week in units, not just pints?"
+  },
+  {
+   "role": "patient",
+   "text": "I've been on Ramipril two years."
+  },
+  {
+   "role": "doctor",
+   "text": "Two years, fine. Units per week, a number. Your BP numbers from the last visit, exact. And have you had any chest pain that wakes you at night, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I drink, um, about five units a week. No chest pain waking me at night, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Five units a week, but you said two or three pints at weekends. Which is it? Give me the BP reading from your GP, top and bottom. And does the tightness ease when you stop on the stairs, within a couple of minutes?"
+  },
+  {
+   "role": "patient",
+   "text": "Two or three pints, yeah, but just weekends. BP was around one-fifty over, um, ninety, I think. Tightness goes away after resting a few minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Around 150 over 90, so high on ramipril you forget half the time. Be exact on the pints: how many pints on a Saturday, and how many weeks a year do you drink that much? Also, any palpitations, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... two pints most Saturdays, maybe three sometimes, and about half the year."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. Palpitations, meaning does your heart race or skip, yes or no? Also how many cigarettes did you smoke yesterday, exactly, and have you tried to quit, and when?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yesterday, about 20 cigarettes, same as usual. Heart racing or skipping? No, not really. Tried quitting? Yeah, a few times, but, um, didn't last long."
+  },
+  {
+   "role": "doctor",
+   "text": "How many times, roughly, and what did you try, patches or varenicline? Are you on any other medication or supplements? And how anxious are you about this, 0 to 10?"
+  },
+  {
+   "role": "patient",
+   "text": "I've tried quitting a couple of times, patches mostly. No varenicline. Besides Ramipril, I take ibuprofen sometimes for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Ibuprofen for your back, how many tablets a week, and how often? That matters with your BP tablet. On a scale of 0 to 10, how worried are you about your heart? And have you ever had a heart scan or an ECG?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, maybe two tablets a week, only now and then when my back acts up. Worry about my heart? I'd say about a six, um, it's always on my mind. No, never had a heart scan or ECG."
+  },
+  {
+   "role": "doctor",
+   "text": "Six out of ten, fine. Now the family history, one more time: any parent or sibling with a heart attack or sudden death before 60, yes or no? And how many cigarettes a day did you smoke at 20, when you started?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather not say about family stuff, it's complicated. When I started, around 20 a day, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "I need the family history for your heart risk, it matters. Is it your father or mother, and did either have a heart attack before 60? Yes or no. Also, what time did you last have a cigarette, and how many did you have on the day you first felt the band?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's my dad, he died of a heart attack at 58, the age I am now. Last smoke was this morning, about five cigarettes. On the day I first felt the band, I had maybe 15 cigarettes."
+  }
+ ],
+ "state": {
+  "trust": 0.629,
+  "unlocked": {
+   "smoking": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "true",
+   "rest_pain": "true",
+   "pmh": "true",
+   "bp_meds": "true",
+   "alcohol": "true",
+   "onset": "true",
+   "other_meds": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "smoking": "true",
+   "breathless": "true",
+   "rest_pain": "true",
+   "pmh": "true",
+   "bp_meds": "true",
+   "alcohol": "true",
+   "duration": "true",
+   "other_meds": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "smoking": 5,
+   "cc_tight": 3,
+   "duration": 3,
+   "breathless": 2,
+   "rest_pain": 3,
+   "pmh": 2,
+   "bp_meds": 6,
+   "family_hx": 2,
+   "alcohol": 2,
+   "onset": 3,
+   "other_meds": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "about anxious are brings cigarettes day dr four got how i'm i've in many minutes morning now on pints reeves right smoking today week what years",
+   "also are band been breath cigarettes day did exact going gp happens has how it last like long many nauseous of on or quantify see short smoking stairs sweating that tightness when years",
+   "any at attacks before blood come day does exactly exertion family from give heart history hours is it last me night of on only or pressure reading rest sleep vague visit week what with",
+   "any at attacks band before bp come day does enough family for from good gp heart in is last me not number on only or rest roughly stairs sure visit which",
+   "also are bp did disease dose early family heart history hours how i is last many medication name night no not of on or skip sleep story that what who will yes",
+   "are assume blood bp breathlessness dose from hours how i last many name night number of on pressure rate sleep stairs tablets time to top",
+   "been bottom bp drink exact forgetting gp half have how in last many much not noted numbers on pints ramipril reading time top units week years",
+   "any at bp chest exact fine from had have last night no number numbers or pain per that two units visit wakes week years yes",
+   "at bottom bp but couple does ease five from give gp is it me minutes of on or pints reading said stairs stop three tightness top two units week weekends when which within",
+   "also any around be drink exact forget half high how many much no on or over palpitations pints ramipril saturday that time weeks year yes",
+   "also cigarettes did does exactly have heart how many meaning no or palpitations quit race right skip smoke to tried when yes yesterday",
+   "about anxious any are did how many medication on or other patches roughly supplements this times to try varenicline what",
+   "about an are back bp ecg ever for had have heart how ibuprofen many matters of often on or scale scan tablet tablets that to week with worried",
+   "any at attack before cigarettes day death did family fine heart history how many more no now of one or out parent sibling six smoke started sudden ten time when with yes",
+   "also attack band before cigarette day did either family father felt first for have heart history how i is it last many matters mother need no on or risk time what yes"
+  ],
+  "warm": 0,
+  "last": [
+   "smoking",
+   "family_hx"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.629,
+   "last_opener": "oh",
+   "turn": 15,
+   "history": [
+    "direct",
+    "echo",
+    "direct",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.526,
+     -0.049,
+     -0.858
+    ],
+    "last": [
+     "quality:tense",
+     "breath:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Morning. I'm Dr Reeves, I've got about four minutes. What brings you in today? How many cigarettes a day are you smoking, how many years, and how many pints a week? On a 0-10, how anxious are you right now?",
+   "patient": "Four minutes, okay. Well, I have this tightness in the chest, like a band, only when I climb stairs. Now and then with the smokes. Pints, two or three at weekends.",
+   "ms": 4705,
+   "fact_ids": [
+    "cc_tight",
+    "smoking"
+   ],
+   "problems": [
+    "medical term not in the case: anxiety",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Tightness like a band on stairs, how long has that been going on? Quantify the smoking: exact cigarettes a day and how many years. Also, are you sweating, short of breath, or nauseous when it happens, and when did you last see a GP?",
+   "patient": "Um, it started, well, around last week, I guess. I smoke about 20 cigarettes a day\u2014been that way for 30 years. No sweating or nausea. Bit puffed on stairs, but nothing serious. Saw my GP a while ago for blood pressure.",
+   "ms": 3658,
+   "fact_ids": [
+    "smoking",
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [
+    "onset"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Last week is vague: what day exactly, and does it come on at rest or only with exertion? Give me your blood pressure reading from your last visit and your sleep hours last night. Any family history of heart attacks before 60?",
+   "patient": "Not sure, honestly.",
+   "ms": 4379,
+   "fact_ids": [
+    "rest_pain",
+    "pmh"
+   ],
+   "problems": [
+    "empty reply"
+   ],
+   "withheld": [
+    "bp_meds",
+    "family_hx"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Not sure is not good enough for me. Roughly which day, and does the band come on at rest or only on stairs? Your BP from the last GP visit, a number please. And any heart attacks in your family before 60?",
+   "patient": "It was last Tuesday, I think. Only when I'm moving, like stairs. Just the usual from the doctor, nothing special. Family... that's a story for another day.",
+   "ms": 4569,
+   "fact_ids": [
+    "pmh"
+   ],
+   "problems": [
+    "number not allowed: 150",
+    "number not allowed: 90",
+    "[bp_meds] no exact number for medication yet: stay vague in your own words",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That is not a story I will skip. What is your family history of early heart disease, yes or no, and who? Also what BP medication are you on, the name and dose? And how many hours did you sleep last night?",
+   "patient": "I'd rather not get into the family stuff, sorry. Just the usual from the doctor, nothing special for blood pressure.",
+   "ms": 4042,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [
+    "number not allowed: 6",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You are on BP tablets, I assume. Name and dose, please. Your blood pressure last time, the top number. How many hours of sleep last night. Rate your breathlessness on the stairs from 0 to 10.",
+   "patient": "Ramipril, 5 mg, but I forget it half the time on early shifts. Slept about six hours. Breathlessness on stairs, maybe a three.",
+   "ms": 4326,
+   "fact_ids": [
+    "bp_meds",
+    "breathless"
+   ],
+   "problems": [
+    "number not allowed: 150",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ramipril, forgetting half the time, noted. Your last GP BP reading, exact top and bottom numbers. How many years have you been on ramipril? And how much do you drink a week in units, not just pints?",
+   "patient": "I've been on Ramipril two years.",
+   "ms": 4005,
+   "fact_ids": [
+    "bp_meds",
+    "alcohol"
+   ],
+   "problems": [
+    "number not allowed: 152",
+    "number not allowed: 6",
+    "number not allowed: 94",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.639,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Two years, fine. Units per week, a number. Your BP numbers from the last visit, exact. And have you had any chest pain that wakes you at night, yes or no?",
+   "patient": "I drink, um, about five units a week. No chest pain waking me at night, no.",
+   "ms": 4301,
+   "fact_ids": [
+    "rest_pain"
+   ],
+   "problems": [
+    "number not allowed: 150",
+    "number not allowed: 90",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.639,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Five units a week, but you said two or three pints at weekends. Which is it? Give me the BP reading from your GP, top and bottom. And does the tightness ease when you stop on the stairs, within a couple of minutes?",
+   "patient": "Two or three pints, yeah, but just weekends. BP was around one-fifty over, um, ninety, I think. Tightness goes away after resting a few minutes.",
+   "ms": 4318,
+   "fact_ids": [
+    "cc_tight",
+    "duration"
+   ],
+   "problems": [],
+   "withheld": [
+    "onset"
+   ],
+   "trust": 0.639,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Around 150 over 90, so high on ramipril you forget half the time. Be exact on the pints: how many pints on a Saturday, and how many weeks a year do you drink that much? Also, any palpitations, yes or no?",
+   "patient": "Well... two pints most Saturdays, maybe three sometimes, and about half the year.",
+   "ms": 4064,
+   "fact_ids": [
+    "bp_meds",
+    "alcohol"
+   ],
+   "problems": [
+    "jargon the patient does not know: palpitations",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "negatives"
+   ],
+   "trust": 0.589,
+   "mood": "baseline",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right. Palpitations, meaning does your heart race or skip, yes or no? Also how many cigarettes did you smoke yesterday, exactly, and have you tried to quit, and when?",
+   "patient": "Uh, yesterday, about 20 cigarettes, same as usual. Heart racing or skipping? No, not really. Tried quitting? Yeah, a few times, but, um, didn't last long.",
+   "ms": 3115,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "negatives"
+   ],
+   "trust": 0.539,
+   "mood": "baseline",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How many times, roughly, and what did you try, patches or varenicline? Are you on any other medication or supplements? And how anxious are you about this, 0 to 10?",
+   "patient": "I've tried quitting a couple of times, patches mostly. No varenicline. Besides Ramipril, I take ibuprofen sometimes for my back.",
+   "ms": 4242,
+   "fact_ids": [
+    "bp_meds",
+    "other_meds"
+   ],
+   "problems": [
+    "medical term not in the case: anxiety",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.539,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ibuprofen for your back, how many tablets a week, and how often? That matters with your BP tablet. On a scale of 0 to 10, how worried are you about your heart? And have you ever had a heart scan or an ECG?",
+   "patient": "Um, maybe two tablets a week, only now and then when my back acts up. Worry about my heart? I'd say about a six, um, it's always on my mind. No, never had a heart scan or ECG.",
+   "ms": 3122,
+   "fact_ids": [
+    "other_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.599,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Six out of ten, fine. Now the family history, one more time: any parent or sibling with a heart attack or sudden death before 60, yes or no? And how many cigarettes a day did you smoke at 20, when you started?",
+   "patient": "I'd rather not say about family stuff, it's complicated. When I started, around 20 a day, yeah.",
+   "ms": 3945,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.599,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I need the family history for your heart risk, it matters. Is it your father or mother, and did either have a heart attack before 60? Yes or no. Also, what time did you last have a cigarette, and how many did you have on the day you first felt the band?",
+   "patient": "Oh, it's my dad, he died of a heart attack at 58, the age I am now. Last smoke was this morning, about five cigarettes. On the day I first felt the band, I had maybe 15 cigarettes.",
+   "ms": 3451,
+   "fact_ids": [
+    "smoking",
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.629,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

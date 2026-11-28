@@ -1,0 +1,384 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, sometimes it can feel a bit worrying when something feels off. Can you tell me more about what you're experiencing in your chest? What does 'a bit off' feel like for you?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's like a tightness in the middle of my chest, kind of like a band, especially when I'm climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. Can you tell me when this tightness started and how long it usually lasts? Does anything make it better or worse?"
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday on the depot stairs, and I've had about five episodes since then. Each time it lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds quite uncomfortable. Does the tightness spread anywhere else, like your arms, neck, or jaw? Also, do you notice if anything else happens when you get this tightness, like feeling short of breath, sweating, or nausea?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you telling me about the arm ache and feeling puffed. When the tightness comes on, do you ever feel sweaty, dizzy, or sick to your stomach? It's important we know because these can be signs of something needing urgent attention."
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that, no sweating or feeling sick. Just the tightness and a bit out of breath."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me that. Aside from the ramipril for your blood pressure, are you taking any other medicines or supplements? And do you have any allergies to medicines or anything else?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides what the doctor gave me, I take the odd ibuprofen for my back. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "That's helpful to know, thank you. Can you tell me a bit about your lifestyle? For example, do you smoke or drink alcohol? And what about your family history\u2014any heart problems or other illnesses we should know about?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you sharing that with me. When you're ready, we can talk about your family's health history\u2014knowing that can really help us understand your situation better. For now, can you tell me what you're most concerned about with this chest tightness? And what would you like us to do to help you?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably. Is it serious? I mean, I don't want to make a fuss, but I do wonder what it could be."
+  },
+  {
+   "role": "doctor",
+   "text": "It's completely understandable to feel uncertain about this. Chest tightness can have many causes, some more serious than others, so it's important we check it out properly. Given your symptoms and history, we need to run some tests to make sure your heart is okay. I'll make sure we take good care of you and answer all your questions along the way. Does that sound alright to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds alright. I just hope it's nothing too bad, especially with my driving job. I'd hate to lose my licence over this, you know?"
+  },
+  {
+   "role": "doctor",
+   "text": "I understand how important your driving job is to you, and I'll keep that in mind as we investigate and manage your symptoms. Let's work together to find out what's going on and keep you safe on the road. Is there anything else you'd like to share or ask before we proceed?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I think that's it for now. Thanks for listening."
+  },
+  {
+   "role": "doctor",
+   "text": "You're very welcome, Mr. Berger. Thanks for being open with me today. We'll take good care of you and keep you informed every step of the way. If you think of anything else or have questions before our next appointment, don't hesitate to let us know."
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  }
+ ],
+ "state": {
+  "trust": 0.79,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true",
+   "pmh": "true",
+   "ice": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "onset": 3,
+   "duration": 1,
+   "radiation": 1,
+   "breathless": 3,
+   "bp_meds": 1,
+   "other_meds": 1,
+   "alcohol": 1,
+   "pmh": 1,
+   "ice": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "'a about bit can chest does experiencing feel feels for i in it like me more off off' something sometimes tell understand what when worrying you're",
+   "anything better can does for how it lasts long make me or sharing started tell thank that this tightness usually when worse",
+   "also anything anywhere arms breath does else feeling get happens if jaw like nausea neck notice of or quite short sounds spread sweating that this tightness uncomfortable when",
+   "about ache appreciate arm attention be because can comes dizzy ever feel feeling i important it's know me needing of on or puffed sick signs something stomach sweaty telling these tightness to urgent we when",
+   "allergies any anything are aside blood else for from have me medicines or other pressure ramipril supplements taking telling thanks that to",
+   "about alcohol any bit can drink example family for heart helpful history illnesses know lifestyle me or other problems should smoke tell thank that's to we what",
+   "about appreciate better can chest concerned family's for health help history i knowing like me most now ready really sharing situation talk tell that this tightness to understand us we what when with would you're",
+   "about all along alright answer can care causes check chest completely does feel given good have heart history i'll important is it it's make many more need of okay others out properly questions run serious some sound sure symptoms take tests than that this tightness to uncertain understandable way we",
+   "anything as ask before driving else find going how i i'll important in investigate is job keep let's like manage mind on or out proceed road safe share symptoms that there to together understand we what's work you'd",
+   "anything appointment before being berger care don't else every for good have hesitate if informed keep know let me mr next of open or our questions step take thanks think to today us very way we'll welcome with you're"
+  ],
+  "warm": 4,
+  "last": [
+   "breathless"
+  ]
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.67,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.73,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.79,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.79,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "family history"
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Patient says 'Family... that's a story for another day,' downplaying a significant risk factor.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "anxious",
+  "trust_end": 0.79,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 1,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient says 'Family... that's a story for another day,' downplaying a significant risk factor.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ }
+}

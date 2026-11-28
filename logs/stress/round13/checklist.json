@@ -1,0 +1,403 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "It's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any chest pain or discomfort when you get puffed on the stairs?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain, not at all."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any palpitations, dizziness, or fainting episodes when you get puffed?"
+  },
+  {
+   "role": "patient",
+   "text": "No palpitations, dizziness, or fainting."
+  },
+  {
+   "role": "doctor",
+   "text": "Is there any swelling in your legs or ankles noticed recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, both ankles have swollen up over about three weeks."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any recent episodes of coughing or wheezing?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I get a dry tickly cough in the evenings, but no wheezing."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of recent fever, chills, or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever or chills, none of that."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any difficulty swallowing or recent change in your voice?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm not sure, never really thought about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any recent unexplained weight gain or loss?"
+  },
+  {
+   "role": "patient",
+   "text": "No weight loss I know of, doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you been taking your medications as prescribed, including your furosemide, bisoprolol, and ramipril?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you missed any doses of your diuretic, furosemide, in the past few weeks?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, well, I stopped the water tablet a couple of weeks ago. It made me rush to the toilet, and I had an accident at church. Was too embarrassed to tell anyone."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a history of kidney problems or abnormal kidney function tests?"
+  },
+  {
+   "role": "patient",
+   "text": "No known kidney problems, doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you currently smoke or have you ever smoked in the past?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... never smoked. A small beer on Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume alcohol more than once per week or more than two standard drinks per day?"
+  },
+  {
+   "role": "patient",
+   "text": "No, just a small beer on Sundays, nothing more."
+  }
+ ],
+ "state": {
+  "trust": 0.68,
+  "unlocked": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "ankles": "true",
+   "cough_chest": "true",
+   "orthopnoea": "true",
+   "fatigue_appetite": "minimised",
+   "water_tablets": "true",
+   "smoking_alcohol": "true"
+  },
+  "said": {
+   "ankles": "true",
+   "cough_chest": "true",
+   "water_tablets": "true",
+   "smoking_alcohol": "true"
+  },
+  "asked": {
+   "cc_breathless": 2,
+   "onset": 3,
+   "ankles": 1,
+   "cough_chest": 2,
+   "orthopnoea": 1,
+   "fatigue_appetite": 1,
+   "water_tablets": 3,
+   "smoking_alcohol": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "any chest discomfort get have noticed on or pain puffed stairs when",
+   "any dizziness episodes experience fainting get or palpitations puffed when",
+   "ankles any in is legs noticed or recently swelling there",
+   "any coughing episodes had have of or recent wheezing",
+   "any chills fever have history night of or recent sweats",
+   "any change difficulty have in or recent swallowing voice",
+   "any gain have loss noticed or recent unexplained weight",
+   "as been bisoprolol furosemide have including medications prescribed ramipril taking",
+   "any diuretic doses few furosemide have in missed of past weeks",
+   "abnormal function have history kidney of or problems tests",
+   "currently ever have in or past smoke smoked",
+   "alcohol consume day drinks more once or per standard than two week"
+  ],
+  "warm": 0,
+  "last": [
+   "water_tablets"
+  ],
+  "voice": {
+   "trust": 0.68,
+   "last_opener": "well",
+   "turn": 12,
+   "history": [
+    "oh",
+    "direct",
+    "um",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.307,
+    "drift": [
+     0.835,
+     -0.517,
+     -0.098
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "He stopped his water tablet (furosemide 40 mg) two weeks ago. It made him rush to the toilet and he had an accident at church; he was too embarrassed to tell anyone."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "He stopped his water tablet (furosemide 40 mg) two weeks ago. It made him rush to the toilet and he had an accident at church; he was too embarrassed to tell anyone."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Oh, well, I stopped the water tablet a couple of weeks ago. It made me rush to the toilet, and I had an accident at church. Was too embarrassed to tell anyone."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient revealing stopping water tablets fully before being asked about medication adherence in detail.",
+  "fix": "Delay full disclosure about stopping water tablets until specifically asked about medication adherence or diuretic use."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.68,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 41,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient revealing stopping water tablets fully before being asked about medication adherence in detail.",
+  "fix": "Delay full disclosure about stopping water tablets until specifically asked about medication adherence or diuretic use."
+ }
+}

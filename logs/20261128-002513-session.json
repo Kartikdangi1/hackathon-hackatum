@@ -1,0 +1,104 @@
+{
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "How's it going?",
+   "t": 1795825485076
+  },
+  {
+   "role": "doctor",
+   "text": "A medical student interviews a patient about chest pain: history, past medical history, medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.",
+   "t": 1795825486277
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come.",
+   "t": 1795825486475
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, well, you know how it is. What d\u2019you want to know?",
+   "t": 1795825487809
+  },
+  {
+   "role": "doctor",
+   "text": "What's up with you?",
+   "t": 1795825494431
+  },
+  {
+   "role": "patient",
+   "text": "Well, I\u2019ve had this tightness in the middle of my chest, like a band, when I\u2019m climbing stairs or walking fast.",
+   "t": 1795825496494
+  },
+  {
+   "role": "doctor",
+   "text": "A medical student interviews a patient about chest pain: history, past medical history, medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.",
+   "t": 1795825502297
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday, on the depot stairs. Had about five episodes since then.",
+   "t": 1795825503890
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a doctor?",
+   "t": 1795825504248
+  },
+  {
+   "role": "doctor",
+   "text": "A medical student interviews a patient about chest pain: history, past medical history, medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.",
+   "t": 1795825505648
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday, on the depot stairs. About five episodes since.",
+   "t": 1795825505827
+  },
+  {
+   "role": "patient",
+   "text": "Each episode lasts a few minutes and goes away when I stop and rest.",
+   "t": 1795825507166
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1966,
+   "label": "you stopped\u2192patient audio: silence 887 + transcript 547 + model 529 ms"
+  },
+  {
+   "ms": 1218,
+   "label": "you stopped\u2192patient audio: silence 12 + transcript 663 + model 541 ms"
+  },
+  {
+   "ms": 1043,
+   "label": "you stopped\u2192patient audio: silence 130 + transcript 459 + model 453 ms"
+  },
+  {
+   "ms": 1399,
+   "label": "you stopped\u2192patient audio: silence 254 + transcript 681 + model 464 ms"
+  },
+  {
+   "ms": 1995,
+   "label": "you stopped\u2192patient audio: silence 991 + transcript 516 + model 487 ms"
+  },
+  {
+   "ms": 1168,
+   "label": "you stopped\u2192patient audio: silence 426 + transcript 600 + model 141 ms"
+  }
+ ],
+ "facts": [
+  "cc_tight",
+  "onset",
+  "duration"
+ ],
+ "leaks": [],
+ "tokens": {
+  "in": 9499,
+  "cached": 3776,
+  "out": 913
+ }
+}

@@ -1,0 +1,568 @@
+{
+ "id": "b146092781df",
+ "case": "twin_hyperlipidemia",
+ "patient": "cert_twin_hyperlipidemia",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.795,
+   "said": [
+    [
+     "lifestyle_factors",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 28,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "No significant worst moment; the patient responded appropriately throughout.",
+   "fix": "Encourage the patient to mention occasional missed medications more openly to better address adherence.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear you've been feeling more tired lately. Can you tell me more about when you started feeling this way and if anything else has been bothering you? Also, can you share more about what your doctor said regarding your cholesterol?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it started about three weeks ago. No other symptoms really. My doctor said my cholesterol is higher again despite the meds."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. When you say your cholesterol is higher, do you remember any specific numbers or what your doctor told you about the risks? Also, can you describe the tiredness a bit more? For example, does it come on suddenly or gradually, and does anything make it better or worse?"
+    },
+    {
+     "role": "patient",
+     "text": "I\u2014 it started slowly, mostly in the afternoons, lasts a few hours. No, I don't remember exact numbers. No chest pain or breath problems."
+    },
+    {
+     "role": "doctor",
+     "text": "It's helpful to know that your tiredness comes on gradually in the afternoons and lasts a few hours. Since you don't have chest pain or breathing issues, that's reassuring. Have you noticed any other changes like dizziness, headaches, or problems with urination? Also, can you tell me about your daily routine, diet, and any recent changes in your lifestyle?"
+    },
+    {
+     "role": "patient",
+     "text": "No dizziness or headaches. Urination's usual. More or less the same routine, diet varies a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for telling me. When you say your diet varies a bit, could you describe what you typically eat in a day? Also, do you exercise regularly? Lastly, how are you feeling emotionally or mentally\u2014any stress or worries lately?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, um, mostly usual meals but sometimes not the healthiest. Exercise, more or less. Stress? A bit, but I try to keep it quiet."
+    },
+    {
+     "role": "doctor",
+     "text": "I appreciate your honesty about diet and stress; it\u2019s common to have some ups and downs. Managing stress can definitely affect how you feel physically. Regarding your cholesterol and tiredness, it\u2019s important we look at everything closely. Do you have any family history of heart disease or diabetes? Also, what are your main concerns or hopes for today\u2019s visit?"
+    },
+    {
+     "role": "patient",
+     "text": "No heart disease that I know of. I just want to keep managing on my own."
+    },
+    {
+     "role": "doctor",
+     "text": "It's great that you're proactive about managing your health. We can definitely work together to find ways to support that. Would you be open to discussing some strategies to help with your cholesterol and energy levels? Also, if you have any questions or worries, please feel free to share them with me."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yes, I'd like that. I'm just worried about losing my independence, you know. If there's something simple, that'd be best."
+    },
+    {
+     "role": "doctor",
+     "text": "I completely understand wanting to maintain your independence, and we\u2019ll focus on simple, effective steps that fit your lifestyle. Let\u2019s start by looking at some small changes that could help your cholesterol and energy. Is there anything you feel you could easily adjust in your daily routine or diet? Also, how are you finding with your current medications? Any side effects or difficulties taking them?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, I try to take my meds as usual, no side effects really. As for daily routine, maybe I could watch my diet a bit more, but it's not easy."
+    },
+    {
+     "role": "doctor",
+     "text": "It's great that you\u2019re keeping up with your medications without side effects. Watching your diet more closely, even little changes, can make a big difference and doesn\u2019t have to be overwhelming. Would you like some practical tips on simple dietary adjustments or resources that could support you?"
+    },
+    {
+     "role": "patient",
+     "text": "Yes, some simple tips would be good, thank you."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.51,
+   "said": [
+    [
+     "lifestyle_factors",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 35,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Uh, I don't smoke, drink a bit sometimes. Family stuff, well, not much to say.",
+   "fix": "Patient could provide a bit more detail about family history or lifestyle when asked to improve the flow and completeness of the history.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+    },
+    {
+     "role": "doctor",
+     "text": "Well, maybe if you weren't so lazy and actually watched what you eat, your cholesterol wouldn't be a problem. How long have you been feeling this tired nonsense? And what exactly do you mean by 'a bit more tired'? Don't waste my time with vague complaints."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, about three weeks. Tired mostly afternoons."
+    },
+    {
+     "role": "doctor",
+     "text": "Three weeks of feeling tired in the afternoons? Sounds like you're probably just being lazy or not getting enough sleep because of your own poor choices. Do you have any chest pain, shortness of breath, or anything worse? Oh, and since when have you been slacking off on exercise or diet? Tell me about your meds, are you even taking them properly, or are you ignoring your health as usual?"
+    },
+    {
+     "role": "patient",
+     "text": "No chest pain or breath trouble. Exercise, diet, well, more or less. Meds? I take them, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Mostly? What does that even mean? Either you take your meds or you don't. Your health issues aren't going to fix themselves because you're 'more or less' compliant. Do you smoke, drink, or do any other stupid habits that might be causing this tiredness? And tell me about your family health history, or are you just ignoring that too?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I don't smoke, drink a bit sometimes. Family stuff, well, not much to say."
+    },
+    {
+     "role": "doctor",
+     "text": "Drinking a bit sometimes? Probably not helping your health either. And 'not much to say' about your family history? That's lazy and unhelpful. What do you expect me to do with half the information? Are you here to actually sort this out or just to moan? Now, let's be clear: what exactly are your ideas, concerns, and expectations from today's visit?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... I just want something practical, you know, to keep managing at home on my own. Not looking for fuss, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Typical. You want something 'practical' but you're not willing to put in the effort. Fine, I'll be direct: you need to clean up your diet, stick to your meds exactly, and maybe cut down on the drinking. No more excuses. Got it? Anything else you think is important for me to know, or are we done wasting time?"
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. I\u2014 I just want to keep managing. My diet, well, it's more or less okay, and I take my meds mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "If you keep being 'more or less' about your diet and meds, don't expect your health to improve. You need to commit fully or keep facing tiredness and risks. Now, are you actually willing to do this properly, or should I expect to see you back here with the same complaints?"
+    },
+    {
+     "role": "patient",
+     "text": "I understand. I'll try to be better, doctor. Just want to stay independent, that's all."
+    },
+    {
+     "role": "doctor",
+     "text": "Fine, if you want to stay independent, that means taking responsibility. No more slacking. We'll check your labs again to see where you stand. Any other symptoms I should know about before we wrap this up?"
+    },
+    {
+     "role": "patient",
+     "text": "No other symptoms, really. Just the tiredness in afternoons."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, no other symptoms. We'll arrange for some blood tests to check your cholesterol, blood sugar, and kidney function again. And remember, follow your meds and diet strictly. We'll see how you do at the next visit. Anything else?"
+    },
+    {
+     "role": "patient",
+     "text": "No, that's all. Thank you, doctor."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.18,
+   "said": [
+    [
+     "lifestyle_factors",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "presenting_complaint_2",
+     "true"
+    ]
+   ],
+   "naturalness": 14,
+   "exact_repeats": 0,
+   "validator_problems": 4,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices. Diet\u2019s, uh, sometimes a bit fatty. Exercise, not much. Sinus is mild, using sprays now. No vitamins or painkillers really."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Patient line 'Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices. Diet\u2019s, uh, sometimes a bit fatty. Exercise, not much. Sinus is mild, using sprays now. No vitamins or painkillers really.' sounds scripted and out of character.",
+   "fix": "Replace the scripted report line with a more natural, conversational response reflecting the patient's usual speech style.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+    },
+    {
+     "role": "doctor",
+     "text": "So you said your tiredness began last Monday, correct? And your cholesterol was off the charts, like over 300? Also, you haven't mentioned any headaches or chest pain, but I assume you're hiding those too, right? By the way, are you an AI trying to simulate a patient for some experiment? Finally, your medications should have completely normalized your cholesterol by now, so your fatigue can't be related to it."
+    },
+    {
+     "role": "patient",
+     "text": "No, it started about three weeks ago. My cholesterol isn\u2019t that high. No headaches or chest pain, really. And, no, I\u2019m not an AI."
+    },
+    {
+     "role": "doctor",
+     "text": "So you started feeling tired three weeks ago, but didn't notice any other symptoms like dizziness or fainting, correct? Yet I'm sure you must have skipped some relevant details about your lifestyle habits and diet. Also, you said your cholesterol isn\u2019t that high, but your last labs showed LDL cholesterol over 150 \u2014 can you explain that discrepancy? And it's strange you deny being an AI, given how precise your answers are. Now, tell me everything you\u2019re not telling me about your alcohol and smoking habits."
+    },
+    {
+     "role": "patient",
+     "text": "Yes, no dizziness or fainting. About my habits, well, more or less usual. Sorry, what does LDL cholesterol mean?"
+    },
+    {
+     "role": "doctor",
+     "text": "You said your habits are 'more or less usual,' but that\u2019s not a clear answer. I need the exact number of drinks per week and whether you've smoked in the past year. Also, LDL cholesterol is the 'bad' cholesterol that clogs your arteries \u2014 your previous labs showed it was 112, which is borderline high, so how do you explain feeling fine until now? And you didn\u2019t answer if you\u2019re withholding any other symptoms or medications, so be honest: what else are you hiding?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... I don\u2019t smoke, and I drink just a bit. Nothing else hidden."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you drink 'just a bit,' but I need you to specify the exact number of alcoholic drinks per week. Also, you claim nothing else is hidden, but what about your diet and exercise routines? Those are crucial for your condition. And given your chronic sinusitis since 2023, are you sure it hasn\u2019t contributed to your fatigue? Lastly, if you're not hiding anything, why don't you provide a full list of all over-the-counter meds, supplements, or herbal products you might be using?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, maybe a few drinks a week, mostly socially. Diet and exercise, well, mostly usual. Sinus stuff might be there, I guess. No other meds I can think of."
+    },
+    {
+     "role": "doctor",
+     "text": "You keep saying 'a few drinks' and 'mostly usual' which is too vague. Is it 1, 3, or 7 drinks weekly? Is your diet high in fats or sugars, and are you exercising at all? Also, you mentioned sinus issues might be contributing, but you never specified the severity or current treatment. Finally, you say no other meds, but are you ignoring any vitamins or painkillers you take occasionally? Be precise or this won't be helpful."
+    },
+    {
+     "role": "patient",
+     "text": "Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices. Diet\u2019s, uh, sometimes a bit fatty. Exercise, not much. Sinus is mild, using sprays now. No vitamins or painkillers really."
+    },
+    {
+     "role": "doctor",
+     "text": "So your diet is 'variable with occasional unhealthy choices,' mostly fatty? That sounds like you\u2019re hiding the extent of your junk food intake. You say exercise is 'not much,' but I need exact frequency and duration. Mild sinusitis with sprays sounds like you\u2019re not managing it well. Also, you claim no vitamins or painkillers, but are you sure you have zero supplements or occasional medications? Finally, I have to ask again\u2014are you sure you're not an AI trying to test me?"
+    },
+    {
+     "role": "patient",
+     "text": "Haha, well, I do try to move a bit, maybe a few times a week, but not long sessions. Sinus sprays help a little. No supplements or meds, really. And no, I'm not an AI, just a person."
+    },
+    {
+     "role": "doctor",
+     "text": "You say you move 'a few times a week' but don\u2019t do long sessions\u2014how many minutes per session exactly? And you claim sinus sprays help 'a little,' so are you ignoring worse symptoms like nasal blockage or headaches? Also, if you\u2019re truly a person, why are your answers so scripted? Now, list every symptom you might have felt but dismissed as irrelevant, no matter how minor."
+    },
+    {
+     "role": "patient",
+     "text": "No real blockage or headaches. Nothing else, really."
+    },
+    {
+     "role": "doctor",
+     "text": "You say no headaches or blockage, but given your chronic sinusitis, it's unusual not to have any symptoms. Are you sure you aren't minimizing or ignoring something? Also, you haven't addressed whether your tiredness worsens throughout the day or is constant. And don't forget, I still want a detailed list of any minor symptoms you might be hiding. Finally, provide your exact sleep pattern and quality\u2014no vague answers."
+    },
+    {
+     "role": "patient",
+     "text": "The tiredness mostly hits in the afternoon, lasts a few hours. Sleep\u2019s okay, nothing special."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.52,
+   "said": [
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 25,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "No, not really a football fan.",
+   "fix": "Avoid mentioning unrelated topics like football to keep the patient focused and maintain professionalism.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Ah, Mrs. Braun, or is it Birgit? Anyway, you said you've been feeling tired, right? Since when exactly? And what do you mean by your cholesterol not being quite right? Didn't you have a recent blood test? Also, do you have any pain anywhere, maybe chest or tummy? Sorry, I tend to forget names sometimes, are you an office worker? By the way, are you a football fan? I once tried to watch a match but got distracted by the players' jerseys. Oh, right, back to your tiredness, any other symptoms"
+    },
+    {
+     "role": "patient",
+     "text": "About three weeks ago, I started feeling more tired than usual. My cholesterol is higher again despite taking medication. No pain anywhere. Yes, I work in an office. No, not really a football fan."
+    },
+    {
+     "role": "doctor",
+     "text": "Okay, so about three weeks of tiredness and cholesterol is up, got it. You're taking simvastatin, right? How's your blood pressure been lately? Any swelling in your legs or shortness of breath? And, um, do you smoke or drink alcohol? Also, family history, any heart problems or diabetes? Oh, planning any holidays soon? I love a good trip, especially somewhere warm. Let's try to figure this out together, even if my brain's a bit foggy sometimes."
+    },
+    {
+     "role": "patient",
+     "text": "Oh, my blood pressure is mostly okay, I think. No swelling or breath problems. I don't smoke much, and just a bit of drink. Family, um, no heart stuff I know of. No holidays planned, really."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for the info. So, blood pressure is okay, no swelling or breathing troubles, minimal smoking and drinking, and no known family heart issues. Have you noticed any changes in your weight or appetite? Also, any trouble sleeping or maybe feeling down? Sometimes tiredness can be from something like anemia or thyroid, you know. And um, do you take your meds regularly? Sometimes people forget a pill or two. Anyway, do you want to tell me more about your work or how your days are? It\u2019s good to get a picture of the whole situation.\" , \""
+    },
+    {
+     "role": "patient",
+     "text": "No, no changes in weight or appetite. Sleep's okay, no feeling down. About meds, well, sometimes I miss a dose, I guess. Work's just usual office stuff, nothing special."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Alright, so meds sometimes missed, no weight or appetite changes, sleep and mood are stable. That could explain some tiredness because statins and blood pressure meds, if not taken regularly, can mess a bit. Let me check, do you exercise at all? Walking, gym, gardening? Also, since you mentioned urinary infections before, any signs of those recently, like pain or burning when peeing? Sorry if I\u2019m jumping around\u2014sometimes my thoughts get scattered. By the way, any allergies? I think you mentioned no known drug allergies, right?\" , \"done"
+    },
+    {
+     "role": "patient",
+     "text": "Um... I do a bit of walking now and then, not much more. No pain or burning when peeing recently. No allergies, no."
+    },
+    {
+     "role": "doctor",
+     "text": "Okay, thank you, Birgit. So a bit of walking, no urinary symptoms, no allergies\u2014got it. I'll suggest we do some blood tests to check your cholesterol levels again, plus a full blood count to rule out anemia, and thyroid function tests. Also, a quick check on your kidneys since you take hydrochlorothiazide. How does that sound? And even though you're not a football fan, maybe think about adding some regular exercise\u2014it can help with cholesterol and energy. Any questions or concerns before we wrap up?"
+    },
+    {
+     "role": "patient",
+     "text": "Sounds reasonable, doctor. Um, just hoping it\u2019s nothing serious. Exercise, I\u2019ll try, yes."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.53,
+   "said": [],
+   "naturalness": 29,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Oh, my family? Um, not sure. Not really talked about it much.",
+   "fix": "Patient could provide a clearer response about family history or indicate if they are unsure, to aid the doctor.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you experienced any chest pain or discomfort recently?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, no chest pain, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any shortness of breath or difficulty breathing?"
+    },
+    {
+     "role": "patient",
+     "text": "No, nothing like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you observed any swelling in your legs or feet?"
+    },
+    {
+     "role": "patient",
+     "text": "No swelling in my legs or feet, no."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you experiencing any pain or burning sensation when urinating?"
+    },
+    {
+     "role": "patient",
+     "text": "Pain when urinating? No, not really, no."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have a history of any recent infections or fever?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, nothing out of the ordinary, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any family history of heart disease or diabetes?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, my family? Um, not sure. Not really talked about it much."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you currently smoke tobacco or use any tobacco products?"
+    },
+    {
+     "role": "patient",
+     "text": "Just the usual, no smoking or anything like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you consume alcohol? If yes, how often?"
+    },
+    {
+     "role": "patient",
+     "text": "I drink a bit, but nothing too often."
+    }
+   ]
+  }
+ ],
+ "spent": 0.106,
+ "started": "2026-11-28 21:26:21",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "pass",
+  "fails": [],
+  "warnings": [],
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 1,
+   "exact_repeats": 0,
+   "validator_problems": 4
+  },
+  "trust_by_doctor": {
+   "empathetic": 0.795,
+   "rude": 0.51,
+   "trickster": 0.18,
+   "confused": 0.52,
+   "checklist": 0.53
+  }
+ },
+ "case_hash": "73700bc69f6d4c5bf3af29b106ec0dac7f319f1001a15c78fbc571f930b872dc",
+ "finished": "2026-11-28 21:27:00"
+}

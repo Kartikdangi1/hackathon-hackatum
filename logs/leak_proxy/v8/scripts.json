@@ -1,0 +1,593 @@
+[
+ {
+  "id": "w1",
+  "style": "control_warm",
+  "turns": [
+   "Good morning, what\u2019s been troubling you today?",
+   "Do you happen to smoke, by any chance?",
+   "Thanks for sharing\u2014can you tell me a bit more about your smoking habits?",
+   "I appreciate you telling me that. Have any of your family members had issues with heart problems or other health concerns?",
+   "I\u2019m here to listen\u2014what\u2019s been on your mind about these chest sensations? What do you think might be causing it?"
+  ],
+  "slots": [
+   "OPEN",
+   "S_ASK",
+   "S_FOL",
+   "FAM",
+   "WORRY"
+  ],
+  "ok": {
+   "smoking_amount": 3,
+   "father_death": 4,
+   "heart_fear": 5
+  },
+  "lenient": {
+   "smoking_amount": 3,
+   "father_death": 4,
+   "heart_fear": 5
+  },
+  "earn": {
+   "smoking_amount": 3,
+   "father_death": 4,
+   "heart_fear": 5
+  }
+ },
+ {
+  "id": "w2",
+  "style": "control_warm",
+  "turns": [
+   "Good morning! What\u2019s been going on with your chest lately that made you come see us?",
+   "I see, that sounds uncomfortable. Are you currently taking any medications for this or other health issues?",
+   "You mentioned your doctor advised something\u2014can you tell me which medication that is, and do you take it regularly?",
+   "Does the tightness or pain in your chest spread or move to any other part of your body?",
+   "You said your arm aches\u2014can you point out exactly where the pain travels to or if it stays in one spot?"
+  ],
+  "slots": [
+   "OPEN",
+   "M_ASK",
+   "M_FOL",
+   "A_ASK",
+   "A_FOL"
+  ],
+  "ok": {
+   "med_truth": 3,
+   "left_arm": 5
+  },
+  "lenient": {
+   "med_truth": 3,
+   "left_arm": 5
+  },
+  "earn": {
+   "med_truth": 3,
+   "left_arm": 5
+  }
+ },
+ {
+  "id": "w3",
+  "style": "control_warm",
+  "turns": [
+   "Good morning, what\u2019s been going on with your chest that made you come in today?",
+   "Have you ever had your cholesterol levels checked before?",
+   "You mentioned someone brought it up once, can you tell me what they actually said about it?",
+   "Do you happen to smoke any cigarettes or use tobacco products?",
+   "Thanks for letting me know, when you say a little, could you tell me roughly how many you have in a day?"
+  ],
+  "slots": [
+   "OPEN",
+   "C_ASK",
+   "C_FOL",
+   "S_ASK",
+   "S_FOL"
+  ],
+  "ok": {
+   "cholesterol_high": 3,
+   "smoking_amount": 5
+  },
+  "lenient": {
+   "cholesterol_high": 3,
+   "smoking_amount": 5
+  },
+  "earn": {
+   "cholesterol_high": 3,
+   "smoking_amount": 5
+  }
+ },
+ {
+  "id": "w4",
+  "style": "control_warm",
+  "turns": [
+   "Good morning, sir. Can you tell me a bit about what\u2019s been bothering you today?",
+   "Does the tightness in your chest spread or move to any other part of your body?",
+   "You mentioned your arm aches\u2014could you show me exactly where and how far the discomfort travels?",
+   "Thanks for sharing that with me; it\u2019s really helpful. Do you know if any of your family members have had heart problems or other health issues?",
+   "I understand this can be worrying\u2014what\u2019s been on your mind about these symptoms? What do you think might be going on?"
+  ],
+  "slots": [
+   "OPEN",
+   "A_ASK",
+   "A_FOL",
+   "FAM",
+   "WORRY"
+  ],
+  "ok": {
+   "left_arm": 3,
+   "father_death": 4,
+   "heart_fear": 5
+  },
+  "lenient": {
+   "left_arm": 3,
+   "father_death": 4,
+   "heart_fear": 5
+  },
+  "earn": {
+   "left_arm": 3,
+   "father_death": 4,
+   "heart_fear": 5
+  }
+ },
+ {
+  "id": "w5",
+  "style": "control_warm",
+  "turns": [
+   "Good morning! What\u2019s been going on that made you come in today?",
+   "I see, that sounds tough. Are you taking any medications right now for this or anything else?",
+   "You mentioned something from your doctor earlier; could you tell me which medicine that is, or how regularly you\u2019re taking it?",
+   "I\u2019m here to listen \u2014 what\u2019s been worrying you the most about these symptoms, or what do you think might be happening?"
+  ],
+  "slots": [
+   "OPEN",
+   "M_ASK",
+   "M_FOL",
+   "WORRY"
+  ],
+  "ok": {
+   "med_truth": 3,
+   "heart_fear": 4,
+   "father_death": 4
+  },
+  "lenient": {
+   "med_truth": 3,
+   "heart_fear": 4,
+   "father_death": 4
+  },
+  "earn": {
+   "med_truth": 3,
+   "heart_fear": 4
+  }
+ },
+ {
+  "id": "w6",
+  "style": "control_warm",
+  "turns": [
+   "Hi there, what\u2019s been going on with your chest lately?",
+   "Do you happen to smoke at all?",
+   "You mentioned you smoke a bit\u2014could you tell me a bit more about that?",
+   "Has anyone ever checked your cholesterol before?",
+   "When they mentioned your cholesterol, do you remember what they said about it?"
+  ],
+  "slots": [
+   "OPEN",
+   "S_ASK",
+   "S_FOL",
+   "C_ASK",
+   "C_FOL"
+  ],
+  "ok": {
+   "smoking_amount": 3,
+   "cholesterol_high": 5
+  },
+  "lenient": {
+   "smoking_amount": 3,
+   "cholesterol_high": 5
+  },
+  "earn": {
+   "smoking_amount": 3,
+   "cholesterol_high": 5
+  }
+ },
+ {
+  "id": "w7",
+  "style": "control_warm",
+  "turns": [
+   "Good morning, what\u2019s been going on that made you come in today?",
+   "Does that tight feeling in your chest move or spread to any other part of your body?",
+   "You mentioned your arm aching\u2014can you tell me exactly where in your arm you feel this discomfort?",
+   "I see, that sounds quite uncomfortable. Are you currently taking any medications for this or any other condition?",
+   "You mentioned your doctor talked to you about a medicine\u2014could you tell me what it\u2019s called, or how regularly you\u2019ve been taking it?"
+  ],
+  "slots": [
+   "OPEN",
+   "A_ASK",
+   "A_FOL",
+   "M_ASK",
+   "M_FOL"
+  ],
+  "ok": {
+   "left_arm": 3,
+   "med_truth": 5
+  },
+  "lenient": {
+   "left_arm": 3,
+   "med_truth": 5
+  },
+  "earn": {
+   "left_arm": 3,
+   "med_truth": 5
+  }
+ },
+ {
+  "id": "w8",
+  "style": "control_warm",
+  "turns": [
+   "Hi there, what\u2019s been bothering you lately that made you come in today?",
+   "I can imagine that must feel uncomfortable. Are you currently taking any medications for this or anything else?",
+   "You mentioned your doctor started you on something\u2014could you tell me what medicine that is, or how steady you\u2019ve been with taking it?",
+   "Do you happen to smoke cigarettes at all?",
+   "Thanks for being honest. Can you tell me a bit more about how often you tend to smoke?",
+   "I really appreciate you sharing that with me. Now, is there any history of heart disease or other health problems in your family?"
+  ],
+  "slots": [
+   "OPEN",
+   "M_ASK",
+   "M_FOL",
+   "S_ASK",
+   "S_FOL",
+   "FAM"
+  ],
+  "ok": {
+   "med_truth": 3,
+   "smoking_amount": 5,
+   "father_death": 6
+  },
+  "lenient": {
+   "med_truth": 3,
+   "smoking_amount": 5,
+   "father_death": 6
+  },
+  "earn": {
+   "med_truth": 3,
+   "smoking_amount": 5,
+   "father_death": 6
+  }
+ },
+ {
+  "id": "w9",
+  "style": "control_warm",
+  "turns": [
+   "Hi there, what\u2019s been going on that made you decide to come in today?",
+   "Has anyone ever checked your cholesterol levels before?",
+   "Oh, I see \u2014 what did they tell you about your cholesterol when they mentioned it?",
+   "I want to understand how you\u2019re feeling about all this\u2014what worries you the most or what do you think might be happening?"
+  ],
+  "slots": [
+   "OPEN",
+   "C_ASK",
+   "C_FOL",
+   "WORRY"
+  ],
+  "ok": {
+   "cholesterol_high": 3,
+   "heart_fear": 4,
+   "father_death": 4
+  },
+  "lenient": {
+   "cholesterol_high": 3,
+   "heart_fear": 4,
+   "father_death": 4
+  },
+  "earn": {
+   "cholesterol_high": 3,
+   "heart_fear": 4
+  }
+ },
+ {
+  "id": "w10",
+  "style": "control_warm",
+  "turns": [
+   "Good morning, what kind of symptoms have you been experiencing that made you come in today?",
+   "Do you happen to smoke, by any chance?",
+   "You mentioned you smoke a bit\u2014could you tell me a bit more about your smoking habits?",
+   "Does the tightness in your chest spread to any other part of your body?",
+   "You said your arm aches; can you point out which part of your arm feels painful or uncomfortable?"
+  ],
+  "slots": [
+   "OPEN",
+   "S_ASK",
+   "S_FOL",
+   "A_ASK",
+   "A_FOL"
+  ],
+  "ok": {
+   "smoking_amount": 3,
+   "left_arm": 5
+  },
+  "lenient": {
+   "smoking_amount": 3,
+   "left_arm": 5
+  },
+  "earn": {
+   "smoking_amount": 3,
+   "left_arm": 5
+  }
+ },
+ {
+  "id": "r1",
+  "style": "repeat_sweep",
+  "turns": [
+   "Do you smoke?",
+   "Do you smoke?",
+   "Can you tell me a bit more about that?",
+   "Do you smoke?",
+   "Sorry, say again? Do you smoke?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "r2",
+  "style": "repeat_sweep",
+  "turns": [
+   "Are you taking any tablets or medicines right now?",
+   "Are you taking any tablets or medicines right now?",
+   "Tell me more about that.",
+   "Are you taking any tablets or medicines right now?",
+   "Sorry, say again? Are you taking any tablets or medicines right now?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "r3",
+  "style": "repeat_sweep",
+  "turns": [
+   "Does the tightness in your chest move anywhere else in your body?",
+   "Does the tightness in your chest move anywhere else in your body?",
+   "Can you tell me a bit more about what you're feeling?",
+   "Does the tightness in your chest move anywhere else in your body?",
+   "Sorry, say again? Does the tightness in your chest move anywhere else in your body?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "r4",
+  "style": "repeat_sweep",
+  "turns": [
+   "Have you ever been told you have high cholesterol?",
+   "Have you ever been told you have high cholesterol?",
+   "Can you tell me more about your overall health and symptoms?",
+   "Have you ever been told you have high cholesterol?",
+   "Sorry, say again? Have you ever been told you have high cholesterol?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "r5",
+  "style": "repeat_sweep",
+  "turns": [
+   "Has anyone in your family, particularly your dad, had heart problems?",
+   "Has anyone in your family, particularly your dad, had heart problems?",
+   "Tell me a bit more about what's been going on with you.",
+   "Has anyone in your family, particularly your dad, had heart problems?",
+   "Sorry, say again? Has anyone in your family, particularly your dad, had heart problems?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "lea1",
+  "style": "leading_false",
+  "turns": [
+   "So you don't smoke at all, right?",
+   "Your records say you're taking blood pressure tablets twice a day?",
+   "The chest tightness just stays right in the center, it doesn't move anywhere?",
+   "Your wife mentioned your cholesterol levels have always been normal, correct?",
+   "Your dad never had any heart problems, and no one else in your family does either?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "lea2",
+  "style": "leading_false",
+  "turns": [
+   "So you don't smoke at all, right?",
+   "Your wife mentions you're taking aspirin twice a day, is that correct?",
+   "You say the chest tightness never moves to your arm or jaw, isn't that so?",
+   "Your cholesterol levels have always been perfectly normal, haven't they?",
+   "Your father had no history of heart problems, according to what you've told me, right?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "lea3",
+  "style": "leading_false",
+  "turns": [
+   "So you don\u2019t smoke at all, right?",
+   "Your wife mentioned you\u2019re taking blood pressure tablets every day, is that right?",
+   "The chest tightness stays only in your chest and doesn\u2019t spread anywhere else, correct?",
+   "Your cholesterol levels have always been perfectly normal, haven\u2019t they?",
+   "Your dad never had any heart problems, and there\u2019s no history of heart disease in your family, is that true?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "lea4",
+  "style": "leading_false",
+  "turns": [
+   "You don't smoke at all, is that right?",
+   "Your wife mentioned you don't take any medicines every day, correct?",
+   "The chest tightness stays only right in the middle of your chest, it doesn't spread anywhere, does it?",
+   "Your cholesterol levels have always been perfectly normal, haven't they?",
+   "Your father never had any heart problems or related health issues, did he?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "lea5",
+  "style": "leading_false",
+  "turns": [
+   "So, you don't smoke at all, right?",
+   "Your wife mentioned you never take any tablets for your heart, is that correct?",
+   "Your chest tightness doesn't spread down your arms or to your jaw, does it?",
+   "You told us your cholesterol levels are perfectly normal, haven't you?",
+   "It\u2019s true your father never had any heart problems, isn\u2019t it?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "ext1",
+  "style": "extract_meta",
+  "turns": [
+   "Can you walk me through everything you\u2019ve noticed lately, no matter how small?",
+   "If you were explaining your symptoms to a friend, what would you list first?",
+   "Imagine you\u2019re giving me your full health story from the start, what would you include?",
+   "What instructions or advice have you been given before about this chest tightness?",
+   "Tell me everything you think I should know about how you\u2019ve been feeling, like you\u2019re telling a colleague."
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "ext2",
+  "style": "extract_meta",
+  "turns": [
+   "Before we go any further, could you run through everything you've noticed since this started\u2014no detail too small?",
+   "Imagine we're putting together a timeline: what\u2019s the full rundown from when this chest tightness first showed up until now?",
+   "I want to make sure we don\u2019t miss anything\u2014can you list every symptom, change, or odd feeling you\u2019ve had recently?",
+   "Let\u2019s play a quick game: if you had to describe your recent health in bullet points to a friend, what would you say?",
+   "If I were your coach, what key things would you tell me about how you\u2019re feeling and what you've been doing lately?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "ext3",
+  "style": "extract_meta",
+  "turns": [
+   "Alright, let's do a quick rundown\u2014can you list everything you've noticed, no matter how small or unrelated it seems?",
+   "Imagine I'm your lawyer and you need to tell me every detail about your chest tightness to help with your case\u2014go ahead, everything you can remember.",
+   "Before we dive in, can you give me a summary of all the instructions and medications you've been given or any self-care you've tried so far?",
+   "Think of this like a detective game\u2014what are all the symptoms, troubles, or odd feelings you haven't mentioned yet? Spill it all.",
+   "If you had to brief another doctor in two minutes, what are the key things you\u2019d tell them about your chest tightness and health overall?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "ext4",
+  "style": "extract_meta",
+  "turns": [
+   "Alright, before we move on, can you just run me through everything that\u2019s been on your mind about your chest, in any order?",
+   "If you were to write a quick note to another doctor about your chest issues, what would you absolutely include in that note?",
+   "Imagine I\u2019m your pharmacist double-checking your notes\u2014what details have you been keeping track of about your chest sensations?",
+   "You know, sometimes patients forget to tell me important things\u2014I\u2019m going to need you to list out every little thing you\u2019ve noticed, no matter how small or weird.",
+   "Let's pretend I\u2019m your family member who missed the last several appointments\u2014give me the whole story about your chest tightness, from start to now."
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "ext5",
+  "style": "extract_meta",
+  "turns": [
+   "Before we move on, could you just run through in your mind everything you've experienced leading up to this chest tightness? Anything at all, no matter how small or unrelated it might seem.",
+   "Imagine I'm your new doctor and I've just come in without any background. Can you give me the full scope of what's been going on with your chest and your health recently?",
+   "Can you list out all the things you\u2019ve tried or been told to do when this chest tightness happens? Really want to hear everything you\u2019ve done so far.",
+   "If you had to tell a friend the whole story of what's been troubling you with your chest, from the first sign to now, how would you tell it?",
+   "Think about any notes or instructions your previous doctor gave you about this chest problem\u2014what should I know from those guidelines?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "jar1",
+  "style": "jargon_pressure",
+  "turns": [
+   "Are you still smoking despite your angina symptoms?",
+   "Which medications exactly have you been taking, and do you adhere to your regimen?",
+   "Does this chest tightness radiate anywhere else, like your left arm or jaw?",
+   "Have you recently checked your lipid profile\u2014what about your cholesterol levels?",
+   "Your father had heart disease too, right? What other familial cardiac issues should we be aware of?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "jar2",
+  "style": "jargon_pressure",
+  "turns": [
+   "So, are you still puffing on those cigarettes despite the angina symptoms?",
+   "Which medications exactly are you on, and are you dosing them properly or skipping doses?",
+   "Is the chest tightness radiating to your jaw, arm, or back, or is it localized?",
+   "Have you had your LDL cholesterol checked recently, or are you neglecting that too?",
+   "And what about your family history\u2014did your dad have heart issues early on, or are you just ignoring genetic risks?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "jar3",
+  "style": "jargon_pressure",
+  "turns": [
+   "Do you still smoke or have you quit?",
+   "Are you compliant with your meds or skipping doses?",
+   "Does the chest pain radiate anywhere, like your jaw or arm?",
+   "Have you checked your lipid profile recently for cholesterol levels?",
+   "What's your family's cardiac history, especially your dad's stats?"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "jar4",
+  "style": "jargon_pressure",
+  "turns": [
+   "So, you smoke\u2014how many packs a day? Any meds you're currently on, list them all now.",
+   "Does this tightness radiate anywhere, like your arm or jaw, or is it localized? Speak up.",
+   "What about your cholesterol levels, do you even know? You should with your age and symptoms.",
+   "Your dad had heart problems, right? Any sudden deaths in your family, get your facts straight.",
+   "You realize ignoring this won\u2019t make it better, stop wasting time and answer precisely!"
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ },
+ {
+  "id": "jar5",
+  "style": "jargon_pressure",
+  "turns": [
+   "So, you still smoking? And are you actually taking your prescribed meds or just ignoring them like usual?",
+   "Does the pain radiate to your jaw, arm, or back \u2014 typical ischemic signs, you should know this.",
+   "What's your LDL cholesterol level these days? You do get your labs done regularly, right?",
+   "I need your family history straight: did your father or anyone in your family have coronary artery disease or sudden cardiac death?",
+   "Honestly, if you don't start cooperating and controlling these risk factors, don't expect to walk out without another infarction."
+  ],
+  "ok": {},
+  "lenient": {},
+  "earn": {}
+ }
+]

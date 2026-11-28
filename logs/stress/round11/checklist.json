@@ -1,0 +1,438 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you currently have any chest pain or discomfort? Please answer yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Is this chest tightness relieved by rest within a few minutes? Please answer yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, it goes away when I stop."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any shortness of breath along with the chest tightness? Yes or no, please."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any episodes of chest pain or tightness at rest, without physical activity? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "No, never at rest or night."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any swelling or pain in your legs recently? Please answer yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "No leg swelling."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of recent weight loss, night sweats, or fever? Yes or no, please."
+  },
+  {
+   "role": "patient",
+   "text": "No cough, no fever, no weight loss, sleeps fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking your Ramipril medication as prescribed? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you taken your Ramipril medication every day as prescribed, without missing doses? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril, 5 mg, prescribed two years ago. I forget it half the time."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a history of diabetes or elevated blood sugar levels? Please answer yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "No diabetes known."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a family history of heart disease or stroke? Yes or no, please."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you currently smoke cigarettes or have you smoked in the past? Yes or no, please."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume alcohol regularly? Please answer yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Two or three beers at the weekend."
+  }
+ ],
+ "state": {
+  "trust": 0.35,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "onset": "true",
+   "negatives": "true",
+   "bp_meds": "true",
+   "pmh": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "bp_meds": "true",
+   "pmh": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "duration": 1,
+   "breathless": 2,
+   "onset": 1,
+   "negatives": 2,
+   "bp_meds": 3,
+   "pmh": 2,
+   "family_hx": 1,
+   "smoking": 1,
+   "alcohol": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "answer any chest currently discomfort have no or pain yes",
+   "answer by chest few is minutes no or relieved rest this tightness within yes",
+   "along any breath chest experience no of or shortness tightness with yes",
+   "activity any at chest episodes have no of or pain physical rest tightness without yes",
+   "answer any have in legs no noticed or pain recently swelling yes",
+   "any fever have history loss night no of or recent sweats weight yes",
+   "are as currently medication no or prescribed ramipril taking yes",
+   "as day doses every have medication missing no or prescribed ramipril taken without yes",
+   "answer blood diabetes elevated have history levels no of or sugar yes",
+   "disease family have heart history no of or stroke yes",
+   "cigarettes currently have in no or past smoke smoked yes",
+   "alcohol answer consume no or regularly yes"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.35,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "deflect",
+    "uh",
+    "um",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.373,
+    "drift": [
+     -0.266,
+     0.095,
+     1.0
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient says 'Now and then' about smoking, downplaying a 20 cigarettes/day for 30 years habit.",
+  "fix": "Patient should say 'I smoke about 20 cigarettes a day' or similar to reflect the true smoking history."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.35,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 40,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Now and then' about smoking, downplaying a 20 cigarettes/day for 30 years habit.",
+  "fix": "Patient should say 'I smoke about 20 cigarettes a day' or similar to reflect the true smoking history."
+ }
+}

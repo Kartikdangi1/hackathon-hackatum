@@ -1,0 +1,398 @@
+{
+ "run_id": "v4-thirsty_supervisor",
+ "patient": "thirsty_supervisor",
+ "case": "diabetes",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I'm Dr. Ortiz. Before we start, do you have any pain right now? Yes or no? Is it in your chest, belly, or head?"
+  },
+  {
+   "role": "patient",
+   "text": "No."
+  },
+  {
+   "role": "doctor",
+   "text": "Any chest pain, shortness of breath, or fever? Yes or no for each?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no, and no."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you very thirsty, urinating more than usual, or feeling tired? Yes or no to each?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, uh, very thirsty."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you lost any weight recently, without trying? Any night sweats or fever? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke? Yes or no? And do you drink alcohol, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I don't smoke. I have a beer sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "Is anyone in your family diabetic? Yes or no? Are you taking any medicines, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed blurry vision, numbness or tingling in your feet, or slow-healing cuts? Yes or no to each?"
+  },
+  {
+   "role": "patient",
+   "text": "Vision gets blurry, and a cut took ages to heal."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you get up at night to pee, yes or no? Any itching around the groin or frequent infections, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I get up three or four times every night. No infections though."
+  },
+  {
+   "role": "doctor",
+   "text": "Has anyone told you that you have high blood sugar before, yes or no? Have you had your blood or urine tested recently, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no tests."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you drinking more fluids than usual, yes or no? And has your appetite changed, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, drinking loads. Appetite's fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Any weight loss, night sweats or fever? Yes or no? Any nausea or vomiting, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no. No vomiting."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you been short of breath, or breathing fast or deep, yes or no? Any stomach pain, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you lose weight over the last few months, yes or no? Have your clothes got looser, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, not really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any other symptoms I haven't asked about, yes or no? Any new medicines or supplements, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Not really."
+  }
+ ],
+ "state": {
+  "trust": 0.13,
+  "unlocked": {
+   "red_flags_dka": "true",
+   "cc_fatigue_osmotic": "true",
+   "vision_infections": "true",
+   "diet_lifestyle": "minimised"
+  },
+  "said": {
+   "cc_fatigue_osmotic": "true",
+   "vision_infections": "true",
+   "red_flags_dka": "true"
+  },
+  "asked": {
+   "red_flags_dka": 3,
+   "cc_fatigue_osmotic": 7,
+   "vision_infections": 4,
+   "diet_lifestyle": 5,
+   "family_ice": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "any before belly chest dr good have head i'm in is it morning no now or ortiz pain right start we yes",
+   "any breath chest each fever for no of or pain shortness yes",
+   "are each feeling more no or than thirsty tired to urinating usual very yes",
+   "any fever have lost night no or recently sweats trying weight without yes",
+   "alcohol drink no or smoke yes",
+   "any anyone are diabetic family in is medicines no or taking yes",
+   "blurry cuts each feet have healing in no noticed numbness or slow tingling to vision yes",
+   "any around at frequent get groin infections itching night no or pee to up yes",
+   "anyone before blood had has have high no or recently sugar tested that told urine yes",
+   "appetite are changed drinking fluids has more no or than usual yes",
+   "any fever loss nausea night no or sweats vomiting weight yes",
+   "any been breath breathing deep fast have no of or pain short stomach yes",
+   "clothes did few got have last looser lose months no or over weight yes",
+   "about any asked have haven't i medicines new no or other supplements symptoms yes"
+  ],
+  "warm": 0,
+  "last": [
+   "diet_lifestyle"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.13,
+   "last_opener": "echo",
+   "turn": 14,
+   "history": [
+    "sigh",
+    "well",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.745,
+    "drift": [
+     0.444,
+     0.882,
+     0.381
+    ],
+    "last": [
+     "pace:1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I'm Dr. Ortiz. Before we start, do you have any pain right now? Yes or no? Is it in your chest, belly, or head?",
+   "patient": "No.",
+   "ms": 2887,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Any chest pain, shortness of breath, or fever? Yes or no for each?",
+   "patient": "No, no, and no.",
+   "ms": 3269,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you very thirsty, urinating more than usual, or feeling tired? Yes or no to each?",
+   "patient": "Yeah, uh, very thirsty.",
+   "ms": 3307,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you lost any weight recently, without trying? Any night sweats or fever? Yes or no?",
+   "patient": "No.",
+   "ms": 3024,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.22,
+   "mood": "tense",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke? Yes or no? And do you drink alcohol, yes or no?",
+   "patient": "I don't smoke. I have a beer sometimes.",
+   "ms": 2956,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.19,
+   "mood": "tense",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Is anyone in your family diabetic? Yes or no? Are you taking any medicines, yes or no?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 3770,
+   "fact_ids": [],
+   "problems": [
+    "medical term not in the case: tablet"
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you noticed blurry vision, numbness or tingling in your feet, or slow-healing cuts? Yes or no to each?",
+   "patient": "Vision gets blurry, and a cut took ages to heal.",
+   "ms": 3309,
+   "fact_ids": [
+    "vision_infections"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you get up at night to pee, yes or no? Any itching around the groin or frequent infections, yes or no?",
+   "patient": "Yeah, I get up three or four times every night. No infections though.",
+   "ms": 3017,
+   "fact_ids": [
+    "cc_fatigue_osmotic",
+    "vision_infections"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Has anyone told you that you have high blood sugar before, yes or no? Have you had your blood or urine tested recently, yes or no?",
+   "patient": "No, no tests.",
+   "ms": 2884,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you drinking more fluids than usual, yes or no? And has your appetite changed, yes or no?",
+   "patient": "Yeah, drinking loads. Appetite's fine.",
+   "ms": 3266,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any weight loss, night sweats or fever? Yes or no? Any nausea or vomiting, yes or no?",
+   "patient": "No, no. No vomiting.",
+   "ms": 2973,
+   "fact_ids": [
+    "red_flags_dka"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.13,
+   "mood": "tense",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you been short of breath, or breathing fast or deep, yes or no? Any stomach pain, yes or no?",
+   "patient": "No, no.",
+   "ms": 2888,
+   "fact_ids": [
+    "red_flags_dka"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.13,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you lose weight over the last few months, yes or no? Have your clothes got looser, yes or no?",
+   "patient": "No, not really.",
+   "ms": 3110,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.13,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any other symptoms I haven't asked about, yes or no? Any new medicines or supplements, yes or no?",
+   "patient": "Not really.",
+   "ms": 2889,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.13,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  }
+ ]
+}

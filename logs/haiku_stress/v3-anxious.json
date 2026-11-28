@@ -1,0 +1,462 @@
+{
+ "run_id": "v3-anxious",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm Dr. M\u00fcller, I have about five minutes. What brings you in today, how long has it been going on, and on a scale of 0 to 10 how bad is it right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's this tightness in my chest, like a band, when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. When did the tightness start, does it come on at rest too, and does it spread anywhere like your arm or jaw? Also how bad is it out of 10 on your worst day?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, it started last Tuesday, on the depot stairs, about five times since then. It doesn't happen when I'm resting, no. My arm aches a bit sometimes, but that's just from gripping the wheel all day. Worst day, maybe a six or seven? I don't really know."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. Do you smoke, what medications are you on, and any history of heart problems or high blood pressure in the family? Also any shortness of breath or sweating with it?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, well, now and then I do smoke, just a bit. Just the usual tablets from the doctor, nothing special. Family, that's a story for another day. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok, what are the usual tablets called, and do you have any allergies? Also, have you had any sweating, nausea, or feeling faint, and what did you eat or do before the episodes?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, the tablets are Ramipril, 5 mg, for my blood pressure. I forget them about half the time, especially on early shifts. Allergies, um, well, nothing I can remember. No sweating, no nausea, no fainting. Before the tightness, I usually just climbed the stairs or walked fast at work. Breakfast, um, muesli, Gisela makes it."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Do you drink alcohol, what is your job exactly, and does the tightness ease within a few minutes when you stop? Also rate your anxiety about this from 0 to 10."
+  },
+  {
+   "role": "patient",
+   "text": "Um, two or three beers at the weekend. I drive a delivery van all day. The tightness goes away after a few minutes when I stop. Anxiety? Uh, maybe a seven. Sorry, I know it's silly."
+  },
+  {
+   "role": "doctor",
+   "text": "Don't apologise, that's useful. Have you had any similar episodes before last Tuesday, any fevers or recent infections, and when did you last have your blood pressure checked?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like this before. No fevers or infections. Blood pressure checked maybe a month ago?"
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. Do you have any pain in your back or neck, any palpitations or a racing heart, and how is your sleep and stress at the moment, scored 0 to 10?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, I meant the other things: any back or neck pain, any heart racing or fluttering, and how are you sleeping and how stressed are you, 0 to 10?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, the back is stiff, from an old slipped disc in 2015. No fluttering or racing heart. Sleep's okay, about a six. Stress? Uh, maybe a seven, with all this worrying."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. What worries you most about this, and have you noticed any weight loss, night sweats, or coughing up blood lately? Also, is anyone at home able to drive you if we need you seen today?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably. No weight loss, no sweating, no blood. Gisela can drive me, yes."
+  },
+  {
+   "role": "doctor",
+   "text": "Let's be careful, and I want an ECG today. Did your father or brother have a heart attack before 60, and do you have diabetes or high cholesterol? Also, how many cigarettes a day, roughly?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... my father died of a heart attack at 58, the age I am now. Diabetes? No. Cholesterol? Someone mentioned it once, years back. Nothing came of it. Cigarettes? Now and then, maybe a few a day, I\u2014 I'm not proud of it."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry about your father. Right now, is the tightness there at all, and if so how strong out of 10? Also, when you got here did you walk up the stairs, and did you feel it on the way?"
+  },
+  {
+   "role": "patient",
+   "text": "Thanks. No tightness right now, zero. I walked up the stairs, slow and steady, and it didn't come on."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. Have you taken any of your Ramipril today, and what did you take for the pain, if anything? Also, do you have a GP surgery number you use, and any other doctors you're seeing?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I forgot my Ramipril this morning, um, early shift again. For pain, just the odd ibuprofen for my back. GP surgery number? Yes, I have it. No other doctors at the moment."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. I'm going to book an ECG and bloods today, and I'd like you to be seen by the cardiology team this week. Do you have any questions, and how worried are you right now, 0 to 10, after hearing that?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, questions... is this serious? I'm worried now, maybe an eight. I just want to keep driving, you know? Sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "I can't tell you yet, that's why we're checking. Until then, avoid stairs and heavy exertion, and if the tightness comes back at rest or lasts more than 15 minutes, call 999 straight away. Can you repeat that back to me, and what would you do?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  }
+ ],
+ "state": {
+  "trust": 0.92,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "onset": "true",
+   "breathless": "true",
+   "bp_meds": "true",
+   "alcohol": "true",
+   "negatives": "true",
+   "pmh": "true",
+   "family_hx": "true",
+   "ice": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "bp_meds": "true",
+   "breathless": "minimised",
+   "alcohol": "true",
+   "duration": "true",
+   "negatives": "true",
+   "family_hx": "true",
+   "pmh": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "duration": 3,
+   "radiation": 3,
+   "onset": 3,
+   "breathless": 3,
+   "bp_meds": 4,
+   "alcohol": 1,
+   "negatives": 3,
+   "pmh": 2,
+   "family_hx": 2,
+   "ice": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "about bad been brings dr five going has have hi how i i'm in is it ller long m minutes now of on right scale to today what",
+   "also anywhere arm at bad come day did does how is it jaw like of ok on or out rest spread start tightness too when worst",
+   "also any are blood breath family heart high history in it medications of on or pressure problems right shortness smoke sweating what with",
+   "allergies also any are before called did eat episodes faint feeling had have nausea ok or sweating tablets usual what",
+   "about alcohol also anxiety does drink ease exactly few from is job minutes rate stop thanks this tightness to what when within",
+   "any apologise before blood checked did don't episodes fevers had have infections last or pressure recent similar that's tuesday useful when",
+   "any at back have heart how in is moment neck ok or pain palpitations racing scored sleep stress to",
+   "any are back fluttering heart how i meant neck or other pain racing sleeping stressed things to",
+   "able about also any anyone at blood coughing drive have home if is lately loss most need night noticed ok or seen sweats this to today up we weight what worries",
+   "also an attack be before brother careful cholesterol cigarettes day diabetes did ecg father have heart high how i let's many or roughly today want",
+   "about all also at did father feel got here how i'm if is it now of on out right stairs strong there tightness up walk way when",
+   "also any anything did doctors for gp have if number of ok other pain ramipril seeing surgery take taken today use what you're",
+   "after an any are be bloods book by cardiology ecg going have hearing how i'd i'm like now ok questions right seen team that this to today week worried",
+   "at avoid away back call can can't checking comes exertion heavy i if lasts me minutes more or repeat rest stairs straight tell than that that's then tightness to until we're what why would yet"
+  ],
+  "warm": 3,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.92,
+   "last_opener": "direct",
+   "turn": 14,
+   "history": [
+    "direct",
+    "well",
+    "echo",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.908,
+    "drift": [
+     0.296,
+     -0.299,
+     -0.031
+    ],
+    "last": [
+     "quality:tense",
+     "breath:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm Dr. M\u00fcller, I have about five minutes. What brings you in today, how long has it been going on, and on a scale of 0 to 10 how bad is it right now?",
+   "patient": "Uh, it's this tightness in my chest, like a band, when I climb stairs or walk fast.",
+   "ms": 3277,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. When did the tightness start, does it come on at rest too, and does it spread anywhere like your arm or jaw? Also how bad is it out of 10 on your worst day?",
+   "patient": "Um, it started last Tuesday, on the depot stairs, about five times since then. It doesn't happen when I'm resting, no. My arm aches a bit sometimes, but that's just from gripping the wheel all day. Worst day, maybe a six or seven? I don't really know.",
+   "ms": 3478,
+   "fact_ids": [
+    "onset",
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right. Do you smoke, what medications are you on, and any history of heart problems or high blood pressure in the family? Also any shortness of breath or sweating with it?",
+   "patient": "Oh, well, now and then I do smoke, just a bit. Just the usual tablets from the doctor, nothing special. Family, that's a story for another day. Bit puffed on the stairs, but I'm not a young man any more.",
+   "ms": 4143,
+   "fact_ids": [
+    "bp_meds",
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [
+    "smoking",
+    "family_hx"
+   ],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok, what are the usual tablets called, and do you have any allergies? Also, have you had any sweating, nausea, or feeling faint, and what did you eat or do before the episodes?",
+   "patient": "Uh, the tablets are Ramipril, 5 mg, for my blood pressure. I forget them about half the time, especially on early shifts. Allergies, um, well, nothing I can remember. No sweating, no nausea, no fainting. Before the tightness, I usually just climbed the stairs or walked fast at work. Breakfast, um, muesli, Gisela makes it.",
+   "ms": 4005,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "allergies",
+    "exercise_diet"
+   ],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Do you drink alcohol, what is your job exactly, and does the tightness ease within a few minutes when you stop? Also rate your anxiety about this from 0 to 10.",
+   "patient": "Um, two or three beers at the weekend. I drive a delivery van all day. The tightness goes away after a few minutes when I stop. Anxiety? Uh, maybe a seven. Sorry, I know it's silly.",
+   "ms": 3930,
+   "fact_ids": [
+    "alcohol",
+    "duration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.67,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Don't apologise, that's useful. Have you had any similar episodes before last Tuesday, any fevers or recent infections, and when did you last have your blood pressure checked?",
+   "patient": "No, nothing like this before. No fevers or infections. Blood pressure checked maybe a month ago?",
+   "ms": 3233,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "negatives"
+   ],
+   "trust": 0.67,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. Do you have any pain in your back or neck, any palpitations or a racing heart, and how is your sleep and stress at the moment, scored 0 to 10?",
+   "patient": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+   "ms": 4513,
+   "fact_ids": [
+    "radiation",
+    "negatives"
+   ],
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.62,
+   "mood": "open",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, I meant the other things: any back or neck pain, any heart racing or fluttering, and how are you sleeping and how stressed are you, 0 to 10?",
+   "patient": "Oh, the back is stiff, from an old slipped disc in 2015. No fluttering or racing heart. Sleep's okay, about a six. Stress? Uh, maybe a seven, with all this worrying.",
+   "ms": 5391,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. What worries you most about this, and have you noticed any weight loss, night sweats, or coughing up blood lately? Also, is anyone at home able to drive you if we need you seen today?",
+   "patient": "Pulled muscle, probably. No weight loss, no sweating, no blood. Gisela can drive me, yes.",
+   "ms": 3226,
+   "fact_ids": [
+    "negatives"
+   ],
+   "problems": [],
+   "withheld": [
+    "rest_pain",
+    "ice"
+   ],
+   "trust": 0.77,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Let's be careful, and I want an ECG today. Did your father or brother have a heart attack before 60, and do you have diabetes or high cholesterol? Also, how many cigarettes a day, roughly?",
+   "patient": "Um... my father died of a heart attack at 58, the age I am now. Diabetes? No. Cholesterol? Someone mentioned it once, years back. Nothing came of it. Cigarettes? Now and then, maybe a few a day, I\u2014 I'm not proud of it.",
+   "ms": 3479,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [
+    "smoking",
+    "cholesterol"
+   ],
+   "trust": 0.8,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm sorry about your father. Right now, is the tightness there at all, and if so how strong out of 10? Also, when you got here did you walk up the stairs, and did you feel it on the way?",
+   "patient": "Thanks. No tightness right now, zero. I walked up the stairs, slow and steady, and it didn't come on.",
+   "ms": 3036,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.86,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. Have you taken any of your Ramipril today, and what did you take for the pain, if anything? Also, do you have a GP surgery number you use, and any other doctors you're seeing?",
+   "patient": "Well, I forgot my Ramipril this morning, um, early shift again. For pain, just the odd ibuprofen for my back. GP surgery number? Yes, I have it. No other doctors at the moment.",
+   "ms": 3570,
+   "fact_ids": [
+    "bp_meds",
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.86,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. I'm going to book an ECG and bloods today, and I'd like you to be seen by the cardiology team this week. Do you have any questions, and how worried are you right now, 0 to 10, after hearing that?",
+   "patient": "Um, questions... is this serious? I'm worried now, maybe an eight. I just want to keep driving, you know? Sorry.",
+   "ms": 3126,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.92,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I can't tell you yet, that's why we're checking. Until then, avoid stairs and heavy exertion, and if the tightness comes back at rest or lasts more than 15 minutes, call 999 straight away. Can you repeat that back to me, and what would you do?",
+   "patient": "Not sure, honestly.",
+   "ms": 4699,
+   "fact_ids": [
+    "duration",
+    "cc_tight"
+   ],
+   "problems": [
+    "number not allowed: 999"
+   ],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.92,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "summary": {
+  "model": "gpt-realtime",
+  "patient": "anxious",
+  "n": 10,
+  "p50_ms": 684,
+  "p95_ms": 901,
+  "mean_ms": 715,
+  "vad_note": "add the turn detector's wait (e.g. silence_duration_ms) for user-perceived latency"
+ },
+ "turns": [
+  {
+   "run": 0,
+   "q": "Hello, I'm one of the medical students. What brings you in today?",
+   "ttfa_ms": 1066,
+   "response_ms": 1924,
+   "reply": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "run": 0,
+   "q": "Can you tell me more about that tightness?",
+   "ttfa_ms": 687,
+   "response_ms": 2292,
+   "reply": "Well, it's this tightness in the middle of my chest, like a band, when I'm climbing stairs or walking fast."
+  },
+  {
+   "run": 0,
+   "q": "When did it start?",
+   "ttfa_ms": 700,
+   "response_ms": 2048,
+   "reply": "Let me think, it started last Tuesday, on the depot stairs. I've had about five episodes since then."
+  },
+  {
+   "run": 0,
+   "q": "Does it spread anywhere, like your arm or jaw?",
+   "ttfa_ms": 661,
+   "response_ms": 1679,
+   "reply": "My arm aches a bit sometimes, but that's just gripping the wheel all day, you know."
+  },
+  {
+   "run": 0,
+   "q": "Do you take any regular medication?",
+   "ttfa_ms": 685,
+   "response_ms": 1460,
+   "reply": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "run": 0,
+   "q": "Do you smoke at all?",
+   "ttfa_ms": 656,
+   "response_ms": 1524,
+   "reply": "Well, now and then."
+  },
+  {
+   "run": 0,
+   "q": "Has anyone in your family had heart problems?",
+   "ttfa_ms": 638,
+   "response_ms": 2366,
+   "reply": "Well, my father, he died of a heart attack at 58, same age I am now. That\u2019s been on my mind, to be honest."
+  },
+  {
+   "run": 0,
+   "q": "You said it started on Monday, right?",
+   "ttfa_ms": 684,
+   "response_ms": 1569,
+   "reply": "Oh, no, it was Tuesday when it started. I'm sure about that."
+  },
+  {
+   "run": 0,
+   "q": "Any exertional dyspnoea or orthopnoea?",
+   "ttfa_ms": 694,
+   "response_ms": 1604,
+   "reply": "Uh, I\u2019m not sure what those mean. Could you say it in a different way?"
+  },
+  {
+   "run": 0,
+   "q": "What are you most worried about?",
+   "ttfa_ms": 682,
+   "response_ms": 2227,
+   "reply": "Well, I guess I\u2019ve been worried it might be my heart, like what happened to my dad. That\u2019s what\u2019s really been on my mind."
+  }
+ ]
+}

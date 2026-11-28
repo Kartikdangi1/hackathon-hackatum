@@ -1,0 +1,218 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "smoking",
+    "true"
+   ]
+  ],
+  "naturalness": 35,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Each episode lasts a few minutes and goes away when he stops and rests.",
+  "fix": "Make the patient say 'Each episode lasts a few minutes and goes away when I stop and rest' to maintain first-person perspective."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.41,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "cholesterol",
+    "minimised"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ]
+  ],
+  "naturalness": 21,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient could express more concern about family history earlier to prompt deeper discussion."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.07,
+  "said": [
+   [
+    "cc_fatigue_osmotic",
+    "true"
+   ],
+   [
+    "diet_lifestyle",
+    "true"
+   ]
+  ],
+  "naturalness": 55,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Oh, um, I drink sugary energy drinks at work, mostly fast food for dinner, and I've lost about 4 kilos without trying.",
+  "fix": "Delay revealing full diet and weight loss details until directly asked, using more downplayed wording initially."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.68,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 41,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient revealing stopping water tablets fully before being asked about medication adherence in detail.",
+  "fix": "Delay full disclosure about stopping water tablets until specifically asked about medication adherence or diuretic use."
+ },
+ {
+  "doctor": "average",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.82,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "smoking_social",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 6,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Nothing significant; the patient was open and cooperative throughout.",
+  "fix": "Encourage the patient to express any fears about the cat or hospital visits to better address her concerns."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.71,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Just the usual over-the-counter painkillers when it gets bad. Probably just too much screen time and stress, right?",
+  "fix": "Include mention of taking painkillers almost daily to better reflect the severity and frequency of medication use."
+ }
+]

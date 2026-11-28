@@ -1,0 +1,439 @@
+{
+ "run_id": "z3-thirsty",
+ "patient": "thirsty_supervisor",
+ "case": "diabetes",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, thanks for coming in. What brings you in today, and how long has this been going on?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2014 it was, it started a couple months ago. Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, I'm sorry to hear that. Can you tell me about your weight over the last few months, and have you noticed any change in your appetite or diet?"
+  },
+  {
+   "role": "patient",
+   "text": "I eat pretty normally, maybe a bit rushed at work. Trousers feel a bit looser, but that's no bad thing."
+  },
+  {
+   "role": "doctor",
+   "text": "Looser trousers can matter, so I'd like to check that. How much do you drink, and do you drink alcohol or smoke at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I drink about four litres of water every day, and I get up three or four times every night to pee. Um, I don't smoke, and I have a beer or two on weekends."
+  },
+  {
+   "role": "doctor",
+   "text": "Four litres a day and up at night to pee, that's a lot. Does anyone in your family have diabetes, or any thyroid or kidney problems?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, my older brother has Type 2 diabetes and lost a toe last year; I'm terrified of needles and losing my foot."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand that worries you. What do you think is going on?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm sure it's just the night shifts catching up with me."
+  },
+  {
+   "role": "doctor",
+   "text": "Night shifts can do that, but four litres of water and nightly toilet trips are not usually just tiredness. Have you noticed any blurred vision, or problems with your eyes?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, my vision gets a bit blurry at the end of the day. Also, a small cut on my shin took about three weeks to heal."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, that's useful. Have you had any infections recently, like thrush, or itching around the groin or genitals?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Have you had any blood tests before, and do you know your last blood sugar or HbA1c numbers?"
+  },
+  {
+   "role": "patient",
+   "text": "Not that I can remember."
+  },
+  {
+   "role": "doctor",
+   "text": "Could you tell me your current weight and height, so I can work out your BMI? And are you taking any medication at the moment?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "No problem. Roughly, what would you say you weigh, and are you on any regular tablets?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, let me think about that."
+  },
+  {
+   "role": "doctor",
+   "text": "Take your time. Are you on any regular medication, or any tablets, even over the counter?"
+  },
+  {
+   "role": "patient",
+   "text": "No tablets."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. Can I ask, how is your sleep at night, and has your mood or concentration changed at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I wake up three times every night, and I feel drained all day."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm glad you told me. What do you think might be going on now, given everything we've talked about?"
+  },
+  {
+   "role": "patient",
+   "text": "I just need some vitamins, that's all."
+  },
+  {
+   "role": "doctor",
+   "text": "Vitamins alone may not explain it. I'd like to test your blood and urine for sugar levels today. Would you be comfortable with that, and do you have any questions about the needles?"
+  },
+  {
+   "role": "patient",
+   "text": "Actually, I drink three cans of sugary energy drinks on shift and eat fast food most evenings; I've lost 4 kg without trying."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for being honest about that. Four kilos lost without trying is important, so we'll check your blood sugar and kidneys. Is there anything else you think I should know before we do?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's about it, really."
+  }
+ ],
+ "state": {
+  "trust": 0.708,
+  "unlocked": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "true",
+   "family_ice": "true",
+   "vision_infections": "true"
+  },
+  "said": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "true",
+   "family_ice": "true",
+   "vision_infections": "true"
+  },
+  "asked": {
+   "cc_fatigue_osmotic": 6,
+   "diet_lifestyle": 7,
+   "family_ice": 2,
+   "vision_infections": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "been brings coming for going has hi how in long on thanks this today what",
+   "about any appetite can change diet few have hear i'm in last me months noticed okay or over tell that to weight",
+   "alcohol all at can check drink how i'd like looser matter much or smoke that to trousers",
+   "any anyone at day diabetes does family four have in kidney litres lot night or pee problems that's thyroid to up",
+   "going i is on that think understand what worries",
+   "any are blurred but can eyes four have litres night nightly not noticed of or problems shifts that tiredness toilet trips usually vision water with",
+   "any around genitals groin had have infections itching like or recently thanks that's thrush useful",
+   "any before blood c had have hba know last numbers okay or sugar tests",
+   "any are at bmi can could current height i me medication moment out taking tell weight work",
+   "any are no on problem regular roughly say tablets weigh what would",
+   "any are counter even medication on or over regular tablets take time",
+   "all ask at can changed concentration good has how i is mood night or sleep",
+   "about be everything given glad going i'm me might now on talked think told we've what",
+   "about alone any be blood comfortable explain for have i'd it levels like may needles not questions sugar test that to today urine vitamins with would",
+   "about anything before being blood check else for four honest i important is kidneys kilos know lost should sugar thank that there think trying we we'll without"
+  ],
+  "warm": 7,
+  "last": [
+   "diet_lifestyle"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.708,
+   "last_opener": "well",
+   "turn": 15,
+   "history": [
+    "well",
+    "direct",
+    "laugh",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.597,
+    "drift": [
+     -0.356,
+     0.26,
+     0.252
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, thanks for coming in. What brings you in today, and how long has this been going on?",
+   "patient": "Uh, I\u2014 it was, it started a couple months ago. Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep.",
+   "ms": 3518,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, I'm sorry to hear that. Can you tell me about your weight over the last few months, and have you noticed any change in your appetite or diet?",
+   "patient": "I eat pretty normally, maybe a bit rushed at work. Trousers feel a bit looser, but that's no bad thing.",
+   "ms": 3469,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.4,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Looser trousers can matter, so I'd like to check that. How much do you drink, and do you drink alcohol or smoke at all?",
+   "patient": "Well... I drink about four litres of water every day, and I get up three or four times every night to pee. Um, I don't smoke, and I have a beer or two on weekends.",
+   "ms": 3545,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Four litres a day and up at night to pee, that's a lot. Does anyone in your family have diabetes, or any thyroid or kidney problems?",
+   "patient": "Yeah, my older brother has Type 2 diabetes and lost a toe last year; I'm terrified of needles and losing my foot.",
+   "ms": 3401,
+   "fact_ids": [
+    "family_ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand that worries you. What do you think is going on?",
+   "patient": "I'm sure it's just the night shifts catching up with me.",
+   "ms": 3094,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Night shifts can do that, but four litres of water and nightly toilet trips are not usually just tiredness. Have you noticed any blurred vision, or problems with your eyes?",
+   "patient": "Uh, yeah, my vision gets a bit blurry at the end of the day. Also, a small cut on my shin took about three weeks to heal.",
+   "ms": 3515,
+   "fact_ids": [
+    "vision_infections"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks, that's useful. Have you had any infections recently, like thrush, or itching around the groin or genitals?",
+   "patient": "No, nothing like that.",
+   "ms": 2999,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Have you had any blood tests before, and do you know your last blood sugar or HbA1c numbers?",
+   "patient": "Not that I can remember.",
+   "ms": 3006,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Could you tell me your current weight and height, so I can work out your BMI? And are you taking any medication at the moment?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 4944,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [
+    "empty reply"
+   ],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No problem. Roughly, what would you say you weigh, and are you on any regular tablets?",
+   "patient": "Sorry, let me think about that.",
+   "ms": 4248,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [
+    "number not allowed: 85",
+    "medical term not in the case: pill"
+   ],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Take your time. Are you on any regular medication, or any tablets, even over the counter?",
+   "patient": "No tablets.",
+   "ms": 2924,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Good. Can I ask, how is your sleep at night, and has your mood or concentration changed at all?",
+   "patient": "Well... I wake up three times every night, and I feel drained all day.",
+   "ms": 3250,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.667,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm glad you told me. What do you think might be going on now, given everything we've talked about?",
+   "patient": "I just need some vitamins, that's all.",
+   "ms": 3030,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.657,
+   "mood": "open",
+   "why": [
+    "open question",
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Vitamins alone may not explain it. I'd like to test your blood and urine for sugar levels today. Would you be comfortable with that, and do you have any questions about the needles?",
+   "patient": "Actually, I drink three cans of sugary energy drinks on shift and eat fast food most evenings; I've lost 4 kg without trying.",
+   "ms": 7188,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.708,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for being honest about that. Four kilos lost without trying is important, so we'll check your blood sugar and kidneys. Is there anything else you think I should know before we do?",
+   "patient": "No, that's about it, really.",
+   "ms": 2916,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.708,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

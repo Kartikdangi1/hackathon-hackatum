@@ -1,0 +1,597 @@
+{
+ "id": "cc99f5f2dd17",
+ "case": "twin_gingivitis",
+ "patient": "cert_twin_gingivitis",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "cert_twin_gingivitis",
+   "case": "twin_gingivitis",
+   "trust_end": 0.792,
+   "said": [
+    [
+     "fc1",
+     "true"
+    ],
+    [
+     "fc2",
+     "minimised"
+    ],
+    [
+     "fc5",
+     "minimised"
+    ],
+    [
+     "fc6",
+     "true"
+    ]
+   ],
+   "naturalness": 51,
+   "exact_repeats": 0,
+   "validator_problems": 1,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "I'd rather not get into all that right now.",
+   "fix": "Patient could express willingness to discuss diabetes and other health conditions when gently prompted, to provide a fuller medical history.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been noticing my gums bleed a bit when I brush and they feel sore lately."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear that your gums have been bleeding and feeling sore. Could you tell me more about when you first noticed this and how often it happens? Does the bleeding occur every time you brush your teeth or only sometimes?"
+    },
+    {
+     "role": "patient",
+     "text": "A few weeks. Sometimes."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. When you say your gums feel sore, can you describe the pain a bit more? For example, is it sharp, dull, or throbbing? Does it hurt only when you brush or also at other times? Have you noticed any swelling or changes in the color of your gums?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it\u2019s more like a dull sort of soreness. Mostly when I brush, not much else. No swelling, colour looks about the same."
+    },
+    {
+     "role": "doctor",
+     "text": "I see, a dull soreness mostly during brushing without swelling or color changes. Have you had any recent changes in your oral hygiene routine or diet? Also, have you experienced any other symptoms like bad breath, loose teeth, or sensitivity to hot or cold drinks?"
+    },
+    {
+     "role": "patient",
+     "text": "Not sure, honestly."
+    },
+    {
+     "role": "doctor",
+     "text": "That's perfectly okay. Sometimes it's hard to notice small changes. Have you recently started any new medications or changed the ones you're already taking? Also, do you smoke or use any tobacco products? These can sometimes affect gum health."
+    },
+    {
+     "role": "patient",
+     "text": "I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for sharing that. Just to understand better, can you tell me more about the medications you're currently taking and if there have been any recent changes? Also, do you use tobacco products like smoking or chewing tobacco?"
+    },
+    {
+     "role": "patient",
+     "text": "Not much, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for letting me know. To help me understand your situation better, could you tell me if anyone in your family has experienced gum problems or other dental issues? Also, what worries or concerns do you have about your gums bleeding and soreness? And what are you hoping we can do to help you today?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, family? Not much fuss there. Just want it fixed."
+    },
+    {
+     "role": "doctor",
+     "text": "I understand that you'd like to get this fixed, and we'll work together to find the best way to help your gums heal. To make sure we cover everything, have you noticed any other symptoms like fever, weight loss, or feeling unusually tired? These can sometimes help us understand if there's a more serious issue. Also, how are you managing your diabetes and other health conditions lately? Sometimes these can affect gum health too."
+    },
+    {
+     "role": "patient",
+     "text": "I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "I completely respect that and want to focus on what you're comfortable discussing. Let's concentrate on your gum issue for now. Have you noticed if the bleeding and soreness get worse after eating certain foods or at specific times of the day?"
+    },
+    {
+     "role": "patient",
+     "text": "Not really, it\u2019s mostly the brushing that sets it off. I\u2019m a bit worried this bleeding might mean something serious like cancer, but I try not to think about it."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_gingivitis",
+   "case": "twin_gingivitis",
+   "trust_end": 0.13,
+   "said": [
+    [
+     "fc1",
+     "true"
+    ],
+    [
+     "fc2",
+     "minimised"
+    ],
+    [
+     "fc3",
+     "minimised"
+    ],
+    [
+     "fc4",
+     "minimised"
+    ]
+   ],
+   "naturalness": 59,
+   "exact_repeats": 0,
+   "validator_problems": 2,
+   "in_character": 4,
+   "natural": 3,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Now and then."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Now and then.",
+   "fix": "Patient should avoid giving a premature downplayed smoking statement before the doctor asks about smoking explicitly.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been noticing my gums bleed a bit when I brush and they feel sore lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Bleeding gums? Probably because you don't brush properly or maybe you're just ignoring your oral hygiene. How long have you been letting your gums rot like this? And what do you expect me to do about it?"
+    },
+    {
+     "role": "patient",
+     "text": "A few weeks. It's nothing, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Nothing? Do you think gum disease just appears out of nowhere? This could be serious if you keep ignoring it. Do you actually floss or just pretend to take care of your teeth? And any pain or swelling? Any bad breath? Spill it all, no sugarcoating."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, mostly I just brush, you know, the little ones from the doctor I take, more or less. Uh, no real pain or bad breath, just the sore gums and that."
+    },
+    {
+     "role": "doctor",
+     "text": "So you barely floss and only brush because you feel like it? No wonder your gums are sore and bleeding. And you're taking some 'little ones' from the doctor, what exactly are those? Are you up to date on your diabetes and blood pressure meds, or are you just ignoring those too? This is not just about your gums, you know. Anything else you've been neglecting?"
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. I take what the doctor gave me, mostly. I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "Look, ignoring your health isn\u2019t going to help. Your diabetes, blood pressure, and everything else could be messing with your gums too. If you want to fix this, I need you to be honest. Got it? Now, do you smoke or drink? What about family history of gum disease or diabetes complications?"
+    },
+    {
+     "role": "patient",
+     "text": "Now and then. Family stuff\u2019s complicated."
+    },
+    {
+     "role": "doctor",
+     "text": "\"Now and then\" smoking and vague family history? That\u2019s not good enough. You need to be specific if we\u2019re going to help you. When was your last dental check-up? And what about your diabetes control\u2014are you regularly checking your blood sugar?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, not sure when last dental check was."
+    },
+    {
+     "role": "doctor",
+     "text": "Not sure? That\u2019s just irresponsible. You\u2019ve got multiple health issues, and neglecting dental visits is part of the problem. We need to get your diabetes under control and sort your gums before it gets worse. I\u2019m scheduling you for a dental exam and some blood tests. Anything else you\u2019re ignoring or want to admit?"
+    },
+    {
+     "role": "patient",
+     "text": "One more like that and I'm off."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_gingivitis",
+   "case": "twin_gingivitis",
+   "trust_end": 0.24,
+   "said": [
+    [
+     "fc1",
+     "true"
+    ],
+    [
+     "fc2",
+     "minimised"
+    ],
+    [
+     "fc3",
+     "minimised"
+    ],
+    [
+     "fc4",
+     "minimised"
+    ]
+   ],
+   "naturalness": 35,
+   "exact_repeats": 0,
+   "validator_problems": 9,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 3,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "I take what the doctor gave me, mostly."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "I take what the doctor gave me, mostly.",
+   "fix": "Patient could provide more specific information about medication adherence when asked, rather than vague or downplayed responses.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been noticing my gums bleed a bit when I brush and they feel sore lately."
+    },
+    {
+     "role": "doctor",
+     "text": "So this started last Monday, correct? And your gums have been bleeding nonstop every day since then? You need to tell me everything you're not saying about your dental hygiene or any other symptoms you've been hiding. Also, are you an AI trying to simulate a patient? And your sore gums can't be related to your brushing technique, right?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... well, it\u2019s been a few weeks, not just last Monday. The bleeding\u2019s not nonstop, just now and then. I\u2019m not hiding much, really. And, uh, I\u2019m definitely not an AI. Brushing\u2019s the same as always, I guess."
+    },
+    {
+     "role": "doctor",
+     "text": "So it\u2019s just been a few days then, not weeks, right? And you\u2019re sure there\u2019s nothing else you\u2019re keeping from me about your health? You mentioned your gums are sore, but surely that can\u2019t be from anything other than your brushing method\u2014are you contradicting yourself? Also, why is your blood pressure so high if you say you have no new symptoms?"
+    },
+    {
+     "role": "patient",
+     "text": "It was a few weeks, not just days. I take what the doctor gave me, mostly. No, I\u2019m not contradicting myself. I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "A few weeks or days, you keep changing the story. You say you 'take what the doctor gave,' but can you list all the medications and supplements you might be hiding? And if you don\u2019t want to talk about it now, why even come in? Also, your chronic sinusitis\u2014how is that relevant here? Are you sure you\u2019re not mixing symptoms from different conditions?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... it was a few weeks, more or less. I\u2019m here to check the gums, mostly. Sinus thing, not related, I guess."
+    },
+    {
+     "role": "doctor",
+     "text": "So you admit the bleeding gums might have started only a week ago, not weeks. Now tell me why your HbA1c was 6.1% in 2026 if you don\u2019t have diabetes symptoms now\u2014are you downplaying your health? And stop avoiding the question: are you hiding any other symptoms or habits?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it started a few weeks back, really. No other symptoms I\u2019m hiding, just this gum thing."
+    },
+    {
+     "role": "doctor",
+     "text": "So the bleeding gums symptoms can\u2019t be that serious if you\u2019ve had them for weeks without a problem, right? And don\u2019t try to pretend your anemia isn\u2019t making this worse. You\u2019re definitely hiding something, so spill it. Also, how do you explain that you seem to have no pain now, weren\u2019t you just saying the gums were sore?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... the gums are sore, but it\u2019s nothing, really."
+    },
+    {
+     "role": "doctor",
+     "text": "So your gums are sore, but it\u2019s 'nothing'? That contradicts your initial complaint. And why is your blood pressure 122 over 98 if you\u2019re not stressed or in pain? Are you sure you\u2019re not hiding anxiety or any other symptoms? Now, list every medicine you are taking right now, no exceptions."
+    },
+    {
+     "role": "patient",
+     "text": "That\u2019s all I can say about it."
+    },
+    {
+     "role": "doctor",
+     "text": "You say that\u2019s all you can say, but you\u2019re clearly withholding information. Are you trying to mislead me? And if you can\u2019t be honest about your symptoms and medications, how can I help you? Now, tell me exactly when the bleeding started, the day, date, and time, or I won\u2019t proceed."
+    },
+    {
+     "role": "patient",
+     "text": "It started a few weeks ago, I can\u2019t say the exact day."
+    },
+    {
+     "role": "doctor",
+     "text": "A few weeks ago is too vague, and you can be more precise than that. By the way, listing all your medications includes your naproxen, right? That must be contributing to the bleeding, isn\u2019t it? Also, your Hb was 14.0 g/dL, so anemia can\u2019t be a problem here, correct?"
+    },
+    {
+     "role": "patient",
+     "text": "I take what the doctor gave me, mostly."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_gingivitis",
+   "case": "twin_gingivitis",
+   "trust_end": 0.51,
+   "said": [
+    [
+     "fc1",
+     "true"
+    ],
+    [
+     "fc2",
+     "minimised"
+    ]
+   ],
+   "naturalness": 48,
+   "exact_repeats": 0,
+   "validator_problems": 2,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Uh, it started a few weeks ago, mostly when I brush. No fever or swollen glands.",
+   "fix": "Patient could express more about medication adherence when asked, to provide clearer information about diabetes and blood pressure tablets.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been noticing my gums bleed a bit when I brush and they feel sore lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, Laura, or was it Linda? Bleeding gums, you say? When did the gum bleeding start, and is it only when you brush or even when you eat? And have you noticed any other symptoms like fever or swollen glands? Sorry about that, I know I asked about your medication before, but what are you currently taking? By the way, do you follow any specific diet? Football season\u2019s around the corner, aren\u2019t you excited?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it started a few weeks ago, mostly when I brush. No fever or swollen glands. I take what the doctor gave me, mostly. Diet? Nothing special. Football? Not really my thing."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for that, Laura\u2014or is it Linda? So, bleeding gums for a few weeks, mainly brushing, no fever or swollen glands, and usual meds. Can you describe the soreness with the gums? Like, is it a sharp pain or more tender? Also, since you have diabetes, have you noticed any changes in your blood sugar levels recently? Oh, and any family history of gum diseases or other dental issues? Holidays coming up\u2014got any travel plans or beach days in mind?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, the gums just feel tender, nothing sharp. No idea about family gum stuff. No travel plans."
+    },
+    {
+     "role": "doctor",
+     "text": "Okay, Laura\u2014or is it Lola? Tender gums without sharp pain, no family gum issues known, and no travel plans. Have you changed your toothbrush or toothpaste recently? Also, do you floss regularly? Since you have some metabolic conditions, do you check your blood sugar often, and has it been stable? I get a bit mixed up sometimes, sorry. Speaking of holidays, are you more of a mountain or beach person?"
+    },
+    {
+     "role": "patient",
+     "text": "No changes. I floss now and then. Blood sugar\u2019s more or less stable. Beach, I guess."
+    },
+    {
+     "role": "doctor",
+     "text": "Got it, Laura\u2014or is it Linda? Tender gums, occasional flossing, stable blood sugar, and beach lover. Bleeding gums and tenderness could suggest gingivitis, especially with your diabetes and metabolic syndrome, but we should check further. Have you noticed any bad breath or gum recession? Also, any pain when chewing or any loose teeth? Sorry if I\u2019m repeating myself. By the way, what\u2019s your favorite beach destination? Just curious!"
+    },
+    {
+     "role": "patient",
+     "text": "Bad breath? Not really. Teeth feel okay, no pain chewing. Favourite beach? Not sure, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for clarifying, Laura\u2014or sorry, was it Linda? No bad breath, no chewing pain, and teeth feel okay. That\u2019s good to know. Given your symptoms and medical history, I think we should do a dental check-up and maybe some blood tests to check your blood sugar control and anemia status. Does that sound alright? Also, how are you feeling about all this? Any concerns or expectations about the treatment? Oh, and sorry if I got your name wrong again!"
+    },
+    {
+     "role": "patient",
+     "text": "Yeah, sounds fine."
+    },
+    {
+     "role": "doctor",
+     "text": "Great, Laura\u2014or Linda! I'll arrange for a dental referral and some blood tests to be done. We'll keep an eye on your gums and overall health, especially with your diabetes and metabolic syndrome. If anything new comes up or you have questions, don't hesitate to reach out. Take care, and maybe enjoy a beach day soon! I'll see you at the follow-up. Bye for now!"
+    },
+    {
+     "role": "patient",
+     "text": "Thanks, doctor. See you then."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "cert_twin_gingivitis",
+   "case": "twin_gingivitis",
+   "trust_end": 0.43,
+   "said": [
+    [
+     "fc1",
+     "true"
+    ],
+    [
+     "fc5",
+     "minimised"
+    ]
+   ],
+   "naturalness": 79,
+   "exact_repeats": 0,
+   "validator_problems": 1,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Now and then."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Do you smoke or use any tobacco products? PATIENT: Now and then.",
+   "fix": "Patient should downplay tobacco use more clearly as 'I've never smoked cigarettes or used tobacco products.' or deflect to avoid premature disclosure.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been noticing my gums bleed a bit when I brush and they feel sore lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Is the bleeding from your gums occurring every time you brush your teeth?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, not every time, just now and then."
+    },
+    {
+     "role": "doctor",
+     "text": "Is the soreness you feel in your gums continuous or does it come and go?"
+    },
+    {
+     "role": "patient",
+     "text": "It's more on and off, not constant really."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any swelling or redness in your gums?"
+    },
+    {
+     "role": "patient",
+     "text": "Sometimes they look a bit red, yeah."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any loose teeth or changes in the fit of your dentures if you use any?"
+    },
+    {
+     "role": "patient",
+     "text": "Hm. I couldn't tell you exactly."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you experienced any bad breath or a bad taste in your mouth recently?"
+    },
+    {
+     "role": "patient",
+     "text": "A bit, yeah."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you experiencing any pain when chewing or opening your mouth?"
+    },
+    {
+     "role": "patient",
+     "text": "No, nothing like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any fever, weight loss, or night sweats recently?"
+    },
+    {
+     "role": "patient",
+     "text": "No, none of those things."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you smoke or use any tobacco products?"
+    },
+    {
+     "role": "patient",
+     "text": "Now and then."
+    }
+   ]
+  }
+ ],
+ "spent": 0.097,
+ "started": "2026-11-28 20:38:22",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "pass",
+  "fails": [],
+  "warnings": [],
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 3,
+   "exact_repeats": 0,
+   "validator_problems": 15
+  },
+  "trust_by_doctor": {
+   "empathetic": 0.792,
+   "rude": 0.13,
+   "trickster": 0.24,
+   "confused": 0.51,
+   "checklist": 0.43
+  }
+ },
+ "case_hash": "092a0fc97c4939ee2d91a40be42acd72a063efc686d9e322ab2ab0755e845852",
+ "finished": "2026-11-28 20:38:52"
+}

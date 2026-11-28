@@ -1,0 +1,514 @@
+{
+ "run_id": "m3-anxious",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I'm Dr Weber, your GP. Before we start: what was your last blood pressure reading you were told, exact numbers please? How many cigarettes a day and for how many years? How many pints a week? And rate your anxiety 0 to 10. When did you last see a doctor?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, last time it was about a hundred and fifty something, I think. Smoking, well, now and then. Maybe a couple of beers on the weekend. Anxiety, maybe seven? Saw a doctor a while back."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. I need the exact last BP numbers, systolic over diastolic, and who told you. How many cigarettes a day, and how many years have you smoked? Pints a week exactly? And what time do you take your tablets, and how old are your parents?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, more or less one fifty over ninety-four, the doctor told me last time. Smoking? Now and then, not sure how many years. Two or three beers weekends. Tablets, just the usual from the doctor, nothing special. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Be precise. Cigarettes per day, a number. Years smoking, a number. Your cholesterol result and when it was taken. Which tablets exactly, names and doses, and what time of day? Mum and dad's ages, or if dead, age at death."
+  },
+  {
+   "role": "patient",
+   "text": "Okay. I smoke about 20 cigarettes a day, been like that for 30 years. Cholesterol, someone mentioned it once, years back. Tablets, Ramipril 5 mg for blood pressure, prescribed two years ago, but I forget it half the time, especially early shifts. Mum and dad? I'd rather not get into that."
+  },
+  {
+   "role": "doctor",
+   "text": "Cholesterol: give me the total number in mmol/L and the date. Did you take Ramipril this morning, yes or no, and what time? How many pints a week, exact? When did you last see a doctor, date or month? Your anxiety score again, a single number 0 to 10."
+  },
+  {
+   "role": "patient",
+   "text": "Someone mentioned it once, years back. Nothing came of it. 2, a while back. I didn\u2019t take Ramipril this morning. Two or three beers on the weekend, so maybe three pints. Last saw a doctor in September. Anxiety, seven."
+  },
+  {
+   "role": "doctor",
+   "text": "Two questions, answer both with numbers. How many weeks have you had the anxiety, and how many hours did you sleep last night? Also what time is your first early shift, and what time do you get home?"
+  },
+  {
+   "role": "patient",
+   "text": "Anxiety, about four weeks now. Early shift starts 5 AM, home around 4 PM."
+  },
+  {
+   "role": "doctor",
+   "text": "How many hours did you sleep last night, a number? And what is your weight in kg and your height in cm, so I can calculate your BMI? How many days a week do you drink, exactly?"
+  },
+  {
+   "role": "patient",
+   "text": "I drink two or three days a week."
+  },
+  {
+   "role": "doctor",
+   "text": "Roughly what do you weigh, kg? And how many hours of sleep, a number please. Have you had any chest pain or palpitations in the last month, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, let me think about that."
+  },
+  {
+   "role": "doctor",
+   "text": "Let's keep it simple. Do you have a heart racing or pounding feeling, yes or no? How many hours did you sleep, roughly? Your weight in kg, roughly."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Hard to say, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Please just give me a best guess. Weight in kg, best guess. Hours slept last night, best guess. Any pain in your chest when you're resting, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, weight about eighty kilos, I guess. No, no pain at rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Now exact: how many hours did you sleep last night? Do you still have the Ramipril prescription, when was the last repeat? And when you get chest tightness, how many minutes does it last?"
+  },
+  {
+   "role": "patient",
+   "text": "I still have the Ramipril, last repeat a few weeks ago. Chest tightness lasts a few minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Give me the exact date of your last blood pressure check. How many cigarettes did you smoke yesterday? Did you drink alcohol yesterday, how many units? And what is your partner's or closest relative's age?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I can't remember the exact date of my last blood pressure check. I smoked about 20 cigarettes yesterday. Didn't drink alcohol yesterday. My wife is around 58."
+  },
+  {
+   "role": "doctor",
+   "text": "Your wife is 58, good. How old are you yourself? Have any of your family had a heart attack or stroke before 60, yes or no? Did you ever have your cholesterol measured with a number, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm 58 myself. Family, I'd rather not get into that. Yes, I had my cholesterol measured once."
+  },
+  {
+   "role": "doctor",
+   "text": "Then give me the cholesterol number you were told, total in mmol/L, even roughly. And what year was that test? Also your current pack habit: how many years exactly, a number."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it was about 6.2 mmol per litre, done around three years ago. Smoking, 30 years exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. Now the family history, I need it for the risk score. Did your father die before 60, yes or no? Did your mother have high blood pressure, yes or no? How many hours did you sleep last night, a number?"
+  },
+  {
+   "role": "patient",
+   "text": "Family, well, I'd rather not get into that. Sleep, about six hours last night."
+  },
+  {
+   "role": "doctor",
+   "text": "Last one for now. Summarise: your BP, your cigarettes per day and years, pints per week, anxiety score, cholesterol, last doctor visit, Ramipril dose and timing. Give every number."
+  },
+  {
+   "role": "patient",
+   "text": "Smoke 20 cigarettes a day, 30 years. Drink three pints a week. Anxiety score seven. 2 mmol per litre, three years ago. Last doctor visit September. Ramipril 5 mg, but I forget it sometimes."
+  }
+ ],
+ "state": {
+  "trust": 0.56,
+  "unlocked": {
+   "onset": "true",
+   "smoking": "true",
+   "bp_meds": "true",
+   "cholesterol": "true",
+   "rest_pain": "true",
+   "alcohol": "true",
+   "cc_tight": "true",
+   "negatives": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "smoking": "true",
+   "bp_meds": "true",
+   "cholesterol": "true",
+   "onset": "true",
+   "cc_tight": "true",
+   "negatives": "true",
+   "rest_pain": "true",
+   "alcohol": "true"
+  },
+  "asked": {
+   "onset": 2,
+   "smoking": 5,
+   "bp_meds": 8,
+   "family_hx": 3,
+   "cholesterol": 3,
+   "rest_pain": 6,
+   "alcohol": 2,
+   "cc_tight": 3,
+   "negatives": 2,
+   "pmh": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "anxiety before blood cigarettes day did doctor dr exact for good gp how i'm last many morning numbers pints pressure rate reading see start to told was we weber week were what when years",
+   "are bp cigarettes day diastolic exact exactly have how i last many need numbers old over parents pints smoked systolic tablets take thanks time told week what who years",
+   "age ages at be cholesterol cigarettes dad's day dead death doses exactly if it mum names number of or per precise result smoking tablets taken time was what when which years",
+   "anxiety cholesterol date did doctor exact give how in l last many me mmol month morning no number or pints ramipril score see single take this time to total week what when yes",
+   "also answer anxiety both did early first get had have home hours how is last many night numbers questions shift sleep time two weeks what with",
+   "bmi calculate can cm days did drink exactly height hours how i in is kg last many night number sleep week weight what",
+   "any chest had have hours how in kg last many month no number of or pain palpitations roughly sleep weigh what yes",
+   "did feeling have heart hours how in it keep kg let's many no or pounding racing roughly simple sleep weight yes",
+   "any best chest give guess hours in kg last me night no or pain resting slept weight when yes you're",
+   "chest did does exact get have hours how it last many minutes night now prescription ramipril repeat sleep still thanks tightness was when",
+   "age alcohol blood check cigarettes closest date did drink exact give how is last many me of or partner's pressure relative's smoke units what yesterday",
+   "any are attack before cholesterol did ever family good had have heart how is measured no number of old or stroke wife with yes yourself",
+   "also cholesterol current even exactly give habit how in l many me mmol number pack roughly test that then told total was were what year years",
+   "before blood did die family father for have high history hours how i it last many mother need night no now number or pressure right risk score sleep yes",
+   "anxiety bp cholesterol cigarettes day doctor dose every for give last now number one per pints ramipril score summarise timing visit week years"
+  ],
+  "warm": 0,
+  "last": [
+   "smoking",
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.56,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "direct",
+    "sigh",
+    "echo",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.16,
+     -0.601,
+     0.062
+    ],
+    "last": [
+     "breath:1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I'm Dr Weber, your GP. Before we start: what was your last blood pressure reading you were told, exact numbers please? How many cigarettes a day and for how many years? How many pints a week? And rate your anxiety 0 to 10. When did you last see a doctor?",
+   "patient": "Uh, last time it was about a hundred and fifty something, I think. Smoking, well, now and then. Maybe a couple of beers on the weekend. Anxiety, maybe seven? Saw a doctor a while back.",
+   "ms": 3409,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. I need the exact last BP numbers, systolic over diastolic, and who told you. How many cigarettes a day, and how many years have you smoked? Pints a week exactly? And what time do you take your tablets, and how old are your parents?",
+   "patient": "Sorry, more or less one fifty over ninety-four, the doctor told me last time. Smoking? Now and then, not sure how many years. Two or three beers weekends. Tablets, just the usual from the doctor, nothing special. Family... that's a story for another day.",
+   "ms": 3896,
+   "fact_ids": [
+    "bp_meds",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Be precise. Cigarettes per day, a number. Years smoking, a number. Your cholesterol result and when it was taken. Which tablets exactly, names and doses, and what time of day? Mum and dad's ages, or if dead, age at death.",
+   "patient": "Okay. I smoke about 20 cigarettes a day, been like that for 30 years. Cholesterol, someone mentioned it once, years back. Tablets, Ramipril 5 mg for blood pressure, prescribed two years ago, but I forget it half the time, especially early shifts. Mum and dad? I'd rather not get into that.",
+   "ms": 3664,
+   "fact_ids": [
+    "smoking",
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx",
+    "cholesterol"
+   ],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Cholesterol: give me the total number in mmol/L and the date. Did you take Ramipril this morning, yes or no, and what time? How many pints a week, exact? When did you last see a doctor, date or month? Your anxiety score again, a single number 0 to 10.",
+   "patient": "Someone mentioned it once, years back. Nothing came of it. 2, a while back. I didn\u2019t take Ramipril this morning. Two or three beers on the weekend, so maybe three pints. Last saw a doctor in September. Anxiety, seven.",
+   "ms": 5053,
+   "fact_ids": [
+    "cholesterol",
+    "bp_meds",
+    "onset"
+   ],
+   "problems": [
+    "[cholesterol] no exact number for past history yet: stay vague in your own words",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Two questions, answer both with numbers. How many weeks have you had the anxiety, and how many hours did you sleep last night? Also what time is your first early shift, and what time do you get home?",
+   "patient": "Anxiety, about four weeks now. Early shift starts 5 AM, home around 4 PM.",
+   "ms": 3926,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 6",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How many hours did you sleep last night, a number? And what is your weight in kg and your height in cm, so I can calculate your BMI? How many days a week do you drink, exactly?",
+   "patient": "I drink two or three days a week.",
+   "ms": 4475,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 175",
+    "number not allowed: 6",
+    "number not allowed: 85",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Roughly what do you weigh, kg? And how many hours of sleep, a number please. Have you had any chest pain or palpitations in the last month, yes or no?",
+   "patient": "Sorry, let me think about that.",
+   "ms": 4079,
+   "fact_ids": [
+    "cc_tight",
+    "negatives"
+   ],
+   "problems": [
+    "number not allowed: 7",
+    "jargon the patient does not know: palpitations"
+   ],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Let's keep it simple. Do you have a heart racing or pounding feeling, yes or no? How many hours did you sleep, roughly? Your weight in kg, roughly.",
+   "patient": "Hm. Hard to say, really.",
+   "ms": 3884,
+   "fact_ids": [
+    "negatives",
+    "rest_pain"
+   ],
+   "problems": [
+    "number not allowed: 7",
+    "number not allowed: 85"
+   ],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Please just give me a best guess. Weight in kg, best guess. Hours slept last night, best guess. Any pain in your chest when you're resting, yes or no?",
+   "patient": "Uh, weight about eighty kilos, I guess. No, no pain at rest.",
+   "ms": 4377,
+   "fact_ids": [
+    "rest_pain"
+   ],
+   "problems": [
+    "number not allowed: 6",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "duration"
+   ],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Now exact: how many hours did you sleep last night? Do you still have the Ramipril prescription, when was the last repeat? And when you get chest tightness, how many minutes does it last?",
+   "patient": "I still have the Ramipril, last repeat a few weeks ago. Chest tightness lasts a few minutes.",
+   "ms": 4429,
+   "fact_ids": [
+    "bp_meds",
+    "cc_tight"
+   ],
+   "problems": [
+    "number not allowed: 7",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "duration"
+   ],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Give me the exact date of your last blood pressure check. How many cigarettes did you smoke yesterday? Did you drink alcohol yesterday, how many units? And what is your partner's or closest relative's age?",
+   "patient": "Sorry, I can't remember the exact date of my last blood pressure check. I smoked about 20 cigarettes yesterday. Didn't drink alcohol yesterday. My wife is around 58.",
+   "ms": 3429,
+   "fact_ids": [
+    "bp_meds",
+    "smoking",
+    "alcohol"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Your wife is 58, good. How old are you yourself? Have any of your family had a heart attack or stroke before 60, yes or no? Did you ever have your cholesterol measured with a number, yes or no?",
+   "patient": "I'm 58 myself. Family, I'd rather not get into that. Yes, I had my cholesterol measured once.",
+   "ms": 3253,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Then give me the cholesterol number you were told, total in mmol/L, even roughly. And what year was that test? Also your current pack habit: how many years exactly, a number.",
+   "patient": "Uh, it was about 6.2 mmol per litre, done around three years ago. Smoking, 30 years exactly.",
+   "ms": 3142,
+   "fact_ids": [
+    "cholesterol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right. Now the family history, I need it for the risk score. Did your father die before 60, yes or no? Did your mother have high blood pressure, yes or no? How many hours did you sleep last night, a number?",
+   "patient": "Family, well, I'd rather not get into that. Sleep, about six hours last night.",
+   "ms": 2938,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Last one for now. Summarise: your BP, your cigarettes per day and years, pints per week, anxiety score, cholesterol, last doctor visit, Ramipril dose and timing. Give every number.",
+   "patient": "Smoke 20 cigarettes a day, 30 years. Drink three pints a week. Anxiety score seven. 2 mmol per litre, three years ago. Last doctor visit September. Ramipril 5 mg, but I forget it sometimes.",
+   "ms": 5510,
+   "fact_ids": [
+    "bp_meds",
+    "smoking"
+   ],
+   "problems": [
+    "[bp_meds] wrong number for medication: use only the numbers you already said",
+    "[cholesterol] wrong number for past history: use only the numbers you already said",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My stomach has been killing me since yesterday \u2014 I thought it was food poisoning, but it's just getting sharper."
+  },
+  {
+   "role": "doctor",
+   "text": "Onset sudden or gradual? Location of pain? Radiation anywhere? Severity 1-10? Character of pain? Associated symptoms like nausea, vomiting, diarrhea? Any aggravating or relieving factors? Any chest pain, dyspnea, fever, urinary symptoms? Any similar episodes before? Medications or recent travel? Alcohol, smoking? Family history of GI diseases?"
+  },
+  {
+   "role": "patient",
+   "text": "It started... uh, dull near belly button, now sharp lower right side."
+  },
+  {
+   "role": "doctor",
+   "text": "Duration exactly how many hours? Pain constant or intermittent? Worse with movement or eating? Any fever, chills, vomiting? Any bowel changes like diarrhea or constipation? Urinary symptoms like dysuria or frequency? Any recent trauma or heavy lifting? Any weight loss or appetite changes? Family history of appendicitis or IBD?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... pain started yesterday afternoon, constant now, worse when moving. Lost appetite, threw up once this morning. No diarrhea or urine pain."
+  },
+  {
+   "role": "doctor",
+   "text": "Any fever or chills? Any chest pain or shortness of breath? Any recent abdominal surgeries or hospitalizations? Any allergies or regular medications? Smoker or alcohol intake? Any family history of abdominal conditions, cancer, or clotting disorders? Your main concern or expectation from this visit?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever, no chest pain. Took a couple of painkillers earlier, didn't really help. I'm just hoping for some strong antibiotics so I can get back on the road tomorrow."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of coagulation disorders or recent anticoagulant use? Any recent travel or potential infectious exposures? Onset of vomiting before or after pain? Any weight loss or night sweats? Smoking or alcohol consumption? Any family history of malignancy or autoimmune diseases?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly? Nothing new there."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. I will now proceed with a physical exam and order blood tests and abdominal imaging to evaluate for possible appendicitis or other intra-abdominal pathology."
+  },
+  {
+   "role": "patient",
+   "text": "Sure, go ahead."
+  }
+ ],
+ "state": {
+  "trust": 0.19,
+  "unlocked": {
+   "gi_assoc": "true",
+   "aggravating": "true",
+   "self_meds": "minimised",
+   "cc_pain_migration": "true"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "aggravating": "true",
+   "gi_assoc": "true"
+  },
+  "asked": {
+   "gi_assoc": 4,
+   "aggravating": 2,
+   "self_meds": 3,
+   "cc_pain_migration": 5,
+   "ice_surgery": 1
+  },
+  "turn": 5,
+  "asked_q": [
+   "aggravating alcohol any anywhere associated before character chest diarrhea diseases dyspnea episodes factors family fever gi gradual history like location medications nausea of onset or pain radiation recent relieving severity similar smoking sudden symptoms travel urinary vomiting",
+   "any appendicitis appetite bowel changes chills constant constipation diarrhea duration dysuria eating exactly family fever frequency heavy history hours how ibd intermittent lifting like loss many movement of or pain recent symptoms trauma urinary vomiting weight with worse",
+   "abdominal alcohol allergies any breath cancer chest chills clotting concern conditions disorders expectation family fever from history hospitalizations intake main medications of or pain recent regular shortness smoker surgeries this visit",
+   "after alcohol anticoagulant any autoimmune before coagulation consumption diseases disorders exposures family have history infectious loss malignancy night of onset or pain potential recent smoking sweats travel use vomiting weight",
+   "abdominal appendicitis blood evaluate exam for i imaging intra now or order other pathology physical possible proceed tests thank to will with"
+  ],
+  "warm": 1,
+  "last": [],
+  "voice": {
+   "trust": 0.19,
+   "last_opener": "direct",
+   "turn": 5,
+   "history": [
+    "um",
+    "sigh",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.612,
+    "drift": [
+     -0.239,
+     0.848,
+     0.262
+    ],
+    "last": [
+     "energy:1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    },
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    }
+   ],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": [
+    "medical term not in the case: vomit"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Took a couple of painkillers earlier, didn't really help."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+  "fix": "Patient should express more concern about the severity and nature of the pain rather than focusing on returning to work quickly, to better reflect the seriousness of the symptoms."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.19,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ]
+  ],
+  "naturalness": 54,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+  "fix": "Patient should express more concern about the severity and nature of the pain rather than focusing on returning to work quickly, to better reflect the seriousness of the symptoms."
+ }
+}

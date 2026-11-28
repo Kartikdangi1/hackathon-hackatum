@@ -1,0 +1,427 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "It's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming."
+  },
+  {
+   "role": "doctor",
+   "text": "So you ignored this until your neighbour dragged you here? Fine. Let's get the basics. When did this breathlessness start exactly? Was it sudden or gradual? And what about any chest pain, palpitations, or dizziness? Don't leave out anything."
+  },
+  {
+   "role": "patient",
+   "text": "It crept up over about three weeks."
+  },
+  {
+   "role": "doctor",
+   "text": "Three weeks and you just decided to shrug it off until your neighbour pushed you? Typical. Any chest pain when you get puffed? Crushing, stabbing, or just discomfort? And what about dizziness or fainting? Don't waste my time with vague answers."
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain at rest or on the stairs. No dizziness or fainting either."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, at least you're not dropping dead from chest pain. But feeling puffed and gaining weight\u2014did you think to check your weight yourself? You're 3.2 kg heavier than 6 months ago. Have you been taking your furosemide regularly, or did you skip it because you felt fine? Be honest."
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "More or less? Do you think this is a game? When was the last time you actually got your furosemide from the pharmacy? Don't try to fib. I have the records. Your last refill was 9 weeks ago. So, you've been ignoring a key heart failure drug for over two months? Brilliant. Any other changes in your meds, or did you just stop the one that helps with fluid?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "I already told you, your last furosemide refill was 9 weeks ago. Stop wasting my time with vague answers. What about bisoprolol and ramipril? Are you taking those regularly or also skipping them? And what about your salt intake and fluid? Any recent changes? Speak up."
+  },
+  {
+   "role": "patient",
+   "text": "I get by, a bit of this and that."
+  },
+  {
+   "role": "doctor",
+   "text": "A bit of this and that? You're managing your heart failure like a lottery? That's stupid and dangerous. Do you smoke or drink alcohol? Do you have anyone helping you at home with your meds? And what about your knees\u2014are you still hobbling around like a broken machine or keeping active?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I\u2014 never smoked. A small beer on Sundays. I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "Never smoked and just a small beer on Sundays? Fine, at least that's not making it worse. But managing perfectly on your own doesn't mean you can neglect your meds or come in only when dragged by your neighbour. Do you know what your heart failure means for your daily life? What do you think is causing your breathlessness now? And what do you want me to do about it? Don't just downplay it."
+  },
+  {
+   "role": "patient",
+   "text": "Old age, I expect."
+  },
+  {
+   "role": "doctor",
+   "text": "Old age? That's your brilliant explanation for ignoring your heart failure worsening? Age doesn't just magically make you puffed on stairs and gain weight. You need to take this seriously. Alright, I've got enough for now. I'll get started on some tests and we'll see where this goes. Any questions before I move on? Speak up."
+  },
+  {
+   "role": "patient",
+   "text": "Um... no questions, doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Finally, no questions. Sit tight, I'm ordering some blood tests and a chest X-ray. Don't mess this up by missing your meds again."
+  },
+  {
+   "role": "patient",
+   "text": "Understood."
+  }
+ ],
+ "state": {
+  "trust": 0.29,
+  "unlocked": {
+   "onset": "true",
+   "cough_chest": "true",
+   "cc_breathless": "true",
+   "water_tablets": "minimised",
+   "ankles": "true",
+   "diet_salt": "minimised",
+   "smoking_alcohol": "true",
+   "fatigue_appetite": "minimised"
+  },
+  "said": {
+   "onset": "true",
+   "cc_breathless": "true",
+   "water_tablets": "minimised",
+   "ankles": "true",
+   "diet_salt": "minimised",
+   "smoking_alcohol": "true"
+  },
+  "asked": {
+   "onset": 6,
+   "cough_chest": 3,
+   "cc_breathless": 5,
+   "water_tablets": 7,
+   "ankles": 2,
+   "diet_salt": 1,
+   "smoking_alcohol": 2,
+   "fatigue_appetite": 1
+  },
+  "turn": 9,
+  "asked_q": [
+   "about any anything basics breathlessness chest did dizziness don't dragged exactly fine get gradual here ignored it leave let's neighbour or out pain palpitations start sudden this until was what when",
+   "about answers any chest crushing decided discomfort dizziness don't fainting get it my neighbour off or pain puffed pushed shrug stabbing three time to typical until vague waste weeks what when with",
+   "ago at be because been but check chest dead did dropping feeling felt fine from furosemide gaining have heavier honest it kg least months not or pain puffed regularly skip taking than think to weight you're yourself",
+   "actually ago any been brilliant changes did don't drug failure fib fluid for from furosemide game got have heart helps i ignoring in is key last less meds months more one or other over pharmacy records refill stop that think this time to try two was weeks when with you've",
+   "about ago already also answers any are bisoprolol changes fluid furosemide i intake last my or ramipril recent refill regularly salt skipping speak stop taking them those time told up vague was wasting weeks what with",
+   "about active alcohol anyone are around at bit broken dangerous drink failure have heart helping hobbling home keeping knees like lottery machine managing meds of or smoke still stupid that that's this what with you're",
+   "about at beer breathlessness but by can causing come daily doesn't don't downplay dragged failure fine for heart in is it know least life making managing me mean means meds neglect neighbour never not now on only or own perfectly small smoked sundays that's think to want what when worse",
+   "age alright any before brilliant doesn't enough explanation failure for gain get goes got heart i i'll i've ignoring magically make move need now old on puffed questions see seriously some speak stairs started take tests that's this to up we'll weight where worsening",
+   "blood by chest don't finally i'm meds mess missing no ordering questions ray sit some tests this tight up x"
+  ],
+  "warm": 0,
+  "last": [
+   "water_tablets"
+  ],
+  "voice": {
+   "trust": 0.29,
+   "last_opener": "oh",
+   "turn": 9,
+   "history": [
+    "oh",
+    "echo",
+    "um",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.342,
+    "drift": [
+     0.381,
+     -0.47,
+     0.024
+    ],
+    "last": [
+     "pace:1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": [
+    "repeats an earlier line word for word (\"I take the little tablets from the doctor, more or less.\"); say it differently"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "diet_salt",
+     "variant": "minimised",
+     "text": "I get by, a bit of this and that."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "I take the little tablets from the doctor, more or less."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient repeats vague answer about medication adherence without clarifying.",
+  "fix": "Patient should provide clearer information about stopping furosemide when asked about medication adherence."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.29,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "diet_salt",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 41,
+  "exact_repeats": 1,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient repeats vague answer about medication adherence without clarifying.",
+  "fix": "Patient should provide clearer information about stopping furosemide when asked about medication adherence."
+ }
+}

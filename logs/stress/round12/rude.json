@@ -1,0 +1,483 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, if your husband had to drag you here, maybe you should pay more attention to your own health. Now, what's this 'a bit tired' all about? Be specific, and don't waste my time with vague nonsense."
+  },
+  {
+   "role": "patient",
+   "text": "It's a tight band round my chest when I climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "A tight band around your chest? Sounds like you might be having angina, especially with your blood pressure and cholesterol. How long has this been going on? Do you get dizzy, sweaty, or short of breath? Don't lie to me."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it started last Tuesday on the stairs at school. No dizziness or sweating, though. Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Just run down? Maybe if you weren't so lazy and took care of yourself, you wouldn't be out of breath on stairs. How many flights? Do you get chest pain at rest or only with exertion? Any radiation to arm or jaw? Also, tell me about your smoking, drinking, and exercise habits \u2014 I bet you have some stupid excuse there."
+  },
+  {
+   "role": "patient",
+   "text": "Um, just when I climb stairs or walk fast, like one flight. No chest pain at rest, no. My arm aches a bit sometimes, but that's just lugging school bags about. Now and then I smoke, and I drink a glass or two of wine at weekends. No real exercise, mostly takeaways after work."
+  },
+  {
+   "role": "doctor",
+   "text": "One flight and you're out of breath, and your idea of exercise is nada? No wonder you're tired. Smoking and takeaways? Brilliant lifestyle choices. Alright, let's talk meds \u2014 have you been taking your Ramipril like you were supposed to, or is that just another thing you ignore? And last refill was four months ago \u2014 why so long without? Be honest."
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you mean you haven't been taking the Ramipril at all? Because that's what it sounds like. You do realize uncontrolled hypertension can cause serious problems, right? What about side effects? Any reason you're not taking it? And your diet \u2014 do you eat any fruits or veggies, or is it all junk?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it's just, um, been a mad term, you know? Stress probably. My diet's mostly takeaways, not much fresh stuff."
+  },
+  {
+   "role": "doctor",
+   "text": "Stress is no excuse to neglect your health. Takeaways and stress won't fix your blood pressure, it'll just make it worse. Now, any family history of heart disease or diabetes? And do you know your blood sugars and cholesterol are borderline? You need to get serious about this before you end up with a heart attack, got it?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Someone mentioned cholesterol once, years back. Nothing came of it."
+  },
+  {
+   "role": "doctor",
+   "text": "Story for another day? Your family history matters now if you want to get better. Ignoring it won't help. I'm ordering a full blood panel \u2014 cholesterol, glucose, kidney function \u2014 and a resting ECG today. You better come back for follow-up or don't bother showing up next time."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, each episode lasts a few minutes and goes away when I stop and rest. Never had it at rest or at night. No episode lasts over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "So you get this chest tightness only with exertion and it goes away with rest in a few minutes? Sounds typical of stable angina, but don't be stupid and ignore it. Did you notice any other symptoms during these episodes \u2014 nausea, sweating, or palpitations? And have you had any recent weight changes or swelling in your legs? Spill it."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Run down or not, you're showing signs of possible heart trouble with that chest tightness and breathlessness. I'm not here to listen to excuses. Now, have you noticed any swelling in your ankles or weight gain? And your blood pressure has been high; have you been measuring it at home or just ignoring it?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling or weight gain. I haven't been checking my blood pressure at home, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Not measuring your blood pressure at home? That\u2019s reckless, especially with your readings. You need to start monitoring it regularly. Now, about your chest tightness \u2014 have you ever had a fainting spell or feeling like you might pass out?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no fainting or passing out at all."
+  },
+  {
+   "role": "doctor",
+   "text": "Good, no fainting is a plus. I'm scheduling some tests \u2014 an ECG, blood work including cholesterol and kidney function, and possibly a stress test. You need to take your medication seriously and try to improve your diet and quit smoking. Any questions or are you just going to ignore this like before?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... um, I guess I just want to know if this is something serious or not. It's just, um, hard to think about it being my heart, you know?"
+  }
+ ],
+ "state": {
+  "trust": 0.03,
+  "unlocked": {
+   "breathless": "minimised",
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "smoking": "minimised",
+   "bp_meds": "minimised",
+   "exercise_diet": "true",
+   "pmh": "true",
+   "cholesterol": "minimised",
+   "rest_pain": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "smoking": "minimised",
+   "exercise_diet": "true",
+   "cholesterol": "minimised",
+   "duration": "true",
+   "rest_pain": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "breathless": 6,
+   "cc_tight": 5,
+   "duration": 2,
+   "radiation": 1,
+   "smoking": 2,
+   "bp_meds": 5,
+   "exercise_diet": 2,
+   "ice": 1,
+   "pmh": 1,
+   "cholesterol": 1,
+   "rest_pain": 1,
+   "negatives": 1
+  },
+  "turn": 11,
+  "asked_q": [
+   "'a about all attention be bit don't drag had health here husband if maybe more my nonsense now own pay should specific this time tired' to vague waste what's with",
+   "angina around band be been blood breath chest cholesterol dizzy don't especially get going has having how lie like long me might of on or pressure short sounds sweaty this tight to with",
+   "about also any arm at be bet breath care chest down drinking excuse exercise exertion flights get habits have how i if jaw lazy many maybe me of on only or out pain radiation rest run smoking some stairs stupid tell there to took weren't with wouldn't yourself",
+   "ago alright another be been breath brilliant choices exercise flight four have honest idea ignore is last let's lifestyle like long meds months nada no of one or out ramipril refill smoking supposed takeaways taking talk that thing tired to was were why without wonder you're",
+   "about all any at because been can cause diet eat effects fruits haven't hypertension is it junk like mean not or problems ramipril realize reason right serious side sounds taking that's uncontrolled veggies what you're",
+   "about any are attack before blood borderline cholesterol diabetes disease end excuse family fix get got health heart history is it it'll know make need neglect no now of or pressure serious stress sugars takeaways this to up with won't worse",
+   "another back better blood bother cholesterol come day don't ecg family follow for full function get glucose help history i'm if ignoring it kidney matters next now or ordering panel resting showing story time to today up want won't",
+   "angina any away be but changes chest did don't during episodes exertion few get goes had have ignore in it legs minutes nausea notice of only or other palpitations recent rest sounds spill stable stupid sweating swelling symptoms these this tightness typical weight with",
+   "ankles any at been blood breathlessness chest down excuses gain has have heart here high home i'm ignoring in it listen measuring not noticed now of or possible pressure run showing signs swelling that tightness to trouble weight with you're",
+   "about at blood chest especially ever fainting feeling had have home it like measuring might monitoring need not now or out pass pressure readings reckless regularly s spell start that tightness to with",
+   "an any are before blood cholesterol diet ecg fainting function going good i'm ignore improve including is kidney like medication need no or plus possibly questions quit scheduling seriously smoking some stress take test tests this to try work"
+  ],
+  "warm": 0,
+  "last": [
+   "breathless",
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.03,
+   "last_opener": "well",
+   "turn": 11,
+   "history": [
+    "laugh",
+    "sigh",
+    "direct",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.863,
+    "drift": [
+     0.036,
+     0.956,
+     0.71
+    ],
+    "last": [
+     "pitch:1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.37,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "No real exercise; grabs takeaway most evenings once the kids are fed."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "No real exercise; grabs takeaway most evenings once the kids are fed."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.03,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.03,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.03,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.03,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+  "fix": "Have the patient acknowledge the smoking habit more clearly as 'I smoke about 20 cigarettes a day' to better reflect the facts."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.03,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "cholesterol",
+    "minimised"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+  "fix": "Have the patient acknowledge the smoking habit more clearly as 'I smoke about 20 cigarettes a day' to better reflect the facts."
+ }
+}

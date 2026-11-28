@@ -1,0 +1,530 @@
+{
+ "run_id": "w5-anxious",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I'm Dr. Lindqvist. You're here about your chest, so tell me, when did the tightness start, and on a scale of 0-10 how bad is it? Any radiation to your arm or jaw, and do you get dyspnoea on exertion or orthopnoea at night?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, uh, it started sometime last week, I think. The tightness, it's like a band, mostly when I climb stairs or walk fast. My arm aches a bit sometimes, but that's just gripping the wheel all day. Breathless? Bit puffed on the stairs, but, well, not really at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. A band-like tightness on exertion that settles with rest is worth taking seriously, so I need a few more details. How many flights of stairs can you manage before it comes on, and does it ease within about five minutes of stopping? Also, how many cigarettes a day do you smoke, and have you had any sweating or nausea with it?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2019d say after one flight or so it starts, and yeah, it goes away after I stop for a few minutes. Now and then, I smoke. No, no sweating or anything like that, no nausea."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood, that sounds like exertional angina until proven otherwise. Could you be more precise about smoking, how many cigarettes a day on average and for how many years? Also, do you have any known high blood pressure, diabetes or high cholesterol, and has anyone in your family had a heart attack before 60?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, more or less, now and then, I guess. High blood pressure for a couple of years. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate that. Let's be concrete, roughly how many cigarettes do you smoke per day, and for how many years? Second, have you ever had your cholesterol or HbA1c checked, and do you know your last blood pressure reading? And the family history, was there a parent or sibling with heart disease before the age of 60?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Noted, but I still need numbers to assess your risk. Roughly how many cigarettes a day, even a rough guess like five or twenty? Did you have cholesterol or HbA1c checked in the past year? And what was your last blood pressure reading, the systolic over diastolic?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, maybe around five a day, I suppose. Someone mentioned cholesterol once, years back. Blood pressure, more or less the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Five a day is useful, thank you. Which medications are you currently taking, including the antihypertensive and any aspirin or statin? And on a scale of 0-10, how worried are you right now about what this could be?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Worry? Uh, maybe a six or seven, I guess. Sorry, I don\u2019t mean to take up too much time."
+  },
+  {
+   "role": "doctor",
+   "text": "You're not taking up too much time, please don't apologise. Could you name the actual tablets? Ramipril, amlodipine, bisoprolol, or something else, and do you take any aspirin? Also, when you climb stairs, does the tightness spread anywhere, to your neck or jaw, and does it come with any palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "I heard you about the arm, but I need the other parts too. Which tablets are you actually taking, names or pictures of the box, and do you take aspirin? Does the tightness ever spread to your neck or jaw? And do you get palpitations or a racing heart?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Let me ask it plainly. What is the name on the tablets your doctor gave you? Do you take aspirin, yes or no? And does the tightness go into your neck or jaw, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "That's fine, we can check the box together later. Do you take aspirin, yes or no? And does the tightness ever go into your neck, jaw or left shoulder, yes or no? Lastly, how many hours a week of exercise do you do, roughly?"
+  },
+  {
+   "role": "patient",
+   "text": "No aspirin, no. Exercise? Well, I sit all day for work, takeaway most nights."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, no aspirin is important to know. You still haven't said whether the tightness goes into your neck, jaw or left shoulder, yes or no. And roughly how many hours a week are you physically active, even a walk? Finally, do you wake up short of breath at night, needing extra pillows?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, sometimes it spreads into my left arm. Exercise? Not much, really. Bit puffed on the stairs, but not at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Left arm, got it, thank you. Could you give me a number for the activity, say zero, one or three hours a week? And the family history question I asked earlier, did a parent or brother die or have a heart attack before about 60? Also, when the tightness comes, does it feel worse the more you worry about it?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "That's okay. Is there a family story about heart disease, yes or no? If you're not sure, just say which relatives you know about. And on a 0-10 scale, how breathless do you feel on a flight of stairs right now? Are you also feeling any dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, family... that's a story I keep for another day. Bit puffed on the stairs, maybe a three or four. No, no dizziness."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, a three or four is useful. I'd like to come back to the family story when you're ready, it matters for your risk. For now, when did you last see your GP, and what did they say about your blood pressure? Also, do you have any other symptoms I haven't asked about, such as swelling in your ankles?"
+  },
+  {
+   "role": "patient",
+   "text": "Last time, blood pressure was okay, I think. No swelling or anything else, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Before we finish, can you tell me the date of your last visit to the GP, even roughly, like last month or last year? And how are you feeling about the plan so far, on 0-10, with 10 being very anxious?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, last month or so, I guess. Feeling? Maybe a five, not great but not panicked."
+  }
+ ],
+ "state": {
+  "trust": 0.45,
+  "unlocked": {
+   "radiation": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "smoking": "minimised",
+   "pmh": "true",
+   "bp_meds": "true",
+   "cholesterol": "minimised",
+   "exercise_diet": "true",
+   "breathless": "minimised",
+   "onset": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "true",
+   "duration": "true",
+   "smoking": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "cholesterol": "minimised",
+   "exercise_diet": "true",
+   "breathless": "minimised"
+  },
+  "asked": {
+   "radiation": 6,
+   "cc_tight": 6,
+   "duration": 1,
+   "smoking": 4,
+   "pmh": 2,
+   "family_hx": 3,
+   "bp_meds": 8,
+   "cholesterol": 1,
+   "ice": 1,
+   "exercise_diet": 1,
+   "breathless": 1,
+   "onset": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "about any arm at bad chest did dr dyspnoea exertion get good here how i'm is it jaw lindqvist me morning night of on or orthopnoea radiation scale start tell tightness to when you're",
+   "about also any band before can cigarettes comes day details does ease exertion few five flights had have how i is it like manage many minutes more nausea need of on or rest seriously settles smoke stairs stopping sweating taking thank that tightness with within worth",
+   "about also angina any anyone attack average be before blood cholesterol cigarettes could day diabetes exertional family for had has have heart high how in known like many more on or otherwise precise pressure proven smoking sounds that understood until years",
+   "age appreciate be before blood c checked cholesterol cigarettes concrete day disease ever family for had have hba heart history how i know last let's many of or parent per pressure reading roughly second sibling smoke that there was with years",
+   "assess blood but c checked cholesterol cigarettes day diastolic did even five guess have hba how i in last like many need noted numbers or over past pressure reading risk rough roughly still systolic to twenty was what year",
+   "about antihypertensive any are aspirin be could currently day five how including is medications now of on or right scale statin taking thank this useful what which worried",
+   "actual also amlodipine any anywhere apologise aspirin bisoprolol climb come could does don't else it jaw much name neck not or palpitations ramipril something spread stairs tablets take taking tightness time to too up when with you're",
+   "about actually are arm aspirin box but does ever get heard heart i jaw names neck need of or other palpitations parts pictures racing spread tablets take taking tightness to too which",
+   "ask aspirin doctor does gave go into is it jaw let me name neck no on or plainly tablets take tightness what yes",
+   "aspirin box can check does ever exercise fine go hours how into jaw lastly later left many neck no of or roughly shoulder take that's tightness together we week yes",
+   "active are aspirin at breath even extra finally goes haven't hours how important into is jaw know left many neck needing night no of or physically pillows roughly said short shoulder still thanks tightness to up wake walk week whether yes",
+   "about activity also arm asked attack before brother comes could did die does earlier family feel for give got have heart history hours i it left me more number one or parent question say thank three tightness week when worry worse zero",
+   "about also any are breathless disease dizziness family feel feeling flight heart how if is know no not now of okay on or relatives right say scale stairs story sure that's there which yes you're",
+   "about also ankles any as asked back blood come did family for four gp have haven't i i'd in is it last like matters now or other pressure ready risk say see story such swelling symptoms thank they three to useful what when you're",
+   "about anxious are before being can date even far feeling finish gp how last like me month of okay on or plan roughly tell to very visit we with year"
+  ],
+  "warm": 1,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.45,
+   "last_opener": "uh",
+   "turn": 15,
+   "history": [
+    "laugh",
+    "uh",
+    "echo",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.943,
+    "drift": [
+     0.048,
+     1.0,
+     0.175
+    ],
+    "last": [
+     "energy:1",
+     "quality:tense"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I'm Dr. Lindqvist. You're here about your chest, so tell me, when did the tightness start, and on a scale of 0-10 how bad is it? Any radiation to your arm or jaw, and do you get dyspnoea on exertion or orthopnoea at night?",
+   "patient": "Well, uh, it started sometime last week, I think. The tightness, it's like a band, mostly when I climb stairs or walk fast. My arm aches a bit sometimes, but that's just gripping the wheel all day. Breathless? Bit puffed on the stairs, but, well, not really at night.",
+   "ms": 3729,
+   "fact_ids": [
+    "cc_tight",
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [
+    "onset",
+    "rest_pain"
+   ],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. A band-like tightness on exertion that settles with rest is worth taking seriously, so I need a few more details. How many flights of stairs can you manage before it comes on, and does it ease within about five minutes of stopping? Also, how many cigarettes a day do you smoke, and have you had any sweating or nausea with it?",
+   "patient": "Uh, I\u2019d say after one flight or so it starts, and yeah, it goes away after I stop for a few minutes. Now and then, I smoke. No, no sweating or anything like that, no nausea.",
+   "ms": 3317,
+   "fact_ids": [
+    "duration",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "breathless"
+   ],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Understood, that sounds like exertional angina until proven otherwise. Could you be more precise about smoking, how many cigarettes a day on average and for how many years? Also, do you have any known high blood pressure, diabetes or high cholesterol, and has anyone in your family had a heart attack before 60?",
+   "patient": "Well, more or less, now and then, I guess. High blood pressure for a couple of years. Family... that's a story for another day.",
+   "ms": 3536,
+   "fact_ids": [
+    "smoking",
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [
+    "bp_meds",
+    "cholesterol",
+    "family_hx"
+   ],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question",
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I appreciate that. Let's be concrete, roughly how many cigarettes do you smoke per day, and for how many years? Second, have you ever had your cholesterol or HbA1c checked, and do you know your last blood pressure reading? And the family history, was there a parent or sibling with heart disease before the age of 60?",
+   "patient": "Now and then.",
+   "ms": 4724,
+   "fact_ids": [
+    "smoking",
+    "bp_meds"
+   ],
+   "problems": [
+    "number not allowed: 6"
+   ],
+   "withheld": [
+    "family_hx",
+    "cholesterol"
+   ],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Noted, but I still need numbers to assess your risk. Roughly how many cigarettes a day, even a rough guess like five or twenty? Did you have cholesterol or HbA1c checked in the past year? And what was your last blood pressure reading, the systolic over diastolic?",
+   "patient": "Uh, maybe around five a day, I suppose. Someone mentioned cholesterol once, years back. Blood pressure, more or less the usual from the doctor, nothing special.",
+   "ms": 3323,
+   "fact_ids": [
+    "smoking",
+    "cholesterol",
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Five a day is useful, thank you. Which medications are you currently taking, including the antihypertensive and any aspirin or statin? And on a scale of 0-10, how worried are you right now about what this could be?",
+   "patient": "Just the usual from the doctor, nothing special. Worry? Uh, maybe a six or seven, I guess. Sorry, I don\u2019t mean to take up too much time.",
+   "ms": 3342,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question",
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You're not taking up too much time, please don't apologise. Could you name the actual tablets? Ramipril, amlodipine, bisoprolol, or something else, and do you take any aspirin? Also, when you climb stairs, does the tightness spread anywhere, to your neck or jaw, and does it come with any palpitations?",
+   "patient": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+   "ms": 4408,
+   "fact_ids": [
+    "radiation",
+    "bp_meds",
+    "cc_tight"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less"
+   ],
+   "withheld": [
+    "onset",
+    "negatives"
+   ],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [
+    "jargon",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I heard you about the arm, but I need the other parts too. Which tablets are you actually taking, names or pictures of the box, and do you take aspirin? Does the tightness ever spread to your neck or jaw? And do you get palpitations or a racing heart?",
+   "patient": "Just the usual from the doctor, nothing special.",
+   "ms": 4611,
+   "fact_ids": [
+    "radiation",
+    "bp_meds",
+    "cc_tight"
+   ],
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ],
+   "withheld": [
+    "negatives"
+   ],
+   "trust": 0.39,
+   "mood": "baseline",
+   "why": [
+    "jargon",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Let me ask it plainly. What is the name on the tablets your doctor gave you? Do you take aspirin, yes or no? And does the tightness go into your neck or jaw, yes or no?",
+   "patient": "Not sure, honestly.",
+   "ms": 4341,
+   "fact_ids": [
+    "radiation",
+    "bp_meds",
+    "cc_tight"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Uh, just the usual from the doctor, nothing special.\"); say something new or less"
+   ],
+   "withheld": [],
+   "trust": 0.39,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's fine, we can check the box together later. Do you take aspirin, yes or no? And does the tightness ever go into your neck, jaw or left shoulder, yes or no? Lastly, how many hours a week of exercise do you do, roughly?",
+   "patient": "No aspirin, no. Exercise? Well, I sit all day for work, takeaway most nights.",
+   "ms": 3427,
+   "fact_ids": [
+    "radiation",
+    "exercise_diet"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.39,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks, no aspirin is important to know. You still haven't said whether the tightness goes into your neck, jaw or left shoulder, yes or no. And roughly how many hours a week are you physically active, even a walk? Finally, do you wake up short of breath at night, needing extra pillows?",
+   "patient": "Oh, sometimes it spreads into my left arm. Exercise? Not much, really. Bit puffed on the stairs, but not at night.",
+   "ms": 3292,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [
+    "breathless",
+    "rest_pain"
+   ],
+   "trust": 0.39,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Left arm, got it, thank you. Could you give me a number for the activity, say zero, one or three hours a week? And the family history question I asked earlier, did a parent or brother die or have a heart attack before about 60? Also, when the tightness comes, does it feel worse the more you worry about it?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 4295,
+   "fact_ids": [
+    "pmh",
+    "cc_tight"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"that's a story for another day.\"); say something new or less"
+   ],
+   "withheld": [
+    "family_hx",
+    "onset",
+    "ice"
+   ],
+   "trust": 0.42,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's okay. Is there a family story about heart disease, yes or no? If you're not sure, just say which relatives you know about. And on a 0-10 scale, how breathless do you feel on a flight of stairs right now? Are you also feeling any dizziness?",
+   "patient": "Uh, family... that's a story I keep for another day. Bit puffed on the stairs, maybe a three or four. No, no dizziness.",
+   "ms": 4422,
+   "fact_ids": [
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.42,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, a three or four is useful. I'd like to come back to the family story when you're ready, it matters for your risk. For now, when did you last see your GP, and what did they say about your blood pressure? Also, do you have any other symptoms I haven't asked about, such as swelling in your ankles?",
+   "patient": "Last time, blood pressure was okay, I think. No swelling or anything else, really.",
+   "ms": 3344,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx",
+    "negatives"
+   ],
+   "trust": 0.42,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Before we finish, can you tell me the date of your last visit to the GP, even roughly, like last month or last year? And how are you feeling about the plan so far, on 0-10, with 10 being very anxious?",
+   "patient": "Uh, last month or so, I guess. Feeling? Maybe a five, not great but not panicked.",
+   "ms": 3011,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

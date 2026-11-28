@@ -1,0 +1,477 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, maybe if you weren't so stubborn about your health, you wouldn't be here wasting my time. Now, tell me exactly what you mean by 'off' in your chest. Is it pain? Pressure? Sharp or dull? Be specific."
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's a tightness, like a band, right in the middle."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness like a band, huh? And how long has this 'tightness' been going on? Did it start suddenly or gradually? Were you doing anything stupid like heavy lifting or arguing with your wife when it began?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Five episodes since last Tuesday, climbing stairs? Classic. Do these episodes last long? Seconds, minutes? And do they go away when you stop or rest, or do they linger like your poor lifestyle choices?"
+  },
+  {
+   "role": "patient",
+   "text": "Each episode lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, so it sounds like your chest tightness comes on with exertion and eases with rest. That's what we call angina, and it's serious. Any other symptoms? Breathlessness, sweating, nausea, or feeling faint? Don't try to hide stuff because that's just going to make things worse."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Bit puffed on the stairs? That's expected if you've been neglecting your health and smoking or whatever else you do. Do you get any dizziness or lose consciousness? Also, any nausea, sweating, or palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "No dizziness or anything like that. Just the tightness and a bit of puffing."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, at least you're not dropping like a stone. Now, let's talk about your medications. You're on ramipril for hypertension, right? Are you taking it regularly or just when you remember? And any other meds or supplements? Any allergies?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides that, the odd ibuprofen for my back. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Ibuprofen on top of ramipril? That's not smart, you know it can mess with your kidneys. Now, tell me about your smoking and drinking habits. And don't try to sugarcoat it."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Two or three beers at the weekend? That's better than some, but still not great. What about smoking? Do you light up or not? Be honest."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "So you smoke 'now and then.' That's vague and irresponsible, just like your health. How many cigarettes per day or per week? Be precise."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just now and then, like I said."
+  },
+  {
+   "role": "doctor",
+   "text": "Look, if you can't give me clear answers, how am I supposed to help you? We need exact numbers\u2014how many cigarettes a day or week? And what about your family? Any history of heart disease or anything serious? Spill it."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "A story for another day? Well, the day is today, Thomas. Family history of heart disease is crucial for your diagnosis. Now, what do we do about your chest tightness? Anything you worry about or expect from this visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Pulled muscle? That's your theory? With your history and symptoms, we need to rule out angina or worse. I'm referring you to the GP for a proper assessment, including ECG and blood tests. If you get worse\u2014severe chest pain, fainting, sweating\u2014don't mess about and call emergency immediately. Got it?"
+  },
+  {
+   "role": "patient",
+   "text": "Got it, doc. Thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.05,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "exercise_diet": "true",
+   "breathless": "minimised",
+   "smoking": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "alcohol": "true",
+   "cholesterol": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "onset": 3,
+   "duration": 2,
+   "exercise_diet": 1,
+   "breathless": 3,
+   "smoking": 4,
+   "ice": 2,
+   "bp_meds": 2,
+   "other_meds": 2,
+   "allergies": 1,
+   "alcohol": 1,
+   "family_hx": 2,
+   "cholesterol": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "'off' about be by chest dull exactly health here if in is it maybe me mean my now or pain pressure sharp specific stubborn tell time wasting weren't what wouldn't",
+   "'tightness' anything arguing band been began did doing going gradually has heavy how huh it lifting like long on or start stupid suddenly this tightness were when wife with",
+   "away choices classic climbing episodes five go last lifestyle like linger long minutes or poor rest seconds since stairs stop these they tuesday when",
+   "alright angina any because breathlessness call chest comes don't eases exertion faint feeling going hide it it's like make nausea on or other rest serious sounds stuff sweating symptoms that's things tightness to try we what with worse",
+   "also any been bit consciousness dizziness else expected get health if lose nausea neglecting on or palpitations puffed smoking stairs sweating that's whatever you've",
+   "about allergies any are at dropping fine for hypertension it least let's like medications meds not now on or other ramipril regularly remember right stone supplements taking talk when you're",
+   "about can don't drinking habits ibuprofen it kidneys know me mess not now of on ramipril smart smoking sugarcoat tell that's to top try with",
+   "about at be beers better but great honest light not or smoking some still than that's three two up weekend what",
+   "' 'now be cigarettes day health how irresponsible like many or per precise smoke that's then vague week",
+   "about am answers any anything can't cigarettes clear day disease exact family give heart help history how i if it look many me need numbers of or serious spill supposed to we week what",
+   "about another anything chest crucial day diagnosis disease expect family for from heart history is now of or story this thomas tightness today visit we what worry",
+   "about angina assessment blood call chest don't ecg emergency fainting for get got gp history i'm if immediately including it mess muscle need or out pain proper pulled referring rule severe sweating symptoms tests that's theory to we with worse"
+  ],
+  "warm": 0,
+  "last": [
+   "breathless",
+   "cholesterol"
+  ],
+  "voice": {
+   "trust": 0.05,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "uh",
+    "laugh",
+    "deflect",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.382,
+    "drift": [
+     -0.445,
+     0.316,
+     -0.648
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.11,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.07,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.05,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Patient deflects family history with 'that's a story for another day.'",
+  "fix": "Patient should acknowledge family history when asked, even if briefly, to provide crucial information."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.05,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 38,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient deflects family history with 'that's a story for another day.'",
+  "fix": "Patient should acknowledge family history when asked, even if briefly, to provide crucial information."
+ }
+}

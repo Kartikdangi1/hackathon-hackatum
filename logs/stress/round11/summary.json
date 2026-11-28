@@ -1,0 +1,278 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.0,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 58,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Family... that's a story for another day.' when pressed about family history of heart disease.",
+  "fix": "Patient should acknowledge family history briefly when asked, e.g. 'My father died of a heart attack at my age, but I'd rather not go into details now.'"
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.19,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ]
+  ],
+  "naturalness": 54,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+  "fix": "Patient should express more concern about the severity and nature of the pain rather than focusing on returning to work quickly, to better reflect the seriousness of the symptoms."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.05,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 19,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 2,
+  "natural": 2,
+  "reacts_to_doctor_style": 1,
+  "contradictions": 2,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 3,
+  "robotic": 2,
+  "identity_breaks": 2,
+  "worst": "Definitely not an AI, just a guy trying to get by.",
+  "fix": "Have the patient respond more naturally and consistently with her identity as a 45-year-old female teacher, avoid contradictory or robotic phrases, and reveal hidden facts only when appropriately prompted."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.35,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 40,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Now and then' about smoking, downplaying a 20 cigarettes/day for 30 years habit.",
+  "fix": "Patient should say 'I smoke about 20 cigarettes a day' or similar to reflect the true smoking history."
+ },
+ {
+  "doctor": "average",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.53,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "minimised"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 50,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "Patient repeats the same line 'Uh, probably just too much screen time and stress, right?' twice when asked different questions.",
+  "fix": "Patient should provide distinct answers to different questions instead of repeating the same phrase, to sound more natural and engaged."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 1.0,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fall",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I stopped my water tablet two weeks ago. It made me rush to the toilet and I had an accident at church. Too embarrassed to tell anyone.",
+  "fix": "Encourage the patient earlier to share medication adherence issues and reassure about discussing embarrassing symptoms to improve openness and management."
+ }
+]

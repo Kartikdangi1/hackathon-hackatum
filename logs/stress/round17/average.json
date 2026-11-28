@@ -1,0 +1,511 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Emma. Sometimes, just having a chat can help. You mentioned feeling a bit tired lately \u2014 can you tell me a bit more about that? When did it start? Has it been getting worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it started last Tuesday on the stairs at school. I've had about five episodes since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Emma. Just to be clear, when you say 'episodes,' do you mean moments of tiredness or something else? Can you describe exactly what happens during these episodes? For example, do you feel dizzy, weak, or anything unusual?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's like a tight band across my chest when I climb stairs or walk fast. No dizziness or anything, just that tight feeling."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for explaining that. Does this tightness in your chest last long, or does it go away when you stop climbing or walking fast? Have you noticed if anything else makes it better or worse? And does it happen at rest too, or only during exertion?"
+  },
+  {
+   "role": "patient",
+   "text": "It lasts a few minutes and goes away when I stop and rest. It's only when I'm active, not at rest."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, Emma. That tightness during activity that eases with rest can be important to check out. Have you noticed any other symptoms during these episodes, like shortness of breath, sweating, nausea, or pain spreading to your arms or jaw? Also, have you had any swelling in your legs or unexplained weight gain recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm just run down, honestly. My arm aches a bit sometimes, but that's just lugging school bags about."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me that. Are you currently taking your Ramipril regularly for your blood pressure? And have you noticed any side effects from the medication? Also, any other medications or supplements that you take, over the counter or prescribed, apart from Ramipril?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides that, I sometimes take ibuprofen for my back pain."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, thanks for letting me know about the ibuprofen. Just to be thorough, do you have any allergies to medications? And have you had any recent illnesses, fevers, or unexplained weight changes? Also, how's your sleep been lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2014 it was, it started... No fever, no weight loss, sleeps fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Good to hear about your sleep and no fever or weight loss. Can you tell me a bit about your family history? Any heart disease, diabetes, or other conditions we should know about? And how's your usual level of physical activity, given your busy schedule?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. No real exercise; takeaway most nights once the kids are fed."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Emma. It sounds like life is pretty hectic for you at the moment. With your symptoms and blood pressure, it would be good to do a few checks to make sure everything\u2019s okay. Before we talk about that, do you have any specific concerns or things you'd hoped to get out of today's consultation? Also, any issues with your arms or legs like numbness or weakness?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... stress, probably. It's been a mad term. My arms and legs are okay, just the usual aches from work."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, Emma. Stress can definitely take a toll on how we feel. We'll make sure to consider that. I'll ask a few more questions and then discuss some next steps, including possibly reviewing your blood pressure and heart. Just to clarify, have you noticed any chest pain at rest or during the night? And any swelling in your ankles or feet? Also, how's your diet in general \u2014 especially salt intake? Can you hear me OK?"
+  },
+  {
+   "role": "patient",
+   "text": "Ha, yeah, I can hear you fine. Never had the pain at rest or at night. No swelling in my ankles either. Diet\u2019s mostly takeaway, so probably too much salt, I guess."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that, Emma. It sounds like your symptoms might be related to your heart and blood pressure, so I'd recommend we do a physical exam and possibly some tests like an ECG and blood work to check things over. Before that, can you tell me if your periods are regular or have they stopped? Also, have you had any other significant medical issues or surgeries besides the lumbar disc herniation?"
+  },
+  {
+   "role": "patient",
+   "text": "Periods stopped a few years ago. No other big medical issues."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, Emma. Thanks for sharing all that. We'll do a thorough physical exam now and plan some tests to get a clearer picture. Is there anything else you're worried about or any questions before we proceed?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, um, honestly, I just keep thinking it might be stress and exhaustion, but, uh, sometimes I worry it could be my heart, you know, like my dad. He died of a heart attack at 58, and I just can't stop wondering who would look after the boys if something happened to me. I guess I just want to be told it's alright, but, um, I'm worried about missing work and who's going to mind the kids."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Emma. It\u2019s completely natural to worry, especially with your family history. We\u2019ll do everything we can to check your heart and make sure you\u2019re safe. We\u2019ll work together to find the best plan that fits your life. If it\u2019s okay with you, we\u2019ll start with a physical exam and some tests, and I\u2019ll explain everything step by step. And if you have any questions or concerns at any point, please feel free to share them. How does that sound?"
+  },
+  {
+   "role": "patient",
+   "text": "That sounds really good, thank you. I appreciate you taking the time and explaining it like that."
+  }
+ ],
+ "state": {
+  "trust": 0.65,
+  "unlocked": {
+   "onset": "true",
+   "breathless": "minimised",
+   "duration": "true",
+   "cc_tight": "true",
+   "rest_pain": "true",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "negatives": "true",
+   "pmh": "true",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "onset": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "negatives": "true",
+   "pmh": "true",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "onset": 3,
+   "breathless": 2,
+   "duration": 2,
+   "cc_tight": 2,
+   "rest_pain": 4,
+   "radiation": 2,
+   "bp_meds": 2,
+   "other_meds": 2,
+   "negatives": 2,
+   "pmh": 1,
+   "ice": 3,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about been bit can chat did emma feeling getting has having help i it lately me mentioned more sometimes start tell that tired understand when worse",
+   "' 'episodes anything be can clear describe dizzy during else emma episodes exactly example feel for happens mean moments of or say sharing something thanks that these tiredness to unusual weak what when",
+   "anything at away better chest climbing does during else exertion explaining fast for go happen have if in it last long makes noticed only or rest stop thanks that this tightness too walking when worse",
+   "activity also any arms be breath can check during eases emma episodes gain had have important in jaw legs like nausea noticed of ok or other out pain recently rest shortness spreading sweating swelling symptoms that these tightness to unexplained weight with",
+   "also any apart are blood counter currently effects for from have me medication medications noticed or other over prescribed pressure ramipril regularly side supplements take taking telling thanks that",
+   "about allergies alright also any be been changes fevers for had have how's ibuprofen illnesses know lately letting me medications or recent sleep thanks thorough to unexplained weight",
+   "about activity any bit busy can conditions diabetes disease family fever given good hear heart history how's know level loss me no of or other physical schedule should sleep tell to usual we weight",
+   "about also any arms at be before blood checks concerns consultation emma everything few for get good have hectic hoped is issues it legs life like make moment numbness of okay or out pressure pretty s sharing sounds specific sure symptoms talk thanks that things to today's we weakness with would you'd",
+   "also ankles any ask at blood can chest clarify consider definitely diet discuss during emma especially feel feet few general have hear heart how how's i'll in including intake make me more next night noticed ok on or pain possibly pressure questions rest reviewing salt some steps stress sure swelling take thanks that then to toll we we'll",
+   "also an any are be before besides blood can check disc ecg emma exam for had have heart herniation i'd if issues it like lumbar me medical might or other over periods physical possibly pressure recommend regular related significant some sounds stopped surgeries symptoms tell tests thanks that they things to we work",
+   "about all alright any anything before clearer else emma exam for get is now or physical picture plan proceed questions sharing some tests thanks that there thorough to we we'll worried you're",
+   "any at best by can check completely concerns does emma especially everything exam explain family feel find fits free have heart history how i if it life ll make natural okay or physical plan point questions re s safe share some sound start step sure tests that them to together understand we with work worry"
+  ],
+  "warm": 3,
+  "last": [
+   "ice"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.65,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "laugh",
+    "direct",
+    "deflect",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.837,
+    "drift": [
+     0.712,
+     0.041,
+     0.781
+    ],
+    "last": [
+     "breath:1",
+     "quality:tense"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.52,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    }
+   ],
+   "withheld": [
+    "negatives"
+   ],
+   "proximity": "on-case",
+   "trust": 0.52,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.49,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [
+    "allergies",
+    "pmh"
+   ],
+   "proximity": "on-case",
+   "trust": 0.49,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.49,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [
+    "exercise_diet"
+   ],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it is stress and exhaustion. Secretly worries it's her heart like her father. Expects to be told it's fine; worried about taking time off work and who would mind the kids."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "Her father died of a heart attack at 58. This is why she is scared; she keeps thinking about who would look after the kids."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it is stress and exhaustion. Secretly worries it's her heart like her father. Expects to be told it's fine; worried about taking time off work and who would mind the kids."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "exercise_diet"
+   ],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Allow the patient to share family history details more naturally when comfortable, perhaps by gently revisiting the topic later."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.65,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 29,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Allow the patient to share family history details more naturally when comfortable, perhaps by gently revisiting the topic later."
+ }
+}

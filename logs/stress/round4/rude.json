@@ -1,0 +1,394 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, maybe if you didn't ignore your health, you'd be here sooner. Now, what exactly do you mean by 'chest feels a bit off'? Can you describe the pain or discomfort? Use SOCRATES: Site, Onset, Character, Radiation, Associated symptoms, Timing, Exacerbating/relieving factors, Severity."
+  },
+  {
+   "role": "patient",
+   "text": "Tightness, middle of chest, like a band."
+  },
+  {
+   "role": "doctor",
+   "text": "Finally, some useful info. When did this tightness start? Was it sudden or gradual? Does it come and go or is it constant?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Five episodes since Tuesday and you waited this long? Genius. Do you get short of breath, sweating, or nausea when this happens? Any pain going to your arm, jaw, or back?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Laziness isn\u2019t a symptom, mate. Any dizziness, palpitations, or fainting spells? And don't just tell me you're 'bit puffed'\u2014be specific."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, repeating yourself doesn't help. Any other symptoms like sweating, nausea, or pain radiating anywhere? And what's your ramipril dose? Also, smoking or drinking?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Just the usual from the doctor, nothing special. Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, so your arm aches but you blame the steering wheel? Sounds like you just don't take care of yourself. Any family history of heart disease or other conditions? And any allergies we should know about?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, 'story for another day' \u2014 that's not helpful now. What exactly do you expect from this visit? And what's your job like, any stress or unusual physical strain?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Pulled muscle or not, with your chest symptoms, we need to be thorough. Now, any recent weight changes, night sweats, or fevers? And what about your blood pressure control on ramipril? You keep up with it or just take it when you feel like it?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever, no weight loss. Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, enough beating around the bush. I'm referring you to the GP for a proper workup. Next time, don't ignore your chest pain and come sooner. Any questions, or can I get you out of my sight?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... no questions, thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.16,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "onset": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "pmh": "true",
+   "allergies": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "radiation": 4,
+   "onset": 3,
+   "breathless": 4,
+   "negatives": 1,
+   "bp_meds": 2,
+   "pmh": 1,
+   "allergies": 1,
+   "ice": 1
+  },
+  "turn": 9,
+  "asked_q": [
+   "'chest associated be bit by can character describe didn't discomfort exacerbating exactly factors feels health here if ignore maybe mean now off' onset or pain radiation relieving severity site socrates sooner symptoms timing use what you'd",
+   "come constant did does finally go gradual info is it or some start sudden this tightness useful was when",
+   "any arm back breath episodes five genius get going happens jaw long nausea of or pain short since sweating this to tuesday waited when",
+   "'bit any be dizziness don't fainting isn laziness mate me or palpitations puffed' specific spells symptom t tell you're",
+   "also any anywhere doesn't dose drinking great help like nausea or other pain radiating ramipril repeating smoking sweating symptoms what's yourself",
+   "about aches allergies any arm blame but care conditions disease don't family heart history know like of oh or other should sounds steering take we wheel yourself",
+   "'story another any day' exactly expect for from great helpful job like not now or physical strain stress that's this unusual visit what what's",
+   "about any be blood changes chest control feel fevers it keep like muscle need night not now on or pressure pulled ramipril recent sweats symptoms take thorough to up we weight what when with",
+   "alright any around beating bush can chest come don't enough for get gp i i'm ignore my next of or out pain proper questions referring sight sooner time to workup"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.16,
+   "last_opener": "well",
+   "turn": 9,
+   "history": [
+    "direct",
+    "uh",
+    "direct",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.346,
+    "drift": [
+     0.303,
+     0.429,
+     0.026
+    ],
+    "last": [
+     "pace:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": [
+    "medical term not in the case: tired",
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [
+   "Bit puffed on the stairs, but I'm not a young man any more.",
+   "Just the usual from the doctor, nothing special."
+  ],
+  "worst_moment": "Bit puffed on the stairs, but I'm not a young man any more.",
+  "fix": "Vary the patient's responses to avoid repetition and add more natural elaboration on symptoms."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.16,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 28,
+  "exact_repeats": 1,
+  "validator_problems": 2,
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 2,
+  "worst": "Bit puffed on the stairs, but I'm not a young man any more.",
+  "fix": "Vary the patient's responses to avoid repetition and add more natural elaboration on symptoms."
+ }
+}

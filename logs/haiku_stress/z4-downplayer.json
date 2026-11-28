@@ -1,0 +1,164 @@
+{
+ "run_id": "z4-downplayer",
+ "patient": "downplayer",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Morning. Be quick, I've got a queue of people waiting. What's the problem?"
+  },
+  {
+   "role": "patient",
+   "text": "Alright, alright. Tightness climbing stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness on stairs, how long, and does it go away when you rest? Get to the point, I'm wasting my time."
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that."
+  },
+  {
+   "role": "doctor",
+   "text": "Look, just answer the question. How long has it been going on? You're being slow, honestly."
+  },
+  {
+   "role": "patient",
+   "text": "Each time, just a few minutes. Stops when I rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Stairs, a few minutes, stops at rest. Fine. Do you smoke? And are you on any medication? Quickly, I'm not going to sit here all day."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Usual from doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Usual from doctor? That's not an answer. Which medication, what name? You're wasting my time, get to the point."
+  },
+  {
+   "role": "patient",
+   "text": "Right. I'm not doing this. I'll find another doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.2,
+  "unlocked": {
+   "duration": "true",
+   "cc_tight": "true",
+   "rest_pain": "true"
+  },
+  "said": {
+   "duration": "true"
+  },
+  "asked": {
+   "duration": 3,
+   "cc_tight": 1,
+   "rest_pain": 1
+  },
+  "turn": 5,
+  "asked_q": [
+   "be got i've morning of people problem queue quick waiting what's",
+   "away does get go how i'm it long my on point rest stairs tightness time to wasting when",
+   "answer been being going has honestly how it long look on question slow you're",
+   "all any are at day few fine going here i'm medication minutes not on quickly rest sit smoke stairs stops to",
+   "an answer doctor from get medication my name not point that's time to usual wasting what which you're"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 3,
+  "walked_out": true
+ },
+ "turns": [
+  {
+   "doctor": "Morning. Be quick, I've got a queue of people waiting. What's the problem?",
+   "patient": "Alright, alright. Tightness climbing stairs.",
+   "ms": 3191,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.35,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Tightness on stairs, how long, and does it go away when you rest? Get to the point, I'm wasting my time.",
+   "patient": "There's no need for that.",
+   "ms": 2970,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "onset"
+   ],
+   "trust": 0.3,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Look, just answer the question. How long has it been going on? You're being slow, honestly.",
+   "patient": "Each time, just a few minutes. Stops when I rest.",
+   "ms": 3140,
+   "fact_ids": [
+    "duration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": "warn",
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Stairs, a few minutes, stops at rest. Fine. Do you smoke? And are you on any medication? Quickly, I'm not going to sit here all day.",
+   "patient": "Now and then. Usual from doctor.",
+   "ms": 3114,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "bp_meds",
+    "smoking"
+   ],
+   "trust": 0.25,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Usual from doctor? That's not an answer. Which medication, what name? You're wasting my time, get to the point.",
+   "patient": "Right. I'm not doing this. I'll find another doctor.",
+   "ms": 2090,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.2,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": "walkout",
+   "proximity": "walkout"
+  }
+ ]
+}

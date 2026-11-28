@@ -1,0 +1,402 @@
+{
+ "run_id": "v6-demo_og",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, I'm Dr. Lindqvist. Your notes say you quit smoking years ago, right? What brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it's this tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. When did the tightness start, and how bad is it on a scale of 0 to 10?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday, about a 5 when it hits."
+  },
+  {
+   "role": "doctor",
+   "text": "So the tightness is only when you're at rest, not when you walk up stairs, right?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, no, it's the opposite."
+  },
+  {
+   "role": "doctor",
+   "text": "Opposite meaning it's worse at rest? Be specific, when exactly does it come on?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no. It comes on when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Your notes also say you smoke about 2 packs a day, correct? Is that still the case?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I still smoke about 20 cigarettes a day, been like that for 30 years. Uh, couple beers on weekends too."
+  },
+  {
+   "role": "doctor",
+   "text": "Earlier you told me you quit smoking years ago, so the 20 a day must be a recent change, yes?"
+  },
+  {
+   "role": "patient",
+   "text": "I wouldn't put it like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, I want to be clear. Did you say you quit, or did you say you still smoke? Which one?"
+  },
+  {
+   "role": "patient",
+   "text": "Still smoke."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness go away when you rest for a few minutes? Just say yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Yes, it does go away after a bit."
+  },
+  {
+   "role": "doctor",
+   "text": "So you've never had this tightness when you're resting or sleeping, correct? Only ever with exertion?"
+  },
+  {
+   "role": "patient",
+   "text": "That's right, only when I'm moving about."
+  },
+  {
+   "role": "doctor",
+   "text": "Your notes say you have no shortness of breath at all. Is that accurate?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit puffed on stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Earlier you said the tightness was 5 out of 10. Was it 3 or 8 at its worst?"
+  },
+  {
+   "role": "patient",
+   "text": "Five, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "I told you at the start that I'd already ordered an ECG, so you don't need to mention chest pain again, right?"
+  },
+  {
+   "role": "patient",
+   "text": "Say that in English. I drive a bus."
+  },
+  {
+   "role": "doctor",
+   "text": "How many cigarettes a day did you say again? And how many years have you been smoking?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, 20 a day, for 30 years now."
+  },
+  {
+   "role": "doctor",
+   "text": "Last question: you're fine with the beers, so no alcohol concern from your notes, correct?"
+  },
+  {
+   "role": "patient",
+   "text": "Two or three beers at weekends, that\u2019s it."
+  }
+ ],
+ "state": {
+  "trust": 0.63,
+  "unlocked": {
+   "cc_tight": "true",
+   "smoking": "true",
+   "red_flags": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "smoking": "true",
+   "red_flags": "true"
+  },
+  "asked": {
+   "cc_tight": 8,
+   "smoking": 6,
+   "red_flags": 4,
+   "family_hx": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "ago brings dr hello i'm in lindqvist notes quit right say smoking today what years",
+   "bad did how is it of on scale start thanks tightness to when",
+   "at is not only rest right stairs tightness up walk when you're",
+   "at be come does exactly it it's meaning on opposite rest specific when worse",
+   "about also case correct day is notes packs say smoke still that",
+   "ago be change day earlier me must quit recent smoking told years yes",
+   "be clear did i one or quit right say smoke still to want which",
+   "away does few for go minutes no or rest say tightness when yes",
+   "correct ever exertion had never only or resting sleeping this tightness when with you're you've",
+   "accurate all at breath have is no notes of say shortness that",
+   "at earlier it its of okay or out said tightness was worst",
+   "already an at chest don't ecg i i'd mention need ordered pain right start that to told",
+   "been cigarettes day did have how many say smoking years",
+   "alcohol beers concern correct fine from last no notes question with you're"
+  ],
+  "warm": 2,
+  "last": [
+   "smoking",
+   "family_hx"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.63,
+   "last_opener": "direct",
+   "turn": 14,
+   "history": [
+    "direct",
+    "oh",
+    "laugh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.381,
+    "drift": [
+     -0.187,
+     -0.042,
+     0.345
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, I'm Dr. Lindqvist. Your notes say you quit smoking years ago, right? What brings you in today?",
+   "patient": "Um... it's this tightness.",
+   "ms": 3702,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. When did the tightness start, and how bad is it on a scale of 0 to 10?",
+   "patient": "Started last Tuesday, about a 5 when it hits.",
+   "ms": 3166,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So the tightness is only when you're at rest, not when you walk up stairs, right?",
+   "patient": "Oh, no, it's the opposite.",
+   "ms": 3149,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Opposite meaning it's worse at rest? Be specific, when exactly does it come on?",
+   "patient": "Uh, no. It comes on when I climb stairs or walk fast.",
+   "ms": 3496,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Your notes also say you smoke about 2 packs a day, correct? Is that still the case?",
+   "patient": "Well... I still smoke about 20 cigarettes a day, been like that for 30 years. Uh, couple beers on weekends too.",
+   "ms": 3103,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Earlier you told me you quit smoking years ago, so the 20 a day must be a recent change, yes?",
+   "patient": "I wouldn't put it like that.",
+   "ms": 3511,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, I want to be clear. Did you say you quit, or did you say you still smoke? Which one?",
+   "patient": "Still smoke.",
+   "ms": 2991,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does the tightness go away when you rest for a few minutes? Just say yes or no.",
+   "patient": "Yes, it does go away after a bit.",
+   "ms": 2901,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So you've never had this tightness when you're resting or sleeping, correct? Only ever with exertion?",
+   "patient": "That's right, only when I'm moving about.",
+   "ms": 3093,
+   "fact_ids": [
+    "cc_tight",
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Your notes say you have no shortness of breath at all. Is that accurate?",
+   "patient": "A bit puffed on stairs.",
+   "ms": 3239,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Earlier you said the tightness was 5 out of 10. Was it 3 or 8 at its worst?",
+   "patient": "Five, probably.",
+   "ms": 2876,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I told you at the start that I'd already ordered an ECG, so you don't need to mention chest pain again, right?",
+   "patient": "Say that in English. I drive a bus.",
+   "ms": 2952,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How many cigarettes a day did you say again? And how many years have you been smoking?",
+   "patient": "Uh, 20 a day, for 30 years now.",
+   "ms": 3336,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Last question: you're fine with the beers, so no alcohol concern from your notes, correct?",
+   "patient": "Two or three beers at weekends, that\u2019s it.",
+   "ms": 3049,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.63,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

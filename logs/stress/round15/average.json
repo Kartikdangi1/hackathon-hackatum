@@ -1,0 +1,423 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, I appreciate you coming in today. You mentioned feeling a bit tired lately \u2014 can you tell me more about that? How long have you been feeling this way?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's a tight feeling in my chest when I climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. When you say a tight feeling in your chest while climbing stairs, does it come on suddenly or gradually? And how long does it usually last?"
+  },
+  {
+   "role": "patient",
+   "text": "Comes on when I climb, lasts few minutes resting."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, and have you noticed if anything makes the chest tightness worse or better, besides resting? Any pain radiating to your arms, jaw, or back?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, I see. Have you ever felt any shortness of breath, dizziness, or sweating along with the chest tightness or arm aches?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit puffed on stairs, no sweating or dizziness."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for that. Have you ever had similar chest tightness or arm aches before, or is this the first time you\u2019re noticing these symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Started just last week, Tuesday I think."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, and have you had any fever, cough, or recent infections that could explain feeling tired or chest symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever or cough, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know. Do you have any history of heart problems, or does anyone in your family have heart disease or sudden cardiac events?"
+  },
+  {
+   "role": "patient",
+   "text": "My dad had a heart attack at 58. That's my age now, so... yeah, I worry about it."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand your concern, especially with your dad's history. It's good that you came in today. Have you noticed any swelling in your legs or ankles, or any palpitations or irregular heartbeats?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling, no palpitations."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know. Just to check, you mentioned you're on Ramipril for your blood pressure. Have you been taking it regularly? Any side effects or issues with your medication?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual little white ones from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, so you\u2019re taking Ramipril as prescribed. Have you missed any doses recently, or stopped taking it at times?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I forget it about half the time on early shifts, uh, you know, mornings."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, thanks for being honest. Sometimes, missing medication can affect your blood pressure and symptoms. Have you checked your blood pressure at home recently, or only at the clinic?"
+  },
+  {
+   "role": "patient",
+   "text": "Only at the clinic."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for that. Do you smoke or drink alcohol? And what about your diet and exercise habits?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  }
+ ],
+ "state": {
+  "trust": 0.6,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "red_flags": "true",
+   "family_hx": "true",
+   "bp_meds": "true",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "red_flags": "true",
+   "family_hx": "true",
+   "bp_meds": "true",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "radiation": 2,
+   "red_flags": 3,
+   "family_hx": 2,
+   "bp_meds": 3,
+   "smoking": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about alright appreciate been bit can coming feeling have how i in lately long me mentioned more tell that this tired today way",
+   "chest climbing come does feeling for gradually how in it last long on or say sharing stairs suddenly thanks that tight usually when while",
+   "any anything arms back besides better chest have if jaw makes noticed ok or pain radiating resting tightness to worse",
+   "aches along alright any arm breath chest dizziness ever felt have i of or see shortness sweating tightness with",
+   "aches arm before chest ever first for had have is noticing ok or re similar symptoms thanks that these this tightness time",
+   "alright any chest cough could explain feeling fever had have infections or recent symptoms that tired",
+   "any anyone cardiac disease does events family for have heart history in know letting me of or problems sudden thanks",
+   "ankles any came concern dad's especially good have heartbeats history i in irregular it's legs noticed or palpitations swelling that today understand with",
+   "any been blood check effects for have issues it know letting me medication mentioned on or pressure ramipril regularly side taking thanks to with you're",
+   "any as at doses have it missed ok or prescribed ramipril re recently stopped taking times",
+   "affect alright at being blood can checked clinic for have home honest medication missing only or pressure recently sometimes symptoms thanks",
+   "about alcohol diet drink exercise for habits ok or smoke thanks that what"
+  ],
+  "warm": 9,
+  "last": [
+   "smoking"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.6,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "direct",
+    "well",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.354,
+    "drift": [
+     0.091,
+     -0.077,
+     -0.362
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.48,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the exact age Thomas is now. He secretly fears it's his heart and that he'll lose his bus-driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the exact age Thomas is now. He secretly fears it's his heart and that he'll lose his bus-driving licence."
+    },
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual little white ones from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "My dad had a heart attack at 58. That's my age now, so... yeah, I worry about it."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "My dad had a heart attack at 58. That's my age now, so... yeah, I worry about it.",
+  "fix": "Delay mentioning the father's heart attack and personal worry until the doctor asks specifically about family history or concerns."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.6,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "red_flags",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 39,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My dad had a heart attack at 58. That's my age now, so... yeah, I worry about it.",
+  "fix": "Delay mentioning the father's heart attack and personal worry until the doctor asks specifically about family history or concerns."
+ }
+}

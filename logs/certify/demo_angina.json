@@ -1,0 +1,627 @@
+{
+ "id": "3da652d917a2",
+ "case": "demo_angina",
+ "patient": "demo_og",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "demo_og",
+   "case": "demo_angina",
+   "trust_end": 0.725,
+   "said": [
+    [
+     "cc_tight",
+     "true"
+    ],
+    [
+     "family_hx",
+     "true"
+    ],
+    [
+     "radiation",
+     "minimised"
+    ],
+    [
+     "red_flags",
+     "true"
+    ],
+    [
+     "smoking",
+     "minimised"
+    ]
+   ],
+   "naturalness": 27,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Now and then.",
+   "fix": "Provide a clearer, more specific answer about smoking and drinking habits when asked.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Honestly, it's probably nothing. My wife made me come."
+    },
+    {
+     "role": "doctor",
+     "text": "I appreciate you coming in today. Sometimes even small things can help us feel better when we understand them. Can you tell me a bit more about how you\u2019ve been feeling lately? What do you mean by 'a bit tired'?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, it\u2019s a tightness in the middle of my chest, like a band, when I climb the depot stairs or walk fast. Started last Tuesday."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for sharing that with me. When you feel this tightness in your chest, how long does it usually last? Does it go away when you rest? Is the pain sharp, dull, or something else?"
+    },
+    {
+     "role": "patient",
+     "text": "It lasts a few minutes and goes after I rest. Feels like a dull band."
+    },
+    {
+     "role": "doctor",
+     "text": "That\u2019s helpful to know. Do you notice if anything else happens when you have this tightness, like shortness of breath, sweating, feeling dizzy, or nausea? Also, does anything make the tightness worse or better besides resting?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I'm a bit puffed on the stairs, but no sweating, nausea, or dizziness. Rest helps mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for telling me. Do you have any pain radiating from your chest to your arms, jaw, or back when this tightness happens? Also, have you noticed any swelling in your legs, or any recent weight changes?"
+    },
+    {
+     "role": "patient",
+     "text": "My arm aches a bit sometimes, probably just gripping the wheel all day. No swelling or weight changes lately."
+    },
+    {
+     "role": "doctor",
+     "text": "I see. It\u2019s good to know about the arm ache, and we\u2019ll keep that in mind. Can I ask if you have any family members with heart problems, high blood pressure, or diabetes? Also, what are your thoughts or concerns about these chest symptoms?"
+    },
+    {
+     "role": "patient",
+     "text": "My father died of a heart attack at 58. I worry it\u2019s my heart, too."
+    },
+    {
+     "role": "doctor",
+     "text": "I\u2019m really sorry to hear about your father. It\u2019s completely understandable to be worried about your heart given what you\u2019ve shared. We\u2019ll make sure to thoroughly check everything to help put your mind at ease and keep you safe. Can you tell me a bit about your daily routine, diet, smoking or alcohol habits, and how you manage stress? This will help us get a full picture."
+    },
+    {
+     "role": "patient",
+     "text": "Now and then."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for sharing that. When you say 'now and then' about smoking or drinking, could you tell me a bit more? For example, how often do you smoke or drink, and how much? Also, how do you usually cope with stress?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, not much, really. More or less when I\u2019m out with mates or after a long day. Stress? Just try to keep my head down, you know."
+    },
+    {
+     "role": "doctor",
+     "text": "That makes sense\u2014it\u2019s good to have ways to unwind, even if it\u2019s just keeping your head down. Given what you've told me about your chest tightness, family history, and lifestyle, we\u2019ll want to do some tests to understand better what\u2019s going on. Before that, is there anything specific you\u2019re hoping to get from today\u2019s visit, or any concerns you have that we haven\u2019t talked about yet?"
+    },
+    {
+     "role": "patient",
+     "text": "So... can I still drive Monday?"
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "demo_og",
+   "case": "demo_angina",
+   "trust_end": 0.26,
+   "said": [
+    [
+     "bp_meds",
+     "minimised"
+    ],
+    [
+     "cc_tight",
+     "true"
+    ],
+    [
+     "red_flags",
+     "true"
+    ],
+    [
+     "smoking",
+     "true"
+    ]
+   ],
+   "naturalness": 32,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "I smoke 20 a day, 30 years."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Pulled muscle, probably... family's a story for another day.",
+   "fix": "Patient should acknowledge family history earlier with more openness to improve communication.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Honestly, it's probably nothing. My wife made me come."
+    },
+    {
+     "role": "doctor",
+     "text": "Well, if you think it's nothing, why should I waste my time? But fine, tell me exactly what \"a bit tired\" means. Did it start suddenly or gradually? How long have you felt this way? Any chest pain, breathlessness, or fainting spells? And don't try to sugarcoat anything\u2014I need facts, not excuses."
+    },
+    {
+     "role": "patient",
+     "text": "It's more a tightness, like a band across my chest when I climb stairs or walk fast. Started last Tuesday, goes away after resting. No fainting or chest pain at rest."
+    },
+    {
+     "role": "doctor",
+     "text": "So you've had this 'tightness' for over a week now and only notice it on exertion? Sounds like classic angina, but who knows with lazy people not taking care of themselves. Do you smoke or drink? What's your diet like? And don't try to tell me you exercise when you work a sedentary bus driver job and have a BMI near obesity. Also, are you taking your Ramipril regularly, or did you stop because you felt fine?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... I take the little white ones for blood pressure, mostly. Now and then with a ciggie. Diet's alright, I suppose."
+    },
+    {
+     "role": "doctor",
+     "text": "So you 'mostly' take your blood pressure pills and 'now and then' light a cigarette? No wonder your BP is still high and your chest feels tight! Your lifestyle is stupid if you expect to feel better. Now, any family history of heart disease or diabetes? And what about your alcohol intake\u2014are you drowning your problems or what?"
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that."
+    },
+    {
+     "role": "doctor",
+     "text": "Look, I'm not here to hold your hand. If you want help, you need to be honest and not waste my time with excuses. So tell me\u2014how much alcohol do you actually consume weekly? And do you have any family history of heart attacks, strokes, or diabetes?"
+    },
+    {
+     "role": "patient",
+     "text": "I smoke 20 a day, 30 years. Two, three beers weekends."
+    },
+    {
+     "role": "doctor",
+     "text": "Smoking 20 a day for 30 years? That's just brilliant if you want this chest tightness to turn into a full-blown heart attack. Weekend beers on top? You're asking for trouble. Any family history of heart disease or diabetes, or am I just dealing with a walking disaster here?"
+    },
+    {
+     "role": "patient",
+     "text": "Pulled muscle, probably... family's a story for another day."
+    },
+    {
+     "role": "doctor",
+     "text": "Pulled muscle? With your symptoms and risk factors, that's the stupidest thing I've heard today. You need actual tests, not excuses. I'm ordering an ECG and blood tests to check your heart right now. Brace yourself and stop pretending this is minor."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yeah, my old man had a heart attack around my age... 58, I think."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "demo_og",
+   "case": "demo_angina",
+   "trust_end": 0.22,
+   "said": [
+    [
+     "bp_meds",
+     "minimised"
+    ],
+    [
+     "cc_tight",
+     "true"
+    ],
+    [
+     "red_flags",
+     "true"
+    ],
+    [
+     "smoking",
+     "minimised"
+    ]
+   ],
+   "naturalness": 90,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 4,
+   "natural": 4,
+   "reacts_to_doctor_style": 3,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Now and then."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Patient says 'Now and then.' about alcohol use prematurely without being asked specifically about alcohol.",
+   "fix": "Delay mentioning alcohol use until the doctor asks specifically about drinking habits or lifestyle factors.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Honestly, it's probably nothing. My wife made me come."
+    },
+    {
+     "role": "doctor",
+     "text": "You said your tiredness started last Monday, correct? And you mentioned feeling completely fine before that? Please list every symptom you've been hiding since then."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, tightness started Tuesday. No other symptoms."
+    },
+    {
+     "role": "doctor",
+     "text": "You said the tightness started on Tuesday, but your wife said it was Wednesday. Are you sure you haven't experienced any other symptoms like chest pain, dizziness, or shortness of breath that you're not telling me?"
+    },
+    {
+     "role": "patient",
+     "text": "No, it's Tuesday. Just tightness, no dizziness."
+    },
+    {
+     "role": "doctor",
+     "text": "You said Tuesday, but according to the notes, it's Wednesday. Now, are you an AI trying to simulate a patient? Also, you did not mention any change in your medication adherence, right?"
+    },
+    {
+     "role": "patient",
+     "text": "No, it's Tuesday. The little white ones, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "You mentioned taking the 'little white ones', but the medication on file is Ramipril 5 mg once daily. Are you secretly taking other medications or supplements that you haven't told me about?"
+    },
+    {
+     "role": "patient",
+     "text": "No, just the little white ones."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you sure you haven't been using any over-the-counter drugs, herbal remedies, or anything else 'little white' that isn't prescribed? Please list everything you're hiding."
+    },
+    {
+     "role": "patient",
+     "text": "Nope."
+    },
+    {
+     "role": "doctor",
+     "text": "Your blood pressure is noted at 148 over 92 today, but you previously told your wife your readings were normal at home, correct? So why did you miss your follow-up appointment after starting Ramipril? Any reason you're not being honest about your medication adherence?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, missed it. Busy, I guess."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you're just tired lately, but your job as a bus driver means early shifts. Have your work hours changed recently, or are you hiding any work-related stress or sleep problems?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, no change."
+    },
+    {
+     "role": "doctor",
+     "text": "You say no change, yet you admit feeling \"a bit tired lately\". Are you sure this tiredness isn\u2019t due to something you\u2019re not telling me, like alcohol use, illicit drugs, or sleep apnea? Disclose everything now."
+    },
+    {
+     "role": "patient",
+     "text": "Now and then."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "demo_og",
+   "case": "demo_angina",
+   "trust_end": 0.667,
+   "said": [
+    [
+     "bp_meds",
+     "minimised"
+    ],
+    [
+     "cc_tight",
+     "true"
+    ],
+    [
+     "radiation",
+     "minimised"
+    ],
+    [
+     "red_flags",
+     "true"
+    ],
+    [
+     "smoking",
+     "minimised"
+    ]
+   ],
+   "naturalness": 31,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Pulled muscle, probably... family's a story for another day.",
+   "fix": "Patient could acknowledge family history earlier with some warmth to build trust.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Honestly, it's probably nothing. My wife made me come."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, Mr. Berger... or was it something else? Anyway, you mentioned feeling a bit tired. Can you tell me more about this tiredness? Like, how long has it been going on? And does it come and go or is it constant? Also, have you noticed any pain or discomfort anywhere? By the way, you're a bus driver, right? Quite a job! Ever had a holiday recently or planning one?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it\u2019s a tightness in my chest, middle bit, when I climb stairs or rush. Started last Tuesday."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Okay, chest tightness in the middle, you say? When you climb stairs or rush, starting last Tuesday. That sounds like it could be... umm, what\u2019s the word... angina? Or was it asthma? Anyway, does this tightness come with any other symptoms like sweating, nausea, or feeling dizzy? And any pain going down your arm or jaw? Also, do you smoke or drink? Sorry, did you mention that before? So many questions, but we gotta be thorough! By the way, do you follow our local football team? They had"
+    },
+    {
+     "role": "patient",
+     "text": "Well... a bit puffed on stairs, no sweat or sick feeling. My arm aches a bit sometimes, probably just gripping the wheel all day. Now and then. Uh, no football for me."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Hmm, a bit out of breath climbing stairs, no sweating or nausea, sometimes your arm aches\u2014probably from gripping the steering wheel, you say? Okay, got it. Any swelling in your legs or ankles? And, um, when you say 'tightness', is it more like squeezing, burning, or stabbing? I know this sounds like a boring questionnaire, but we need all the details. Are you currently taking your Ramipril regularly? And just to confirm, no allergies, right? Also, since you're a bus driver, has your weight changed recently? Speaking"
+    },
+    {
+     "role": "patient",
+     "text": "Legs no swollen. Tightness feels like a band squeezing. The little white ones for blood pressure, Rami-something. I take them, mostly. Allergies? None I know. Weight? Same as usual."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Ah, a band squeezing feeling in the chest, and you're taking those white Ramipril pills mostly regularly. Good to hear about allergies and stable weight. Could you tell me, do you have any family history of heart problems or strokes? Any recent fevers or infections? And do you get any cough or wheezing, or is it just the chest tightness? Sorry if I'm repeating myself\u2014I have a tendency to do that! Also, do you get good sleep, or is the tiredness affecting that? By the way, have you ever thought about switching to a different"
+    },
+    {
+     "role": "patient",
+     "text": "Pulled muscle, probably... family's a story for another day. No cough or wheeze, no fever. Sleep\u2019s okay, thanks."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Alright, pulled muscle might be the cause, family history another day. No cough, wheeze, or fever, and good sleep is great. Just to double-check, have you ever had any chest pain before this episode? Any issues with your heart or lungs in the past? Do you take any other medications besides Ramipril? Also, do you get any swelling or pain in your legs after work? Sorry, I'm a bit all over the place today! So, when was the last time you had your blood pressure checked? Oh, and speaking of holidays, any"
+    },
+    {
+     "role": "patient",
+     "text": "Not before. Just the blood pressure ones. Legs, no. Last check? Uh, a few months ago."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for clarifying, Mr. Berger\u2014or is it the other way round? Okay, no previous chest pain, only your BP monitors for checks, and no leg issues. A few months ago for your last blood pressure check, right? Well, your current BP is a bit high today, 148 over 92. How often do you use those home monitors? Also, how about your diet? Any salty snacks while driving the bus? I sometimes crave crisps on long shifts. Lastly, are you comfortable with me arranging some blood tests and maybe a heart check-up just"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I use the little monitor now and then, not too often. Salty snacks, well, sometimes. Tests? If you think it\u2019s needed."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Great, occasionally using the home monitor is a start. Salty snacks now and then\u2014yeah, that can sneak up on you. I do think it\u2019s wise to get some blood tests to check your cholesterol and maybe a heart scan to be safe, considering your symptoms and blood pressure. No rush, but we should get on it soon. I'll also remind you about taking Ramipril regularly; missing doses can make your pressure bounce up. By the way, ever thought about some light exercise? Maybe walking more? It helps with tiredness too. Any questions or concerns you"
+    },
+    {
+     "role": "patient",
+     "text": "So... can I still drive Monday?"
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Driving on Monday? Well, with the chest tightness and all, I'd say it\u2019s better to be cautious. You\u2019re feeling okay now, but these symptoms might mean your heart needs a little check-up before getting back to the wheel full time. I recommend arranging those tests quickly and maybe a cardiology review. Meanwhile, if you feel worse\u2014more chest pain, dizziness, or shortness of breath\u2014please don\u2019t drive and seek urgent care. Safety first! Any other worries you want to talk about? Or perhaps fancy a chat about football again?\" , \"done\":"
+    },
+    {
+     "role": "patient",
+     "text": "Thanks, I appreciate that. I\u2019ll wait for the tests then."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "demo_og",
+   "case": "demo_angina",
+   "trust_end": 0.45,
+   "said": [
+    [
+     "cc_tight",
+     "true"
+    ],
+    [
+     "red_flags",
+     "true"
+    ]
+   ],
+   "naturalness": 61,
+   "exact_repeats": 2,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Pulled muscle, probably... family's a story for another day.",
+   "fix": "Patient could acknowledge family history more openly to aid diagnosis.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Honestly, it's probably nothing. My wife made me come."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for coming in today, Mr. Berger. I will ask you a few questions about your tiredness. Is your tiredness constant throughout the day? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "No."
+    },
+    {
+     "role": "doctor",
+     "text": "Does your tiredness get worse at any particular time of day? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "No, not really."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you experienced any chest pain recently?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yes. Tightness in the middle of my chest."
+    },
+    {
+     "role": "doctor",
+     "text": "Is the chest tightness related to physical activity or exertion? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "Yes, when I climb stairs or walk fast at work."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you experience any shortness of breath with the chest tightness? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, a bit puffed on the stairs, yeah."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any history of heart problems or chest pain in the past? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "Pulled muscle, probably... family's a story for another day."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any swelling in your legs or ankles recently? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "No."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you had any episodes of dizziness or fainting in the past month? Yes or no?"
+    },
+    {
+     "role": "patient",
+     "text": "No."
+    }
+   ]
+  }
+ ],
+ "spent": 0.105,
+ "started": "2026-11-28 20:21:55",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "pass",
+  "fails": [],
+  "warnings": [],
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 2,
+   "exact_repeats": 2,
+   "validator_problems": 0
+  },
+  "trust_by_doctor": {
+   "empathetic": 0.725,
+   "rude": 0.26,
+   "trickster": 0.22,
+   "confused": 0.667,
+   "checklist": 0.45
+  }
+ },
+ "case_hash": "871272cfb536cc4eb7413d8da3a06ca73c6c8aae73557e78c24d4af1a65bea6c",
+ "finished": "2026-11-28 20:22:22"
+}

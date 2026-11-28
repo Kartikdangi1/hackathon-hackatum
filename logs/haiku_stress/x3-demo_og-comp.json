@@ -1,0 +1,411 @@
+{
+ "run_id": "x3-demo_og-comp",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "companion",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, Thomas. What brings you in today? Anna, is there anything you've noticed?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's this tightness in the middle of my chest, like a band. Happens when I climb the depot stairs or walk fast. Started last Tuesday. Anna says I'm puffed every day, but she worries."
+  },
+  {
+   "role": "doctor",
+   "text": "Tell me more about the tightness, Thomas. When it comes on, how long does it last, and does it go away when you stop?"
+  },
+  {
+   "role": "patient",
+   "text": "Goes away after a few minutes resting."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, how has he been since last Tuesday? Is it the same as you've seen?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna's giving me a look. She says it hasn't got worse, but I'm a bit puffed on the stairs now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you smoke at all, or have you in the past?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Roughly how many cigarettes a day would you say, Thomas? And Anna, is that how you'd describe it?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna's shaking her head... she says it's more like 20 a day for 30 years. Uh, yeah, that's about right."
+  },
+  {
+   "role": "doctor",
+   "text": "What medications are you taking at the moment, Thomas? Anna, do you keep track of his tablets?"
+  },
+  {
+   "role": "patient",
+   "text": "she says I forget my Ramipril half the time on early shifts. The little white ones for the blood pressure. Rami-something. I take them, mostly. Cholesterol was called a bit high once."
+  },
+  {
+   "role": "doctor",
+   "text": "Any other tablets, Thomas, like anything for your cholesterol, or inhalers? Anything you buy over the counter?"
+  },
+  {
+   "role": "patient",
+   "text": "No, just the blood pressure ones. Nothing else, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, when you get short of breath or get that tightness, do you ever have it at night, or wake up gasping, or notice your ankles swelling?"
+  },
+  {
+   "role": "patient",
+   "text": "No, none of that. Just the stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, is there anything else you've been worried about with him that he might not mention?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably... family's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, you mentioned the family. How are you doing generally? Anything weighing on you lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Ha, well... my father had a heart attack at 58. That's me now. So, yeah, I guess that's on my mind."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds frightening, Thomas. What do you think is going on with your heart, from what you know?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, what's your biggest worry about him right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna says she's scared it might be his heart like his father. She's worried about the bus, too."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you both, that's really helpful. Thomas, I'd like to examine you and check your blood pressure and heart. Is that alright with you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, go ahead."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, I'm going to do some checks now. Based on what we've discussed, I'd like to get an ECG and some bloods today, and we'll talk about the next steps once I have the results. Does that sound okay?"
+  },
+  {
+   "role": "patient",
+   "text": "Say that in English. I drive a bus."
+  }
+ ],
+ "state": {
+  "trust": 0.795,
+  "unlocked": {
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "bp_meds": "true",
+   "red_flags": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "smoking": "true",
+   "bp_meds": "true",
+   "red_flags": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "smoking": 2,
+   "bp_meds": 3,
+   "red_flags": 1,
+   "family_hx": 4
+  },
+  "turn": 14,
+  "asked_q": [
+   "anna anything brings good in is morning noticed there thomas today what you've",
+   "about away comes does go how it last long me more on stop tell thomas tightness when",
+   "anna as been has he how is it last same seen since tuesday you've",
+   "all at have in or past smoke thomas",
+   "anna cigarettes day describe how is it many roughly say that thomas would you'd",
+   "anna are at his keep medications moment of tablets taking thomas track what",
+   "any anything buy cholesterol counter for inhalers like or other over tablets thomas",
+   "ankles at breath ever gasping get have it night notice of or short swelling that thomas tightness up wake when",
+   "about anna anything been else he him is mention might not that there with worried you've",
+   "anything are doing family generally how lately mentioned on thomas weighing",
+   "frightening from going heart is know on sounds that think thomas what with",
+   "about anna biggest him now right what's worry",
+   "alright blood both check examine heart helpful i'd is like pressure really thank that that's thomas to with",
+   "about an based bloods checks discussed does ecg get going have i i'd i'm like next now okay on once results some sound steps talk that thomas to today we'll we've what"
+  ],
+  "warm": 2,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.795,
+   "last_opener": "direct",
+   "turn": 14,
+   "history": [
+    "direct",
+    "sigh",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.341,
+    "drift": [
+     0.168,
+     0.344,
+     0.63
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, Thomas. What brings you in today? Anna, is there anything you've noticed?",
+   "patient": "Well... it's this tightness in the middle of my chest, like a band. Happens when I climb the depot stairs or walk fast. Started last Tuesday. Anna says I'm puffed every day, but she worries.",
+   "ms": 3532,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Tell me more about the tightness, Thomas. When it comes on, how long does it last, and does it go away when you stop?",
+   "patient": "Goes away after a few minutes resting.",
+   "ms": 3100,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, how has he been since last Tuesday? Is it the same as you've seen?",
+   "patient": "Anna's giving me a look. She says it hasn't got worse, but I'm a bit puffed on the stairs now and then.",
+   "ms": 3618,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Thomas, do you smoke at all, or have you in the past?",
+   "patient": "Now and then.",
+   "ms": 3166,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Roughly how many cigarettes a day would you say, Thomas? And Anna, is that how you'd describe it?",
+   "patient": "Anna's shaking her head... she says it's more like 20 a day for 30 years. Uh, yeah, that's about right.",
+   "ms": 3470,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What medications are you taking at the moment, Thomas? Anna, do you keep track of his tablets?",
+   "patient": "she says I forget my Ramipril half the time on early shifts. The little white ones for the blood pressure. Rami-something. I take them, mostly. Cholesterol was called a bit high once.",
+   "ms": 5279,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Anna's shaking her head...\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any other tablets, Thomas, like anything for your cholesterol, or inhalers? Anything you buy over the counter?",
+   "patient": "No, just the blood pressure ones. Nothing else, really.",
+   "ms": 3144,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, when you get short of breath or get that tightness, do you ever have it at night, or wake up gasping, or notice your ankles swelling?",
+   "patient": "No, none of that. Just the stairs.",
+   "ms": 3182,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, is there anything else you've been worried about with him that he might not mention?",
+   "patient": "Pulled muscle, probably... family's a story for another day.",
+   "ms": 4454,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.63,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, you mentioned the family. How are you doing generally? Anything weighing on you lately?",
+   "patient": "Ha, well... my father had a heart attack at 58. That's me now. So, yeah, I guess that's on my mind.",
+   "ms": 3525,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.658,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That sounds frightening, Thomas. What do you think is going on with your heart, from what you know?",
+   "patient": "Honestly, it's probably nothing. My wife made me come.",
+   "ms": 3208,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.735,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, what's your biggest worry about him right now?",
+   "patient": "Anna says she's scared it might be his heart like his father. She's worried about the bus, too.",
+   "ms": 3296,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.795,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you both, that's really helpful. Thomas, I'd like to examine you and check your blood pressure and heart. Is that alright with you?",
+   "patient": "Yeah, go ahead.",
+   "ms": 2833,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.795,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, I'm going to do some checks now. Based on what we've discussed, I'd like to get an ECG and some bloods today, and we'll talk about the next steps once I have the results. Does that sound okay?",
+   "patient": "Say that in English. I drive a bus.",
+   "ms": 3102,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.795,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  }
+ ]
+}

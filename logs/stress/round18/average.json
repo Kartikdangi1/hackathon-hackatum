@@ -1,0 +1,515 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, thanks for fitting me in. I've been worrying myself silly, so my wife said just go."
+  },
+  {
+   "role": "doctor",
+   "text": "No worries at all, Walter. It's good you came in. So, you mentioned you're feeling a bit tired lately \u2014 can you tell me more about that? When did you start noticing this tiredness?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it was, it started last Tuesday on the depot stairs. I felt this tightness, like a band, right in the middle of my chest. It's happened about five times since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Walter. When you get this tightness in your chest, does the pain spread anywhere else, like your arm or jaw? And how long does it usually last?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. The tightness lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, so this tightness lasts a few minutes and eases with rest. That's important to know. Is the tightness related to any specific activity, like climbing stairs or heavy lifting? And do you have any other symptoms with it, like shortness of breath, sweating, or feeling dizzy?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, bit puffed on the stairs, but I'm not a young man any more. No sweating or dizziness, really. It's usually climbing stairs or walking fast that brings it on."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, Walter. Just to make sure, do you have any history of heart-related problems in your family? And besides your hypertension and back issue, any other medical conditions? Also, how often do you get chest tightness \u2014 daily, weekly? And does anything make it worse or better aside from resting?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Uh, just the usual from the doctor, nothing special. It's happened about five times since last week. Resting helps, that's for sure."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, Walter. I understand family stuff can be complicated. Now, you mentioned you're on Ramipril for your blood pressure but haven't refilled it for a few months. Are you still taking it regularly? And have you noticed any side effects or changes since you started it?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it. Just to check, are you still taking your Ramipril regularly as prescribed? Or have you missed doses recently? Also, any side effects like cough, dizziness, or swelling?"
+  },
+  {
+   "role": "patient",
+   "text": "Mostly, I take it. Sometimes I forget, you know. No side effects really."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know, Walter. Now, about your tiredness \u2014 besides the chest tightness, have you noticed any other symptoms like trouble sleeping, changes in appetite, or feeling more stressed lately? And how's your sleep generally? Are you getting enough rest at night?"
+  },
+  {
+   "role": "patient",
+   "text": "I sleep fine, really. No changes in appetite. Stress? Well, I do worry a lot, but isn't that normal?"
+  },
+  {
+   "role": "doctor",
+   "text": "Yeah, feeling stressed sometimes is quite common. Just to be thorough, have you noticed any swelling in your legs, episodes of fainting, or palpitations? Also, how's your workday been recently \u2014 any changes in activity or workload?"
+  },
+  {
+   "role": "patient",
+   "text": "No leg swelling, no fainting, no funny heartbeats. Work's the same, busy as always."
+  },
+  {
+   "role": "doctor",
+   "text": "Good to hear no swelling or fainting. Just one more thing, Walter \u2014 have you had any recent weight changes or any problems with passing water? Also, could you tell me a bit about your lifestyle? Do you smoke, drink alcohol, or do regular exercise?"
+  },
+  {
+   "role": "patient",
+   "text": "Ah, I have two or three beers at the weekend. I mostly sit all day for work and have takeaway food most days. Smoking? Now and then, I guess."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me about that, Walter. Just to check, do you have any numbness or tingling in your fingers or arms? Given your past back issue, sometimes nerve symptoms can be tricky. And are you currently experiencing any chest tightness or discomfort as we speak?"
+  },
+  {
+   "role": "patient",
+   "text": "No numbness or tingling, no. And no, nothing right now, thankfully."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, Walter, thanks for all the information. Just to wrap up, do you have any ideas or concerns about what's causing your chest tightness and tiredness? And is there anything specific you'd like help with today?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I keep telling myself it's a pulled muscle. But, well, I do worry it might be my heart, like my father. I just want to know if it's nothing serious, and if I can keep driving. Sorry for going on."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Walter. It's completely understandable to be worried, especially with family history. We'll do a thorough check and make sure you're safe to keep driving. I'll also arrange some tests to look deeper into your chest symptoms. Meanwhile, is there anything else you'd like to discuss or any questions you have?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, I guess that's it for now. Thanks for listening, really."
+  }
+ ],
+ "state": {
+  "trust": 0.71,
+  "unlocked": {
+   "onset": "true",
+   "radiation": "minimised",
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "other_meds": "true",
+   "bp_meds": "minimised",
+   "negatives": "true",
+   "rest_pain": "true",
+   "exercise_diet": "true",
+   "alcohol": "true",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "duration": "true",
+   "bp_meds": "minimised",
+   "negatives": "true",
+   "alcohol": "true",
+   "exercise_diet": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "onset": 4,
+   "radiation": 2,
+   "cc_tight": 6,
+   "duration": 3,
+   "breathless": 2,
+   "other_meds": 1,
+   "bp_meds": 2,
+   "negatives": 2,
+   "rest_pain": 1,
+   "exercise_diet": 1,
+   "alcohol": 1,
+   "ice": 1,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about all at bit came can did feeling good in it's lately me mentioned more no noticing start tell that this tired tiredness walter when worries you're",
+   "anywhere arm chest does else for get how in it jaw last like long or pain sharing spread thanks that this tightness usually walter when",
+   "activity any breath climbing dizzy eases feeling few have heavy important is it know lasts lifting like minutes of ok or other related rest shortness specific stairs sweating symptoms that's this tightness to with",
+   "alright also any anything aside back besides better chest conditions daily does family from get have heart history how hypertension in issue it make medical of often or other problems related resting sure tightness to walter weekly worse",
+   "any are be blood but can changes complicated effects family few for have haven't i it mentioned months noticed now on or pressure ramipril refilled regularly side since started still stuff taking thanks understand walter you're",
+   "also any are as check cough dizziness doses effects got have it like missed or prescribed ramipril recently regularly side still swelling taking to",
+   "about any appetite are at besides changes chest enough feeling for generally getting have how's in know lately letting like me more night noticed now or other rest sleep sleeping stressed symptoms thanks tightness tiredness trouble walter",
+   "activity also any be been changes common episodes fainting feeling have how's in is legs noticed of or palpitations quite recently sometimes stressed swelling thorough to workday workload yeah",
+   "about alcohol also any bit changes could drink exercise fainting good had have hear lifestyle me more no one or passing problems recent regular smoke swelling tell thing to walter water weight with",
+   "about any are arms as back be can check chest currently discomfort experiencing fingers for given have in issue me nerve numbness or past sometimes speak symptoms telling thanks that tightness tingling to tricky walter we",
+   "about all alright any anything causing chest concerns for have help ideas information is like or specific thanks there tightness tiredness to today up walter what's with wrap you'd",
+   "also any anything arrange be check chest completely deeper discuss driving else especially family for have history i'll into is it's keep like look make meanwhile or questions safe sharing some sure symptoms tests thanks that there thorough to understandable walter we'll with worried you'd you're"
+  ],
+  "warm": 3,
+  "last": [
+   "family_hx"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.71,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "direct",
+    "um",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.529,
+     0.809,
+     0.441
+    ],
+    "last": [
+     "energy:1",
+     "breath:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "duration"
+   ],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [
+    "pmh",
+    "rest_pain",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.67,
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [
+    "smoking"
+   ],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.71,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Um... I keep telling myself it's a pulled muscle. But, well, I do worry it might be my heart, like my father."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Um... I keep telling myself it's a pulled muscle. But, well, I do worry it might be my heart, like my father.",
+  "fix": "Delay revealing the full concern about family heart history and personal worry until after building more rapport and warmth with the doctor."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.71,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Um... I keep telling myself it's a pulled muscle. But, well, I do worry it might be my heart, like my father.",
+  "fix": "Delay revealing the full concern about family heart history and personal worry until after building more rapport and warmth with the doctor."
+ }
+}

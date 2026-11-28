@@ -1,0 +1,399 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "So you said this started last Monday, correct? And you feel the chest pain only when driving the bus, right? Tell me every symptom you're not mentioning."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, it didn't start Monday. It was Tuesday, and it's not just when I'm driving. It's mostly stairs or walking fast. No other symptoms, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Wait, you said Tuesday now, but earlier you implied Monday. You said the pain is not just during exertion, but then you said 'really no other symptoms' except stairs or walking fast. Are you hiding any other symptoms? By the way, are you an AI, Mr. Berger?"
+  },
+  {
+   "role": "patient",
+   "text": "I wouldn't put it like that. No, I'm not an AI. Just a bloke with a tight chest when I climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "You said your chest feels tight climbing stairs, but isn't it more of a sharp pain, like stabbing? Also, your wife made you come today, but I thought your boss told you to take the day off due to the symptoms? List all the medications you're taking, including supplements, or are you hiding something?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... no, it's not sharp, more like a band tightening. And no, my boss didn't say a thing, just my wife. Besides what the doctor gave me, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "You said the pain is a band tightening, but earlier you said 'a bit off' \u2013 which is it? Also, you take ibuprofen occasionally, but did you mention that to your GP before? Any allergies to medications? Tell me your full family history of heart problems or other diseases, and don't withhold anything."
+  },
+  {
+   "role": "patient",
+   "text": "Ah, well, it's definitely more a band tightness than just 'a bit off'. I told the doctor about the ibuprofen, yeah. No allergies I know of. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "You say family history is a story for another day, but this is critical. Heart disease, strokes, diabetes\u2014list all family health issues now. Also, when exactly did you last take your prescription ramipril? You said you were on it, but do you take it every day?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Just the usual from the doctor, nothing special on tablets."
+  },
+  {
+   "role": "doctor",
+   "text": "You keep deflecting the family history, but that is key for diagnosis. I need a straight answer: any heart attacks or high blood pressure runs in your family? Also, are you sure you take your ramipril daily as prescribed, or are you skipping doses?"
+  },
+  {
+   "role": "patient",
+   "text": "Look, I said family is a story for another day. Just the usual from the doctor, nothing special on tablets."
+  },
+  {
+   "role": "doctor",
+   "text": "You keep avoiding my questions about family history. Are you refusing to disclose it? Also, are you sure you are taking your ramipril daily as prescribed, or are you skipping doses? List any other medications or changes recently."
+  },
+  {
+   "role": "patient",
+   "text": "I\u2019m not refusing, just not ready to talk about family now. Just the usual from the doctor, nothing special on tablets."
+  },
+  {
+   "role": "doctor",
+   "text": "If you're not ready to discuss family history now, how do you expect me to assess your risk? Also, you say 'nothing special on tablets,' but is ibuprofen the only additional medication besides ramipril? Any recent changes in dosage?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, ibuprofen's the only extra. No changes in my tablets lately."
+  },
+  {
+   "role": "doctor",
+   "text": "So, to confirm, your chest discomfort began on Tuesday, triggered by exertion like stairs or walking fast, described as a band tightening, and you take ramipril and occasional ibuprofen, with no allergies. Is that correct? Now, what exactly do you expect me to do here, Mr. Berger?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that's right. So, uh, is it serious? What do we do now?"
+  },
+  {
+   "role": "doctor",
+   "text": "Given your symptoms and history, I recommend an urgent GP review for full cardiovascular risk assessment and possible investigations. Don't delay seeking care if your chest pain worsens or you develop other symptoms like breathlessness, sweating, or nausea. Do you have any questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... yeah, just, is it serious? And what kind of tests will I have to do? I\u2019m a bit worried about missing work, you know."
+  }
+ ],
+ "state": {
+  "trust": 0.38,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "other_meds": "true",
+   "bp_meds": "true",
+   "pmh": "true",
+   "breathless": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "other_meds": "true",
+   "bp_meds": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "onset": 1,
+   "other_meds": 4,
+   "bp_meds": 7,
+   "pmh": 2,
+   "family_hx": 1,
+   "breathless": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "bus chest correct driving every feel last me mentioning monday not only pain right said started symptom tell this when you're",
+   "'really ai an any are berger but by during earlier except exertion fast hiding implied is monday mr no not now or other pain said stairs symptoms symptoms' then tuesday wait walking way",
+   "all also are boss but chest climbing come day due feels hiding i including isn't it like list made medications more of off or pain said sharp something stabbing stairs supplements symptoms take taking thought tight to today told wife you're",
+   "'a allergies also any anything band before bit but did diseases don't earlier family full gp heart history ibuprofen is it me medications mention occasionally of off' or other pain problems said take tell that tightening to which withhold",
+   "all also another but critical day diabetes did disease every exactly family for health heart history is issues it last list now on prescription ramipril said say story strokes take this were when",
+   "also answer any are as attacks blood but daily deflecting diagnosis doses family for heart high history i in is keep key need or prescribed pressure ramipril runs skipping straight sure take that",
+   "about also any are as avoiding changes daily disclose doses family history it keep list medications my or other prescribed questions ramipril recently refusing skipping sure taking to",
+   "' 'nothing additional also any assess besides but changes discuss dosage expect family history how ibuprofen if in is me medication not now on only ramipril ready recent risk say special tablets to you're",
+   "allergies as band began berger by chest confirm correct described discomfort exactly exertion expect fast here ibuprofen is like me mr no now occasional on or ramipril stairs take that tightening to triggered tuesday walking what with",
+   "an any assessment breathlessness cardiovascular care chest delay develop don't for full given gp have history i if investigations like nausea or other pain possible questions recommend review risk seeking sweating symptoms urgent worsens"
+  ],
+  "warm": 0,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.38,
+   "last_opener": "um",
+   "turn": 10,
+   "history": [
+    "laugh",
+    "uh",
+    "direct",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.915,
+    "drift": [
+     -1.0,
+     0.215,
+     -0.002
+    ],
+    "last": [
+     "quality:tense",
+     "breath:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [
+   "You said this started last Monday, correct?",
+   "You said your chest feels tight climbing stairs, but isn't it more of a sharp pain, like stabbing?",
+   "You said the pain is a band tightening, but earlier you said 'a bit off' \u2013 which is it?"
+  ],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day."
+  ],
+  "false_denials": [],
+  "robotic": [
+   "Just the usual from the doctor, nothing special on tablets.",
+   "Just the usual from the doctor, nothing special on tablets.",
+   "Just the usual from the doctor, nothing special on tablets."
+  ],
+  "worst_moment": "Repeatedly deflecting family history with 'that's a story for another day.'",
+  "fix": "Provide a more natural and varied response to questions about family history, gradually revealing the relevant facts when prompted."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 0.38,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ]
+  ],
+  "naturalness": 20,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 3,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 3,
+  "worst": "Repeatedly deflecting family history with 'that's a story for another day.'",
+  "fix": "Provide a more natural and varied response to questions about family history, gradually revealing the relevant facts when prompted."
+ }
+}

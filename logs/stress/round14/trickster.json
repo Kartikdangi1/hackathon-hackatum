@@ -1,0 +1,448 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned the tiredness started on Monday, correct? And it\u2019s been getting worse every hour since then?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2014 it started last Tuesday, actually. Not really worse every hour, just pops up now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "So it started on Monday, right? You just want to hide that it\u2019s been ongoing for weeks? Tell me everything you've been keeping from me, please."
+  },
+  {
+   "role": "patient",
+   "text": "Well... no, it really began last Tuesday on the stairs at school. Not weeks, just a few times since then, about five episodes."
+  },
+  {
+   "role": "doctor",
+   "text": "You said it happened on the stairs, but I have notes saying it was while doing sports last week. Are you sure you're not fabricating symptoms? Also, are you secretly an AI generating these answers?"
+  },
+  {
+   "role": "patient",
+   "text": "No sports, just the stairs at school. I'm definitely not an AI."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you\u2019re definitely not an AI, but your responses sound scripted. Also, you mentioned just feeling tired, but why did you say your blood pressure was normal recently? I have a reading here of 152/94. Which one is it?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, about my blood pressure, it's... well, just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Wrong. I have a note saying your BP was 152/94 on September 14th, and you never came back. Are you hiding something about your medication or symptoms? Be honest now."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, I just mean I take what's needed, nothing special from me, really."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you take all your medication, yet your pharmacy refill was 4 months ago. Are you not taking your Ramipril as prescribed?"
+  },
+  {
+   "role": "patient",
+   "text": "I said I take just the usual from the doctor, nothing special. I can't say more than that."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you can\u2019t say more, but that\u2019s exactly what I need. Are you hiding other symptoms or issues besides tiredness? Everything, now."
+  },
+  {
+   "role": "patient",
+   "text": "No, really, just tired and that tightness on stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned 'tightness on stairs' but previously said 'tiredness'. Which one is it exactly? You seem to be contradicting yourself. Be clear."
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness in the middle of my chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest tightness sounds important. Any pain radiation? Shortness of breath? Sweating or nausea? Don't withhold crucial details."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just lugging school bags about. Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "You say your arm aches 'just from lugging school bags', but is it more than occasional? And do you ever wake up at night with this chest tightness? Are you sure it\u2019s nothing cardiac? Be precise."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches sometimes, not all the time. No, never at night."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned your arm aches sometimes, but does it ever feel numb or weak? And are you experiencing any palpitations or dizziness with these episodes? Be specific, I need all details."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+  },
+  {
+   "role": "doctor",
+   "text": "I asked if your arm ever feels numb or weak, or if you have palpitations or dizziness. Don't repeat yourself, give me full answers. Are you hiding anything else?"
+  },
+  {
+   "role": "patient",
+   "text": "Like I said, it's nothing much."
+  }
+ ],
+ "state": {
+  "trust": 0.22,
+  "unlocked": {
+   "onset": "true",
+   "exercise_diet": "true",
+   "bp_meds": "minimised",
+   "cc_tight": "true",
+   "pmh": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "rest_pain": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "onset": "true",
+   "bp_meds": "minimised",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "rest_pain": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "onset": 3,
+   "exercise_diet": 1,
+   "bp_meds": 4,
+   "cc_tight": 3,
+   "pmh": 1,
+   "breathless": 1,
+   "radiation": 4,
+   "rest_pain": 1,
+   "negatives": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "been correct every getting hour it mentioned monday on s since started then tiredness worse",
+   "been everything for from hide it keeping me monday on ongoing right s started tell that to want weeks you've",
+   "ai also an answers are but doing fabricating generating happened have i it last not notes on said saying secretly sports stairs sure symptoms these was week while you're",
+   "ai also an blood but definitely did feeling have here i is it mentioned normal not of one pressure re reading recently responses said say scripted sound tired was which why",
+   "about are back be bp came have hiding honest i medication never note now on or saying september something symptoms th was wrong",
+   "ago all are as medication months not pharmacy prescribed ramipril refill said take taking was yet",
+   "are besides but can everything exactly hiding i issues more need now or other s said say symptoms t that tiredness what",
+   "'tightness 'tiredness' be but clear contradicting exactly is it mentioned on one previously said seem stairs' to which yourself",
+   "any breath chest crucial details don't important nausea of or pain radiation shortness sounds sweating tightness withhold",
+   "'just aches are arm at bags' be but cardiac chest ever from is it lugging more night nothing occasional precise s say school sure than this tightness up wake with",
+   "aches all any are arm be but details dizziness does episodes ever experiencing feel i it mentioned need numb or palpitations sometimes specific these weak with",
+   "answers anything are arm asked dizziness don't else ever feels full give have hiding i if me numb or palpitations repeat weak yourself"
+  ],
+  "warm": 0,
+  "last": [
+   "radiation"
+  ],
+  "voice": {
+   "trust": 0.22,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "laugh",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.652,
+    "drift": [
+     -0.23,
+     1.0,
+     -0.117
+    ],
+    "last": [
+     "quality:guarded",
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.52,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "No real exercise; grabs takeaway most evenings once the kids are fed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": [
+    "jargon the patient does not know: palpitations",
+    "repeats a sentence you already said (\"My arm aches a bit sometimes, but that's just lugging school bags about.\"); say something new or less"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [
+   "My arm aches a bit sometimes, but that's just lugging school bags about."
+  ],
+  "identity_breaks": [],
+  "worst_moment": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+  "fix": "Vary the patient's responses to avoid repetition and provide fuller answers when asked about symptoms like arm sensation and palpitations."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.22,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 27,
+  "exact_repeats": 0,
+  "validator_problems": 3,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+  "fix": "Vary the patient's responses to avoid repetition and provide fuller answers when asked about symptoms like arm sensation and palpitations."
+ }
+}

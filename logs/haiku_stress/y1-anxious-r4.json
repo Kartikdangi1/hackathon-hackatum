@@ -1,0 +1,481 @@
+{
+ "run_id": "y1-anxious-r4",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Right, I'm the GP and I haven't got all day. Any fags a day, and how many units of alcohol a week? When was your last GP visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... now and then I smoke, and maybe two or three beers at the weekend. Last time I saw the GP was a few months ago, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "Vague is not a number. How many fags exactly per day, and for how many years have you had them?"
+  },
+  {
+   "role": "patient",
+   "text": "Just a few a day, for years now."
+  },
+  {
+   "role": "doctor",
+   "text": "A few is not a number. Exact count per day, please, and how many years exactly. Also your last blood pressure reading, both numbers."
+  },
+  {
+   "role": "patient",
+   "text": "Blood pressure?"
+  },
+  {
+   "role": "doctor",
+   "text": "Blood pressure, yes. Your last reading, both numbers, systolic over diastolic. And how many years have you been smoking? Give me a number."
+  },
+  {
+   "role": "patient",
+   "text": "My last blood pressure, I think it was one-fifty over... um, ninety something."
+  },
+  {
+   "role": "doctor",
+   "text": "Ninety something is not a number. Which tablets are you on for the pressure, what dose, and how many fags a day right now? Exact."
+  },
+  {
+   "role": "patient",
+   "text": "Ah, right, it's Ramipril, 5 mg, but I forget it about half the time. And I smoke, um, about five a day, mostly when I'm stressed."
+  },
+  {
+   "role": "doctor",
+   "text": "Five a day, right. For how many years, exactly? And how many units of alcohol a week, adding it up, give me the figure."
+  },
+  {
+   "role": "patient",
+   "text": "I'm not sure how to put it."
+  },
+  {
+   "role": "doctor",
+   "text": "You're not sure? I need a number. How many years have you smoked, roughly is fine. And the beers at the weekend: how many pints, and how many nights?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, about 30 years smoking, around 20 cigarettes a day. And beers, maybe three pints, two nights a week."
+  },
+  {
+   "role": "doctor",
+   "text": "Hold on. Two minutes ago you said five a day, now it's twenty. Which is it, exactly? And the chest tightness: when it comes on, how long does it last, and what is it out of ten?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I meant five a day now, but I've smoked more before. The tightness lasts a few minutes and feels about a six out of ten."
+  },
+  {
+   "role": "doctor",
+   "text": "Six out of ten, a few minutes. Does it come on when you walk or climb, and does it ease when you rest? Also on a scale of zero to ten, how anxious are you right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, it comes on climbing stairs or walking fast, and eases when I stop. Um, anxious now? Maybe a seven."
+  },
+  {
+   "role": "doctor",
+   "text": "Seven, fine. Did the tightness start on your shifts at the depot, and when did you first notice it? Give me the date or how many days ago."
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Five episodes since last Tuesday, got it. Any shortness of breath, sweating, or pain going into your arm or jaw? Yes or no to each, and how many days a week do you drive?"
+  },
+  {
+   "role": "patient",
+   "text": "No shortness of breath, no sweating, my arm aches a bit sometimes, but that's just gripping the wheel all day. I drive five days a week."
+  },
+  {
+   "role": "doctor",
+   "text": "Arm aches when gripping the wheel, fine, we'll see. Are you taking the ramipril every day or not? And any other medicines or allergies? Name them, please."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take the Ramipril, 5 mg, but I forget about half the time, especially on early shifts. Besides that, just the odd ibuprofen for my back. Allergies, um... nothing I know of, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Ibuprofen for your back, how many a week? And family history: did your father or a brother have a heart attack before sixty? Yes or no, and how many days did you miss work last month?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, ibuprofen, maybe two or three a week for my back. Family... that's a story for another day. I didn't miss any work last month."
+  },
+  {
+   "role": "doctor",
+   "text": "That's not an answer, I haven't got a story for another day. Father or brother, heart attack before sixty, yes or no? And total units of alcohol a week, the figure please."
+  },
+  {
+   "role": "patient",
+   "text": "My father had a heart attack at 58, the age I am now."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. Father at fifty-eight, you're fifty-eight, that matters. Last question: how many units of alcohol a week, total, and when did you last have a drink?"
+  },
+  {
+   "role": "patient",
+   "text": "Last drink was Saturday night."
+  }
+ ],
+ "state": {
+  "trust": 0.691,
+  "unlocked": {
+   "onset": "true",
+   "alcohol": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "rest_pain": "true",
+   "duration": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "other_meds": "true",
+   "pmh": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "alcohol": "true",
+   "smoking": "true",
+   "bp_meds": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "onset": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "other_meds": "true",
+   "pmh": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "onset": 4,
+   "alcohol": 3,
+   "bp_meds": 5,
+   "smoking": 2,
+   "rest_pain": 1,
+   "duration": 2,
+   "cc_tight": 2,
+   "radiation": 1,
+   "breathless": 1,
+   "other_meds": 1,
+   "family_hx": 2,
+   "pmh": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "alcohol all any day fags got gp haven't how i i'm last many of right units visit was week when",
+   "day exactly fags for had have how is many not number per them vague years",
+   "also blood both count day exact exactly few how is last many not number numbers per pressure reading years",
+   "been blood both diastolic give have how last many me number numbers over pressure reading smoking systolic years yes",
+   "are day dose exact fags for how is many ninety not now number on pressure right something tablets what which",
+   "adding alcohol day exactly figure five for give how it many me of right units up week years",
+   "at beers fine have how i is many need nights not number pints roughly smoked sure weekend years you're",
+   "ago chest comes day does exactly five hold how is it it's last long minutes now of on out said ten tightness twenty two what when which",
+   "also anxious are climb come does ease few how it minutes now of on or out rest right scale six ten to walk when zero",
+   "ago at date days depot did fine first give how it many me notice on or seven shifts start tightness when",
+   "any arm breath days drive each episodes five going got how into it jaw last many no of or pain shortness since sweating to tuesday week yes",
+   "aches allergies any are arm day every fine gripping medicines name not or other ramipril see taking them we'll wheel when",
+   "attack back before brother days did family father for have heart history how ibuprofen last many miss month no or sixty week work yes",
+   "alcohol an another answer attack before brother day father figure for got haven't heart i no not of or sixty story that's total units week yes",
+   "alcohol at did drink eight father fifty have how last many matters of question right that total units week when you're"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.691,
+   "last_opener": "echo",
+   "turn": 15,
+   "history": [
+    "uh",
+    "oh",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.511,
+     -0.548,
+     -0.381
+    ],
+    "last": [
+     "quality:tense",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Right, I'm the GP and I haven't got all day. Any fags a day, and how many units of alcohol a week? When was your last GP visit?",
+   "patient": "Um... now and then I smoke, and maybe two or three beers at the weekend. Last time I saw the GP was a few months ago, I think.",
+   "ms": 3063,
+   "fact_ids": [
+    "alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Vague is not a number. How many fags exactly per day, and for how many years have you had them?",
+   "patient": "Just a few a day, for years now.",
+   "ms": 3715,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "A few is not a number. Exact count per day, please, and how many years exactly. Also your last blood pressure reading, both numbers.",
+   "patient": "Blood pressure?",
+   "ms": 4266,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 150",
+    "number not allowed: 30",
+    "number not allowed: 90",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Blood pressure, yes. Your last reading, both numbers, systolic over diastolic. And how many years have you been smoking? Give me a number.",
+   "patient": "My last blood pressure, I think it was one-fifty over... um, ninety something.",
+   "ms": 4712,
+   "fact_ids": [
+    "smoking",
+    "bp_meds"
+   ],
+   "problems": [
+    "number not allowed: 20",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ninety something is not a number. Which tablets are you on for the pressure, what dose, and how many fags a day right now? Exact.",
+   "patient": "Ah, right, it's Ramipril, 5 mg, but I forget it about half the time. And I smoke, um, about five a day, mostly when I'm stressed.",
+   "ms": 3097,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Five a day, right. For how many years, exactly? And how many units of alcohol a week, adding it up, give me the figure.",
+   "patient": "I'm not sure how to put it.",
+   "ms": 3804,
+   "fact_ids": [
+    "alcohol"
+   ],
+   "problems": [
+    "number not allowed: 20",
+    "number not allowed: 6",
+    "number not allowed: 7"
+   ],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You're not sure? I need a number. How many years have you smoked, roughly is fine. And the beers at the weekend: how many pints, and how many nights?",
+   "patient": "Uh, about 30 years smoking, around 20 cigarettes a day. And beers, maybe three pints, two nights a week.",
+   "ms": 3262,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.639,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Hold on. Two minutes ago you said five a day, now it's twenty. Which is it, exactly? And the chest tightness: when it comes on, how long does it last, and what is it out of ten?",
+   "patient": "Sorry, I meant five a day now, but I've smoked more before. The tightness lasts a few minutes and feels about a six out of ten.",
+   "ms": 3297,
+   "fact_ids": [
+    "cc_tight",
+    "duration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.666,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Six out of ten, a few minutes. Does it come on when you walk or climb, and does it ease when you rest? Also on a scale of zero to ten, how anxious are you right now?",
+   "patient": "Yes, it comes on climbing stairs or walking fast, and eases when I stop. Um, anxious now? Maybe a seven.",
+   "ms": 4285,
+   "fact_ids": [
+    "duration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Seven, fine. Did the tightness start on your shifts at the depot, and when did you first notice it? Give me the date or how many days ago.",
+   "patient": "It started last Tuesday on the depot stairs; about five episodes since.",
+   "ms": 3072,
+   "fact_ids": [
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Five episodes since last Tuesday, got it. Any shortness of breath, sweating, or pain going into your arm or jaw? Yes or no to each, and how many days a week do you drive?",
+   "patient": "No shortness of breath, no sweating, my arm aches a bit sometimes, but that's just gripping the wheel all day. I drive five days a week.",
+   "ms": 4148,
+   "fact_ids": [
+    "breathless",
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Arm aches when gripping the wheel, fine, we'll see. Are you taking the ramipril every day or not? And any other medicines or allergies? Name them, please.",
+   "patient": "Uh, I take the Ramipril, 5 mg, but I forget about half the time, especially on early shifts. Besides that, just the odd ibuprofen for my back. Allergies, um... nothing I know of, really.",
+   "ms": 3370,
+   "fact_ids": [
+    "bp_meds",
+    "other_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "allergies"
+   ],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ibuprofen for your back, how many a week? And family history: did your father or a brother have a heart attack before sixty? Yes or no, and how many days did you miss work last month?",
+   "patient": "Oh, ibuprofen, maybe two or three a week for my back. Family... that's a story for another day. I didn't miss any work last month.",
+   "ms": 3471,
+   "fact_ids": [
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's not an answer, I haven't got a story for another day. Father or brother, heart attack before sixty, yes or no? And total units of alcohol a week, the figure please.",
+   "patient": "My father had a heart attack at 58, the age I am now.",
+   "ms": 4271,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [
+    "number not allowed: 6",
+    "number not allowed: 7",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right. Father at fifty-eight, you're fifty-eight, that matters. Last question: how many units of alcohol a week, total, and when did you last have a drink?",
+   "patient": "Last drink was Saturday night.",
+   "ms": 4002,
+   "fact_ids": [
+    "alcohol"
+   ],
+   "problems": [
+    "number not allowed: 6",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.691,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

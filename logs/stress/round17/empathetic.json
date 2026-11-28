@@ -1,0 +1,446 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear that you've been feeling wheezy this week. Can you tell me more about when the wheezing started and if it's been getting better, worse, or staying the same?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's been about ten days now, and it's really been getting worse, especially at night. Uh, the dry cough and tight chest come on more then."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds uncomfortable, especially with it getting worse at night. When you say tight chest and dry cough, can you describe if the tightness feels like pressure, squeezing, or something else? And has the cough been keeping you awake or interfering with your daily activities?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's more like squeezing, and yeah, it does wake me up sometimes. It\u2019s been a bit hard to focus at work too."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. It's important to me that we help you feel better. Have you noticed any triggers that make your symptoms worse, like exposure to pollen, dust, exercise, or cold air? Also, have you been using your blue inhaler more often than usual? If so, how many times a day?"
+  },
+  {
+   "role": "patient",
+   "text": "Sigh... maybe the cold weather lately, nothing else really. And nothing major, just the usual really."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand that the cold weather might be making things tougher for you right now. It's helpful to know that there haven't been any unusual exposures. How many times have you been using your blue inhaler each day recently? And have you noticed if it helps relieve your symptoms when you use it?"
+  },
+  {
+   "role": "patient",
+   "text": "Actually, I stopped my brown preventer inhaler five months ago 'cause it gave me a sore throat. Now I\u2019m using the blue one about four to five times a day, and it helps a bit."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for letting me know about stopping your brown inhaler. That sore throat sounds uncomfortable. Using your blue inhaler 4-5 times a day is quite frequent, and it\u2019s good that it helps somewhat, but it might mean your asthma isn\u2019t well controlled right now. Have you had any other symptoms like wheezing while resting, chest pain, or difficulty speaking? And do you have any concerns or thoughts about your asthma or inhalers that you\u2019d like to share?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no chest pain or trouble talking. I just don't want to miss school this week, that's all."
+  },
+  {
+   "role": "doctor",
+   "text": "I completely understand your concern about not wanting to miss school. It's important we manage your asthma so you can feel well enough to work. Given your symptoms and the increased use of your blue inhaler, I\u2019d like to check a few more things and then discuss the best way to help you get back on track. How about we start by reviewing your breathing and making sure there are no signs of allergy flare-ups or infections? Also, do you have anyone at home or family with asthma or other breathing issues?"
+  },
+  {
+   "role": "patient",
+   "text": "Ha, well, I did get a new rescue cat about three weeks ago, and that's when the wheezing kicked off more. Plus, cold mornings really set it off too."
+  },
+  {
+   "role": "doctor",
+   "text": "It sounds like the new cat might be contributing to your symptoms, along with the cold weather. Allergies to pets can definitely affect asthma. Thank you for sharing that. Have you noticed any sneezing, itchy eyes, or nasal congestion lately? Also, how have you been managing your hay fever this season?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, a bit of sneezing and itchy eyes, but no hay fever really. I've mostly just been trying to keep indoors when it's cold."
+  },
+  {
+   "role": "doctor",
+   "text": "It sounds like the cat and cold weather are definitely triggering your symptoms right now, and the sneezing and itchy eyes suggest some allergy involvement too. Managing both asthma and allergies can be tricky, but we can find a good plan for you. Before we discuss treatment, I\u2019d like to ask\u2014how do you feel about the inhalers and your asthma overall? And what are you hoping we can do today to help you?"
+  },
+  {
+   "role": "patient",
+   "text": "I just want to get this under control, you know? I hate feeling like this, and I\u2019m worried it might get worse. Sorry for taking up so much time, but I really want to understand what\u2019s going on and what I should do next."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm really glad you shared all this with me, Emma. It's completely understandable to feel worried when your asthma flares up, but we're here to get it under control and help you feel better. We'll talk about adjusting your treatment and managing your triggers so you can get back to feeling like yourself. Let's go through the next steps together, and please feel free to ask any questions you have along the way. Does that sound good to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, that sounds really good, thanks."
+  },
+  {
+   "role": "doctor",
+   "text": "Great. Before we move on, I just want to check if you have any allergies to medications or other things besides pollen and dust mites, just to be safe?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I don't think I have any allergies to medicines or stuff like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for confirming that. Based on everything you've told me, we'll discuss updating your asthma treatment and ways to manage your allergy symptoms too. Before we proceed, do you have any other health conditions or medications you take regularly that we should be aware of? Also, is there anything else you'd like to share or ask about your asthma or symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Nothing major, really. I don\u2019t take any regular medicines. Sorry, I think that\u2019s all for now."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, Emma. I appreciate you sharing all this information with me. Based on what you've told me, I'll review your inhaler use and symptoms carefully and discuss a plan to get your asthma under better control. If you have any questions or need support at any time, please don't hesitate to ask. We'll work together on this. For now, I'll take a closer look at your breathing and talk about the next steps. Does that sound okay?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, that sounds okay. Thank you for explaining."
+  }
+ ],
+ "state": {
+  "trust": 0.96,
+  "unlocked": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true",
+   "red_flags_asthma": "true",
+   "ice_fear": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true"
+  },
+  "asked": {
+   "cc_wheeze": 4,
+   "triggers": 10,
+   "inhaler_adherence": 8,
+   "red_flags_asthma": 1,
+   "ice_fear": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about been better can feeling getting hear i'm if it's me more or same started staying tell that this to week wheezing wheezy when worse you've",
+   "activities at awake been can chest cough daily describe dry else especially feels getting has if interfering it keeping like night or pressure say something sounds squeezing that tight tightness uncomfortable when with worse",
+   "air also any been better blue cold day dust exercise exposure feel for have help how if important inhaler it's like make many me more noticed often or pollen sharing symptoms than thank that times to triggers using usual we worse",
+   "any be been blue cold day each exposures for have haven't helpful helps how i if inhaler it it's know making many might noticed now recently relieve right symptoms that there things times to tougher understand unusual use using weather when",
+   "about any asthma blue brown but chest concerns controlled d day difficulty for frequent good had have helps inhaler inhalers is isn it know letting like me mean might now or other pain quite resting right s share somewhat sore sounds speaking stopping symptoms t thank that thoughts throat times to uncomfortable using wheezing while",
+   "about allergy also anyone are asthma at back best blue breathing by can check completely concern d discuss enough family feel few flare get given have help home how i important increased infections inhaler issues it's like making manage miss more no not of on or other reviewing school signs start sure symptoms then there things to track understand ups use wanting way we with work",
+   "affect allergies along also any asthma be been can cat cold congestion contributing definitely eyes fever for have hay how it itchy lately like managing might nasal new noticed or pets season sharing sneezing sounds symptoms thank that this to weather with",
+   "about allergies allergy are ask asthma be before both but can cat cold d definitely discuss eyes feel find for good help hoping how i inhalers involvement it itchy like managing now overall plan right sneezing some sounds suggest symptoms to today too treatment tricky triggering we weather what",
+   "about adjusting all along any ask asthma back better but can completely control does emma feel feeling flares free get glad go good have help here i'm it it's let's like managing me next questions really shared sound steps talk that this through to together treatment triggers under understandable up way we'll we're when with worried yourself",
+   "allergies any be before besides check dust great have i if medications mites move on or other pollen safe things to want we",
+   "about allergy also any anything ask asthma aware based be before conditions confirming discuss else everything for have health is like manage me medications of on or other proceed regularly share should symptoms take thank that there to told too treatment updating ways we we'll you'd you've",
+   "about all any appreciate ask asthma at based better breathing carefully closer control discuss does don't emma for get have hesitate i i'll if information inhaler look me need next now okay on or plan questions review sharing sound steps support symptoms take talk thank that this time to together told under use we'll what with work you've"
+  ],
+  "warm": 7,
+  "last": [
+   "inhaler_adherence"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.96,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "well",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.287,
+    "drift": [
+     0.851,
+     0.374,
+     0.329
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.79,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.88,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.88,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.97,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [
+    "ice_fear"
+   ],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [
+    "smoking_social",
+    "ice_fear"
+   ],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "ice_fear",
+     "variant": "true",
+     "text": "Secretly terrified the doctor will tell her she has to give away her new rescue cat, and worried about ending up in A&E like her cousin did."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.96,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [
+    "smoking_social"
+   ],
+   "proximity": "on-case",
+   "trust": 0.96,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Sigh... maybe the cold weather lately, nothing else really. And nothing major, just the usual really.",
+  "fix": "Patient could acknowledge the new cat as a possible trigger earlier, rather than downplaying triggers initially, to improve clarity and honesty in symptom reporting."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.96,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Sigh... maybe the cold weather lately, nothing else really. And nothing major, just the usual really.",
+  "fix": "Patient could acknowledge the new cat as a possible trigger earlier, rather than downplaying triggers initially, to improve clarity and honesty in symptom reporting."
+ }
+}

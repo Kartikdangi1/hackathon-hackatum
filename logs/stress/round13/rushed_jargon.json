@@ -1,0 +1,324 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, you report feeling tired. Is this fatigue constant or does it vary? Any chest pain, heaviness, or tightness? Any shortness of breath on exertion or at rest? Any dizziness or syncope episodes? Any palpitations? Any recent weight changes or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, the tiredness, it's just a dull sort, you know, nothing sudden. And, um, yes, there's this tightness in my chest, like a band, but only when I climb stairs or walk fast. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest tightness with exertion, any radiation to jaw, arm, or back? Duration of these episodes? Any associated diaphoresis, nausea, or vomiting? Orthopnoea or paroxysmal nocturnal dyspnoea? Any ankle swelling? Any known history of ischemic heart disease or previous angina? Smoking status and alcohol intake? Occupation stresses? Family history of cardiac disease? Current medications adherence? Any adverse reactions or side effects? Your ideas or concerns about these symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. The tight feeling lasts a few minutes and goes when I stop. No sweating or throwing up, and I sleep fine. I get a bit puffed on stairs but no swollen ankles. I drive a bus, so it's a bit stressful. I have high blood pressure for two years and take the usual tablets from the doctor. I drink a couple of beers on weekends. Pulled muscle, probably. Is it serious?"
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. Do you have any history of diabetes or dyslipidemia? Any recent blood tests? Are you taking Ramipril daily as prescribed? Any side effects like cough or dizziness? Is your home environment stressful? Family history of premature cardiac events? Any leg pain on walking? Do you monitor your blood pressure at home? What do you expect from today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "No diabetes, not sure about the cholesterol, someone mentioned it years back. Just the usual from the doctor, nothing special with the tablets. No cough or dizziness. Home's okay, family... that's a story for another day. No leg pain when walking, and no, I don't check my blood pressure at home. I just want to know if this is nothing, really."
+  },
+  {
+   "role": "doctor",
+   "text": "I see. Given your exertional chest tightness and hypertension, angina is a concern. Immediate ECG and blood tests including troponins and lipid profile are needed. You must stop exertion if symptoms worsen. Any sudden chest pain at rest or sweating? Any recent infections or fever? We'll decide on further cardiac imaging based on initial tests."
+  },
+  {
+   "role": "patient",
+   "text": "No, no sudden chest pain at rest or sweating, and no fever or anything like that. Uh, I\u2019ll stop if it gets worse, of course."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. I'll arrange an ECG today and order blood work including troponin and lipid panel. Maintain current Ramipril unless side effects. Avoid strenuous activities until reviewed. Any questions before we proceed?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, is this, you know, serious? What if it is my heart? And, um, will this mean time off work? Sorry, I just worry a bit."
+  },
+  {
+   "role": "doctor",
+   "text": "This could be angina, which implies some coronary artery disease; early diagnosis and management reduce risk of heart attacks. Depending on results, work adjustments may be necessary. We will guide you through treatment. Any chest pain at rest or new symptoms, seek urgent care. Understood?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, uh, I see. I'll watch out then, thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.41,
+  "unlocked": {
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "rest_pain": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "cholesterol": "minimised",
+   "negatives": "true",
+   "duration": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "pmh": "true",
+   "cholesterol": "minimised",
+   "bp_meds": "minimised",
+   "negatives": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "breathless": 2,
+   "rest_pain": 1,
+   "onset": 1,
+   "radiation": 1,
+   "pmh": 2,
+   "bp_meds": 2,
+   "cholesterol": 3,
+   "negatives": 1,
+   "duration": 1
+  },
+  "turn": 6,
+  "asked_q": [
+   "any at breath changes chest constant dizziness does episodes exertion fatigue feeling heaviness is it night of okay on or pain palpitations recent report rest shortness sweats syncope this tightness tired vary weight",
+   "about adherence adverse alcohol angina ankle any arm associated back cardiac chest concerns current diaphoresis disease duration dyspnoea effects episodes exertion family heart history ideas intake ischemic jaw known medications nausea nocturnal occupation of or orthopnoea paroxysmal previous radiation reactions side smoking status stresses swelling symptoms these tightness to vomiting with",
+   "any are as at blood cardiac cough daily diabetes dizziness dyslipidemia effects environment events expect family from have history home is leg like monitor of on or pain premature prescribed pressure ramipril recent side stressful taking tests today's understood visit walking what",
+   "angina any are at based blood cardiac chest concern decide ecg exertion exertional fever further given hypertension i if imaging immediate including infections initial is lipid must needed on or pain profile recent rest see stop sudden sweating symptoms tests tightness troponins we'll worsen",
+   "activities an any arrange avoid before blood current ecg effects good i'll including lipid maintain order panel proceed questions ramipril reviewed side strenuous today troponin unless until we work",
+   "adjustments angina any artery at attacks be care chest coronary could depending diagnosis disease early guide heart implies management may necessary new of on or pain reduce rest results risk seek some symptoms this through treatment understood urgent we which will work"
+  ],
+  "warm": 1,
+  "last": [],
+  "voice": {
+   "trust": 0.41,
+   "last_opener": "oh",
+   "turn": 6,
+   "history": [
+    "echo",
+    "well",
+    "uh",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.064,
+     -0.055,
+     0.282
+    ],
+    "last": [
+     "quality:tense",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.46,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.46,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient could express more concern about family history earlier to prompt deeper discussion."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.41,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "cholesterol",
+    "minimised"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ]
+  ],
+  "naturalness": 21,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient could express more concern about family history earlier to prompt deeper discussion."
+ }
+}

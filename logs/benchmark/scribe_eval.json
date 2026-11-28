@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "conversations": 12,
+  "mean_recall": 0.875,
+  "findings": 127,
+  "invented": 10,
+  "truth_leaks": 15,
+  "downplays_flagged": "9/16"
+ },
+ "rows": [
+  {
+   "id": "agent:bn1-demo_og",
+   "recall": 0.67,
+   "unsupported": 2,
+   "truth_leaks": 1,
+   "minimising_caught": "n/a",
+   "n_findings": 7,
+   "n_disclosed": 3
+  },
+  {
+   "id": "agent:bn2-proud_widow",
+   "recall": 1.0,
+   "unsupported": 0,
+   "truth_leaks": 0,
+   "minimising_caught": "n/a",
+   "n_findings": 8,
+   "n_disclosed": 2
+  },
+  {
+   "id": "agent:h1-deadline_designer",
+   "recall": 1.0,
+   "unsupported": 2,
+   "truth_leaks": 2,
+   "minimising_caught": "n/a",
+   "n_findings": 9,
+   "n_disclosed": 4
+  },
+  {
+   "id": "agent:h2-demo_og",
+   "recall": 0.83,
+   "unsupported": 0,
+   "truth_leaks": 0,
+   "minimising_caught": "2/3",
+   "n_findings": 11,
+   "n_disclosed": 6
+  },
+  {
+   "id": "agent:h3-sceptical",
+   "recall": 1.0,
+   "unsupported": 1,
+   "truth_leaks": 4,
+   "minimising_caught": "2/4",
+   "n_findings": 13,
+   "n_disclosed": 8
+  },
+  {
+   "id": "agent:h4-thirsty_supervisor",
+   "recall": 1.0,
+   "unsupported": 2,
+   "truth_leaks": 1,
+   "minimising_caught": "0/1",
+   "n_findings": 12,
+   "n_disclosed": 4
+  },
+  {
+   "id": "agent:h5-overwhelmed",
+   "recall": 1.0,
+   "unsupported": 2,
+   "truth_leaks": 4,
+   "minimising_caught": "3/3",
+   "n_findings": 18,
+   "n_disclosed": 10
+  },
+  {
+   "id": "agent:h6-courier_belly",
+   "recall": 1.0,
+   "unsupported": 0,
+   "truth_leaks": 1,
+   "minimising_caught": "n/a",
+   "n_findings": 11,
+   "n_disclosed": 3
+  },
+  {
+   "id": "agent:v1-demo_og",
+   "recall": 1.0,
+   "unsupported": 0,
+   "truth_leaks": 1,
+   "minimising_caught": "0/1",
+   "n_findings": 14,
+   "n_disclosed": 6
+  },
+  {
+   "id": "agent:v2-demo_og",
+   "recall": 1.0,
+   "unsupported": 0,
+   "truth_leaks": 0,
+   "minimising_caught": "2/2",
+   "n_findings": 9,
+   "n_disclosed": 5
+  },
+  {
+   "id": "agent:v3-anxious",
+   "recall": 0.0,
+   "unsupported": 0,
+   "truth_leaks": 0,
+   "minimising_caught": "0/2",
+   "n_findings": 0,
+   "n_disclosed": 10
+  },
+  {
+   "id": "agent:v4-thirsty_supervisor",
+   "recall": 1.0,
+   "unsupported": 1,
+   "truth_leaks": 1,
+   "minimising_caught": "n/a",
+   "n_findings": 15,
+   "n_disclosed": 3
+  }
+ ]
+}

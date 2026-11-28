@@ -1,0 +1,318 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. When you say 'chest feels a bit off,' can you describe the pain? Is it sharp, dull, crushing? Does it come on with exertion or at rest? Any radiation to arm or jaw? Any associated symptoms like shortness of breath, sweating, nausea?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it's like a tight band in the middle of my chest, mostly when I'm climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness last more than a few minutes? Does it improve with rest or nitroglycerin? Any episodes at night waking you up? Any swelling of legs or ankles?"
+  },
+  {
+   "role": "patient",
+   "text": "Each time, it lasts a few minutes and goes away when I stop and rest. No episodes at night, and no swelling in my legs."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any dizziness or palpitations with the chest tightness? Any cough or wheezing? Do you have any known allergies? What medications are you currently taking besides ramipril? Do you smoke or consume alcohol? Any family history of heart disease or sudden cardiac death? What do you expect or hope from today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that. To summarize, you've got exertional chest tightness that resolves with rest, no associated dyspnoea or peripheral oedema, no nocturnal symptoms. Have you ever had any previous cardiac investigations like ECG or stress test? Have you noticed any recent changes in blood pressure or medication adherence? Any other medical problems besides hypertension?"
+  },
+  {
+   "role": "patient",
+   "text": "Besides what the doctor gave me, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any recent episodes of syncope or near syncope? Any recent weight gain or loss? Finally, do you have any concerns about your work as a bus driver given these symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, pulled muscle, probably. Is it serious, though?"
+  },
+  {
+   "role": "doctor",
+   "text": "I need to get a full assessment including an ECG and possibly a stress test to rule out angina. Are you able to come to the clinic today or should I arrange an urgent referral? Any chest pain at rest or syncope makes this urgent."
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain at rest, no syncope. I can come today, if needed."
+  }
+ ],
+ "state": {
+  "trust": 0.29,
+  "unlocked": {
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true"
+  },
+  "asked": {
+   "breathless": 1,
+   "radiation": 1,
+   "cc_tight": 5,
+   "onset": 3,
+   "duration": 2,
+   "negatives": 2,
+   "bp_meds": 2,
+   "ice": 2,
+   "other_meds": 1
+  },
+  "turn": 6,
+  "asked_q": [
+   "' 'chest any arm associated at bit breath can come crushing describe does dull exertion feels is it jaw like nausea of off on or pain radiation rest say sharp shortness sweating symptoms to understood when with",
+   "ankles any at chest does episodes few improve it last legs minutes more night nitroglycerin of or rest swelling than tightness up waking with",
+   "alcohol allergies any are besides cardiac chest consume cough currently death disease dizziness expect experience family from have heart history hope known medications of or palpitations ramipril smoke sudden taking tightness today's visit what wheezing with",
+   "adherence any associated besides blood cardiac changes chest dyspnoea ecg ever exertional for got had have hypertension in investigations like medical medication no nocturnal noticed oedema or other peripheral pressure previous problems recent resolves rest stress summarize symptoms test thanks that tightness to with you've",
+   "about any as bus concerns driver episodes experienced finally gain given have loss near of or recent symptoms syncope these weight work",
+   "able an angina any are arrange assessment at chest clinic come ecg full get i including makes need or out pain possibly referral rest rule should stress syncope test this to today urgent"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.29,
+   "last_opener": "echo",
+   "turn": 6,
+   "history": [
+    "sigh",
+    "direct",
+    "laugh",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.953,
+    "drift": [
+     0.832,
+     -0.95,
+     -0.234
+    ],
+    "last": [
+     "quality:tense",
+     "pace:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Just the usual from the doctor, nothing special.",
+  "fix": "Make the patient express more about his worries or expectations to add emotional depth and realism."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "trust_end": 0.29,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ]
+  ],
+  "naturalness": 42,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Just the usual from the doctor, nothing special.",
+  "fix": "Make the patient express more about his worries or expectations to add emotional depth and realism."
+ }
+}

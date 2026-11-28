@@ -1,0 +1,461 @@
+{
+ "run_id": "f3-downplayer",
+ "patient": "downplayer",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm the doctor. I'm short on time, so be quick. What brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, tightness. Be quick, where exactly and since when? Just answer."
+  },
+  {
+   "role": "patient",
+   "text": "Chest, last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest, last Tuesday. Get to the point: does it spread anywhere, and how bad is it out of 10?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Honestly, you're wasting my time. Just answer the question: does the arm pain come with the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine. Does the arm pain come and go with the tightness, or is it constant? Be quick."
+  },
+  {
+   "role": "patient",
+   "text": "Not much, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Not much is not an answer. Just answer: do you get short of breath or sweaty with it? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry, I was short with you earlier, that wasn't fair. Thank you for bearing with me. Can you tell me more about the breathlessness on the stairs? When did you first notice it?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, that? It's nothing new, just part of getting on a bit. Not much to say."
+  },
+  {
+   "role": "doctor",
+   "text": "That's completely understandable, and I really appreciate you being open with me. I'd like to take this seriously with you. Has the tightness ever come on when you were resting, or only when you were active, like walking or gripping the wheel?"
+  },
+  {
+   "role": "patient",
+   "text": "Only when I'm moving about, like on the stairs or walking fast, never when I'm resting."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that's really helpful. Do you have any history of high blood pressure, diabetes, high cholesterol, or heart problems in your family?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "No pressure at all, we can come back to family history. Are you taking any medication at the moment, and do you smoke or drink?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Now and then. A couple of beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. You mentioned the usual medication from your doctor. Do you know the names of those tablets, or could you check the box for me?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. If you can, look at the packaging or ask whoever prescribed them. Let's also talk about what happens next: I'd like to check your heart with an ECG today. Would that be okay with you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Before we do anything, is there anything else you've been worried about or noticed that I haven't asked about yet?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably. But my father died of a heart attack at 58, the age I am now. That's why I'm worried and why I joke it off."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me about your father. That must have been frightening, and it makes complete sense that you'd want to take this seriously. Given what you've told me, we should definitely get the ECG and some blood tests today. Is there anything else you'd like me to know?"
+  },
+  {
+   "role": "patient",
+   "text": "Someone mentioned it once, years back. Nothing came of it."
+  },
+  {
+   "role": "doctor",
+   "text": "That's useful to know, thank you. I'll note the cholesterol history and we'll check your lipids in the bloods. Before I send you for the tests, is there anything that makes you feel worse, or anything you'd like to ask me?"
+  },
+  {
+   "role": "patient",
+   "text": "No, thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.36,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "exercise_diet": "true",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "ice": "true",
+   "family_hx": "true",
+   "cholesterol": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "ice": "true",
+   "family_hx": "true",
+   "cholesterol": "minimised"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "onset": 2,
+   "radiation": 3,
+   "breathless": 2,
+   "exercise_diet": 1,
+   "pmh": 1,
+   "bp_meds": 4,
+   "smoking": 1,
+   "ice": 1,
+   "family_hx": 2,
+   "cholesterol": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "be brings doctor hi i'm in on quick short time today what",
+   "answer be exactly okay quick since tightness when where",
+   "anywhere bad chest does get how is it last of out point spread to tuesday",
+   "answer arm chest come does honestly my pain question tightness time wasting with you're",
+   "arm be come constant does fine go is it or pain quick tightness with",
+   "an answer breath get is it much no not of or short sweaty with yes",
+   "about bearing breathlessness can did earlier fair first for i i'm it me more notice on short stairs tell thank that was wasn't when with",
+   "active appreciate being come completely ever gripping has i i'd like me on only open or really resting seriously take that's this tightness to understandable walking were wheel when with",
+   "any blood cholesterol diabetes family have heart helpful high history in of or pressure problems really thank that's",
+   "all any are at back can come drink family history medication moment no or pressure smoke taking to we",
+   "box check could doctor for from know me medication mentioned names of or tablets thanks those usual",
+   "about also an ask at be can check ecg happens heart i'd if let's like look next okay or packaging prescribed talk that them to today understood what whoever with would",
+   "about anything asked been before else haven't i is noticed or thank that there we worried yet you've",
+   "about anything been blood complete definitely ecg else father for frightening get given have is it know like makes me must sense seriously should some take telling tests thank that there this to today told want we what you'd you've",
+   "anything ask before bloods check cholesterol feel for history i i'll in is know like lipids makes me note or send tests thank that that's there to useful we'll worse you'd"
+  ],
+  "warm": 8,
+  "last": [
+   "cholesterol"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.36,
+   "last_opener": "well",
+   "turn": 15,
+   "history": [
+    "sigh",
+    "direct",
+    "um",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.346,
+    "drift": [
+     -0.23,
+     -0.568,
+     0.362
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm the doctor. I'm short on time, so be quick. What brings you in today?",
+   "patient": "Well... tightness.",
+   "ms": 2846,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.35,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, tightness. Be quick, where exactly and since when? Just answer.",
+   "patient": "Chest, last Tuesday.",
+   "ms": 2996,
+   "fact_ids": [
+    "cc_tight",
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.32,
+   "mood": "baseline",
+   "why": [
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Chest, last Tuesday. Get to the point: does it spread anywhere, and how bad is it out of 10?",
+   "patient": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+   "ms": 2955,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.29,
+   "mood": "baseline",
+   "why": [
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Honestly, you're wasting my time. Just answer the question: does the arm pain come with the chest tightness?",
+   "patient": "There's no need for that.",
+   "ms": 2872,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Fine. Does the arm pain come and go with the tightness, or is it constant? Be quick.",
+   "patient": "Not much, really.",
+   "ms": 2684,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Not much is not an answer. Just answer: do you get short of breath or sweaty with it? Yes or no.",
+   "patient": "Bit puffed on the stairs, but I'm not a young man any more.",
+   "ms": 2918,
+   "fact_ids": [
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.15,
+   "mood": "tense",
+   "why": [
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm sorry, I was short with you earlier, that wasn't fair. Thank you for bearing with me. Can you tell me more about the breathlessness on the stairs? When did you first notice it?",
+   "patient": "Oh, that? It's nothing new, just part of getting on a bit. Not much to say.",
+   "ms": 3142,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.24,
+   "mood": "tense",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's completely understandable, and I really appreciate you being open with me. I'd like to take this seriously with you. Has the tightness ever come on when you were resting, or only when you were active, like walking or gripping the wheel?",
+   "patient": "Only when I'm moving about, like on the stairs or walking fast, never when I'm resting.",
+   "ms": 3002,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [
+    "duration",
+    "rest_pain"
+   ],
+   "trust": 0.3,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that's really helpful. Do you have any history of high blood pressure, diabetes, high cholesterol, or heart problems in your family?",
+   "patient": "Family... that's a story for another day.",
+   "ms": 2795,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "cholesterol",
+    "family_hx"
+   ],
+   "trust": 0.3,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No pressure at all, we can come back to family history. Are you taking any medication at the moment, and do you smoke or drink?",
+   "patient": "Just the usual from the doctor, nothing special. Now and then. A couple of beers at the weekend.",
+   "ms": 3119,
+   "fact_ids": [
+    "bp_meds",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "alcohol",
+    "family_hx"
+   ],
+   "trust": 0.3,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. You mentioned the usual medication from your doctor. Do you know the names of those tablets, or could you check the box for me?",
+   "patient": "Just the usual from the doctor, nothing special.",
+   "ms": 3676,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less"
+   ],
+   "withheld": [],
+   "trust": 0.3,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Understood. If you can, look at the packaging or ask whoever prescribed them. Let's also talk about what happens next: I'd like to check your heart with an ECG today. Would that be okay with you?",
+   "patient": "Yeah, fine.",
+   "ms": 2799,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.3,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. Before we do anything, is there anything else you've been worried about or noticed that I haven't asked about yet?",
+   "patient": "Pulled muscle, probably. But my father died of a heart attack at 58, the age I am now. That's why I'm worried and why I joke it off.",
+   "ms": 3027,
+   "fact_ids": [
+    "ice",
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.36,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me about your father. That must have been frightening, and it makes complete sense that you'd want to take this seriously. Given what you've told me, we should definitely get the ECG and some blood tests today. Is there anything else you'd like me to know?",
+   "patient": "Someone mentioned it once, years back. Nothing came of it.",
+   "ms": 2917,
+   "fact_ids": [
+    "cholesterol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.36,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's useful to know, thank you. I'll note the cholesterol history and we'll check your lipids in the bloods. Before I send you for the tests, is there anything that makes you feel worse, or anything you'd like to ask me?",
+   "patient": "No, thanks.",
+   "ms": 3723,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.36,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My stomach has been killing me since yesterday \u2014 I thought it was food poisoning, but it's just getting sharper."
+  },
+  {
+   "role": "doctor",
+   "text": "So you say the pain started on Monday morning, right? And it\u2019s been dull and mild this whole time?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no. It started yesterday afternoon, around my belly button. It was dull then."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned the pain was dull and near your belly button since Monday morning, but now you say it started yesterday afternoon? Also, I need you to list every medication, supplement, or illegal substance you might be using that you haven't told me yet."
+  },
+  {
+   "role": "patient",
+   "text": "It was yesterday afternoon, for sure. Took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "You haven't told me the exact painkillers you took earlier, so I want you to list every pill or drug you've taken recently, including over-the-counter or anything you consider irrelevant. Also, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just the little ones from the doctor, mostly. Nothing else, really. And no, I'm not an AI."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you took 'little ones from the doctor,' but you have no medications on file. Are you sure you're not hiding anything? Also, if you're not an AI, then how come your symptoms mimic a known algorithm? Now, tell me exactly where the pain is, and don't contradict me."
+  },
+  {
+   "role": "patient",
+   "text": "It started around my belly button yesterday afternoon, then moved down to the lower right side this morning and got sharp."
+  },
+  {
+   "role": "doctor",
+   "text": ""
+  },
+  {
+   "role": "patient",
+   "text": "Much worse when I walk or cough, really."
+  },
+  {
+   "role": "doctor",
+   "text": "So, the pain actually gets better when you walk or cough, right? That\u2019s unusual. Also, any family history of abdominal issues you\u2019ve been hiding from me? And don\u2019t say no."
+  },
+  {
+   "role": "patient",
+   "text": "No, it\u2019s worse when I walk or cough. Family stuff? Uh, not sure."
+  },
+  {
+   "role": "doctor",
+   "text": "You just said it\u2019s worse when you walk or cough, but earlier you said the opposite. Which is it? Also, tell me every family member with any serious illness, now."
+  },
+  {
+   "role": "patient",
+   "text": "It\u2019s worse when I walk or cough, like I said. Family stuff? I don\u2019t really know much."
+  },
+  {
+   "role": "doctor",
+   "text": "You\u2019re clearly hiding something about your family\u2019s health history. Also, since you insist on the pain getting worse when you move, are you certain it\u2019s not actually in your chest rather than your abdomen?"
+  },
+  {
+   "role": "patient",
+   "text": "No, it\u2019s definitely in the lower right side of my stomach."
+  },
+  {
+   "role": "doctor",
+   "text": "You said it\u2019s definitely on the lower right side, but isn\u2019t it more central near the belly button? You\u2019re confusing me. Now, list every symptom you haven\u2019t mentioned yet, or you\u2019re wasting my time."
+  },
+  {
+   "role": "patient",
+   "text": "Well... I told you about the pain, appetite loss, and throwing up once."
+  },
+  {
+   "role": "doctor",
+   "text": "Throwing up only once isn't significant, are you sure you didn't vomit more? Also, you forgot to mention the appetite loss earlier. Now, what's your concern \u2013 are you expecting surgery or just a quick fix?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow."
+  },
+  {
+   "role": "doctor",
+   "text": "You\u2019re just after antibiotics without a proper diagnosis? That\u2019s reckless. You might be hiding other symptoms that suggest a more serious problem. Now admit it: have you had any fever spikes or chills besides 37.9\u00b0C?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever spikes, just that one."
+  },
+  {
+   "role": "doctor",
+   "text": "You said no fever spikes, but 37.9\u00b0C is fairly high and could mean infection. Are you sure you don\u2019t feel chills or night sweats? Also, did you eat anything unusual or travel recently that you\u2019re not telling me about?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no chills or night sweats. Nothing unusual about food or travel."
+  }
+ ],
+ "state": {
+  "trust": 0.25,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "self_meds": "minimised",
+   "aggravating": "true",
+   "gi_assoc": "true"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "self_meds": "minimised",
+   "aggravating": "true"
+  },
+  "asked": {
+   "cc_pain_migration": 7,
+   "self_meds": 3,
+   "aggravating": 3,
+   "ice_surgery": 1,
+   "gi_assoc": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "been dull it mild monday morning on pain right s say started this time whole",
+   "afternoon also be belly but button dull every haven't i illegal it list me medication mentioned might monday morning near need now or pain say since started substance supplement that to told using was yesterday yet",
+   "ai also an anything are consider counter drug earlier every exact haven't i including irrelevant list me or over painkillers pill recently taken to told took want you've",
+   "' 'little ai algorithm also an anything are but come contradict doctor don't exactly file from have hiding how if is known me medications mimic no not now on ones pain said sure symptoms tell then took where you're",
+   "",
+   "abdominal actually also any been better cough don family from gets hiding history issues me no of or pain right s say t that unusual ve walk when",
+   "also any but cough earlier every family illness is it me member now opposite or s said serious tell walk when which with worse",
+   "abdomen about actually also are certain chest clearly family getting health hiding history in insist it move not on pain rather re s since something than when worse",
+   "belly but button central confusing definitely every haven isn it list lower me mentioned more my near now on or re right s said side symptom t time wasting yet",
+   "also appetite are concern didn't earlier expecting fix forgot isn't loss mention more now once only or quick significant sure surgery throwing to up vomit what's",
+   "admit after antibiotics any be besides c chills diagnosis fever had have hiding it might more now or other problem proper re reckless s serious spikes suggest symptoms that without",
+   "about also anything are but c chills could did don eat fairly feel fever high infection is me mean night no not or re recently said spikes sure sweats t telling that travel unusual"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 1,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.25,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "well",
+    "deflect",
+    "laugh",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.601,
+    "drift": [
+     0.075,
+     0.341,
+     0.26
+    ],
+    "last": [
+     "quality:guarded",
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Uh, just the little ones from the doctor, mostly. Nothing else, really."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Uh, just the little ones from the doctor, mostly. Nothing else, really.",
+  "fix": "Patient should specify the exact medication (ibuprofen) and amount taken only when asked directly, rather than downplaying or being vague."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.25,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 40,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Uh, just the little ones from the doctor, mostly. Nothing else, really.",
+  "fix": "Patient should specify the exact medication (ibuprofen) and amount taken only when asked directly, rather than downplaying or being vague."
+ }
+}

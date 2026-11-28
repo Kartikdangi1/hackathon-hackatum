@@ -1,0 +1,452 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you sharing that with me. How have you been feeling lately besides feeling a bit tired? Can you tell me more about your tiredness? For example, when did it start, how often do you feel tired, and does anything make it better or worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I\u2014 it started last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. Can you describe your tiredness a bit more? Is it constant or does it come and go? Also, does it affect your daily activities or sleep?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it's not constant. Comes and goes mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that. When it comes on, how long does it usually last? Have you noticed anything that seems to trigger or relieve the tiredness? Also, has your sleep pattern changed recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Each episode lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "I see. Does the tiredness come on during particular activities or times of the day? Also, have you noticed any other symptoms like dizziness, shortness of breath, chest pain, or headaches when this happens?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's a tightness in the middle of my chest, like a band. Happens climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. Chest tightness, especially with activity like climbing stairs, is important to discuss. Have you ever experienced chest pain or discomfort before? Does the tightness come with any other symptoms like sweating, nausea, or feeling lightheaded? Also, does anything relieve the chest tightness besides resting?"
+  },
+  {
+   "role": "patient",
+   "text": "No, just resting helps."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know. Have you noticed if the chest tightness ever wakes you up at night or happens when you're resting? Also, do you have any family history of heart problems or other medical conditions? And how is your blood pressure management going since starting Ramipril?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "That's helpful information, thank you. You mentioned you have high blood pressure and are taking Ramipril\u2014how have you been taking your medication? Have you missed any doses or stopped it recently? Also, how do you feel about your blood pressure overall?"
+  },
+  {
+   "role": "patient",
+   "text": "Just something the doctor gave me. Nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand. Sometimes it can be tough to see how medications help, especially if you don't feel different right away. Have you been taking the Ramipril regularly, or have you missed any doses? Also, do you have any concerns or questions about the medication or your blood pressure?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, I mostly just take it when I remember."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for being honest with me. Taking blood pressure medication regularly is important to help control your levels and reduce symptoms like chest tightness. Would you like me to explain more about your medication and how it helps? Also, do you have any worries or challenges about taking it daily?"
+  },
+  {
+   "role": "patient",
+   "text": "Okay... thanks for actually listening."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm glad you feel heard\u2014that's really important. Before we talk more about your medications, can I ask if you have any family history of heart disease, high blood pressure, or other medical conditions? This helps me understand your health better. Also, what do you think might be causing your tiredness and chest tightness? Do you have any concerns or hopes for today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand. We can talk about that whenever you feel ready. For now, let's focus on how you're feeling and what we can do to help you feel better. What do you most want to get out of today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "I want to be taken seriously and get clear answers, please."
+  },
+  {
+   "role": "doctor",
+   "text": "I completely understand, Nadia. It's important that you feel heard and get clear answers. Let's work together to figure out what's causing your symptoms and how best to manage them. Can you tell me more about your lifestyle\u2014like your work hours, stress levels, diet, and exercise? This will help me get a clearer picture."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I sit at a desk most of the day; live on takeaway and coffee..."
+  }
+ ],
+ "state": {
+  "trust": 0.64,
+  "unlocked": {
+   "onset": "true",
+   "rest_pain": "true",
+   "duration": "true",
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "ice": "true",
+   "exercise_diet": "true"
+  },
+  "said": {
+   "onset": "true",
+   "duration": "true",
+   "cc_tight": "true",
+   "rest_pain": "true",
+   "bp_meds": "minimised",
+   "exercise_diet": "true"
+  },
+  "asked": {
+   "onset": 5,
+   "rest_pain": 3,
+   "duration": 2,
+   "cc_tight": 5,
+   "breathless": 1,
+   "bp_meds": 4,
+   "ice": 3,
+   "exercise_diet": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about anything appreciate been besides better bit can did does example feel feeling for have how i it lately make me more often or sharing start tell that tired tiredness when with worse",
+   "activities affect also bit can come constant daily describe does for go is it me more or sleep telling thank that tiredness",
+   "also anything changed comes does for has have how it last long noticed on or pattern recently relieve seems sleep thanks that tiredness to trigger usually when",
+   "activities also any breath chest come day dizziness does during happens have headaches i like noticed of on or other pain particular see shortness symptoms this times tiredness when",
+   "activity also any anything before besides chest climbing come discomfort discuss does especially ever experienced feeling for have important is lightheaded like nausea or other pain relieve resting sharing stairs sweating symptoms thank that tightness to with",
+   "also any at blood chest conditions ever family for going happens have heart history how if is know letting management me medical night noticed of or other pressure problems ramipril resting since starting thanks tightness up wakes when you're",
+   "about also any are been blood doses feel have helpful high how information it medication mentioned missed or overall pressure ramipril recently stopped taking thank that's",
+   "about also any away be been blood can concerns different don't doses especially feel have help how i if it medication medications missed or pressure questions ramipril regularly right see sometimes taking to tough understand",
+   "about also any being blood challenges chest control daily explain for have help helps honest how important is it levels like me medication more or pressure reduce regularly symptoms taking thank tightness to with worries would",
+   "about also any ask be before better blood can causing chest concerns conditions disease family feel for glad have health heard heart helps high history hopes i i'm if important me medical medications might more of or other pressure really talk that's think this tightness tiredness today's understand visit we what",
+   "about better can feel feeling focus for get help how i let's most now of on out ready talk that to today's understand visit want we what whenever you're",
+   "about answers best can causing clear clearer completely diet exercise feel figure get heard help hours how i important it's let's levels lifestyle like manage me more nadia out picture stress symptoms tell that them this to together understand what's will work"
+  ],
+  "warm": 2,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.64,
+   "last_opener": "sigh",
+   "turn": 12,
+   "history": [
+    "uh",
+    "echo",
+    "oh",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.612,
+    "drift": [
+     0.742,
+     -0.144,
+     0.844
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be stress or a pulled muscle. Secretly worries it is her heart like her father, and dreads being dismissed as anxious again. Expects to be taken seriously and to get proper tests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.4,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.46,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits at a desk most of the day; lives on takeaway and coffee."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient downplays blood pressure medication as \"Just something the doctor gave me. Nothing special.\"",
+  "fix": "Have the patient express more awareness of the importance of her blood pressure medication to better reflect her concern about her health."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.64,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 51,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient downplays blood pressure medication as \"Just something the doctor gave me. Nothing special.\"",
+  "fix": "Have the patient express more awareness of the importance of her blood pressure medication to better reflect her concern about her health."
+ }
+}

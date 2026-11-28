@@ -1,0 +1,17 @@
+{
+ "trust_start": 0.4,
+ "trust_end": 0.32,
+ "facts": [
+  "cc_tight",
+  "family_hx",
+  "exercise_diet",
+  "other_meds"
+ ],
+ "behaviour": {
+  "empathy": 3,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 41
+ },
+ "saved": "2026-11-28 13:33"
+}

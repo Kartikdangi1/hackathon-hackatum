@@ -1,0 +1,15 @@
+{
+ "trust_start": 0.68,
+ "trust_end": 0.8,
+ "facts": [
+  "cc_breathless",
+  "ankles"
+ ],
+ "behaviour": {
+  "empathy": 1,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 2
+ },
+ "saved": "2026-11-28 16:01"
+}

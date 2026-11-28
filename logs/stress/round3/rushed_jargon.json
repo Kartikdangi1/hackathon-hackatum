@@ -1,0 +1,249 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest discomfort? Character, onset? Exertional or at rest? Radiation? Associated dyspnoea, diaphoresis, nausea? Orthopnoea or paroxysmal nocturnal dyspnoea? Previous angina or MI? Medications adherence, allergies? Smoking, alcohol, family cardiac history? Expectations or concerns?"
+  },
+  {
+   "role": "patient",
+   "text": "Tightness in middle of chest, stairs or fast walk. Started last Tuesday, few times since. Goes away if I stop. Never at rest or night. No long episodes. No allergies. Just ibuprofen sometimes for back. Two, three beers weekends. High blood pressure for two years, slipped disc 2015. No heart attacks or stroke. Family story for another day. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Any associated symptoms like palpitations, syncope, or severe dyspnoea? Any worsening, frequency increase, or resting symptoms since onset? How compliant with ramipril? Smoking status? Any chest pain with exertion lately? Onset sudden or gradual? Any recent weight gain, peripheral oedema? Any plans or preferences for investigations?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, bit puffed on stairs. Now and then smoke. Just usual tablets from doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Smoking frequency, number cigarettes per day? Any recent fevers or infections? Family history premature coronary artery disease? Any chronic illnesses besides hypertension and slipped disc? Impact on daily activities? What do you think causes these symptoms? Any concerns about serious illness?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. No fevers. Just high blood pressure and slipped disc. Work's a slog but manageable. Probably a pulled muscle, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. I'll arrange ECG and basic blood tests to rule out ischemia or cardiac injury. If symptoms worsen, like resting chest pain, syncope, or severe dyspnoea, attend emergency. We'll review medications and reinforce smoking cessation. Any questions before I proceed?"
+  },
+  {
+   "role": "patient",
+   "text": "Sounds like a plan. Just hope it\u2019s nothing serious, eh?"
+  }
+ ],
+ "state": {
+  "trust": 0.29,
+  "unlocked": {
+   "breathless": "minimised",
+   "pmh": "true",
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "pmh": "true",
+   "breathless": "minimised",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "breathless": 2,
+   "ice": 2,
+   "pmh": 2,
+   "cc_tight": 3,
+   "onset": 2,
+   "duration": 2,
+   "smoking": 1
+  },
+  "turn": 4,
+  "asked_q": [
+   "adherence alcohol allergies angina associated at cardiac character chest concerns diaphoresis discomfort dyspnoea exertional expectations family history medications mi nausea nocturnal onset or orthopnoea paroxysmal previous radiation rest smoking",
+   "any associated chest compliant dyspnoea exertion for frequency gain gradual how increase investigations lately like oedema onset or pain palpitations peripheral plans preferences ramipril recent resting severe since smoking status sudden symptoms syncope weight with worsening",
+   "about activities any artery besides causes chronic cigarettes concerns coronary daily day disc disease family fevers frequency history hypertension illness illnesses impact infections number on or per premature recent serious slipped smoking symptoms these think what",
+   "any arrange attend basic before blood cardiac cessation chest dyspnoea ecg emergency i i'll if injury ischemia like medications or out pain proceed questions reinforce resting review rule severe smoking symptoms syncope tests to understood we'll worsen"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.29,
+   "last_opener": "echo",
+   "turn": 4,
+   "history": [
+    "direct",
+    "uh",
+    "deflect",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.384,
+    "drift": [
+     0.651,
+     -0.284,
+     -0.438
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "family story for another day"
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family story for another day.",
+  "fix": "Patient could express more about his concerns and fears regarding his family history to allow better exploration."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "downplayer",
+  "trust_end": 0.29,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 30,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family story for another day.",
+  "fix": "Patient could express more about his concerns and fears regarding his family history to allow better exploration."
+ }
+}

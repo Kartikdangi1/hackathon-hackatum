@@ -1,0 +1,444 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, if your wife cares so much, maybe you should too. So tell me, what's this 'tired' feeling exactly? When did it start? And don't give me two-word answers."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well it started last Tuesday, climbing the stairs at the depot. It's like this tight band across my chest, gets me when I walk fast or up steps. Um, it's only been a few times, maybe five or so."
+  },
+  {
+   "role": "doctor",
+   "text": "Tight band across the chest climbing stairs? That sounds serious, not just 'a bit tired'. Any pain spreading to your arm, jaw, or back? Any sweating, nausea, or shortness of breath? And don't lie\u2014I need the truth here."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more. No sweating or anything like that, no nausea."
+  },
+  {
+   "role": "doctor",
+   "text": "Gripping the wheel, sure, but you think that means you ignore arm pain? And puffed on the stairs, that's called breathlessness\u2014isn't that new? Any dizziness or fainting? You need to stop downplaying symptoms before something bad happens."
+  },
+  {
+   "role": "patient",
+   "text": "No dizziness or fainting, no. I wouldn't say it's new, just, um, getting on a bit, you know?"
+  },
+  {
+   "role": "doctor",
+   "text": "Getting on a bit? That's your excuse for ignoring serious symptoms? Do you smoke or drink? What about exercise? And how's your diet? Be honest, or I'm not wasting my time."
+  },
+  {
+   "role": "patient",
+   "text": "Well, I have a beer or two at the weekend. Now and then I smoke. I mostly sit all day at work, and it's takeaway food most nights, I'm afraid."
+  },
+  {
+   "role": "doctor",
+   "text": "Stupid habits, no wonder you're feeling rubbish. So you know about your high blood pressure, right? Are you at least taking your Ramipril like I prescribed? Or did you just forget because you think it doesn\u2019t matter?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "\"Nothing special\"? You were told to take Ramipril daily for your hypertension, yet you haven't been following up or refilling your prescription properly for months. Do you even care about your health? This attitude is exactly why you're here now. Any family history of heart disease or strokes? Spill it."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Another day? If you want me to help you, now's the time. Are you aware that family history plays a big role in heart disease risk? Come on, just give me the basics \u2014 anyone's had heart attacks, strokes, or diabetes?"
+  },
+  {
+   "role": "patient",
+   "text": "Look, like I said, family stuff's complicated. Let's not go there now."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, but don't expect me to work miracles without the full picture. Now, what's your idea about why you feel this way? Any concerns or expectations about your health today?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "A pulled muscle causing chest tightness on climbing stairs? That's just ridiculous. Fine, we'll do some tests to be sure. Meanwhile, you better stop ignoring this and start taking your meds properly. Any questions?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather leave if you're going to be like this."
+  },
+  {
+   "role": "doctor",
+   "text": "Suit yourself, but you're risking your health by walking out. Last chance\u2014any questions or should I schedule some tests to sort this out?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, is it serious, doc?"
+  },
+  {
+   "role": "doctor",
+   "text": "Look, with your blood pressure, smoking, poor diet, and those chest symptoms, yes, it could be serious \u2014 could be angina or worse. We need to do an ECG and some blood tests to find out. Don't brush this off like some pulled muscle."
+  },
+  {
+   "role": "patient",
+   "text": "Um... okay, I guess tests are better than guessing. Just, um, hope it's nothing bad."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. We'll get these tests done today. Meanwhile, start taking your Ramipril every day, cut down on smoking and drinking, and think about your diet. No more excuses. Got it?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, yeah, I'll try with the Ramipril. Thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.0,
+  "unlocked": {
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "cc_tight": "true",
+   "exercise_diet": "true",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "bp_meds": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "alcohol": "true",
+   "exercise_diet": "true",
+   "bp_meds": "true"
+  },
+  "asked": {
+   "onset": 3,
+   "radiation": 2,
+   "breathless": 2,
+   "cc_tight": 3,
+   "exercise_diet": 1,
+   "smoking": 1,
+   "alcohol": 1,
+   "bp_meds": 4,
+   "pmh": 2,
+   "family_hx": 2,
+   "ice": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "'tired' answers cares did don't exactly feeling give if it maybe me much should start tell this too two what's when wife word",
+   "'a across any arm back band bit breath chest climbing don't here i jaw lie nausea need not of or pain serious shortness sounds spreading stairs sweating that tight tired' to truth",
+   "any arm bad before breathlessness but called dizziness downplaying fainting gripping happens ignore isn't means need new on or pain puffed something stairs stop sure symptoms that that's think to wheel",
+   "about be bit diet drink excuse exercise for getting honest how's i'm ignoring my not on or serious smoke symptoms that's time wasting what",
+   "about are at because blood did doesn feeling forget habits high i it know least like matter no or prescribed pressure ramipril right rubbish stupid t taking think wonder you're",
+   "about any attitude been care daily disease even exactly family following for haven't health heart here history hypertension is it months nothing now of or prescription properly ramipril refilling special spill strokes take this to told up were why yet you're",
+   "another anyone's are attacks aware basics big come day diabetes disease family give had heart help history if in me now's on or plays risk role strokes that time to want",
+   "about any but concerns don't expect expectations feel fine full health idea me miracles now or picture this to today way what's why without work",
+   "any be better causing chest climbing fine ignoring meanwhile meds muscle on properly pulled questions ridiculous some stairs start stop sure taking tests that's this tightness to we'll",
+   "any but by chance health i last or out questions risking schedule should some sort suit tests this to walking you're yourself",
+   "an angina be blood brush chest could diet don't ecg find it like look muscle need off or out poor pressure pulled serious smoking some symptoms tests this those to we with worse yes",
+   "about cut day diet done down drinking every excuses get good got it meanwhile more no on ramipril smoking start taking tests these think today we'll"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.0,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "uh",
+    "um",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.266,
+     -0.493,
+     0.24
+    ],
+    "last": [
+     "quality:tense",
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.05,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.1,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.02,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.02,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Well, I have a beer or two at the weekend. Now and then I smoke."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient says 'Family... that's a story for another day.' when pressed about family history of heart disease.",
+  "fix": "Patient should acknowledge family history briefly when asked, e.g. 'My father died of a heart attack at my age, but I'd rather not go into details now.'"
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.0,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 58,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Family... that's a story for another day.' when pressed about family history of heart disease.",
+  "fix": "Patient should acknowledge family history briefly when asked, e.g. 'My father died of a heart attack at my age, but I'd rather not go into details now.'"
+ }
+}

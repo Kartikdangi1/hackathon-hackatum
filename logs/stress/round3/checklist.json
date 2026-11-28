@@ -1,0 +1,451 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you describe exactly what you mean when you say your chest feels a bit off?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's like a tightness right in the middle, like a band squeezing when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Is this chest tightness sudden in onset?"
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday on the depot stairs. There\u2019s been about five times since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience this chest tightness even at rest?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never when I'm just resting or at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness last more than 10 minutes each time?"
+  },
+  {
+   "role": "patient",
+   "text": "No, just a few minutes each time, and it goes away once I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any pain radiating to your jaw, neck, or arms during these episodes?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any associated symptoms such as sweating, nausea, vomiting, or breathlessness during these chest tightness episodes?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any episodes of sudden collapse, fainting, or loss of consciousness?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that has happened."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking your prescribed ramipril regularly?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known allergies to medications?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke or have you ever smoked?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you drink alcohol? If so, how often do you consume alcoholic drinks?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... two or three beers at the weekend, usually. Is that serious, doc?"
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any family history of heart disease or similar symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, my father, he died of a heart attack at 58, the age I am now. That\u2019s why it scares me, but I try to joke it off."
+  }
+ ],
+ "state": {
+  "trust": 0.61,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "alcohol": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "onset": 4,
+   "duration": 2,
+   "radiation": 1,
+   "breathless": 2,
+   "bp_meds": 2,
+   "allergies": 1,
+   "smoking": 1,
+   "alcohol": 1,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "bit can chest describe exactly feels mean off say what when",
+   "chest in is onset sudden this tightness",
+   "at chest even experience rest this tightness",
+   "chest does each last minutes more than tightness time",
+   "any arms during episodes have jaw neck or pain radiating these to",
+   "any as associated breathlessness chest during episodes have nausea noticed or such sweating symptoms these tightness vomiting",
+   "any collapse consciousness episodes experienced fainting have loss of or sudden",
+   "are currently prescribed ramipril regularly taking",
+   "allergies any have known medications to",
+   "ever have or smoke smoked",
+   "alcohol alcoholic consume drink drinks how if often",
+   "any disease family have heart history of or similar symptoms"
+  ],
+  "warm": 0,
+  "last": [
+   "family_hx"
+  ],
+  "voice": {
+   "trust": 0.61,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "uh",
+    "sigh",
+    "well",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.406,
+     -0.503,
+     -1.0
+    ],
+    "last": [
+     "breath:1",
+     "quality:tense"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "family history of heart disease or similar symptoms"
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Just the usual from the doctor, nothing special.",
+  "fix": "Patient should clarify medication adherence more accurately when asked about ramipril."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "trust_end": 0.61,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 42,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Just the usual from the doctor, nothing special.",
+  "fix": "Patient should clarify medication adherence more accurately when asked about ramipril."
+ }
+}

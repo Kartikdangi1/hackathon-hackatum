@@ -1,0 +1,314 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.05,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 38,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient deflects family history with 'that's a story for another day.'",
+  "fix": "Patient should acknowledge family history when asked, even if briefly, to provide crucial information."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "trust_end": 0.52,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 22,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that\u2019s a story for another day.",
+  "fix": "Encourage the patient to share family history earlier by building more rapport and gently exploring concerns about his father's heart disease."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 0.25,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "true"
+   ]
+  ],
+  "naturalness": 22,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 1,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient says 'Family... that's a story for another day.' when pressed about family history of heart attacks.",
+  "fix": "Patient should acknowledge family history when first asked, even if briefly, to build trust and openness."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "trust_end": 0.22,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 26,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share relevant family history earlier to better assess risk."
+ },
+ {
+  "doctor": "average",
+  "patient": "downplayer",
+  "trust_end": 0.71,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 11,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Make the patient express the arm discomfort more neutrally without prematurely attributing it to gripping the wheel, to avoid downplaying a potentially important symptom."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "downplayer",
+  "trust_end": 0.89,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 22,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "My father died of a heart attack at 58, the age I am now. That's why I'm a bit scared and joke it away.",
+  "fix": "Delay revealing the full family history and related fears until after more rapport and warmth have been established."
+ }
+]

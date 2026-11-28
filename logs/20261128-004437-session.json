@@ -1,0 +1,460 @@
+{
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, how are you?",
+   "t": 1795826402828
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come.",
+   "t": 1795826404337
+  },
+  {
+   "role": "doctor",
+   "text": "What happened exactly?",
+   "t": 1795826414905
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, well, there\u2019s this tightness in the middle of my chest, like a band, when I\u2019m going up stairs or walking fast.",
+   "t": 1795826417449
+  },
+  {
+   "role": "doctor",
+   "text": "Does it happen often?",
+   "t": 1795826427941
+  },
+  {
+   "role": "patient",
+   "text": "Hm, well, it started last Tuesday on the depot stairs, and I guess it's happened about five times since then.",
+   "t": 1795826430094
+  },
+  {
+   "role": "doctor",
+   "text": "How long is the pain?",
+   "t": 1795826439278
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, it lasts a few minutes each time, and then it goes away when I stop and rest.",
+   "t": 1795826440872
+  },
+  {
+   "role": "doctor",
+   "text": "Interesting. And...",
+   "t": 1795826451394
+  },
+  {
+   "role": "patient",
+   "text": "Mm?",
+   "t": 1795826454049
+  },
+  {
+   "role": "doctor",
+   "text": "Is it during the rest phase or...?",
+   "t": 1795826454753
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, never had it at rest or at night, only when I'm moving.",
+   "t": 1795826456156
+  },
+  {
+   "role": "doctor",
+   "text": "Are you taking any BP medications?",
+   "t": 1795826464571
+  },
+  {
+   "role": "patient",
+   "text": "Hm, nothing special.",
+   "t": 1795826465375
+  },
+  {
+   "role": "doctor",
+   "text": "Any other kind of medications?",
+   "t": 1795826472466
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I take ibuprofen now and then for my back.",
+   "t": 1795826473707
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any allergies?",
+   "t": 1795826481207
+  },
+  {
+   "role": "patient",
+   "text": "No, no known allergies.",
+   "t": 1795826481994
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke often?",
+   "t": 1795826487722
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, now and then.",
+   "t": 1795826488520
+  },
+  {
+   "role": "doctor",
+   "text": "Alcohol?",
+   "t": 1795826494052
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, a couple of beers at the weekend.",
+   "t": 1795826494883
+  },
+  {
+   "role": "doctor",
+   "text": "Do you exercise daily?",
+   "t": 1795826501643
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, not really, I sit all day for work.",
+   "t": 1795826502806
+  },
+  {
+   "role": "doctor",
+   "text": "How do you feel about this?",
+   "t": 1795826510362
+  },
+  {
+   "role": "patient",
+   "text": "Hm, well, I kind of think it might just be a pulled muscle or something.",
+   "t": 1795826511739
+  },
+  {
+   "role": "doctor",
+   "text": "A medical student interviews a patient about chest pain: history, past medical history, medication, ramipril, smoking, alcohol, family history, angina, dyspnoea, exertion.",
+   "t": 1795826519428
+  },
+  {
+   "role": "patient",
+   "text": "Mm?",
+   "t": 1795826520191
+  },
+  {
+   "role": "doctor",
+   "text": "Interesting.",
+   "t": 1795826521237
+  },
+  {
+   "role": "patient",
+   "text": "Yeah...",
+   "t": 1795826521912
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have cholesterol?",
+   "t": 1795826527741
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, a doctor once said it was a bit high, that was maybe three years ago, nothing was done.",
+   "t": 1795826529670
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have nosebleed?",
+   "t": 1795826542654
+  },
+  {
+   "role": "patient",
+   "text": "No, no nose bleeding or anything like that.",
+   "t": 1795826543874
+  },
+  {
+   "role": "doctor",
+   "text": "Do you cough?",
+   "t": 1795826551368
+  },
+  {
+   "role": "patient",
+   "text": "Nah, no cough.",
+   "t": 1795826552206
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a family history?",
+   "t": 1795826560374
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, well, my dad... he had a heart attack at 58. That's my age now.",
+   "t": 1795826562380
+  },
+  {
+   "role": "doctor",
+   "text": "In your past history...",
+   "t": 1795826574526
+  },
+  {
+   "role": "doctor",
+   "text": "Did you have anything when you were a kid?",
+   "t": 1795826578264
+  },
+  {
+   "role": "patient",
+   "text": "Hm, well, not as a kid. I've had high blood pressure the last couple of years, and a slipped disc back in 2015.",
+   "t": 1795826581288
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take any blood pressure medications?",
+   "t": 1795826592344
+  },
+  {
+   "role": "doctor",
+   "text": "High blood pressure.",
+   "t": 1795826594293
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, yeah, I take Ramipril 5 mg, but I forget it about half the time, especially on early shifts.",
+   "t": 1795826594486
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, been dealing with that for about two years now.",
+   "t": 1795826595814
+  },
+  {
+   "role": "doctor",
+   "text": "Were you exposed to any radiation?",
+   "t": 1795826603680
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, not that I'm aware of.",
+   "t": 1795826604689
+  },
+  {
+   "role": "doctor",
+   "text": "Any other symptoms?",
+   "t": 1795826610711
+  },
+  {
+   "role": "patient",
+   "text": "Hm, well, a bit short of breath on the stairs, that's about it.",
+   "t": 1795826611990
+  },
+  {
+   "role": "doctor",
+   "text": "Interesting.",
+   "t": 1795826621048
+  },
+  {
+   "role": "patient",
+   "text": "Yeah.",
+   "t": 1795826622143
+  },
+  {
+   "role": "doctor",
+   "text": "What's radiation?",
+   "t": 1795826624280
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, what do you mean by that exactly?",
+   "t": 1795826625350
+  },
+  {
+   "role": "doctor",
+   "text": "How's your wife?",
+   "t": 1795826631139
+  },
+  {
+   "role": "patient",
+   "text": "Heh, she's all right, she\u2019s the reason I\u2019m here, pushed me into it.",
+   "t": 1795826632487
+  },
+  {
+   "role": "doctor",
+   "text": "Do you think your wife is the problem?",
+   "t": 1795826639450
+  },
+  {
+   "role": "patient",
+   "text": "Oh, no, no, not the problem, just the one who made me book the appointment, you know?",
+   "t": 1795826641221
+  },
+  {
+   "role": "doctor",
+   "text": "That's good. I think you have...",
+   "t": 1795826656685
+  },
+  {
+   "role": "patient",
+   "text": "Mm? What are you thinking?",
+   "t": 1795826659410
+  },
+  {
+   "role": "doctor",
+   "text": "Some shit that I don't know, but something a doctor can tell you.",
+   "t": 1795826661840
+  },
+  {
+   "role": "patient",
+   "text": "Heh, well, that's why I'm here, I suppose.",
+   "t": 1795826663077
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1839,
+   "label": "you stopped\u2192patient audio: silence 911 + transcript 329 + model 596 ms"
+  },
+  {
+   "ms": 1925,
+   "label": "you stopped\u2192patient audio: silence 943 + transcript 333 + model 649 ms"
+  },
+  {
+   "ms": 1879,
+   "label": "you stopped\u2192patient audio: silence 990 + transcript 283 + model 606 ms"
+  },
+  {
+   "ms": 1750,
+   "label": "you stopped\u2192patient audio: silence 996 + transcript 314 + model 440 ms"
+  },
+  {
+   "ms": 2540,
+   "label": "you stopped\u2192patient audio: silence 38 + transcript 268 + model 420 ms"
+  },
+  {
+   "ms": 1700,
+   "label": "you stopped\u2192patient audio: silence 931 + transcript 313 + model 455 ms"
+  },
+  {
+   "ms": 2042,
+   "label": "you stopped\u2192patient audio: silence 1360 + transcript 303 + model 379 ms"
+  },
+  {
+   "ms": 1739,
+   "label": "you stopped\u2192patient audio: silence 1011 + transcript 307 + model 421 ms"
+  },
+  {
+   "ms": 1789,
+   "label": "you stopped\u2192patient audio: silence 1066 + transcript 292 + model 430 ms"
+  },
+  {
+   "ms": 1896,
+   "label": "you stopped\u2192patient audio: silence 1189 + transcript 285 + model 421 ms"
+  },
+  {
+   "ms": 1600,
+   "label": "you stopped\u2192patient audio: silence 890 + transcript 294 + model 416 ms"
+  },
+  {
+   "ms": 1702,
+   "label": "you stopped\u2192patient audio: silence 932 + transcript 323 + model 447 ms"
+  },
+  {
+   "ms": 1644,
+   "label": "you stopped\u2192patient audio: silence 929 + transcript 305 + model 410 ms"
+  },
+  {
+   "ms": 1962,
+   "label": "you stopped\u2192patient audio: silence 931 + transcript 449 + model 581 ms"
+  },
+  {
+   "ms": 1677,
+   "label": "you stopped\u2192patient audio: silence 955 + transcript 273 + model 448 ms"
+  },
+  {
+   "ms": 1658,
+   "label": "you stopped\u2192patient audio: silence 908 + transcript 285 + model 464 ms"
+  },
+  {
+   "ms": 1703,
+   "label": "you stopped\u2192patient audio: silence 921 + transcript 325 + model 456 ms"
+  },
+  {
+   "ms": 1797,
+   "label": "you stopped\u2192patient audio: silence 1029 + transcript 291 + model 477 ms"
+  },
+  {
+   "ms": 1750,
+   "label": "you stopped\u2192patient audio: silence 902 + transcript 364 + model 483 ms"
+  },
+  {
+   "ms": 1930,
+   "label": "you stopped\u2192patient audio: silence 950 + transcript 346 + model 634 ms"
+  },
+  {
+   "ms": 1771,
+   "label": "you stopped\u2192patient audio: silence 951 + transcript 305 + model 515 ms"
+  },
+  {
+   "ms": 2029,
+   "label": "you stopped\u2192patient audio: silence 1152 + transcript 293 + model 584 ms"
+  },
+  {
+   "ms": 1731,
+   "label": "you stopped\u2192patient audio: silence 937 + transcript 315 + model 478 ms"
+  },
+  {
+   "ms": 1771,
+   "label": "you stopped\u2192patient audio: silence 1028 + transcript 275 + model 467 ms"
+  },
+  {
+   "ms": 1862,
+   "label": "you stopped\u2192patient audio: silence 1110 + transcript 311 + model 441 ms"
+  },
+  {
+   "ms": 1691,
+   "label": "you stopped\u2192patient audio: silence 910 + transcript 302 + model 478 ms"
+  },
+  {
+   "ms": 1805,
+   "label": "you stopped\u2192patient audio: silence 990 + transcript 321 + model 494 ms"
+  },
+  {
+   "ms": 1934,
+   "label": "you stopped\u2192patient audio: silence 968 + transcript 354 + model 612 ms"
+  },
+  {
+   "ms": 2574,
+   "label": "you stopped\u2192patient audio: silence 17 + transcript 279 + model 475 ms"
+  },
+  {
+   "ms": 3652,
+   "label": "you stopped\u2192patient audio: silence 2498 + transcript 393 + model 761 ms"
+  }
+ ],
+ "facts": [
+  "cc_tight",
+  "onset",
+  "duration",
+  "rest_pain",
+  "other_meds",
+  "allergies",
+  "smoking",
+  "alcohol",
+  "exercise_diet",
+  "ice",
+  "cholesterol",
+  "negatives",
+  "family_hx",
+  "pmh",
+  "bp_meds",
+  "breathless"
+ ],
+ "leaks": [
+  "ice"
+ ],
+ "tokens": {
+  "in": 73417,
+  "cached": 53248,
+  "out": 3404
+ }
+}

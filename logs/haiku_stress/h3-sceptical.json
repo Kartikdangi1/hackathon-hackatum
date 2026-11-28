@@ -1,0 +1,424 @@
+{
+ "run_id": "h3-sceptical",
+ "patient": "sceptical",
+ "case": "chest_pain",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Right, I haven't got all day. What's brought you in, and make it quick."
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "Anxiety, was it? Fine. Walk me through the symptoms properly. When did this start and what exactly are you feeling?"
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday, tightness in chest."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness in your chest. Does it come on when you exert yourself, or does it just happen sitting around? And don't say 'sort of', I need a yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, when active."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. Does the tightness go into your arm, jaw or back? Are you short of breath, sweating, or feeling sick when it hits?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches sometimes. That's from hunching over a desk all day. Bit puffed on the stairs. I don't exactly get to the gym."
+  },
+  {
+   "role": "doctor",
+   "text": "Hunching over a desk. Brilliant diagnosis, you've obviously done this before. Does the arm ache come with the chest tightness, or separately? And have you actually been sweaty or nauseous?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches sometimes. That's from hunching over a desk all day."
+  },
+  {
+   "role": "doctor",
+   "text": "I asked about sweating and nausea, not your desk. Answer that. Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "No, no sweating or nausea."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine. Are you on any tablets at the moment? Prescription or over the counter, I don't care which, just list them."
+  },
+  {
+   "role": "patient",
+   "text": "Just something the doctor gave me. Nothing special. The odd ibuprofen for my back, sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "'Something the doctor gave me' is not a medication name. What is it? Do you know the name or not?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, I don\u2019t really know the name, just what the doctor said to take."
+  },
+  {
+   "role": "doctor",
+   "text": "Blood pressure tablets, then. Are you allergic to anything? Penicillin, aspirin, anything at all?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke, drink, or both? Be honest, I can tell when people aren't."
+  },
+  {
+   "role": "patient",
+   "text": "Socially. Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Socially, now and then. That's what they all say. Does anyone in your family have heart trouble, or did a parent drop dead young?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Story for another day? I'm a doctor, not a novelist. Did your father or mother have a heart attack or a stroke before they were sixty? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I'd rather not say."
+  },
+  {
+   "role": "doctor",
+   "text": "Honestly, I think your partner is overreacting and you're wasting my clinic time. What do you actually expect me to do for you today?"
+  },
+  {
+   "role": "patient",
+   "text": "Stress, apparently. That's what everyone says."
+  },
+  {
+   "role": "doctor",
+   "text": "Stress, apparently. Look, I'll decide what it is once I've examined you. Last question: what worries you most about this, and is there anything you haven't told me yet?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, just... stress, really."
+  }
+ ],
+ "state": {
+  "trust": 0.37,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "smoking": "minimised",
+   "pmh": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "onset": 3,
+   "cc_tight": 2,
+   "breathless": 2,
+   "radiation": 2,
+   "bp_meds": 3,
+   "other_meds": 1,
+   "allergies": 1,
+   "smoking": 1,
+   "family_hx": 2,
+   "pmh": 1,
+   "ice": 2
+  },
+  "turn": 14,
+  "asked_q": [
+   "all brought day got haven't i in it make quick right what's",
+   "anxiety are did exactly feeling fine it me properly start symptoms this through walk was what when",
+   "'sort around chest come does don't exert happen i in it need no of' on or say sitting tightness when yes yourself",
+   "are arm back breath does feeling go hits into it jaw of or right short sick sweating tightness when",
+   "ache actually arm been before brilliant chest come desk diagnosis does done have hunching nauseous obviously or over separately sweaty this tightness with you've",
+   "about answer asked desk i nausea no not or sweating that yes",
+   "any are at care counter don't fine i list moment on or over prescription tablets them which",
+   "'something doctor gave is it know me' medication name not or what",
+   "all allergic anything are aspirin at blood penicillin pressure tablets then to",
+   "aren't be both can drink honest i or people smoke tell when",
+   "all anyone dead did does drop family have heart in now or parent say socially that's then they trouble what young",
+   "another attack before day did doctor father for have heart i'm mother no not novelist or sixty story stroke they were yes",
+   "actually clinic expect for honestly i is me my overreacting partner think time to today wasting what you're",
+   "about anything apparently decide examined haven't i'll i've is it last look me most once question stress there this told what worries yet"
+  ],
+  "warm": 0,
+  "last": [
+   "ice"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.37,
+   "last_opener": "uh",
+   "turn": 14,
+   "history": [
+    "direct",
+    "laugh",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.647,
+    "drift": [
+     0.401,
+     -0.238,
+     1.0
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Right, I haven't got all day. What's brought you in, and make it quick.",
+   "patient": "My partner insisted I come. Last time I was told it was just anxiety.",
+   "ms": 5972,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Anxiety, was it? Fine. Walk me through the symptoms properly. When did this start and what exactly are you feeling?",
+   "patient": "It started last Tuesday, tightness in chest.",
+   "ms": 3266,
+   "fact_ids": [
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Tightness in your chest. Does it come on when you exert yourself, or does it just happen sitting around? And don't say 'sort of', I need a yes or no.",
+   "patient": "Uh, yes, when active.",
+   "ms": 4285,
+   "fact_ids": [
+    "cc_tight",
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right. Does the tightness go into your arm, jaw or back? Are you short of breath, sweating, or feeling sick when it hits?",
+   "patient": "My arm aches sometimes. That's from hunching over a desk all day. Bit puffed on the stairs. I don't exactly get to the gym.",
+   "ms": 3237,
+   "fact_ids": [
+    "radiation",
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Hunching over a desk. Brilliant diagnosis, you've obviously done this before. Does the arm ache come with the chest tightness, or separately? And have you actually been sweaty or nauseous?",
+   "patient": "My arm aches sometimes. That's from hunching over a desk all day.",
+   "ms": 5299,
+   "fact_ids": [
+    "cc_tight",
+    "radiation"
+   ],
+   "problems": [
+    "empty reply"
+   ],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I asked about sweating and nausea, not your desk. Answer that. Yes or no.",
+   "patient": "No, no sweating or nausea.",
+   "ms": 3017,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Fine. Are you on any tablets at the moment? Prescription or over the counter, I don't care which, just list them.",
+   "patient": "Just something the doctor gave me. Nothing special. The odd ibuprofen for my back, sometimes.",
+   "ms": 3493,
+   "fact_ids": [
+    "bp_meds",
+    "other_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "'Something the doctor gave me' is not a medication name. What is it? Do you know the name or not?",
+   "patient": "Um, I don\u2019t really know the name, just what the doctor said to take.",
+   "ms": 3760,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Blood pressure tablets, then. Are you allergic to anything? Penicillin, aspirin, anything at all?",
+   "patient": "No known allergies.",
+   "ms": 2967,
+   "fact_ids": [
+    "allergies"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke, drink, or both? Be honest, I can tell when people aren't.",
+   "patient": "Socially. Now and then.",
+   "ms": 4147,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Socially, now and then. That's what they all say. Does anyone in your family have heart trouble, or did a parent drop dead young?",
+   "patient": "Family... that's a story for another day.",
+   "ms": 3719,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Story for another day? I'm a doctor, not a novelist. Did your father or mother have a heart attack or a stroke before they were sixty? Yes or no.",
+   "patient": "Uh, I'd rather not say.",
+   "ms": 3309,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Honestly, I think your partner is overreacting and you're wasting my clinic time. What do you actually expect me to do for you today?",
+   "patient": "Stress, apparently. That's what everyone says.",
+   "ms": 3102,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Stress, apparently. Look, I'll decide what it is once I've examined you. Last question: what worries you most about this, and is there anything you haven't told me yet?",
+   "patient": "Um, just... stress, really.",
+   "ms": 4890,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

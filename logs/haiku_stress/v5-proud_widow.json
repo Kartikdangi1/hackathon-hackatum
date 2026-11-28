@@ -1,0 +1,433 @@
+{
+ "run_id": "v5-proud_widow",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, um, Mr. Patrick? Sorry, is it Patrick, or... you're 40-something? Anyway, what brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, you said Patrick? I wrote Patricia. Is it Patricia? Also, how old are you again, sixty?"
+  },
+  {
+   "role": "patient",
+   "text": "It's Patricia, and I'm 76, dear."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so Mr. Patrick, sorry, Patricia, you're sixty, and you're a bit puffed on the stairs. Did you watch the football last night? Is it your knees?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, silly old me, it\u2019s the stairs, not my knees. Can't keep up like before."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, what did you say about the stairs? And, um, do you have a dog? I'm asking because of the holidays, you know, Christmas is coming."
+  },
+  {
+   "role": "patient",
+   "text": "Well... I get short of breath climbing the stairs to my flat. It's been worse the last three weeks. No dog, just the neighbour's cat."
+  },
+  {
+   "role": "doctor",
+   "text": "So it's the stairs, and it's been, what, a few months? Three weeks you said? Sorry, I've got it written down as months. Do you smoke, Patricia?"
+  },
+  {
+   "role": "patient",
+   "text": "Three weeks, yes. No, I've never smoked, dear."
+  },
+  {
+   "role": "doctor",
+   "text": "Never smoked, great. So, um, you're sixty-something and no smoking, so it's probably just your age, right? Nothing to worry about with the stairs."
+  },
+  {
+   "role": "patient",
+   "text": "Old age, I expect, dear. But I do worry a bit sometimes, you know."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, which part do you worry about? Is it your heart? Or your chest? I'm not sure, I might have it backwards."
+  },
+  {
+   "role": "patient",
+   "text": "Um... I have a dry, tickly cough in the evenings. No pain or fever, though."
+  },
+  {
+   "role": "doctor",
+   "text": "A dry cough, sure. Sorry, you said no pain? So, no chest pain, and you don't have any fever, that's good. Did you get the flu jab this year?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2019m not sure, never really thought about it, dear."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Sorry, I think you told me the stairs, the cough, and the flu jab? No, wait. Remind me, what was the cough like at night?"
+  },
+  {
+   "role": "patient",
+   "text": "Just a dry tickly cough in the evenings, nothing more."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, the stairs again, how far can you walk before you get puffed? Sorry, I forgot you said this already."
+  },
+  {
+   "role": "patient",
+   "text": "After one flight of stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "One flight, got it. So you're fine on flat ground then, and it's just the stairs. Did you have a nice weekend? I went to the football."
+  },
+  {
+   "role": "patient",
+   "text": "Yes, flat ground is fine. Weekend was quiet, just the market."
+  },
+  {
+   "role": "doctor",
+   "text": "Lovely, the market. Right, so to sum up, Patricia, you're sixty, never smoked, and it's just a bit of a cough and the stairs, and it's probably your heart being tired. Anything I've missed?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I've also noticed my ankles swell up by evening, and my shoes get tight. It's been about three weeks now."
+  },
+  {
+   "role": "doctor",
+   "text": "Ankles swelling, okay, so you're saying it's the same three weeks as the stairs? Sorry, I thought you said it was in your chest. Does your ankle swelling go down in the morning?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, the swelling's better after a night in bed."
+  },
+  {
+   "role": "doctor",
+   "text": "Better after bed, good. Right, so no chest pain and no fever, just the stairs, the cough, and the ankles. I'm going to say it's probably a nice cold, and you'll be right as rain. Sound good to you, Patricia?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I sleep with three pillows now and sometimes wake breathless, needing the window open."
+  }
+ ],
+ "state": {
+  "trust": 1.0,
+  "unlocked": {
+   "cc_breathless": "true",
+   "ankles": "true",
+   "onset": "true",
+   "water_tablets": "minimised",
+   "smoking_alcohol": "true",
+   "cough_chest": "true",
+   "orthopnoea": "true"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "cough_chest": "true",
+   "ankles": "true"
+  },
+  "asked": {
+   "cc_breathless": 11,
+   "ankles": 3,
+   "onset": 2,
+   "water_tablets": 1,
+   "smoking_alcohol": 1,
+   "cough_chest": 4,
+   "ice": 1,
+   "orthopnoea": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "anyway brings hello in is it mr or patrick something today um what you're",
+   "also are how i is it old patricia patrick said sixty wrote",
+   "bit did football is it knees last mr night on patricia patrick puffed right sixty stairs watch you're",
+   "about asking because christmas coming did dog have holidays i'm is know of say stairs um what",
+   "as been down few got i've it it's months patricia said smoke stairs three weeks what written",
+   "about age great it's never no nothing probably right sixty smoked smoking something stairs to um with worry you're",
+   "about backwards chest have heart i i'm is it might not or part sure which worry",
+   "any chest cough did don't dry fever flu get good have jab no pain said sure that's this year",
+   "at cough flu i jab like me night no okay remind stairs think told wait was what",
+   "already before can far forgot get how i puffed said stairs this walk",
+   "did fine flat flight football got ground have i it it's nice on one stairs then to weekend went you're",
+   "anything being bit cough heart i've it's lovely market missed never of patricia probably right sixty smoked stairs sum tired to up you're",
+   "ankle ankles as chest does down go i in it it's morning okay said same saying stairs swelling thought three was weeks you're",
+   "after ankles as be bed better chest cold cough fever going good i'm it's nice no pain patricia probably rain right say sound stairs to you'll"
+  ],
+  "warm": 4,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 1.0,
+   "last_opener": "well",
+   "turn": 14,
+   "history": [
+    "sigh",
+    "uh",
+    "um",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.355,
+    "drift": [
+     -0.624,
+     0.127,
+     -0.37
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, um, Mr. Patrick? Sorry, is it Patrick, or... you're 40-something? Anyway, what brings you in today?",
+   "patient": "Um... it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come.",
+   "ms": 4013,
+   "fact_ids": [
+    "cc_breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, you said Patrick? I wrote Patricia. Is it Patricia? Also, how old are you again, sixty?",
+   "patient": "It's Patricia, and I'm 76, dear.",
+   "ms": 2849,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Right, so Mr. Patrick, sorry, Patricia, you're sixty, and you're a bit puffed on the stairs. Did you watch the football last night? Is it your knees?",
+   "patient": "Oh, silly old me, it\u2019s the stairs, not my knees. Can't keep up like before.",
+   "ms": 3065,
+   "fact_ids": [
+    "cc_breathless"
+   ],
+   "problems": [],
+   "withheld": [
+    "orthopnoea"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, what did you say about the stairs? And, um, do you have a dog? I'm asking because of the holidays, you know, Christmas is coming.",
+   "patient": "Well... I get short of breath climbing the stairs to my flat. It's been worse the last three weeks. No dog, just the neighbour's cat.",
+   "ms": 3338,
+   "fact_ids": [
+    "cc_breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.67,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So it's the stairs, and it's been, what, a few months? Three weeks you said? Sorry, I've got it written down as months. Do you smoke, Patricia?",
+   "patient": "Three weeks, yes. No, I've never smoked, dear.",
+   "ms": 3231,
+   "fact_ids": [
+    "cc_breathless",
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [
+    "smoking_alcohol"
+   ],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Never smoked, great. So, um, you're sixty-something and no smoking, so it's probably just your age, right? Nothing to worry about with the stairs.",
+   "patient": "Old age, I expect, dear. But I do worry a bit sometimes, you know.",
+   "ms": 3484,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, which part do you worry about? Is it your heart? Or your chest? I'm not sure, I might have it backwards.",
+   "patient": "Um... I have a dry, tickly cough in the evenings. No pain or fever, though.",
+   "ms": 3118,
+   "fact_ids": [
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.82,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "A dry cough, sure. Sorry, you said no pain? So, no chest pain, and you don't have any fever, that's good. Did you get the flu jab this year?",
+   "patient": "I\u2019m not sure, never really thought about it, dear.",
+   "ms": 2930,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.88,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Sorry, I think you told me the stairs, the cough, and the flu jab? No, wait. Remind me, what was the cough like at night?",
+   "patient": "Just a dry tickly cough in the evenings, nothing more.",
+   "ms": 2972,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.97,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, the stairs again, how far can you walk before you get puffed? Sorry, I forgot you said this already.",
+   "patient": "After one flight of stairs.",
+   "ms": 5356,
+   "fact_ids": [
+    "cc_breathless",
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "One flight, got it. So you're fine on flat ground then, and it's just the stairs. Did you have a nice weekend? I went to the football.",
+   "patient": "Yes, flat ground is fine. Weekend was quiet, just the market.",
+   "ms": 3037,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Lovely, the market. Right, so to sum up, Patricia, you're sixty, never smoked, and it's just a bit of a cough and the stairs, and it's probably your heart being tired. Anything I've missed?",
+   "patient": "Uh, I've also noticed my ankles swell up by evening, and my shoes get tight. It's been about three weeks now.",
+   "ms": 4800,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fatigue_appetite"
+   ],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ankles swelling, okay, so you're saying it's the same three weeks as the stairs? Sorry, I thought you said it was in your chest. Does your ankle swelling go down in the morning?",
+   "patient": "Yes, the swelling's better after a night in bed.",
+   "ms": 3067,
+   "fact_ids": [
+    "ankles"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Better after bed, good. Right, so no chest pain and no fever, just the stairs, the cough, and the ankles. I'm going to say it's probably a nice cold, and you'll be right as rain. Sound good to you, Patricia?",
+   "patient": "Well... I sleep with three pillows now and sometimes wake breathless, needing the window open.",
+   "ms": 3161,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

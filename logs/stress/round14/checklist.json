@@ -1,0 +1,393 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Can you please tell me what symptoms or issues brought you in today? Are you experiencing any pain or discomfort anywhere? Are you having any headaches? Do you have any chest pain? Are you experiencing any shortness of breath? Do you have any palpitations? Are you experiencing any dizziness or fainting? Are you having any swelling in your legs? Do you have any changes in your vision? Have you noticed any changes in your bowel or bladder habits? Are you experiencing any numbness or weakness in your limbs? Do you have any recent weight loss or gain? Are you"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, tightness. Chest. When climbing."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Does the chest tightness occur only during climbing or physical activity? Does it improve with rest? Do you have any associated symptoms like sweating, nausea, or pain radiating to your arm or jaw? Have you ever experienced episodes of chest tightness at rest? Do you have a history of heart disease? Do you have any history of smoking? Do you have any history of high cholesterol? Do you have a family history of heart disease? Are you currently taking your Ramipril regularly? Do you monitor your blood pressure at home? Have you had any recent changes to your medication"
+  },
+  {
+   "role": "patient",
+   "text": "Well... just climbing. Stops when I rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any shortness of breath during these episodes? Do you have any swelling in your legs or feet? Have you ever fainted or felt dizzy with these episodes? Do you have any cough or wheezing? Do you have any history of asthma or lung disease? Are you currently experiencing any fever or chills? Have you had any recent infections? Do you have any muscle pain or weakness? Are you able to climb stairs without chest tightness? Do you have any history of diabetes? Are you currently following any specific diet or exercise regimen?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Do you have any history of smoking or exposure to secondhand smoke? Do you drink alcohol? Do you use any recreational drugs? Have you experienced any recent weight gain or loss? Do you have any family history of heart disease or hypertension? Is there any history of diabetes in your family? Are you currently under any significant stress at work or home? Do you have any sleep disturbances such as snoring or daytime tiredness? Do you have any history of blood clots? Do you have any allergies to medications or other substances? Do you take any supplements or over-the-counter medications"
+  },
+  {
+   "role": "patient",
+   "text": "Socially. Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you live alone or with others? Do you have a partner or close support network? Do you feel safe at home? Do you use any tobacco products? Do you consume caffeine? Have you traveled recently? Do you have any pets at home? Do you perform regular physical activity? Do you have any occupational exposures to chemicals or dust? Do you have any known mental health conditions? Are you currently pregnant or planning pregnancy? Do you have regular follow-ups for your hypertension?"
+  },
+  {
+   "role": "patient",
+   "text": "I live with my partner. Not much exercise."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any family history of heart disease, stroke, or diabetes? Are there any concerns or ideas you have about your health currently? What are your expectations from today's visit? Have you missed any doses of your Ramipril recently? Do you monitor your blood pressure regularly? Do you experience any side effects from your medication? Have you had any recent blood tests or imaging? Do you have any other medical conditions not mentioned? Have you had any recent hospitalizations or surgeries? Is there anything else you'd like to share about your health or symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Stress, apparently. That's what everyone says."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Thank you for sharing that. To complete your history, do you experience any symptoms such as headaches, palpitations, or sweating during periods of stress? Do you have any difficulty sleeping? Have you experienced any recent changes in mood or concentration? Do you use any methods to manage stress, such as relaxation techniques or counseling? Is your workload currently higher than usual? Are you able to take breaks during your workday? Do you have any significant life changes recently? Have you noticed any changes in your appetite? Are you currently receiving any treatment for stress or anxiety? Are you comfortable"
+  },
+  {
+   "role": "patient",
+   "text": "Sleep's fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. That completes the history taking. I will now proceed with the physical examination and any necessary investigations. If you have any questions or additional information, please let me know."
+  },
+  {
+   "role": "patient",
+   "text": "Okay, uh, thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.06,
+  "unlocked": {
+   "negatives": "true",
+   "breathless": "minimised",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "exercise_diet": "true",
+   "alcohol": "true",
+   "other_meds": "true",
+   "pmh": "true",
+   "rest_pain": "true",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "negatives": "true"
+  },
+  "asked": {
+   "negatives": 4,
+   "breathless": 4,
+   "cc_tight": 3,
+   "radiation": 3,
+   "bp_meds": 2,
+   "exercise_diet": 1,
+   "alcohol": 1,
+   "other_meds": 2,
+   "pmh": 3,
+   "rest_pain": 2,
+   "smoking": 1,
+   "ice": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "any anywhere are bladder bowel breath brought can changes chest discomfort dizziness experiencing fainting gain habits have having headaches in issues legs limbs loss me noticed numbness of or pain palpitations recent shortness speech swelling symptoms tell today vision weakness weight what",
+   "activity any are arm associated at blood changes chest cholesterol climbing currently disease does during episodes ever experienced family had have heart high history home improve it jaw like medication monitor nausea occur of only or pain physical pressure radiating ramipril recent regularly rest smoking speech sweating symptoms taking tightness to with",
+   "able any are asthma breath chest chills climb cough currently diabetes diet disease dizzy during episodes ever exercise experience experiencing fainted feet felt fever following had have history in infections legs lung muscle of or pain recent regimen shortness specific stairs swelling these tightness to weakness wheezing with without",
+   "alcohol allergies any are as at blood clots counter currently daytime diabetes disease disturbances drink drugs experienced exposure family gain have heart history home hypertension in is loss medications of or other over recent recreational secondhand significant sleep smoke smoking snoring speech stress substances such supplements take there tiredness to under use weight work",
+   "activity alone any are at caffeine chemicals close conditions consume currently dust exposures feel follow for have health home hypertension known live mental network occupational or others partner perform pets physical planning pregnancy pregnant products recently regular safe support to tobacco traveled ups use with",
+   "about any anything are blood concerns conditions currently diabetes disease doses effects else expectations experience family from had have health heart history hospitalizations ideas imaging is like medical medication mentioned missed monitor not of or other pressure ramipril recent recently regularly share side stroke surgeries symptoms tests there to today's visit what you'd",
+   "able anxiety any appetite are as breaks changes comfortable complete concentration counseling currently difficulty during experience experienced for have headaches higher history in is life manage methods mood noticed of or palpitations periods receiving recent recently relaxation sharing significant sleeping speech stress such sweating symptoms take techniques than thank that to treatment use usual workday workload",
+   "additional any completes examination have history i if information investigations know let me necessary now or physical proceed questions taking thank that will with"
+  ],
+  "warm": 1,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.06,
+   "last_opener": "uh",
+   "turn": 8,
+   "history": [
+    "sigh",
+    "laugh",
+    "well",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.595,
+    "drift": [
+     -0.04,
+     1.0,
+     -0.811
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.11,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits at a desk most of the day; lives on takeaway and coffee."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.08,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "A few glasses of wine at the weekend."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years, which a doctor called unusual at her age. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.05,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Socially. Now and then."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years, which a doctor called unusual at her age. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.02,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years, which a doctor called unusual at her age. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.08,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.06,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Stress, apparently. That's what everyone says.",
+  "fix": "Have the patient express her concern about her family history and desire for thorough testing earlier to better convey her fears and expectations."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ]
+  ],
+  "naturalness": 68,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Stress, apparently. That's what everyone says.",
+  "fix": "Have the patient express her concern about her family history and desire for thorough testing earlier to better convey her fears and expectations."
+ }
+}

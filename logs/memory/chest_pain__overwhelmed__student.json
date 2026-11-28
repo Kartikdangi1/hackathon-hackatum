@@ -1,0 +1,15 @@
+{
+ "trust_start": 0.52,
+ "trust_end": 0.71,
+ "facts": [
+  "cc_tight",
+  "family_hx"
+ ],
+ "behaviour": {
+  "empathy": 2,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 20
+ },
+ "saved": "2026-11-28 13:29"
+}

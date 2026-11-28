@@ -1,0 +1,441 @@
+{
+ "run_id": "w9-stoic",
+ "patient": "stoic_senior",
+ "case": "heart_failure",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning. Is there a problem today? Any pain, fever or shortness of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, well, it's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. Any chest pain, palpitations or dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain, no palpitations, and no dizziness either."
+  },
+  {
+   "role": "doctor",
+   "text": "How long have you had the breathlessness? Since when, and is it getting worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's crept up over about three weeks now. Gets worse going up just one flight of stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Any cough, fever or sweats? Any coughing up blood?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... just a dry tickly cough in the evenings, no fever, and no blood when I cough."
+  },
+  {
+   "role": "doctor",
+   "text": "Any weight loss, loss of appetite or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, a bit tired, but at my age that's only to be expected."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you lose any weight without trying? Has your appetite changed?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, more or less the same, really. Can't say I've noticed any weight loss."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any swelling in your legs or ankles? Any leg pain or calf pain?"
+  },
+  {
+   "role": "patient",
+   "text": "Both ankles have swollen up over about three weeks; my shoes pinch by evening."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you wake up at night short of breath, or need more pillows to sleep?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I sleep propped up on three pillows now and sometimes wake at night breathless, needing the window open."
+  },
+  {
+   "role": "doctor",
+   "text": "Any history of heart problems, high blood pressure, diabetes or lung disease?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I've had high blood pressure for about fifteen years. Eight years ago, I had a heart attack, and the doctor said my heart was a bit weak. Also, I've got hip arthritis. No diabetes, as far as I know."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you taking any medications? Any allergies to medicines?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Which tablets exactly? Do you take a water tablet, a blood thinner or a heart tablet?"
+  },
+  {
+   "role": "patient",
+   "text": "Ah, well... I stopped my water tablet, the one called furosemide, about two weeks ago. It made me rush to the loo, and I had a bit of an accident at church. I was too embarrassed to say anything."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke, drink alcohol, or use any recreational drugs?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I never smoked, and I have a small beer on Sundays. No other drinks or drugs."
+  },
+  {
+   "role": "doctor",
+   "text": "Any family history of heart disease, stroke or sudden death?"
+  },
+  {
+   "role": "patient",
+   "text": "I don't really know much about my family history, doctor. Never talked about it much."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any pain in your belly, or trouble passing urine, or blood in your urine?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, nothing like that. No pain or trouble with the waterworks."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Last question: have you noticed any new numbness, weakness, or trouble speaking?"
+  },
+  {
+   "role": "patient",
+   "text": "No, none of that, doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.704,
+  "unlocked": {
+   "cc_breathless": "true",
+   "cough_chest": "true",
+   "onset": "true",
+   "fatigue_appetite": "true",
+   "orthopnoea": "true",
+   "ankles": "true",
+   "pmh": "true",
+   "water_tablets": "true",
+   "allergies": "true",
+   "smoking_alcohol": "true"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "cough_chest": "true",
+   "onset": "true",
+   "fatigue_appetite": "minimised",
+   "ankles": "true",
+   "orthopnoea": "true",
+   "pmh": "true",
+   "allergies": "true",
+   "water_tablets": "true",
+   "smoking_alcohol": "true"
+  },
+  "asked": {
+   "cc_breathless": 3,
+   "cough_chest": 6,
+   "onset": 2,
+   "fatigue_appetite": 3,
+   "orthopnoea": 2,
+   "ankles": 1,
+   "pmh": 2,
+   "water_tablets": 2,
+   "allergies": 1,
+   "smoking_alcohol": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "any breath fever good is morning of or pain problem shortness there today",
+   "any chest dizziness ok or pain palpitations",
+   "breathlessness getting had have how is it long since when worse",
+   "any blood cough coughing fever or sweats up",
+   "any appetite loss night of or sweats weight",
+   "any appetite changed did has lose trying weight without",
+   "ankles any calf have in leg legs or pain swelling",
+   "at breath more need night of or pillows short sleep to up wake",
+   "any blood diabetes disease heart high history lung of or pressure problems",
+   "allergies any are medications medicines taking to",
+   "blood exactly heart or tablet tablets take thinner water which",
+   "alcohol any drink drugs or recreational smoke use",
+   "any death disease family heart history of or stroke sudden",
+   "any belly blood have in or pain passing trouble urine",
+   "any have last new noticed numbness or question speaking thank trouble weakness"
+  ],
+  "warm": 1,
+  "last": [
+   "fatigue_appetite"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.704,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "well",
+    "direct",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.258,
+    "drift": [
+     -0.4,
+     0.237,
+     -0.615
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning. Is there a problem today? Any pain, fever or shortness of breath?",
+   "patient": "Oh, well, it's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming.",
+   "ms": 3625,
+   "fact_ids": [
+    "cc_breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. Any chest pain, palpitations or dizziness?",
+   "patient": "No chest pain, no palpitations, and no dizziness either.",
+   "ms": 3560,
+   "fact_ids": [
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How long have you had the breathlessness? Since when, and is it getting worse?",
+   "patient": "Uh, it's crept up over about three weeks now. Gets worse going up just one flight of stairs.",
+   "ms": 3983,
+   "fact_ids": [
+    "onset",
+    "cc_breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any cough, fever or sweats? Any coughing up blood?",
+   "patient": "Um... just a dry tickly cough in the evenings, no fever, and no blood when I cough.",
+   "ms": 3419,
+   "fact_ids": [
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any weight loss, loss of appetite or night sweats?",
+   "patient": "Well, a bit tired, but at my age that's only to be expected.",
+   "ms": 3228,
+   "fact_ids": [
+    "fatigue_appetite"
+   ],
+   "problems": [],
+   "withheld": [
+    "negatives"
+   ],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you lose any weight without trying? Has your appetite changed?",
+   "patient": "Um, more or less the same, really. Can't say I've noticed any weight loss.",
+   "ms": 3089,
+   "fact_ids": [
+    "fatigue_appetite"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any swelling in your legs or ankles? Any leg pain or calf pain?",
+   "patient": "Both ankles have swollen up over about three weeks; my shoes pinch by evening.",
+   "ms": 3854,
+   "fact_ids": [
+    "ankles"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you wake up at night short of breath, or need more pillows to sleep?",
+   "patient": "Um... I sleep propped up on three pillows now and sometimes wake at night breathless, needing the window open.",
+   "ms": 3457,
+   "fact_ids": [
+    "orthopnoea"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any history of heart problems, high blood pressure, diabetes or lung disease?",
+   "patient": "Uh, I've had high blood pressure for about fifteen years. Eight years ago, I had a heart attack, and the doctor said my heart was a bit weak. Also, I've got hip arthritis. No diabetes, as far as I know.",
+   "ms": 3432,
+   "fact_ids": [
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you taking any medications? Any allergies to medicines?",
+   "patient": "I take the little tablets from the doctor, more or less. No known allergies.",
+   "ms": 3246,
+   "fact_ids": [
+    "allergies",
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Which tablets exactly? Do you take a water tablet, a blood thinner or a heart tablet?",
+   "patient": "Ah, well... I stopped my water tablet, the one called furosemide, about two weeks ago. It made me rush to the loo, and I had a bit of an accident at church. I was too embarrassed to say anything.",
+   "ms": 3517,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke, drink alcohol, or use any recreational drugs?",
+   "patient": "Well, I never smoked, and I have a small beer on Sundays. No other drinks or drugs.",
+   "ms": 3558,
+   "fact_ids": [
+    "smoking_alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any family history of heart disease, stroke or sudden death?",
+   "patient": "I don't really know much about my family history, doctor. Never talked about it much.",
+   "ms": 3099,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any pain in your belly, or trouble passing urine, or blood in your urine?",
+   "patient": "Uh, no, nothing like that. No pain or trouble with the waterworks.",
+   "ms": 3247,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. Last question: have you noticed any new numbness, weakness, or trouble speaking?",
+   "patient": "No, none of that, doctor.",
+   "ms": 3036,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  }
+ ]
+}

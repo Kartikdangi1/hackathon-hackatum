@@ -1,0 +1,282 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.29,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "diet_salt",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 41,
+  "exact_repeats": 1,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient repeats vague answer about medication adherence without clarifying.",
+  "fix": "Patient should provide clearer information about stopping furosemide when asked about medication adherence."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.13,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 67,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+  "fix": "Express more concern about the severity and nature of the pain rather than focusing on antibiotics and returning to work immediately."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.22,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 27,
+  "exact_repeats": 0,
+  "validator_problems": 3,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+  "fix": "Vary the patient's responses to avoid repetition and provide fuller answers when asked about symptoms like arm sensation and palpitations."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ]
+  ],
+  "naturalness": 68,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Stress, apparently. That's what everyone says.",
+  "fix": "Have the patient express her concern about her family history and desire for thorough testing earlier to better convey her fears and expectations."
+ },
+ {
+  "doctor": "average",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.58,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 38,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says \"No heart attacks or anything like that, but I've had high blood pressure for two years. Family... that's a story for another day.\" without warmth, deflecting family history which is tier 3.",
+  "fix": "Patient should deflect family history only after more warmth is established, or mention it more vaguely initially."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.73,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "fall",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 14,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Sigh... I fell in the kitchen last week. Lay there for an hour before I could get up. I'm scared my daughter will find out and put me in a home... uh, but I manage, really.",
+  "fix": "Have the patient express the fall and fear about the daughter and care home only after the doctor has established warmth and trust, rather than at the very end."
+ }
+]

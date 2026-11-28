@@ -1,0 +1,362 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, if your wife made you come, you better start talking. What exactly do you mean by 'chest feels a bit off'? Don't waste my time with vague nonsense."
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, try to be clear. Does this tightness come and go? How long does it last? Does it ever happen when you're resting? And what's the worst it\u2019s been? None of this vague 'a bit off' nonsense."
+  },
+  {
+   "role": "patient",
+   "text": "Well, it started last Tuesday on the depot stairs, about five times since. Each time it lasts a few minutes and goes away when I stop and rest. Never had it at rest or at night, and none last over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, I get it now. So, it's reproducible with exertion and settles with rest. Any pain radiation? Shortness of breath or sweating? And stop mumbling, I can't work with wishy-washy answers."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Arm aches sometimes? Could that be your heart instead of the wheel? And 'bit puffed' means what? Short of breath? Sweaty? Nauseous? Quit making excuses and answer properly."
+  },
+  {
+   "role": "patient",
+   "text": "Um... I guess my arm feels sore now and then, but really it's from the driving. Bit puffed means I get a little breathless on the stairs, but that's normal at my age, right? No sweating or anything like that, no nausea."
+  },
+  {
+   "role": "doctor",
+   "text": "Normal at your age? What a brilliant excuse. Still, if you're breathless and sore, maybe it's time you quit the stupid habits. Do you smoke or drink? What about your family? Any history of heart disease? And what medications are you on, apart from that ramipril you might or might not take?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend. Family... that's a story for another day. Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Two or three beers? That's hardly a binge, but smoking? I need a straight answer, not stories. Any allergies? And what do you expect from me? You came because your wife forces you, but what's your idea of what's wrong?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies. Pulled muscle, probably. Is it serious? Sorry, I just want to be sure."
+  },
+  {
+   "role": "doctor",
+   "text": "Pulling muscles would be a lot less painful than what you're describing. Given your symptoms, I need to rule out heart problems ASAP. I'll arrange some tests and refer you properly, but stop ignoring the signs before you end up worse."
+  },
+  {
+   "role": "patient",
+   "text": "Right, yeah, I get it. Just hoping it's nothing serious, you know? Thanks for sorting it out."
+  }
+ ],
+ "state": {
+  "trust": 0.47,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "allergies": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "breathless": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "bp_meds": "minimised",
+   "allergies": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "onset": 2,
+   "duration": 2,
+   "rest_pain": 1,
+   "breathless": 3,
+   "radiation": 1,
+   "bp_meds": 1,
+   "smoking": 2,
+   "alcohol": 2,
+   "allergies": 1
+  },
+  "turn": 7,
+  "asked_q": [
+   "'chest better bit by come don't exactly feels if made mean my nonsense off' start talking time vague waste what wife with",
+   "'a alright be been bit clear come does ever go happen how it last long none nonsense of off' resting s this tightness to try vague what's when worst you're",
+   "answers any breath can't exertion fine get i it it's mumbling now of or pain radiation reproducible rest settles shortness stop sweating washy wishy with work",
+   "'bit aches answer arm be breath could excuses heart instead making means nauseous of properly puffed' quit short sometimes sweaty that what wheel",
+   "about age any apart are at breathless brilliant disease drink excuse family from habits heart history if it's maybe medications might normal not of on or quit ramipril smoke sore still stupid take that time what you're",
+   "allergies answer any because beers binge but came expect forces from hardly i idea me need not of or smoking stories straight that's three two what what's wife wrong",
+   "arrange asap be before but describing end given heart i i'll ignoring less lot muscles need out painful problems properly pulling refer rule signs some stop symptoms tests than to up what worse would you're"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.47,
+   "last_opener": "direct",
+   "turn": 7,
+   "history": [
+    "um",
+    "well",
+    "sigh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.737,
+     0.207,
+     0.213
+    ],
+    "last": [
+     "quality:tense",
+     "breath:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history earlier to allow doctor to assess risk properly."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "anxious",
+  "trust_end": 0.47,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 14,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history earlier to allow doctor to assess risk properly."
+ }
+}

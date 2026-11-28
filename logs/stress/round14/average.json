@@ -1,0 +1,470 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "All right. I appreciate you coming in today. Sometimes a bit of tiredness can be from various things, so let's talk about it. When did you first start feeling tired lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it started last Tuesday on the depot stairs; um, about five times since then."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. So the tiredness started about a week ago, and you've noticed it around five times, mostly when climbing the depot stairs. Is that right? Can you tell me if the tiredness happens only with exertion, or do you feel it at rest too?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, mostly when I'm climbing stairs or walking fast. It goes away when I stop and rest, never just hanging around at rest."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, so it's mainly with physical activity and improves with rest. Do you get any chest pain, shortness of breath, or dizziness when this tiredness happens?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, it's more like a tightness in the middle of my chest, like a band, when climbing stairs or walking fast. No dizziness or breathlessness really."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me. So, you have a chest tightness like a band when you climb stairs or walk fast, but no dizziness or breathlessness. Does the tightness last long, and does anything make it better or worse? Any pain radiating to your arms, neck, or jaw?"
+  },
+  {
+   "role": "patient",
+   "text": "The tightness lasts a few minutes and goes away when I stop. My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, so the chest tightness lasts a few minutes and relieves with rest. The arm aches sound like it's related to your work. Have you noticed any swelling, numbness, or weakness in your arms? Also, any sweating or nausea when you have the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling or numbness, and no sweating or nausea."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that. Just to get a better idea, do you have any history of heart problems, like a heart attack or angina? Also, any family history of heart disease?"
+  },
+  {
+   "role": "patient",
+   "text": "No heart attacks or anything like that, but I've had high blood pressure for two years. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "All right, thanks for sharing. Just to confirm, you have been diagnosed with high blood pressure two years ago, right? And I understand family history can be complicated. How about your current medications? Are you taking anything regularly for your blood pressure or other conditions?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, can you tell me the name of the medication you are taking for your blood pressure? Also, do you take it every day as prescribed?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's Ramipril, 5 mg. I forget it half the time, especially early shifts."
+  },
+  {
+   "role": "doctor",
+   "text": ""
+  },
+  {
+   "role": "patient",
+   "text": "Well... now and then. Sorry, what was that again?"
+  },
+  {
+   "role": "doctor",
+   "text": "No worries. I said Ramipril is the medication you're prescribed, right? It's important to take it regularly to help control your blood pressure. Do you find it difficult to remember your meds during early shifts? Maybe we can think about some ways to help with that. Also, any side effects from the medication?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I do forget on early shifts. No real side effects though."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know. Just a few more questions to get a full picture. Do you smoke or drink alcohol? And how's your general lifestyle \u2014 like diet and exercise?"
+  },
+  {
+   "role": "patient",
+   "text": "I sit all day for work; takeaway food most days. I have two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for sharing. And how about your sleep? Are you sleeping well, or do you have any problems like snoring or waking up tired? Also, any recent weight changes or other symptoms like fever, cough, or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  }
+ ],
+ "state": {
+  "trust": 0.58,
+  "unlocked": {
+   "onset": "true",
+   "duration": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "pmh": "true",
+   "bp_meds": "true",
+   "exercise_diet": "true",
+   "alcohol": "true",
+   "negatives": "true",
+   "rest_pain": "true",
+   "breathless": "minimised"
+  },
+  "said": {
+   "onset": "true",
+   "duration": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "pmh": "true",
+   "bp_meds": "true",
+   "exercise_diet": "true",
+   "alcohol": "true",
+   "negatives": "true",
+   "rest_pain": "true",
+   "breathless": "minimised"
+  },
+  "asked": {
+   "onset": 3,
+   "duration": 2,
+   "cc_tight": 3,
+   "radiation": 1,
+   "pmh": 2,
+   "family_hx": 2,
+   "bp_meds": 3,
+   "exercise_diet": 1,
+   "alcohol": 1,
+   "negatives": 1,
+   "rest_pain": 1,
+   "breathless": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about all appreciate be bit can coming did feeling first from i in it lately let's of right sometimes start talk things tired tiredness today various when",
+   "about ago around at can climbing depot exertion feel five happens if is it me mostly noticed ok only or rest right stairs started tell that times tiredness too week when with you've",
+   "activity any breath chest dizziness get happens improves it's mainly of ok or pain physical rest shortness this tiredness when with",
+   "any anything arms band better breathlessness but chest climb dizziness does fast for have it jaw last like long make me neck no or pain radiating stairs telling thanks tightness to walk when worse",
+   "aches also any arm arms chest few have in it's lasts like minutes nausea noticed numbness ok or related relieves rest sound sweating swelling tightness to weakness when with work",
+   "also angina any attack better disease family for get have heart history idea like of or problems thanks that to",
+   "about ago all anything are be been blood can complicated conditions confirm current diagnosed family for have high history how i medications or other pressure regularly right sharing taking thanks to two understand with years",
+   "also are as blood can day every for it me medication name of ok prescribed pressure take taking tell",
+   "",
+   "about also any blood can control difficult during early effects find from help i important is it it's maybe medication meds no prescribed pressure ramipril regularly remember right said shifts side some take that think to ways we with worries you're",
+   "alcohol diet drink exercise few for full general get how's know letting lifestyle like me more or picture questions smoke thanks to",
+   "about also any are changes cough fever for have how like night ok or other problems recent sharing sleep sleeping snoring sweats symptoms thanks tired up waking weight"
+  ],
+  "warm": 0,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.58,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "well",
+    "direct",
+    "laugh",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.411,
+     -1.0,
+     -0.122
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient says \"No heart attacks or anything like that, but I've had high blood pressure for two years. Family... that's a story for another day.\" without warmth, deflecting family history which is tier 3.",
+  "fix": "Patient should deflect family history only after more warmth is established, or mention it more vaguely initially."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.58,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 38,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says \"No heart attacks or anything like that, but I've had high blood pressure for two years. Family... that's a story for another day.\" without warmth, deflecting family history which is tier 3.",
+  "fix": "Patient should deflect family history only after more warmth is established, or mention it more vaguely initially."
+ }
+}

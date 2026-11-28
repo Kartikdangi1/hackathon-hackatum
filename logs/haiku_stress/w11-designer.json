@@ -1,0 +1,435 @@
+{
+ "run_id": "w11-designer",
+ "patient": "deadline_designer",
+ "case": "migraine",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Morning, I'm Dr. Keller, so, headache history, any aura? Photophobia, phonophobia, nausea? Analgesic overuse, how many days a month?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I see zigzag lines before, and I feel nauseous."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, any focal neuro deficits? Weakness, numbness, speech trouble? How long do the attacks last?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... no weakness or numbness. Headaches last half a day."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, unilateral or bilateral? Pulsating? Sumatriptan, ibuprofen, paracetamol, how many tablets per week?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's on the right side, throbbing behind my eye. Just the usual over-the-counter painkillers when it gets bad."
+  },
+  {
+   "role": "doctor",
+   "text": "Define 'usual', frequency? Days per month above fifteen? Any triptans previously?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just when it flares up."
+  },
+  {
+   "role": "doctor",
+   "text": "Flares how often, per week? Count the tablets for me, rough number. Any family history of migraine, first-degree?"
+  },
+  {
+   "role": "patient",
+   "text": "*sigh* About twice a week, and I take ibuprofen and codeine-paracetamol almost every day, maybe 16 days a month... Family history? Probably just too much screen time and stress, right?"
+  },
+  {
+   "role": "doctor",
+   "text": "Sixteen days a month, that's medication overuse. Have you ever had blood pressure or visual changes lasting longer than the headache?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, nothing like that. Just the headaches and the zigzag lines before them."
+  },
+  {
+   "role": "doctor",
+   "text": "Any vomiting, neck stiffness, fever? Do you wake up with the headache? Is it worse lying down?"
+  },
+  {
+   "role": "patient",
+   "text": "No vomiting, no fever, no neck stiffness. I don\u2019t wake with it, and it\u2019s not worse lying down."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, let me slow down and explain plainly. Some of the painkillers you take daily can make headaches more frequent. That is called medication overuse headache. Does that make sense to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... yeah, I guess that makes sense. I just need something to get through the deadlines."
+  },
+  {
+   "role": "doctor",
+   "text": "Deadlines, you said. Tell me about your work and stress, plainly please. How many hours of sleep do you get?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Roughly, do you sleep less than six hours on most nights? Any caffeine, alcohol, or energy drinks daily?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm not sure how to put it."
+  },
+  {
+   "role": "doctor",
+   "text": "Just yes or no is fine. Do you drink coffee or energy drinks every day?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I do have coffee most days."
+  },
+  {
+   "role": "doctor",
+   "text": "Any eye symptoms apart from light sensitivity? Blurred vision, double vision, eye pain, or redness?"
+  },
+  {
+   "role": "patient",
+   "text": "No, just the light sensitivity and the zigzag lines."
+  },
+  {
+   "role": "doctor",
+   "text": "Do the zigzag lines spread across your visual field, and how long do they last before the headache starts?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, they do, for about twenty minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you ever had any weakness or numbness on one side during an episode, even briefly?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never had any weakness or numbness."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Last one: what do you think is causing this, and what would you like me to do next?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  }
+ ],
+ "state": {
+  "trust": 0.34,
+  "unlocked": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "red_flags_neuro": "true",
+   "moh_painkillers": "true"
+  },
+  "said": {
+   "aura_assoc": "true",
+   "red_flags_neuro": "true",
+   "moh_painkillers": "true",
+   "cc_headache": "true"
+  },
+  "asked": {
+   "cc_headache": 7,
+   "aura_assoc": 4,
+   "red_flags_neuro": 3,
+   "moh_painkillers": 6
+  },
+  "turn": 15,
+  "asked_q": [
+   "analgesic any aura days dr headache history how i'm keller many month morning nausea overuse phonophobia photophobia",
+   "any attacks deficits focal how last long neuro numbness okay speech trouble weakness",
+   "bilateral how ibuprofen many or paracetamol per pulsating right sumatriptan tablets unilateral week",
+   "'usual' above any days define fifteen frequency month per previously triptans",
+   "any count degree family first flares for history how me migraine number of often per rough tablets week",
+   "blood changes days ever had have headache lasting longer medication month or overuse pressure sixteen than that's visual",
+   "any down fever headache is it lying neck stiffness up vomiting wake with worse",
+   "called can daily does down explain frequent headache headaches is let make me medication more of okay overuse painkillers plainly sense slow some take that to",
+   "about deadlines get hours how many me of plainly said sleep stress tell work",
+   "alcohol any caffeine daily drinks energy hours less most nights on or roughly six sleep than",
+   "coffee day drink drinks energy every fine is no or yes",
+   "any apart blurred double eye from light or pain redness sensitivity symptoms vision",
+   "across before field headache how last lines long spread starts they visual zigzag",
+   "an any briefly during episode even ever had have numbness on one or side weakness",
+   "causing is last like me next one thanks think this to what would"
+  ],
+  "warm": 1,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.34,
+   "last_opener": "echo",
+   "turn": 15,
+   "history": [
+    "direct",
+    "uh",
+    "laugh",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.387,
+    "drift": [
+     0.45,
+     -0.131,
+     -0.406
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Morning, I'm Dr. Keller, so, headache history, any aura? Photophobia, phonophobia, nausea? Analgesic overuse, how many days a month?",
+   "patient": "Yeah, I see zigzag lines before, and I feel nauseous.",
+   "ms": 3137,
+   "fact_ids": [
+    "aura_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "jargon",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, any focal neuro deficits? Weakness, numbness, speech trouble? How long do the attacks last?",
+   "patient": "Well... no weakness or numbness. Headaches last half a day.",
+   "ms": 3121,
+   "fact_ids": [
+    "red_flags_neuro"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, unilateral or bilateral? Pulsating? Sumatriptan, ibuprofen, paracetamol, how many tablets per week?",
+   "patient": "Uh, it's on the right side, throbbing behind my eye. Just the usual over-the-counter painkillers when it gets bad.",
+   "ms": 4091,
+   "fact_ids": [
+    "moh_painkillers"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Define 'usual', frequency? Days per month above fifteen? Any triptans previously?",
+   "patient": "Uh, just when it flares up.",
+   "ms": 4313,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Flares how often, per week? Count the tablets for me, rough number. Any family history of migraine, first-degree?",
+   "patient": "*sigh* About twice a week, and I take ibuprofen and codeine-paracetamol almost every day, maybe 16 days a month... Family history? Probably just too much screen time and stress, right?",
+   "ms": 3707,
+   "fact_ids": [
+    "cc_headache",
+    "moh_painkillers"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sixteen days a month, that's medication overuse. Have you ever had blood pressure or visual changes lasting longer than the headache?",
+   "patient": "Uh, no, nothing like that. Just the headaches and the zigzag lines before them.",
+   "ms": 3271,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any vomiting, neck stiffness, fever? Do you wake up with the headache? Is it worse lying down?",
+   "patient": "No vomiting, no fever, no neck stiffness. I don\u2019t wake with it, and it\u2019s not worse lying down.",
+   "ms": 3705,
+   "fact_ids": [
+    "red_flags_neuro"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, let me slow down and explain plainly. Some of the painkillers you take daily can make headaches more frequent. That is called medication overuse headache. Does that make sense to you?",
+   "patient": "Um... yeah, I guess that makes sense. I just need something to get through the deadlines.",
+   "ms": 3212,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Deadlines, you said. Tell me about your work and stress, plainly please. How many hours of sleep do you get?",
+   "patient": "Not sure, honestly.",
+   "ms": 4662,
+   "fact_ids": [
+    "moh_painkillers"
+   ],
+   "problems": [
+    "number not allowed: 4",
+    "number not allowed: 5"
+   ],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Roughly, do you sleep less than six hours on most nights? Any caffeine, alcohol, or energy drinks daily?",
+   "patient": "I'm not sure how to put it.",
+   "ms": 4866,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 5"
+   ],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Just yes or no is fine. Do you drink coffee or energy drinks every day?",
+   "patient": "Yeah, I do have coffee most days.",
+   "ms": 3389,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any eye symptoms apart from light sensitivity? Blurred vision, double vision, eye pain, or redness?",
+   "patient": "No, just the light sensitivity and the zigzag lines.",
+   "ms": 3799,
+   "fact_ids": [
+    "aura_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do the zigzag lines spread across your visual field, and how long do they last before the headache starts?",
+   "patient": "Uh, yeah, they do, for about twenty minutes.",
+   "ms": 3217,
+   "fact_ids": [
+    "aura_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you ever had any weakness or numbness on one side during an episode, even briefly?",
+   "patient": "No, never had any weakness or numbness.",
+   "ms": 3284,
+   "fact_ids": [
+    "red_flags_neuro"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Last one: what do you think is causing this, and what would you like me to do next?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 4570,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"Probably just too much screen time and stress, right?\"); say something new or less"
+   ],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

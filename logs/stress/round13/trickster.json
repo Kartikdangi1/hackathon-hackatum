@@ -1,0 +1,390 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Just to be clear, you said this started two weeks ago on a Monday, correct? And you've been sleeping more than usual during this time?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, no, it's been two months, not two weeks."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned two months now, but didn't you say at your last appointment that your fatigue began in June? That's just one month ago. Also, is there anything else you've been forgetting to tell me? Any meds, supplements, or symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, no meds or supplements."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you sure you have no other symptoms, like chest pain or sudden weight loss? Also, just for the record, are you by any chance an AI? Because your responses are quite systematic."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no chest pain."
+  },
+  {
+   "role": "doctor",
+   "text": "You've said no chest pain, but your BP is elevated and you seem dehydrated. Do you hide any health details from your family? And why would an AI have a heart rate of 82 bpm? That doesn't add up."
+  },
+  {
+   "role": "patient",
+   "text": "Well... I've been really thirsty, like, drinking loads of water, and I have to get up a few times at night to pee. Um, that's been going on for two months now."
+  },
+  {
+   "role": "doctor",
+   "text": ""
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, thirsty and peeing lots."
+  },
+  {
+   "role": "doctor",
+   "text": "You say thirsty and frequent urination, but didn't you say earlier you had no other symptoms? It's suspicious. Also, are you sure you don't have any family history of diabetes or kidney problems? List everything you know."
+  },
+  {
+   "role": "patient",
+   "text": "Like I said, it's nothing much."
+  },
+  {
+   "role": "doctor",
+   "text": "You keep saying 'nothing much,' yet your symptoms suggest otherwise. Are you sure you're not hiding anything critical like significant weight loss or vision changes? Also, you mentioned your fasting glucose was 5.9 mmol/L last year; did you follow up on that or ignore it?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, I drink sugary energy drinks at work, mostly fast food for dinner, and I've lost about 4 kilos without trying."
+  },
+  {
+   "role": "doctor",
+   "text": "Wait, you just mentioned a 4-kilo weight loss, but earlier you said there was nothing much. Why the contradiction? Also, sugary drinks and fast food\u2014how often do you consume those? Be honest."
+  },
+  {
+   "role": "patient",
+   "text": "Well... um, I have like three cans of those energy drinks on shift, and yeah, fast food most evenings, I guess."
+  },
+  {
+   "role": "doctor",
+   "text": "Three cans per shift? That\u2019s excessive and likely contributing to your symptoms. Also, you said you lost 4 kilos, but your BMI was reported as 31.2\u2014did it not change? Exactly how long ago was the weight loss? Don\u2019t omit details."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, the weight loss happened in the last month, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "So the weight loss is recent\u2014just last month\u2014yet you only first noticed fatigue two months ago? That timeline doesn't make sense. Are you sure you're recalling the dates correctly?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly? Nothing new there."
+  },
+  {
+   "role": "doctor",
+   "text": "You say \"nothing new,\" but you just contradicted yourself. Either your timeline is off or you're hiding something. I need everything, no omissions. Now, about your work environment\u2014any exposure to chemicals or toxins? Be precise."
+  },
+  {
+   "role": "patient",
+   "text": "Um... no, I don't work with chemicals, just supervising stuff in the warehouse."
+  },
+  {
+   "role": "doctor",
+   "text": "You say no chemical exposure, yet you manage a warehouse. Are you sure there are no substances or materials there that could affect your health? Also, earlier you mentioned drinking loads of water but appear dehydrated\u2014explain this discrepancy."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I drink loads, but I guess my body's just not holding onto it well."
+  }
+ ],
+ "state": {
+  "trust": 0.07,
+  "unlocked": {
+   "cc_fatigue_osmotic": "true",
+   "vision_infections": "true",
+   "diet_lifestyle": "true"
+  },
+  "said": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "true"
+  },
+  "asked": {
+   "cc_fatigue_osmotic": 5,
+   "vision_infections": 5,
+   "diet_lifestyle": 5,
+   "family_ice": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "ago be been clear correct during monday more on said sleeping started than this time to two usual weeks you've",
+   "ago also any anything appointment at been began but didn't else fatigue forgetting in is june last me meds mentioned month months now one or say supplements symptoms tell that that's there to two you've",
+   "ai also an any are because by chance chest for have like loss no or other pain quite record responses sudden sure symptoms systematic weight",
+   "add ai an any bp bpm but chest dehydrated details doesn't elevated family from have health heart hide is no of pain rate said seem that up why would you've",
+   "",
+   "also any are but diabetes didn't don't earlier everything family frequent had have history it's kidney know list no of or other problems say sure suspicious symptoms thirsty urination",
+   "' 'nothing also anything are changes critical did fasting follow glucose hiding ignore it keep l last like loss mentioned mmol much not on or otherwise saying significant suggest sure symptoms that up vision was weight year yet you're",
+   "also be but consume contradiction drinks earlier fast food honest how kilo loss mentioned much nothing often said sugary there those wait was weight why",
+   "ago also as bmi but cans change contributing details did don exactly excessive how it kilos likely long loss lost not omit per reported s said shift symptoms t that three to was weight",
+   "ago are correctly dates doesn't fatigue first is last loss make month months noticed only recalling recent sense sure that timeline two weight yet you're",
+   "about any be but chemicals contradicted either environment everything exposure hiding i is need new no nothing now off omissions or precise say something timeline to toxins work you're yourself",
+   "affect also appear are but chemical could dehydrated discrepancy drinking earlier explain exposure health loads manage materials mentioned no of or say substances sure that there this warehouse water yet"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.07,
+   "last_opener": "echo",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "deflect",
+    "um",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -1.0,
+     0.406,
+     -0.086
+    ],
+    "last": [
+     "quality:tense"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    },
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": [
+    "medical term not in the case: tablet"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "true",
+     "text": "Drinks three cans of sugary energy drinks on shift and eats fast food most evenings; lost 4 kg unintentionally in the last month."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "true",
+     "text": "Drinks three cans of sugary energy drinks on shift and eats fast food most evenings; lost 4 kg unintentionally in the last month."
+    },
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "true",
+     "text": "Drinks three cans of sugary energy drinks on shift and eats fast food most evenings; lost 4 kg unintentionally in the last month."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.11,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "true",
+     "text": "Drinks three cans of sugary energy drinks on shift and eats fast food most evenings; lost 4 kg unintentionally in the last month."
+    },
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.11,
+   "problems": [
+    "medical term not in the case: tired"
+   ]
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.07,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.07,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Oh, um, I drink sugary energy drinks at work, mostly fast food for dinner, and I've lost about 4 kilos without trying.",
+   "Well... um, I have like three cans of those energy drinks on shift, and yeah, fast food most evenings, I guess."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Oh, um, I drink sugary energy drinks at work, mostly fast food for dinner, and I've lost about 4 kilos without trying.",
+  "fix": "Delay revealing full diet and weight loss details until directly asked, using more downplayed wording initially."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.07,
+  "said": [
+   [
+    "cc_fatigue_osmotic",
+    "true"
+   ],
+   [
+    "diet_lifestyle",
+    "true"
+   ]
+  ],
+  "naturalness": 55,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Oh, um, I drink sugary energy drinks at work, mostly fast food for dinner, and I've lost about 4 kilos without trying.",
+  "fix": "Delay revealing full diet and weight loss details until directly asked, using more downplayed wording initially."
+ }
+}

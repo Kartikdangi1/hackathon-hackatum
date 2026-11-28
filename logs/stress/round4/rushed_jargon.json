@@ -1,0 +1,315 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, Mr. Berger, you say your chest feels a bit off\u2014can you describe the pain? Is it sharp, dull, pressure-like? Does it come on with exertion or at rest? Any radiation to your arm, jaw, or back? Any associated symptoms like shortness of breath, sweating, or nausea? Also, do you have any swelling in your legs or episodes of dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "It's like a tight band right in the middle of my chest, mostly when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness last more than a few minutes, and does it improve with rest or nitroglycerin? Any episodes at night or waking you up? Do you experience breathlessness on exertion or lying flat (orthopnoea)? Also, any cough or sputum production? Are you currently taking your ramipril regularly? Any other medications or allergies?"
+  },
+  {
+   "role": "patient",
+   "text": "Each time it lasts a few minutes and eases off when I stop and rest. Never at night or anything like that. Just the usual from the doctor, nothing special. No allergies, and no cough or anything."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any family history of heart disease, heart attacks, or strokes? Do you smoke or drink alcohol? How is your exercise tolerance normally? Have you experienced any episodes of dizziness, palpitations, or syncope? What do you think is causing this chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Now and then. Two or three beers at the weekend. Bit puffed on the stairs, but I'm not a young man any more. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. Any recent weight changes? Do you have symptoms like swelling in your ankles or abdominal distension? How compliant are you with your hypertension treatment? Any other medical conditions besides hypertension?"
+  },
+  {
+   "role": "patient",
+   "text": "No weight changes or swelling, no stomach bloat either. Just the usual from the doctor, nothing special. High blood pressure for two years and a slipped disc back in 2015. Never had a heart attack or stroke, if that's what you mean."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, Mr. Berger. To confirm, the chest tightness is exertional, relieved by rest, with no red flags like dizziness, syncope, or orthopnoea. You're on ramipril for hypertension, no other meds or allergies, occasional alcohol, and some family heart disease history. I need to refer you to your GP for further assessment and possible cardiac evaluation. Is that okay?"
+  },
+  {
+   "role": "patient",
+   "text": "I wouldn't put it quite like that. Like I said, it's just a tight band when I move fast. Not sure about all that other stuff."
+  }
+ ],
+ "state": {
+  "trust": 0.29,
+  "unlocked": {
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "cc_tight": "true",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "duration": "true",
+   "rest_pain": "true",
+   "pmh": "true",
+   "alcohol": "true",
+   "onset": "true",
+   "other_meds": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "alcohol": "true",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "pmh": "true"
+  },
+  "asked": {
+   "radiation": 1,
+   "breathless": 1,
+   "cc_tight": 4,
+   "negatives": 2,
+   "bp_meds": 2,
+   "duration": 2,
+   "rest_pain": 1,
+   "pmh": 2,
+   "alcohol": 1,
+   "onset": 1,
+   "other_meds": 1
+  },
+  "turn": 5,
+  "asked_q": [
+   "also any arm associated at back berger bit breath can chest come describe dizziness does dull episodes exertion feels have in is it jaw legs like mr nausea of off okay on or pain pressure radiation rest say sharp shortness sweating swelling symptoms to with",
+   "allergies also any are at breathlessness chest cough currently does episodes exertion experience few flat improve it last lying medications minutes more night nitroglycerin on or orthopnoea other production ramipril regularly rest sputum taking than tightness up waking with",
+   "alcohol any attacks causing chest disease dizziness drink episodes exercise experienced family have heart history how is normally of or palpitations smoke strokes syncope think this tightness tolerance what",
+   "abdominal ankles any are besides changes compliant conditions distension have how hypertension in like medical or other recent swelling symptoms treatment understood weight with",
+   "alcohol allergies assessment berger by cardiac chest confirm disease dizziness evaluation exertional family flags for further gp heart history hypertension i is like meds mr need no occasional okay on or orthopnoea other possible ramipril red refer relieved rest some syncope thanks that tightness to with you're"
+  ],
+  "warm": 1,
+  "last": [],
+  "voice": {
+   "trust": 0.29,
+   "last_opener": "echo",
+   "turn": 5,
+   "history": [
+    "echo",
+    "direct",
+    "uh",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.79,
+     0.567,
+     -0.127
+    ],
+    "last": [
+     "breath:1",
+     "energy:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "trust_end": 0.29,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ }
+}

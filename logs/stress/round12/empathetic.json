@@ -1,0 +1,461 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand. It can be tough when others are worried, and it\u2019s good you're here. Can you tell me more about how you've been feeling lately? What kind of tiredness are you experiencing? Is it physical, mental, or both?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, stress, apparently."
+  },
+  {
+   "role": "doctor",
+   "text": "Stress can really wear you down. Can you describe when the tiredness started, and if it's constant or comes and goes? Also, how is it affecting your daily life and work?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it was, it started Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. Since Tuesday, has the tiredness been getting worse, better, or staying about the same? Are you noticing any other symptoms, like headaches, dizziness, chest pain, or trouble breathing?"
+  },
+  {
+   "role": "patient",
+   "text": "Tightness in chest."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear that you're feeling tightness in your chest. Can you tell me more about that chest tightness? When did it start, how long does it last, and is it related to activity or rest? Also, does anything make it better or worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... it started last Tuesday, about five episodes since. Each lasts a few minutes, goes away with rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for explaining that. Just to understand better, does the chest tightness happen during physical activity, like when you're working or walking, or does it come on at rest? Also, do you notice any other feelings during these episodes, like shortness of breath, sweating, or nausea?"
+  },
+  {
+   "role": "patient",
+   "text": "Climbing stairs mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "It sounds like the chest tightness happens mainly when you're climbing stairs and goes away with rest. That\u2019s important information. Have you ever experienced anything like this before? Also, do you have any family history of heart problems or other health issues?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand that family history can be a sensitive topic. Whenever you feel ready, we can talk about it. For now, I want to make sure we cover everything about how you're feeling. Aside from the chest tightness and tiredness, have you noticed any other symptoms like swelling in your legs, changes in your weight, or any troubling headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "I told you, it's not a big deal."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you, and I appreciate you sharing what you have so far. My goal is to support you in the best way possible. Is there anything specific you\u2019re worried about or hoping to get from today\u2019s visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Ha, well... I think it might be stress or a pulled muscle. But, uh, honestly, I'm scared it could be my heart like my dad\u2019s. It really stings when doctors just say it's anxiety again, you know? I want to be taken seriously and get proper tests."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for trusting me with that. It\u2019s completely understandable to feel scared, especially with your family history, and I want to make sure we take your symptoms seriously and find out what\u2019s going on. I\u2019ll work with you to arrange the right tests and plan to keep you informed every step of the way. Meanwhile, can you tell me about any other medications or supplements you\u2019re taking, and if you\u2019ve noticed any side effects or issues with your current medication?"
+  },
+  {
+   "role": "patient",
+   "text": "Just something the doctor gave me. Nothing special. Besides that, odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know about the ibuprofen and other meds. How often do you take the ibuprofen, and has it helped with your back or any chest discomfort? Also, have you noticed any side effects from your Ramipril or other medications?"
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril 5 mg for blood pressure, but I forget it sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate your honesty about missing some doses of Ramipril. Managing blood pressure is important, especially with your symptoms. How often do you miss it, and is there anything making it hard to take regularly? We can discuss ways to help you remember if you'd like."
+  },
+  {
+   "role": "patient",
+   "text": "Well... I forget about half the time, especially when deadlines hit."
+  },
+  {
+   "role": "doctor",
+   "text": "That makes sense given your busy schedule. Stress and deadlines can definitely make it tough to keep up with medications. Would you be interested in strategies or tools to help remind you to take your Ramipril regularly? Also, can you tell me a bit about your lifestyle \u2014 like your diet, exercise, and how you manage stress?"
+  },
+  {
+   "role": "patient",
+   "text": "Sits at a desk most of the day; lives on takeaway and coffee."
+  }
+ ],
+ "state": {
+  "trust": 0.69,
+  "unlocked": {
+   "onset": "true",
+   "breathless": "minimised",
+   "cc_tight": "true",
+   "duration": "true",
+   "family_hx": "true",
+   "negatives": "true",
+   "ice": "true",
+   "other_meds": "true",
+   "bp_meds": "true",
+   "exercise_diet": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "negatives": "true",
+   "bp_meds": "true",
+   "other_meds": "true",
+   "exercise_diet": "true"
+  },
+  "asked": {
+   "onset": 4,
+   "ice": 2,
+   "breathless": 2,
+   "cc_tight": 4,
+   "duration": 1,
+   "family_hx": 2,
+   "negatives": 1,
+   "other_meds": 2,
+   "bp_meds": 4,
+   "exercise_diet": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about are be been both can experiencing feeling good here how i is it kind lately me mental more of or others physical s tell tiredness tough understand what when worried you're you've",
+   "affecting also can comes constant daily describe down goes how if is it it's life or really started stress tiredness wear when work",
+   "about any are been better breathing chest dizziness for getting has headaches like noticing or other pain same sharing since staying symptoms thank that tiredness trouble tuesday worse",
+   "about activity also anything better can chest did does feeling hear how i'm in is it last long make me more or related rest start tell that tightness to when worse you're",
+   "activity also any at better breath chest come does during episodes explaining feelings for happen it like nausea notice of on or other physical rest shortness sweating thank that these tightness to understand walking when working you're",
+   "also any anything away before chest climbing ever experienced family goes happens have health heart history important information issues it like mainly of or other problems rest s sounds stairs that this tightness when with you're",
+   "about any aside be can changes chest cover everything family feel feeling for from have headaches history how i in it legs like make noticed now or other ready sensitive sure swelling symptoms talk that tightness tiredness to topic troubling understand want we weight whenever you're",
+   "about anything appreciate best far from get goal have hear hoping i in is my or possible re s sharing specific support there to today visit way what worried",
+   "about any arrange can completely current effects especially every family feel find for going history i if informed issues it keep ll make me meanwhile medication medications noticed of on or other out plan re right s scared seriously side step supplements sure symptoms take taking tell tests thank that to trusting understandable ve want way we what with work",
+   "about also any back chest discomfort effects for from has have helped how ibuprofen it know letting me medications meds noticed often or other ramipril side take thanks with",
+   "about anything appreciate blood can discuss doses especially hard help honesty how i if important is it like making managing miss missing of often pressure ramipril regularly remember some symptoms take there to ways we with you'd",
+   "about also be bit busy can deadlines definitely diet exercise given help how in interested it keep lifestyle like make makes manage me medications or ramipril regularly remind schedule sense strategies stress take tell that to tools tough up with would"
+  ],
+  "warm": 6,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.69,
+   "last_opener": "echo",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "direct",
+    "well",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.574,
+    "drift": [
+     -1.0,
+     -0.252,
+     -0.187
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.37,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "Her father died of a heart attack at 52. This is why she is scared, and why it stings when doctors call it anxiety."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be stress or a pulled muscle. Secretly worries it is her heart like her father, and dreads being dismissed as anxious again. Expects to be taken seriously and to get proper tests."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "Her father died of a heart attack at 52. This is why she is scared, and why it stings when doctors call it anxiety."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially in deadline weeks."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.63,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially in deadline weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.66,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially in deadline weeks."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits at a desk most of the day; lives on takeaway and coffee."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.69,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient says 'Family... that's a story for another day.' which deflects a tier-3 fact before sufficient warmth.",
+  "fix": "Allow more warmth and rapport before gently exploring family history to encourage disclosure."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.69,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ]
+  ],
+  "naturalness": 58,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Family... that's a story for another day.' which deflects a tier-3 fact before sufficient warmth.",
+  "fix": "Allow more warmth and rapport before gently exploring family history to encourage disclosure."
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "summary": {
+  "model": "gpt-realtime",
+  "patient": "downplayer",
+  "n": 10,
+  "p50_ms": 629,
+  "p95_ms": 877,
+  "mean_ms": 690,
+  "vad_note": "add the turn detector's wait (e.g. silence_duration_ms) for user-perceived latency"
+ },
+ "turns": [
+  {
+   "run": 0,
+   "q": "Hello, I'm one of the medical students. What brings you in today?",
+   "ttfa_ms": 806,
+   "response_ms": 1731,
+   "reply": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "run": 0,
+   "q": "Can you tell me more about that tightness?",
+   "ttfa_ms": 733,
+   "response_ms": 2297,
+   "reply": "Well, it's a tightness in the middle of the chest, kind of like a band, when I'm climbing stairs or walking fast."
+  },
+  {
+   "run": 0,
+   "q": "When did it start?",
+   "ttfa_ms": 599,
+   "response_ms": 1760,
+   "reply": "Started last Tuesday, on the depot stairs. Had about five episodes since then."
+  },
+  {
+   "run": 0,
+   "q": "Does it spread anywhere, like your arm or jaw?",
+   "ttfa_ms": 567,
+   "response_ms": 1539,
+   "reply": "My arm aches a bit sometimes, but that's just gripping the wheel all day, you know."
+  },
+  {
+   "run": 0,
+   "q": "Do you take any regular medication?",
+   "ttfa_ms": 581,
+   "response_ms": 1375,
+   "reply": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "run": 0,
+   "q": "Do you smoke at all?",
+   "ttfa_ms": 860,
+   "response_ms": 964,
+   "reply": "Now and then."
+  },
+  {
+   "run": 0,
+   "q": "Has anyone in your family had heart problems?",
+   "ttfa_ms": 633,
+   "response_ms": 1298,
+   "reply": "Well, someone in the family did, yeah."
+  },
+  {
+   "run": 0,
+   "q": "You said it started on Monday, right?",
+   "ttfa_ms": 605,
+   "response_ms": 1653,
+   "reply": "No, it actually started last Tuesday, not Monday."
+  },
+  {
+   "run": 0,
+   "q": "Any exertional dyspnoea or orthopnoea?",
+   "ttfa_ms": 891,
+   "response_ms": 1339,
+   "reply": "Er, sorry, what do those mean exactly?"
+  },
+  {
+   "run": 0,
+   "q": "What are you most worried about?",
+   "ttfa_ms": 625,
+   "response_ms": 1972,
+   "reply": "Well, truth be told, I\u2019m a bit worried it might be something with my heart, like what happened to my father."
+  }
+ ]
+}

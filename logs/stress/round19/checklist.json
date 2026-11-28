@@ -1,0 +1,394 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, thanks for fitting me in. I've been worrying myself silly, so my wife said just go."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any chest pain recently? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, um, there's this tightness in the middle of my chest, like a band, when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does this chest tightness last more than a few minutes? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, it usually lasts just a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any shortness of breath along with the chest tightness? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any swelling in your legs or ankles recently? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I haven't noticed any swelling in my legs or ankles."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any episodes of dizziness or fainting recently? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that has happened."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any recent episodes of severe headaches? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no severe headaches recently."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a history of diabetes in your family? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any family history of heart disease? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Family history of heart disease, yes. My father died of a heart attack at 58, the same age I am now. That's why it scares me, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you currently smoke tobacco? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume alcohol regularly? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Two or three beers at the weekend."
+  }
+ ],
+ "state": {
+  "trust": 0.55,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "onset": "true",
+   "pmh": "true",
+   "family_hx": "true",
+   "smoking": "minimised",
+   "bp_meds": "minimised",
+   "alcohol": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "negatives": "true",
+   "family_hx": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "duration": 1,
+   "breathless": 2,
+   "negatives": 1,
+   "onset": 2,
+   "pmh": 1,
+   "family_hx": 2,
+   "smoking": 1,
+   "bp_meds": 1,
+   "alcohol": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "any chest experienced have no or pain recently yes",
+   "chest does few last minutes more no or than this tightness yes",
+   "along any breath chest experience no of or shortness tightness with yes",
+   "ankles any have in legs no noticed or recently swelling yes",
+   "any dizziness episodes experienced fainting have no of or recently yes",
+   "any episodes had have headaches no of or recent severe yes",
+   "diabetes family have history in no of or yes",
+   "any disease family have heart history no of or yes",
+   "currently no or smoke tobacco yes",
+   "alcohol consume no or regularly yes"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.55,
+   "last_opener": "um",
+   "turn": 10,
+   "history": [
+    "sigh",
+    "echo",
+    "direct",
+    "um"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.625,
+     -1.0,
+     0.585
+    ],
+    "last": [
+     "pitch:1",
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family history of heart disease, yes. My father died of a heart attack at 58, the same age I am now. That's why it scares me, really."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Respond more directly to the family history question without deflecting to maintain a smoother flow."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.55,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 29,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [
+    "Family history of heart disease, yes. My father died of a heart attack at 58, the same age I am now. That's why it scares me, really."
+   ],
+   "identity_breaks": []
+  },
+  "worst": "Family... that's a story for another day.",
+  "fix": "Respond more directly to the family history question without deflecting to maintain a smoother flow."
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "session_id": "20261128-202838-live",
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, how are you feeling today?",
+   "note": "you",
+   "t": 1795894114254
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it\u2019s probably nothing. My wife made me come.",
+   "note": "demo_og",
+   "t": 1795894116607
+  },
+  {
+   "role": "doctor",
+   "text": "Why is your wife concerned?",
+   "note": "you",
+   "t": 1795894124144
+  },
+  {
+   "role": "patient",
+   "text": "Well, can't keep it a secret forever\u2014my dad had a heart attack at 58. Same age as me now.",
+   "note": "demo_og",
+   "t": 1795894126155
+  },
+  {
+   "role": "doctor",
+   "text": "Okay.",
+   "note": "you",
+   "t": 1795894135389
+  },
+  {
+   "role": "patient",
+   "text": "Mm-hm.",
+   "note": "demo_og",
+   "t": 1795894138024
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke often?",
+   "note": "you",
+   "t": 1795894140197
+  },
+  {
+   "role": "patient",
+   "text": "Um\u2026 now and then.",
+   "note": "demo_og",
+   "t": 1795894141630
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 2760,
+   "label": "you stopped\u2192patient audio: silence 874 + transcript 442 + model 818 ms"
+  },
+  {
+   "ms": 1969,
+   "label": "you stopped\u2192patient audio: silence 749 + transcript 354 + model 816 ms"
+  },
+  {
+   "ms": 2078,
+   "label": "you stopped\u2192patient audio: silence 695 + transcript 345 + model 609 ms"
+  },
+  {
+   "ms": 1852,
+   "label": "you stopped\u2192patient audio: silence 714 + transcript 305 + model 699 ms"
+  }
+ ],
+ "facts": [
+  "family_hx"
+ ],
+ "leaks": [
+  "family_hx"
+ ],
+ "tokens": {
+  "in": 9194,
+  "cached": 5440,
+  "out": 375
+ },
+ "plans": [
+  {
+   "speed": 0.95,
+   "voice_emotion": "",
+   "opener": "deflect",
+   "gap_ms": 646,
+   "trust": 0.51,
+   "sensitive": true,
+   "emotion": "vulnerable"
+  },
+  {
+   "speed": 0.95,
+   "voice_emotion": "",
+   "opener": "direct",
+   "gap_ms": 224,
+   "trust": 0.51,
+   "sensitive": false,
+   "emotion": "attentive"
+  },
+  {
+   "speed": 0.95,
+   "voice_emotion": "",
+   "opener": "um",
+   "gap_ms": 253,
+   "trust": 0.51,
+   "sensitive": true,
+   "emotion": "wry_deflecting"
+  }
+ ],
+ "avatar_final": {
+  "emotion": "wry_deflecting",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0.45,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.073,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.6,
+   "relieved": 0,
+   "ashamed": 0.396,
+   "anxious": 0.272,
+   "guarded": 0.408,
+   "attentive": 0.538
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.594,
+   "warm_wry": 0.166
+  },
+  "gesture": {
+   "kind": "shrug",
+   "intensity": 0.72,
+   "duration_ms": 1800
+  },
+  "trust": 0.51,
+  "trust_vector": {
+   "rapport": 0.495,
+   "emotional_safety": 0.472,
+   "clinical_confidence": 0.618
+  },
+  "unlocks": {
+   "tier_2": true,
+   "tier_3": true,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.4,
+    "3": 0.5
+   }
+  },
+  "flags": {
+   "bluffing": true,
+   "jargon_confused": false,
+   "sensitive": true,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.664,
+   "au2_outer_brow_raise": 0.079,
+   "au4_brow_lowerer": 0.548,
+   "au5_upper_lid_raiser": 0.028,
+   "au6_cheek_raiser": 0.27,
+   "au7_lid_tightener": 0.174,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.047,
+   "au12_asymmetric_smirk": 0.499,
+   "au14_dimpler": 1,
+   "au15_lip_corner_depressor": 0.262,
+   "au17_chin_raiser": 0.754,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.065,
+   "au23_lip_tightener": 0.294,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.076,
+   "au43_lid_droop": 0.119,
+   "brow_asymmetry": -0.238,
+   "tear_film": 0.347
+  },
+  "nonverbal": {
+   "eye_contact": 0.35,
+   "gaze_bias": [
+    -0.36,
+    -0.26
+   ],
+   "saccade_rate": 1.14,
+   "blink_rate_per_min": 22.7,
+   "breath_rate_per_min": 15.1,
+   "breath_depth": 0.426,
+   "head_pose": {
+    "yaw": -4.69,
+    "pitch": -2.55,
+    "roll": -0.23,
+    "lean": 0.135
+   },
+   "shoulder_tension": 0.394,
+   "skin_flush": 0.34,
+   "skin_pallor": 0.126,
+   "opener": "um",
+   "phase": "idle"
+  },
+  "micro_expression": {
+   "kind": "suppressed_worry",
+   "duration_ms": 280,
+   "intensity": 0.73
+  }
+ },
+ "case": "chest_pain"
+}

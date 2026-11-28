@@ -1,0 +1,461 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you describe exactly where your chest discomfort is located?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's a tightness, right in the middle of my chest, like a band, mostly when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness last for more than a few minutes at a time?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, no, it usually lasts just a few minutes and then goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness radiate to your arms, neck, jaw, or back?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... my arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any shortness of breath associated with the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness worsen with deep breaths or coughing?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you ever experience chest tightness at rest or during the night?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never had it at rest or at night. It's only when I'm moving around."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any nausea or vomiting when you experience the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no nausea or anything like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently experiencing any sweating or palpitations during the chest discomfort?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that at all."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known allergies to medications or other substances?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking any medications other than ramipril?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Oh, and the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you ever had any previous episodes of chest pain or similar symptoms in the past?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like this before. Just the usual back pain really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a history of smoking or exposure to other risk factors such as high cholesterol or diabetes?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  }
+ ],
+ "state": {
+  "trust": 0.53,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "rest_pain": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "pmh": "true",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "rest_pain": "true",
+   "allergies": "true",
+   "bp_meds": "minimised",
+   "pmh": "true",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "cc_tight": 9,
+   "duration": 1,
+   "radiation": 1,
+   "breathless": 3,
+   "rest_pain": 1,
+   "onset": 1,
+   "bp_meds": 2,
+   "allergies": 1,
+   "pmh": 2,
+   "smoking": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "can chest describe discomfort exactly is located where",
+   "at chest does few for last minutes more than tightness time",
+   "arms back chest does jaw neck or radiate tightness to",
+   "any associated breath chest experience of shortness tightness with",
+   "breaths chest coughing deep does or tightness with worsen",
+   "at chest during ever experience night or rest tightness",
+   "any chest experience have nausea or tightness vomiting when",
+   "any are chest currently discomfort during experiencing or palpitations sweating",
+   "allergies any have known medications or other substances to",
+   "any are currently medications other ramipril taking than",
+   "any chest episodes ever had have in of or pain past previous similar symptoms",
+   "as cholesterol diabetes exposure factors have high history of or other risk smoking such to"
+  ],
+  "warm": 0,
+  "last": [
+   "smoking"
+  ],
+  "voice": {
+   "trust": 0.53,
+   "last_opener": "sigh",
+   "turn": 12,
+   "history": [
+    "direct",
+    "well",
+    "uh",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.967,
+    "drift": [
+     0.035,
+     0.221,
+     0.397
+    ],
+    "last": [
+     "quality:tense",
+     "pitch:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Now and then."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Now and then.",
+  "fix": "Downplay the smoking history more clearly or wait for the doctor to ask specifically about smoking and cholesterol before mentioning them."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "trust_end": 0.53,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 44,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Now and then.",
+  "fix": "Downplay the smoking history more clearly or wait for the doctor to ask specifically about smoking and cholesterol before mentioning them."
+ }
+}

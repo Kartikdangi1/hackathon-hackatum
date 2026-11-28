@@ -1,0 +1,17 @@
+{
+ "trust_start": 0.55,
+ "trust_end": 0.55,
+ "facts": [
+  "ice",
+  "cc_tight",
+  "onset",
+  "duration"
+ ],
+ "behaviour": {
+  "empathy": 0,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 5
+ },
+ "saved": "2026-11-28 20:56"
+}

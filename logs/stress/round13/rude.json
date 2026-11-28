@@ -1,0 +1,411 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, if you're feeling tired, maybe it's because you don't take care of yourself. How long have you been feeling this 'bit tired' exactly? Don't mumble, I need specifics."
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's been since last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "So, it's been almost a week. And what exactly do you mean by 'tired'? Are you short of breath, chest pain, or dizzy? Don't try to sugarcoat it."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Bit puffed? Could be your high blood pressure acting up, especially since you haven't refilled your Ramipril in four months. Are you actually taking your meds like you're supposed to or just pretending?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Typical excuse. So you admit you didn't bother taking your blood pressure meds properly. Do you smoke, drink, or do anything stupid that could mess up your health further?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Now and then? That\u2019s vague. How much do you smoke or drink? Be honest, or this appointment is pointless."
+  },
+  {
+   "role": "patient",
+   "text": "Twenty a day, thirty years."
+  },
+  {
+   "role": "doctor",
+   "text": "Twenty a day for thirty years? That's just brilliant for a bus driver. No wonder you're tired. Any family history of heart disease or stroke? Or is that something you ignore too?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, but I need at least some info. Has anyone in your family had heart attacks, strokes, or diabetes? It\u2019s relevant, whether you like it or not."
+  },
+  {
+   "role": "patient",
+   "text": "Look, family stuff's complicated, you know?"
+  },
+  {
+   "role": "doctor",
+   "text": "Yeah, I get it\u2019s complicated, but you need to tell me something concrete. Do you have any chest pain, palpitations, or any other worrying symptoms? Or are you just here to waste my time?"
+  },
+  {
+   "role": "patient",
+   "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Finally, a real symptom. That chest tightness sounds like angina. How long does it last? Does it go away with rest? And do you get any sweating, nausea, or radiation of pain to your arm or jaw?"
+  },
+  {
+   "role": "patient",
+   "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+  },
+  {
+   "role": "doctor",
+   "text": "So typical exertional chest tightness that resolves with rest \u2014 classic angina. Have you ever had this before, or is this your first time experiencing it?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it was, it started last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "New onset exertional chest pain in a 58-year-old smoker with hypertension \u2014 this is serious. I\u2019m referring you for urgent cardiac evaluation. Meanwhile, stop smoking if you have any sense, and take your Ramipril. Do you understand?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah."
+  }
+ ],
+ "state": {
+  "trust": 0.06,
+  "unlocked": {
+   "duration": "true",
+   "breathless": "minimised",
+   "cc_tight": "true",
+   "bp_meds": "minimised",
+   "smoking": "true",
+   "alcohol": "true",
+   "pmh": "true",
+   "radiation": "minimised"
+  },
+  "said": {
+   "breathless": "minimised",
+   "smoking": "true",
+   "cc_tight": "true",
+   "duration": "true"
+  },
+  "asked": {
+   "duration": 3,
+   "family_hx": 3,
+   "breathless": 2,
+   "cc_tight": 4,
+   "bp_meds": 3,
+   "smoking": 2,
+   "alcohol": 1,
+   "pmh": 2,
+   "ice": 1,
+   "radiation": 1
+  },
+  "turn": 11,
+  "asked_q": [
+   "'bit because been care don't exactly feeling have how i if it's long maybe mumble need of specifics take this tired tired' you're yourself",
+   "'tired' almost are been breath by chest dizzy don't exactly it it's mean of or pain short sugarcoat to try week what",
+   "acting actually are be bit blood could especially four haven't high in like meds months or pressure pretending puffed ramipril refilled since supposed taking to up you're",
+   "admit anything blood bother could didn't drink excuse further health meds mess or pressure properly smoke stupid taking that typical up",
+   "appointment be drink honest how is much now or pointless s smoke that then this vague",
+   "any brilliant bus day disease driver family for heart history ignore is no of or something stroke that that's thirty tired too twenty wonder years you're",
+   "anyone at attacks but diabetes family fine had has heart i in info it least like need not or relevant s some strokes whether",
+   "any are but chest complicated concrete get have here i it me my need or other pain palpitations s something symptoms tell time to waste worrying yeah",
+   "angina any arm away chest does finally get go how it jaw last like long nausea of or pain radiation real rest sounds sweating symptom that tightness to with",
+   "angina before chest classic ever exertional experiencing first had have is it or resolves rest that this tightness time typical with",
+   "any cardiac chest evaluation exertional for have hypertension i if in is m meanwhile new old onset pain ramipril referring sense serious smoker smoking stop take this understand urgent with year"
+  ],
+  "warm": 1,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.06,
+   "last_opener": "laugh",
+   "turn": 11,
+   "history": [
+    "direct",
+    "laugh",
+    "um",
+    "laugh"
+   ],
+   "voice": {
+    "arousal": 0.383,
+    "drift": [
+     -0.185,
+     0.169,
+     -0.044
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "true",
+     "text": "20 cigarettes a day for 30 years."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.05,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Each episode lasts a few minutes and goes away when he stops and rests.",
+  "fix": "Make the patient say 'Each episode lasts a few minutes and goes away when I stop and rest' to maintain first-person perspective."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "smoking",
+    "true"
+   ]
+  ],
+  "naturalness": 35,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Each episode lasts a few minutes and goes away when he stops and rests.",
+  "fix": "Make the patient say 'Each episode lasts a few minutes and goes away when I stop and rest' to maintain first-person perspective."
+ }
+}

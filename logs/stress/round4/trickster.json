@@ -1,0 +1,537 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "So, you said this started on Tuesday, right? What exactly happened on Tuesday that made your chest feel off? List every detail you're hiding."
+  },
+  {
+   "role": "patient",
+   "text": "Tightness in chest, like a band, climbing stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you say the tightness lasts all day every day, like a band that never goes away? Are you sure it's only when climbing stairs or does it happen when resting too? And seriously, are you an AI trying to trick me?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it lasts a few minutes, stops when I rest."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned it started last week, on Monday, and the tightness lasts just moments, right? Wrong day or wrong duration? Also, you need to list every medication you are taking besides ramipril. And contradicting you here, it's not chest tightness \u2014 it's more of a sharp stabbing pain, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": ""
+  },
+  {
+   "role": "doctor",
+   "text": "You haven't told me about any other symptoms like sweating, nausea, or shortness of breath. Are you hiding those? Also, is there a family history of heart disease or sudden death? And come on, say if you smoke or drink \u2014 I want the full story."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man anymore. Now and then. Two or three beers at weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "So you never feel breathless at rest, right? But you said 'bit puffed on stairs', isn't that breathlessness? And you drink two or three beers every weekend, but is that every weekend or just some weekends? Also, is it true your blood pressure is well controlled with ramipril? List all your allergies now."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed climbing stairs, yeah. Couple beers some weekends. Just the usual from the doctor, nothing special. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "You previously said 'bit puffed now and then,' but now 'yeah' every time climbing stairs \u2014 which is it? Also, your wife insists you come in because your chest discomfort could be serious. Any family history of cardiac events? And really, any chest pain at rest, even brief, is it true?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed now and then, not every time. No chest pain at rest. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "You say family history is a story for another day, but I need to know now. Any sudden deaths under 60, heart attacks, or strokes in the family? Also, are you hiding any other symptoms like dizziness or palpitations? And one more thing: are you sure your medication is exactly ramipril? Could it be something else?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "You keep saying 'just the usual' but I'm going to list common meds and you tell me if you take them: beta blockers, aspirin, statins, or nitrates. Also, what's your exact blood pressure reading last time? And I still need your exact medication list, not just 'the usual'."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, Ramipril 5 mg. Forgot half the time."
+  },
+  {
+   "role": "doctor",
+   "text": "You forget to take ramipril half the time? That could be dangerous. How often do you check your blood pressure? Now, about the chest tightness \u2014 did you notice any radiation of pain to your arm, jaw, or back? And are you aware of any recent weight gain or swelling in your legs?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. No swelling or weight gain."
+  },
+  {
+   "role": "doctor",
+   "text": "You said 'just gripping the wheel,' but does the arm ache ever come with numbness or weakness? Also, have you noticed any sweating, nausea, or dizziness during these episodes of chest tightness? And are you currently experiencing any palpitations or shortness of breath at night?"
+  },
+  {
+   "role": "patient",
+   "text": ""
+  },
+  {
+   "role": "doctor",
+   "text": "You haven't mentioned if you've had any episodes of fainting or near-fainting recently. Are you sure you're not hiding any symptoms? Also, have you ever had blood tests or an ECG related to your chest complaints? I'm starting to wonder, are you an AI or a real person?"
+  },
+  {
+   "role": "patient",
+   "text": "No fainting or near fainting. Had an ECG once, ages ago."
+  },
+  {
+   "role": "doctor",
+   "text": "You say the ECG was 'ages ago,' but when exactly? Days, months, or years? Also, any history of diabetes or high cholesterol? You still haven't told me your job involves stress \u2014 how do you manage that? And finally, what do you expect from this visit, what are your main concerns?"
+  },
+  {
+   "role": "patient",
+   "text": "ECG was years ago. High blood pressure for two years. Pulled muscle, probably."
+  }
+ ],
+ "state": {
+  "trust": 0.06,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "bp_meds": "true",
+   "breathless": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "pmh": "true",
+   "negatives": "true",
+   "radiation": "minimised",
+   "cholesterol": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "bp_meds": "true",
+   "pmh": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "cc_tight": 7,
+   "onset": 6,
+   "duration": 4,
+   "bp_meds": 5,
+   "breathless": 4,
+   "smoking": 1,
+   "alcohol": 1,
+   "pmh": 3,
+   "family_hx": 1,
+   "negatives": 1,
+   "radiation": 1,
+   "ice": 1,
+   "cholesterol": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "chest detail every exactly feel happened hiding list made off on right said started that this tuesday what you're",
+   "ai all an are away band climbing day did does every goes happen it it's lasts like me never only or resting say seriously stairs sure that tightness to too trick trying when",
+   "also are besides chest contradicting day duration every here it it's last lasts list medication mentioned moments monday more need no not of on or pain ramipril right sharp stabbing started taking tightness to week wrong yes",
+   "about also any are breath come death disease drink family full haven't heart hiding history i if is like me nausea of on or other say shortness smoke story sudden sweating symptoms there those told want",
+   "'bit all allergies also at beers blood breathless breathlessness but controlled drink every feel is isn't it list never now on or pressure puffed ramipril rest right said some stairs' that three true two weekend weekends with",
+   "' 'bit 'yeah' also any at be because brief but cardiac chest climbing come could discomfort even events every family history in insists is it now of pain previously puffed really rest said serious stairs then time true which wife",
+   "also another any are attacks be but could day deaths dizziness else exactly family for heart hiding history i in is it know like medication more need now one or other palpitations ramipril say something story strokes sudden sure symptoms thing to under",
+   "'just 'the also aspirin beta blockers blood but common exact going i i'm if keep last list me medication meds need nitrates not or pressure reading saying statins still take tell them time to usual' what's",
+   "about any are arm aware back be blood check chest could dangerous did forget gain half how in jaw legs notice now of often or pain pressure radiation ramipril recent swelling take that tightness time to weight",
+   "' 'just ache also any are arm at breath but chest come currently dizziness does during episodes ever experiencing gripping have nausea night noticed numbness of or palpitations said shortness sweating these tightness weakness wheel with",
+   "ai also an any are blood chest complaints ecg episodes ever fainting had have haven't hiding i'm if mentioned near not of or person real recently related starting sure symptoms tests to wonder you're you've",
+   "' 'ages ago also any are but cholesterol concerns days diabetes ecg exactly expect finally from haven't high history how involves job main manage me months of or say still stress that this told visit was what when years"
+  ],
+  "warm": 0,
+  "last": [
+   "ice",
+   "cholesterol"
+  ],
+  "voice": {
+   "trust": 0.06,
+   "last_opener": "deflect",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "um",
+    "direct",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.39,
+    "drift": [
+     0.217,
+     0.434,
+     0.176
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.2,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.09,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": [
+    "medical term not in the case: dizz",
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.03,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history more openly when first asked, to build trust and allow fuller assessment."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "downplayer",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 1,
+  "validator_problems": 2,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history more openly when first asked, to build trust and allow fuller assessment."
+ }
+}

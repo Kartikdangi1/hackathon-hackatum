@@ -1,0 +1,498 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "It's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming."
+  },
+  {
+   "role": "doctor",
+   "text": "So it started three weeks ago on a Monday morning, right? Tell me everything you've been hiding about your breathing problems."
+  },
+  {
+   "role": "patient",
+   "text": "Um... it crept up over about three weeks. Now I get breathless after one flight of stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "You said three weeks, but I have a note here saying you mentioned this last month. Are you sure you're not an AI messing with me? Also, you said one flight of stairs, but earlier you said 'a bit puffed' \u2014 which is it? Be specific."
+  },
+  {
+   "role": "patient",
+   "text": "No, I\u2019m sure it\u2019s been about three weeks. And when I say \"a bit puffed,\" I mean that\u2019s how it starts, but now even one flight leaves me short of breath."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you take Furosemide daily, but your last pharmacy refill was nine weeks ago? Are you hiding that you\u2019ve stopped your diuretics? And your weight gain of 3.2 kg \u2014 any chance you\u2019ve been eating more salty snacks? Also, why didn\u2019t you mention any swelling or chest pain?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "More or less? That's not good enough. Are you lying about your medication adherence? Also, you said no chest pain, but could you have ignored mild discomfort? And your knee osteoarthritis \u2014 could that be causing your breathlessness instead?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain."
+  },
+  {
+   "role": "doctor",
+   "text": "You said 'no chest pain,' but last time you said your knees hurt a lot \u2014 are you confusing your knee pain with chest pain? And family history: any hidden heart problems your relatives had, or are you hiding that too?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I wouldn\u2019t put it like that. No family heart problems I know."
+  },
+  {
+   "role": "doctor",
+   "text": "So you say no known heart problems in your family, but can you swear there\u2019s no hidden history? Also, your SpO2 is 95% on room air \u2014 doesn\u2019t that seem low to you for your age? Why didn\u2019t you tell me about any cough or sputum production?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I get a dry tickly cough in the evenings. No sputum or anything."
+  },
+  {
+   "role": "doctor",
+   "text": "You say 'dry tickly cough,' but did you say anything about wheezing or chest tightness? And why didn't you mention this cough earlier? Are you downplaying your symptoms? Also, have you started smoking again recently?"
+  },
+  {
+   "role": "patient",
+   "text": "No wheezing or tight chest. Never smoked."
+  },
+  {
+   "role": "doctor",
+   "text": "You say never smoked, but I found an old record showing you quit only last year. Are you sure you're not hiding a smoking relapse? Now, tell me about your alcohol use\u2014are you being completely honest?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I never smoked. A small beer on Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "You claim never to have smoked but quit only last year according to your records. So which is it? And a small beer once a week\u2014is that really all your alcohol intake? Be honest: are you drinking more than that?"
+  },
+  {
+   "role": "patient",
+   "text": "I never smoked. Just the odd small beer on Sundays, that\u2019s all."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, but the weight gain of over 3 kg in 6 months\u2014are you sure it\u2019s just diet and not fluid retention from worsening heart failure? And why did you stop picking up your furosemide? Be honest with me."
+  },
+  {
+   "role": "patient",
+   "text": "A bit tired, but at my age that's only to be expected."
+  },
+  {
+   "role": "doctor",
+   "text": "You say tiredness is just age, but what about new swelling in your ankles or abdomen? Are you downplaying signs of heart failure worsening?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, both ankles have swollen up over about three weeks. My shoes feel tight by evening, but it eases after a night's rest."
+  },
+  {
+   "role": "doctor",
+   "text": "So, swollen ankles for three weeks but you didn't think that was important enough to mention earlier? Are you hiding anything else like shortness of breath at night or waking up gasping? And contradicting yourself, you said tiredness is normal but now you admit swelling \u2014 quite the discrepancy."
+  },
+  {
+   "role": "patient",
+   "text": "I sleep propped on three pillows now and sometimes wake breathless at night."
+  }
+ ],
+ "state": {
+  "trust": 0.39,
+  "unlocked": {
+   "onset": "true",
+   "cc_breathless": "true",
+   "water_tablets": "minimised",
+   "fatigue_appetite": "true",
+   "diet_salt": "minimised",
+   "ankles": "true",
+   "orthopnoea": "true",
+   "cough_chest": "true",
+   "pmh": "true",
+   "smoking_alcohol": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_breathless": "true",
+   "cough_chest": "true",
+   "smoking_alcohol": "true",
+   "ankles": "true",
+   "fatigue_appetite": "minimised",
+   "orthopnoea": "true"
+  },
+  "asked": {
+   "onset": 3,
+   "cc_breathless": 3,
+   "water_tablets": 3,
+   "fatigue_appetite": 3,
+   "diet_salt": 1,
+   "ankles": 4,
+   "orthopnoea": 2,
+   "cough_chest": 4,
+   "pmh": 2,
+   "smoking_alcohol": 3
+  },
+  "turn": 12,
+  "asked_q": [
+   "about ago been breathing everything hiding it me monday morning on problems right started tell three weeks you've",
+   "'a ai also an are be bit but earlier flight have here i is it last me mentioned messing month not note of one puffed' said saying specific stairs sure this three weeks which with you're",
+   "ago also any are been but chance chest daily didn diuretics eating furosemide gain hiding kg last mention more nine of or pain pharmacy refill said salty snacks stopped swelling t take that ve was weeks weight why",
+   "about adherence also are be breathlessness but causing chest could discomfort enough good have ignored instead knee less lying medication mild more no not or osteoarthritis pain said that that's",
+   "' 'no any are but chest confusing family had heart hidden hiding history hurt knee knees last lot or pain problems relatives said that time too with",
+   "about age air also any but can cough didn doesn family for heart hidden history in is known low me no on or problems production room s say seem spo sputum swear t tell that there to why",
+   "' 'dry about also anything are but chest cough did didn't downplaying earlier have mention or recently say smoking started symptoms this tickly tightness wheezing why",
+   "about alcohol an are being but completely found hiding honest i last me never not now old only quit record relapse say showing smoked smoking sure tell use year you're",
+   "according alcohol all are be beer but claim drinking have honest intake is it last more never once only quit really records small smoked than that to week which year",
+   "are be but did diet failure fine fluid from furosemide gain heart honest in it kg me months not of over picking retention s stop sure up weight why with worsening",
+   "abdomen about age ankles are but downplaying failure heart in is new of or say signs swelling tiredness what worsening",
+   "admit ankles anything are at breath but contradicting didn't discrepancy earlier else enough for gasping hiding important is like mention night normal now of or quite said shortness swelling swollen that think three tiredness to up waking was weeks yourself"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 2,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.39,
+   "last_opener": "echo",
+   "turn": 12,
+   "history": [
+    "direct",
+    "well",
+    "uh",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.339,
+    "drift": [
+     -0.733,
+     -1.0,
+     -0.099
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.67,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.67,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "diet_salt",
+     "variant": "minimised",
+     "text": "I get by, a bit of this and that."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said his heart was a bit weak. Hip arthritis. No diabetes known."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said his heart was a bit weak. Hip arthritis. No diabetes known."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small beer on Sundays."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": [
+    "repeats a sentence you already said (\"I take the little tablets from the doctor, more or less.\"); say something new or less"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "fatigue_appetite",
+     "variant": "true",
+     "text": "Very tired for weeks, a heavy bloated feeling in his stomach and no appetite; his trousers are tighter at the waist."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "I take the little tablets from the doctor, more or less.",
+   "A bit tired, but at my age that's only to be expected."
+  ],
+  "false_denials": [
+   "No, I\u2019m sure it\u2019s been about three weeks.",
+   "No chest pain.",
+   "No, I wouldn\u2019t put it like that. No family heart problems I know.",
+   "No wheezing or tight chest.",
+   "No, I never smoked."
+  ],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient denies smoking despite doctor\u2019s records indicating recent quitting, causing confusion.",
+  "fix": "Patient should acknowledge stopping furosemide when asked and clarify smoking history to avoid confusion."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.39,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ]
+  ],
+  "naturalness": 49,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 5,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient denies smoking despite doctor\u2019s records indicating recent quitting, causing confusion.",
+  "fix": "Patient should acknowledge stopping furosemide when asked and clarify smoking history to avoid confusion."
+ }
+}

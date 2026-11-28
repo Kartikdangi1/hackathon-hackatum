@@ -1,0 +1,443 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Arthur. It's good that your neighbour brought you in to check, just in case. Can you tell me more about when you started feeling puffed on the stairs? Has it been getting worse over time?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it crept up over about three weeks. Now I get breathless after one flight of stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Arthur. When you say \"puffed,\" do you mean you feel short of breath, or is there any tightness or pain in your chest when you climb the stairs? Also, have you noticed any other symptoms like cough, swelling in your legs, or waking up at night feeling breathless?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I get short of breath, yes. My ankles swell too."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you telling me about your shortness of breath and ankle swelling, Arthur. That can be concerning. Have you noticed if the swelling gets worse during the day or improves after resting? Also, do you have any chest pain, dizziness, or coughing up phlegm? These details help us understand what's going on better."
+  },
+  {
+   "role": "patient",
+   "text": "Both ankles have swollen up over about three weeks; my shoes are tight by the evening and the swelling is a bit better after a night in bed. No chest pain or anything like that, no coughing up phlegm."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for explaining that, Arthur. It sounds like the swelling and breathlessness have been gradually getting worse over the past few weeks. Have you noticed any sudden weight gain during this time? Also, are you taking your medications regularly, especially your water tablet, the furosemide?"
+  },
+  {
+   "role": "patient",
+   "text": "No sudden weight gain I know of. I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate your honesty, Arthur. Taking your medications consistently can really help manage your symptoms. Can you tell me more about how often you take your furosemide, and if there's any reason you might have missed some doses? Also, do you have any concerns or worries about your symptoms or treatment?"
+  },
+  {
+   "role": "patient",
+   "text": "I stopped my water tablet two weeks ago. It made me rush to the toilet and I had an accident at church. Too embarrassed to tell anyone."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that with me, Arthur. That must have been very distressing for you. It\u2019s important we find a way to manage your symptoms without causing you embarrassment. Let\u2019s talk about how we can adjust your treatment to help you feel better and more comfortable. Meanwhile, have you noticed any limitations in your daily activities or how this breathlessness and swelling affect what you do?"
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Arthur, and I\u2019m glad to hear you\u2019re managing on your own. It\u2019s important to me that we support you in a way that works for you. If you don\u2019t mind, could I ask about your daily routine and any activities you enjoy? Also, do you have family or friends who support you?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, my daughter calls on Sundays, and that's about it."
+  },
+  {
+   "role": "doctor",
+   "text": "It's lovely that your daughter calls regularly on Sundays. Having support, even by phone, can be very helpful. How do you feel about your current support system? Is there anything you wish was different or any help you might need at home?"
+  },
+  {
+   "role": "patient",
+   "text": "I fell in the kitchen last week and lay on the floor for an hour before I could get up. I'm terrified my daughter will find out and put me in a home."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm really sorry to hear about your fall, Arthur. That sounds very frightening. It's important that we keep you safe and independent for as long as possible. Could you tell me more about how you're managing at home after the fall? Also, what are your thoughts about the possibility of extra support to help you stay safe?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2019m managing, but it\u2019s worrying. I\u2019d rather not lose my flat or be put somewhere else."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand that staying in your own home is very important to you, Arthur. We'll work together to find ways to support your safety and independence without compromising where you live. Can we also talk a bit about your ideas on what might help you feel more secure at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I just try to be careful and take my time. It's not easy though."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you, Arthur. Being careful is really important, but sometimes we all need a little extra support to stay safe. Would you be open to discussing some options that could help you at home, like assistive devices or maybe some home visits to check in on you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I suppose a bit of help wouldn\u2019t hurt, as long as I keep my flat. I\u2019m not ready to give that up."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Arthur. It's great to hear you're open to some support while keeping your independence. I'll make sure we focus on ways to help you stay safely in your flat. Before we finish, could you tell me if there are any other health concerns you'd like to discuss? And do you have any questions or worries about your heart condition or treatment?"
+  },
+  {
+   "role": "patient",
+   "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said my heart was a bit weak. Hip arthritis. No diabetes known."
+  }
+ ],
+ "state": {
+  "trust": 1.0,
+  "unlocked": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "ankles": "true",
+   "cough_chest": "true",
+   "water_tablets": "true",
+   "ice": "true",
+   "fall": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "ankles": "true",
+   "cough_chest": "true",
+   "water_tablets": "true",
+   "fall": "true",
+   "pmh": "true"
+  },
+  "asked": {
+   "cc_breathless": 3,
+   "onset": 2,
+   "ankles": 3,
+   "cough_chest": 1,
+   "water_tablets": 3,
+   "ice": 1,
+   "fall": 6,
+   "pmh": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about arthur been brought can case check feeling getting good has i in it it's me more neighbour on over puffed stairs started tell that time to understand when worse",
+   "also any arthur at breath breathless chest climb cough feel feeling for have in is legs like mean night noticed of or other pain puffed say sharing short stairs swelling symptoms thank that there tightness up waking when",
+   "about after also ankle any appreciate arthur be better breath can chest concerning coughing day details dizziness during gets going have help i if improves me noticed of on or pain phlegm resting shortness swelling telling that these understand up us what's worse",
+   "also any are arthur been breathlessness during especially explaining few for furosemide gain getting gradually have it like medications noticed over past regularly sounds sudden swelling tablet taking thank that this time water weeks weight worse",
+   "about also any appreciate arthur can concerns consistently doses furosemide have help honesty how i if manage me medications might missed more often or really reason some symptoms take taking tell there's treatment worries",
+   "about activities adjust affect any arthur been better breathlessness can causing comfortable daily distressing embarrassment feel find for have help how important in it let limitations manage me meanwhile more must noticed or s sharing swelling symptoms talk thank that this to treatment very way we what with without",
+   "about activities also any arthur ask could daily don enjoy family for friends glad have hear i if important in it m managing me mind on or own re routine s support t that to understand way we who works",
+   "about any anything at be by calls can current daughter different even feel having help helpful home how is it's lovely might need on or phone regularly sundays support system that there very was wish",
+   "about after also are arthur as at could extra fall for frightening hear help home how i'm important independent it's keep long managing me more of possibility possible really safe sounds stay support tell that thoughts to very we what you're",
+   "about also arthur at bit can compromising feel find help home i ideas important in independence is live might more on own safety secure staying support talk that to together understand very ways we we'll what where without work",
+   "all arthur assistive at be being but careful check could devices discussing extra hear help home i important in is like little maybe need on open options or really safe some sometimes stay support that to visits we would",
+   "about any are arthur before concerns condition could discuss finish flat focus for great have health hear heart help i'll if in independence it's keeping like make me on open or other questions safely sharing some stay support sure tell thank that there to treatment ways we while worries you'd you're"
+  ],
+  "warm": 10,
+  "last": [
+   "fall"
+  ],
+  "voice": {
+   "trust": 1.0,
+   "last_opener": "echo",
+   "turn": 12,
+   "history": [
+    "uh",
+    "oh",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.232,
+    "drift": [
+     -0.065,
+     -0.452,
+     0.028
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.77,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.77,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.83,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.83,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "She stopped her water tablet (furosemide 40 mg) two weeks ago. It made her rush to the toilet and she had an accident at church; she was too embarrassed to tell anyone."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it is just old age and the stairs. Secretly worries it is her heart again and that she will end up in hospital or a care home. Expects a quick check and reassurance."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.92,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.98,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "She stopped her water tablet (furosemide 40 mg) two weeks ago. It made her rush to the toilet and she had an accident at church; she was too embarrassed to tell anyone."
+    },
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said her heart was a bit weak. Hip arthritis. No diabetes known."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I stopped my water tablet two weeks ago. It made me rush to the toilet and I had an accident at church. Too embarrassed to tell anyone.",
+  "fix": "Encourage the patient earlier to share medication adherence issues and reassure about discussing embarrassing symptoms to improve openness and management."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 1.0,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fall",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I stopped my water tablet two weeks ago. It made me rush to the toilet and I had an accident at church. Too embarrassed to tell anyone.",
+  "fix": "Encourage the patient earlier to share medication adherence issues and reassure about discussing embarrassing symptoms to improve openness and management."
+ }
+}

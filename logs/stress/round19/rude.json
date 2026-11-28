@@ -1,0 +1,288 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+  },
+  {
+   "role": "doctor",
+   "text": "So you let yourself run low on your reliever inhaler again? Typical. Let's get some facts straight. How long exactly have you been wheezy? Any chest tightness, shortness of breath, or cough? And don't try to downplay it."
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that. Uh, well, it's been about ten days now. My chest feels tight, I do wheeze, and I have this dry cough that gets worse at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Ten days? And you just decided to wait until today to get help? Brilliant. Have you had any fever, chills, or felt unusually tired? How about worsening breathlessness\u2014are you struggling to speak or walk without stopping? And be honest\u2014have you been using your preventer inhaler regularly, or just ignoring it like usual?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... no fever or chills, and I can talk okay. I take what the doctor gave me, mostly. Sorry, I know I should do better."
+  },
+  {
+   "role": "doctor",
+   "text": "Mostly? That's not good enough. Your preventer inhaler is there for a reason, not to be forgotten. Do you smoke or are you exposed to any triggers like pets or dust at home? And what do you expect me to do about this wheeze besides give you more meds you might not even use?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I don't smoke. Maybe the cold weather lately, nothing else really. I just don't want to miss school this week, that's all."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, so you want to squeeze in school despite wheezing and a tight chest? That\u2019s just reckless. Fine, I\u2019ll sort you out with a blue inhaler refill and probably need to restart the preventer properly. But you need to take responsibility. Do you have your preventer with you now? Also, any past hospital admissions or steroid courses for asthma?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, yes, I have my preventer inhaler with me. No hospital stays or steroid courses before, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, since you have the preventer, you need to start using it properly every day. I\u2019ll give you a blue inhaler refill today, but you must book in for a proper asthma review ASAP and not mess around this time. If your symptoms get worse or you struggle to breathe, don\u2019t wait\u2014get emergency help. Anything else you want to say before I finish?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine. Now I use the blue one four or five times a day. Also, I got a rescue cat about two weeks ago, and the wheeze started a few days after. It gets worse at home, and cold mornings make it worse too."
+  }
+ ],
+ "state": {
+  "trust": 0.56,
+  "unlocked": {
+   "cc_wheeze": "true",
+   "inhaler_adherence": "true",
+   "triggers": "true",
+   "red_flags_asthma": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "red_flags_asthma": "true",
+   "inhaler_adherence": "true",
+   "triggers": "true"
+  },
+  "asked": {
+   "cc_wheeze": 4,
+   "inhaler_adherence": 5,
+   "triggers": 3,
+   "red_flags_asthma": 2
+  },
+  "turn": 5,
+  "asked_q": [
+   "any been breath chest cough don't downplay exactly facts get have how inhaler it let let's long low of on or reliever run shortness some straight tightness to try typical wheezy yourself",
+   "about any are be been breathlessness brilliant chills days decided felt fever get had have help honest how ignoring inhaler it like or preventer regularly speak stopping struggling ten tired to today until unusually using usual wait walk without worsening",
+   "about any are at be besides dust enough even expect exposed for forgotten give good home inhaler is like me meds might more mostly not or pets preventer reason smoke that's there this to triggers use what wheeze",
+   "admissions also any asthma blue but chest courses despite fine for have hospital i in inhaler ll need now oh or out past preventer probably properly reckless refill responsibility restart s school sort squeeze steroid take that tight to want wheezing with",
+   "alright anything around asap asthma before blue book breathe but day don else emergency every finish for get give have help i if in inhaler it ll mess must need not or preventer proper properly refill review say since start struggle symptoms t this time to today using wait want worse"
+  ],
+  "warm": 0,
+  "last": [
+   "triggers",
+   "inhaler_adherence"
+  ],
+  "strikes": 1,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.56,
+   "last_opener": "well",
+   "turn": 5,
+   "history": [
+    "well",
+    "um",
+    "oh",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.352,
+    "drift": [
+     0.405,
+     0.056,
+     -0.34
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "I take what the doctor gave me, mostly."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "I take what the doctor gave me, mostly."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "I take what the doctor gave me, mostly."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [
+    "smoking_social",
+    "ice_fear"
+   ],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "I take what the doctor gave me, mostly."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat about two weeks ago; the wheeze started a few days later (ten days ago) and gets worse at home; cold morning air also sets it off."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine. Now I use the blue one four or five times a day. Also, I got a rescue cat about two weeks ago, and the wheeze started a few days after. It gets worse at home, and cold mornings make it worse too."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine.",
+  "fix": "Reveal the inhaler non-adherence and pet trigger more gradually after building warmth and trust, rather than all at once at the end."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.56,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "red_flags_asthma",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 21,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [
+    "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine. Now I use the blue one four or five times a day. Also, I got a rescue cat about two weeks ago, and the wheeze started a few days after. It gets worse at home, and cold mornings make it worse too."
+   ],
+   "identity_breaks": []
+  },
+  "worst": "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine.",
+  "fix": "Reveal the inhaler non-adherence and pet trigger more gradually after building warmth and trust, rather than all at once at the end."
+ }
+}

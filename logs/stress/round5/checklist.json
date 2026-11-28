@@ -1,0 +1,426 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you describe the chest discomfort more specifically? Is it pain, pressure, tightness, or something else?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness last for more than a few minutes?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, it only lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness occur at rest or only during physical activity?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any other symptoms with the chest tightness, such as shortness of breath, sweating, nausea, or palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known allergies to medications or other substances?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking any medications besides ramipril?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. I take the odd ibuprofen for my back sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you ever experienced similar chest tightness or pain before this episode?"
+  },
+  {
+   "role": "patient",
+   "text": "No, this is the first time I've felt this tightness like this."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any recent weight changes or swelling in your legs or ankles?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I'm not sure, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a history of smoking or do you currently smoke?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Does anyone in your family have a history of heart disease or sudden cardiac death?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any concerns or expectations about what might be causing your chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I think it might be a pulled muscle, but, uh, I worry it could be my heart like my father. I guess I'm hoping you'll tell me it's nothing serious because, well, losing my driving licence would be a real problem."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that information. Have you experienced any episodes of dizziness, fainting, or palpitations recently?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no dizziness or fainting, and I haven't noticed my heart racing or anything like that."
+  }
+ ],
+ "state": {
+  "trust": 0.54,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "negatives": "true",
+   "smoking": "minimised",
+   "ice": "true",
+   "onset": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "allergies": "true",
+   "bp_meds": "minimised",
+   "negatives": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "duration": 2,
+   "breathless": 2,
+   "bp_meds": 2,
+   "allergies": 1,
+   "negatives": 1,
+   "smoking": 1,
+   "family_hx": 1,
+   "ice": 1,
+   "onset": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "can chest describe discomfort else is it more or pain pressure something specifically tightness",
+   "chest does few for last minutes more than tightness",
+   "activity at chest does during occur only or physical rest tightness",
+   "any as breath chest experience nausea of or other palpitations shortness such sweating symptoms tightness with",
+   "allergies any have known medications or other substances to",
+   "any are besides currently medications ramipril taking",
+   "before chest episode ever experienced have or pain similar this tightness",
+   "ankles any changes have in legs noticed or recent swelling weight",
+   "currently have history of or smoke smoking",
+   "anyone cardiac death disease does family have heart history in of or sudden",
+   "about any be causing chest concerns expectations have might or tightness what",
+   "any dizziness episodes experienced fainting for have information of or palpitations recently sharing thank that"
+  ],
+  "warm": 1,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.54,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "oh",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.938,
+    "drift": [
+     -0.499,
+     0.738,
+     -0.075
+    ],
+    "last": [
+     "breath:1",
+     "pitch:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": [
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Now and then.",
+  "fix": "Use a more accurate downplayed phrase for smoking, such as 'I smoke about 20 cigarettes a day.'"
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "trust_end": 0.54,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ]
+  ],
+  "naturalness": 44,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Now and then.",
+  "fix": "Use a more accurate downplayed phrase for smoking, such as 'I smoke about 20 cigarettes a day.'"
+ }
+}

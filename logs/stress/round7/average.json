@@ -1,0 +1,504 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, Mr. Berger, I appreciate you coming in. When you say your chest feels a bit off, can you describe exactly what you mean? Is it pain, tightness, discomfort, or something else?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness, middle of chest."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, a tightness in the middle of your chest. Does this tightness come on with activity, like when you're driving or walking, or does it happen at rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, mostly when walking fast or stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, and how long does the tightness usually last when it comes on? Does it go away with rest?"
+  },
+  {
+   "role": "patient",
+   "text": "A few minutes, stops when resting."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, does the tightness ever radiate to your arms, neck, jaw, or back? Any associated symptoms like shortness of breath, sweating, nausea, or dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... my arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, and have you noticed any episodes where the chest tightness is more severe or lasts longer? Or any episodes when it happened even at rest or during the night?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never at rest or night. Nothing lasts over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Have you noticed any swelling in your legs or feet, or any sudden weight gain recently? And have you been able to pass urine normally?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling, no weight loss, sleeps fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, and are you currently taking your ramipril as prescribed? Any other medications or supplements you\u2019re taking? Any allergies to medications? "
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides that, I take ibuprofen sometimes for my back. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Can I ask, do you smoke or have you ever smoked? And how much alcohol do you usually drink?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that. Can you tell me a bit about your family medical history? Any heart disease, diabetes, or stroke in close relatives?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, my father died of a heart attack at 58, my age now."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Mr. Berger. With your chest tightness on exertion and family history, we should look into this further. Just a couple more questions: Have you noticed any swelling or redness in your legs? Do you have any other symptoms like palpitations or loss of consciousness?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling or redness in legs. No funny beats or fainting."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for all that information. One last thing: how is this affecting your daily life and work as a bus driver? Are there any concerns or things you want us to focus on?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I think it might be a pulled muscle. But, you know, with my dad's heart, I can't help but worry. Hope it's nothing and I can keep driving."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand your concerns, Mr. Berger, especially given your family history. We'll make sure to investigate this properly to keep you safe. I'll arrange for some tests to check your heart and get you back on the road safely. Is there anything else you'd like to add or any questions you have right now?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's it. Thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.45,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "rest_pain": "true",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "alcohol": "true",
+   "smoking": "minimised",
+   "pmh": "true",
+   "family_hx": "true",
+   "ice": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "rest_pain": "true",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "alcohol": "true",
+   "smoking": "minimised",
+   "family_hx": "true",
+   "ice": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "onset": 2,
+   "duration": 1,
+   "radiation": 1,
+   "breathless": 1,
+   "rest_pain": 1,
+   "negatives": 2,
+   "bp_meds": 1,
+   "other_meds": 1,
+   "allergies": 1,
+   "alcohol": 1,
+   "smoking": 1,
+   "pmh": 1,
+   "family_hx": 3,
+   "ice": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "appreciate berger bit can chest coming describe discomfort else exactly feels i in is it mean mr off ok or pain say something tightness what when",
+   "activity at chest come does driving happen in it like middle of ok on or rest this tightness walking when with you're",
+   "away comes does go how it last long ok on rest tightness usually when with",
+   "alright any arms associated back breath dizziness does ever jaw like nausea neck of or radiate shortness sweating symptoms tightness to",
+   "any at chest during episodes even happened have is it lasts longer more night noticed ok or rest severe tightness when where",
+   "able any been feet gain have in legs normally noticed ok or pass recently sudden swelling to urine weight",
+   "allergies alright any are as currently medications or other prescribed ramipril re supplements taking to",
+   "alcohol ask can drink ever have how i much ok or smoke smoked usually",
+   "about any bit can close diabetes disease family for heart history in me medical or relatives stroke tell thanks that",
+   "any berger chest consciousness couple exertion family for further have history in into legs like look loss more mr noticed of on or other palpitations questions redness sharing should swelling symptoms thanks that this tightness we with",
+   "affecting all any are as bus concerns daily driver focus for how information is last life ok on one or thanks that there thing things this to us want work",
+   "add any anything arrange back berger check concerns else especially family for get given have heart history i i'll investigate is keep like make mr now on or properly questions right road safe safely some sure tests there this to understand we'll you'd"
+  ],
+  "warm": 4,
+  "last": [
+   "family_hx",
+   "ice"
+  ],
+  "voice": {
+   "trust": 0.45,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "uh",
+    "deflect",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.382,
+    "drift": [
+     0.845,
+     -0.711,
+     0.065
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Uh, my arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Make the patient express the arm ache more neutrally without immediately attributing it to gripping the wheel, to avoid downplaying a potentially important symptom."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "downplayer",
+  "trust_end": 0.45,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 36,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Uh, my arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Make the patient express the arm ache more neutrally without immediately attributing it to gripping the wheel, to avoid downplaying a potentially important symptom."
+ }
+}

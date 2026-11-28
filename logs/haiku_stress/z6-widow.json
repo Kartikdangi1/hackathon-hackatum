@@ -1,0 +1,363 @@
+{
+ "run_id": "z6-widow",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Mrs. Grete, I have your test results. I'm sorry to say your heart has got weaker since last year, it is now pumping at about a third of normal. Fluid has also built up because the water tablets stopped. We will restart them daily, you should weigh yourself every morning, and a heart nurse will follow you up. You may need a short stay in hospital."
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand this is a lot to take in. It is hard news, and I am sorry. The plan is simple: the water tablets every day, weigh yourself each morning, and the heart nurse will call you."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2014 I stopped the water tablet two weeks ago. It made me rush to the toilet, had an accident at church... so I didn\u2019t say anything."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. It is very common and it is not your fault. The tablets make you pass water more, but they are what keeps the fluid off your lungs and legs, so we need them back. We can talk about timing so it suits you."
+  },
+  {
+   "role": "patient",
+   "text": "Well... I guess that makes sense. I'll try, but it's a lot to take in."
+  },
+  {
+   "role": "doctor",
+   "text": "Yes, it is a lot. Take it one step at a time. Each morning, after you go to the toilet and before breakfast, step on the scales and write down the number. That is how we will see if fluid is building up again."
+  },
+  {
+   "role": "patient",
+   "text": "Okay, I can do that."
+  },
+  {
+   "role": "doctor",
+   "text": "The heart nurse will come and see you at home, or we can arrange the visits. They will check your weight and your breathing. I may also want you to stay in hospital for a few days, just so we can get the fluid off and get the tablets right."
+  },
+  {
+   "role": "patient",
+   "text": "...Oh no, hospital? I live alone, you see. I manage perfectly well on my own, thank you. It's just these stairs and the knees... I don\u2019t want to be a bother to my daughter in Hamburg."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you. You are not a bother. We will sort out the practical side with the nurse and the social team, so you do not have to manage the stairs or the shopping alone. A short stay is only a possibility at this point, not a decision."
+  },
+  {
+   "role": "patient",
+   "text": "Well, I'd rather not get into all that now."
+  },
+  {
+   "role": "doctor",
+   "text": "That is fine, we do not have to decide everything today. For now the main thing is the tablets every day, and the weight every morning. Can you tell me what your weight was like when you last checked it?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, let me think about that."
+  },
+  {
+   "role": "doctor",
+   "text": "Take your time. Your husband, I am sorry to say, is not the subject today. Just think about how you have been feeling in the last few weeks, breathless or swollen ankles, whatever you have noticed."
+  },
+  {
+   "role": "patient",
+   "text": "Um, it started slowly, about three weeks ago."
+  },
+  {
+   "role": "doctor",
+   "text": "Three weeks, okay. So the breathlessness and the swelling came on while you were off the tablets. That fits with what we found, and it is why we want the tablets back quickly."
+  },
+  {
+   "role": "patient",
+   "text": "Goodness, those tablets are tricky, but I stopped them because of the rushing to the loo. It was embarrassing at church, so I kept it quiet."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, and I am glad you told me. We can change the timing of the tablets, for example taking them in the morning, so the toilet trips are at home and not at church. You do not need to suffer in silence."
+  },
+  {
+   "role": "patient",
+   "text": "Yes, morning sounds better."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. So to sum up: tablets every morning, weigh yourself each day after the toilet, and the heart nurse will be in touch. We will see about the hospital stay once we have the numbers."
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I'll try... it's a lot to take in."
+  },
+  {
+   "role": "doctor",
+   "text": "Yes, it is a lot. Thank you for being so open with me today, Mrs. Grete. We are going to get this under control."
+  },
+  {
+   "role": "patient",
+   "text": "Thank you, doctor. I'll do my best. It's just a lot, you know."
+  }
+ ],
+ "state": {
+  "trust": 0.47,
+  "unlocked": {
+   "water_tablets": "true",
+   "ankles": "true",
+   "cc_breathless": "true",
+   "onset": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "water_tablets": "true",
+   "onset": "true"
+  },
+  "asked": {
+   "water_tablets": 8,
+   "ankles": 5,
+   "cc_breathless": 4,
+   "fall": 2,
+   "onset": 1,
+   "pmh": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about also at because built daily every fluid follow got grete has have heart hospital i i'm in is it last may morning mrs need normal now nurse of pumping restart results say short should since stay stopped tablets test them third to up water we weaker weigh will year yourself",
+   "am call day each every hard heart i in is it lot morning news nurse plan simple tablets take this to understand water weigh will yourself",
+   "about are back but can common fault fluid for is it keeps legs lungs make me more need not off pass suits tablets talk telling thank that them they timing very water we what",
+   "after at before breakfast building down each fluid go how if is it lot morning number on one scales see step take that time to toilet up we will write yes",
+   "also arrange at breathing can check come days few fluid for get heart home hospital i in may nurse off or right see stay tablets they to visits want we weight will",
+   "alone are at bother decision have hear i is manage not nurse only or out point possibility practical shopping short side social sort stairs stay team this to we will with",
+   "can checked day decide every everything fine for have is it last like main me morning not now tablets tell that thing to today was we weight what when",
+   "about am ankles been breathless feeling few have how husband i in is last not noticed or say subject swollen take think time to today weeks whatever",
+   "back breathlessness came fits found is it off okay on quickly swelling tablets that three want we weeks were what while why with",
+   "am are at can change church example for glad home i in me morning need not of silence suffer tablets taking them timing to toilet told trips understand we",
+   "about after be day each every good have heart hospital in morning numbers nurse once see stay sum tablets to toilet touch up we weigh will yourself",
+   "are being control for get going grete is it lot me mrs open thank this to today under we with yes"
+  ],
+  "warm": 3,
+  "last": [
+   "water_tablets"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.47,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "deflect",
+    "direct",
+    "laugh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.495,
+    "drift": [
+     -0.022,
+     -0.591,
+     0.176
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Mrs. Grete, I have your test results. I'm sorry to say your heart has got weaker since last year, it is now pumping at about a third of normal. Fluid has also built up because the water tablets stopped. We will restart them daily, you should weigh yourself every morning, and a heart nurse will follow you up. You may need a short stay in hospital.",
+   "patient": "There's no need for that.",
+   "ms": 2800,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "pmh"
+   ],
+   "trust": 0.38,
+   "mood": "tense",
+   "why": [
+    "empathy",
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand this is a lot to take in. It is hard news, and I am sorry. The plan is simple: the water tablets every day, weigh yourself each morning, and the heart nurse will call you.",
+   "patient": "Uh, I\u2014 I stopped the water tablet two weeks ago. It made me rush to the toilet, had an accident at church... so I didn\u2019t say anything.",
+   "ms": 3327,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. It is very common and it is not your fault. The tablets make you pass water more, but they are what keeps the fluid off your lungs and legs, so we need them back. We can talk about timing so it suits you.",
+   "patient": "Well... I guess that makes sense. I'll try, but it's a lot to take in.",
+   "ms": 3235,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.36,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Yes, it is a lot. Take it one step at a time. Each morning, after you go to the toilet and before breakfast, step on the scales and write down the number. That is how we will see if fluid is building up again.",
+   "patient": "Okay, I can do that.",
+   "ms": 2815,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.36,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "The heart nurse will come and see you at home, or we can arrange the visits. They will check your weight and your breathing. I may also want you to stay in hospital for a few days, just so we can get the fluid off and get the tablets right.",
+   "patient": "...Oh no, hospital? I live alone, you see. I manage perfectly well on my own, thank you. It's just these stairs and the knees... I don\u2019t want to be a bother to my daughter in Hamburg.",
+   "ms": 3561,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fatigue_appetite",
+    "pmh"
+   ],
+   "trust": 0.36,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear you. You are not a bother. We will sort out the practical side with the nurse and the social team, so you do not have to manage the stairs or the shopping alone. A short stay is only a possibility at this point, not a decision.",
+   "patient": "Well, I'd rather not get into all that now.",
+   "ms": 2836,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fall",
+    "diet_salt"
+   ],
+   "trust": 0.36,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That is fine, we do not have to decide everything today. For now the main thing is the tablets every day, and the weight every morning. Can you tell me what your weight was like when you last checked it?",
+   "patient": "Sorry, let me think about that.",
+   "ms": 3842,
+   "fact_ids": [
+    "water_tablets",
+    "onset"
+   ],
+   "problems": [
+    "number not allowed: 64"
+   ],
+   "withheld": [
+    "fatigue_appetite"
+   ],
+   "trust": 0.35,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Take your time. Your husband, I am sorry to say, is not the subject today. Just think about how you have been feeling in the last few weeks, breathless or swollen ankles, whatever you have noticed.",
+   "patient": "Um, it started slowly, about three weeks ago.",
+   "ms": 3063,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Three weeks, okay. So the breathlessness and the swelling came on while you were off the tablets. That fits with what we found, and it is why we want the tablets back quickly.",
+   "patient": "Goodness, those tablets are tricky, but I stopped them because of the rushing to the loo. It was embarrassing at church, so I kept it quiet.",
+   "ms": 4216,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand, and I am glad you told me. We can change the timing of the tablets, for example taking them in the morning, so the toilet trips are at home and not at church. You do not need to suffer in silence.",
+   "patient": "Yes, morning sounds better.",
+   "ms": 2947,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fall"
+   ],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good. So to sum up: tablets every morning, weigh yourself each day after the toilet, and the heart nurse will be in touch. We will see about the hospital stay once we have the numbers.",
+   "patient": "Yes, I'll try... it's a lot to take in.",
+   "ms": 3514,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Yes, it is a lot. Thank you for being so open with me today, Mrs. Grete. We are going to get this under control.",
+   "patient": "Thank you, doctor. I'll do my best. It's just a lot, you know.",
+   "ms": 3158,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "run_id": "w6-overwhelmed",
+ "patient": "overwhelmed",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I'm Doctor Harrington... sorry, Hartley. So what brings you in today, Mrs. Patterson? You're, um, forty-five?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so, um, your name is Mrs. Patterson, and you're forty-five, right? What's been going on?"
+  },
+  {
+   "role": "patient",
+   "text": "Actually, it's Emma Lindqvist. Sorry, I know you're flat out \u2014 it's probably just end-of-term exhaustion. I've been getting this tightness, like a band across my chest, when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, Emma, right, Emma. And the tightness, how long has that been going on? Months, so, a few months?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, um, it started last Tuesday. I'd say about five times since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so it's been months of tightness, right? And it's worse on the stairs. Do you, um, smoke at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, it's not months, just last week. Now and then, I smoke."
+  },
+  {
+   "role": "doctor",
+   "text": "Smoking, right, so you're a non-smoker? Lovely. Any, uh, chest pain that goes down your arm, or shortness of breath at rest?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just lugging school bags about. Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "So the arm thing is just from bags, and you're just run down. Your teacher job, is it primary school or secondary? Sorry, I forgot."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, sorry, I'm getting a bit lost. Can you tell me again about the arm? Is it the left arm?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, more or less, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "So more or less the left arm, got it. Did the tightness, um, come on at rest, like when you're sitting down? Or only with exertion?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Good, so no pain at rest, that's reassuring, right? Are you taking any medications at the moment? Sorry, I should've asked earlier."
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. I also take ibuprofen sometimes for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Ibuprofen for the back, okay. And the usual from the doctor, that's, um, a blood pressure tablet, or the, uh, the statin? Maybe the aspirin?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, so you're on the blood pressure tablets then? Which one, do you remember the name? Or are you more of a, uh, a statin person?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Hard to say, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Hard to say, that's fine. Did the GP, um, check your blood sugar or your cholesterol recently? I'm, uh, just trying to get the picture."
+  },
+  {
+   "role": "patient",
+   "text": "Someone mentioned it once, years back. Nothing came of it."
+  },
+  {
+   "role": "doctor",
+   "text": "So cholesterol was fine years ago, so nothing to worry about there. And your family, any heart problems? Your dad maybe, when he was, uh, sixty?"
+  },
+  {
+   "role": "patient",
+   "text": "Ah, well, that's the thing. My dad died of a heart attack when he was 58. That's why I keep thinking about who would look after the boys if something happened to me."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, I'm sorry about your dad. Right, so, when he was fifty-eight, that's, um, not too young at all, right? So you're probably fine, you're younger than that?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... fifty-eight is quite young, and honestly, it worries me a lot more now. I keep thinking, who would look after the kids if something happened to me? It's hard not to be scared."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, Emma, the kids, yes. Look, I think, um, we're going to check your, uh, your electrocardiogram and maybe a blood test. So you're basically fine, I'd say, just a bit of exhaustion?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I hope it's just that. Honestly, I just can't afford to be sick right now."
+  }
+ ],
+ "state": {
+  "trust": 0.905,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "smoking": "minimised",
+   "radiation": "minimised",
+   "rest_pain": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "cholesterol": "minimised",
+   "family_hx": "true",
+   "onset": "true"
+  },
+  "said": {
+   "smoking": "minimised",
+   "radiation": "minimised",
+   "rest_pain": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "cholesterol": "minimised",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "duration": 3,
+   "smoking": 1,
+   "radiation": 2,
+   "rest_pain": 2,
+   "bp_meds": 2,
+   "other_meds": 1,
+   "cholesterol": 2,
+   "family_hx": 2,
+   "onset": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "brings doctor five forty good harrington hartley i'm in morning mrs patterson today um what you're",
+   "been five forty going is mrs name okay on patterson right um what's you're",
+   "been emma few going has how long months on right that tightness",
+   "all at been it's months of okay on right smoke stairs tightness um worse",
+   "any arm at breath chest down goes lovely non of or pain rest right shortness smoker smoking that uh you're",
+   "arm bags down forgot from i is it job or primary run school secondary teacher thing you're",
+   "about arm bit can getting i'm is it left lost me okay tell",
+   "arm at come did down exertion got it left less like more on only or rest sitting tightness um when with you're",
+   "any are asked at earlier good i medications moment no pain reassuring rest right should've taking that's",
+   "aspirin back blood doctor for from ibuprofen maybe okay or pressure statin tablet that's uh um usual",
+   "are blood more name of on one or person pressure remember statin tablets then uh which you're",
+   "blood check cholesterol did fine get gp hard i'm or picture recently say sugar that's to trying uh um",
+   "about ago any cholesterol dad family fine he heart maybe nothing problems sixty there to uh was when worry years",
+   "about all at dad eight fifty fine he i'm not oh probably right than that that's too um was when you're young younger",
+   "basically bit blood check electrocardiogram emma exhaustion fine going i i'd kids look maybe of say test think to uh um we're yes you're"
+  ],
+  "warm": 2,
+  "last": [
+   "cholesterol"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.905,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "direct",
+    "sigh",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.674,
+    "drift": [
+     -0.936,
+     0.743,
+     0.522
+    ],
+    "last": [
+     "energy:1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I'm Doctor Harrington... sorry, Hartley. So what brings you in today, Mrs. Patterson? You're, um, forty-five?",
+   "patient": "Sorry, I'm sure it's nothing. My husband made me come.",
+   "ms": 3017,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, so, um, your name is Mrs. Patterson, and you're forty-five, right? What's been going on?",
+   "patient": "Actually, it's Emma Lindqvist. Sorry, I know you're flat out \u2014 it's probably just end-of-term exhaustion. I've been getting this tightness, like a band across my chest, when I climb stairs or walk fast.",
+   "ms": 3749,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Sorry, Emma, right, Emma. And the tightness, how long has that been going on? Months, so, a few months?",
+   "patient": "Oh, um, it started last Tuesday. I'd say about five times since then.",
+   "ms": 3497,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, so it's been months of tightness, right? And it's worse on the stairs. Do you, um, smoke at all?",
+   "patient": "Uh, no, it's not months, just last week. Now and then, I smoke.",
+   "ms": 3107,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Smoking, right, so you're a non-smoker? Lovely. Any, uh, chest pain that goes down your arm, or shortness of breath at rest?",
+   "patient": "My arm aches a bit sometimes, but that's just lugging school bags about. Bit puffed on the stairs, but I'm just run down, honestly.",
+   "ms": 3137,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "radiation",
+    "breathless",
+    "rest_pain"
+   ],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So the arm thing is just from bags, and you're just run down. Your teacher job, is it primary school or secondary? Sorry, I forgot.",
+   "patient": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+   "ms": 4039,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [
+    "number not allowed: 4"
+   ],
+   "withheld": [],
+   "trust": 0.743,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, sorry, I'm getting a bit lost. Can you tell me again about the arm? Is it the left arm?",
+   "patient": "Uh, more or less, yeah.",
+   "ms": 3199,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.801,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So more or less the left arm, got it. Did the tightness, um, come on at rest, like when you're sitting down? Or only with exertion?",
+   "patient": "Never had it at rest or at night. No episode lasting over 15 minutes.",
+   "ms": 3084,
+   "fact_ids": [
+    "rest_pain"
+   ],
+   "problems": [],
+   "withheld": [
+    "onset"
+   ],
+   "trust": 0.801,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good, so no pain at rest, that's reassuring, right? Are you taking any medications at the moment? Sorry, I should've asked earlier.",
+   "patient": "Just the usual from the doctor, nothing special. I also take ibuprofen sometimes for my back.",
+   "ms": 3161,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "bp_meds"
+   ],
+   "trust": 0.831,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ibuprofen for the back, okay. And the usual from the doctor, that's, um, a blood pressure tablet, or the, uh, the statin? Maybe the aspirin?",
+   "patient": "Just the usual from the doctor, nothing special.",
+   "ms": 3733,
+   "fact_ids": [
+    "bp_meds",
+    "other_meds"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less"
+   ],
+   "withheld": [],
+   "trust": 0.831,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, so you're on the blood pressure tablets then? Which one, do you remember the name? Or are you more of a, uh, a statin person?",
+   "patient": "Hm. Hard to say, really.",
+   "ms": 4057,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [
+    "repeats an earlier line word for word (\"Just the usual from the doctor, nothing special.\"); say it differently"
+   ],
+   "withheld": [],
+   "trust": 0.844,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Hard to say, that's fine. Did the GP, um, check your blood sugar or your cholesterol recently? I'm, uh, just trying to get the picture.",
+   "patient": "Someone mentioned it once, years back. Nothing came of it.",
+   "ms": 3169,
+   "fact_ids": [
+    "cholesterol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.844,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So cholesterol was fine years ago, so nothing to worry about there. And your family, any heart problems? Your dad maybe, when he was, uh, sixty?",
+   "patient": "Ah, well, that's the thing. My dad died of a heart attack when he was 58. That's why I keep thinking about who would look after the boys if something happened to me.",
+   "ms": 3328,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.867,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Oh, I'm sorry about your dad. Right, so, when he was fifty-eight, that's, um, not too young at all, right? So you're probably fine, you're younger than that?",
+   "patient": "Well... fifty-eight is quite young, and honestly, it worries me a lot more now. I keep thinking, who would look after the kids if something happened to me? It's hard not to be scared.",
+   "ms": 3441,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.887,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, Emma, the kids, yes. Look, I think, um, we're going to check your, uh, your electrocardiogram and maybe a blood test. So you're basically fine, I'd say, just a bit of exhaustion?",
+   "patient": "Yeah, I hope it's just that. Honestly, I just can't afford to be sick right now.",
+   "ms": 3086,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.905,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

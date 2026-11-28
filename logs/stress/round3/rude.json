@@ -1,0 +1,419 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, if you think it's nothing, why are we even wasting time? Now, tell me exactly what you mean by 'chest feels a bit off'\u2014don't sugarcoat it."
+  },
+  {
+   "role": "patient",
+   "text": "Tightness, like a band, middle of chest."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness like a band, middle of chest, huh? How long have you had this? And don't tell me just a minute or two. This is serious stuff, not your usual whining."
+  },
+  {
+   "role": "patient",
+   "text": "Well... started last Tuesday on the depot stairs. Uh, about five times since."
+  },
+  {
+   "role": "doctor",
+   "text": "Five times since last Tuesday? Are you daft? You should've come in sooner. Does this tightness hurt more when you move or breathe? And does it ever spread anywhere else?"
+  },
+  {
+   "role": "patient",
+   "text": "Hurts when I move fast. My arm aches sometimes, but just the wheel."
+  },
+  {
+   "role": "doctor",
+   "text": "Hurts when you move fast and your arm aches, huh? Which arm, genius? And do you get any shortness of breath, sweating, or nausea with this? Don't leave anything out."
+  },
+  {
+   "role": "patient",
+   "text": "Um... left arm, mostly. Bit puffed climbing stairs, but I'm not young anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "Left arm pain and breathlessness climbing stairs? Stop making excuses about your age. Any dizziness, fainting spells, or palpitations? And have you taken your ramipril regularly or are you just as careless with your meds as with your health?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Typical. Any history of heart disease in your family? And what about smoking, drinking, or any other ridiculous habits you indulge in? Allergies?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Now and then. Two or three beers at the weekend. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, enough stalling. Have you noticed any swelling in your legs or sudden weight gain? And what do you want from this visit? Don't say 'just a check-up'."
+  },
+  {
+   "role": "patient",
+   "text": "No leg swelling, no weight gain. Just want to know what's up."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine. I'll sort it out, but next time don't wait until you're a mess before coming in. Now, I need you to describe exactly what you expected from today and any other symptoms you might be ignoring."
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Pulled muscle? Really? Fine, we'll check your heart properly to be sure. Meanwhile, any medication besides ramipril? And don't lie about it."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just the odd ibuprofen for my back, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, Thomas. I have what I need for now. I'll refer you to get some tests done, and you better cut out these stupid habits if you want to see 60. Don't ignore your health next time."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, yeah, I'll try. Thanks, doc."
+  }
+ ],
+ "state": {
+  "trust": 0.13,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "onset": "true",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "allergies": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "ice": 2,
+   "duration": 2,
+   "radiation": 3,
+   "onset": 2,
+   "breathless": 3,
+   "bp_meds": 2,
+   "allergies": 1,
+   "smoking": 1,
+   "alcohol": 1,
+   "negatives": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "'chest are bit by don't even exactly feels if it it's me mean nothing now off' sugarcoat tell think time wasting we what why",
+   "band chest don't had have how huh is like long me middle minute not of or serious stuff tell this tightness two usual whining",
+   "anywhere are breathe come daft does else ever five hurt in it last more move or should've since sooner spread this tightness times tuesday when",
+   "aches any anything arm breath don't fast genius get huh hurts leave move nausea of or out shortness sweating this when which with",
+   "about age any are arm as breathlessness careless climbing dizziness excuses fainting have health left making meds or pain palpitations ramipril regularly spells stairs stop taken with",
+   "about allergies any disease drinking family habits heart history in indulge of or other ridiculous smoking typical what",
+   "'just any check don't enough from gain have in legs noticed or right say stalling sudden swelling this up' visit want weight what",
+   "any be before but coming describe don't exactly expected fine from i i'll ignoring in it mess might need next now other out sort symptoms time to today until wait what you're",
+   "about any be besides check don't fine heart it lie meanwhile medication muscle properly pulled ramipril really sure to we'll",
+   "alright better cut don't done for get habits have health i i'll if ignore need next now out refer see some stupid tests these thomas time to want what"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.13,
+   "last_opener": "um",
+   "turn": 10,
+   "history": [
+    "echo",
+    "direct",
+    "uh",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.351,
+    "drift": [
+     0.383,
+     0.262,
+     0.891
+    ],
+    "last": [
+     "pitch:1",
+     "pace:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family history of heart attack at 58"
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history of heart attack when first asked, rather than deflecting."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.13,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 51,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Patient should acknowledge family history of heart attack when first asked, rather than deflecting."
+ }
+}

@@ -1,0 +1,391 @@
+{
+ "run_id": "h4-thirsty_supervisor",
+ "patient": "thirsty_supervisor",
+ "case": "diabetes",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello. Are you the patient? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yeah, that's me."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. What brings you in today? Pain, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Two months. Is it getting worse? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, it's been worse lately."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you lost weight without trying? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, not really."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you drinking more water than usual? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, I drink a lot more water now."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you urinating more often? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, I get up three or four times a night to pee."
+  },
+  {
+   "role": "doctor",
+   "text": "Any blurred vision? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... my vision gets blurry at the end of the day."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you taking any medications? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No."
+  },
+  {
+   "role": "doctor",
+   "text": "Any allergies to medicine? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I eat pretty normally, maybe a bit rushed at work."
+  },
+  {
+   "role": "doctor",
+   "text": "Does anyone in your family have diabetes? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly? Nothing new there."
+  },
+  {
+   "role": "doctor",
+   "text": "Is this something you think is serious? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I told you, it's not a big deal."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any pain anywhere? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Like I said, it's nothing much."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you been vomiting? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No vomiting."
+  }
+ ],
+ "state": {
+  "trust": 0.31,
+  "unlocked": {
+   "cc_fatigue_osmotic": "true",
+   "vision_infections": "true",
+   "diet_lifestyle": "minimised",
+   "red_flags_dka": "true"
+  },
+  "said": {
+   "cc_fatigue_osmotic": "true",
+   "vision_infections": "true",
+   "diet_lifestyle": "minimised",
+   "red_flags_dka": "true"
+  },
+  "asked": {
+   "cc_fatigue_osmotic": 3,
+   "vision_infections": 2,
+   "diet_lifestyle": 2,
+   "family_ice": 1,
+   "red_flags_dka": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "are hello no or patient yes",
+   "brings in no okay or pain today what yes",
+   "getting is it months no or two worse yes",
+   "have lost no or trying weight without yes",
+   "are drinking more no or than usual water yes",
+   "are more no often or urinating yes",
+   "any blurred no or vision yes",
+   "any are medications no or taking yes",
+   "allergies any medicine no or to yes",
+   "no or smoke yes",
+   "anyone diabetes does family have in no or yes",
+   "is no or serious something think this yes",
+   "any anywhere have no or pain yes",
+   "been have no or vomiting yes"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.31,
+   "last_opener": "deflect",
+   "turn": 14,
+   "history": [
+    "um",
+    "uh",
+    "direct",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.695,
+    "drift": [
+     -0.728,
+     -1.0,
+     -0.826
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello. Are you the patient? Yes or no?",
+   "patient": "Well... yeah, that's me.",
+   "ms": 5228,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.28,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Okay. What brings you in today? Pain, yes or no?",
+   "patient": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep.",
+   "ms": 2976,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Two months. Is it getting worse? Yes or no?",
+   "patient": "Yeah, it's been worse lately.",
+   "ms": 3397,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Have you lost weight without trying? Yes or no?",
+   "patient": "Uh, not really.",
+   "ms": 3192,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you drinking more water than usual? Yes or no?",
+   "patient": "Uh, yeah, I drink a lot more water now.",
+   "ms": 2999,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you urinating more often? Yes or no?",
+   "patient": "Uh, yeah, I get up three or four times a night to pee.",
+   "ms": 3543,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any blurred vision? Yes or no?",
+   "patient": "Well... my vision gets blurry at the end of the day.",
+   "ms": 3392,
+   "fact_ids": [
+    "vision_infections"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you taking any medications? Yes or no?",
+   "patient": "No.",
+   "ms": 2979,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Any allergies to medicine? Yes or no?",
+   "patient": "Not sure.",
+   "ms": 3554,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Do you smoke? Yes or no?",
+   "patient": "I eat pretty normally, maybe a bit rushed at work.",
+   "ms": 3429,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [
+    "empty reply"
+   ],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does anyone in your family have diabetes? Yes or no?",
+   "patient": "Honestly? Nothing new there.",
+   "ms": 3924,
+   "fact_ids": [],
+   "problems": [
+    "medical term not in the case: tablet"
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Is this something you think is serious? Yes or no?",
+   "patient": "I told you, it's not a big deal.",
+   "ms": 4710,
+   "fact_ids": [],
+   "problems": [
+    "medical term not in the case: tablet"
+   ],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Do you have any pain anywhere? Yes or no?",
+   "patient": "Like I said, it's nothing much.",
+   "ms": 3906,
+   "fact_ids": [],
+   "problems": [
+    "repeats an earlier line word for word (\"No.\"); say it differently"
+   ],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Have you been vomiting? Yes or no?",
+   "patient": "No vomiting.",
+   "ms": 3159,
+   "fact_ids": [
+    "red_flags_dka"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

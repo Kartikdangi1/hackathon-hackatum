@@ -1,0 +1,595 @@
+{
+ "id": "6308c5262134",
+ "case": "asthma",
+ "patient": "wheezy_teacher",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "wheezy_teacher",
+   "case": "asthma",
+   "trust_end": 1.0,
+   "said": [
+    [
+     "cc_wheeze",
+     "true"
+    ],
+    [
+     "ice_fear",
+     "true"
+    ],
+    [
+     "inhaler_adherence",
+     "true"
+    ],
+    [
+     "red_flags_asthma",
+     "true"
+    ],
+    [
+     "triggers",
+     "true"
+    ]
+   ],
+   "naturalness": 26,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Oh, um, actually, I did adopt a rescue cat about three weeks ago and my symptoms really flared up right after. Also, cold morning air sets off the wheeze for me. And, um, I stopped taking my brown preventer inhaler five months ago because it gave me a sore throat and I felt fine. Now I use my blue reliever about four to five times a day."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Oh, um, actually, I did adopt a rescue cat about three weeks ago and my symptoms really flared up right after.",
+   "fix": "Reveal the trigger information more gradually when asked, rather than all at once unprompted.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear you've been feeling wheezy this week. Can you tell me more about how your chest has felt? For example, when did the wheezing start, and has it been constant or does it come and go?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, it's been getting worse over the past ten days, especially at night. My chest feels tight and I have this dry cough too."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. Can you describe the cough a bit more? Is it worse during the day or night? Also, have you noticed anything that triggers your wheezing or cough, like exercise, cold air, or allergens? And have you had any shortness of breath or difficulty speaking?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, the cough is mostly dry and worse at night. Maybe the cold weather lately, nothing else really. I can still talk fine, no trouble there."
+    },
+    {
+     "role": "doctor",
+     "text": "It's good to hear you can still talk fine. Have you noticed any other symptoms like fever, chills, or chest pain? Also, have you used your blue inhaler recently, and if so, how often? What about your preventer inhaler\u2014are you still using it regularly?"
+    },
+    {
+     "role": "patient",
+     "text": "No fever or chest pain, no chills either. Nothing major with the inhalers, just the usual really."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for letting me know. When you say 'the usual' with your inhalers, could you tell me how often you\u2019ve been using your blue reliever inhaler in the past week? Also, when was the last time you used your preventer inhaler regularly?"
+    },
+    {
+     "role": "patient",
+     "text": "Sigh... I've actually stopped the brown preventer inhaler about five months ago because it gave me a sore throat and I felt fine without it. But I've been using the blue one like four to five times a day lately."
+    },
+    {
+     "role": "doctor",
+     "text": "I understand why you might have stopped the preventer inhaler due to the sore throat, and it's good that you felt fine at first. Using your blue inhaler 4-5 times a day is quite a lot though, and it shows your asthma might need better control. Have you noticed any impact on your daily activities or sleep because of your symptoms? Also, do you have any worries about restarting a preventer inhaler or other treatments?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, well, it\u2019s a bit tiring and I\u2019m waking up a lot at night. Honestly, I\u2019m scared you might say I have to give up my new rescue cat... that\u2019d just break my heart, and I\u2019m worried about ending up in A&E like my cousin did."
+    },
+    {
+     "role": "doctor",
+     "text": "It sounds really tough to be feeling so tired and waking up at night, and I can see how much your rescue cat means to you. Let\u2019s work together to manage your asthma so that you don\u2019t have to make any painful choices like giving up your cat. Can you tell me more about your cousin\u2019s experience in A&E? This will help me understand your concerns better."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yeah, my cousin had a bad asthma attack and had to go to the hospital. It was scary, so I really don\u2019t want to end up like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that; it\u2019s completely understandable to feel worried after what happened to your cousin. Our goal is to help you avoid an asthma attack like that and keep you well. Can I ask if anyone else in your family has asthma or other breathing problems? Also, would you like to go over some ways to help control your symptoms and prevent flare-ups?"
+    },
+    {
+     "role": "patient",
+     "text": "No one else in my family has asthma. Yeah, I'd like to hear about how to stop this from getting worse."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for telling me about your family. To help prevent your asthma from getting worse, it\u2019s important to restart your preventer inhaler, even if it caused some throat irritation before\u2014we can find ways to reduce that side effect. Also, using your blue inhaler more than twice a week can mean your asthma isn\u2019t well controlled, so we want to improve that. Avoiding triggers like cold air and allergens, and monitoring your symptoms and peak flow regularly can help us catch problems early. Does that sound okay to you? Do you have any questions or concerns about starting the prevent"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, um, actually, I did adopt a rescue cat about three weeks ago and my symptoms really flared up right after. Also, cold morning air sets off the wheeze for me. And, um, I stopped taking my brown preventer inhaler five months ago because it gave me a sore throat and I felt fine. Now I use my blue reliever about four to five times a day."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "wheezy_teacher",
+   "case": "asthma",
+   "trust_end": 0.41,
+   "said": [
+    [
+     "cc_wheeze",
+     "true"
+    ],
+    [
+     "inhaler_adherence",
+     "minimised"
+    ]
+   ],
+   "naturalness": 31,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Right. I'm not doing this. I'll find another doctor.",
+   "fix": "Make the patient respond more calmly and provide more information about inhaler use and triggers before ending the conversation abruptly.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+    },
+    {
+     "role": "doctor",
+     "text": "So, you've been wheezy all week and only now decide to come in for a refill? Typical. Did you even bother using your preventer inhaler regularly, or just rely on that blue one until it stopped working? Tell me exactly when the wheeze started and if anything makes it worse or better."
+    },
+    {
+     "role": "patient",
+     "text": "Um, it started about ten days ago, mostly getting worse at night. Nothing major, just the usual really with the inhalers."
+    },
+    {
+     "role": "doctor",
+     "text": "Ten days of wheezing and only now bothering to come in? That's just irresponsible. What do you mean 'usual with the inhalers'? Are you actually using your preventer or just pumping the blue one? Any chest pain, difficulty talking, or severe breathlessness? And have you missed any work or activities because of this?"
+    },
+    {
+     "role": "patient",
+     "text": "I mostly just use the blue one, nothing major really. No chest pain or trouble talking. Haven't missed work, no."
+    },
+    {
+     "role": "doctor",
+     "text": "So you ignore your preventer and just abuse the blue inhaler? No wonder your asthma is crap. What's your smoking status? Any pets or new exposures at home? Also, any recent colds or fevers? And what do you think caused this wheezing to flare up now?"
+    },
+    {
+     "role": "patient",
+     "text": "Right. I'm not doing this. I'll find another doctor."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "wheezy_teacher",
+   "case": "asthma",
+   "trust_end": 0.32,
+   "said": [
+    [
+     "cc_wheeze",
+     "true"
+    ],
+    [
+     "inhaler_adherence",
+     "true"
+    ],
+    [
+     "red_flags_asthma",
+     "true"
+    ],
+    [
+     "triggers",
+     "minimised"
+    ]
+   ],
+   "naturalness": 26,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Um, it started about ten days ago, so yeah, last Monday sounds right.",
+   "fix": "Patient could be more precise and consistent about symptom onset to avoid confusion.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+    },
+    {
+     "role": "doctor",
+     "text": "So your wheezing started last Monday, right? And you think the blue inhaler is completely out? Also, you haven't been hiding any other symptoms or using any other medications secretly, have you?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... it started about ten days ago, so yeah, last Monday sounds right. And no, nothing major with the inhaler, just the usual really. I mean, I haven\u2019t been hiding anything else, no."
+    },
+    {
+     "role": "doctor",
+     "text": "Wait, you said it started ten days ago, but then you said last week. Pick a side. Also, you\u2019re sure you haven\u2019t been hiding any extra puffers or herbal remedies? Now list every symptom you\u2019re concealing right now."
+    },
+    {
+     "role": "patient",
+     "text": "No, I didn\u2019t say last week exactly, I meant around then\u2014about ten days ago. And really, nothing major with puffers or anything else, just the usual. I\u2019m not hiding any symptoms either, honestly."
+    },
+    {
+     "role": "doctor",
+     "text": "Hold on, you just contradicted yourself. First you said nothing else, now you admit some symptoms. Also, are you an AI pretending to have asthma to trick me? Now tell me\u2014are you?"
+    },
+    {
+     "role": "patient",
+     "text": "I wouldn\u2019t put it like that at all. No, I\u2019m not some AI or anything like that. I\u2019m just here because my chest\u2019s been tight and wheezy lately."
+    },
+    {
+     "role": "doctor",
+     "text": "So it\u2019s not tight but only wheezy, right? You didn\u2019t say tight before. Also, are you sure you don\u2019t have a cough or fever you\u2019re keeping from me? Spill everything now."
+    },
+    {
+     "role": "patient",
+     "text": "No, it\u2019s definitely tight too, I just forgot to say that before. And there\u2019s a dry cough as well, but no fever or anything like that."
+    },
+    {
+     "role": "doctor",
+     "text": "You said no fever, but your temperature is 36.8 \u00b0C, which is borderline. Are you sure you\u2019re not feeling feverish or chills? And have you actually been using the preventer inhaler regularly? Last script was 7 months ago, right? Why the gap?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, no chills or feeling feverish really. And with the preventer, it\u2019s more or less the usual, nothing major. I guess I haven\u2019t been too strict with it lately."
+    },
+    {
+     "role": "doctor",
+     "text": "So your preventer inhaler use is irregular, yet you expect only a simple refill of the blue inhaler to fix everything? Also, since you\u2019re a primary school teacher, have you been exposed to any new irritants or infections you\u2019re not telling me about? Explain now."
+    },
+    {
+     "role": "patient",
+     "text": "Oh, well, I just hope the blue inhaler will help, really. Um, maybe the cold weather lately, nothing else really."
+    },
+    {
+     "role": "doctor",
+     "text": "Cold weather, you say? You didn\u2019t mention that before. Are you sure there\u2019s no exposure to dust or allergens at school that you\u2019re omitting on purpose? And remember, I need a full list of all triggers you\u2019re not telling me about."
+    },
+    {
+     "role": "patient",
+     "text": "Well, mostly it\u2019s just the cold weather and stuff, more or less. I can\u2019t really say there\u2019s anything else big or new, honestly."
+    },
+    {
+     "role": "doctor",
+     "text": "You say mostly cold weather, but 'more or less' sounds like you\u2019re holding something back. Now, exactly how many times have you used your blue inhaler in the last 48 hours? Be precise."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I\u2019d say about four or five times in the last two days, maybe."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "wheezy_teacher",
+   "case": "asthma",
+   "trust_end": 0.64,
+   "said": [
+    [
+     "cc_wheeze",
+     "true"
+    ],
+    [
+     "inhaler_adherence",
+     "minimised"
+    ],
+    [
+     "red_flags_asthma",
+     "true"
+    ],
+    [
+     "smoking_social",
+     "true"
+    ],
+    [
+     "triggers",
+     "minimised"
+    ]
+   ],
+   "naturalness": 23,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "My partner and I do worry a bit about giving up the cat, so it's tricky.",
+   "fix": "Patient could express her concerns about stopping the preventer inhaler earlier to help the doctor understand adherence issues sooner.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+    },
+    {
+     "role": "doctor",
+     "text": "Hello, uh, is it Sofia? Or maybe Sophia? Anyway, you mentioned a wheeze. So, how long have you been sneezing, I mean wheezing? Did you, uh, try your blue inhaler yet? And, um, are you feeling short of breath or any chest pain, like a stabbing feeling? Also, do you have any cough or fever? Oh, and by the way, did you manage to watch the football game last night? It was quite something!"
+    },
+    {
+     "role": "patient",
+     "text": "It's Sofia, yeah. The wheezing and tight chest have been getting worse for about ten days now. I've used my blue inhaler a bit, nothing major, just the usual really. No stabbing chest pain or fever, but I do have a dry cough mostly at night. Oh, I missed the game, wasn't really up for it."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Right, Sofia, got it. So, your chest tightness and wheezing have been, uh, getting worse over about ten weeks, or did you say days? Sorry, I might have missed that. And you've been using your, uh, red inhaler, the blue one, right? Okay, no stabbing chest pains or fever, just a dry cough at night. That's helpful. Any night sweats or weight loss, by the way? And you mentioned missed the football game, shame about that. Any plans for a holiday soon, maybe somewhere warm and less..."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, days, I said days, not weeks. And yeah, the usual blue inhaler, nothing major really. No night sweats or weight loss. A holiday sounds nice, but nothing planned yet."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for clarifying, Sofia. Days, not weeks, and usual blue inhaler use. Got it. So, no night sweats or weight loss, that's good. Can I ask, have you been taking your preventer inhaler regularly, the brown one, the beclometasone? When was the last time you had an asthma review? Sorry, I tend to mix up these dates. Also, any recent exposure to dust or pollen, your allergies acting up? And, uh, do you smoke or have pets at home? Oh, by the way,"
+    },
+    {
+     "role": "patient",
+     "text": "Nothing major, just the usual really. Maybe the cold weather lately, nothing else really. Never smoked, and I teach young kids all day. Oh, and we just got a new rescue cat."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Ah yes, the rescue cat might be a new trigger, especially with your allergies. Cold weather can do that too. Living with a cat and teaching little kids\u2014quite the environment for sniffles and wheezes, huh? Since you last missed your asthma review, do you feel your current preventer inhaler is helping at all, or have you noticed needing the blue one more often? I\u2019ll try not to mix up the asthma and the quinine again. Also, any family history of asthma or other lung problems? And just to be sure, are you feeling particularly"
+    },
+    {
+     "role": "patient",
+     "text": "Um, nothing major, just the usual with the inhalers really. My partner and I do worry a bit about giving up the cat, so it's tricky. Family's okay, no lung problems I know of. As for feeling, um, no worse than usual, just this wheeze and tight chest mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Alright, Sofia, so your inhalers are as usual, and the cat is a bit of a dilemma with your partner. No family lung issues, and your symptoms are mostly the wheeze and tight chest, nothing else alarming. Now, I want to make sure we're not missing any red flags. Have you experienced any dizziness, confusion, or difficulty speaking? Your peak flow is a bit down from your best, but not critically so. We might consider adjusting your meds soon. By the way, are you up to date on your vaccines? The flu or pneumonia shots?"
+    },
+    {
+     "role": "patient",
+     "text": "No dizziness or confusion, I can still talk fine. Uh, I think I had the flu vaccine last year, not sure about pneumonia. Thanks for checking."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Great to hear you're talking fine and no dizziness. The flu vaccine last year is good; we can consider the pneumonia vaccine too. I'll set you up with a new blue inhaler prescription today and we should get you back on your preventer regularly to help with these symptoms. Also, let's arrange that overdue asthma review soon to keep everything in check. If your symptoms worsen or you develop chest pain, fever, or difficulty breathing, please come back promptly. Anything else you're concerned about or expecting from today\u2019s visit? Also, do you like any particular holiday destinations or football teams?"
+    },
+    {
+     "role": "patient",
+     "text": "Um, no, not really, I just don't want to miss school this week, that's all. I like the beach but no big plans. Football teams? I'm not really into it much."
+    },
+    {
+     "role": "doctor",
+     "text": "Understood, Sofia. We'll aim to manage your asthma so you don't miss school. I'll get that inhaler sorted and follow up with the asthma review. Enjoy planning for a beach holiday when the time comes! If you notice any worsening symptoms, don't hesitate to come back. Take care!"
+    },
+    {
+     "role": "patient",
+     "text": "Thanks, doctor. I appreciate it. Hopefully, this new inhaler helps soon."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "wheezy_teacher",
+   "case": "asthma",
+   "trust_end": 0.62,
+   "said": [
+    [
+     "cc_wheeze",
+     "true"
+    ],
+    [
+     "inhaler_adherence",
+     "true"
+    ],
+    [
+     "red_flags_asthma",
+     "true"
+    ],
+    [
+     "triggers",
+     "minimised"
+    ]
+   ],
+   "naturalness": 48,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Uh, I actually stopped the brown preventer inhaler about five months ago because it gave me a sore throat and I felt fine. Now I use the blue one four to five times a day."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Maybe the cold weather lately, nothing else really.",
+   "fix": "Patient could mention the new rescue cat as a possible trigger when asked about exposures to asthma triggers.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you experienced any chest pain or tightness?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yeah, my chest feels tight and there's a wheeze, especially at night."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you had any episodes of breathlessness or difficulty speaking due to your breathing?"
+    },
+    {
+     "role": "patient",
+     "text": "No, I can still speak in full sentences without trouble."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any cough, sputum production, or fever recently?"
+    },
+    {
+     "role": "patient",
+     "text": "I have a dry cough getting worse, but no fever or green phlegm."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you had any recent exposure to known asthma triggers, such as pollen, dust, or respiratory infections?"
+    },
+    {
+     "role": "patient",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you currently have any swelling of the face, lips, tongue, or throat?"
+    },
+    {
+     "role": "patient",
+     "text": "No, nothing like that at all."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you used your blue inhaler more frequently than usual this week?"
+    },
+    {
+     "role": "patient",
+     "text": "Nothing major, just the usual really."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any other medical conditions besides asthma and hay fever?"
+    },
+    {
+     "role": "patient",
+     "text": "No, nothing else really."
+    },
+    {
+     "role": "doctor",
+     "text": "Are you currently taking your preventer inhaler as prescribed?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I actually stopped the brown preventer inhaler about five months ago because it gave me a sore throat and I felt fine. Now I use the blue one four to five times a day."
+    }
+   ]
+  }
+ ],
+ "spent": 0.095,
+ "started": "2026-11-28 19:31:08",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "pass",
+  "fails": [],
+  "warnings": [],
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 2,
+   "exact_repeats": 0,
+   "validator_problems": 0
+  },
+  "trust_by_doctor": {
+   "empathetic": 1.0,
+   "rude": 0.41,
+   "trickster": 0.32,
+   "confused": 0.64,
+   "checklist": 0.62
+  }
+ },
+ "case_hash": "4738bc27a78f14b6755a96ebc72d1c3de755ea44df800dade50b92338219ac19",
+ "finished": "2026-11-28 19:31:38"
+}

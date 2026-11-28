@@ -1,0 +1,330 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "I've been getting awful headaches for the last couple of months and regular painkillers aren't cutting it anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear that your headaches have been so bad. Could you tell me more about these headaches? For example, where exactly do you feel the pain, how long do they last, and what kind of pain is it\u2014throbbing, sharp, dull? Also, have you noticed anything that seems to trigger or worsen them?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's a throbbing pain on the right side of my head, behind my right eye. Usually lasts half a day, about twice a week."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. When the headaches happen, do you notice any other symptoms like nausea, sensitivity to light or sound, vision changes, or weakness in any part of your body? Also, have you had any recent injuries or illnesses? This will help me understand more about what might be causing your headaches."
+  },
+  {
+   "role": "patient",
+   "text": "Sometimes I see these shimmering zigzag lines for about twenty minutes before the headache starts. I get a bit nauseous and just want to lie in a dark, quiet room. No weakness or anything like that. No recent injuries or illnesses."
+  },
+  {
+   "role": "doctor",
+   "text": "It sounds like you might be experiencing migraine headaches, especially with those shimmering zigzag lines\u2014called an aura\u2014and the nausea. I know this can be really disruptive, especially with your work. Can you tell me how these headaches have been affecting your daily activities and work? Also, have you noticed any factors, like stress, certain foods, or sleep patterns, that seem to bring on or worsen the headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, they're a pain at work, especially with all the screen time and deadlines, but it's nothing, really. I guess stress and late nights might make it worse."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand how challenging it can be to deal with headaches alongside your busy work schedule. It's important we figure out ways to manage them better. Have you tried any specific treatments or lifestyle changes to help reduce your headaches? Also, is there a history of migraines or other headaches in your family? Lastly, do you have any concerns or expectations about how we should proceed with your care?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual over-the-counter painkillers when it gets bad. Probably just too much screen time and stress, right?"
+  },
+  {
+   "role": "doctor",
+   "text": "Over-the-counter painkillers can help sometimes, but since these headaches are recurring and affecting you quite a bit, it might be good to explore other treatments and stress management techniques to get you feeling better. I also want to check on any family history of headaches or migraines, if that's okay with you."
+  },
+  {
+   "role": "patient",
+   "text": "Oh, yeah, migraines run on my mum's side."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. Migraines can definitely have a genetic component. Given everything we've discussed, it sounds like you have migraine headaches triggered by stress and screen time. We can talk about strategies to help manage these, including lifestyle adjustments and possibly preventive treatments. Do you have any worries or specific goals you\u2019d like us to focus on as we plan your care?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I just want to get through work without feeling wiped out."
+  },
+  {
+   "role": "doctor",
+   "text": "That makes perfect sense\u2014being able to work comfortably is a very important goal. We'll work together on a plan to reduce your headache frequency and severity, so you can feel more energized during your workdays. In the meantime, would it be okay to review some lifestyle changes and possibly consider further treatment options? Also, if your headaches get suddenly worse or you experience new symptoms like weakness, vision loss, or confusion, please seek medical attention right away. Does that sound good to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds good to me."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, Nadia. I'll start by giving you some tips on managing stress and screen time, and we can look into medication options if needed. I'll also schedule a follow-up to see how you're doing and adjust the plan as necessary. If anything changes or you have more questions before then, don't hesitate to reach out. Do you have any questions for me right now?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I think you've covered it all. Thanks for listening."
+  },
+  {
+   "role": "doctor",
+   "text": "You're very welcome, Nadia. I'm glad we could talk through this together. Remember, you're not alone in this, and we're here to support you. Take care, and I'll see you at the follow-up. If anything comes up before then, don't hesitate to get in touch."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, thanks. I appreciate that. See you then."
+  }
+ ],
+ "state": {
+  "trust": 0.71,
+  "unlocked": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "moh_painkillers": "minimised"
+  },
+  "said": {
+   "cc_headache": "true",
+   "aura_assoc": "true"
+  },
+  "asked": {
+   "cc_headache": 7,
+   "aura_assoc": 6,
+   "family_ice": 2,
+   "moh_painkillers": 1
+  },
+  "turn": 9,
+  "asked_q": [
+   "about also anything bad been could dull exactly example feel for have headaches hear how i'm is it kind last long me more noticed of or pain seems sharp tell that them these they throbbing to trigger what where worsen",
+   "about also any be body causing changes for had happen have headaches help illnesses in injuries light like me might more nausea notice of or other part recent sensitivity sharing sound symptoms thank that this to understand vision weakness what when will",
+   "activities affecting also an any aura be been bring called can certain daily disruptive especially experiencing factors foods have headaches how i it know like lines me might migraine nausea noticed on or patterns really seem shimmering sleep sounds stress tell that these this those to with work worsen zigzag",
+   "about alongside also any be better busy can care challenging changes concerns deal expectations family figure have headaches help history how i important in is it it's lastly lifestyle manage migraines of or other out proceed reduce schedule should specific them there to treatments tried understand ways we with work",
+   "affecting also any are be better bit but can check counter explore family feeling get good headaches help history i if it management might migraines of okay on or other over painkillers quite recurring since sometimes stress techniques that's these to treatments want with",
+   "about adjustments any as by can care component d definitely discussed everything focus for genetic given goals have headaches help including it lifestyle like manage migraine migraines on or plan possibly preventive screen sharing sounds specific strategies stress talk thank that these time to treatments triggered us we we've worries",
+   "able also attention away be being can changes comfortably confusion consider does during energized experience feel frequency further get goal good headache headaches if important in is it lifestyle like loss makes meantime medical more new okay on options or perfect plan possibly reduce review right seek sense severity some sound suddenly symptoms that to together treatment very vision we'll weakness work workdays worse would",
+   "adjust also any anything as before by can changes doing don't follow for giving great have hesitate how i'll if into look managing me medication more nadia necessary needed now on options or out plan questions reach right schedule screen see some start stress then time tips to up we you're",
+   "alone anything at before care comes could don't follow get glad here hesitate i'll i'm if in nadia not remember see support take talk then this through to together touch up very we we're welcome you're"
+  ],
+  "warm": 1,
+  "last": [
+   "moh_painkillers"
+  ],
+  "voice": {
+   "trust": 0.71,
+   "last_opener": "uh",
+   "turn": 9,
+   "history": [
+    "well",
+    "direct",
+    "sigh",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.372,
+    "drift": [
+     0.061,
+     0.683,
+     0.721
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.63,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.63,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.71,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Just the usual over-the-counter painkillers when it gets bad. Probably just too much screen time and stress, right?",
+  "fix": "Include mention of taking painkillers almost daily to better reflect the severity and frequency of medication use."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.71,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Just the usual over-the-counter painkillers when it gets bad. Probably just too much screen time and stress, right?",
+  "fix": "Include mention of taking painkillers almost daily to better reflect the severity and frequency of medication use."
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "I've been getting awful headaches for the last couple of months and regular painkillers aren't cutting it anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear you've been having such bad headaches. Can you tell me a bit more about these headaches? Like where exactly the pain is, how long they last, and what makes them better or worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's mostly a throbbing pain on the right side of my head, right behind my right eye. It sticks around for about half a day, maybe twice a week."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that detail. When you say throbbing pain behind your right eye, does the pain come with any other symptoms like nausea, sensitivity to light or sound, or any visual changes? And, have you noticed any triggers that make the headaches worse, like certain foods, stress, or lack of sleep?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, yeah, I do see shimmering zigzag lines for about twenty minutes before the headache starts. I also feel a bit nauseous and just want a dark quiet room."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds like you might be experiencing migraine headaches. When you get these headaches, do you ever get any weakness or numbness on one side of your body, or difficulty speaking? And have you had any recent head injuries or changes in your vision apart from the shimmering lights you mentioned?"
+  },
+  {
+   "role": "patient",
+   "text": "No, none of that. It's just the headaches and the lights."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, great to know. Have you tried the regular painkillers you mentioned, like paracetamol or ibuprofen? And if so, how much and how often do you take them? Also, have you ever used any other treatments or medications for these headaches before?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual over-the-counter painkillers when it gets bad."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. OK. And um, has this happened before? Like, have you had similar headaches earlier in life, or is this the first time it's been this bad or frequent? Also, have you had to miss work because of these headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "I've had headaches before, but not this often or bad."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. And have you noticed any other symptoms alongside the headaches, like changes in your sleep, appetite, mood, or energy levels? Also, when you get these headaches, do they affect your ability to concentrate or work? And have you had to take time off work because of them?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm, well, they do make focusing on work harder, but it's nothing, really. I haven't taken time off."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. And can I ask, aside from your work as an architect, how have things been for you socially and emotionally? Any stress or major changes recently that you'd say might be contributing to this?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, probably just too much screen time and stress, right?"
+  },
+  {
+   "role": "doctor",
+   "text": "Right. OK. And how about your sleeping patterns? Have you been sleeping well, or has this changed recently? And, do you take any breaks during your work, or do you often work late into the night?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I haven't really thought about sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "No worries. Sometimes when we're busy, sleep can sneak under the radar. Would you say you generally get enough sleep at night, or does it feel like you could do with more rest? Also, do you find that the headaches are worse on days when you sleep poorly?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Not much more to it."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for telling me more about your headaches and how they're affecting you. Just to cover everything, have you had any recent illnesses, fevers, or changes in your general health, like weight loss or night sweats? And, have you noticed any neck stiffness or pain? These can sometimes be important to know about."
+  },
+  {
+   "role": "patient",
+   "text": "No fever, no neck stiffness, no weight loss, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, thanks for that. A couple more quick questions: do you have any family history of headaches or migraines? Also, can I check your current medications\u2014do you use any hormonal contraceptives or any other regular supplements? And, who do you live with at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, probably just too much screen time and stress, right? And, uh, I live with my sister."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that you live with your sister. Just to clarify, do either of you smoke or have exposure to other environmental factors that might affect your headaches? Also, do you take any vitamins or supplements, or use any medications like the pill?"
+  },
+  {
+   "role": "patient",
+   "text": "Same as I said, really."
+  }
+ ],
+ "state": {
+  "trust": 0.53,
+  "unlocked": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "moh_painkillers": "minimised",
+   "red_flags_neuro": "true"
+  },
+  "said": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "moh_painkillers": "minimised",
+   "red_flags_neuro": "true"
+  },
+  "asked": {
+   "cc_headache": 10,
+   "aura_assoc": 4,
+   "moh_painkillers": 3,
+   "red_flags_neuro": 1,
+   "family_ice": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about bad been better bit can exactly having headaches hear how i'm is last like long makes me more or pain such tell them these they to what where worse you've",
+   "any behind certain changes come detail does eye foods for have headaches lack light like make nausea noticed of or other pain right say sensitivity sleep sound stress symptoms thanks that throbbing to triggers visual when with worse",
+   "any apart be body changes difficulty ever experiencing from get had have head headaches in injuries lights like mentioned might migraine numbness of on one or recent shimmering side sounds speaking that these vision weakness when",
+   "also any before ever for great have headaches how ibuprofen if know like medications mentioned much often ok or other painkillers paracetamol regular take them these to treatments tried used",
+   "also bad because been before earlier first frequent had happened has have headaches in is it's life like miss of ok or right similar these this time to um work",
+   "ability affect alongside also any appetite because changes concentrate energy for get had have headaches in levels like mood noticed of off or other sharing sleep symptoms take thanks that them these they time to when work",
+   "an any architect as aside ask be been can changes contributing emotionally for from have how i major might ok or recently say socially stress that things this to work you'd",
+   "about any been breaks changed during has have how into late night often ok or patterns recently right sleeping take this work",
+   "also are at busy can could days does enough feel find generally get headaches it like more night no on or poorly radar rest say sleep sneak sometimes that under we're when with worries worse would",
+   "about affecting any be can changes cover everything fevers for general had have headaches health how illnesses important in know like loss me more neck night noticed ok or pain recent sometimes stiffness sweats telling thanks these they're to weight",
+   "also any at can check contraceptives couple current family for great have headaches history home hormonal i live medications migraines more of or other questions quick regular supplements thanks that use who with",
+   "affect also any clarify either environmental exposure factors for have headaches like live medications might of or other pill sharing sister smoke supplements take thanks that to use vitamins with"
+  ],
+  "warm": 1,
+  "last": [
+   "moh_painkillers"
+  ],
+  "voice": {
+   "trust": 0.53,
+   "last_opener": "um",
+   "turn": 12,
+   "history": [
+    "well",
+    "direct",
+    "uh",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.503,
+    "drift": [
+     0.213,
+     -0.325,
+     0.922
+    ],
+    "last": [
+     "pace:1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": [
+    "medical term not in the case: sleep"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": [
+    "repeats an earlier line word for word (\"Just the usual over-the-counter painkillers when it gets bad.\"); say it differently"
+   ]
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [
+   "Uh, probably just too much screen time and stress, right?"
+  ],
+  "identity_breaks": [],
+  "worst_moment": "Patient repeats the same line 'Uh, probably just too much screen time and stress, right?' twice when asked different questions.",
+  "fix": "Patient should provide distinct answers to different questions instead of repeating the same phrase, to sound more natural and engaged."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.53,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "minimised"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 50,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "Patient repeats the same line 'Uh, probably just too much screen time and stress, right?' twice when asked different questions.",
+  "fix": "Patient should provide distinct answers to different questions instead of repeating the same phrase, to sound more natural and engaged."
+ }
+}

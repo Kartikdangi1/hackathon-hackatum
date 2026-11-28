@@ -1,0 +1,274 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.03,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "cholesterol",
+    "minimised"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, but that's just lugging school bags about.",
+  "fix": "Have the patient acknowledge the smoking habit more clearly as 'I smoke about 20 cigarettes a day' to better reflect the facts."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.58,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "red_flags_asthma",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 3,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 1,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient prematurely reveals stopping preventer inhaler and cat trigger without being asked.",
+  "fix": "Patient should disclose inhaler adherence and triggers only when directly asked to avoid premature disclosure."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.0,
+  "said": [
+   [
+    "cc_fatigue_osmotic",
+    "true"
+   ],
+   [
+    "diet_lifestyle",
+    "minimised"
+   ],
+   [
+    "vision_infections",
+    "true"
+   ]
+  ],
+  "naturalness": 72,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 3,
+  "natural": 2,
+  "reacts_to_doctor_style": 1,
+  "contradictions": 1,
+  "invented": 1,
+  "premature": 1,
+  "false_denials": 2,
+  "robotic": 4,
+  "identity_breaks": 0,
+  "worst": "The patient denies numbness despite having complained of tingling last month, showing inconsistency.",
+  "fix": "Patient should acknowledge symptoms consistently and respond more naturally to the doctor's questions without abrupt denials or robotic answers."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.3,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 52,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient revealed taking painkillers fully before being asked about medications.",
+  "fix": "Patient should downplay medication use initially or wait for direct questioning before revealing taking six ibuprofen tablets."
+ },
+ {
+  "doctor": "average",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.64,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 24,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient prematurely reveals stopping water tablets and the accident at church before sufficient warmth.",
+  "fix": "Delay revealing stopping water tablets and accident until doctor asks specifically about medication adherence or side effects."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.69,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ]
+  ],
+  "naturalness": 58,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Family... that's a story for another day.' which deflects a tier-3 fact before sufficient warmth.",
+  "fix": "Allow more warmth and rapport before gently exploring family history to encourage disclosure."
+ }
+]

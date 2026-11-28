@@ -1,0 +1,432 @@
+{
+ "run_id": "m4-stoic",
+ "patient": "stoic_senior",
+ "case": "heart_failure",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, I'm the doctor. Do you get short of breath walking, yes or no? Do your ankles swell, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Aye, I get short of breath on the stairs. Both ankles swell by evening, shoes feel tight."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you sleep propped up on pillows, yes or no? Any cough at night, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... yes, I sleep with three pillows now. And yes, I get a dry tickly cough in the evenings."
+  },
+  {
+   "role": "doctor",
+   "text": "Has your appetite dropped, yes or no? Have you noticed weight gain this month, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit tired, but at my age that's only to be expected."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you have a cup of tea or coffee this morning, yes or no? Did you have toast or porridge for breakfast, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, coffee and porridge this morning."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you need to pass water more often, yes or no? Any burning or trouble emptying your bladder, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "Are your knees or hips painful when you move, yes or no? Have you had any falls in the last year, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yes, my knees ache sometimes. Uh, I did fall in the kitchen last week and lay there for an hour before I could get up."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you taking your tablets every day, yes or no? Do you use a pill box, yes or no? Did you miss any doses this week, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less. No pill box. Missed some doses this week, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Does someone come in to help you at home, yes or no? Does your neighbour visit you, yes or no, and if so how often?"
+  },
+  {
+   "role": "patient",
+   "text": "My nephew helps with heavy shopping Saturdays. Neighbour visits now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you get any chest pain or tightness, yes or no? Do you feel dizzy when you stand up, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain or tightness. No dizziness when standing."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you still managing the stairs at home, yes or no? Do you use a walking stick or frame, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I manage fine most days, just the stairs slow me down a bit. No walking stick."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you wake up at night short of breath, yes or no? Are your shoes tighter in the evening, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I wake breathless sometimes. Shoes tighter by evening."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any joint swelling in your hands, yes or no? Any fever or chills this week, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever or chills this week. Can't say much for the hands."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you eat your usual meals this week, yes or no? Did you lose weight without trying, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I get by, a bit of this and that. Not much, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you add salt to your food, yes or no? Are you still drinking your usual amount of water, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I eat a lot of tinned soup and ready meals with plenty of salt, 'cause cooking for one feels pointless since my wife died. I drink about the same water as before."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Last one: have you ever been told you have heart failure, yes or no? Are you happy for me to take your details, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I was told my heart was a bit weak. Yes, you can take my details."
+  }
+ ],
+ "state": {
+  "trust": 0.65,
+  "unlocked": {
+   "ankles": "true",
+   "cc_breathless": "true",
+   "orthopnoea": "true",
+   "cough_chest": "true",
+   "fatigue_appetite": "minimised",
+   "water_tablets": "minimised",
+   "onset": "true",
+   "fall": "true",
+   "diet_salt": "true",
+   "smoking_alcohol": "true"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "ankles": "true",
+   "orthopnoea": "true",
+   "cough_chest": "true",
+   "fatigue_appetite": "minimised",
+   "fall": "true",
+   "water_tablets": "minimised",
+   "diet_salt": "true"
+  },
+  "asked": {
+   "ankles": 2,
+   "cc_breathless": 3,
+   "orthopnoea": 2,
+   "cough_chest": 3,
+   "fatigue_appetite": 2,
+   "water_tablets": 2,
+   "onset": 2,
+   "fall": 1,
+   "diet_salt": 2,
+   "smoking_alcohol": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "ankles breath doctor get hello i'm no of or short swell walking yes",
+   "any at cough night no on or pillows propped sleep up yes",
+   "appetite dropped gain has have month no noticed or this weight yes",
+   "breakfast coffee cup did for have morning no of or porridge tea this toast yes",
+   "any bladder burning emptying more need no often or pass to trouble water yes",
+   "any are falls had have hips in knees last move no or painful when year yes",
+   "any are box day did doses every miss no or pill tablets taking this use week yes",
+   "at come does help home how if in neighbour no often or someone to visit yes",
+   "any chest did dizzy feel get no or pain stand tightness up when yes",
+   "are at frame home managing no or stairs stick still use walking yes",
+   "are at breath did evening in night no of or shoes short tighter up wake yes",
+   "any chills fever had hands have in joint no or swelling this week yes",
+   "did eat lose meals no or this trying usual week weight without yes",
+   "add amount are drinking food no of or salt still to usual water yes",
+   "are been details ever failure for happy have heart last me no one or take thank to told yes"
+  ],
+  "warm": 1,
+  "last": [
+   "diet_salt"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.65,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "laugh",
+    "oh",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.326,
+    "drift": [
+     -0.731,
+     0.074,
+     -0.853
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, I'm the doctor. Do you get short of breath walking, yes or no? Do your ankles swell, yes or no?",
+   "patient": "Aye, I get short of breath on the stairs. Both ankles swell by evening, shoes feel tight.",
+   "ms": 3593,
+   "fact_ids": [
+    "cc_breathless",
+    "ankles"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you sleep propped up on pillows, yes or no? Any cough at night, yes or no?",
+   "patient": "Um... yes, I sleep with three pillows now. And yes, I get a dry tickly cough in the evenings.",
+   "ms": 3245,
+   "fact_ids": [
+    "orthopnoea",
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Has your appetite dropped, yes or no? Have you noticed weight gain this month, yes or no?",
+   "patient": "A bit tired, but at my age that's only to be expected.",
+   "ms": 3034,
+   "fact_ids": [
+    "fatigue_appetite"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you have a cup of tea or coffee this morning, yes or no? Did you have toast or porridge for breakfast, yes or no?",
+   "patient": "Yes, coffee and porridge this morning.",
+   "ms": 3171,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Do you need to pass water more often, yes or no? Any burning or trouble emptying your bladder, yes or no?",
+   "patient": "I manage perfectly well on my own, thank you.",
+   "ms": 3052,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are your knees or hips painful when you move, yes or no? Have you had any falls in the last year, yes or no?",
+   "patient": "Well... yes, my knees ache sometimes. Uh, I did fall in the kitchen last week and lay there for an hour before I could get up.",
+   "ms": 3333,
+   "fact_ids": [
+    "fall"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you taking your tablets every day, yes or no? Do you use a pill box, yes or no? Did you miss any doses this week, yes or no?",
+   "patient": "I take the little tablets from the doctor, more or less. No pill box. Missed some doses this week, probably.",
+   "ms": 3849,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does someone come in to help you at home, yes or no? Does your neighbour visit you, yes or no, and if so how often?",
+   "patient": "My nephew helps with heavy shopping Saturdays. Neighbour visits now and then.",
+   "ms": 3093,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Did you get any chest pain or tightness, yes or no? Do you feel dizzy when you stand up, yes or no?",
+   "patient": "No chest pain or tightness. No dizziness when standing.",
+   "ms": 3322,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you still managing the stairs at home, yes or no? Do you use a walking stick or frame, yes or no?",
+   "patient": "I manage fine most days, just the stairs slow me down a bit. No walking stick.",
+   "ms": 3190,
+   "fact_ids": [
+    "cc_breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you wake up at night short of breath, yes or no? Are your shoes tighter in the evening, yes or no?",
+   "patient": "Yes, I wake breathless sometimes. Shoes tighter by evening.",
+   "ms": 3066,
+   "fact_ids": [
+    "orthopnoea"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you had any joint swelling in your hands, yes or no? Any fever or chills this week, yes or no?",
+   "patient": "No fever or chills this week. Can't say much for the hands.",
+   "ms": 4499,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you eat your usual meals this week, yes or no? Did you lose weight without trying, yes or no?",
+   "patient": "I get by, a bit of this and that. Not much, really.",
+   "ms": 3504,
+   "fact_ids": [
+    "diet_salt",
+    "fatigue_appetite"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you add salt to your food, yes or no? Are you still drinking your usual amount of water, yes or no?",
+   "patient": "Uh, I eat a lot of tinned soup and ready meals with plenty of salt, 'cause cooking for one feels pointless since my wife died. I drink about the same water as before.",
+   "ms": 3262,
+   "fact_ids": [
+    "diet_salt"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. Last one: have you ever been told you have heart failure, yes or no? Are you happy for me to take your details, yes or no?",
+   "patient": "Yes, I was told my heart was a bit weak. Yes, you can take my details.",
+   "ms": 3631,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.65,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

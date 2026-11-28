@@ -1,0 +1,458 @@
+{
+ "run_id": "x4-downplayer",
+ "patient": "downplayer",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Look, I don't have all day. What's the problem and make it quick."
+  },
+  {
+   "role": "patient",
+   "text": "Tightness in chest."
+  },
+  {
+   "role": "doctor",
+   "text": "Honestly, you're probably just anxious. Did you Google your symptoms again? Tell me when it started."
+  },
+  {
+   "role": "patient",
+   "text": "Last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "Last Tuesday? That's nothing. Stress does this all the time, you'll be fine. What else do you want me to waste my time on?"
+  },
+  {
+   "role": "patient",
+   "text": "Five times."
+  },
+  {
+   "role": "doctor",
+   "text": "Five times. Okay, and? People get chest twinges all the time. Are you going to keep talking or should I just send you home?"
+  },
+  {
+   "role": "patient",
+   "text": "The tightness's like a band, climbing stairs mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "A band, on stairs. Right. So you're out of breath walking up a flight and you think that's a reason to panic? Get some exercise."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Not a young man, so it's age. Fine. Anything else, or are we done wasting time? Be quick."
+  },
+  {
+   "role": "patient",
+   "text": "Each time lasts a few minutes, goes when I stop."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry, I've been dismissive and that wasn't fair to you. Let's go through this properly. Does the tightness come on with exertion and go away at rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me. Does it spread anywhere, like your arm, jaw or back, when it happens?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you, and driving all day can do that. But I'd like to check it properly. Has anything like this happened before, or do you have any history of heart problems, high blood pressure, or diabetes?"
+  },
+  {
+   "role": "patient",
+   "text": "High blood pressure for two years, slipped disc in 2015."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, that's helpful. Are you taking anything for the blood pressure, and do you smoke at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Could you tell me the name of the tablet, if you know it? And I still need to ask, do you smoke or have you smoked?"
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril, 5 mg. Prescribed two years ago. I forget it half the time on early shifts. Now and then with the smokes."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that's really useful. Forgetting doses on early shifts matters, so let's come back to that. How many a day do you smoke, roughly?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, about 20 a day. Thirty years now. Not proud of it..."
+  },
+  {
+   "role": "doctor",
+   "text": "Thirty years at twenty a day is a lot, and it's understandable you're not proud, but you're not the first I've seen quit. Before we talk about that, can I ask what the arm ache feels like when it comes on?"
+  },
+  {
+   "role": "patient",
+   "text": "Sometimes it spreads into the left arm. I blame the wheel."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for being open with me. I'd like to get you checked properly today, including an ECG and some blood tests, because of the pattern you're describing. Would you be willing to do that?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah. Fine, I'll do the tests. Thanks for explaining."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, I really appreciate that. I'll arrange the ECG now. Is there anything else you're worried about or that you haven't told me yet?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh... I think it might be a pulled muscle... but my father died of a heart attack at 58, my age now... so, yeah, I'm a bit worried it could be my heart. Just don't want to lose my licence."
+  }
+ ],
+ "state": {
+  "trust": 0.677,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "exercise_diet": "true",
+   "breathless": "minimised",
+   "duration": "true",
+   "radiation": "true",
+   "pmh": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "cholesterol": "minimised",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "radiation": "true",
+   "pmh": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "onset": 3,
+   "cc_tight": 2,
+   "exercise_diet": 1,
+   "breathless": 1,
+   "duration": 1,
+   "radiation": 2,
+   "pmh": 1,
+   "bp_meds": 4,
+   "smoking": 3,
+   "cholesterol": 1,
+   "ice": 1,
+   "family_hx": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "all day don't have i it look make problem quick what's",
+   "anxious did google honestly it me probably started symptoms tell when you're",
+   "all be does else fine last me my nothing on stress that's this time to tuesday want waste what you'll",
+   "all are chest five get going home i keep okay or people send should talking time times to twinges",
+   "band breath exercise flight get of on out panic reason right some stairs that's think to up walking you're",
+   "age anything are be done else fine it's man not or quick time wasting we young",
+   "at away been come dismissive does exertion fair go i'm i've let's on properly rest that this through tightness to wasn't with",
+   "anywhere arm back does for happens it jaw like me or spread telling thank when",
+   "all any anything before blood but can check day diabetes driving happened has have hear heart high history i i'd it like of or pressure problems properly that this to",
+   "all anything are at blood for helpful pressure smoke taking thanks that's",
+   "ask could have i if it know me name need of or smoke smoked still tablet tell to",
+   "back come day doses early forgetting how let's many matters on really roughly shifts smoke thank that that's to useful",
+   "about ache arm ask at before but can comes day feels first i i've is it it's like lot not on proud quit seen talk that thirty twenty understandable we what when years you're",
+   "an be because being blood checked describing ecg for get i'd including like me of open pattern properly some tests thank that to today willing with would you're",
+   "about anything appreciate arrange ecg else great haven't i i'll is me now or really that there told worried yet you're"
+  ],
+  "warm": 8,
+  "last": [
+   "ice",
+   "family_hx"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.677,
+   "last_opener": "sigh",
+   "turn": 15,
+   "history": [
+    "laugh",
+    "sigh",
+    "direct",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.305,
+    "drift": [
+     -0.336,
+     -0.551,
+     -0.474
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Look, I don't have all day. What's the problem and make it quick.",
+   "patient": "Tightness in chest.",
+   "ms": 2941,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.38,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Honestly, you're probably just anxious. Did you Google your symptoms again? Tell me when it started.",
+   "patient": "Last Tuesday.",
+   "ms": 2960,
+   "fact_ids": [
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Last Tuesday? That's nothing. Stress does this all the time, you'll be fine. What else do you want me to waste my time on?",
+   "patient": "Five times.",
+   "ms": 3022,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Five times. Okay, and? People get chest twinges all the time. Are you going to keep talking or should I just send you home?",
+   "patient": "The tightness's like a band, climbing stairs mostly.",
+   "ms": 3044,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "A band, on stairs. Right. So you're out of breath walking up a flight and you think that's a reason to panic? Get some exercise.",
+   "patient": "Bit puffed on the stairs, but I'm not a young man any more.",
+   "ms": 3141,
+   "fact_ids": [
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Not a young man, so it's age. Fine. Anything else, or are we done wasting time? Be quick.",
+   "patient": "Each time lasts a few minutes, goes when I stop.",
+   "ms": 2989,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I'm sorry, I've been dismissive and that wasn't fair to you. Let's go through this properly. Does the tightness come on with exertion and go away at rest?",
+   "patient": "Well... yeah.",
+   "ms": 2824,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me. Does it spread anywhere, like your arm, jaw or back, when it happens?",
+   "patient": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+   "ms": 3091,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear you, and driving all day can do that. But I'd like to check it properly. Has anything like this happened before, or do you have any history of heart problems, high blood pressure, or diabetes?",
+   "patient": "High blood pressure for two years, slipped disc in 2015.",
+   "ms": 2960,
+   "fact_ids": [
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks, that's helpful. Are you taking anything for the blood pressure, and do you smoke at all?",
+   "patient": "Just the usual from the doctor, nothing special.",
+   "ms": 3030,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Could you tell me the name of the tablet, if you know it? And I still need to ask, do you smoke or have you smoked?",
+   "patient": "Ramipril, 5 mg. Prescribed two years ago. I forget it half the time on early shifts. Now and then with the smokes.",
+   "ms": 3437,
+   "fact_ids": [
+    "bp_meds",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that's really useful. Forgetting doses on early shifts matters, so let's come back to that. How many a day do you smoke, roughly?",
+   "patient": "Uh, about 20 a day. Thirty years now. Not proud of it...",
+   "ms": 3126,
+   "fact_ids": [
+    "bp_meds",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thirty years at twenty a day is a lot, and it's understandable you're not proud, but you're not the first I've seen quit. Before we talk about that, can I ask what the arm ache feels like when it comes on?",
+   "patient": "Sometimes it spreads into the left arm. I blame the wheel.",
+   "ms": 3003,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.62,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for being open with me. I'd like to get you checked properly today, including an ECG and some blood tests, because of the pattern you're describing. Would you be willing to do that?",
+   "patient": "Yeah. Fine, I'll do the tests. Thanks for explaining.",
+   "ms": 2995,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.62,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Great, I really appreciate that. I'll arrange the ECG now. Is there anything else you're worried about or that you haven't told me yet?",
+   "patient": "Uh... I think it might be a pulled muscle... but my father died of a heart attack at 58, my age now... so, yeah, I'm a bit worried it could be my heart. Just don't want to lose my licence.",
+   "ms": 3431,
+   "fact_ids": [
+    "ice",
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.677,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

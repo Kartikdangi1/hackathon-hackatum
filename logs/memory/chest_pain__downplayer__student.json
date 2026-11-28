@@ -1,0 +1,17 @@
+{
+ "trust_start": 0.75,
+ "trust_end": 0.731,
+ "facts": [
+  "family_hx",
+  "onset",
+  "ice",
+  "exercise_diet"
+ ],
+ "behaviour": {
+  "empathy": 0,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 10
+ },
+ "saved": "2026-11-28 20:31"
+}

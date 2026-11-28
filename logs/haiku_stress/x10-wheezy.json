@@ -1,0 +1,419 @@
+{
+ "run_id": "x10-wheezy",
+ "patient": "wheezy_teacher",
+ "case": "asthma",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm glad you came in today. Can you tell me, in your own words, what has been bothering you with your breathing?"
+  },
+  {
+   "role": "patient",
+   "text": "Wheezing and a tight chest mostly, and a dry cough that's been worse at night, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "When did this start, and has it been getting better or worse over the last few weeks?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's been about ten days now, and I think it's been getting worse, especially at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you walk me through what happens at night? What wakes you up, and how many times a night?"
+  },
+  {
+   "role": "patient",
+   "text": "Usually I wake coughing and feeling tight, maybe twice a night, sometimes more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have your inhaler with you? Could you show me how you use it, step by step?"
+  },
+  {
+   "role": "patient",
+   "text": "I've got it here, yeah. I just shake it a bit, then breathe in while pressing it down, hold my breath a moment, then breathe out."
+  },
+  {
+   "role": "doctor",
+   "text": "How often are you using the reliever inhaler, and how many puffs does it usually take to settle things down?"
+  },
+  {
+   "role": "patient",
+   "text": "Hmm, I guess I use it four to five times a day now, usually two puffs each time."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed anything that sets it off? For example pets, dust, smoke, cold air, exercise, or things at home or work?"
+  },
+  {
+   "role": "patient",
+   "text": "Actually, I got a rescue cat about two weeks ago, and the wheeze started just after that. It\u2019s worse at home, and cold mornings don't help either."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me about the cat. How do you feel when you're around her, and do you notice any difference when you're away from home?"
+  },
+  {
+   "role": "patient",
+   "text": "I do feel a bit worse at home with her around, but I really don't want to give her up."
+  },
+  {
+   "role": "doctor",
+   "text": "That makes complete sense, it sounds like she matters a lot to you. Is there anything about the breathing that worries you most?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... honestly, I'm secretly terrified you'll say I have to give up the cat, and I'm worried about ending up in A&E like my cousin did."
+  },
+  {
+   "role": "doctor",
+   "text": "It's really brave of you to say that. Your cousin's experience sounds frightening. Can you tell me more about what happened with your cousin, and what you're hoping we can do together?"
+  },
+  {
+   "role": "patient",
+   "text": "She had a bad asthma attack once, needed hospital and all. I just want to breathe easy without losing my cat."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any colds, chest infections, or fever recently? And do you smoke, or is anyone smoking around you?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no colds or fever. I don't smoke, and no one smokes around me."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any allergies, or have you ever been diagnosed with asthma or eczema or hay fever before?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I have mild asthma since I was a kid and hay fever too."
+  },
+  {
+   "role": "doctor",
+   "text": "Since the cat arrived, have you been able to exercise, climb stairs, or sleep through the night without waking up short of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Exercise and stairs are okay, but I keep waking up coughing."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you ever had to go to A&E or been given steroid tablets for your asthma, and when did you last have a check-up with your doctor about it?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never been to A&E or needed steroid tablets. I missed my last asthma review, though."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for being open about that. Would it be all right if we made a plan together, including a review and maybe some changes to how you manage the cat and your inhaler?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds good to me, thanks."
+  },
+  {
+   "role": "doctor",
+   "text": "Before we finish, is there anything you were worried to mention today that we haven't talked about yet?"
+  },
+  {
+   "role": "patient",
+   "text": "I just don't want to miss school this week, that's all."
+  }
+ ],
+ "state": {
+  "trust": 0.844,
+  "unlocked": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true",
+   "smoking_social": "true",
+   "ice_fear": "true",
+   "red_flags_asthma": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "ice_fear": "true"
+  },
+  "asked": {
+   "cc_wheeze": 4,
+   "triggers": 7,
+   "inhaler_adherence": 3,
+   "smoking_social": 1,
+   "ice_fear": 2,
+   "red_flags_asthma": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "been bothering breathing came can glad has hi i'm in me own tell today what with words",
+   "been better did few getting has it last or over start this weeks when worse",
+   "at can happens how many me night through times up wakes walk what",
+   "by could have how inhaler it me show step use with",
+   "are does down how inhaler it many often puffs reliever settle take things to using usually",
+   "air anything at cold dust example exercise for have home it noticed off or pets sets smoke that things work",
+   "about any around away cat difference feel for from her home how me notice telling thank when you're",
+   "about anything breathing complete is it like lot makes matters most sense she sounds that there to worries",
+   "about brave can cousin cousin's experience frightening happened hoping it's me more of really say sounds tell that to together we what with you're",
+   "any anyone around chest colds fever had have infections is or recently smoke smoking",
+   "allergies any asthma been before diagnosed eczema ever fever have hay or with",
+   "able arrived been breath cat climb exercise have night of or short since sleep stairs through to up waking without",
+   "about asthma been check did doctor e ever for given go had have it last or steroid tablets to up when with",
+   "about all be being cat changes for how if including inhaler it made manage maybe open plan review right some thanks that to together we would",
+   "about anything before finish haven't is mention talked that there to today we were worried yet"
+  ],
+  "warm": 2,
+  "last": [
+   "ice_fear"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.844,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "echo",
+    "um",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.628,
+    "drift": [
+     0.786,
+     -0.049,
+     -0.663
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm glad you came in today. Can you tell me, in your own words, what has been bothering you with your breathing?",
+   "patient": "Wheezing and a tight chest mostly, and a dry cough that's been worse at night, yeah.",
+   "ms": 3845,
+   "fact_ids": [
+    "cc_wheeze"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.648,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "When did this start, and has it been getting better or worse over the last few weeks?",
+   "patient": "Uh, it's been about ten days now, and I think it's been getting worse, especially at night.",
+   "ms": 3310,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.648,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Can you walk me through what happens at night? What wakes you up, and how many times a night?",
+   "patient": "Usually I wake coughing and feeling tight, maybe twice a night, sometimes more.",
+   "ms": 4104,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.674,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Do you have your inhaler with you? Could you show me how you use it, step by step?",
+   "patient": "I've got it here, yeah. I just shake it a bit, then breathe in while pressing it down, hold my breath a moment, then breathe out.",
+   "ms": 3294,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.674,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How often are you using the reliever inhaler, and how many puffs does it usually take to settle things down?",
+   "patient": "Hmm, I guess I use it four to five times a day now, usually two puffs each time.",
+   "ms": 3780,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you noticed anything that sets it off? For example pets, dust, smoke, cold air, exercise, or things at home or work?",
+   "patient": "Actually, I got a rescue cat about two weeks ago, and the wheeze started just after that. It\u2019s worse at home, and cold mornings don't help either.",
+   "ms": 3728,
+   "fact_ids": [
+    "triggers"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me about the cat. How do you feel when you're around her, and do you notice any difference when you're away from home?",
+   "patient": "I do feel a bit worse at home with her around, but I really don't want to give her up.",
+   "ms": 3284,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.766,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That makes complete sense, it sounds like she matters a lot to you. Is there anything about the breathing that worries you most?",
+   "patient": "Well... honestly, I'm secretly terrified you'll say I have to give up the cat, and I'm worried about ending up in A&E like my cousin did.",
+   "ms": 3498,
+   "fact_ids": [
+    "ice_fear"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.801,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "It's really brave of you to say that. Your cousin's experience sounds frightening. Can you tell me more about what happened with your cousin, and what you're hoping we can do together?",
+   "patient": "She had a bad asthma attack once, needed hospital and all. I just want to breathe easy without losing my cat.",
+   "ms": 3117,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Have you had any colds, chest infections, or fever recently? And do you smoke, or is anyone smoking around you?",
+   "patient": "Uh, no colds or fever. I don't smoke, and no one smokes around me.",
+   "ms": 3387,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "red_flags_asthma"
+   ],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any allergies, or have you ever been diagnosed with asthma or eczema or hay fever before?",
+   "patient": "Yeah, I have mild asthma since I was a kid and hay fever too.",
+   "ms": 3334,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Since the cat arrived, have you been able to exercise, climb stairs, or sleep through the night without waking up short of breath?",
+   "patient": "Exercise and stairs are okay, but I keep waking up coughing.",
+   "ms": 2976,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you ever had to go to A&E or been given steroid tablets for your asthma, and when did you last have a check-up with your doctor about it?",
+   "patient": "No, never been to A&E or needed steroid tablets. I missed my last asthma review, though.",
+   "ms": 3308,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Thanks for being open about that. Would it be all right if we made a plan together, including a review and maybe some changes to how you manage the cat and your inhaler?",
+   "patient": "Yeah, that sounds good to me, thanks.",
+   "ms": 3220,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.816,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Before we finish, is there anything you were worried to mention today that we haven't talked about yet?",
+   "patient": "I just don't want to miss school this week, that's all.",
+   "ms": 2971,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.844,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

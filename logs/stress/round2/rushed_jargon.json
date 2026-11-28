@@ -1,0 +1,344 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "What exactly do you mean by 'chest feels a bit off'? Is the pain sharp, dull, crushing? Does it come on with exertion or at rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness in the middle of my chest, like a band, when I'm climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does this tightness radiate anywhere, like the left arm, jaw, or back? How long does each episode last? Any associated symptoms like shortness of breath, sweating, nausea?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Each time, it lasts a few minutes and goes when I stop and rest. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any palpitations, dizziness, or syncope during these episodes? Any episodes of chest pain at rest or overnight? Have you noticed any swelling in your legs or sudden weight gain?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I'm not sure, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of heart failure symptoms such as orthopnoea or paroxysmal nocturnal dyspnoea? Also, are you currently taking your ramipril as prescribed? Any allergies to medications?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Any history of diabetes, high cholesterol, or smoking? Do you drink alcohol? Do you exercise regularly?"
+  },
+  {
+   "role": "patient",
+   "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke. Two or three beers at the weekend. Sits all day for work; takeaway food most days."
+  },
+  {
+   "role": "doctor",
+   "text": "Does anyone in your family have a history of heart disease, stroke, or sudden cardiac death? What do you understand about your chest pain? What do you expect from this visit today?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, to summarize, you have exertional chest tightness lasting a few minutes, relieved by rest, with some arm discomfort possibly due to driving, no nocturnal or rest pain, known hypertension on ramipril, no other major cardiovascular history, and sedentary lifestyle with some alcohol use. Given these features, I suspect stable angina, but will arrange further evaluation. Meanwhile, continue your medications. Any questions for me?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably."
+  }
+ ],
+ "state": {
+  "trust": 0.17,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "negatives": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "alcohol": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "negatives": "true",
+   "onset": "true",
+   "pmh": "true",
+   "alcohol": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "duration": 2,
+   "rest_pain": 1,
+   "radiation": 1,
+   "breathless": 1,
+   "negatives": 1,
+   "onset": 1,
+   "bp_meds": 2,
+   "allergies": 1,
+   "alcohol": 1,
+   "pmh": 2,
+   "family_hx": 1
+  },
+  "turn": 7,
+  "asked_q": [
+   "'chest at bit by come crushing does dull exactly exertion feels is it mean off' on or pain rest sharp what with",
+   "any anywhere arm associated back breath does each episode how jaw last left like long nausea of or radiate shortness sweating symptoms this tightness",
+   "any at chest dizziness during episodes experience gain have in legs noticed of or overnight pain palpitations rest sudden swelling syncope these weight",
+   "allergies also any are as currently dyspnoea failure have heart history medications nocturnal of or orthopnoea paroxysmal prescribed ramipril such symptoms taking to",
+   "alcohol any cholesterol diabetes drink exercise high history of or regularly smoking",
+   "about anyone cardiac chest death disease does expect family from have heart history in of or pain stroke sudden this today understand visit what",
+   "alcohol angina any arm arrange but by cardiovascular chest continue discomfort driving due evaluation exertional features few for further given have history hypertension i known lasting lifestyle major me meanwhile medications minutes no nocturnal okay on or other pain possibly questions ramipril relieved rest sedentary some stable summarize suspect these tightness to use will with"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.17,
+   "last_opener": "echo",
+   "turn": 7,
+   "history": [
+    "um",
+    "direct",
+    "well",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.41,
+    "drift": [
+     -0.409,
+     0.416,
+     -0.891
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": [
+    "medical term not in the case: dizz",
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.22,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.17,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Encourage the patient to share family history earlier to better assess risk."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "downplayer",
+  "trust_end": 0.17,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ]
+  ],
+  "naturalness": 36,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient to share family history earlier to better assess risk."
+ }
+}

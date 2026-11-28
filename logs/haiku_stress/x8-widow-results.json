@@ -1,0 +1,403 @@
+{
+ "run_id": "x8-widow-results",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello Grete, thank you for coming in today. Before I go through your results, I'd like to check: what do you understand so far about how your heart has been doing?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I figured it's probably my blood pressure, or maybe just old age, you know."
+  },
+  {
+   "role": "doctor",
+   "text": "I can see you had some ideas. Your heart test results are not what we hoped for, and I'm afraid there is some news I need to share. Would it be all right if I explain what I found?"
+  },
+  {
+   "role": "patient",
+   "text": "...Right."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry, this is hard to hear. Your heart is pumping weaker than it was last year. It is now working at about a third of its normal strength. Fluid has also been building up in your body, most likely because the water tablets were stopped."
+  },
+  {
+   "role": "patient",
+   "text": "...No. That can't be right, I feel fine."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, it's a shock when you feel fine. Let's take a moment. Would you like me to pause here so you can take that in?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, thank you, doctor. Just a moment would be good."
+  },
+  {
+   "role": "doctor",
+   "text": "Take all the time you need. It sounds like this news is frightening, especially since you have been living on your own."
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear that, and you clearly have been managing well. I'm not suggesting otherwise. Can I ask what worries you most about what this could mean for your daily life?"
+  },
+  {
+   "role": "patient",
+   "text": "Old age, I expect."
+  },
+  {
+   "role": "doctor",
+   "text": "It's natural to think of age. But your heart is the main reason for this, not just age. Is there someone, like your daughter, who you would want to know about this or help you through it?"
+  },
+  {
+   "role": "patient",
+   "text": "My daughter rings Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "Sundays sounds like a good time to talk. Would you be comfortable with me making sure your daughter knows what we discussed today, or would you prefer to tell her yourself?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I think I'll tell her myself, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "That's completely your choice. Now, the plan I'd like us to agree on: you'll restart your water tablets every day. Would a time that fits around your church visits work for you?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it was, it started... I stopped the water tablet two weeks ago. It made me rush to the toilet, and I had an accident at church. Too embarrassed to tell anyone."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. It's a really common problem, and it's not something to be embarrassed about. We can change the timing so the tablet works around your church visits. Shall we look at a time together?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, please. That would be very helpful, doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. Each morning, before breakfast, please weigh yourself and write the number down. If your weight goes up by more than about two kilos in a few days, or you get more breathless, call us straight away. A heart nurse will also visit you at home. Does that sound manageable?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I can do that, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "I may also suggest a short stay in hospital, so we can get the fluid off and the tablets adjusted safely. What are your thoughts on that?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I\u2014 I do like my flat, you know. A hospital stay sounds a bit scary, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "It's completely understandable to feel scared, and you don't have to decide today. Can you tell me back, in your own words, what we agreed about your tablets and the morning weighing?"
+  },
+  {
+   "role": "patient",
+   "text": "Take water tablets again, weigh myself each morning, and call if worse."
+  },
+  {
+   "role": "doctor",
+   "text": "That's exactly right. I'll arrange the heart nurse visit this week and we'll see you again in ten days to check your weight and blood tests. Is there anything else you'd like to ask me before you go?"
+  },
+  {
+   "role": "patient",
+   "text": "No, thank you, doctor. You've explained everything well."
+  }
+ ],
+ "state": {
+  "trust": 0.781,
+  "unlocked": {
+   "water_tablets": "true",
+   "ankles": "true",
+   "onset": "true",
+   "ice": "true",
+   "fall": "true",
+   "cc_breathless": "true",
+   "fatigue_appetite": "minimised",
+   "cough_chest": "true"
+  },
+  "said": {
+   "ice": "true",
+   "water_tablets": "true"
+  },
+  "asked": {
+   "ice": 3,
+   "water_tablets": 5,
+   "ankles": 2,
+   "onset": 1,
+   "fall": 1,
+   "cc_breathless": 1,
+   "fatigue_appetite": 2,
+   "cough_chest": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "about been before check coming doing far for go grete has heart hello how i i'd in like results thank through to today understand what",
+   "all are be can explain for found had heart hoped i ideas if is it need news not results right see share some test there to we what would",
+   "about also at because been body building fluid hard has hear heart i'm in is it its last likely most normal now of pumping stopped strength tablets than third this to up was water weaker were working year",
+   "can feel fine here i in it's let's like me moment pause shock take that to understand when would",
+   "all been especially frightening have is it like living need news on own since sounds take this time",
+   "about ask been can clearly could daily for have hear i i'm life managing mean most not otherwise suggesting that this what worries",
+   "about age but daughter for heart help is it it's know like main natural not of or reason someone there think this through to want who would",
+   "be comfortable daughter discussed good her knows like making me or prefer sounds sundays sure talk tell time to today we what with would yourself",
+   "agree around choice church completely day every fits for i'd like now on plan restart tablets that that's time to us visits water work would you'll",
+   "about around at be can change church common embarrassed for it's look me not problem really shall something tablet telling thank that time timing to together visits we works",
+   "about also at away before breakfast breathless by call days does down each few get goes good heart home if in kilos manageable more morning number nurse or sound straight than that two up us visit weigh weight will write yourself",
+   "adjusted also are can fluid get hospital i in may off on safely short stay suggest tablets that thoughts we what",
+   "about agreed back can completely decide don't feel have in it's me morning own scared tablets tell to today understandable we weighing what words",
+   "anything arrange ask before blood check days else exactly go heart i'll in is like me nurse right see ten tests that's there this to visit we'll week weight you'd"
+  ],
+  "warm": 6,
+  "last": [
+   "fatigue_appetite"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.781,
+   "last_opener": "oh",
+   "turn": 14,
+   "history": [
+    "oh",
+    "sigh",
+    "direct",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.528,
+    "drift": [
+     -0.174,
+     -0.898,
+     0.4
+    ],
+    "last": [
+     "quality:warm",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello Grete, thank you for coming in today. Before I go through your results, I'd like to check: what do you understand so far about how your heart has been doing?",
+   "patient": "Oh, I figured it's probably my blood pressure, or maybe just old age, you know.",
+   "ms": 3242,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I can see you had some ideas. Your heart test results are not what we hoped for, and I'm afraid there is some news I need to share. Would it be all right if I explain what I found?",
+   "patient": "...Right.",
+   "ms": 2739,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm sorry, this is hard to hear. Your heart is pumping weaker than it was last year. It is now working at about a third of its normal strength. Fluid has also been building up in your body, most likely because the water tablets were stopped.",
+   "patient": "...No. That can't be right, I feel fine.",
+   "ms": 3040,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand, it's a shock when you feel fine. Let's take a moment. Would you like me to pause here so you can take that in?",
+   "patient": "Uh, yes, thank you, doctor. Just a moment would be good.",
+   "ms": 3044,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Take all the time you need. It sounds like this news is frightening, especially since you have been living on your own.",
+   "patient": "I manage perfectly well on my own, thank you.",
+   "ms": 2952,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I hear that, and you clearly have been managing well. I'm not suggesting otherwise. Can I ask what worries you most about what this could mean for your daily life?",
+   "patient": "Old age, I expect.",
+   "ms": 2918,
+   "fact_ids": [
+    "ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "It's natural to think of age. But your heart is the main reason for this, not just age. Is there someone, like your daughter, who you would want to know about this or help you through it?",
+   "patient": "My daughter rings Sundays.",
+   "ms": 2986,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Sundays sounds like a good time to talk. Would you be comfortable with me making sure your daughter knows what we discussed today, or would you prefer to tell her yourself?",
+   "patient": "Uh, I think I'll tell her myself, thank you.",
+   "ms": 2948,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.694,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That's completely your choice. Now, the plan I'd like us to agree on: you'll restart your water tablets every day. Would a time that fits around your church visits work for you?",
+   "patient": "I\u2014 it was, it started... I stopped the water tablet two weeks ago. It made me rush to the toilet, and I had an accident at church. Too embarrassed to tell anyone.",
+   "ms": 3517,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.694,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. It's a really common problem, and it's not something to be embarrassed about. We can change the timing so the tablet works around your church visits. Shall we look at a time together?",
+   "patient": "Yes, please. That would be very helpful, doctor.",
+   "ms": 2946,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.694,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good. Each morning, before breakfast, please weigh yourself and write the number down. If your weight goes up by more than about two kilos in a few days, or you get more breathless, call us straight away. A heart nurse will also visit you at home. Does that sound manageable?",
+   "patient": "Yes, I can do that, thank you.",
+   "ms": 2864,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.694,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I may also suggest a short stay in hospital, so we can get the fluid off and the tablets adjusted safely. What are your thoughts on that?",
+   "patient": "Oh, I\u2014 I do like my flat, you know. A hospital stay sounds a bit scary, honestly.",
+   "ms": 3404,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "pmh"
+   ],
+   "trust": 0.717,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "It's completely understandable to feel scared, and you don't have to decide today. Can you tell me back, in your own words, what we agreed about your tablets and the morning weighing?",
+   "patient": "Take water tablets again, weigh myself each morning, and call if worse.",
+   "ms": 2941,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.781,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's exactly right. I'll arrange the heart nurse visit this week and we'll see you again in ten days to check your weight and blood tests. Is there anything else you'd like to ask me before you go?",
+   "patient": "No, thank you, doctor. You've explained everything well.",
+   "ms": 3238,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.781,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

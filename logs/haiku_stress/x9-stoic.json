@@ -1,0 +1,434 @@
+{
+ "run_id": "x9-stoic",
+ "patient": "stoic_senior",
+ "case": "heart_failure",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I am Doctor Lee. Do you have any chest pain, shortness of breath or palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... no chest pain, no palpitations. Just breathless climbing stairs, worse lately."
+  },
+  {
+   "role": "doctor",
+   "text": "Any cough, fever or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I do get a dry tickly cough in the evenings, no fever or night sweats."
+  },
+  {
+   "role": "doctor",
+   "text": "Any swelling in your ankles, legs or face, or waking up short of breath at night?"
+  },
+  {
+   "role": "patient",
+   "text": "Both my ankles have swollen up over about three weeks, and I sleep propped on three pillows now, sometimes waking breathless."
+  },
+  {
+   "role": "doctor",
+   "text": "Any past heart problems, high blood pressure, diabetes or kidney trouble?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I've had high blood pressure for fifteen years, and a heart attack eight years ago. The doctor said my heart was a bit weak. No diabetes I know of."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you taking any tablets for your heart or blood pressure? Any allergies?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Which tablets exactly, and how often? Any water tablets, and have you been passing less urine or more at night?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I stopped my water tablet two weeks ago. Made me rush to the loo; had an accident at church."
+  },
+  {
+   "role": "doctor",
+   "text": "Any pain in your chest, palpitations or dizziness when you stand up?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain or dizziness, and no palpitations either."
+  },
+  {
+   "role": "doctor",
+   "text": "How is your appetite, and have you lost any weight without trying?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit tired, but at my age that's only to be expected."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you say yes or no to weight loss? Any pain in your joints, or stiffness in the mornings?"
+  },
+  {
+   "role": "patient",
+   "text": "No weight loss I know of. I do have hip arthritis, yes."
+  },
+  {
+   "role": "doctor",
+   "text": "Any blood in your urine, burning when you pass water, or pain in your back or flank?"
+  },
+  {
+   "role": "patient",
+   "text": "Never really thought about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke, drink alcohol, or use any recreational drugs? Who lives with you at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Never smoked. A small beer on Sundays. I live alone, just me."
+  },
+  {
+   "role": "doctor",
+   "text": "Any family history of heart disease, stroke or sudden death before age sixty?"
+  },
+  {
+   "role": "patient",
+   "text": "Not that I know of, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any change in your memory, mood, sleep or vision recently?"
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you still passing urine normally, or has it changed in amount or colour?"
+  },
+  {
+   "role": "patient",
+   "text": "I get by, a bit of this and that."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Do you have any other symptoms or questions before I finish?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's about it, doctor. Just hoping to get back to my bench soon."
+  }
+ ],
+ "state": {
+  "trust": 0.704,
+  "unlocked": {
+   "cough_chest": "true",
+   "cc_breathless": "true",
+   "orthopnoea": "true",
+   "ankles": "true",
+   "pmh": "true",
+   "water_tablets": "true",
+   "onset": "true",
+   "fatigue_appetite": "minimised",
+   "negatives": "true",
+   "smoking_alcohol": "true"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "cough_chest": "true",
+   "ankles": "true",
+   "orthopnoea": "true",
+   "pmh": "true",
+   "water_tablets": "true",
+   "fatigue_appetite": "minimised",
+   "negatives": "true",
+   "smoking_alcohol": "true"
+  },
+  "asked": {
+   "cough_chest": 6,
+   "cc_breathless": 1,
+   "orthopnoea": 4,
+   "ankles": 1,
+   "pmh": 2,
+   "water_tablets": 3,
+   "onset": 3,
+   "fatigue_appetite": 2,
+   "negatives": 1,
+   "smoking_alcohol": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "am any breath chest doctor good have i lee morning of or pain palpitations shortness",
+   "any cough fever night or sweats",
+   "ankles any at breath face in legs night of or short swelling up waking",
+   "any blood diabetes heart high kidney or past pressure problems trouble",
+   "allergies any are blood for heart or pressure tablets taking",
+   "any at been exactly have how less more night often or passing tablets urine water which",
+   "any chest dizziness in or pain palpitations stand up when",
+   "any appetite have how is lost trying weight without",
+   "any did in joints loss mornings no or pain say stiffness to weight yes",
+   "any back blood burning flank in or pain pass urine water when",
+   "alcohol any at drink drugs home lives or recreational smoke use who with",
+   "age any before death disease family heart history of or sixty stroke sudden",
+   "any change have in memory mood noticed or recently sleep vision",
+   "amount are changed colour has in it normally or passing still urine",
+   "any before finish have i or other questions symptoms thank"
+  ],
+  "warm": 1,
+  "last": [
+   "water_tablets"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.704,
+   "last_opener": "uh",
+   "turn": 15,
+   "history": [
+    "uh",
+    "echo",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.241,
+    "drift": [
+     -0.483,
+     0.191,
+     0.478
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I am Doctor Lee. Do you have any chest pain, shortness of breath or palpitations?",
+   "patient": "Um... no chest pain, no palpitations. Just breathless climbing stairs, worse lately.",
+   "ms": 3215,
+   "fact_ids": [
+    "cc_breathless",
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any cough, fever or night sweats?",
+   "patient": "Well, I do get a dry tickly cough in the evenings, no fever or night sweats.",
+   "ms": 3420,
+   "fact_ids": [
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any swelling in your ankles, legs or face, or waking up short of breath at night?",
+   "patient": "Both my ankles have swollen up over about three weeks, and I sleep propped on three pillows now, sometimes waking breathless.",
+   "ms": 3478,
+   "fact_ids": [
+    "ankles",
+    "orthopnoea"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any past heart problems, high blood pressure, diabetes or kidney trouble?",
+   "patient": "Well... I've had high blood pressure for fifteen years, and a heart attack eight years ago. The doctor said my heart was a bit weak. No diabetes I know of.",
+   "ms": 3262,
+   "fact_ids": [
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you taking any tablets for your heart or blood pressure? Any allergies?",
+   "patient": "I take the little tablets from the doctor, more or less. No known allergies.",
+   "ms": 3195,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "allergies"
+   ],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Which tablets exactly, and how often? Any water tablets, and have you been passing less urine or more at night?",
+   "patient": "Oh, I stopped my water tablet two weeks ago. Made me rush to the loo; had an accident at church.",
+   "ms": 3483,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any pain in your chest, palpitations or dizziness when you stand up?",
+   "patient": "No chest pain or dizziness, and no palpitations either.",
+   "ms": 3044,
+   "fact_ids": [
+    "cough_chest"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How is your appetite, and have you lost any weight without trying?",
+   "patient": "A bit tired, but at my age that's only to be expected.",
+   "ms": 3444,
+   "fact_ids": [
+    "fatigue_appetite"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you say yes or no to weight loss? Any pain in your joints, or stiffness in the mornings?",
+   "patient": "No weight loss I know of. I do have hip arthritis, yes.",
+   "ms": 3160,
+   "fact_ids": [
+    "negatives"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any blood in your urine, burning when you pass water, or pain in your back or flank?",
+   "patient": "Never really thought about it.",
+   "ms": 3169,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke, drink alcohol, or use any recreational drugs? Who lives with you at home?",
+   "patient": "Never smoked. A small beer on Sundays. I live alone, just me.",
+   "ms": 3269,
+   "fact_ids": [
+    "smoking_alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any family history of heart disease, stroke or sudden death before age sixty?",
+   "patient": "Not that I know of, no.",
+   "ms": 3322,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you noticed any change in your memory, mood, sleep or vision recently?",
+   "patient": "I manage perfectly well on my own, thank you.",
+   "ms": 3076,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you still passing urine normally, or has it changed in amount or colour?",
+   "patient": "I get by, a bit of this and that.",
+   "ms": 3200,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. Do you have any other symptoms or questions before I finish?",
+   "patient": "No, that's about it, doctor. Just hoping to get back to my bench soon.",
+   "ms": 3002,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.704,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  }
+ ]
+}

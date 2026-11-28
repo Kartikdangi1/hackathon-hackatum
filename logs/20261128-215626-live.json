@@ -1,0 +1,215 @@
+{
+ "session_id": "20261128-215626-live",
+ "mode": "session",
+ "patient": "anxious",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "But what did they get?",
+   "note": "you",
+   "t": 1795899381354
+  },
+  {
+   "role": "patient",
+   "text": "How I\u2019m feeling, uh",
+   "note": "anxious",
+   "t": 1795899382166
+  },
+  {
+   "role": "doctor",
+   "text": "Let's see.",
+   "note": "you",
+   "t": 1795899383247
+  },
+  {
+   "role": "patient",
+   "text": "Well, uh, feeling tight in the chest.",
+   "note": "anxious",
+   "t": 1795899384639
+  },
+  {
+   "role": "doctor",
+   "text": "Are you good?",
+   "note": "you",
+   "t": 1795899390869
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, um, it\u2019s, it\u2019s this tightness, you know, in the middle here, when I go up the stairs, or walk a bit fast, and, uh, not always, but, it kind of grabs me, for a minute.",
+   "note": "anxious",
+   "t": 1795899394549
+  },
+  {
+   "role": "doctor",
+   "text": "Did you get the USB?",
+   "note": "you",
+   "t": 1795899410199
+  },
+  {
+   "role": "doctor",
+   "text": "Please provide.",
+   "note": "you",
+   "t": 1795899413159
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1055,
+   "label": "you stopped\u2192patient audio: silence 106 + transcript 335 + model 600 ms"
+  },
+  {
+   "ms": 1993,
+   "label": "you stopped\u2192patient audio: silence 962 + transcript 342 + model 613 ms"
+  }
+ ],
+ "facts": [
+  "ice",
+  "cc_tight",
+  "onset",
+  "duration"
+ ],
+ "leaks": [],
+ "tokens": {
+  "in": 10391,
+  "cached": 5888,
+  "out": 484
+ },
+ "plans": [
+  {
+   "speed": 1.05,
+   "voice_emotion": "anxious",
+   "opener": "echo",
+   "gap_ms": 804,
+   "trust": 0.55,
+   "sensitive": false,
+   "emotion": "attentive"
+  },
+  {
+   "speed": 1.06,
+   "voice_emotion": "anxious",
+   "opener": "well",
+   "gap_ms": 697,
+   "trust": 0.55,
+   "sensitive": false,
+   "emotion": "attentive"
+  },
+  {
+   "speed": 1.06,
+   "voice_emotion": "anxious",
+   "opener": "uh",
+   "gap_ms": 287,
+   "trust": 0.55,
+   "sensitive": false,
+   "emotion": "attentive"
+  },
+  {
+   "speed": 1.06,
+   "voice_emotion": "anxious",
+   "opener": "echo",
+   "gap_ms": 221,
+   "trust": 0.55,
+   "sensitive": false,
+   "emotion": "attentive"
+  }
+ ],
+ "avatar_final": {
+  "emotion": "attentive",
+  "emotion_weights": {
+   "puzzled": 0.25,
+   "vulnerable": 0,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.038,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.018,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.466,
+   "guarded": 0.269,
+   "attentive": 0.474
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.469,
+   "warm_wry": 0
+  },
+  "gesture": {
+   "kind": "head_tilt_inquire",
+   "intensity": 0.75,
+   "duration_ms": 2400
+  },
+  "trust": 0.55,
+  "trust_vector": {
+   "rapport": 0.537,
+   "emotional_safety": 0.507,
+   "clinical_confidence": 0.66
+  },
+  "unlocks": {
+   "tier_2": true,
+   "tier_3": true,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.35,
+    "3": 0.55
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": false,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.336,
+   "au2_outer_brow_raise": 0.145,
+   "au4_brow_lowerer": 0.543,
+   "au5_upper_lid_raiser": 0.157,
+   "au6_cheek_raiser": 0.114,
+   "au7_lid_tightener": 0.265,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.085,
+   "au12_asymmetric_smirk": 0.03,
+   "au14_dimpler": 0.104,
+   "au15_lip_corner_depressor": 0,
+   "au17_chin_raiser": 0.102,
+   "au18_lip_pucker": 0.055,
+   "au20_lip_stretcher": 0.112,
+   "au23_lip_tightener": 0,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.131,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": 0.133,
+   "tear_film": 0.117
+  },
+  "nonverbal": {
+   "eye_contact": 0.715,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 1.43,
+   "blink_rate_per_min": 20.7,
+   "breath_rate_per_min": 16.9,
+   "breath_depth": 0.481,
+   "head_pose": {
+    "yaw": -1.07,
+    "pitch": -0.27,
+    "roll": -0.12,
+    "lean": 0.225
+   },
+   "shoulder_tension": 0.441,
+   "skin_flush": 0.21,
+   "skin_pallor": 0,
+   "opener": "echo",
+   "phase": "thinking"
+  },
+  "micro_expression": null
+ }
+}

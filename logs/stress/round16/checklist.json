@@ -1,0 +1,381 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any chest pain or tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, my chest feels tight, especially at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any shortness of breath or difficulty breathing?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I've been wheezing and it's been harder to breathe sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a cough, and if so, is it dry or productive?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I've had a dry cough that's been getting worse lately."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any fever or chills during this time?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... no, I haven't had any fever or chills at all."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any recent colds or respiratory infections?"
+  },
+  {
+   "role": "patient",
+   "text": "Maybe the cold weather lately, nothing else really."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you used your salbutamol inhaler more frequently than usual this week?"
+  },
+  {
+   "role": "patient",
+   "text": "Nothing major, just the usual really."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known triggers that have worsened your symptoms recently, such as exposure to allergens, smoke, or strong odors?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, actually, I did get a new rescue cat about three weeks ago, and my symptoms flared up right after. Also, cold mornings seem to make the wheezing worse."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any swelling of the face, lips, tongue, or throat?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that, thankfully. Just the chest tightness and cough."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any difficulty speaking or performing usual activities due to your breathing?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I can still speak in full sentences and manage my day okay, it's just... the wheezing and tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any nighttime symptoms such as waking up due to coughing or breathlessness?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... yes, I've been waking up at night wheezing and coughing more than usual."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking your preventer inhaler as prescribed?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I actually stopped the brown inhaler five months ago. It gave me a sore throat, and I felt fine. Now I use the blue one four to five times a day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of hospital admissions or emergency visits for asthma in the past year?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I've never been admitted to hospital or ICU for this."
+  }
+ ],
+ "state": {
+  "trust": 0.7,
+  "unlocked": {
+   "cc_wheeze": "true",
+   "red_flags_asthma": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true",
+   "smoking_social": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "red_flags_asthma": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true"
+  },
+  "asked": {
+   "cc_wheeze": 5,
+   "red_flags_asthma": 2,
+   "triggers": 2,
+   "inhaler_adherence": 2,
+   "smoking_social": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "any chest have or pain tightness",
+   "any breath breathing difficulty experienced have of or shortness",
+   "cough dry have if is it or productive",
+   "any chills during fever have noticed or this time",
+   "any colds had have infections or recent respiratory",
+   "frequently have inhaler more salbutamol than this used usual week",
+   "allergens any as exposure have known odors or recently smoke strong such symptoms that to triggers worsened",
+   "any experienced face have lips of or swelling throat tongue",
+   "activities any breathing difficulty due have or performing speaking to usual",
+   "any as breathlessness coughing due have nighttime noticed or such symptoms to up waking",
+   "are as currently inhaler prescribed preventer taking",
+   "admissions any asthma emergency for have history hospital in of or past visits year"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.7,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "uh",
+    "um",
+    "oh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.315,
+    "drift": [
+     0.077,
+     -0.227,
+     0.455
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "smoking_social",
+     "variant": "true",
+     "text": "Never smoked; drinks a glass of wine on weekends; teaches young children all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Nothing major, just the usual really.",
+  "fix": "Patient could be more specific about increased inhaler use to help doctor assess severity better."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.7,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "red_flags_asthma",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 43,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Nothing major, just the usual really.",
+  "fix": "Patient could be more specific about increased inhaler use to help doctor assess severity better."
+ }
+}

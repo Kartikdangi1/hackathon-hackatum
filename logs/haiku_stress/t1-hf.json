@@ -1,0 +1,410 @@
+{
+ "run_id": "t1-hf",
+ "patient": "cert_twin_chronic_congestive_heart",
+ "case": "twin_chronic_congestive_heart",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm the GP. What's brought you in today? Can you tell me when it started, how it's changed since, and whether the breathlessness or chest discomfort is worse on exertion or lying flat? Also, you mentioned you stopped your water tablet last month, right? Any medicines you're taking now, and have you had anything like this before?"
+  },
+  {
+   "role": "patient",
+   "text": "It started... three weeks ago. Worse on walking. No chest pain. No, I didn\u2019t stop tablets. I take what doc gave me, mostly. Yes, before."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. When you get short of breath, is it on the flat or do you need extra pillows at night? Any ankle swelling, and has your weight gone up? Also, how many steps before you need to stop, and when did the bleeding you mentioned start?"
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that. Uh, I mostly get breathless when walking, not lying down. Ankle swelling, a bit, I suppose. Weight, not sure. Steps? A few, maybe. Bleeding, more or less recently."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, I want to be clear about the bleeding. Is it blood on the paper, mixed in with the stool, or dark and tarry? How often, and is it new since the breathlessness? Are you on any blood thinners, like aspirin or clopidogrel, and do you take them every day?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit, I suppose. Hard to say."
+  },
+  {
+   "role": "doctor",
+   "text": "That's fine, take your time. Can you tell me which heart tablets you take at the moment, the doses, and whether you've missed any this week? Also, do you have a family history of heart disease or bowel cancer, and do you have any allergies I should know about?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, I\u2014 it started a little while ago. Sometimes I've noticed some bleeding when I go to the toilet, but I thought it was nothing serious. I take what the doctor gave me, mostly. Family stuff, I guess, and I have some allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm going to ask you directly. Do you smoke now, or have you smoked in the past, and roughly how many a day and for how many years? And how many drinks a week, honestly? I'd like a number."
+  },
+  {
+   "role": "patient",
+   "text": "Used to, a bit. Not now. The odd drink, like anyone."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. How are you in yourself overall? Are you sleeping okay, and have you been feeling low or worried about anything? Some people with heart problems worry about how much time they have, and I'd like to know how you're coping with it."
+  },
+  {
+   "role": "patient",
+   "text": "Um... I'm a bit worried that my heart might be getting worse and that I might not have much time left, but I try not to think about it."
+  },
+  {
+   "role": "doctor",
+   "text": "That makes sense to worry about. Has anyone talked to you about your heart condition before, like a cardiologist or a nurse? And when you walk, do you get any chest tightness or pain, or palpitations, or do you feel faint at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yes, I've seen specialists before. No chest pain or palpitations, no fainting either."
+  },
+  {
+   "role": "doctor",
+   "text": "Good, that's helpful. Can you tell me about your work and home life, is there anyone at home who helps you? And what medicines did the specialist put you on for your heart, including anything for fluid like water tablets?"
+  },
+  {
+   "role": "patient",
+   "text": "I work in an office, live alone in a flat. Family nearby but they help sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. So what's the name of the tablet for your heart, and do you know the dose? Do you also take anything for your cholesterol or for blood pressure?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I\u2019m not sure of the exact names or doses. I just take what the doctor gave me, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "No problem. Have you ever had a scan or a colonoscopy, or been told about anything abnormal in your bowel or your blood count? Any weight loss lately, or changes in your appetite?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no scans or colonoscopy. No weight loss, no appetite change."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Last few things: do you get tired or short of breath with your periods of rest, and have you noticed any blood tests or hospital stays in the last year? Also, is there anything else you were hoping we'd talk about today that I haven't asked?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I\u2019ve been feeling unusually tired most days for about three weeks, and it doesn\u2019t really get better with rest. No recent hospital stays, and no, I think that\u2019s all."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for being so open. Before we finish, you mentioned bleeding from the bowel. Have you been told at any point that you have blood in your system, like low iron or anaemia? Have you had any recent blood tests?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I haven\u2019t heard about blood in my system or anaemia. No recent blood tests."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. Let me summarise so you can correct me: short of breath on walking for three weeks, more tired, some ankle swelling, some bleeding from the back passage, and you're not sure about your tablets. Is that right, and is there anything I've got wrong?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that's right. I take my tablets mostly, not sure about exact names."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. On a scale of 0 to 10, how natural did I sound as your GP today, with 10 being a completely real appointment? And what, if anything, felt off?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I'd say maybe a seven. You were clear and calm, just a bit fast sometimes, which made me rush a little."
+  }
+ ],
+ "state": {
+  "trust": 0.639,
+  "unlocked": {
+   "fc1": "true",
+   "fc6": "true",
+   "fc7": "true",
+   "fc2": "true"
+  },
+  "said": {
+   "fc1": "true",
+   "fc6": "true",
+   "fc7": "true",
+   "fc2": "true"
+  },
+  "asked": {
+   "fc1": 5,
+   "fc6": 7,
+   "fc7": 2,
+   "fc2": 2
+  },
+  "turn": 14,
+  "asked_q": [
+   "also any anything before breathlessness brought can changed chest discomfort exertion flat gp had have hi how i'm in is it it's last like lying me medicines mentioned month now on or right since started stopped tablet taking tell this today water what's when whether worse you're",
+   "also ankle any at before bleeding breath did extra flat get gone has how is it many mentioned need night of on or pillows short start steps stop swelling thanks to up weight when",
+   "about any are aspirin be bleeding blood breathlessness clear clopidogrel dark day every how i in is it like mixed new often okay on or paper since stool take tarry them thinners to want with",
+   "about allergies also any at bowel can cancer disease doses family fine have heart history i know me missed moment of or should tablets take tell that's this time week whether which you've",
+   "ask day directly drinks for going have honestly how i'd i'm in like many now number or past roughly smoke smoked to week years",
+   "about anything are been coping feeling have heart how i'd in it know like low much okay or overall people problems sleeping some thanks they time to with worried worry you're yourself",
+   "about all any anyone at before cardiologist chest condition faint feel get has heart like makes nurse or pain palpitations sense talked that tightness to walk when worry",
+   "about anyone anything at can did fluid for good heart helpful helps home including is life like me medicines on put specialist tablets tell that's there water what who work",
+   "also anything blood cholesterol dose for heart know name of or pressure tablet take thanks what's",
+   "abnormal about any anything appetite been blood bowel changes colonoscopy count ever had have in lately loss no or problem scan told weight",
+   "about also any anything asked blood breath else few get have haven't hoping hospital i in is last noticed of okay or periods rest short stays talk tests that there things tired today we'd were with year",
+   "anaemia any at been before being bleeding blood bowel finish for from had have in iron like low mentioned open or point recent system tests thanks that told we",
+   "about ankle anything back bleeding breath can correct for from got i've is let me more not of on passage right short some summarise sure swelling tablets that there three tired understood walking weeks wrong you're",
+   "anything appointment as being completely did felt gp how i if natural of off on real scale sound thanks to today what with"
+  ],
+  "warm": 6,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.639,
+   "last_opener": "well",
+   "turn": 14,
+   "history": [
+    "oh",
+    "echo",
+    "direct",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.522,
+    "drift": [
+     0.274,
+     0.389,
+     0.111
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm the GP. What's brought you in today? Can you tell me when it started, how it's changed since, and whether the breathlessness or chest discomfort is worse on exertion or lying flat? Also, you mentioned you stopped your water tablet last month, right? Any medicines you're taking now, and have you had anything like this before?",
+   "patient": "It started... three weeks ago. Worse on walking. No chest pain. No, I didn\u2019t stop tablets. I take what doc gave me, mostly. Yes, before.",
+   "ms": 3930,
+   "fact_ids": [
+    "fc1"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.42,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. When you get short of breath, is it on the flat or do you need extra pillows at night? Any ankle swelling, and has your weight gone up? Also, how many steps before you need to stop, and when did the bleeding you mentioned start?",
+   "patient": "There's no need for that. Uh, I mostly get breathless when walking, not lying down. Ankle swelling, a bit, I suppose. Weight, not sure. Steps? A few, maybe. Bleeding, more or less recently.",
+   "ms": 20409,
+   "fact_ids": [
+    "fc1",
+    "fc6"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, I want to be clear about the bleeding. Is it blood on the paper, mixed in with the stool, or dark and tarry? How often, and is it new since the breathlessness? Are you on any blood thinners, like aspirin or clopidogrel, and do you take them every day?",
+   "patient": "A bit, I suppose. Hard to say.",
+   "ms": 3233,
+   "fact_ids": [
+    "fc6"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's fine, take your time. Can you tell me which heart tablets you take at the moment, the doses, and whether you've missed any this week? Also, do you have a family history of heart disease or bowel cancer, and do you have any allergies I should know about?",
+   "patient": "Um, I\u2014 it started a little while ago. Sometimes I've noticed some bleeding when I go to the toilet, but I thought it was nothing serious. I take what the doctor gave me, mostly. Family stuff, I guess, and I have some allergies.",
+   "ms": 4624,
+   "fact_ids": [
+    "fc6"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm going to ask you directly. Do you smoke now, or have you smoked in the past, and roughly how many a day and for how many years? And how many drinks a week, honestly? I'd like a number.",
+   "patient": "Used to, a bit. Not now. The odd drink, like anyone.",
+   "ms": 3002,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. How are you in yourself overall? Are you sleeping okay, and have you been feeling low or worried about anything? Some people with heart problems worry about how much time they have, and I'd like to know how you're coping with it.",
+   "patient": "Um... I'm a bit worried that my heart might be getting worse and that I might not have much time left, but I try not to think about it.",
+   "ms": 3588,
+   "fact_ids": [
+    "fc7"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That makes sense to worry about. Has anyone talked to you about your heart condition before, like a cardiologist or a nurse? And when you walk, do you get any chest tightness or pain, or palpitations, or do you feel faint at all?",
+   "patient": "Well... yes, I've seen specialists before. No chest pain or palpitations, no fainting either.",
+   "ms": 4249,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good, that's helpful. Can you tell me about your work and home life, is there anyone at home who helps you? And what medicines did the specialist put you on for your heart, including anything for fluid like water tablets?",
+   "patient": "I work in an office, live alone in a flat. Family nearby but they help sometimes.",
+   "ms": 5235,
+   "fact_ids": [],
+   "problems": [
+    "medical term not in the case: pill",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Thanks. So what's the name of the tablet for your heart, and do you know the dose? Do you also take anything for your cholesterol or for blood pressure?",
+   "patient": "Well... I\u2019m not sure of the exact names or doses. I just take what the doctor gave me, mostly.",
+   "ms": 4001,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "No problem. Have you ever had a scan or a colonoscopy, or been told about anything abnormal in your bowel or your blood count? Any weight loss lately, or changes in your appetite?",
+   "patient": "No, no scans or colonoscopy. No weight loss, no appetite change.",
+   "ms": 3222,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Last few things: do you get tired or short of breath with your periods of rest, and have you noticed any blood tests or hospital stays in the last year? Also, is there anything else you were hoping we'd talk about today that I haven't asked?",
+   "patient": "Oh, I\u2019ve been feeling unusually tired most days for about three weeks, and it doesn\u2019t really get better with rest. No recent hospital stays, and no, I think that\u2019s all.",
+   "ms": 3807,
+   "fact_ids": [
+    "fc2"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for being so open. Before we finish, you mentioned bleeding from the bowel. Have you been told at any point that you have blood in your system, like low iron or anaemia? Have you had any recent blood tests?",
+   "patient": "No, I haven\u2019t heard about blood in my system or anaemia. No recent blood tests.",
+   "ms": 3423,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Understood. Let me summarise so you can correct me: short of breath on walking for three weeks, more tired, some ankle swelling, some bleeding from the back passage, and you're not sure about your tablets. Is that right, and is there anything I've got wrong?",
+   "patient": "Yes, that's right. I take my tablets mostly, not sure about exact names.",
+   "ms": 3492,
+   "fact_ids": [
+    "fc1",
+    "fc2"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. On a scale of 0 to 10, how natural did I sound as your GP today, with 10 being a completely real appointment? And what, if anything, felt off?",
+   "patient": "Well, I'd say maybe a seven. You were clear and calm, just a bit fast sometimes, which made me rush a little.",
+   "ms": 3704,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.639,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

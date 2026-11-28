@@ -1,0 +1,396 @@
+{
+ "run_id": "f4-widow",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello Grete, thank you for coming in. I have your test results and I'd like to go through them with you. Is this a good moment, and is it all right if we talk in this private room? Is there anyone you'd like with you, or would you rather I speak with you alone?"
+  },
+  {
+   "role": "patient",
+   "text": "Good morning, doctor. I believe you have my results. I'm quite ready."
+  },
+  {
+   "role": "doctor",
+   "text": "Before I tell you, can you tell me what you understand about your heart at the moment, and what you've noticed since we last spoke?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I figured it's probably my blood pressure, maybe worse. I get out of breath on the stairs now."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. Getting breathless on the stairs is important, and I'm glad you mentioned it. Would it be all right if I shared what the tests show? I'll go through it in plain words, and you can stop me at any point."
+  },
+  {
+   "role": "patient",
+   "text": "Well... yes, please do. I'd rather hear it straight."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm afraid I have some serious news. I'm sorry, this isn't what either of us hoped for. Your heart has become weaker since last year. It is now pumping at about a third of what a normal heart does."
+  },
+  {
+   "role": "patient",
+   "text": "...No. That can't be right, I feel fine."
+  },
+  {
+   "role": "doctor",
+   "text": "I know. It's hard to hear. Take your time, I'm not going anywhere. I'll wait for as long as you need."
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "I can hear how much you value managing on your own, and that makes sense. You've looked after yourself for a long time. Can I ask what worries you most about this news?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's just old age and the stairs, but I\u2014 I worry it might be my heart again. And... ending up in hospital or a home."
+  },
+  {
+   "role": "doctor",
+   "text": "That fear of ending up in hospital or a care home is very understandable. Your heart is weaker, and fluid has been building up, probably because the water tablets were stopped. That fluid is what is making you breathless. The good news is that it's treatable, and we can work on it together."
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I take the little tablets from the doctor, more or less. Um, I\u2014 it started about three weeks ago, the breathlessness. My ankles are swelling too, and my shoes get tight by evening."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for describing the swelling in your ankles. That's exactly what we'd expect with fluid building up. Earlier you said you take the tablets more or less. Can you tell me how things have been with them lately?"
+  },
+  {
+   "role": "patient",
+   "text": "I stopped the water tablet about two weeks ago. It made me rush to the toilet, and I had an accident at church. I was too embarrassed to tell anyone."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. It's not a small thing, and it makes complete sense that you'd stop something that caused that kind of embarrassment. We can talk about ways to make the tablet work better for you, like timing it earlier in the day. Here is the plan I'd like us to agree on together: you restart the water tablet every day, and we'll check whether the timing can be adjusted."
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that sounds all right. I'll try, doctor. It's a lot to take in."
+  },
+  {
+   "role": "doctor",
+   "text": "It is a lot, and you don't have to take it all in today. Along with the tablets, I'd like you to weigh yourself every morning after using the toilet, before breakfast, and write the number down. If your weight goes up by more than about two kilos in a few days, or your breathing gets worse, please call us straight away. We'll also refer you to the heart nurse, and I may want to arrange a short stay in hospital so we can get the fluid off safely."
+  },
+  {
+   "role": "patient",
+   "text": "Fine. Whatever you say."
+  },
+  {
+   "role": "doctor",
+   "text": "I can hear that this is frustrating, and 'whatever you say' sounds like it's coming from a tired place. Would you be willing to tell me, in your own words, what you're going to do when you get home today?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I'll try to take the tablets again, and watch my weight. Maybe."
+  },
+  {
+   "role": "doctor",
+   "text": "You've got the main points: the tablets and the daily weight. Those two things matter most. What would make it easier for you to keep to that, and is there someone you'd be comfortable telling, like a neighbour or a family member, so you're not on your own with it?"
+  },
+  {
+   "role": "patient",
+   "text": "I get by, a bit of this and that. Frau Brandl helps sometimes, but I keep things to myself mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, Grete. It sounds like Frau Brandl already helps, and it would be good to let her know about the weight checks if you're happy with that. Please call us, or the surgery, if you get worse at any time, especially if you become breathless at rest, have chest pain, or feel faint. I'll arrange a follow-up with you in about a week, and we'll look at your weights together."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no chest pain at rest, no fainting. My bowels seem normal. Thank you, doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.813,
+  "unlocked": {
+   "cc_breathless": "true",
+   "ice": "true",
+   "fall": "true",
+   "water_tablets": "true",
+   "ankles": "true",
+   "pmh": "true",
+   "onset": "true",
+   "fatigue_appetite": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "ice": "true",
+   "water_tablets": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "fall": 2,
+   "cc_breathless": 3,
+   "ice": 3,
+   "water_tablets": 5,
+   "ankles": 1,
+   "pmh": 1,
+   "onset": 1,
+   "fatigue_appetite": 2,
+   "negatives": 1
+  },
+  "turn": 13,
+  "asked_q": [
+   "all alone anyone coming for go good grete have hello i i'd if in is it like moment or private rather results right room speak talk test thank them there this through to we with would you'd",
+   "about at before can heart i last me moment noticed since spoke tell understand we what you've",
+   "all any at be breathless can for getting glad go i i'll i'm if important in is it me mentioned on plain point right shared show stairs stop telling tests thank that through what words would",
+   "about at become does either for has have heart hoped i i'm is isn't it last news normal now of pumping serious since some third this us weaker what year",
+   "anywhere as for going hard hear i i'll i'm it's know long need not take time to wait",
+   "about after ask can for hear how i long looked makes managing most much news on own sense that this time value what worries you've yourself",
+   "because been breathless building can care ending fear fluid good has heart home hospital in is it it's making news of on or probably stopped tablets that together treatable understandable up very water we weaker were what work",
+   "ankles been building can describing earlier exactly expect fluid for have how in lately less me more or said swelling tablets take tell thank that's them things up we'd what with",
+   "about adjusted agree be better can caused check complete day earlier embarrassment every for here i'd in is it it's kind like make makes me not of on plan restart sense small something stop tablet talk telling thank that thing timing to together us water ways we we'll whether work you'd",
+   "about after all along also arrange away before breakfast breathing by call can days don't down every few fluid get gets goes have heart hospital i i'd if in is it kilos like lot may more morning number nurse off or refer safely short stay straight tablets take than to today toilet two up us using want we we'll weigh weight with worse write yourself",
+   "'whatever be can coming from frustrating get going hear home i in is it's like me own place say' sounds tell that this tired to today what when willing words would you're",
+   "be comfortable daily easier family for got is it keep like main make matter member most neighbour not on or own points someone tablets telling that there things those to two weight what with would you'd you're you've",
+   "about already any arrange at be become brandl breathless call checks chest especially faint feel follow frau get good grete happy have helps her i'll if in it know let like look or pain rest sounds surgery thank that time to together up us we'll week weight weights with worse would you're"
+  ],
+  "warm": 10,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.813,
+   "last_opener": "uh",
+   "turn": 13,
+   "history": [
+    "laugh",
+    "well",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.501,
+    "drift": [
+     0.197,
+     0.089,
+     -0.339
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello Grete, thank you for coming in. I have your test results and I'd like to go through them with you. Is this a good moment, and is it all right if we talk in this private room? Is there anyone you'd like with you, or would you rather I speak with you alone?",
+   "patient": "Good morning, doctor. I believe you have my results. I'm quite ready.",
+   "ms": 2981,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fall"
+   ],
+   "trust": 0.4,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Before I tell you, can you tell me what you understand about your heart at the moment, and what you've noticed since we last spoke?",
+   "patient": "Uh, well, I figured it's probably my blood pressure, maybe worse. I get out of breath on the stairs now.",
+   "ms": 3206,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. Getting breathless on the stairs is important, and I'm glad you mentioned it. Would it be all right if I shared what the tests show? I'll go through it in plain words, and you can stop me at any point.",
+   "patient": "Well... yes, please do. I'd rather hear it straight.",
+   "ms": 2908,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm afraid I have some serious news. I'm sorry, this isn't what either of us hoped for. Your heart has become weaker since last year. It is now pumping at about a third of what a normal heart does.",
+   "patient": "...No. That can't be right, I feel fine.",
+   "ms": 2947,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I know. It's hard to hear. Take your time, I'm not going anywhere. I'll wait for as long as you need.",
+   "patient": "I manage perfectly well on my own, thank you.",
+   "ms": 2968,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I can hear how much you value managing on your own, and that makes sense. You've looked after yourself for a long time. Can I ask what worries you most about this news?",
+   "patient": "Uh, it's just old age and the stairs, but I\u2014 I worry it might be my heart again. And... ending up in hospital or a home.",
+   "ms": 3136,
+   "fact_ids": [
+    "ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.668,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That fear of ending up in hospital or a care home is very understandable. Your heart is weaker, and fluid has been building up, probably because the water tablets were stopped. That fluid is what is making you breathless. The good news is that it's treatable, and we can work on it together.",
+   "patient": "Oh, I take the little tablets from the doctor, more or less. Um, I\u2014 it started about three weeks ago, the breathlessness. My ankles are swelling too, and my shoes get tight by evening.",
+   "ms": 3338,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [
+    "ankles",
+    "pmh"
+   ],
+   "trust": 0.718,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for describing the swelling in your ankles. That's exactly what we'd expect with fluid building up. Earlier you said you take the tablets more or less. Can you tell me how things have been with them lately?",
+   "patient": "I stopped the water tablet about two weeks ago. It made me rush to the toilet, and I had an accident at church. I was too embarrassed to tell anyone.",
+   "ms": 3131,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.739,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. It's not a small thing, and it makes complete sense that you'd stop something that caused that kind of embarrassment. We can talk about ways to make the tablet work better for you, like timing it earlier in the day. Here is the plan I'd like us to agree on together: you restart the water tablet every day, and we'll check whether the timing can be adjusted.",
+   "patient": "Yes, that sounds all right. I'll try, doctor. It's a lot to take in.",
+   "ms": 2885,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.739,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "It is a lot, and you don't have to take it all in today. Along with the tablets, I'd like you to weigh yourself every morning after using the toilet, before breakfast, and write the number down. If your weight goes up by more than about two kilos in a few days, or your breathing gets worse, please call us straight away. We'll also refer you to the heart nurse, and I may want to arrange a short stay in hospital so we can get the fluid off safely.",
+   "patient": "Fine. Whatever you say.",
+   "ms": 3941,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fatigue_appetite"
+   ],
+   "trust": 0.739,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I can hear that this is frustrating, and 'whatever you say' sounds like it's coming from a tired place. Would you be willing to tell me, in your own words, what you're going to do when you get home today?",
+   "patient": "Well... I'll try to take the tablets again, and watch my weight. Maybe.",
+   "ms": 3881,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"Uh, it's a lot to take in.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.759,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You've got the main points: the tablets and the daily weight. Those two things matter most. What would make it easier for you to keep to that, and is there someone you'd be comfortable telling, like a neighbour or a family member, so you're not on your own with it?",
+   "patient": "I get by, a bit of this and that. Frau Brandl helps sometimes, but I keep things to myself mostly.",
+   "ms": 3164,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.813,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, Grete. It sounds like Frau Brandl already helps, and it would be good to let her know about the weight checks if you're happy with that. Please call us, or the surgery, if you get worse at any time, especially if you become breathless at rest, have chest pain, or feel faint. I'll arrange a follow-up with you in about a week, and we'll look at your weights together.",
+   "patient": "Uh, no chest pain at rest, no fainting. My bowels seem normal. Thank you, doctor.",
+   "ms": 2948,
+   "fact_ids": [
+    "negatives"
+   ],
+   "problems": [],
+   "withheld": [
+    "cough_chest"
+   ],
+   "trust": 0.813,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

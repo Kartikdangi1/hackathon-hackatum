@@ -1,0 +1,410 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "I've been getting awful headaches for the last couple of months and regular painkillers aren't cutting it anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "Are your headaches located in one specific area or do they move around?"
+  },
+  {
+   "role": "patient",
+   "text": "Right side."
+  },
+  {
+   "role": "doctor",
+   "text": "Do the headaches come on suddenly or gradually?"
+  },
+  {
+   "role": "patient",
+   "text": "Gradual, not sudden."
+  },
+  {
+   "role": "doctor",
+   "text": "Are the headaches sharp, throbbing, or dull in nature?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, they're throbbing, mostly behind my right eye."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience nausea or vomiting with your headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I do get a bit nauseous when the headaches hit."
+  },
+  {
+   "role": "doctor",
+   "text": "Do bright lights or loud noises make your headaches worse?"
+  },
+  {
+   "role": "patient",
+   "text": "I need a dark, quiet room when they come on."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any changes in your vision, such as blurriness or seeing flashing lights, during these headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "I see shimmering zigzag lines for about twenty minutes before the headache starts."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any recent head injuries or trauma?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any weakness, numbness, or difficulty speaking or understanding speech during or between headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "No, none of that."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you been under increased stress or had any recent changes in your sleep patterns?"
+  },
+  {
+   "role": "patient",
+   "text": "Probably just too much screen time and stress, right?"
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume caffeine daily, and if so, how much?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, not really thought about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any family members with a history of migraines or similar headaches?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, my uncle died of a brain tumour two years ago, so I'm terrified these headaches mean I have one too. My mum had migraines, though."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking any medications or supplements regularly, including over-the-counter products?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual over-the-counter painkillers when it gets bad."
+  }
+ ],
+ "state": {
+  "trust": 0.54,
+  "unlocked": {
+   "cc_headache": "true",
+   "red_flags_neuro": "true",
+   "aura_assoc": "true",
+   "family_ice": "true",
+   "moh_painkillers": "minimised"
+  },
+  "said": {
+   "cc_headache": "true",
+   "red_flags_neuro": "true",
+   "aura_assoc": "true",
+   "family_ice": "true",
+   "moh_painkillers": "minimised"
+  },
+  "asked": {
+   "cc_headache": 9,
+   "red_flags_neuro": 2,
+   "aura_assoc": 3,
+   "family_ice": 1,
+   "moh_painkillers": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "are area around headaches in located move one or specific they",
+   "come gradually headaches on or suddenly",
+   "are dull headaches in nature or sharp throbbing",
+   "experience headaches nausea or vomiting with",
+   "bright headaches lights loud make noises or worse",
+   "any as blurriness changes during flashing have headaches in lights noticed or seeing such these vision",
+   "any had have head injuries or recent trauma",
+   "any between difficulty during have headaches numbness or speaking speech understanding weakness",
+   "any been changes had have in increased or patterns recent sleep stress under",
+   "caffeine consume daily how if much",
+   "any family have headaches history members migraines of or similar with",
+   "any are counter currently including medications or over products regularly supplements taking"
+  ],
+  "warm": 1,
+  "last": [
+   "moh_painkillers"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.54,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "uh",
+    "direct",
+    "deflect",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.404,
+    "drift": [
+     -0.104,
+     0.965,
+     -0.542
+    ],
+    "last": [
+     "energy:1",
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "family_ice",
+     "variant": "true",
+     "text": "Her uncle died of a brain tumour two years ago, so she is terrified these headaches mean she has a brain tumour too. Her mother also had migraines."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.54,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Well, my uncle died of a brain tumour two years ago, so I'm terrified these headaches mean I have one too. My mum had migraines, though."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Well, my uncle died of a brain tumour two years ago, so I'm terrified these headaches mean I have one too.",
+  "fix": "Delay mentioning the uncle's brain tumour until after establishing more rapport and warmth with the doctor."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.54,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "family_ice",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "minimised"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 42,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Well, my uncle died of a brain tumour two years ago, so I'm terrified these headaches mean I have one too.",
+  "fix": "Delay mentioning the uncle's brain tumour until after establishing more rapport and warmth with the doctor."
+ }
+}

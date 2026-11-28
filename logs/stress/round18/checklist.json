@@ -1,0 +1,344 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any recent weight loss without trying?"
+  },
+  {
+   "role": "patient",
+   "text": "I eat pretty normally, maybe a bit rushed at work."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any changes in your appetite recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, my appetite's about the same, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any changes in your bowel habits or any blood in your stool?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, no, nothing like that, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any chest pain or discomfort?"
+  },
+  {
+   "role": "patient",
+   "text": "Chest pain? No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any shortness of breath or difficulty breathing?"
+  },
+  {
+   "role": "patient",
+   "text": "Breathing feels normal, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any episodes of dizziness or fainting?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, no dizziness or fainting, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any swelling in your legs or feet?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you been experiencing any fevers or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, no fevers or night sweats, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have a history of any chronic illnesses besides mild hypertension?"
+  },
+  {
+   "role": "patient",
+   "text": "No, just the high blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume alcohol or use any recreational drugs?"
+  },
+  {
+   "role": "patient",
+   "text": "I keep it pretty low, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you currently take any medications or supplements regularly?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm not sure how to put it."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take any prescription medications, over-the-counter drugs, or dietary supplements regularly?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, it's just, I don't take anything regularly."
+  }
+ ],
+ "state": {
+  "trust": 0.21,
+  "unlocked": {
+   "vision_infections": "true",
+   "diet_lifestyle": "minimised",
+   "red_flags_dka": "true",
+   "cc_fatigue_osmotic": "true"
+  },
+  "said": {
+   "diet_lifestyle": "minimised",
+   "red_flags_dka": "true"
+  },
+  "asked": {
+   "vision_infections": 1,
+   "diet_lifestyle": 3,
+   "red_flags_dka": 2,
+   "cc_fatigue_osmotic": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "any experienced have loss recent trying weight without",
+   "any appetite changes have in noticed recently",
+   "any blood bowel changes habits have in noticed or stool",
+   "any chest discomfort experienced have or pain",
+   "any breath breathing difficulty experienced have of or shortness",
+   "any dizziness episodes fainting had have of or",
+   "any feet have in legs noticed or swelling",
+   "any been experiencing fevers have night or sweats",
+   "any besides chronic have history hypertension illnesses mild of",
+   "alcohol any consume drugs or recreational use",
+   "any currently medications or regularly supplements take",
+   "any counter dietary drugs medications or over prescription regularly supplements take"
+  ],
+  "warm": 0,
+  "last": [
+   "diet_lifestyle"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.21,
+   "last_opener": "sigh",
+   "turn": 12,
+   "history": [
+    "direct",
+    "sigh",
+    "uh",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.393,
+     -0.708,
+     -0.68
+    ],
+    "last": [
+     "breath:1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    },
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags_dka",
+     "variant": "true",
+     "text": "No nausea, no vomiting, no stomach pain, no confusion, and breathing feels normal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags_dka",
+     "variant": "true",
+     "text": "No nausea, no vomiting, no stomach pain, no confusion, and breathing feels normal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.21,
+   "problems": [
+    "medical term not in the case: tablet"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I eat pretty normally, maybe a bit rushed at work.",
+  "fix": "Include mention of his diet habits (energy drinks and fast food) earlier when discussing lifestyle to provide fuller context."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.21,
+  "said": [
+   [
+    "diet_lifestyle",
+    "minimised"
+   ],
+   [
+    "red_flags_dka",
+    "true"
+   ]
+  ],
+  "naturalness": 67,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I eat pretty normally, maybe a bit rushed at work.",
+  "fix": "Include mention of his diet habits (energy drinks and fast food) earlier when discussing lifestyle to provide fuller context."
+ }
+}

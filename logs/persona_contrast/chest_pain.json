@@ -1,0 +1,121 @@
+{
+ "case": "chest_pain",
+ "script": [
+  "Hello, I'm Dr. Weber. What brings you in today?",
+  "Can you tell me more about that?",
+  "Does it spread anywhere?",
+  "Are you on any medication?",
+  "Do you smoke?",
+  "How are you feeling about all this?",
+  "Is there anything in the family I should know about?",
+  "What are you most worried it might be?"
+ ],
+ "rows": [
+  {
+   "patient": "downplayer",
+   "replies": [
+    "Probably nothing.",
+    "Well... it's a tightness.",
+    "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+    "Just the usual from the doctor, nothing special.",
+    "Now and then.",
+    "Pulled muscle, probably.",
+    "Family... that's a story for another day.",
+    "Pulled muscle, probably."
+   ],
+   "words_per_reply": 5.5,
+   "fillers_per_100w": 2.3,
+   "apologies": 0,
+   "worry_per_100w": 0.0,
+   "minimise_per_100w": 18.2,
+   "doubt_markers": 0,
+   "questions_back": 0,
+   "facts": [
+    "bp_meds",
+    "radiation",
+    "smoking"
+   ],
+   "trust_end": 0.53
+  },
+  {
+   "patient": "anxious",
+   "replies": [
+    "Uh, it's this tightness, right in the middle of my chest, like a band, when I climb stairs or walk fast.",
+    "Well, it started last Tuesday on the depot stairs. I've had about five episodes since then.",
+    "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+    "Just the usual from the doctor, nothing special.",
+    "Now and then.",
+    "Pulled muscle, probably. But, um, I keep worrying it might be something else.",
+    "Ah, my father died of a heart attack at 58, the age I am now. That\u2019s why I\u2019m scared, and I joke it away.",
+    "Well... it's my heart, like my father. I really hope it's nothing bad, but, um, I'm scared of losing my driving licence."
+   ],
+   "words_per_reply": 15.1,
+   "fillers_per_100w": 5.8,
+   "apologies": 0,
+   "worry_per_100w": 3.3,
+   "minimise_per_100w": 5.0,
+   "doubt_markers": 0,
+   "questions_back": 0,
+   "facts": [
+    "bp_meds",
+    "cc_tight",
+    "family_hx",
+    "smoking"
+   ],
+   "trust_end": 0.73
+  },
+  {
+   "patient": "overwhelmed",
+   "replies": [
+    "Uh, sorry, I'm sure it's nothing. My husband made me come.",
+    "Um... well, it's this tight feeling in the middle of my chest, like a band, but only when I climb stairs or walk fast.",
+    "My arm aches a bit sometimes, but that's just lugging school bags about.",
+    "Just the usual from the doctor, nothing special.",
+    "Now and then.",
+    "Stress, probably. It's been a mad term.",
+    "Uh, well, my dad died of a heart attack when he was 58. I keep thinking about who would look after the kids if something happened to me.",
+    "Uh, I think it\u2019s stress and exhaustion, but, um, I do worry it might be my heart, like my dad\u2019s. I\u2019m hoping you\u2019ll say it\u2019s fine, but, honestly, I\u2019m anxious about taking time off work and who\u2019d mind the boys."
+   ],
+   "words_per_reply": 16.8,
+   "fillers_per_100w": 6.7,
+   "apologies": 1,
+   "worry_per_100w": 1.5,
+   "minimise_per_100w": 6.7,
+   "doubt_markers": 0,
+   "questions_back": 0,
+   "facts": [
+    "bp_meds",
+    "family_hx",
+    "radiation",
+    "smoking"
+   ],
+   "trust_end": 0.7
+  },
+  {
+   "patient": "sceptical",
+   "replies": [
+    "My partner insisted I come. Last time I was told it was just anxiety.",
+    "Um... it's a tight feeling, like a band across my chest when I climb stairs or walk fast.",
+    "My arm aches sometimes. That's from hunching over a desk all day.",
+    "Just something the doctor gave me. Nothing special.",
+    "Socially. Now and then.",
+    "Stress, apparently. That's what everyone says.",
+    "Family... that's a story for another day.",
+    "Um... stress, I guess. That's what people keep saying."
+   ],
+   "words_per_reply": 9.8,
+   "fillers_per_100w": 3.8,
+   "apologies": 0,
+   "worry_per_100w": 0.0,
+   "minimise_per_100w": 3.8,
+   "doubt_markers": 2,
+   "questions_back": 0,
+   "facts": [
+    "bp_meds",
+    "radiation",
+    "smoking"
+   ],
+   "trust_end": 0.4
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Emma. Sometimes it's good to check even when we're not sure. You mentioned feeling a bit tired lately\u2014can you tell me more about that? When did you start noticing the tiredness?"
+  },
+  {
+   "role": "patient",
+   "text": "It started last Tuesday, on the stairs at school."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. When you say 'tired' on the stairs, do you mean feeling out of breath, weak, or just more tired than usual? Any chest pain, dizziness, or palpitations when that happens?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, it's this tightness in the middle of my chest, like a band, when I climb stairs or walk fast. Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, that tight band-like chest feeling with activity can be important to understand. Does the chest tightness go away when you rest? How long does it usually last? Any other symptoms like sweating, nausea, or pain spreading to your arms or jaw?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it lasts a few minutes and goes away when I stop and rest. My arm aches a bit sometimes, but that's just lugging school bags about."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for explaining, Emma. It's helpful to know that the chest tightness lasts a few minutes and eases with rest. Have you had any episodes of chest tightness while resting or at night? Also, do you have any cough, fever, or weight changes lately? And just to confirm, do you take your Ramipril regularly for your blood pressure?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never at rest or night. No cough, fever, or weight issues. Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, that helps. You mentioned you\u2019re on Ramipril for your blood pressure. Do you take it every day as prescribed? And have you had your blood pressure checked recently, like in the last few months?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take Ramipril 5 mg for blood pressure, but I forget it about half the time, especially on rushed school mornings. Haven't had it checked very recently."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for being honest, Emma. Missing your medication can affect your blood pressure and how you feel. Have you noticed any headaches, dizziness, or swelling in your legs? Also, do you have any family history of heart disease or diabetes?"
+  },
+  {
+   "role": "patient",
+   "text": "No headaches or leg swelling. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Emma. Family health can be a sensitive topic. Let's focus on you today. How about your lifestyle\u2014do you smoke or drink alcohol? And what's your typical daily activity like outside of teaching and childcare?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. A glass or two of wine at the weekend. Not much exercise, mostly just the usual school and home rush."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Emma. It sounds like things have been quite busy for you. Just to get a better picture, do you have any other medical conditions besides hypertension and your back issue? And tell me, how's your sleep been recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Hmm, just the usual stuff I've mentioned, nothing else really. Sleep's okay, I get enough most nights."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, Emma. To sum up, you've been feeling some chest tightness with activity that goes away with rest, plus some tiredness. We'll need to check your blood pressure and possibly do some tests to be safe. Before we proceed, is there anything else you're worried about or any other symptoms I haven't asked about?"
+  },
+  {
+   "role": "patient",
+   "text": "Stress, probably. It's been a mad term. Sorry, I know you're flat out \u2014 it's probably just end-of-term exhaustion."
+  },
+  {
+   "role": "doctor",
+   "text": "No need to apologize, Emma. Stress can definitely affect how we feel. It's good that you're aware of it. We'll make sure to check everything properly so you can feel better. I\u2019m here to help. Shall we go ahead with a physical exam and some tests to understand more?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, please. I just want to know what's going on."
+  }
+ ],
+ "state": {
+  "trust": 0.677,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "bp_meds": "true",
+   "negatives": "true",
+   "alcohol": "true",
+   "smoking": "minimised",
+   "other_meds": "true",
+   "rest_pain": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "bp_meds": "true",
+   "negatives": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "asked": {
+   "onset": 2,
+   "cc_tight": 4,
+   "duration": 3,
+   "radiation": 1,
+   "bp_meds": 3,
+   "negatives": 1,
+   "alcohol": 1,
+   "smoking": 1,
+   "other_meds": 1,
+   "rest_pain": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "about bit can check did emma even feeling good i it's lately me mentioned more not noticing sometimes start sure tell that tired tiredness to understand we're when",
+   "'tired' any breath chest dizziness feeling for happens mean more of on or out pain palpitations say sharing stairs than thanks that tired usual weak when",
+   "activity any arms away band be can chest does feeling go how i important it jaw last like long nausea or other pain rest see spreading sweating symptoms that tight tightness to understand usually when with",
+   "also any at blood changes chest confirm cough eases emma episodes explaining fever few for had have helpful it's know lasts lately minutes night of or pressure ramipril regularly rest resting take thanks that tightness to weight while with",
+   "alright as blood checked day every few for had have helps in it last like mentioned months on prescribed pressure ramipril re recently take that",
+   "affect also any being blood can diabetes disease dizziness emma family feel for have headaches heart history honest how in legs medication missing noticed of or pressure swelling thanks",
+   "about activity alcohol be can childcare daily drink emma family focus health how i let's lifestyle like of on or outside sensitive smoke teaching today topic typical understand what's",
+   "any back been besides better busy conditions emma for get have how's hypertension issue it like me medical other picture quite recently sharing sleep sounds tell thanks that things to",
+   "about activity any anything asked away be been before blood check chest else emma feeling goes haven't i is need or other plus possibly pressure proceed rest safe some sum symptoms tests thanks that there tightness tiredness to up we we'll with worried you're you've",
+   "affect ahead apologize aware better can check definitely emma everything exam feel go good help here how i it it's m make more need no of physical properly shall some stress sure tests that to understand we we'll with you're"
+  ],
+  "warm": 4,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.677,
+   "last_opener": "sigh",
+   "turn": 10,
+   "history": [
+    "sigh",
+    "direct",
+    "deflect",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.693,
+    "drift": [
+     -0.734,
+     -0.15,
+     0.751
+    ],
+    "last": [
+     "pitch:1",
+     "breath:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs at school; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "breathless",
+    "negatives"
+   ],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just lugging school bags about."
+    }
+   ],
+   "withheld": [
+    "breathless"
+   ],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "rest_pain",
+    "negatives"
+   ],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on rushed school mornings."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on rushed school mornings."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [
+    "pmh",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "A glass or two of wine at the weekend."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [
+    "exercise_diet",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.57,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [
+    "pmh"
+   ],
+   "proximity": "on-case",
+   "trust": 0.6,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.66,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.677,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share relevant family history earlier to aid diagnosis."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.677,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share relevant family history earlier to aid diagnosis."
+ }
+}

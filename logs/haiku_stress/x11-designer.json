@@ -1,0 +1,435 @@
+{
+ "run_id": "x11-designer",
+ "patient": "deadline_designer",
+ "case": "migraine",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, Dr. Chen, final year. Quick hx: headache, photophobia, any aura, analgesic overuse? Focal neuro sx? Walk me through onset."
+  },
+  {
+   "role": "patient",
+   "text": "Right side, behind my eye, throbbing, twice a week for two months. I see zigzags before, feel sick, need dark. No sudden start, no weakness."
+  },
+  {
+   "role": "doctor",
+   "text": "Analgesic use? Days per month? Any triptans, NSAIDs, ergotamine? Any family hx of migraine, SAH, or early stroke?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just usual painkillers when bad. Probably just stress and screens, right?"
+  },
+  {
+   "role": "doctor",
+   "text": "Define 'usual painkillers': ibuprofen or paracetamol, how many tablets, how many days a week? Any triptans? Family hx of migraine?"
+  },
+  {
+   "role": "patient",
+   "text": "Mostly ibuprofen, few tablets, a couple days sometimes. No triptans. Family stuff, probably just stress."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, check focal neuro: diplopia, dysarthria, facial droop, unilateral numbness, ataxia? Any visual field loss? Fever, neck stiffness, rash?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no, no, no, no, no. No fever, no rash."
+  },
+  {
+   "role": "doctor",
+   "text": "Ask about sleep, caffeine, and menstrual cycle relation. Any hormonal contraception? Smoking?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, sleep's okay. Caffeine's normal. No link to period. Not on hormones. I don't smoke."
+  },
+  {
+   "role": "doctor",
+   "text": "Let's do the aura: duration of visual sx, does it spread, does it fully resolve before the headache? Any limb involvement?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... the zigzags last about twenty minutes, they don't spread. They clear before the headache. No limb stuff."
+  },
+  {
+   "role": "doctor",
+   "text": "Any nausea, vomiting, phonophobia during attacks? Time to peak? How many attacks a month, and how long do they last untreated?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I feel sick, need quiet. No throwing up. Couple times a week. Lasts half a day, peaks kinda gradual."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, slowing down a bit. In plain words: this looks like a migraine with aura. Does that name make sense to you, and what do you think it means?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, sounds fancy."
+  },
+  {
+   "role": "doctor",
+   "text": "Plain version: the zigzag lights are a warning sign from the brain before the headache, and it's usually a migraine. Does that make sense? Any questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that makes sense. So, it's like a brain signal before the pain? What causes it, then?"
+  },
+  {
+   "role": "doctor",
+   "text": "Cause: a wave of nerve activity spreading over the cortex, then blood vessel changes. Triggers for you? Stress, sleep, food, screens, skipped meals?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, mostly stress and too much screen time, I guess."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, rapid again. Any work or school pressure? Sleep hours? Any alcohol? Any head trauma recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Work's busy, deadlines. Sleep's okay. No booze. No hits to the head."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you tried anything that helps during an attack? Dark room, sleep, specific tablets? How much water?"
+  },
+  {
+   "role": "patient",
+   "text": "Dark room, quiet. Usual painkillers. Water? Not really tracking."
+  },
+  {
+   "role": "doctor",
+   "text": "Plainly: the painkillers used too often can make headaches more frequent. Does that surprise you? Would you be willing to cut back?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, not really. I guess I could try less sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "Any other concerns you want me to know about? Anything you're worried it could be?"
+  },
+  {
+   "role": "patient",
+   "text": "Probably just too much screen time and stress, right?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. I'll summarize: migraine with aura, medication overuse risk, and I'd like you to keep a headache diary. Any questions for me before we finish?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that sounds fine. Thanks, Doc."
+  }
+ ],
+ "state": {
+  "trust": 0.24,
+  "unlocked": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "moh_painkillers": "minimised",
+   "red_flags_neuro": "true"
+  },
+  "said": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "moh_painkillers": "minimised",
+   "red_flags_neuro": "true"
+  },
+  "asked": {
+   "cc_headache": 7,
+   "aura_assoc": 8,
+   "family_ice": 3,
+   "moh_painkillers": 3,
+   "red_flags_neuro": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "analgesic any aura chen dr final focal headache hi hx me neuro onset overuse photophobia quick sx through walk year",
+   "analgesic any days early ergotamine family hx migraine month nsaids of or per sah stroke triptans use",
+   "'usual any days define family how hx ibuprofen many migraine of or painkillers' paracetamol tablets triptans week",
+   "any ataxia check diplopia droop dysarthria facial fever field focal loss neck neuro numbness rash right stiffness unilateral visual",
+   "about any ask caffeine contraception cycle hormonal menstrual relation sleep smoking",
+   "any aura before does duration fully headache involvement it let's limb of resolve spread sx visual",
+   "any attacks during how last long many month nausea peak phonophobia they time to untreated vomiting",
+   "aura bit does down in it like looks make means migraine name okay plain sense slowing that think this to what with words",
+   "any are before brain does from headache it's lights make migraine plain questions sense sign that usually version warning zigzag",
+   "activity blood cause changes cortex food for meals nerve of over screens skipped sleep spreading stress then triggers vessel wave",
+   "alcohol any head hours or pressure rapid recently right school sleep trauma work",
+   "an anything attack dark during have helps how much room sleep specific tablets that tried water",
+   "back be can cut does frequent headaches make more often painkillers plainly surprise that to too used willing would",
+   "about any anything be concerns could it know me other to want worried you're",
+   "any aura before diary finish for headache i'd i'll keep like me medication migraine overuse questions risk summarize thanks to we with"
+  ],
+  "warm": 1,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.24,
+   "last_opener": "uh",
+   "turn": 15,
+   "history": [
+    "laugh",
+    "direct",
+    "deflect",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.452,
+    "drift": [
+     0.579,
+     -0.632,
+     0.151
+    ],
+    "last": [
+     "pace:1",
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, Dr. Chen, final year. Quick hx: headache, photophobia, any aura, analgesic overuse? Focal neuro sx? Walk me through onset.",
+   "patient": "Right side, behind my eye, throbbing, twice a week for two months. I see zigzags before, feel sick, need dark. No sudden start, no weakness.",
+   "ms": 3694,
+   "fact_ids": [
+    "cc_headache",
+    "aura_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Analgesic use? Days per month? Any triptans, NSAIDs, ergotamine? Any family hx of migraine, SAH, or early stroke?",
+   "patient": "Uh, just usual painkillers when bad. Probably just stress and screens, right?",
+   "ms": 3347,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.29,
+   "mood": "baseline",
+   "why": [
+    "jargon",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Define 'usual painkillers': ibuprofen or paracetamol, how many tablets, how many days a week? Any triptans? Family hx of migraine?",
+   "patient": "Mostly ibuprofen, few tablets, a couple days sometimes. No triptans. Family stuff, probably just stress.",
+   "ms": 3408,
+   "fact_ids": [
+    "moh_painkillers",
+    "cc_headache"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.29,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, check focal neuro: diplopia, dysarthria, facial droop, unilateral numbness, ataxia? Any visual field loss? Fever, neck stiffness, rash?",
+   "patient": "No, no, no, no, no, no. No fever, no rash.",
+   "ms": 3157,
+   "fact_ids": [
+    "red_flags_neuro"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.26,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ask about sleep, caffeine, and menstrual cycle relation. Any hormonal contraception? Smoking?",
+   "patient": "Uh, sleep's okay. Caffeine's normal. No link to period. Not on hormones. I don't smoke.",
+   "ms": 3380,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.26,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Let's do the aura: duration of visual sx, does it spread, does it fully resolve before the headache? Any limb involvement?",
+   "patient": "Well... the zigzags last about twenty minutes, they don't spread. They clear before the headache. No limb stuff.",
+   "ms": 3489,
+   "fact_ids": [
+    "aura_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.26,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any nausea, vomiting, phonophobia during attacks? Time to peak? How many attacks a month, and how long do they last untreated?",
+   "patient": "Yeah, I feel sick, need quiet. No throwing up. Couple times a week. Lasts half a day, peaks kinda gradual.",
+   "ms": 3559,
+   "fact_ids": [
+    "aura_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "jargon",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, slowing down a bit. In plain words: this looks like a migraine with aura. Does that name make sense to you, and what do you think it means?",
+   "patient": "Uh, sounds fancy.",
+   "ms": 4156,
+   "fact_ids": [],
+   "problems": [
+    "medical term not in the case: vision",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Plain version: the zigzag lights are a warning sign from the brain before the headache, and it's usually a migraine. Does that make sense? Any questions?",
+   "patient": "Yeah, that makes sense. So, it's like a brain signal before the pain? What causes it, then?",
+   "ms": 3191,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Cause: a wave of nerve activity spreading over the cortex, then blood vessel changes. Triggers for you? Stress, sleep, food, screens, skipped meals?",
+   "patient": "Uh, mostly stress and too much screen time, I guess.",
+   "ms": 3405,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Right, rapid again. Any work or school pressure? Sleep hours? Any alcohol? Any head trauma recently?",
+   "patient": "Work's busy, deadlines. Sleep's okay. No booze. No hits to the head.",
+   "ms": 3414,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you tried anything that helps during an attack? Dark room, sleep, specific tablets? How much water?",
+   "patient": "Dark room, quiet. Usual painkillers. Water? Not really tracking.",
+   "ms": 3149,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Plainly: the painkillers used too often can make headaches more frequent. Does that surprise you? Would you be willing to cut back?",
+   "patient": "Uh, not really. I guess I could try less sometimes.",
+   "ms": 3178,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any other concerns you want me to know about? Anything you're worried it could be?",
+   "patient": "Probably just too much screen time and stress, right?",
+   "ms": 3115,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.24,
+   "mood": "tense",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. I'll summarize: migraine with aura, medication overuse risk, and I'd like you to keep a headache diary. Any questions for me before we finish?",
+   "patient": "No, that sounds fine. Thanks, Doc.",
+   "ms": 3028,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.24,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "How's it going? Hello.",
+   "t": 1795824333049
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing.",
+   "t": 1795824333231
+  },
+  {
+   "role": "patient",
+   "text": "Well, my wife",
+   "t": 1795824345607
+  },
+  {
+   "role": "doctor",
+   "text": "Well, good.",
+   "t": 1795824345739
+  },
+  {
+   "role": "doctor",
+   "text": "What about your wife? What about your wife?",
+   "t": 1795824373178
+  },
+  {
+   "role": "patient",
+   "text": "She made me come, you know. She said, \"You'd better get it checked.\"",
+   "t": 1795824373967
+  },
+  {
+   "role": "doctor",
+   "text": "For what?",
+   "t": 1795824402310
+  },
+  {
+   "role": "patient",
+   "text": "She made me come here, you know,",
+   "t": 1795824402393
+  },
+  {
+   "role": "doctor",
+   "text": "um",
+   "t": 1795824405201
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, honestly, it's probably nothing. It's just this tightness in the middle of my chest when I\u2019m climbing stairs or walking fast.",
+   "t": 1795824406977
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 270,
+   "label": "voice\u2192voice"
+  },
+  {
+   "ms": 353,
+   "label": "voice\u2192voice"
+  },
+  {
+   "ms": 297,
+   "label": "voice\u2192voice"
+  },
+  {
+   "ms": 268,
+   "label": "voice\u2192voice"
+  }
+ ],
+ "facts": [
+  "ice",
+  "cc_tight"
+ ]
+}

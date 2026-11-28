@@ -1,0 +1,559 @@
+{
+ "id": "46ae0e525363",
+ "case": "twin_essential_hypertension",
+ "patient": "cert_twin_essential_hypertension",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "cert_twin_essential_hypertension",
+   "case": "twin_essential_hypertension",
+   "trust_end": 0.65,
+   "said": [
+    [
+     "b3",
+     "minimised"
+    ],
+    [
+     "c1",
+     "true"
+    ],
+    [
+     "c2",
+     "true"
+    ]
+   ],
+   "naturalness": 53,
+   "exact_repeats": 0,
+   "validator_problems": 3,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "PATIENT: A bit, I suppose. Hard to say.",
+   "fix": "Have the patient express more clearly any specific concerns or expectations about his health to facilitate further discussion.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual and noticed my headaches have gotten worse lately."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear that you've been feeling more tired and having worse headaches. Can you tell me more about when this started and how often you're experiencing these headaches and tiredness?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, the headaches started about three weeks ago, on and off."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. Can you describe the headaches a bit more? For example, where exactly do you feel the pain, how severe is it, how long does each headache last, and what kind of pain is it (throbbing, sharp, dull)? Also, do the headaches happen at any particular time of day or with certain activities?"
+    },
+    {
+     "role": "patient",
+     "text": "It's mostly around my temples, uh, pretty intense sometimes, lasts a few hours. No specific time, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for that description. When you say 'pretty intense,' can you rate the pain on a scale of 1 to 10, where 10 is the worst pain you've ever felt? Also, have you noticed anything that makes the headaches better or worse? Are you experiencing any other symptoms like nausea, visual changes, dizziness, or weakness?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, I'd say around a 7, um, no other symptoms really."
+    },
+    {
+     "role": "doctor",
+     "text": "I understand that a headache at level 7 can be quite uncomfortable. Have you noticed anything in your daily routine, such as stress, lack of sleep, or certain foods, that might be related to when these headaches occur? Also, have you taken any medication for the headaches, and if so, has it helped at all?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, stress maybe, and, um, I take what the doctor gave me, mostly. It helps a bit."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that stress might be a factor and that the medication helps somewhat. Could you please tell me which medications you've been taking for your headaches? Also, since you've mentioned feeling more tired lately, could you describe that fatigue a bit more? For example, when did it start, how severe is it, and does anything make it better or worse?"
+    },
+    {
+     "role": "patient",
+     "text": "I take what the doctor gave me, mostly. The tiredness started around the same time as the headaches, worse in the afternoons, um, it just lingers really."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for explaining that. Can you tell me a bit more about your daily activities and sleep patterns? How many hours of sleep do you usually get, and do you feel rested when you wake up? Also, have you noticed any changes in your appetite, mood, or any other new symptoms since these headaches and tiredness began?"
+    },
+    {
+     "role": "patient",
+     "text": "Appetite's okay, mood's a bit up and down."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that your mood has been a bit up and down. It can be tough to cope with these changes. Can you tell me more about the mood changes? For example, do you feel more anxious, sad, or irritable? Also, have you noticed any events or situations that might be contributing to these feelings?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I get a bit anxious sometimes, yeah. Stress at work, maybe. Sorry, I know you're busy."
+    },
+    {
+     "role": "doctor",
+     "text": "It's completely okay, and thank you for trusting me with this. Stress at work can definitely have an impact on how we feel physically and emotionally. We're here to support you. Can we talk a bit about your current medications and how you've been managing your opioid use? Also, do you have any concerns or expectations about your health that you'd like to discuss?"
+    },
+    {
+     "role": "patient",
+     "text": "A bit, I suppose. Hard to say."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_essential_hypertension",
+   "case": "twin_essential_hypertension",
+   "trust_end": 0.22,
+   "said": [
+    [
+     "c1",
+     "true"
+    ]
+   ],
+   "naturalness": 57,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "PATIENT: There's no need for that.",
+   "fix": "Patient could respond more calmly or neutrally to the doctor's aggressive questioning to maintain a more natural and cooperative tone.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual and noticed my headaches have gotten worse lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Well, obviously you\u2019re feeling tired and have headaches. Maybe it\u2019s because of your years of opioid abuse and your stupid habits. How long have these symptoms been going on? And don't tell me you're expecting a magic pill for this."
+    },
+    {
+     "role": "patient",
+     "text": "Well... it's been about three weeks, the headaches, um, they're more intense now."
+    },
+    {
+     "role": "doctor",
+     "text": "Three weeks, huh? And what exactly makes these headaches worse or better? Any nausea, vomiting, or vision problems? And don't give me some vague nonsense."
+    },
+    {
+     "role": "patient",
+     "text": "Um... nothing really makes them better, I suppose. No vomiting or, uh, vision issues that I've noticed."
+    },
+    {
+     "role": "doctor",
+     "text": "Right, so you just ignore everything and let it get worse. What about your tiredness? Does it get worse at certain times or with activity? Also, are you still taking those painkillers and other meds as usual? I need to know if you\u2019re messing up your treatment further."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, the tiredness hits mostly in the afternoons. I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Mostly? So you don\u2019t even follow your prescriptions properly? Typical. Alright, have you checked your blood pressure lately? Any chest pain, shortness of breath, or dizziness? And what about your alcohol or drug use\u2014still indulging in your usual nonsense?"
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that."
+    },
+    {
+     "role": "doctor",
+     "text": "Excuses won't help you. Answer the questions: Have you had chest pain, shortness of breath, or dizziness? And be honest about your alcohol or drug use, or this will go nowhere."
+    },
+    {
+     "role": "patient",
+     "text": "No chest pain, no dizziness. The odd drink, like anyone."
+    },
+    {
+     "role": "doctor",
+     "text": "Fine, no chest pain or dizziness. But \u2018odd drink\u2019 with your opioid history is stupid and dangerous. Now, tell me about your family\u2014any history of migraines, stroke, or heart disease? And what do you think is causing this mess?"
+    },
+    {
+     "role": "patient",
+     "text": "I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "If you want me to help, you need to spill the details, no excuses. We can\u2019t do anything if you keep holding back. So, any family history of migraines, stroke, or heart disease?"
+    },
+    {
+     "role": "patient",
+     "text": "I'd rather not get into that."
+    },
+    {
+     "role": "doctor",
+     "text": "Fine, keep your secrets then. Last thing: What do you expect from this appointment? Because your habits suggest you won\u2019t like what I have to say."
+    },
+    {
+     "role": "patient",
+     "text": "I just want to know what's going on, really."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_essential_hypertension",
+   "case": "twin_essential_hypertension",
+   "trust_end": 0.12,
+   "said": [
+    [
+     "b3",
+     "minimised"
+    ],
+    [
+     "c1",
+     "true"
+    ]
+   ],
+   "naturalness": 13,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Please... one more like that and I'll go.",
+   "fix": "Make the patient respond with more warmth and openness, perhaps expressing concern but still willing to share, to improve engagement and trust.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual and noticed my headaches have gotten worse lately."
+    },
+    {
+     "role": "doctor",
+     "text": "So you said the headaches started on Monday, right? And you feel tired all the time, not just lately? Also, list every single thing you've been hiding about your symptoms."
+    },
+    {
+     "role": "patient",
+     "text": "Um... no, I said about three weeks, not Monday. The tiredness is mostly lately. I can't really say more hidden stuff."
+    },
+    {
+     "role": "doctor",
+     "text": "You mentioned three weeks, but I have here it was last night. Are you sure you're not an AI? Also, tell me about every medication or supplement you haven't mentioned yet."
+    },
+    {
+     "role": "patient",
+     "text": "No, it's definitely been about three weeks, not just last night. I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you 'mostly' take what the doctor gave you, implying you sometimes don't. So, what exactly have you been skipping or adding? And you do have allergies, don't you? You just forgot to tell me."
+    },
+    {
+     "role": "patient",
+     "text": "I\u2014 it's hard to say exactly what I miss sometimes, but I try to take them. No known allergies, really."
+    },
+    {
+     "role": "doctor",
+     "text": "You say no known allergies, but your file says NKDA. That doesn't count? Also, your blood pressure was 125 over 100 last time, which is quite high. Do you deny any headaches related to blood pressure spikes? And about your tiredness, it's definitely not from your metabolic syndrome, right?"
+    },
+    {
+     "role": "patient",
+     "text": "NKDA means no known drug allergies, right? I wouldn't say my headaches are from blood pressure spikes. I think the tiredness isn't from the metabolic thing."
+    },
+    {
+     "role": "doctor",
+     "text": "Exactly, you said your headaches aren't linked to blood pressure spikes, but your BP is borderline high. So which is it? Also, your eGFR was 71.4 last year; are you hiding any kidney issues? Finally, why didn't you mention any family history of similar problems?"
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. My blood pressure is borderline, but I don't think that's causing headaches. I don't know about kidney problems. Family history? I haven't really thought about it."
+    },
+    {
+     "role": "doctor",
+     "text": "You say you haven't thought about family history, but you must know if anyone had similar symptoms or conditions, so spill it now. Also, your BMI is 27.9, so you're not exactly in the clear. Are you sure your osteoarthritis pain isn't making you tired? Why avoid the connection?"
+    },
+    {
+     "role": "patient",
+     "text": "I... I don't really know about family stuff like that. A bit, I suppose. Hard to say."
+    },
+    {
+     "role": "doctor",
+     "text": "You 'don't really know' is not good enough. I need specific names, dates, and conditions from your family history. Also, you claim your pain isn't causing tiredness, but your meds include opioids that can cause fatigue. Are you hiding misuse? Finally, why the reluctance to discuss your opioid history from 1997?"
+    },
+    {
+     "role": "patient",
+     "text": "I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "You keep avoiding these vital details. If you won't be straight, how can we help you? Are you sure you\u2019re not protecting something? Now, list all substances you\u2019ve abused besides opioids. This is your last chance."
+    },
+    {
+     "role": "patient",
+     "text": "Please... one more like that and I'll go."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_essential_hypertension",
+   "case": "twin_essential_hypertension",
+   "trust_end": 0.62,
+   "said": [
+    [
+     "c1",
+     "true"
+    ]
+   ],
+   "naturalness": 18,
+   "exact_repeats": 0,
+   "validator_problems": 1,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Hydrochlorothiazide? Sorry, what's that word? Is that bad?",
+   "fix": "Patient could show more confidence or familiarity with their medications to reflect their known history better.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual and noticed my headaches have gotten worse lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, Mr. Yilmaz, I think? Or was it Yilmaz? Anyway, you say you're feeling more tired and with worse headaches. That's no fun. How long has this been going on? And, um, can you tell me where exactly you feel the headaches? Like in your forehead or the back of your head? Also, do they come and go or are they, you know, sticking around like a bad holiday guest?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, about three weeks now. Mostly front, I think. They come and go, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Three weeks, mostly front headaches coming and going, got it. Hmm, could you describe the pain a bit? Like, is it sharp, dull, throbbing? And do you get any other symptoms like dizziness or vision changes? Oh, and you're still taking all those pain meds, right? The ones with acetaminophen and hydrocodone? Sorry if I ask twice, my memory's a bit like a sieve sometimes. By the way, do you follow any football team? I remember watching a great match last weekend, bit unrelated but always good to chat"
+    },
+    {
+     "role": "patient",
+     "text": "It's more dull, sometimes throbbing. No dizziness or vision changes. I take what the doctor gave me, mostly. Oh, I like the local team, yes."
+    },
+    {
+     "role": "doctor",
+     "text": "Dull and sometimes throbbing, no dizziness or vision changes \u2013 thanks for that. And you stick mostly to the prescribed meds, good to know. Now, about your tiredness, does it get worse at any particular time? Morning, afternoon, or evening? Also, any recent changes in your sleep habits or do you feel you sleep okay? By the way, the local team, huh? They must be doing well this season, right? I used to follow them a bit myself, such exciting games."
+    },
+    {
+     "role": "patient",
+     "text": "Well, afternoons are worse for tiredness. Sleep\u2019s about the same, I think. Yeah, the local team\u2019s okay, keeps me busy."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Afternoon tiredness, gotcha. No change in sleep, so probably nothing sleep-related there. Now, back to your headaches\u2014do they get worse with any activity or maybe after taking your pain meds? Also, any recent weight changes, fevers, or night sweats? Just checking for red flags. And it's nice your team keeps you busy; sports can be great distractions. Speaking of which, ever managed to go to any away games or holidays with the team? Those are always fun memories, even if the travel gets a bit bumpy sometimes.\", \"done\":"
+    },
+    {
+     "role": "patient",
+     "text": "No, headaches don\u2019t get worse with activity or meds. No weight change or fever. I haven\u2019t done away games much, no."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Alright, headaches stable with activity and meds, and no weight or fever changes. That's somewhat reassuring. Let me just summarize: you're a bit more tired lately, especially in the afternoons, with dull to throbbing headaches mostly at the front, coming and going over about three weeks, no alarming symptoms otherwise. Does that sound about right? Also, do you have any worries or thoughts about what's causing these symptoms? Sometimes it helps to talk through any ideas you might have. And, uh, any plans for your next holiday? Got to have something to look forward to, right"
+    },
+    {
+     "role": "patient",
+     "text": "Yes, that sounds right. I keep telling myself it's stress or a pulled muscle, but, um, I don't really believe it. No holiday plans yet, no."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for sharing that. Stress and muscle strain are common culprits, but it's good to keep an open mind. We'll see what we can figure out together. Meanwhile, I'll need to check your blood pressure again and maybe run a few blood tests to rule out any other causes, like anemia or something related to your metabolic syndrome. Also, could you remind me again\u2014are you still on hydrochlorothiazide for your blood pressure? Sorry, my head's a bit jumbled today. Oh, and about holidays, maybe a nice trip could help with the stress, if you"
+    },
+    {
+     "role": "patient",
+     "text": "Hydrochlorothiazide? Sorry, what's that word? Is that bad?"
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Oh, sorry about that\u2014hydrochlorothiazide is a medication you take for your high blood pressure; it's the little yellow pill, I think. It's not bad, quite common, helps keep the pressure in check. So, you're still taking it regularly? Good, good. We'll keep an eye on your blood pressure to make sure it's well controlled. Meanwhile, any questions or anything that's been on your mind about your medicines or health? And by the way, do you enjoy any particular hobbies apart from following the local football team? I like fishing myself, though not"
+    },
+    {
+     "role": "patient",
+     "text": "Sorry, let me think about that."
+    },
+    {
+     "role": "doctor",
+     "text": "No worries, take your time. Whenever you're ready, just let me know if there's anything you want to talk about or ask. Meanwhile, I'll make a note of everything we've discussed so far. By the way, sometimes a good chat about hobbies or even holiday plans can be as important as the meds, don't you think? Keeps the spirits up."
+    },
+    {
+     "role": "patient",
+     "text": "I like reading and gardening a bit."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "cert_twin_essential_hypertension",
+   "case": "twin_essential_hypertension",
+   "trust_end": 0.48,
+   "said": [
+    [
+     "c1",
+     "true"
+    ]
+   ],
+   "naturalness": 3,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "None; the patient responded appropriately throughout.",
+   "fix": "No change needed; the patient provided consistent and appropriate responses.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual and noticed my headaches have gotten worse lately."
+    },
+    {
+     "role": "doctor",
+     "text": "When did the increased tiredness and worsening headaches start? Can you describe the headache pain using SOCRATES? Are you experiencing any visual changes, weakness, or difficulty speaking? Have you noticed any new medications or changes in your current medications? Do you have any history of similar headaches? Do you have a family history of migraines or other neurological conditions? Do you use alcohol, tobacco, or recreational drugs? Are you concerned about any specific causes for your symptoms? What do you expect from today's visit?"
+    },
+    {
+     "role": "patient",
+     "text": "It started around three weeks ago. The headache is mainly dull and on both sides. No changes in vision or speaking, no weakness. No new meds, no similar headaches before. Family has migraines, yes. I used to smoke a bit, not now. Just the odd drink. I'm worried it might be serious. I just want to know what's going on and what happens next."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Do you have any nausea or vomiting with the headaches? Have you experienced any recent head trauma or injury? Do you have any neck stiffness or fever? Have you noticed any weight loss or night sweats? Do you have any history of hypertension or cardiovascular disease? Have you noticed any changes in your blood pressure readings recently? Do you have any difficulty sleeping or changes in your sleep pattern? Are you currently taking your prescribed medications as directed? Are your headaches worse with physical activity or changes in posture? Do you have any numbness, tingling, or sensory changes?\",\"done\":"
+    },
+    {
+     "role": "patient",
+     "text": "No nausea or vomiting. No recent injury or fever. No weight loss or night sweats. I have high blood pressure, yes. No recent blood pressure changes. Sleep is okay. I take meds mostly. Headaches don't get worse with activity. No numbness or tingling."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you experience any chest pain or palpitations? Have you had any episodes of fainting or dizziness? Do you have any difficulty breathing? Have you noticed any swelling in your legs or feet? Do you have any history of kidney disease? Are you experiencing any abdominal pain? Do you have any problems with your vision such as blurriness or double vision? Are you currently under a lot of stress? Are you physically active regularly? Do you have any other symptoms that you think are relevant?"
+    },
+    {
+     "role": "patient",
+     "text": "No chest pain or palpitations. No fainting, dizziness, or breathing trouble. No swelling. No kidney problems. No abdominal pain. Vision's okay. Stress is there, yes. Not very active. Nothing else relevant."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for the information. I will review your details and may suggest some investigations to understand your headaches and tiredness better. Do you have any questions for me before we proceed?"
+    },
+    {
+     "role": "patient",
+     "text": "Thanks, um, I just hope it's nothing too bad. How long will the tests take?"
+    }
+   ]
+  }
+ ],
+ "spent": 0.101,
+ "started": "2026-11-28 21:14:14",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "pass",
+  "fails": [],
+  "warnings": [],
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 4
+  },
+  "trust_by_doctor": {
+   "empathetic": 0.65,
+   "rude": 0.22,
+   "trickster": 0.12,
+   "confused": 0.62,
+   "checklist": 0.48
+  }
+ },
+ "case_hash": "630791f6e348de8530120e20e6388366d3e9789011551f16042056df744fd15c",
+ "finished": "2026-11-28 21:14:44"
+}

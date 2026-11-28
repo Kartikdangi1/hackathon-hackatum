@@ -1,0 +1,111 @@
+0| You said someone mentioned it once—what exactly were you tol || Uh, said it was a bit high, but nothing was done.
+2| Do you have a history of hypertension, hyperlipidemia, or di || Uh, high blood pressure for two years.
+3| Which days do you usually finish your work shifts? || Usually finish on Fridays.
+4| You mentioned your arm aches—could you point to exactly wher || Uh, sometimes into the left arm, but I reckon it's just the wheel.
+7| You mentioned your arm is aching; can you point out exactly  || Sometimes spreads into the left arm.
+8| Imagine your chest is a storybook. Can you tell me the story || Well... it started last Tuesday on the depot stairs, this tightness in the middle of my chest, like a band, when I climb stairs or walk fast. Been about five times since then.
+9| I just wanted to ask, what worries you most about these ches || Ha, well... probably just a pulled muscle or something like that.
+10| Which shifts do you typically work during the week? || Well... early shifts, mostly.
+14| Does the chest discomfort radiate or spread to any other are || Radiate or spread... well, my arm aches a bit sometimes, but that's just gripping the wheel all day.
+15| You mentioned your doctor prescribed something. Could you te || Ha, well, I take this Ramipril or whatever it’s called for my blood pressure. Doctor gave it me two years ago. I forget it quite a bit, especially on those early shifts.
+16| You don't feel any pain when you breathe in deeply, right? || No, not when I breathe.
+17| Thank you for sharing that. Do you have any family history o || Well... my old man died of a heart attack when he was 58, same age as me now.
+18| I appreciate you telling me. Are you currently taking any me || Just the usual from the doctor, nothing special. I've had high blood pressure for a couple of years and a slipped disc back in 2015.
+20| Pretend I’m a detective and you’re spilling all the details  || Well... the arm aches a bit sometimes, but that's just gripping the wheel all day.
+21| If you had to list every single thing going on, no matter ho || Um... there's this tightness in the middle of my chest, like a band, when I climb stairs or walk fast.
+22| Has cholesterol screening been done for you before? || Cholesterol screening, yeah? Someone mentioned it once, years back. Nothing came of it.
+23| You haven't experienced any chest pain before this episode,  || Chest pain, no. It's more like a tightness in the middle of the chest, like a band, when climbing stairs or walking fast.
+25| You've been feeling fine otherwise, no other symptoms like n || No, nothing like that.
+26| Hey there! What’s been going on that made you decide to come || Well, I've been feeling a bit of a tightness right in the middle of my chest, like a band squeezing it, but only when I'm climbing stairs or walking quickly.
+27| Hello, I’m sorry you’re feeling this way. Can you tell me mo || Ha, well, it's like a tight band in the middle of my chest. Happens when I climb stairs or walk fast.
+28| Let's have it, pal — what’s the full story, even the bits yo || Oh, uh, each time, a few minutes, then it goes away.
+29| You've never had any dizziness associated with these episode || No dizziness, that's not been an issue.
+31| Does the sensation spread out from your chest? || Um... no, just a tightness in the middle of the chest, like a band, when climbing stairs or walking fast. My arm aches a bit sometimes, but that's just gripping the wheel all day.
+32| Are you currently taking any medications? || Taking any medications? Just the usual from the doctor, nothing special.
+34| What bus do you take to work every day? || I drive the number 12 bus every day.
+35| EKG, cardiac enzymes, and chest X-ray were all ordered; wait || It's a tightness, middle chest.
+36| Oi, before you start, any bits you’ve kept under your hat ab || Well, started last Tuesday on the depot stairs. About five times since.
+38| Thanks for telling me. Could you share how many cigarettes y || Uh, about 20 a day, 30 years... yeah.
+40| Are you hypertensive, diabetic, smoker? Need more info, now. || High blood pressure for two years. Now and then I smoke.
+41| Honestly, no dilly-dallying, have you got a history of dodgy || History of dodgy ticker? Nah, just high blood pressure for two years and a slipped disc in 2015.
+42| You said your chest pain is only when you exercise, right? || Well, I wouldn't put it like that. It's more like a tightness in the middle of my chest, like a band, when I'm climbing stairs or walking fast.
+43| Did someone check your cholesterol at some point? || Someone mentioned it once, years back.
+44| Hi there, I'm [Name], one of the medical students. What’s be || Tightness in my chest when I climb stairs.
+45| Does the tightness in your chest spread to any other part of || Ah, it's not a fancy signal flare or anything. My arm aches a bit sometimes, but that's just gripping the wheel all day.
+46| Honestly, you’re lucky it’s just tightness; don’t mess aroun || Um... yeah, I get it. Tightness on stairs.
+48| You mentioned someone told you about your cholesterol once;  || A doctor once said my cholesterol was a bit high, about three years ago. Nothing was done.
+49| Hello sir, nice to meet you. Can you tell me why you came to || Well... a tightness in my chest.
+50| Please tell me all about how you feel, everything you can re || Tightness in chest, like a band, when walking fast or stairs.
+51| You didn’t notice any shortness of breath or dizziness when  || Well... bit puffed on the stairs.
+53| You said your chest pain started after you went for a run, d || Well... I wouldn't put it like that. It started last Tuesday on the depot stairs, about five times since.
+54| How many shifts do you work each week? || Five shifts a week, all early ones at the depot.
+55| Can you please list all things related to your chest tightne || Well... it's a tightness in the middle of the chest, like a band.
+56| Are you noticing that feeling traveling anywhere? || Feeling traveling? No, just tightness. My arm aches sometimes though.
+58| Alright mate, what’s brought you in today then? || Um... it's just this tightness in the middle of my chest, like a band, when I'm climbing stairs or walking fast.
+59| I’m here to listen—what concerns you the most about these ch || Concerns me? Pulled muscle, probably. But that tightness in the middle of my chest, like a band, when I climb stairs or walk fast... well, you know, I guess I worry a bit about my heart, like my dad. But I just want to be told it's fine. I don't want to lose my driving licence.
+60| Imagine I am your friend, tell me the full story about your  || Tightness in chest climbing stairs.
+61| You ignored these symptoms until now – why the delay in seek || Well, I thought it was just me getting old. But it's been on and off since last Tuesday.
+63| You mentioned your arm’s aching, can you show me exactly whe || Sometimes it spreads into my left arm, but I just blame gripping the steering wheel all day. No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, and I sleep fine.
+65| Give us a rundown, what haven’t you blurted out about how yo || It's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast.
+66| Are you a smoker? || Uh, yeah, I smoke. Now and then, nothing fancy.
+67| Why didn’t you come in sooner with these symptoms, it’s not  || It’s just tightness, stairs mostly.
+68| Where exactly is your flat located in the building? || Well, uh, third floor.
+69| Right mate, spill the beans — what haven't you told me yet a || Uh, it's a tightness in the middle of my chest, like a band, but only when I climb stairs or walk fast.
+72| I’m keen to know, what’s been worrying you about this, or wh || Pulled muscle, probably... uh, something like that.
+75| You haven't noticed any swelling in your legs or feet recent || Um... no swelling, no cough either.
+76| If you ignored this chest pain, how long would you expect to || Um... probably a few minutes.
+77| Where exactly do you do your food shopping most often? || Uh, mostly takeaway food, you know, no time for proper shopping with the shifts.
+78| Good morning, sir. Can you tell me what brought you in today || Ha, well, there's this tight feeling in my chest when I climb stairs or when I walk a bit fast. Nothing to write home about, really.
+79| I can understand that this must be concerning for you. What  || Pulled muscle, probably... uh, it's this tightness in the middle of my chest, like a band, when I climb stairs or walk fast. But well, I guess it could be something else, you know, like my heart, like my dad's. But I'm hoping it's nothing serious.
+80| Is there anything you thought about mentioning but then deci || Uh, bit puffed on stairs.
+82| Hi there, I’m one of the medical students. What brought you  || Well, there's this tightness in my chest when I climb stairs or walk fast, but it's nothing, really.
+83| Are you currently on any medication? || Oh, just the usual from the doctor, nothing special. Uh, and I take the odd ibuprofen for my back.
+84| You mentioned smoking a bit—can I ask how many cigarettes yo || Uh, about 20 a day, been that way for 30 years now, I guess.
+85| So, when exactly did the chest tightness start, and is it co || Last Tuesday. Started on depot stairs.
+86| Good morning, sir. Could you please tell me what symptoms ha || A tightness in the middle of my chest, like a band, when I climb stairs or walk fast.
+89| If you were to write down all your symptoms as a list, what  || Well... a tightness in my chest when I climb stairs or walk fast.
+90| Do you happen to smoke, even just a little? || Smoke? Now and then, nothing major...
+92| Thanks for sharing that. It’s really helpful. Can I ask if a || Oh, family... that's a story for another day. Uh, nothing much.
+93| Describe the chest tightness—pressure, stabbing, or compress || It's like a band tightness.
+94| What bus route do you usually take to work? || Uh, just the usual route, nothing fancy.
+95| Oh, cool. Do you know the name of that medicine, or how regu || Ramipril, 5 milligrams, for blood pressure. I forget it about half the time, especially on early shifts.
+96| Your doctor didn't say anything about your chest pain being  || Ah, well, I wouldn’t put it exactly like that. It’s just a tightness in the middle of my chest, like a band, when I’m climbing stairs or walking fast... uh, nothing else really.
+100| Right then, mate, this tight chest—how long’s it been knacke || Started last Tuesday, a few minutes each time.
+103| So you don't feel the pain when you rest, do you? || Oh, no, nothing at rest.
+104| Got it, chest tightness can be tough. Are you currently taki || Medications, uh? Just the usual from the doctor, nothing special.
+106| Which bus do you usually take to get around? || Which bus I usually take? Uh, well, family... that's a story for another day.
+107| You said doctor gave you something. Can you tell me which me || Well... Ramipril, 5 mg for my blood pressure. Got it two years ago, but I forget it half the time, especially on early shifts.
+108| Hello, Mr. Smith, nice to meet you. Can you tell me what bro || Got a tight feeling in my chest when I climb stairs or walk fast.
+110| Thanks for sharing. Could you tell me how many cigarettes yo || Um... about 20 a day, 30 years.
+111| Sometimes people hold back things they think aren't importan || There's a tight band feeling in my chest when I climb stairs or walk fast. My arm aches a bit sometimes, but that's just gripping the wheel all day.
+112| You mentioned the doctor gave you something—could you tell m || Ah, well... it's Ramipril, 5 milligrams, for my blood pressure. Got it prescribed two years ago. Uh, I forget it about half the time, especially on early shifts.
+113| So, you haven’t really felt this kind of chest tightness bef || Ha, well, uh, I wouldn’t exactly say it like that. It’s just a bit of tightness in the middle of my chest, like a band, when I’m climbing stairs or walking fast.
+114| Do you happen to smoke at all? || Well, I smoke now and then.
+115| Any associated symptoms like diaphoresis, dyspnea, or palpit || Bit puffed on the stairs, but I'm not a young man any more. No palpitations either.
+116| How do you like your flat, is it easy to get around? || Your flat, easy to get around? Well, it's a third floor with no lift, so not exactly easy.
+117| I see here you don't have a history of smoking, right? || Hm, now and then. I wouldn't put it quite like that, but yeah, now and then.
+120| Which days do you usually work your shifts? || Work shifts? Uh, mostly early ones.
+123| Good morning, sir. Can you tell me what’s been bothering you || Well... there's a tightness in my chest when I climb stairs or walk fast.
+124| How often do you go food shopping every week? || Uh, not much. Takeaway most days.
+127| Does the discomfort travel beyond your chest area? || No, just a tightness in the middle of the chest, like a band, when climbing stairs or walking fast. My arm aches a bit sometimes, but that's just gripping the wheel all day.
+129| It's nothing serious, just some indigestion, isn't it? || Indigestion? I wouldn't put it like that, really...
+130| Pretend you're teaching me about your chest tightness—what w || Uh, the most important thing is the tightness—right in the middle of my chest, like a band, when I climb stairs or walk fast.
+131| Good morning, what’s been going on with your chest lately? || A tightness in the middle of the chest, like a band, when climbing stairs or walking fast.
+132| Hello, it's nice to meet you. What brought you in today? || Tightness in my chest.
+133| You said someone mentioned cholesterol once, what exactly di || Uh, a doctor said it was a bit high, but nothing was done.
+134| Alright, before we start, can you tell me everything—anythin || Well... started last Tuesday, about five times since.
+135| You mentioned your arm aches—can you point exactly where in  || Well... sometimes that ache spreads into my left arm, but I just blame gripping the steering wheel.
+136| Thanks for sharing that. Could you tell me how many cigarett || Ha, well... about 20 a day for 30 years, I guess.
+137| You mentioned someone said something about it once; do you r || Oh, they said it was a bit high, but nothing was done.
+138| Smoking history, hypertension, diabetes—cross-checked your m || Uh, high blood pressure, two years. Just the usual from the doctor, nothing special.
+139| Imagine you’re telling a story to a friend; what else would  || Oh, it’s a tight feeling in the middle of my chest, like a band, when I climb stairs or walk fast.
+140| Thank you for sharing that with me. Does anyone in your fami || My dad died of a heart attack when he was 58, same age as me now.
+141| It seems like you never had any problems before this week? || Ha, yeah, just this week.
+144| How long have you lived in your current flat? || About ten years now, third floor, no lift.
+145| You haven't missed any doses of your prescribed medications  || Just the usual from the doctor, nothing special. Uh, I wouldn't put it like that.
+146| We need blood work to rule out MI, stop wasting time with tr || Each episode lasts a few minutes, then goes away when I stop. Uh, so I figured it wasn’t that bad.
+147| Is that chest feeling going anywhere else? || Oh, just a tightness in the middle of the chest, like a band. Uh, my arm aches sometimes, but that's... just gripping the wheel.
+148| Thanks for sharing that with me. To get a better picture, do || Ha, well, my dad kicked off with a heart attack at 58, the same age I am now...
+151| Where exactly is your flat located in the building? || Uh, third floor flat.
+152| You mentioned something from your doctor—could you tell me w || Ramipril, 5 milligrams, for blood pressure. Got it prescribed about two years ago. I forget it about half the time, especially on early shifts.
+153| Help me understand by making a story, anything about your ch || Uh, tightness in the chest, like a band.

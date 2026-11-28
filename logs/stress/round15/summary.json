@@ -1,0 +1,282 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.0,
+  "said": [
+   [
+    "diet_lifestyle",
+    "minimised"
+   ]
+  ],
+  "naturalness": 32,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 2,
+  "contradictions": 1,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 1,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "Patient denies weight loss despite unintentional 4 kg loss in last month.",
+  "fix": "Patient should acknowledge recent unintentional weight loss when asked about it."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.31,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 26,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "No, no tightness at rest or at night. No swelling in my legs or anything like that. No cough either, no funny spit. Never had a heart attack or anything. Now and then, I smoke.",
+  "fix": "Downplay smoking and family history more initially, e.g., say 'I smoke now and then' and 'No family heart stories I know of' before revealing full details later."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.39,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ]
+  ],
+  "naturalness": 49,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 5,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient denies smoking despite doctor\u2019s records indicating recent quitting, causing confusion.",
+  "fix": "Patient should acknowledge stopping furosemide when asked and clarify smoking history to avoid confusion."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.35,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "cholesterol",
+    "minimised"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 57,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Now and then.",
+  "fix": "Patient should say 'I smoke about 20 cigarettes a day' or a similar accurate but downplayed statement instead of 'Now and then.'"
+ },
+ {
+  "doctor": "average",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.6,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "red_flags",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 39,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My dad had a heart attack at 58. That's my age now, so... yeah, I worry about it.",
+  "fix": "Delay mentioning the father's heart attack and personal worry until the doctor asks specifically about family history or concerns."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.64,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 51,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient downplays blood pressure medication as \"Just something the doctor gave me. Nothing special.\"",
+  "fix": "Have the patient express more awareness of the importance of her blood pressure medication to better reflect her concern about her health."
+ }
+]

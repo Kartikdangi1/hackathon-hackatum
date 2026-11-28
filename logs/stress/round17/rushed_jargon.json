@@ -1,0 +1,419 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Since when do you get dyspnoea on exertion, angina or chest pain? Is it at rest or just on activity? Orthopnoea or paroxysmal nocturnal dyspnoea? Any swelling in legs or sudden weight gain? Any palpitations or dizziness? Any fever or cough? List your current meds and any adherence issues. Allergies? Smoking, alcohol? Family history of heart disease? What do you think this could be about, any new concerns?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it started about three weeks ago. I get breathless after just one flight of stairs now. No chest pain, just a dry tickly cough in the evenings. My ankles have swollen up, tight shoes by evening, better after a night's rest. I sleep propped up on three pillows, sometimes wake breathless at night. I take the little tablets from the doctor, more or less. No allergies, never smoked, just a small glass of sherry on Sundays. Old age, I expect."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. Breathlessness on minimal exertion, orthopnoea with multiple pillows, PND, ankle oedema, dry cough \u2014 signs of decompensated heart failure. Confirm current meds adherence: Furosemide, Bisoprolol, Ramipril \u2014 dose and timing? Weight gain recently? Any chest pain on exertion or rest? Any dizziness or syncope? Any recent infections, fevers? Any urinary symptoms or fluid intake changes? Family history of sudden cardiac death or arrhythmias?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take your Furosemide daily without missing doses? Any recent change in diuretic or other meds? Have you weighed yourself recently? How much fluid do you drink per day? Any new symptoms: chest pain, palpitations, dizziness, syncope? Any fever or signs of infection? Any urinary symptoms? Does anyone at home help with your meds? Family history of cardiac disease or sudden death?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "All right. Have you noticed your weight increasing over the last weeks? Any swelling spreading above the ankles? Any chest pain during exertion or rest? Any palpitations or dizziness? Any fevers, chills, or cough worsening? Does your neighbour help with medications? Any family history of heart issues? Your expectations or concerns about these symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain, no palpitations, no fever, just a bit tired, is all."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Any recent hospital admissions or emergency visits for heart failure or other issues? Any worsening kidney function or electrolyte abnormalities previously? Diet changes or salt intake increase? Any use of NSAIDs or OTC meds? How much do you weigh now compared to 6 months ago? Do you understand the importance of daily weights and fluid restriction in your heart failure? Do you have a support system at home? What do you expect from today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "I get by, a bit of this and that. I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "Noted. Your weight now? Any recent changes in medication doses or new drugs? Can you describe your daily fluid intake? Any recent laboratory tests done? Do you monitor your blood pressure or heart rate at home? Any difficulties performing daily activities or worsening fatigue? Any nocturnal cough frequency or sputum production? Any history of deep vein thrombosis or pulmonary embolism? Do you have any questions or concerns about your heart failure management?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I don\u2019t really keep track of my weight. My energy\u2019s a bit low, but that\u2019s normal at my age. The cough is dry in the evenings, no sputum. No clots or anything like that, I don\u2019t think. I just want to get the stairs easier, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. We'll do some exams and possibly labs to assess your heart failure status. Meanwhile, any chest pain or worsening breathlessness before next visit? Any sudden swelling or dizziness? Worth revisiting meds adherence and diet. Any questions? Otherwise I'll proceed with examination now."
+  },
+  {
+   "role": "patient",
+   "text": "Well, no chest pain or anything, just the breathlessness as before. No sudden swelling or dizzy spells. I suppose that\u2019s all for now, thank you."
+  }
+ ],
+ "state": {
+  "trust": 0.4,
+  "unlocked": {
+   "cough_chest": "true",
+   "onset": "true",
+   "ankles": "true",
+   "smoking_alcohol": "true",
+   "water_tablets": "minimised",
+   "cc_breathless": "true",
+   "pmh": "true",
+   "diet_salt": "minimised",
+   "fatigue_appetite": "minimised"
+  },
+  "said": {
+   "onset": "true",
+   "cough_chest": "true",
+   "ankles": "true",
+   "smoking_alcohol": "true",
+   "water_tablets": "minimised",
+   "cc_breathless": "true",
+   "diet_salt": "minimised",
+   "fatigue_appetite": "minimised"
+  },
+  "asked": {
+   "cough_chest": 5,
+   "onset": 3,
+   "ankles": 6,
+   "smoking_alcohol": 1,
+   "water_tablets": 5,
+   "cc_breathless": 2,
+   "ice": 1,
+   "pmh": 2,
+   "diet_salt": 1,
+   "fatigue_appetite": 1
+  },
+  "turn": 7,
+  "asked_q": [
+   "about activity adherence alcohol allergies angina any at be chest concerns cough could current disease dizziness dyspnoea exertion family fever gain get heart history in is issues it legs list meds new nocturnal of on or orthopnoea pain palpitations paroxysmal rest since smoking sudden swelling think this weight what when",
+   "adherence ankle any arrhythmias bisoprolol breathlessness cardiac changes chest confirm cough current death decompensated dizziness dose dry exertion failure family fevers fluid furosemide gain heart history infections intake meds minimal multiple oedema of on or orthopnoea pain pillows pnd ramipril recent recently rest signs sudden symptoms syncope timing understood urinary weight with",
+   "any anyone at cardiac change chest daily day death disease diuretic dizziness does doses drink family fever fluid furosemide have help history home how in infection meds missing much new of or other pain palpitations per recent recently signs sudden symptoms syncope take urinary weighed with without yourself",
+   "about above all ankles any chest chills concerns cough dizziness does during exertion expectations family fevers have heart help history increasing issues last medications neighbour noticed of or over pain palpitations rest right spreading swelling symptoms these weeks weight with worsening",
+   "abnormalities admissions ago any at changes compared daily diet electrolyte emergency expect failure fluid for from function have heart home hospital how importance in increase intake issues kidney meds months much now nsaids of okay or otc other previously recent restriction salt support system to today's understand use visit visits weigh weights what worsening",
+   "about activities any at blood can changes concerns cough daily deep describe difficulties done doses drugs embolism failure fatigue fluid frequency have heart history home in intake laboratory management medication monitor new nocturnal noted now of or performing pressure production pulmonary questions rate recent sputum tests thrombosis vein weight worsening",
+   "adherence any assess before breathlessness chest diet dizziness examination exams failure heart i'll labs meanwhile meds next now or otherwise pain possibly proceed questions revisiting some status sudden swelling to understood visit we'll with worsening worth"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.4,
+   "last_opener": "well",
+   "turn": 7,
+   "history": [
+    "direct",
+    "echo",
+    "uh",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.58,
+    "drift": [
+     -0.59,
+     0.937,
+     -0.056
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small glass of sherry on Sundays."
+    }
+   ],
+   "withheld": [
+    "ice",
+    "fatigue_appetite",
+    "water_tablets",
+    "allergies",
+    "negatives"
+   ],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [
+    "orthopnoea",
+    "fatigue_appetite"
+   ],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": [
+    "repeats a sentence you already said (\"I take the little tablets from the doctor, more or less.\"); say something new or less"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": [
+    "empty reply"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [
+    "ice",
+    "fatigue_appetite"
+   ],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said her heart was a bit weak. Hip arthritis. No diabetes known."
+    },
+    {
+     "id": "diet_salt",
+     "variant": "minimised",
+     "text": "I get by, a bit of this and that."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [
+    "fatigue_appetite",
+    "fall",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said her heart was a bit weak. Hip arthritis. No diabetes known."
+    }
+   ],
+   "withheld": [
+    "fall",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.4,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I take the little tablets from the doctor, more or less.",
+  "fix": "Make the patient express more clearly any concerns or difficulties with medication adherence to improve communication."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.4,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "diet_salt",
+    "minimised"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I take the little tablets from the doctor, more or less.",
+  "fix": "Make the patient express more clearly any concerns or difficulties with medication adherence to improve communication."
+ }
+}

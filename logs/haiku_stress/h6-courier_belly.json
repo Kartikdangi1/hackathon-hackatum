@@ -1,0 +1,394 @@
+{
+ "run_id": "h6-courier_belly",
+ "patient": "courier_belly",
+ "case": "appendicitis",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Morning. So this stomach trouble has been going on for years now, right? Tell me when it started."
+  },
+  {
+   "role": "patient",
+   "text": "Nah, it started just yesterday afternoon. Around my belly button, a dull ache at first."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so yesterday's ache. You said belly button. Has it moved since, or has it stayed right there?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yeah, it moved down to the lower right side this morning. Then it got sharp."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so the pain went lower right and got sharp, which is classic appendix stuff. You're not really surprised, are you? You've probably had your appendix out already, haven't you?"
+  },
+  {
+   "role": "patient",
+   "text": "I wouldn\u2019t put it like that. No, haven\u2019t had it out before."
+  },
+  {
+   "role": "doctor",
+   "text": "Fair enough. So on a scale of one to ten, it's maybe a four, given it's only been a day? Nothing too bad."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Not much more to it."
+  },
+  {
+   "role": "doctor",
+   "text": "Not much to it. Okay. Any fever, been vomiting, or stool changes? Be honest, I'm guessing it's just a bit of a bug."
+  },
+  {
+   "role": "patient",
+   "text": "Well... I threw up once this morning after the pain started. No diarrhoea or anything though."
+  },
+  {
+   "role": "doctor",
+   "text": "So one vomit, no diarrhoea. You didn't have a fever then, right? Your temperature was normal this morning?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I didn\u2019t check my temperature."
+  },
+  {
+   "role": "doctor",
+   "text": "You didn't check it, but you felt fine otherwise, no chills? Be straight with me, you're not a doctor, so you can't really tell if you're hot."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, no chills or anything."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. Now, you're a courier, right? So you've been lifting parcels and sitting in the van all day. I'm guessing that's what set this off."
+  },
+  {
+   "role": "patient",
+   "text": "It got worse hitting bumps in the van, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Hitting bumps made it worse. Right, so earlier you said it was a dull ache. Now you're telling me it's sharp. Which is it, dull or sharp?"
+  },
+  {
+   "role": "patient",
+   "text": "It started dull, then got sharp."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Any medications you're taking? Anything for the pain, or any blood thinners, or the usual stuff? I assume you're just on nothing, right?"
+  },
+  {
+   "role": "patient",
+   "text": "Took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "Which painkillers, what dose, and when? And are you allergic to anything? I'm sure you're not, you seem like a healthy guy."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I took six ibuprofen tablets since last night, empty stomach. No allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Six ibuprofen on an empty stomach, that's not so bad. You're fine on those, right? Your dad had stomach stuff too, didn't he? Something like that runs in families."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, fine with the ibuprofen. My dad? Not sure, never really thought about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. And you smoke or drink? Be honest, everyone in your job does a bit of both, so don't worry about judgment."
+  },
+  {
+   "role": "patient",
+   "text": "Drink a bit, smoke sometimes, nothing heavy."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. So I'm thinking this is probably your appendix, and you'll need surgery today. You're fine with that, right? You don't really want to wait it out at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2014 I'm just hoping for antibiotics, really."
+  }
+ ],
+ "state": {
+  "trust": 0.47,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "aggravating": "true",
+   "gi_assoc": "true",
+   "self_meds": "true"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "gi_assoc": "true",
+   "self_meds": "true"
+  },
+  "asked": {
+   "cc_pain_migration": 7,
+   "aggravating": 2,
+   "gi_assoc": 3,
+   "self_meds": 3,
+   "ice_surgery": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "been for going has it me morning now on right started stomach tell this trouble when years",
+   "ache belly button has it moved okay or right said since stayed there yesterday's",
+   "already appendix are classic got had haven't is lower not out pain probably really right sharp stuff surprised went which you're you've",
+   "bad been day enough fair four given it's maybe nothing of on one only scale ten to too",
+   "any be been bit bug changes fever guessing honest i'm it it's much not of okay or stool to vomiting",
+   "diarrhoea didn't fever have morning no normal one right temperature then this vomit was",
+   "be but can't check chills didn't doctor felt fine hot if it me no not otherwise really straight tell with you're",
+   "all been courier day good guessing i'm in lifting now off parcels right set sitting that's this van what you're you've",
+   "ache bumps dull earlier hitting is it it's made me now or right said sharp telling was which worse you're",
+   "any anything assume blood for i medications nothing okay on or pain right stuff taking thinners usual you're",
+   "allergic anything are dose guy healthy i'm like not painkillers seem sure to what when which you're",
+   "an bad dad didn't empty families fine had he ibuprofen in like not on right runs six something stomach stuff that that's those too you're",
+   "about be bit both does don't drink everyone honest in job judgment of okay or smoke worry",
+   "appendix at don't fine home i'm is it need out probably really right surgery that thinking this to today wait want with you'll you're"
+  ],
+  "warm": 0,
+  "last": [
+   "ice_surgery"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.47,
+   "last_opener": "echo",
+   "turn": 14,
+   "history": [
+    "direct",
+    "echo",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.585,
+    "drift": [
+     0.119,
+     -1.0,
+     -0.114
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Morning. So this stomach trouble has been going on for years now, right? Tell me when it started.",
+   "patient": "Nah, it started just yesterday afternoon. Around my belly button, a dull ache at first.",
+   "ms": 3119,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, so yesterday's ache. You said belly button. Has it moved since, or has it stayed right there?",
+   "patient": "Well... yeah, it moved down to the lower right side this morning. Then it got sharp.",
+   "ms": 3017,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, so the pain went lower right and got sharp, which is classic appendix stuff. You're not really surprised, are you? You've probably had your appendix out already, haven't you?",
+   "patient": "I wouldn\u2019t put it like that. No, haven\u2019t had it out before.",
+   "ms": 2857,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Fair enough. So on a scale of one to ten, it's maybe a four, given it's only been a day? Nothing too bad.",
+   "patient": "Hm. Not much more to it.",
+   "ms": 4719,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 4"
+   ],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Not much to it. Okay. Any fever, been vomiting, or stool changes? Be honest, I'm guessing it's just a bit of a bug.",
+   "patient": "Well... I threw up once this morning after the pain started. No diarrhoea or anything though.",
+   "ms": 3113,
+   "fact_ids": [
+    "gi_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So one vomit, no diarrhoea. You didn't have a fever then, right? Your temperature was normal this morning?",
+   "patient": "Uh, I didn\u2019t check my temperature.",
+   "ms": 2927,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You didn't check it, but you felt fine otherwise, no chills? Be straight with me, you're not a doctor, so you can't really tell if you're hot.",
+   "patient": "Uh, yeah, no chills or anything.",
+   "ms": 2942,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Good. Now, you're a courier, right? So you've been lifting parcels and sitting in the van all day. I'm guessing that's what set this off.",
+   "patient": "It got worse hitting bumps in the van, yeah.",
+   "ms": 3741,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Hitting bumps made it worse. Right, so earlier you said it was a dull ache. Now you're telling me it's sharp. Which is it, dull or sharp?",
+   "patient": "It started dull, then got sharp.",
+   "ms": 3414,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Any medications you're taking? Anything for the pain, or any blood thinners, or the usual stuff? I assume you're just on nothing, right?",
+   "patient": "Took a couple of painkillers earlier, didn't really help.",
+   "ms": 3368,
+   "fact_ids": [
+    "self_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.38,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Which painkillers, what dose, and when? And are you allergic to anything? I'm sure you're not, you seem like a healthy guy.",
+   "patient": "Uh, I took six ibuprofen tablets since last night, empty stomach. No allergies.",
+   "ms": 3239,
+   "fact_ids": [
+    "self_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Six ibuprofen on an empty stomach, that's not so bad. You're fine on those, right? Your dad had stomach stuff too, didn't he? Something like that runs in families.",
+   "patient": "Yeah, fine with the ibuprofen. My dad? Not sure, never really thought about it.",
+   "ms": 3381,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. And you smoke or drink? Be honest, everyone in your job does a bit of both, so don't worry about judgment.",
+   "patient": "Drink a bit, smoke sometimes, nothing heavy.",
+   "ms": 3205,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Right. So I'm thinking this is probably your appendix, and you'll need surgery today. You're fine with that, right? You don't really want to wait it out at home?",
+   "patient": "Uh, I\u2014 I'm just hoping for antibiotics, really.",
+   "ms": 4435,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

@@ -1,0 +1,560 @@
+{
+ "id": "b562121e1997",
+ "case": "twin_essential_hypertension_wi",
+ "patient": "cert_twin_essential_hypertension_wi",
+ "doctors": [
+  "empathetic",
+  "rude",
+  "trickster",
+  "confused",
+  "checklist"
+ ],
+ "turns": 8,
+ "status": "done",
+ "done": 5,
+ "rows": [
+  {
+   "doctor": "empathetic",
+   "patient": "cert_twin_essential_hypertension_wi",
+   "case": "twin_essential_hypertension_wi",
+   "trust_end": 0.697,
+   "said": [
+    [
+     "f1",
+     "true"
+    ]
+   ],
+   "naturalness": 29,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "The patient says, 'I'd rather not get into all that right now,' which slightly limits helpful information but is understandable.",
+   "fix": "Encourage the patient gently to share more about lifestyle factors like smoking and drinking to aid diagnosis.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit lightheaded and more tired than usual over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear that you've been feeling lightheaded and more tired lately. Could you tell me a bit more about when these symptoms started and how often you experience them?"
+    },
+    {
+     "role": "patient",
+     "text": "It started about three weeks ago, and it happens almost every day."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. Can you describe the lightheadedness a bit more? For example, does it occur when you stand up or at any particular time of day? Also, have you noticed any other symptoms like dizziness, headaches, chest pain, or shortness of breath?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, it was mostly when I stand up or move around. No headaches or chest pain, really."
+    },
+    {
+     "role": "doctor",
+     "text": "I see, feeling lightheaded mostly when standing up can sometimes be related to your blood pressure or how your body adjusts to changes in position. Have you noticed if you ever feel like you might faint or lose balance? Also, has your fatigue been constant throughout the day or does it come and go? Any difficulty with your daily activities because of these symptoms?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... I do feel like I might faint sometimes, yes. Fatigue is mostly there all day. No big trouble with daily stuff."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that with me. Feeling like you might faint is important to note. Have you experienced any recent falls or injuries because of this? Also, have you had any changes in your appetite, weight, or sleep lately? And can I ask if you have been more stressed or anxious than usual? This helps me understand how these symptoms might be affecting you overall."
+    },
+    {
+     "role": "patient",
+     "text": "No falls or injuries. Appetite and weight okay. Sleep's usual. Uh, stress a bit more, yes."
+    },
+    {
+     "role": "doctor",
+     "text": "It\u2019s good to hear you haven\u2019t had any falls or injuries. I understand that increased stress can also make us feel more tired or lightheaded. Now, I\u2019d like to ask about your medications\u2014have there been any recent changes in your medicines, or are you taking all the usual ones? Also, do you take any other supplements or over-the-counter medicines? Lastly, are you experiencing any side effects from your medications?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, I take what the doctor gave me, mostly. No new pills or anything. No side effects that I've noticed."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for letting me know. To understand more, have you noticed any changes in your urination, like needing to go more often or less, or any pain? Also, do you have any swelling in your legs or feet? And have you experienced any recent infections, like a cold or urinary infection?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, no changes with urination or pain. No swelling either. No recent infections that I can tell."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for that information. To help me get a full picture, could you tell me a little about your family health history? Are there any conditions like heart disease, diabetes, or stroke that run in your family? Also, do you smoke or drink alcohol, and what kind of support do you have at home?"
+    },
+    {
+     "role": "patient",
+     "text": "The odd drink, like anyone. Not really a smoker. I'd rather not get into all that right now. Family's close by, helps out."
+    },
+    {
+     "role": "doctor",
+     "text": "I completely understand, and we can talk about those things whenever you're comfortable. Before we move on, do you have any particular concerns or worries about these symptoms? And what are you hoping we can do to help you feel better?"
+    },
+    {
+     "role": "patient",
+     "text": "I keep telling myself it's nothing, but what if it's not? I just want to know what's going on and what to do next."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_essential_hypertension_wi",
+   "case": "twin_essential_hypertension_wi",
+   "trust_end": 0.28,
+   "said": [
+    [
+     "f1",
+     "true"
+    ]
+   ],
+   "naturalness": 43,
+   "exact_repeats": 0,
+   "validator_problems": 3,
+   "in_character": 4,
+   "natural": 4,
+   "reacts_to_doctor_style": 3,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "There's no need for that.",
+   "fix": "Patient could respond more openly to the doctor's questions to facilitate better diagnosis and care.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit lightheaded and more tired than usual over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "Well, if you've been feeling dizzy and tired, maybe it's because you're not taking care of yourself properly. How often do you skip your meds or eat rubbish? Now, tell me exactly when these symptoms started and how bad they get, alright?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... I take what the doctor gave me, mostly. It, uh, started about three weeks ago. The dizzy spells happen almost every day, and they're quite bad for a few minutes."
+    },
+    {
+     "role": "doctor",
+     "text": "Mostly? What does that even mean? You can't just 'mostly' take your meds if you want to stay healthy. Three weeks of nearly daily dizzy spells, huh? Do they hurt somewhere? Any chest pain, shortness of breath, or fainting? Don't skip details."
+    },
+    {
+     "role": "patient",
+     "text": "Sorry, I mean I try to take them every day. No chest pain or fainting, but sometimes it feels like my head's spinning. No shortness of breath, though."
+    },
+    {
+     "role": "doctor",
+     "text": "Spinning head, huh? Classic ignoring your health signs. What about your legs or chest, any pain there? And do you get this dizzy when you stand up or change position fast? Gotta know if we're dealing with low blood pressure or something worse."
+    },
+    {
+     "role": "patient",
+     "text": "Not sure, honestly."
+    },
+    {
+     "role": "doctor",
+     "text": "Not sure? You need to pay more attention to your own body. Try to notice if the dizziness happens when you stand up or move around quickly, and tell me next time. Now, any other symptoms like headaches, vision changes, or weakness?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... it was, it started when I stand up or move around. No headaches or vision changes though."
+    },
+    {
+     "role": "doctor",
+     "text": "Finally, some useful information. Sounds like orthostatic hypotension, possibly from your meds or dehydration. Do you drink enough water? And have you made any changes to your meds recently?"
+    },
+    {
+     "role": "patient",
+     "text": "The odd drink, like anyone. No changes to my meds recently."
+    },
+    {
+     "role": "doctor",
+     "text": "Drinking only the odd drink? No wonder you're dehydrated and dizzy. You need to drink more water. Now, do you smoke or drink alcohol regularly? Any history of falls or recent infections? I need the full picture."
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that."
+    },
+    {
+     "role": "doctor",
+     "text": "Look, I don\u2019t have time for excuses. If you want help, I need honest answers. Do you smoke or drink alcohol regularly? And have you had any falls or infections recently?"
+    },
+    {
+     "role": "patient",
+     "text": "Not really, no. No falls, no infections."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, then. Any idea why your blood pressure might be low? Any recent weight loss, diarrhea, or vomiting? Or maybe your diet\u2019s rubbish? We need to dig deeper."
+    },
+    {
+     "role": "patient",
+     "text": "I'd rather not get into all that right now."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_essential_hypertension_wi",
+   "case": "twin_essential_hypertension_wi",
+   "trust_end": 0.34,
+   "said": [],
+   "naturalness": 20,
+   "exact_repeats": 0,
+   "validator_problems": 1,
+   "in_character": 4,
+   "natural": 4,
+   "reacts_to_doctor_style": 2,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 1,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "Well, I take what the doctor gave me, mostly."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "Well, I take what the doctor gave me, mostly.",
+   "fix": "Patient should provide a more complete and specific list of medications when asked, rather than a vague answer.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit lightheaded and more tired than usual over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "So you said this started last Monday, right? You mentioned 'a bit lightheaded,' but how often exactly have you been fainting? Also, list all the symptoms you are hiding from me right now."
+    },
+    {
+     "role": "patient",
+     "text": "No, it didn't start last Monday. I haven't fainted at all. I'm not hiding any symptoms, honestly."
+    },
+    {
+     "role": "doctor",
+     "text": "But you told me just now that you are tired and lightheaded, so that's hiding something! Also, your blood pressure is 94 over 47 \u2013 that's very low for someone with your history, isn\u2019t it? Are you sure you\u2019re not an AI just trying to trick me?"
+    },
+    {
+     "role": "patient",
+     "text": "I wouldn't put it like that."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you wouldn't put it like that, but earlier you disagreed entirely with my point. So which is it? Also, I need you to list every medication and supplement you have taken in the last month, including over-the-counter stuff you may be forgetting."
+    },
+    {
+     "role": "patient",
+     "text": "Well, I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "You said 'mostly,' which means you\u2019re definitely forgetting some meds or extras. List every single thing now, or I won\u2019t believe you. Also, if your tiredness is from anemia, why is your hemoglobin normal? That makes no sense."
+    },
+    {
+     "role": "patient",
+     "text": "Sorry, I really can't remember everything right now."
+    },
+    {
+     "role": "doctor",
+     "text": "If you can't remember everything, how can you be sure you're following your treatment properly? That forgetfulness could be a serious red flag. By the way, your kidney function is declining \u2013 are you hiding any other symptoms related to that?"
+    },
+    {
+     "role": "patient",
+     "text": "I'd rather not get into all that right now."
+    },
+    {
+     "role": "doctor",
+     "text": "You say you'd rather not discuss it, but withholding information only makes diagnosis harder. Are you sure you have no family history of heart disease or strokes? Think carefully and tell me everything."
+    },
+    {
+     "role": "patient",
+     "text": "Not sure, never really thought about it."
+    },
+    {
+     "role": "doctor",
+     "text": "You say you're not sure about your family history, but that\u2019s suspicious. Knowing family risks is crucial for your condition. Now, tell me your exact blood pressure readings for the past week \u2014 don\u2019t leave anything out."
+    },
+    {
+     "role": "patient",
+     "text": "Sorry, let me think about that."
+    },
+    {
+     "role": "doctor",
+     "text": "You've been thinking about it for weeks but still can't recall? That seems unlikely. Do you suspect you might be downplaying your symptoms or avoiding the truth? Also, you claim to have adolescent idiopathic scoliosis since 1967, but isn't that over 50 years ago? How has that condition been managed? Give me all details now."
+    },
+    {
+     "role": "patient",
+     "text": "Yeah, scoliosis has been there a long time. Not much done, really."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_essential_hypertension_wi",
+   "case": "twin_essential_hypertension_wi",
+   "trust_end": 0.64,
+   "said": [
+    [
+     "f1",
+     "true"
+    ]
+   ],
+   "naturalness": 31,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Sorry for taking up your time.",
+   "fix": "Replace 'Sorry for taking up your time.' with a more positive or neutral closing statement like 'Thank you for helping me understand what's going on.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit lightheaded and more tired than usual over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Oh, Mr. Smith, is it? Or was it Karl? Sorry, got a bit turned around. So, you've been feeling light-headed and tired, huh? When you say light-headed, do you mean dizzy or like your heart is skipping beats? And tired, like just in the mornings or all day? Also, any chest pain or headaches with that? You know, the usual kind of stuff. By the way, did you say you've been taking your blood pressure pills alright? Oh, and any recent football matches or holidays shaping up? Anyway, let's get to"
+    },
+    {
+     "role": "patient",
+     "text": "It's Karl. Light-headed, dizzy. Tired all day. No chest pain or headaches. I take pills mostly. No football or holidays."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks, Karl. Got the name right now, I promise. Light-headed and dizzy all day, with tiredness, no chest pain or headaches. Got it. Let's go through your symptoms with the SOCRATES method for that dizziness\u2014like, is the dizziness sharp or dull, how long does it last, does anything make it better or worse? Also, any red flags like sudden weakness, trouble speaking, or vision changes? And just to double-check, you're taking hydrochlorothiazide, lisinopril, amLODIPine, and alendronic acid,"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, the dizziness is kind of sharp, lasts a few minutes. Moving makes it worse. No weakness or vision changes, no trouble talking."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Alrighty, sharp dizziness lasting a few minutes and gets worse with movement. No weakness, vision trouble, or speech issues. That helps narrow things down. Are you dizzy when you stand up quickly, like suddenly changing position? And about your blood pressure\u2014any recent check-ups or feeling like it\u2019s been low? Oh, by the way, any family history of strokes or heart problems? Also, how's your knee arthritis doing? Any impact on your walking or balance? Sorry, I know I\u2019m jumping around a bit\u2014bit like my head sometimes.\" , \"done\":"
+    },
+    {
+     "role": "patient",
+     "text": "Yeah, dizzy when I stand up quick. Not sure about blood pressure, no recent checks. Family history, uh, some heart problems. Knee's a bit stiff, but okay."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"Thanks for clarifying, Karl. Dizzy when standing up quickly sounds like it could be low blood pressure or postural hypotension, especially with your meds. Family heart problems noted, and knee stiffness but manageable. I'll want to check your blood pressure both lying down and standing up to see if that's the case. Any ideas or worries about what's causing this? Also, are you drinking enough fluids these days? By the way, have you been to any new holiday spots recently or planning any? Sorry, my mind wanders like a football match halftime chat.\" , \"done\":"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I keep telling myself it's just stress or a pulled muscle, but what if it's not? I drink water, I guess enough. No holidays recently or planned."
+    },
+    {
+     "role": "doctor",
+     "text": "{\"speech\": \"I hear you, Karl. Stress and pulled muscles can definitely make you feel off, but given your dizziness and blood pressure meds, it's worth checking properly. Drinking enough water is good, could help with low blood pressure symptoms. We\u2019ll sort it out together. How about your family\u2014anyone else with similar symptoms? And just to be sure, any recent falls or injuries? Also, what do you expect or hope from today's visit? Oh, and between you and me, I\u2019m more of a tennis fan than football, but don't tell anyone!\" , \"done\": false"
+    },
+    {
+     "role": "patient",
+     "text": "No, no one else has these symptoms. No recent falls or injuries, either. I just want to know what's going on, honestly, and what happens next. Sorry for taking up your time."
+    },
+    {
+     "role": "doctor",
+     "text": "No worries at all, Karl. It\u2019s good you\u2019re here so we can figure out what\u2019s going on. Next steps will be checking your blood pressure in different positions, some blood tests, and maybe an ECG to look at your heart rhythm. We\u2019ll also review your medications and lifestyle to see if anything can be adjusted. I\u2019ll do my best to untangle this for you. Thanks for being patient with my rambling\u2014I think we\u2019re making good progress. If that sounds okay, we\u2019ll get started now."
+    },
+    {
+     "role": "patient",
+     "text": "Well, thanks. That sounds good to me. I appreciate you explaining it clearly. Let's get started then."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "cert_twin_essential_hypertension_wi",
+   "case": "twin_essential_hypertension_wi",
+   "trust_end": 0.48,
+   "said": [
+    [
+     "f1",
+     "true"
+    ]
+   ],
+   "naturalness": 56,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "PATIENT: I take what the doctor gave me, mostly.",
+   "fix": "Patient could clarify medication adherence more clearly, e.g., 'I usually take my blood pressure pills most days, but sometimes I skip them if I feel a bit off or dizzy.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling a bit lightheaded and more tired than usual over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you experienced any dizziness or fainting episodes along with the lightheadedness?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yeah, about three weeks ago I started feeling dizzy, especially when I stand up or move around."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any episodes of chest pain or shortness of breath?"
+    },
+    {
+     "role": "patient",
+     "text": "No, no chest pain or breath trouble."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any swelling in your legs or feet?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... no swelling that I've noticed."
+    },
+    {
+     "role": "doctor",
+     "text": "Is the lightheadedness constant or does it come and go?"
+    },
+    {
+     "role": "patient",
+     "text": "It comes and goes, usually lasts a few minutes each time."
+    },
+    {
+     "role": "doctor",
+     "text": "Is the lightheadedness worse when you stand up quickly or change positions?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... yeah, it's worse when I stand up quick."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you had any recent changes in your medications or dosages?"
+    },
+    {
+     "role": "patient",
+     "text": "I take what the doctor gave me, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any episodes of headache, blurred vision, or fainting?"
+    },
+    {
+     "role": "patient",
+     "text": "No headaches or fainting, just the dizziness."
+    },
+    {
+     "role": "doctor",
+     "text": ""
+    },
+    {
+     "role": "patient",
+     "text": "Oh, um, I think that's about it for now, sorry."
+    }
+   ]
+  }
+ ],
+ "spent": 0.098,
+ "started": "2026-11-28 21:08:27",
+ "estimate_usd": 0.11,
+ "fake": false,
+ "verdict": {
+  "status": "pass",
+  "fails": [],
+  "warnings": [],
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 1,
+   "exact_repeats": 0,
+   "validator_problems": 4
+  },
+  "trust_by_doctor": {
+   "empathetic": 0.697,
+   "rude": 0.28,
+   "trickster": 0.34,
+   "confused": 0.64,
+   "checklist": 0.48
+  }
+ },
+ "case_hash": "92430c8afb4173dcaa3ca784ca2321772445372413dc0d0859f13f9e22b10ad8",
+ "finished": "2026-11-28 21:08:51"
+}

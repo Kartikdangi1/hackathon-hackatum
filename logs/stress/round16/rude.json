@@ -1,0 +1,427 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Look, Margarete, if you were managing your heart condition properly you wouldn't be 'a bit puffed' like a teenager on stairs. Tell me exactly when this started and how bad it is. And don't try to downplay it."
+  },
+  {
+   "role": "patient",
+   "text": "It started creeping up over about three weeks, um, and now I get breathless after just one flight of stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Three weeks, huh? And you ignored it until your neighbour dragged you here? Typical. Any chest pain, palpitations, or dizziness when you get breathless, or is it just laziness? And have you been taking your furosemide like you're supposed to?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain or palpitations, just breathless. I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "\"More or less\"? That's your brilliant way of managing serious heart failure? Have you stopped taking your loop diuretic? When was the last time you refilled your prescription? I'm not here to babysit you, so speak clearly."
+  },
+  {
+   "role": "patient",
+   "text": "Mostly, I suppose."
+  },
+  {
+   "role": "doctor",
+   "text": "\"Mostly\" is not good enough. You weigh 3.2 kg more than 6 months ago \u2014 have you been monitoring your weight daily like I told you? This gain could mean fluid retention. Do you have swelling in your legs or abdomen? And is your urine output normal?"
+  },
+  {
+   "role": "patient",
+   "text": "Both ankles have swollen up over about three weeks; my shoes get tight by evening, a bit better after bed."
+  },
+  {
+   "role": "doctor",
+   "text": "Finally, some useful information. Swelling in both ankles confirms fluid retention. What about your urine output? Has it decreased? And your medications \u2014 have you been taking the diuretic regularly or skipping doses because you can't be bothered?"
+  },
+  {
+   "role": "patient",
+   "text": "I think I still pass water like usual, yes. The tablets, well, I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "I already told you, 'more or less' won't cut it. Are you 'more or less' following your diet and salt restrictions, or are you just sabotaging your treatment? Now, do you smoke or have a drink problem that might be making this worse?"
+  },
+  {
+   "role": "patient",
+   "text": "I get by, a bit of this and that."
+  },
+  {
+   "role": "doctor",
+   "text": "Not good enough. I need straight answers. Do you smoke cigarettes or drink alcohol regularly? This is important to manage your heart failure."
+  },
+  {
+   "role": "patient",
+   "text": "Never smoked. A small glass of sherry on Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, at least no smoking. Now, any other symptoms like persistent cough, sudden weight gain beyond what you mentioned, or chest pain? And have you had any recent infections or fevers?"
+  },
+  {
+   "role": "patient",
+   "text": "A dry tickly cough in the evenings. No chest pain or fever."
+  },
+  {
+   "role": "doctor",
+   "text": "A dry cough in a patient on ramipril could mean ACE inhibitor side effects or worsening heart failure. Have you tried stopping the ramipril? Also, any recent change in medications or new drugs? And any history of kidney problems or electrolyte imbalances lately?"
+  },
+  {
+   "role": "patient",
+   "text": "No new tablets, no kidney troubles that I know of."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, Margarete, to sum up: your breathlessness and swelling are likely due to fluid overload from worsening heart failure, probably because you haven't been taking your furosemide properly. We'll need to check your kidneys, electrolytes, and NT-proBNP again, and adjust your meds. Don't mess about this time, or you won't get off so lightly. Any questions?"
+  },
+  {
+   "role": "patient",
+   "text": "No questions, thank you, doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.15,
+  "unlocked": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "water_tablets": "minimised",
+   "cough_chest": "true",
+   "ankles": "true",
+   "fatigue_appetite": "minimised",
+   "smoking_alcohol": "true",
+   "diet_salt": "minimised"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "cough_chest": "true",
+   "water_tablets": "minimised",
+   "ankles": "true",
+   "diet_salt": "minimised",
+   "smoking_alcohol": "true"
+  },
+  "asked": {
+   "cc_breathless": 2,
+   "onset": 3,
+   "water_tablets": 7,
+   "cough_chest": 3,
+   "ankles": 3,
+   "fatigue_appetite": 2,
+   "smoking_alcohol": 2,
+   "diet_salt": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "'a bad be bit condition don't downplay exactly heart how if is it like look managing margarete me on properly puffed' stairs started teenager tell this to try were when wouldn't",
+   "any been breathless chest dizziness dragged furosemide get have here huh ignored is it laziness like neighbour or pain palpitations supposed taking three to typical until weeks when you're",
+   "babysit brilliant clearly diuretic failure have heart here i'm last less loop managing more not of or prescription refilled serious speak stopped taking that's time to was way when",
+   "abdomen ago been could daily enough fluid gain good have i in is kg legs like mean monitoring months more mostly normal not or output retention swelling than this told urine weigh weight",
+   "about ankles be because been both bothered can't confirms decreased diuretic doses finally fluid has have in information it medications or output regularly retention skipping some swelling taking urine useful what",
+   "'more already are be cut diet drink following have i it less' making might now or problem restrictions sabotaging salt smoke that this told treatment won't worse",
+   "alcohol answers cigarettes drink enough failure good heart i important is manage need not or regularly smoke straight this to",
+   "any at beyond chest cough fevers fine gain had have infections least like mentioned no now or other pain persistent recent smoking sudden symptoms weight what",
+   "ace also any change cough could drugs dry effects electrolyte failure have heart history imbalances in inhibitor kidney lately mean medications new of on or patient problems ramipril recent side stopping tried worsening",
+   "about adjust alright any are because been breathlessness check don't due electrolytes failure fluid from furosemide get haven't heart kidneys lightly likely margarete meds mess need nt off or overload probably probnp properly questions sum swelling taking this time to up we'll won't worsening"
+  ],
+  "warm": 0,
+  "last": [
+   "water_tablets"
+  ],
+  "strikes": 2,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.15,
+   "last_opener": "laugh",
+   "turn": 10,
+   "history": [
+    "well",
+    "direct",
+    "uh",
+    "laugh"
+   ],
+   "voice": {
+    "arousal": 0.611,
+    "drift": [
+     1.0,
+     0.631,
+     -0.947
+    ],
+    "last": [
+     "quality:guarded",
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small glass of sherry on Sundays."
+    },
+    {
+     "id": "diet_salt",
+     "variant": "minimised",
+     "text": "I get by, a bit of this and that."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small glass of sherry on Sundays."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.15,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.15,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I take the little tablets from the doctor, more or less.",
+  "fix": "Make the patient express more concern or worry about her symptoms to show emotional depth and realism."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.15,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "diet_salt",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I take the little tablets from the doctor, more or less.",
+  "fix": "Make the patient express more concern or worry about her symptoms to show emotional depth and realism."
+ }
+}

@@ -1,0 +1,262 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.15,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "diet_salt",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I take the little tablets from the doctor, more or less.",
+  "fix": "Make the patient express more concern or worry about her symptoms to show emotional depth and realism."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.42,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "red_flags",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 36,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
+  "fix": "Patient could express more concern about the arm ache to prompt further exploration."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.25,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 40,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Uh, just the little ones from the doctor, mostly. Nothing else, really.",
+  "fix": "Patient should specify the exact medication (ibuprofen) and amount taken only when asked directly, rather than downplaying or being vague."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.7,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "red_flags_asthma",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 43,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Nothing major, just the usual really.",
+  "fix": "Patient could be more specific about increased inhaler use to help doctor assess severity better."
+ },
+ {
+  "doctor": "average",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.56,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 26,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.93,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "family_ice",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "true"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 27,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Um... I take the *little* ones from the doctor almost every day, about sixteen days a month.",
+  "fix": "Have the patient phrase the frequent painkiller use more naturally and avoid repeating the exact same information unnecessarily."
+ }
+]

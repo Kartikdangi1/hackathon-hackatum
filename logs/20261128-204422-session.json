@@ -1,0 +1,168 @@
+{
+ "session_id": "20261128-204422-session",
+ "mode": "session",
+ "patient": "demo_og",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)",
+   "note": "",
+   "t": 1795895059845
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come.",
+   "note": "demo_og",
+   "t": 1795895059846
+  },
+  {
+   "role": "doctor",
+   "text": "Hello, I'm Dr Weber. What brings you in today?",
+   "note": "typed",
+   "t": 1795895059848
+  },
+  {
+   "role": "patient",
+   "text": "Tightness climbing stairs.",
+   "note": "demo_og \u00b7 cc_tight",
+   "t": 1795895061125
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds worrying. When did it start, and does it spread anywhere?",
+   "note": "typed",
+   "t": 1795895065859
+  },
+  {
+   "role": "patient",
+   "text": "Uh, started last Tuesday. My arm aches a bit sometimes.",
+   "note": "demo_og \u00b7 cc_tight, radiation",
+   "t": 1795895066878
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1274,
+   "label": "text turn"
+  },
+  {
+   "ms": 1017,
+   "label": "text turn"
+  }
+ ],
+ "facts": [
+  "cc_tight",
+  "radiation"
+ ],
+ "leaks": [],
+ "tokens": {
+  "in": 0,
+  "cached": 0,
+  "out": 0
+ },
+ "plans": [],
+ "avatar_final": {
+  "emotion": "in_pain",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0.45,
+   "tearful": 0,
+   "in_pain": 0.616,
+   "skeptical": 0.077,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.6,
+   "relieved": 0.554,
+   "ashamed": 0.354,
+   "anxious": 0.268,
+   "guarded": 0.383,
+   "attentive": 0.552
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 1,
+   "warm_wry": 0.42
+  },
+  "gesture": {
+   "kind": "chest_touch",
+   "intensity": 1,
+   "duration_ms": 3600
+  },
+  "trust": 0.54,
+  "trust_vector": {
+   "rapport": 0.541,
+   "emotional_safety": 0.528,
+   "clinical_confidence": 0.597
+  },
+  "unlocks": {
+   "tier_2": true,
+   "tier_3": true,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.4,
+    "3": 0.5
+   }
+  },
+  "flags": {
+   "bluffing": true,
+   "jargon_confused": false,
+   "sensitive": true,
+   "empathy": true,
+   "chest_distress": true,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.928,
+   "au2_outer_brow_raise": 0.083,
+   "au4_brow_lowerer": 1,
+   "au5_upper_lid_raiser": 0.033,
+   "au6_cheek_raiser": 0.979,
+   "au7_lid_tightener": 0.967,
+   "au9_nose_wrinkler": 0.419,
+   "au12_lip_corner_puller": 0.338,
+   "au12_asymmetric_smirk": 0.5,
+   "au14_dimpler": 1,
+   "au15_lip_corner_depressor": 0.445,
+   "au17_chin_raiser": 0.732,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.459,
+   "au23_lip_tightener": 0.262,
+   "au26_jaw_drop": 0.099,
+   "au38_nostril_dilator": 0.683,
+   "au43_lid_droop": 0.217,
+   "brow_asymmetry": -0.234,
+   "tear_film": 0.531
+  },
+  "nonverbal": {
+   "eye_contact": 0.376,
+   "gaze_bias": [
+    -0.36,
+    -0.26
+   ],
+   "saccade_rate": 1.14,
+   "blink_rate_per_min": 22.7,
+   "breath_rate_per_min": 20.3,
+   "breath_depth": 0.561,
+   "head_pose": {
+    "yaw": -4.51,
+    "pitch": -4.37,
+    "roll": -0.41,
+    "lean": 0.161
+   },
+   "shoulder_tension": 0.46,
+   "skin_flush": 0.315,
+   "skin_pallor": 0.823,
+   "opener": "direct",
+   "phase": "idle"
+  },
+  "micro_expression": {
+   "kind": "suppressed_worry",
+   "duration_ms": 280,
+   "intensity": 0.73
+  }
+ }
+}

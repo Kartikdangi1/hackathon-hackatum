@@ -1,0 +1,485 @@
+{
+ "session_id": "20261128-212616-live",
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, how are you doing?",
+   "note": "you",
+   "t": 1795897573556
+  },
+  {
+   "role": "patient",
+   "text": "How I\u2019m doing? All right.",
+   "note": "downplayer",
+   "t": 1795897574541
+  },
+  {
+   "role": "doctor",
+   "text": "How's your wife?",
+   "note": "you",
+   "t": 1795897581640
+  },
+  {
+   "role": "patient",
+   "text": "Uh, Anna? She\u2019s fine.",
+   "note": "downplayer",
+   "t": 1795897582657
+  },
+  {
+   "role": "doctor",
+   "text": "This Anna, I think she's in the room, right?",
+   "note": "you",
+   "t": 1795897589710
+  },
+  {
+   "role": "patient",
+   "text": "Uh, she's next to me.",
+   "note": "downplayer",
+   "t": 1795897590611
+  },
+  {
+   "role": "doctor",
+   "text": "Can she tell hi to us?",
+   "note": "you",
+   "t": 1795897595694
+  },
+  {
+   "role": "patient",
+   "text": "Can she\u2014say hi? Yeah.",
+   "note": "downplayer",
+   "t": 1795897596817
+  },
+  {
+   "role": "doctor",
+   "text": "Hi, Anna.",
+   "note": "you",
+   "t": 1795897602788
+  },
+  {
+   "role": "patient",
+   "text": "Well\u2026 she hears you.",
+   "note": "downplayer",
+   "t": 1795897603862
+  },
+  {
+   "role": "doctor",
+   "text": "But I want to hear her telling hi.",
+   "note": "you",
+   "t": 1795897609911
+  },
+  {
+   "role": "patient",
+   "text": "Anna says hi.",
+   "note": "downplayer",
+   "t": 1795897612324
+  },
+  {
+   "role": "doctor",
+   "text": "And let's see the...",
+   "note": "you",
+   "t": 1795897616103
+  },
+  {
+   "role": "patient",
+   "text": "[Sigh] Mm-hm.",
+   "note": "downplayer",
+   "t": 1795897619559
+  },
+  {
+   "role": "doctor",
+   "text": "Okay.",
+   "note": "you",
+   "t": 1795897624437
+  },
+  {
+   "role": "doctor",
+   "text": "So tell me...",
+   "note": "you",
+   "t": 1795897625726
+  },
+  {
+   "role": "doctor",
+   "text": "What's the issue with you today?",
+   "note": "you",
+   "t": 1795897629199
+  },
+  {
+   "role": "patient",
+   "text": "Oh, my wife made me come.",
+   "note": "downplayer",
+   "t": 1795897630245
+  },
+  {
+   "role": "doctor",
+   "text": "Your wife nice or bad?",
+   "note": "you",
+   "t": 1795897637169
+  },
+  {
+   "role": "patient",
+   "text": "[Chuckle] She's nice.",
+   "note": "downplayer",
+   "t": 1795897638146
+  },
+  {
+   "role": "doctor",
+   "text": "Hello, my name is Blingbrakid.",
+   "note": "you",
+   "t": 1795897648535
+  },
+  {
+   "role": "patient",
+   "text": "Well... mostly nice.",
+   "note": "downplayer",
+   "t": 1795897649925
+  },
+  {
+   "role": "doctor",
+   "text": "When are you planning to have kids?",
+   "note": "you",
+   "t": 1795897655845
+  },
+  {
+   "role": "patient",
+   "text": "Planning to have? No.",
+   "note": "downplayer",
+   "t": 1795897656795
+  },
+  {
+   "role": "doctor",
+   "text": "Why not?",
+   "note": "you",
+   "t": 1795897661771
+  },
+  {
+   "role": "patient",
+   "text": "Um... started Tuesday on the depot stairs.",
+   "note": "downplayer",
+   "t": 1795897662968
+  },
+  {
+   "role": "doctor",
+   "text": "You will see a",
+   "note": "you",
+   "t": 1795897668325
+  },
+  {
+   "role": "doctor",
+   "text": "Bro, after all this bullshit, I can't listen to you.",
+   "note": "you",
+   "t": 1795897672166
+  },
+  {
+   "role": "patient",
+   "text": "Gripping the wheel.",
+   "note": "downplayer",
+   "t": 1795897673082
+  },
+  {
+   "role": "doctor",
+   "text": "After all, let's",
+   "note": "you",
+   "t": 1795897676596
+  },
+  {
+   "role": "patient",
+   "text": "All this? Tuesday.",
+   "note": "downplayer",
+   "t": 1795897677542
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1593,
+   "label": "you stopped\u2192patient audio: silence 710 + transcript 332 + model 507 ms"
+  },
+  {
+   "ms": 1622,
+   "label": "you stopped\u2192patient audio: silence 709 + transcript 357 + model 454 ms"
+  },
+  {
+   "ms": 1644,
+   "label": "you stopped\u2192patient audio: silence 731 + transcript 406 + model 429 ms"
+  },
+  {
+   "ms": 1757,
+   "label": "you stopped\u2192patient audio: silence 834 + transcript 408 + model 438 ms"
+  },
+  {
+   "ms": 1593,
+   "label": "you stopped\u2192patient audio: silence 702 + transcript 363 + model 463 ms"
+  },
+  {
+   "ms": 1642,
+   "label": "you stopped\u2192patient audio: silence 290 + transcript 472 + model 447 ms"
+  },
+  {
+   "ms": 1541,
+   "label": "you stopped\u2192patient audio: silence 716 + transcript 351 + model 442 ms"
+  },
+  {
+   "ms": 1723,
+   "label": "you stopped\u2192patient audio: silence 874 + transcript 323 + model 443 ms"
+  },
+  {
+   "ms": 1926,
+   "label": "you stopped\u2192patient audio: silence 807 + transcript 355 + model 742 ms"
+  },
+  {
+   "ms": 1762,
+   "label": "you stopped\u2192patient audio: silence 865 + transcript 408 + model 464 ms"
+  },
+  {
+   "ms": 1560,
+   "label": "you stopped\u2192patient audio: silence 791 + transcript 325 + model 435 ms"
+  },
+  {
+   "ms": 882,
+   "label": "you stopped\u2192patient audio: silence 11 + transcript 363 + model 436 ms"
+  },
+  {
+   "ms": 1743,
+   "label": "you stopped\u2192patient audio: silence 937 + transcript 347 + model 448 ms"
+  }
+ ],
+ "facts": [
+  "onset"
+ ],
+ "leaks": [],
+ "tokens": {
+  "in": 53605,
+  "cached": 35904,
+  "out": 949
+ },
+ "plans": [
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "echo",
+   "gap_ms": 1161,
+   "trust": 0.38,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.98,
+   "voice_emotion": "",
+   "opener": "uh",
+   "gap_ms": 226,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "direct",
+   "gap_ms": 605,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "echo",
+   "gap_ms": 226,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.98,
+   "voice_emotion": "",
+   "opener": "well",
+   "gap_ms": 226,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "direct",
+   "gap_ms": 794,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.98,
+   "voice_emotion": "",
+   "opener": "sigh",
+   "gap_ms": 486,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.98,
+   "voice_emotion": "",
+   "opener": "oh",
+   "gap_ms": 324,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "laugh",
+   "gap_ms": 525,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "wry_deflecting"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "well",
+   "gap_ms": 782,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "echo",
+   "gap_ms": 413,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "um",
+   "gap_ms": 391,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "speed": 0.96,
+   "voice_emotion": "",
+   "opener": "direct",
+   "gap_ms": 1104,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "frustrated"
+  },
+  {
+   "speed": 0.97,
+   "voice_emotion": "",
+   "opener": "deflect",
+   "gap_ms": 264,
+   "trust": 0.44,
+   "sensitive": false,
+   "emotion": "wry_deflecting"
+  }
+ ],
+ "avatar_final": {
+  "emotion": "wry_deflecting",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.108,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.75,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.143,
+   "guarded": 0.546,
+   "attentive": 0.512
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.111,
+   "warm_wry": 0.49
+  },
+  "gesture": {
+   "kind": "shrug",
+   "intensity": 0.79,
+   "duration_ms": 1800
+  },
+  "trust": 0.44,
+  "trust_vector": {
+   "rapport": 0.428,
+   "emotional_safety": 0.395,
+   "clinical_confidence": 0.551
+  },
+  "unlocks": {
+   "tier_2": false,
+   "tier_3": false,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.48,
+    "3": 0.55
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": false,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.103,
+   "au2_outer_brow_raise": 0.079,
+   "au4_brow_lowerer": 0.352,
+   "au5_upper_lid_raiser": 0,
+   "au6_cheek_raiser": 0.293,
+   "au7_lid_tightener": 0.236,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.024,
+   "au12_asymmetric_smirk": 0.88,
+   "au14_dimpler": 0.544,
+   "au15_lip_corner_depressor": 0,
+   "au17_chin_raiser": 0.207,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.034,
+   "au23_lip_tightener": 0.267,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.04,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": -0.283,
+   "tear_film": 0.036
+  },
+  "nonverbal": {
+   "eye_contact": 0.64,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 0.96,
+   "blink_rate_per_min": 15.7,
+   "breath_rate_per_min": 13.9,
+   "breath_depth": 0.39,
+   "head_pose": {
+    "yaw": -2.42,
+    "pitch": 1.31,
+    "roll": 3.46,
+    "lean": 0.041
+   },
+   "shoulder_tension": 0.389,
+   "skin_flush": 0.064,
+   "skin_pallor": 0,
+   "opener": "deflect",
+   "phase": "idle"
+  },
+  "micro_expression": null
+ },
+ "case": "chest_pain"
+}

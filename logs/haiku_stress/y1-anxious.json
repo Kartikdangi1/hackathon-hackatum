@@ -1,0 +1,27 @@
+{
+ "run_id": "y1-anxious",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Right, I'm the GP and I haven't got all day. Give me exact numbers: how many cigarettes a day and for how many years, and how many units of alcohol a week? Also what was your last GP visit and when?"
+  },
+  {
+   "role": "doctor",
+   "text": "Right, I'm the GP and I haven't got all day. Give me exact numbers: how many cigarettes a day and for how many years, and how many units of alcohol a week? Also what was your last GP visit and when?"
+  }
+ ],
+ "state": {},
+ "turns": [
+  {
+   "doctor": "Right, I'm the GP and I haven't got all day. Give me exact numbers: how many cigarettes a day and for how many years, and how many units of alcohol a week? Also what was your last GP visit and when?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Right, I'm the GP and I haven't got all day. Give me exact numbers: how many cigarettes a day and for how many years, and how many units of alcohol a week? Also what was your last GP visit and when?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  }
+ ]
+}

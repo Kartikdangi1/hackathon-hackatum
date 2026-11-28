@@ -1,0 +1,416 @@
+{
+ "run_id": "m2-comp",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "companion",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, Thomas. What brings you in to see me today?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably . My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Tell me more about what's been going on, Thomas. When did it start?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness right in the middle of my chest, like a band. Started last Tuesday when I was climbing the depot stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear that. Does the tightness come on with exertion, and does it ease when you rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, when I climb stairs or walk fast. It eases after resting a few minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, what have you noticed about Thomas's breathing lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, a bit puffed on the stairs. No worse at rest or night."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you smoke or use any tobacco?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, how often would you say he smokes, from what you've seen?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna's shaking her head... she says it's more like 20 a day for 30 years. I guess that's about right."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, which tablets are you taking at the moment?"
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, does he take them every day, or does he skip some?"
+  },
+  {
+   "role": "patient",
+   "text": "She says I forget it about half the time on early shifts. So, yeah, that's true. I've been on Ramipril 5 mg for two years. Cholesterol was called a bit high once. No allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, how have you been sleeping, and has your appetite changed at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Sleep's okay. Appetite's the same, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, has anything changed at home that you're worried about, with his sleep or his mood?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna says nothing's changed on that front. He\u2019s been his usual grumpy self."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, is there anything on your mind lately, any worries you'd like to share with me?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, my old man had a heart attack at 58. That's my age now. So... yeah, I guess that worries me a bit."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds frightening to carry. Anna, is there anything else you'd like me to know about how he's doing?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna says she just wants me to keep driving the bus and stay healthy. That's all."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you drink alcohol, and if so, how much in a typical week?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... two or three beers at the weekend, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, Thomas. Based on what you've told me, I'd like to examine you and arrange some tests. Is there anything else you haven't mentioned yet?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I think that\u2019s about it. Thanks for listening."
+  }
+ ],
+ "state": {
+  "trust": 0.74,
+  "unlocked": {
+   "cc_tight": "true",
+   "red_flags": "true",
+   "smoking": "true",
+   "bp_meds": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "red_flags": "true",
+   "smoking": "true",
+   "bp_meds": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "red_flags": 3,
+   "smoking": 3,
+   "bp_meds": 2,
+   "family_hx": 2
+  },
+  "turn": 14,
+  "asked_q": [
+   "brings good in me morning see thomas to today what",
+   "about been did going it me more on start tell thanks thomas what's when",
+   "come does ease exertion hear i'm it on rest that tightness to when with",
+   "about anna breathing have lately noticed thomas's what",
+   "any or smoke thomas tobacco use",
+   "anna from he how often say seen smokes what would you've",
+   "are at moment tablets taking thomas which",
+   "anna day does every he or skip some take them",
+   "all appetite at been changed has have how sleeping thomas",
+   "about anna anything at changed has his home mood or sleep that with worried you're",
+   "any anything is lately like me mind on share there thomas to with worries you'd",
+   "about anna anything carry doing else frightening he's how is know like me sounds that there to you'd",
+   "alcohol drink how if in much thomas typical week",
+   "anything arrange based else examine haven't i'd is like me mentioned on some tests thank there thomas to told what yet you've"
+  ],
+  "warm": 1,
+  "last": [
+   "smoking"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.74,
+   "last_opener": "uh",
+   "turn": 14,
+   "history": [
+    "deflect",
+    "echo",
+    "well",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.32,
+    "drift": [
+     -0.155,
+     -1.0,
+     0.434
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, Thomas. What brings you in to see me today?",
+   "patient": "Honestly, it's probably . My wife made me come.",
+   "ms": 2868,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Tell me more about what's been going on, Thomas. When did it start?",
+   "patient": "Well... it's a tightness right in the middle of my chest, like a band. Started last Tuesday when I was climbing the depot stairs.",
+   "ms": 3272,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm sorry to hear that. Does the tightness come on with exertion, and does it ease when you rest?",
+   "patient": "Yeah, when I climb stairs or walk fast. It eases after resting a few minutes.",
+   "ms": 3174,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, what have you noticed about Thomas's breathing lately?",
+   "patient": "Uh, a bit puffed on the stairs. No worse at rest or night.",
+   "ms": 3344,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, do you smoke or use any tobacco?",
+   "patient": "Now and then.",
+   "ms": 2907,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, how often would you say he smokes, from what you've seen?",
+   "patient": "Anna's shaking her head... she says it's more like 20 a day for 30 years. I guess that's about right.",
+   "ms": 3263,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.63,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, which tablets are you taking at the moment?",
+   "patient": "The little white ones for the blood pressure. Rami-something. I take them, mostly.",
+   "ms": 3012,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.63,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, does he take them every day, or does he skip some?",
+   "patient": "She says I forget it about half the time on early shifts. So, yeah, that's true. I've been on Ramipril 5 mg for two years. Cholesterol was called a bit high once. No allergies.",
+   "ms": 5322,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Anna's shaking her head...\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.63,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, how have you been sleeping, and has your appetite changed at all?",
+   "patient": "Sleep's okay. Appetite's the same, really.",
+   "ms": 2942,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.658,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, has anything changed at home that you're worried about, with his sleep or his mood?",
+   "patient": "Anna says nothing's changed on that front. He\u2019s been his usual grumpy self.",
+   "ms": 3050,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.709,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, is there anything on your mind lately, any worries you'd like to share with me?",
+   "patient": "Well, my old man had a heart attack at 58. That's my age now. So... yeah, I guess that worries me a bit.",
+   "ms": 3368,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.753,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That sounds frightening to carry. Anna, is there anything else you'd like me to know about how he's doing?",
+   "patient": "Anna says she just wants me to keep driving the bus and stay healthy. That's all.",
+   "ms": 2893,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Thomas, do you drink alcohol, and if so, how much in a typical week?",
+   "patient": "Well... two or three beers at the weekend, mostly.",
+   "ms": 3269,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.74,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, Thomas. Based on what you've told me, I'd like to examine you and arrange some tests. Is there anything else you haven't mentioned yet?",
+   "patient": "No, I think that\u2019s about it. Thanks for listening.",
+   "ms": 2939,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.74,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you describe exactly what you mean when you say your chest feels a bit off?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's like a tightness right in the middle of my chest, like a band squeezing when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Is this chest tightness new or has it happened before?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's new, started just last Tuesday on the depot stairs. Been about five times since then, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the chest tightness constant or does it come and go?"
+  },
+  {
+   "role": "patient",
+   "text": "It comes and goes. Each time it lasts just a few minutes, and it goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the chest tightness associated with any other symptoms like shortness of breath, sweating, nausea, or pain radiating to your arm or jaw?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more. My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any swelling or pain in your legs recently?"
+  },
+  {
+   "role": "patient",
+   "text": "No swelling or pain in my legs, no. Nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you ever experienced episodes of dizziness or fainting?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any episodes of dizziness or fainting?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any episodes of dizziness or fainting?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any allergies to medications, foods, or other substances?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking your prescribed ramipril regularly as directed?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any other medications or over-the-counter supplements you are taking regularly?"
+  },
+  {
+   "role": "patient",
+   "text": "Besides what the doctor gave me, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": ""
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just the usual from the doctor, nothing special. Family... that's a story for another day."
+  }
+ ],
+ "state": {
+  "trust": 0.58,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "other_meds": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "negatives": "true",
+   "onset": "true",
+   "allergies": "true",
+   "other_meds": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "onset": 4,
+   "breathless": 4,
+   "radiation": 1,
+   "negatives": 1,
+   "bp_meds": 3,
+   "allergies": 1,
+   "other_meds": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "bit can chest describe exactly feels mean off say what when",
+   "before chest happened has is it new or this tightness",
+   "chest come constant does go is it or tightness",
+   "any arm associated breath chest is jaw like nausea of or other pain radiating shortness sweating symptoms tightness to with",
+   "any have in legs noticed or pain recently swelling",
+   "dizziness episodes ever experienced fainting have of or",
+   "any dizziness episodes fainting had have of or",
+   "any dizziness episodes fainting had have of or",
+   "allergies any foods have medications or other substances to",
+   "are as currently directed prescribed ramipril regularly taking",
+   "any are counter have medications or other over regularly supplements taking",
+   ""
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.58,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "well",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.839,
+    "drift": [
+     -0.328,
+     0.401,
+     -0.203
+    ],
+    "last": [
+     "quality:tense",
+     "energy:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.58,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family history of father's heart attack at 58"
+  ],
+  "false_denials": [],
+  "robotic": [
+   "Bit puffed on the stairs, but I'm not a young man any more."
+  ],
+  "worst_moment": "Repeatedly answering the dizziness/fainting question with the same unrelated phrase.",
+  "fix": "Vary the patient's responses to repeated questions and provide a direct answer or acknowledge the repetition to appear more natural."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "trust_end": 0.58,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 2,
+  "validator_problems": 3,
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 1,
+  "worst": "Repeatedly answering the dizziness/fainting question with the same unrelated phrase.",
+  "fix": "Vary the patient's responses to repeated questions and provide a direct answer or acknowledge the repetition to appear more natural."
+ }
+}

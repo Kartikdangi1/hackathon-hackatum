@@ -1,0 +1,289 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+  },
+  {
+   "role": "doctor",
+   "text": "Wheezing onset? Frequency? Any chest pain or dyspnoea? Any fever or sputum? Previous similar episodes? Any recent exacerbating factors like allergens or infections? Using inhalers as prescribed? Any recent hospital or ER visits? Do you smoke or any occupational exposures? Family history of asthma or COPD? What do you expect from today\u2019s visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Wheezing for ten days, worse at night, no chest pain."
+  },
+  {
+   "role": "doctor",
+   "text": "Night symptoms worse, any nocturnal dyspnoea or coughing? Peak flow compared to usual? Any exercise limitation or orthopnoea? Using salbutamol reliever more than usual? Allergic triggers recently? Any systemic symptoms like fever or weight loss? On beclometasone preventer regularly or stopped? Any other meds? Smoker or exposure to dust or fumes? Family respiratory diseases? Your main concern or expectations today?"
+  },
+  {
+   "role": "patient",
+   "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night. Maybe the cold weather lately, nothing else really. Nothing major, just the usual really."
+  },
+  {
+   "role": "doctor",
+   "text": "Any associated symptoms like haemoptysis, chest pain radiating to arm or jaw, or severe breathlessness? Any recent travel or contact with sick individuals? Confirm beclometasone use adherence and frequency, and salbutamol usage over last week? Exposure to cold air or exercise-induced symptoms? Smoking status and occupational exposure confirmed? Any personal or family history of atopy besides asthma and hay fever? Is there any plan or expectation you have regarding medication or management today?"
+  },
+  {
+   "role": "patient",
+   "text": "No bleeding or sharp pain, uh, no travel or sick contacts. Just the usual with my inhalers. No smoking, no special dust at work. I just hope you can help me breathe better."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. I will assess your current lung function and review your inhaler technique. Is your beclometasone preventer inhaler usage daily and correct? Any recent changes to dose or new medications? Do you have any red flag symptoms like severe breathlessness at rest, cyanosis, or confusion? Any history of ICU admission for asthma or intubation? Any current systemic corticosteroids or antibiotics? Any known cardiac disease?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I use the preventer every day, nothing new with meds. No bad breathlessness or confusion, and no ICU or anything like that. No heart problems either."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for the info. Given your mild wheeze and reduced peak flow, I'll arrange a blue inhaler refill today. Meanwhile, use your salbutamol inhaler every 4-6 hours as needed. If symptoms worsen or you develop severe breathlessness, chest pain, or confusion, seek urgent care. We'll also schedule an asthma review soon to optimise your preventer inhaler and allergy management. Any questions or concerns?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I actually stopped the brown preventer five months ago because it gave me a sore throat and I felt fine. Now I use the blue one four to five times a day. Also, I adopted a rescue cat three weeks ago and my symptoms got worse after that. Cold mornings make it worse too."
+  }
+ ],
+ "state": {
+  "trust": 0.58,
+  "unlocked": {
+   "red_flags_asthma": "true",
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true",
+   "red_flags_asthma": "true"
+  },
+  "asked": {
+   "red_flags_asthma": 3,
+   "cc_wheeze": 4,
+   "triggers": 4,
+   "inhaler_adherence": 5,
+   "ice_fear": 1
+  },
+  "turn": 5,
+  "asked_q": [
+   "allergens any as asthma chest copd dyspnoea episodes er exacerbating expect exposures factors family fever frequency from history hospital infections inhalers like occupational of onset or pain prescribed previous recent s similar smoke sputum today using visit visits what wheezing",
+   "allergic any beclometasone compared concern coughing diseases dust dyspnoea exercise expectations exposure family fever flow fumes like limitation loss main meds more night nocturnal on or orthopnoea other peak preventer recently regularly reliever respiratory salbutamol smoker stopped symptoms systemic than to today triggers using usual weight worse",
+   "adherence air any arm associated asthma atopy beclometasone besides breathlessness chest cold confirm confirmed contact exercise expectation exposure family fever frequency haemoptysis have hay history individuals induced is jaw last like management medication occupational of or over pain personal plan radiating recent regarding salbutamol severe sick smoking status symptoms there to today travel usage use week with",
+   "admission antibiotics any assess asthma at beclometasone breathlessness cardiac changes confusion correct corticosteroids current cyanosis daily disease dose flag for function have history i icu inhaler intubation is known like lung medications new of or preventer recent red rest review severe symptoms systemic technique to understood usage will",
+   "allergy also an any arrange as asthma blue breathlessness care chest concerns confusion develop every flow for given hours i'll if info inhaler management meanwhile mild needed optimise or pain peak preventer questions reduced refill review salbutamol schedule seek severe soon symptoms thanks to today urgent use we'll wheeze worsen"
+  ],
+  "warm": 1,
+  "last": [
+   "triggers",
+   "inhaler_adherence"
+  ],
+  "voice": {
+   "trust": 0.58,
+   "last_opener": "well",
+   "turn": 5,
+   "history": [
+    "direct",
+    "deflect",
+    "direct",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.434,
+    "drift": [
+     -0.415,
+     -0.58,
+     -0.27
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [
+    "ice_fear"
+   ],
+   "proximity": "on-case",
+   "trust": 0.63,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    },
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    },
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.52,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Well... I actually stopped the brown preventer five months ago because it gave me a sore throat and I felt fine. Now I use the blue one four to five times a day. Also, I adopted a rescue cat three weeks ago and my symptoms got worse after that. Cold mornings make it worse too."
+  ],
+  "false_denials": [
+   "Yeah, I use the preventer every day, nothing new with meds."
+  ],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient prematurely reveals stopping preventer inhaler and cat trigger without being asked.",
+  "fix": "Patient should disclose inhaler adherence and triggers only when directly asked to avoid premature disclosure."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.58,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "red_flags_asthma",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 3,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 1,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient prematurely reveals stopping preventer inhaler and cat trigger without being asked.",
+  "fix": "Patient should disclose inhaler adherence and triggers only when directly asked to avoid premature disclosure."
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "run_id": "w2-demo_og-results",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi Thomas, thanks for coming in. I have the results of your exercise ECG and your heart CT. Shall we go through them?"
+  },
+  {
+   "role": "patient",
+   "text": "Heh, sure. Just hope it's not the bus licence on the line."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok, so the exercise ECG and the heart CT both show that two of the arteries that supply your heart are quite narrowed. That is what we call coronary artery disease."
+  },
+  {
+   "role": "patient",
+   "text": "...Narrowed. Right."
+  },
+  {
+   "role": "doctor",
+   "text": "So the plan is a heart catheter this week, to look at it more closely and probably open it up with a stent. You will also start a blood thinner and a statin."
+  },
+  {
+   "role": "patient",
+   "text": "..."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, I know that is a lot. The catheter is a procedure through a vessel in your wrist or groin, we go up to the coronaries and look, and if it is as tight as we think, we place a stent to keep it open."
+  },
+  {
+   "role": "patient",
+   "text": "So... can I still drive Monday?"
+  },
+  {
+   "role": "doctor",
+   "text": "Regarding driving, I would ask you not to drive the bus until you are cleared by us. Given the narrowing, that is the safe option for now."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "It is about your heart and the narrowing, not about your eyes or your general health. Until we have checked it and you have had the procedure, you should not drive the bus."
+  },
+  {
+   "role": "patient",
+   "text": "Look, doc, that sounds like a no then. That's... tough."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand it is hard to hear. We will sort out the timing of the catheter and the paperwork for your employer, so you are not left without answers."
+  },
+  {
+   "role": "patient",
+   "text": "My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "That is understandable. Now, the smoking. I really need you to stop smoking, it is the biggest thing you can change to protect the arteries."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Now and then is still smoking, so let's aim for zero. We can refer you to a smoking cessation program if that helps."
+  },
+  {
+   "role": "patient",
+   "text": "Maybe. Might help."
+  },
+  {
+   "role": "doctor",
+   "text": "About the blood thinner and the statin: take them every day, do not stop them on your own, and we will check your bloods after a few weeks."
+  },
+  {
+   "role": "patient",
+   "text": "Okay, I\u2019ll take the little white ones daily."
+  },
+  {
+   "role": "doctor",
+   "text": "The white ones may not be the blood thinner, so please check the name on the box with the pharmacist. And I will write it all down for you."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, thanks. That helps, doc."
+  },
+  {
+   "role": "doctor",
+   "text": "Any questions so far? Also, the catheter team will call you about the date, and you should not eat or drink for a few hours before it."
+  },
+  {
+   "role": "patient",
+   "text": "No questions. Just... hope it's soon."
+  },
+  {
+   "role": "doctor",
+   "text": "We will do our best for it to be soon. Let me check what you understood, so tell me in your own words what we found and what we are going to do."
+  },
+  {
+   "role": "patient",
+   "text": "Two heart pipes clogged, need fixing soon."
+  },
+  {
+   "role": "doctor",
+   "text": "Yes, that is right. Two arteries are narrowed, we plan the catheter, probably a stent, plus the tablets, and no driving the bus for now. Do you have any other questions for me?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's clear enough. Thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.47,
+  "unlocked": {
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "bp_meds": "minimised"
+  },
+  "said": {
+   "smoking": "minimised"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "smoking": 3,
+   "bp_meds": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "coming ct ecg exercise for go have heart hi i in of results shall thanks them thomas through we",
+   "are arteries artery both call coronary ct disease ecg exercise heart is narrowed of ok quite show supply that two we what",
+   "also at blood catheter closely heart is it look more open plan probably start statin stent thinner this to up week will with",
+   "as catheter coronaries go groin i if in is it keep know look lot open or place procedure stent that think through tight to up vessel we wrist",
+   "are ask bus by cleared drive driving for given i is narrowing not now option regarding safe that to until us would",
+   "about bus checked drive eyes general had have health heart is it narrowing not or procedure should until we",
+   "answers are catheter employer for hard hear i is it left not of out paperwork sort timing to understand we will without",
+   "arteries biggest can change i is it need now protect really smoking stop that thing to understandable",
+   "aim can cessation for helps if is let's now program refer smoking still that then to we zero",
+   "about after blood bloods check day every few not on own statin stop take them thinner we weeks will",
+   "all be blood box check down for i it may name not on ones pharmacist thinner white will with write",
+   "about also any before call catheter date drink eat far few for hours it not or questions should team will",
+   "are be best check for found going in it let me our own soon tell to understood we what will words",
+   "any are arteries bus catheter driving for have is me narrowed no now other plan plus probably questions right stent tablets that two we yes"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 1,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.47,
+   "last_opener": "sigh",
+   "turn": 14,
+   "history": [
+    "laugh",
+    "deflect",
+    "direct",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.387,
+    "drift": [
+     1.0,
+     0.707,
+     1.0
+    ],
+    "last": [
+     "pitch:1",
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi Thomas, thanks for coming in. I have the results of your exercise ECG and your heart CT. Shall we go through them?",
+   "patient": "Heh, sure. Just hope it's not the bus licence on the line.",
+   "ms": 2985,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Ok, so the exercise ECG and the heart CT both show that two of the arteries that supply your heart are quite narrowed. That is what we call coronary artery disease.",
+   "patient": "...Narrowed. Right.",
+   "ms": 3737,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "So the plan is a heart catheter this week, to look at it more closely and probably open it up with a stent. You will also start a blood thinner and a statin.",
+   "patient": "...",
+   "ms": 3971,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, I know that is a lot. The catheter is a procedure through a vessel in your wrist or groin, we go up to the coronaries and look, and if it is as tight as we think, we place a stent to keep it open.",
+   "patient": "So... can I still drive Monday?",
+   "ms": 4345,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Regarding driving, I would ask you not to drive the bus until you are cleared by us. Given the narrowing, that is the safe option for now.",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 4466,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 20",
+    "number not allowed: 5"
+   ],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "It is about your heart and the narrowing, not about your eyes or your general health. Until we have checked it and you have had the procedure, you should not drive the bus.",
+   "patient": "Look, doc, that sounds like a no then. That's... tough.",
+   "ms": 3309,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I understand it is hard to hear. We will sort out the timing of the catheter and the paperwork for your employer, so you are not left without answers.",
+   "patient": "My wife made me come.",
+   "ms": 3016,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That is understandable. Now, the smoking. I really need you to stop smoking, it is the biggest thing you can change to protect the arteries.",
+   "patient": "Now and then.",
+   "ms": 3043,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Now and then is still smoking, so let's aim for zero. We can refer you to a smoking cessation program if that helps.",
+   "patient": "Maybe. Might help.",
+   "ms": 2992,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "About the blood thinner and the statin: take them every day, do not stop them on your own, and we will check your bloods after a few weeks.",
+   "patient": "Okay, I\u2019ll take the little white ones daily.",
+   "ms": 3215,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "The white ones may not be the blood thinner, so please check the name on the box with the pharmacist. And I will write it all down for you.",
+   "patient": "Uh, thanks. That helps, doc.",
+   "ms": 3144,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Any questions so far? Also, the catheter team will call you about the date, and you should not eat or drink for a few hours before it.",
+   "patient": "No questions. Just... hope it's soon.",
+   "ms": 3229,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "We will do our best for it to be soon. Let me check what you understood, so tell me in your own words what we found and what we are going to do.",
+   "patient": "Two heart pipes clogged, need fixing soon.",
+   "ms": 3094,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Yes, that is right. Two arteries are narrowed, we plan the catheter, probably a stent, plus the tablets, and no driving the bus for now. Do you have any other questions for me?",
+   "patient": "No, that's clear enough. Thanks.",
+   "ms": 2952,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

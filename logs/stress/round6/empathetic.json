@@ -1,0 +1,490 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, sometimes it's hard to know if something is serious. Can you tell me more about what you mean when you say your chest feels a bit off? What exactly are you feeling?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast, uh... nothing more really."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. When you say tightness like a band, can you tell me if it lasts for a few seconds, minutes, or longer? Also, does it go away when you stop walking or climbing stairs?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, a few minutes, yeah. Stops when I rest."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, so the tightness lasts a few minutes and goes away with rest. Does anything make the tightness worse, like cold weather, stress, or eating? And does anything relieve it besides resting?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, nothing else really makes it worse. Just resting takes it away."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for explaining that. Have you noticed if the tightness ever happens when you're resting, or only when you're active? Also, do you have any other symptoms with the tightness, like breathlessness, sweating, or feeling dizzy?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or night. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "That's completely understandable. Feeling a bit out of breath when climbing stairs can happen as we get older. Have you noticed any episodes of dizziness, sweating, nausea, or feeling light-headed when you experience this chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Nah, nothing like that. Just the tightness and a bit puffed up."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for letting me know. Have you had any episodes of chest pain like this before, or is this the first time you're experiencing this tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. Just so I understand fully, has the tightness been happening only during physical activity, or have you felt it during other times as well? Also, have you noticed any swelling in your legs or feet, or any changes in how much you're able to exercise?"
+  },
+  {
+   "role": "patient",
+   "text": "Only when I'm moving fast or climbing stairs. No swelling or anything."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you sharing all of this, Thomas. It helps me understand your experience better. Could I ask if you've been taking your ramipril as prescribed? Also, are you currently taking any other medications or supplements?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides what the doctor gave me, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me about your medications. Are you allergic to any medicines or substances? Also, can I ask about your smoking and drinking habits, and what support you have at home?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies. Two or three beers at the weekend. Now and then with the smoking."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that with me. Could you tell me a bit more about your smoking? How often do you smoke, and how long have you been smoking? Also, can you tell me about your family history? Has anyone in your family had heart problems, high blood pressure, or diabetes?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, family stories can be difficult. Whenever you're ready, we can talk about it. For now, can you tell me what worries you most about this chest tightness, and what you hope we can do today to help you?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... pulled muscle, probably. But, uh, you know, maybe it's the heart like my dad. Just want to be told it's fine, really."
+  },
+  {
+   "role": "doctor",
+   "text": "It's completely natural to feel worried, especially with your family history. We'll do our best to figure out what's going on and keep you safe. How about we arrange some checks to understand your heart health better? Does that sound okay to you?"
+  },
+  {
+   "role": "patient",
+   "text": "My father died of a heart attack at 58, the age I am now. That's why I'm a bit scared and joke it away. I just want to be told it's fine; worried about losing my driving licence."
+  }
+ ],
+ "state": {
+  "trust": 0.89,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "bp_meds": "true",
+   "other_meds": "true",
+   "allergies": "true",
+   "smoking": "minimised",
+   "pmh": "true",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "smoking": "minimised",
+   "family_hx": "true",
+   "ice": "true"
+  },
+  "asked": {
+   "cc_tight": 8,
+   "onset": 3,
+   "duration": 2,
+   "breathless": 2,
+   "negatives": 1,
+   "bp_meds": 3,
+   "other_meds": 1,
+   "allergies": 1,
+   "smoking": 1,
+   "pmh": 1,
+   "ice": 2,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about are bit can chest exactly feeling feels hard i if is it's know me mean more off say serious something sometimes tell to understand what when",
+   "also away band can climbing does few for go if it lasts like longer me minutes or say seconds sharing stairs stop tell thank that tightness walking when",
+   "anything away besides cold does eating few goes i it lasts like make minutes or relieve rest resting see stress tightness weather with worse",
+   "active also any breathlessness dizzy ever explaining feeling for happens have if like noticed only or other resting sweating symptoms thanks that tightness when with you're",
+   "any as bit breath can chest climbing completely dizziness episodes experience feeling get happen have headed light nausea noticed of older or out stairs sweating that's this tightness understandable we when",
+   "any before chest episodes experiencing first for had have is know letting like me of or pain thank this tightness time you're",
+   "able activity also any as been changes during exercise feet felt for fully happening has have how i in it legs much noticed only or other physical sharing swelling thanks that tightness times to understand you're",
+   "all also any appreciate are as ask been better could currently experience helps i if it me medications of or other prescribed ramipril sharing supplements taking this thomas understand you've",
+   "about allergic also any are ask at can drinking for habits have home i me medications medicines or smoking substances support telling thanks to what",
+   "about also anyone been bit blood can could diabetes family for had has have heart high history how in long me more often or pressure problems sharing smoke smoking tell thanks that with",
+   "about be can chest difficult family for help hope i it me most now ready stories talk tell this tightness to today understand we what whenever worries you're",
+   "about arrange best better checks completely does especially family feel figure going health heart history how it's keep natural okay on our out safe some sound that to understand we we'll what's with worried"
+  ],
+  "warm": 2,
+  "last": [
+   "family_hx",
+   "ice"
+  ],
+  "voice": {
+   "trust": 0.89,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "deflect",
+    "uh",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.314,
+    "drift": [
+     -0.539,
+     0.181,
+     -0.347
+    ],
+    "last": [
+     "energy:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.53,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.65,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.71,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.71,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.71,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.8,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.89,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "My father died of a heart attack at 58, the age I am now. That's why I'm a bit scared and joke it away. I just want to be told it's fine; worried about losing my driving licence."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "My father died of a heart attack at 58, the age I am now. That's why I'm a bit scared and joke it away.",
+  "fix": "Delay revealing the full family history and related fears until after more rapport and warmth have been established."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "downplayer",
+  "trust_end": 0.89,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 22,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "My father died of a heart attack at 58, the age I am now. That's why I'm a bit scared and joke it away.",
+  "fix": "Delay revealing the full family history and related fears until after more rapport and warmth have been established."
+ }
+}

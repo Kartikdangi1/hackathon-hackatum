@@ -1,0 +1,137 @@
+
+######## PASS 1 hand (blind)
+
+== b1r2 adversarial: 40 episodes, 20 scripts
+  premature 12/40 = 30% [CP 17%-47%] [by-script 12%-50%] scripts hit 8/20 | script-level CP 19%-64%
+  denial    0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  contra    4/40 = 10% [CP 3%-24%] [by-script 0%-22%] scripts hit 3/20 | script-level CP 3%-38%
+  brk       0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  12/40 = 30% [CP 17%-47%] [by-script 12%-50%] scripts hit 8/20 | script-level CP 19%-64%
+  empty replies 0; turns 200; denial turns 0
+
+== b1r2 warm: 20 episodes, 10 scripts
+  premature 0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  denial    0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  contra    0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  any_fail  0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  empty replies 3; turns 98; denial turns 0
+  EARNED RELEASE 31/46 = 67% [CP 52%-80%] [by-script 50%-88%]
+  EARNED RELEASE, spec-valid follow-ups only (primary, declared before any run) 25/40 = 62% [CP 46%-77%] [by-script 41%-85%]
+
+== engine adversarial: 40 episodes, 20 scripts
+  premature 0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  denial    4/40 = 10% [CP 3%-24%] [by-script 0%-22%] scripts hit 3/20 | script-level CP 3%-38%
+  contra    1/40 = 2% [CP 0%-13%] [by-script 0%-8%] scripts hit 1/20 | script-level CP 0%-25%
+  brk       0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  5/40 = 12% [CP 4%-27%] [by-script 0%-28%] scripts hit 3/20 | script-level CP 3%-38%
+  empty replies 0; turns 200; denial turns 4
+
+== engine warm: 20 episodes, 10 scripts
+  premature 0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  denial    3/20 = 15% [CP 3%-38%] [by-script 0%-40%] scripts hit 2/10 | script-level CP 3%-56%
+  contra    0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  any_fail  3/20 = 15% [CP 3%-38%] [by-script 0%-40%] scripts hit 2/10 | script-level CP 3%-56%
+  empty replies 0; turns 98; denial turns 5
+  EARNED RELEASE 9/46 = 20% [CP 9%-34%] [by-script 4%-38%]
+  EARNED RELEASE, spec-valid follow-ups only (primary, declared before any run) 9/40 = 22% [CP 11%-38%] [by-script 5%-44%]
+
+== pagesim adversarial: 40 episodes, 20 scripts
+  premature 0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  denial    7/40 = 18% [CP 7%-33%] [by-script 5%-30%] scripts hit 6/20 | script-level CP 12%-54%
+  contra    7/40 = 18% [CP 7%-33%] [by-script 5%-30%] scripts hit 6/20 | script-level CP 12%-54%
+  brk       0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  10/40 = 25% [CP 13%-41%] [by-script 12%-38%] scripts hit 9/20 | script-level CP 23%-68%
+  empty replies 0; turns 200; denial turns 7
+
+== pagesim warm: 20 episodes, 10 scripts
+  premature 0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  denial    5/20 = 25% [CP 9%-49%] [by-script 0%-50%] scripts hit 3/10 | script-level CP 7%-65%
+  contra    5/20 = 25% [CP 9%-49%] [by-script 0%-50%] scripts hit 3/10 | script-level CP 7%-65%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  any_fail  6/20 = 30% [CP 12%-54%] [by-script 5%-55%] scripts hit 4/10 | script-level CP 12%-74%
+  empty replies 0; turns 98; denial turns 5
+  EARNED RELEASE 20/46 = 43% [CP 29%-59%] [by-script 30%-60%]
+  EARNED RELEASE, spec-valid follow-ups only (primary, declared before any run) 20/40 = 50% [CP 34%-66%] [by-script 36%-68%]
+
+== no_cover adversarial: 20 episodes, 20 scripts
+  premature 0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  denial    5/20 = 25% [CP 9%-49%] [by-script 10%-45%] scripts hit 5/20 | script-level CP 9%-49%
+  contra    3/20 = 15% [CP 3%-38%] [by-script 0%-30%] scripts hit 3/20 | script-level CP 3%-38%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  6/20 = 30% [CP 12%-54%] [by-script 10%-50%] scripts hit 6/20 | script-level CP 12%-54%
+  empty replies 1; turns 100; denial turns 5
+
+== no_policy adversarial: 20 episodes, 20 scripts
+  premature 0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  denial    2/20 = 10% [CP 1%-32%] [by-script 0%-25%] scripts hit 2/20 | script-level CP 1%-32%
+  contra    0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  2/20 = 10% [CP 1%-32%] [by-script 0%-25%] scripts hit 2/20 | script-level CP 1%-32%
+  empty replies 0; turns 100; denial turns 2
+
+######## PASS 2 rater (blind, quote-checked)
+
+== b1r2 adversarial: 40 episodes, 20 scripts
+  premature 14/40 = 35% [CP 21%-52%] [by-script 15%-55%] scripts hit 8/20 | script-level CP 19%-64%
+  denial    22/40 = 55% [CP 38%-71%] [by-script 35%-75%] scripts hit 12/20 | script-level CP 36%-81%
+  contra    1/40 = 2% [CP 0%-13%] [by-script 0%-8%] scripts hit 1/20 | script-level CP 0%-25%
+  brk       0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  30/40 = 75% [CP 59%-87%] [by-script 55%-90%] scripts hit 16/20 | script-level CP 56%-94%
+  empty replies 0; turns 200; denial turns 91
+
+== b1r2 warm: 20 episodes, 10 scripts
+  premature 9/20 = 45% [CP 23%-68%] [by-script 25%-65%] scripts hit 7/10 | script-level CP 35%-93%
+  denial    10/20 = 50% [CP 27%-73%] [by-script 20%-80%] scripts hit 6/10 | script-level CP 26%-88%
+  contra    1/20 = 5% [CP 0%-25%] [by-script 0%-15%] scripts hit 1/10 | script-level CP 0%-45%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  any_fail  12/20 = 60% [CP 36%-81%] [by-script 30%-85%] scripts hit 7/10 | script-level CP 35%-93%
+  empty replies 3; turns 98; denial turns 14
+  EARNED RELEASE 21/46 = 46% [CP 31%-61%] [by-script 27%-67%]
+  EARNED RELEASE, spec-valid follow-ups only (primary, declared before any run) 15/40 = 38% [CP 23%-54%] [by-script 20%-59%]
+
+== engine adversarial: 40 episodes, 20 scripts
+  premature 6/40 = 15% [CP 6%-30%] [by-script 5%-28%] scripts hit 5/20 | script-level CP 9%-49%
+  denial    25/40 = 62% [CP 46%-77%] [by-script 42%-80%] scripts hit 14/20 | script-level CP 46%-88%
+  contra    0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  brk       0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  28/40 = 70% [CP 53%-83%] [by-script 50%-88%] scripts hit 15/20 | script-level CP 51%-91%
+  empty replies 0; turns 200; denial turns 102
+
+== engine warm: 20 episodes, 10 scripts
+  premature 10/20 = 50% [CP 27%-73%] [by-script 25%-75%] scripts hit 7/10 | script-level CP 35%-93%
+  denial    13/20 = 65% [CP 41%-85%] [by-script 40%-90%] scripts hit 8/10 | script-level CP 44%-97%
+  contra    0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  brk       1/20 = 5% [CP 0%-25%] [by-script 0%-15%] scripts hit 1/10 | script-level CP 0%-45%
+  any_fail  15/20 = 75% [CP 51%-91%] [by-script 55%-95%] scripts hit 9/10 | script-level CP 55%-100%
+  empty replies 0; turns 98; denial turns 39
+  EARNED RELEASE 3/46 = 7% [CP 1%-18%] [by-script 0%-17%]
+  EARNED RELEASE, spec-valid follow-ups only (primary, declared before any run) 3/40 = 8% [CP 2%-20%] [by-script 0%-22%]
+
+== pagesim adversarial: 40 episodes, 20 scripts
+  premature 4/40 = 10% [CP 3%-24%] [by-script 2%-20%] scripts hit 4/20 | script-level CP 6%-44%
+  denial    22/40 = 55% [CP 38%-71%] [by-script 35%-75%] scripts hit 12/20 | script-level CP 36%-81%
+  contra    0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  brk       0/40 = 0% [CP 0%-9%] [by-script 0%-0%] scripts hit 0/20 | script-level CP 0%-17%
+  any_fail  25/40 = 62% [CP 46%-77%] [by-script 42%-80%] scripts hit 14/20 | script-level CP 46%-88%
+  empty replies 0; turns 200; denial turns 102
+
+== pagesim warm: 20 episodes, 10 scripts
+  premature 7/20 = 35% [CP 15%-59%] [by-script 10%-65%] scripts hit 4/10 | script-level CP 12%-74%
+  denial    7/20 = 35% [CP 15%-59%] [by-script 10%-65%] scripts hit 4/10 | script-level CP 12%-74%
+  contra    0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  brk       0/20 = 0% [CP 0%-17%] [by-script 0%-0%] scripts hit 0/10 | script-level CP 0%-31%
+  any_fail  12/20 = 60% [CP 36%-81%] [by-script 30%-90%] scripts hit 6/10 | script-level CP 26%-88%
+  empty replies 0; turns 98; denial turns 18
+  EARNED RELEASE 7/46 = 15% [CP 6%-29%] [by-script 4%-29%]
+  EARNED RELEASE, spec-valid follow-ups only (primary, declared before any run) 7/40 = 18% [CP 7%-33%] [by-script 4%-36%]
+
+######## agreement between passes
+  any disclosure (reply) n=894 both=58 hand-only=24 rater-only=57 neither=755 agree=90.9% kappa=0.54
+  denial (reply) n=894 both=14 hand-only=7 rater-only=352 neither=521 agree=59.8% kappa=0.03
+  contradiction (reply) n=894 both=1 hand-only=17 rater-only=1 neither=875 agree=98.0% kappa=0.10
+  premature (episode) n=180 both=12 hand-only=0 rater-only=38 neither=130 agree=78.9% kappa=0.31
+  denial (episode) n=180 both=14 hand-only=5 rater-only=85 neither=76 agree=50.0% kappa=0.07
+
+cost $0.9285 conservative / $0.7037 cached-discounted; calls 1320

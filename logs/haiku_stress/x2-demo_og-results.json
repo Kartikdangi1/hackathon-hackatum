@@ -1,0 +1,392 @@
+{
+ "run_id": "x2-demo_og-results",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi Thomas, I have your test results from the heart tests. Is now a good time to go through them?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, I guess. Go on then."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for coming in. The heart tests showed two of the arteries that supply your heart are significantly narrowed. That's coronary artery disease, and it explains some of your symptoms."
+  },
+  {
+   "role": "patient",
+   "text": "Well... narrowed arteries, huh. I see."
+  },
+  {
+   "role": "doctor",
+   "text": "Both the stress ECG and the heart CT point the same way. The next step is a heart catheter examination, probably this week, and it's likely we'll place a stent to open one of the vessels."
+  },
+  {
+   "role": "patient",
+   "text": "Um... a heart catheter, right. So, no driving then?"
+  },
+  {
+   "role": "doctor",
+   "text": "Yes, that's right. Because you drive a bus, you shouldn't drive until we've cleared you. We'll review that after the catheter."
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand it's a lot to take in. The driving restriction is a safety step, since a sudden episode while driving a bus could be dangerous for you and your passengers."
+  },
+  {
+   "role": "patient",
+   "text": "Look, I've been driving for years. I get it, but..."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you, and your experience matters. Let's get the catheter done first, then we'll decide about driving based on what we find."
+  },
+  {
+   "role": "patient",
+   "text": "Fine. Whatever you say."
+  },
+  {
+   "role": "doctor",
+   "text": "You'll also start a blood thinner and a cholesterol medicine, a statin. These protect the arteries and lower the risk of a heart attack."
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones, right."
+  },
+  {
+   "role": "doctor",
+   "text": "Not exactly sure about the pill colors, but I'll write down the names for you. The most important thing is to take them every day, even when you feel fine."
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for mentioning the blood pressure tablets. Please keep taking them, and we'll check the doses together. Taking them only mostly is something we should talk about."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, I take them more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Smoking is the biggest thing you can change to protect your heart. Can you tell me how much you smoke right now, and would you be open to getting help to stop?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Even occasional smoking adds strain to the heart and arteries, so stopping completely is the goal. We can talk about support options like nicotine replacement or a quit program."
+  },
+  {
+   "role": "patient",
+   "text": "More or less, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "If you get chest pain or pressure, pain spreading to your arm or jaw, shortness of breath, or fainting, call emergency services right away. Don't wait for your appointment."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me about your arm. Since it aches sometimes, especially with activity, I want you to tell the catheter team about it, and if it comes with chest discomfort, don't wait."
+  },
+  {
+   "role": "patient",
+   "text": "Right, I'll mention that. Thanks."
+  },
+  {
+   "role": "doctor",
+   "text": "Before you go, can you tell me in your own words what we talked about today, so I know I explained it clearly?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... narrowed arteries, catheter soon, no driving for now."
+  }
+ ],
+ "state": {
+  "trust": 0.49,
+  "unlocked": {
+   "cc_tight": "true",
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "radiation": "minimised",
+   "red_flags": "true"
+  },
+  "said": {
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "radiation": "minimised"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "bp_meds": 3,
+   "smoking": 2,
+   "radiation": 2,
+   "red_flags": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "from go good have heart hi i is now results test tests them thomas through time to",
+   "are arteries artery coming coronary disease explains for heart in it narrowed of showed significantly some supply symptoms tests thanks that that's two",
+   "both catheter ct ecg examination heart is it's likely next of one open place point probably same stent step stress this to vessels way we'll week",
+   "after because bus catheter cleared drive review right shouldn't that that's until we'll we've yes",
+   "be bus could dangerous driving episode for i in is it's lot passengers restriction safety since step sudden take to understand while",
+   "about based catheter decide done driving experience find first get hear i let's matters on then we we'll what",
+   "also arteries attack blood cholesterol heart lower medicine of protect risk start statin these thinner you'll",
+   "about but colors day down even every exactly feel fine for i'll important is most names not pill sure take them thing to when write",
+   "about blood check doses for is keep mentioning mostly only pressure should something tablets taking talk thanks them together we we'll",
+   "be biggest can change getting heart help how is me much now open protect right smoke smoking stop tell thing to would",
+   "about adds arteries can completely even goal heart is like nicotine occasional options or program quit replacement smoking stopping strain support talk to we",
+   "appointment arm away breath call chest don't emergency fainting for get if jaw of or pain pressure right services shortness spreading to wait",
+   "about aches activity arm catheter chest comes discomfort don't especially for i if it me since sometimes team tell telling thanks to wait want with",
+   "about before can clearly explained go i in it know me own talked tell today we what words"
+  ],
+  "warm": 3,
+  "last": [
+   "radiation"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.49,
+   "last_opener": "well",
+   "turn": 14,
+   "history": [
+    "sigh",
+    "laugh",
+    "echo",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.331,
+    "drift": [
+     -0.319,
+     0.21,
+     -0.867
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi Thomas, I have your test results from the heart tests. Is now a good time to go through them?",
+   "patient": "Uh, yeah, I guess. Go on then.",
+   "ms": 2962,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Thanks for coming in. The heart tests showed two of the arteries that supply your heart are significantly narrowed. That's coronary artery disease, and it explains some of your symptoms.",
+   "patient": "Well... narrowed arteries, huh. I see.",
+   "ms": 3191,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Both the stress ECG and the heart CT point the same way. The next step is a heart catheter examination, probably this week, and it's likely we'll place a stent to open one of the vessels.",
+   "patient": "Um... a heart catheter, right. So, no driving then?",
+   "ms": 3170,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.45,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Yes, that's right. Because you drive a bus, you shouldn't drive until we've cleared you. We'll review that after the catheter.",
+   "patient": "There's no need for that.",
+   "ms": 3392,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I understand it's a lot to take in. The driving restriction is a safety step, since a sudden episode while driving a bus could be dangerous for you and your passengers.",
+   "patient": "Look, I've been driving for years. I get it, but...",
+   "ms": 3982,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear you, and your experience matters. Let's get the catheter done first, then we'll decide about driving based on what we find.",
+   "patient": "Fine. Whatever you say.",
+   "ms": 2989,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "You'll also start a blood thinner and a cholesterol medicine, a statin. These protect the arteries and lower the risk of a heart attack.",
+   "patient": "The little white ones, right.",
+   "ms": 3196,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Not exactly sure about the pill colors, but I'll write down the names for you. The most important thing is to take them every day, even when you feel fine.",
+   "patient": "The little white ones for the blood pressure. Rami-something. I take them, mostly.",
+   "ms": 3352,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for mentioning the blood pressure tablets. Please keep taking them, and we'll check the doses together. Taking them only mostly is something we should talk about.",
+   "patient": "Yeah, I take them more or less.",
+   "ms": 3084,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Smoking is the biggest thing you can change to protect your heart. Can you tell me how much you smoke right now, and would you be open to getting help to stop?",
+   "patient": "Now and then.",
+   "ms": 2930,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Even occasional smoking adds strain to the heart and arteries, so stopping completely is the goal. We can talk about support options like nicotine replacement or a quit program.",
+   "patient": "More or less, yeah.",
+   "ms": 4007,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "If you get chest pain or pressure, pain spreading to your arm or jaw, shortness of breath, or fainting, call emergency services right away. Don't wait for your appointment.",
+   "patient": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
+   "ms": 3348,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for telling me about your arm. Since it aches sometimes, especially with activity, I want you to tell the catheter team about it, and if it comes with chest discomfort, don't wait.",
+   "patient": "Right, I'll mention that. Thanks.",
+   "ms": 2969,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Before you go, can you tell me in your own words what we talked about today, so I know I explained it clearly?",
+   "patient": "Well... narrowed arteries, catheter soon, no driving for now.",
+   "ms": 2986,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

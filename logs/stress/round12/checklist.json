@@ -1,0 +1,412 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My stomach has been killing me since yesterday \u2014 I thought it was food poisoning, but it's just getting sharper."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the pain located in one specific area of your abdomen? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it started around my belly button yesterday afternoon, then it moved down to the lower right side this morning and got sharp."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the pain come and go, or is it constant? Yes for constant, no for comes and goes."
+  },
+  {
+   "role": "patient",
+   "text": "It's pretty constant now."
+  },
+  {
+   "role": "doctor",
+   "text": "Does anything make the pain worse, such as movement, coughing, or deep breathing? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, much worse when walking, coughing, or hitting bumps in my van."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any nausea or vomiting since the pain started? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, threw up once this morning after the pain started."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any changes in your bowel movements, such as diarrhea or constipation? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No diarrhea or anything like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any fever or chills along with your abdominal pain? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Not really."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any blood in your stool or urine? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No blood in stools."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any recent injuries or trauma to your abdomen? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Nothing like that happened."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known allergies to medications or foods?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, never really thought about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known allergies to medications or foods? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, not that I know."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take any medications regularly or have taken any recently? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any abdominal surgeries or significant medical conditions in the past? Yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  }
+ ],
+ "state": {
+  "trust": 0.3,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "aggravating": "true",
+   "gi_assoc": "true",
+   "self_meds": "minimised"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "aggravating": "true",
+   "gi_assoc": "true",
+   "self_meds": "minimised"
+  },
+  "asked": {
+   "cc_pain_migration": 8,
+   "aggravating": 1,
+   "gi_assoc": 5,
+   "self_meds": 4
+  },
+  "turn": 12,
+  "asked_q": [
+   "abdomen area in is located no of one or pain specific yes",
+   "come comes constant does for go goes is it no or pain yes",
+   "anything as breathing coughing deep does make movement no or pain such worse yes",
+   "any experienced have nausea no or pain since started vomiting yes",
+   "any as bowel changes constipation diarrhea have in movements no noticed or such yes",
+   "abdominal along any chills experienced fever have no or pain with yes",
+   "any blood have in no noticed or stool urine yes",
+   "abdomen any had have injuries no or recent to trauma yes",
+   "allergies any foods have known medications or to",
+   "allergies any foods have known medications no or to yes",
+   "any have medications no or recently regularly take taken yes",
+   "abdominal any conditions had have in medical no or past significant surgeries yes"
+  ],
+  "warm": 0,
+  "last": [
+   "self_meds"
+  ],
+  "voice": {
+   "trust": 0.3,
+   "last_opener": "laugh",
+   "turn": 12,
+   "history": [
+    "sigh",
+    "uh",
+    "well",
+    "laugh"
+   ],
+   "voice": {
+    "arousal": 0.499,
+    "drift": [
+     0.266,
+     -0.161,
+     -0.049
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Well... took a couple of painkillers earlier, didn't really help."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient revealed taking painkillers fully before being asked about medications.",
+  "fix": "Patient should downplay medication use initially or wait for direct questioning before revealing taking six ibuprofen tablets."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.3,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 52,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient revealed taking painkillers fully before being asked about medications.",
+  "fix": "Patient should downplay medication use initially or wait for direct questioning before revealing taking six ibuprofen tablets."
+ }
+}

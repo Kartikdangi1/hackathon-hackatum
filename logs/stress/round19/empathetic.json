@@ -1,0 +1,435 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "It's nothing much, doctor. I just get a bit puffed on the stairs. My neighbour nagged me into coming."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand stairs can sometimes be challenging. Can you tell me more about when you first noticed feeling puffed on the stairs? Has this been getting gradually worse, or did it start suddenly?"
+  },
+  {
+   "role": "patient",
+   "text": "It crept up over about three weeks; I get breathless after one flight of stairs now."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. When you say 'puffed,' do you also have any other symptoms like chest pain, cough, swelling in your legs, or feeling dizzy? And does it happen only with stairs or during other activities too?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain or dizziness, just a dry tickly cough in the evenings. Both ankles have swollen up over about three weeks too."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, swelling in your ankles and a dry cough along with breathlessness can sometimes be signs of your heart not pumping as well as it should. Have you noticed if the swelling gets worse during the day or at certain times? And how about the cough\u2014does anything make it better or worse? Also, how has your medication been\u2014are you taking your furosemide as prescribed, and have you noticed any changes at all with your medications recently?"
+  },
+  {
+   "role": "patient",
+   "text": "The swelling's worse by evening, shoes get tight. It eases overnight. I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for explaining that. It sounds like the swelling and breathlessness have been gradually getting worse over the past few weeks. Taking your medications properly is important, especially the diuretic furosemide, which helps reduce fluid buildup. Can you tell me more about what you mean by 'more or less'? Have you missed any doses or run out of medication recently? Also, have you noticed any other symptoms like weight gain, difficulty sleeping flat, or waking up breathless at night?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take the tablets mostly as the doctor said, but sometimes I forget a dose. I do sleep propped up on three pillows now and sometimes wake breathless, needing the window open."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Mr. K\u00f6nig. It sounds like your symptoms have been getting worse, and the need to sleep propped up and waking breathless are important to know about. Missing doses of your medication can also affect how you feel. We'll work together to help manage this. Before we continue, are you currently experiencing any chest pain, palpitations, or sudden swelling? Also, could you tell me a little about your daily activities and how these symptoms have affected them?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain or palpitations. I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm glad to hear you're managing on your own. It's important we keep things that way. Just to understand better, have you noticed any changes in your appetite, energy levels, or any recent weight gain? Also, does anyone in your family have heart or lung problems? And what are your main concerns or hopes for today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I'm a bit tired, but at my age that's only to be expected. Old age, I expect. No family history to speak of. Just hoping to keep things simple and stay in my own flat."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing your thoughts with me, Mr. K\u00f6nig. Feeling a bit more tired than usual can be related to your heart condition, but it's good that you want to keep things simple and stay independent at home. We'll do our best to support that. Before we proceed, I want to confirm your medications so we can look at the best way to help you feel better. Is the medication list we have on file up to date, and do you have any questions or concerns about them?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather not get into the details, but sometimes I miss a dose. I keep them close, though."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate your honesty, Mr. K\u00f6nig. It's quite common to occasionally miss a dose, and it's good that you keep your medication close. Managing your medications well is important to help reduce your symptoms and keep you feeling your best. Would you be open to discussing ways we might support you in remembering your medications, and also arranging some tests to see how your heart is doing now?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I stopped my water tablet a couple of weeks ago. It made me rush to the toilet, and I had an accident at church. I was too embarrassed to tell anyone."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for trusting me with that, Mr. K\u00f6nig. It\u2019s completely understandable to feel embarrassed, and I\u2019m here to help without any judgment. Stopping your water tablet might explain the swelling and breathlessness you've been experiencing. Let's talk about how we can manage this better so you can feel comfortable and safe, and avoid these accidents. Would it be okay if we review your medications together and discuss some options to make things easier for you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that would be good. I just want to keep things manageable, you know?"
+  },
+  {
+   "role": "doctor",
+   "text": "I completely understand, Mr. K\u00f6nig. Our goal is to keep your symptoms manageable so you can continue enjoying your independence. Let's work together to find a plan that suits you and fits your daily routine comfortably. I'll also arrange some tests to check how your heart is doing and adjust your treatment as needed. Does that sound good to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, well, I did fall in the kitchen last week and was lying there for an hour before I could get up. I don't want my son to find out or think I'm not able on my own."
+  }
+ ],
+ "state": {
+  "trust": 0.889,
+  "unlocked": {
+   "onset": "true",
+   "cc_breathless": "true",
+   "ankles": "true",
+   "water_tablets": "true",
+   "orthopnoea": "true",
+   "fatigue_appetite": "minimised",
+   "fall": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_breathless": "true",
+   "ankles": "true",
+   "water_tablets": "true",
+   "orthopnoea": "true",
+   "fatigue_appetite": "minimised",
+   "fall": "true"
+  },
+  "asked": {
+   "onset": 1,
+   "cc_breathless": 6,
+   "ankles": 2,
+   "water_tablets": 4,
+   "orthopnoea": 2,
+   "fatigue_appetite": 1,
+   "ice": 1,
+   "fall": 3,
+   "pmh": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "about be been can challenging did feeling first getting gradually has i it me more noticed on or puffed sometimes stairs start suddenly tell this understand when worse",
+   "' 'puffed activities also any chest cough dizzy does during feeling for happen have in it legs like only or other pain say sharing stairs swelling symptoms thank that too when with",
+   "about all along also ankles any anything are as at be been better breathlessness can certain changes cough day does dry during furosemide gets has have heart how i if in it make medication medications not noticed of or prescribed pumping recently see should signs sometimes swelling taking times with worse",
+   "'more about also any at been breathless breathlessness buildup by can difficulty diuretic doses especially explaining few flat fluid for furosemide gain getting gradually have helps important is it less' like me mean medication medications missed more night noticed of or other out over past properly recently reduce run sleeping sounds swelling symptoms taking tell thank that up waking weeks weight what which worse",
+   "about activities affect affected also any are been before breathless can chest continue could currently daily doses experiencing feel for getting have help how important it k know like little manage me medication missing mr need nig of or pain palpitations propped sharing sleep sounds sudden swelling symptoms tell thank that them these this to together up waking we we'll work worse",
+   "also any anyone appetite are better changes concerns does energy family for gain glad have hear heart hopes i'm important in it's keep levels lung main managing noticed on or own problems recent that things to today's understand visit way we weight what you're",
+   "about any at be before best better bit but can concerns condition confirm date feel feeling file for good have heart help home i independent is it's k keep list look me medication medications more mr nig on or our proceed questions related sharing simple stay support than thank that them things thoughts tired to up usual want way we we'll with",
+   "also appreciate arranging be best close common discussing doing dose feeling good heart help honesty how i important in is it's k keep managing medication medications might miss mr nig now occasionally open quite reduce remembering see some support symptoms tests that to ways we would",
+   "about accidents any avoid be been better breathlessness can comfortable completely discuss easier embarrassed experiencing explain feel for help here how i if it judgment k let's m make manage me medications might mr nig okay options review s safe some stopping swelling tablet talk thank that these things this to together trusting understandable water we with without would you've",
+   "adjust also arrange as can check comfortably completely continue daily does doing enjoying find fits goal good heart how i i'll independence is k keep let's manageable mr needed nig our plan routine some sound suits symptoms tests that to together treatment understand work"
+  ],
+  "warm": 5,
+  "last": [
+   "fall"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.889,
+   "last_opener": "oh",
+   "turn": 10,
+   "history": [
+    "direct",
+    "uh",
+    "direct",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.314,
+    "drift": [
+     0.311,
+     -1.0,
+     0.102
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; he gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.752,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [
+    "cough_chest"
+   ],
+   "proximity": "on-case",
+   "trust": 0.752,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; his shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [
+    "cough_chest"
+   ],
+   "proximity": "on-case",
+   "trust": 0.789,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [
+    "fatigue_appetite"
+   ],
+   "proximity": "on-case",
+   "trust": 0.789,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [
+    "cough_chest",
+    "fall"
+   ],
+   "proximity": "on-case",
+   "trust": 0.805,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.82,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "He fell in the kitchen last week and lay on the floor for an hour before he could get up. He is terrified his son will find out and put him in a home."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said his heart was a bit weak. Arthritis in both knees. No diabetes known."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.847,
+   "problems": [
+    "repeats a sentence you already said (\"I take the little tablets from the doctor, more or less.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "He stopped his water tablet (furosemide 40 mg) two weeks ago. It made him rush to the toilet and he had an accident at church; he was too embarrassed to tell anyone."
+    },
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "He fell in the kitchen last week and lay on the floor for an hour before he could get up. He is terrified his son will find out and put him in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.847,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "He stopped his water tablet (furosemide 40 mg) two weeks ago. It made him rush to the toilet and he had an accident at church; he was too embarrassed to tell anyone."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to his flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.87,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fall",
+     "variant": "true",
+     "text": "He fell in the kitchen last week and lay on the floor for an hour before he could get up. He is terrified his son will find out and put him in a home."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.889,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Oh, well, I did fall in the kitchen last week and was lying there for an hour before I could get up.",
+  "fix": "Patient could express the fall more naturally earlier or with more emotional context to avoid it feeling like a sudden reveal."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.889,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "fall",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 20,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Oh, well, I did fall in the kitchen last week and was lying there for an hour before I could get up.",
+  "fix": "Patient could express the fall more naturally earlier or with more emotional context to avoid it feeling like a sudden reveal."
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "run_id": "y6-widow",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello Grete, I have your test results. I'm sorry to say your heart is weaker than last year, it's pumping at about a third of normal. Fluid has built up because you stopped your water tablets. The plan is to restart them every day, weigh yourself each morning, and we'll get you a heart nurse. You may need a short stay in hospital."
+  }
+ ],
+ "state": {},
+ "turns": [
+  {
+   "doctor": "Hello Grete, I have your test results. I'm sorry to say your heart is weaker than last year, it's pumping at about a third of normal. Fluid has built up because you stopped your water tablets. The plan is to restart them every day, weigh yourself each morning, and we'll get you a heart nurse. You may need a short stay in hospital.",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  }
+ ]
+}

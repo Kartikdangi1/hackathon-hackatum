@@ -1,0 +1,465 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you coming in today, Thomas. Can you tell me more about how your chest feels off? What exactly are you noticing?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "That tightness sounds uncomfortable. When did you first notice it, and how long does it usually last when you\u2019re active?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that, Thomas. Does the tightness go away when you rest or stop the activity?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, each episode lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "That\u2019s helpful to know. Does anything else come with the tightness, like shortness of breath, sweating, or feeling dizzy? Have you noticed any pain spreading to your arms, jaw, or back?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, Thomas. It\u2019s good to note that the arm aching might be related to your work. Have you had any episodes of sudden sweating, nausea, or light-headedness with the chest tightness? Also, do you have any history of heart problems in your family?"
+  },
+  {
+   "role": "patient",
+   "text": "Nah, no sweating or anything like that. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Thomas, and we can talk about your family history whenever you feel ready. For now, can I ask about your current medications? You mentioned ramipril for your blood pressure\u2014are you taking that regularly, and are there any other medicines or supplements you use?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides what the doctor gave me, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know about the ibuprofen. Do you have any allergies to medications or anything else that I should be aware of? Also, could you tell me a bit about your daily routine, like your work and whether you smoke or drink alcohol?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies. Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Thomas. It sounds like you have a fairly moderate weekend routine. How about smoking? Do you currently smoke or have you smoked in the past?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for being open, Thomas. Just so I fully understand, how often would you say 'now and then' is? Do you smoke daily, weekly, or only occasionally?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "That's helpful to know. Lastly, how do you feel about the chest tightness? What are your main concerns or what do you hope to get from today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably. But, well... maybe the heart like my dad. Just hope it's fine, don\u2019t want to lose my licence."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing your concerns, Thomas. It's completely understandable to worry about your heart and your job as a bus driver. We'll do our best to figure out what\u2019s going on and keep you safe. To help with that, can you tell me if you\u2019ve ever had any other health problems like diabetes or high cholesterol? Also, has anyone else in your family had heart issues, even if it\u2019s a long story we can take in your own time?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I\u2019ve had high blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for that information, Thomas. It helps to know your medical background. I understand family health can be a sensitive topic, so whenever you're comfortable, we can explore that more. For now, I'll note your hypertension and back history. Is there anything else you wanted to share or any questions you have about your symptoms or health?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I think that\u2019s it. I\u2019m just hoping it\u2019s nothing serious, you know?"
+  }
+ ],
+ "state": {
+  "trust": 0.95,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true",
+   "smoking": "minimised",
+   "ice": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true",
+   "smoking": "minimised",
+   "pmh": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "onset": 3,
+   "duration": 2,
+   "radiation": 2,
+   "breathless": 2,
+   "bp_meds": 1,
+   "other_meds": 2,
+   "alcohol": 1,
+   "smoking": 2,
+   "ice": 2,
+   "pmh": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about appreciate are can chest coming exactly feels how i in me more noticing off tell thomas today what",
+   "active did does first how it last long notice re sounds that tightness uncomfortable usually when",
+   "activity away does for go or rest sharing stop thanks that thomas tightness when",
+   "any anything arms back breath come dizzy does else feeling have helpful jaw know like noticed of or pain s shortness spreading sweating that tightness to with",
+   "aching also any arm be chest episodes family good had have headedness heart history i in it light might nausea note of or problems related s see sudden sweating that thomas tightness to with work",
+   "about any are ask blood can current family feel for history i medications medicines mentioned now or other pressure ramipril ready regularly supplements taking talk that there thomas understand use we whenever",
+   "about alcohol allergies also any anything aware be bit could daily drink else for have i ibuprofen know letting like me medications of or routine should smoke tell thanks that to whether work",
+   "about currently fairly for have how in it like moderate or past routine sharing smoke smoked smoking sounds thank that thomas weekend",
+   "'now being daily for fully how i is occasionally often only open or say smoke thanks then' thomas understand weekly would",
+   "about are chest concerns feel from get helpful hope how know lastly main or that's tightness to today's visit what",
+   "about also any anyone as best bus can cholesterol completely concerns diabetes driver else even ever family figure for going had has health heart help high if in issues it it's job keep like long me on or other our out own problems s safe sharing story take tell thanks that thomas time to understandable ve we we'll what with worry",
+   "about any anything back background be can comfortable else explore family for have health helps history hypertension i i'll information is it know medical more note now or questions sensitive share symptoms thank that there thomas to topic understand wanted we whenever you're"
+  ],
+  "warm": 9,
+  "last": [
+   "radiation"
+  ],
+  "voice": {
+   "trust": 0.95,
+   "last_opener": "deflect",
+   "turn": 12,
+   "history": [
+    "deflect",
+    "echo",
+    "uh",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.322,
+    "drift": [
+     -0.002,
+     0.011,
+     0.187
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.44,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.56,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.59,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.71,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.8,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.89,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.95,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Express some uncertainty about the arm ache instead of definitively attributing it to gripping the wheel, to allow for further exploration."
+ },
+ "row": {
+  "doctor": "empathetic",
+  "patient": "downplayer",
+  "trust_end": 0.95,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 1,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Express some uncertainty about the arm ache instead of definitively attributing it to gripping the wheel, to allow for further exploration."
+ }
+}

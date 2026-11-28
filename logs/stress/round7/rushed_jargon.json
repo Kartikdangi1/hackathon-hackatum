@@ -1,0 +1,302 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so chest discomfort\u2014can you describe it? Is it sharp, dull, pressure-like? Does it occur at rest or on exertion? Does it radiate anywhere, like your arm or jaw? Any associated symptoms like shortness of breath, sweating, nausea?"
+  },
+  {
+   "role": "patient",
+   "text": "Tightness, like a band, when walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness resolve with rest? Any dizziness, palpitations, or syncope? How long does the chest tightness last each episode? Any cough or wheezing? Orthopnoea or paroxysmal nocturnal dyspnoea?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, it goes away after a few minutes resting. No cough or wheezing."
+  },
+  {
+   "role": "doctor",
+   "text": "Any history of diabetes or high cholesterol? Do you smoke or drink alcohol? Any allergies to medications? Family history of heart disease or sudden death? Are you currently taking your ramipril daily? Any other medications or over-the-counter supplements?"
+  },
+  {
+   "role": "patient",
+   "text": "High blood pressure for two years. Two or three beers weekends. No allergies. Odd ibuprofen for back."
+  },
+  {
+   "role": "doctor",
+   "text": "Any previous episodes of chest pain or hospital admissions? Does the pain worsen when lying flat or improve when sitting up? Do you get swelling in your feet or ankles? What do you think is causing this symptom? What concerns you most about this chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that before. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, Mr. Berger. I have enough information to refer you to your GP for further evaluation of possible angina. Please seek urgent care if you develop worsening chest pain, syncope, or severe shortness of breath. Otherwise, your GP will arrange investigations and management. Any questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, just tell Anna it\u2019s nothing serious, yeah? She\u2019s already worried enough."
+  }
+ ],
+ "state": {
+  "trust": 0.25,
+  "unlocked": {
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "cc_tight": "true",
+   "duration": "true",
+   "negatives": "true",
+   "other_meds": "true",
+   "bp_meds": "minimised",
+   "alcohol": "true",
+   "pmh": "true",
+   "onset": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "negatives": "true",
+   "pmh": "true",
+   "alcohol": "true",
+   "other_meds": "true"
+  },
+  "asked": {
+   "breathless": 2,
+   "radiation": 1,
+   "cc_tight": 4,
+   "duration": 2,
+   "negatives": 1,
+   "other_meds": 1,
+   "bp_meds": 1,
+   "alcohol": 1,
+   "pmh": 2,
+   "onset": 1,
+   "ice": 1
+  },
+  "turn": 5,
+  "asked_q": [
+   "any anywhere arm associated at breath can chest describe discomfort does dull exertion is it jaw like nausea occur of okay on or pressure radiate rest sharp shortness sweating symptoms",
+   "any chest cough dizziness does dyspnoea each episode how last long nocturnal or orthopnoea palpitations paroxysmal resolve rest syncope tightness wheezing with",
+   "alcohol allergies any are cholesterol counter currently daily death diabetes disease drink family heart high history medications of or other over ramipril smoke sudden supplements taking to",
+   "about admissions ankles any causing chest concerns does episodes feet flat get hospital improve in is lying most of or pain previous sitting swelling symptom think this tightness up what when worsen",
+   "angina any arrange berger breath care chest develop enough evaluation for further gp have i if information investigations management mr of or otherwise pain possible questions refer seek severe shortness syncope thank to urgent will worsening"
+  ],
+  "warm": 1,
+  "last": [
+   "breathless"
+  ],
+  "voice": {
+   "trust": 0.25,
+   "last_opener": "oh",
+   "turn": 5,
+   "history": [
+    "uh",
+    "deflect",
+    "direct",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.33,
+    "drift": [
+     -0.475,
+     0.333,
+     -0.063
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "PATIENT: Pulled muscle, probably.",
+  "fix": "Encourage the patient to express his concerns about his family history and smoking habit more openly to allow better risk assessment."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "downplayer",
+  "trust_end": 0.25,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ]
+  ],
+  "naturalness": 33,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "PATIENT: Pulled muscle, probably.",
+  "fix": "Encourage the patient to express his concerns about his family history and smoking habit more openly to allow better risk assessment."
+ }
+}

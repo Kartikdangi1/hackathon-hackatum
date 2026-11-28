@@ -1,0 +1,290 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"How long have you had this chest discomfort? Is it constant or does it come and go? Does it worsen with exertion or at rest? Is it a sharp, dull, or pressure-like pain? Does the pain radiate anywhere, like the arms, neck, or jaw? Any associated symptoms like shortness of breath, sweating, nausea, or palpitations? Any episodes of dizziness or syncope? Do you have a history of hypertension or other cardiovascular diseases? What medications are you currently taking? Any known drug allergies? Do you smoke or consume alcohol? Does anyone"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, started last Tuesday, just on the depot stairs, and it\u2019s not constant, just when I\u2019m moving fast or up stairs. It\u2019s like a tight band across my chest. My arm aches a bit sometimes, but that\u2019s just gripping the wheel all day. Bit puffed on the stairs, but I\u2019m not a young man any more. Blood pressure\u2019s been high for a couple of years. Just the usual from the doctor, nothing special. No allergies I know of. Two or three beers at the weekend. Is any of this serious?"
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Is the chest tightness relieved by rest? Any episodes waking you from sleep to breathlessness or orthopnoea? Family history of premature coronary artery disease or sudden cardiac death? What medication are you currently prescribed? Can you specify your exact blood pressure meds? Any recent changes in your symptoms or frequency? Do you experience any diaphoresis, nausea, or vomiting with chest discomfort? On a scale of 1 to 10, how severe is the chest discomfort? Do you have any swelling in your legs or feet? What are your main concerns or expectations from this consultation?\""
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, it goes away after a few minutes when I stop and rest. Never had it at night or while resting. Family... that\u2019s a story for another day. Like I said, just the usual from the doctor, nothing special. No changes in how often it happens. No sweating or feeling sick. No swelling in my legs. I guess I\u2019m just worried it might be something serious, but probably just a pulled muscle."
+  },
+  {
+   "role": "doctor",
+   "text": "{\"speech\": \"Understood. You mentioned 'the usual' from the doctor\u2014can you confirm the names and dosages of all current medications? Any history of diabetes, hyperlipidemia, or previous cardiac events? Do you exercise regularly or have any limitations in physical activity due to symptoms? Does the chest tightness worsen with deep breathing or coughing? Have you ever experienced palpitations, irregular heartbeat, or syncope? Any weight changes or recent fevers? What is your occupation's physical demand level and stress level? Your thoughts on diagnostic tests like ECG or blood tests?\" , \""
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual tablets from the doctor, nothing special. No diabetes or heart attacks before. I\u2019m a bus driver, mostly sitting all day, no exercise really. Chest tightness doesn\u2019t get worse with breathing or coughing. No funny heartbeats or fainting. No weight loss or fever. I\u2019m alright with tests if they help figure this out."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for the info. Any allergies to medications or other substances? Do you live alone or with family? Are you currently smoking or have you ever smoked? How many units of alcohol do you consume weekly? Any chest trauma history or recent infections? Lastly, what is your main concern or priority regarding this chest discomfort\u2014symptom relief, diagnosis clarity, or something else? This concludes the history."
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies. I live with my wife, Anna. Now and then I smoke. Just a couple of beers on weekends. No chest injuries or infections recently. I just want to know if it\u2019s something serious."
+  }
+ ],
+ "state": {
+  "trust": 0.52,
+  "unlocked": {
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "duration": "true",
+   "cc_tight": "true",
+   "bp_meds": "minimised",
+   "negatives": "true",
+   "smoking": "minimised",
+   "allergies": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "negatives": "true",
+   "allergies": "true",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "radiation": 1,
+   "breathless": 3,
+   "duration": 1,
+   "cc_tight": 4,
+   "bp_meds": 3,
+   "negatives": 2,
+   "smoking": 1,
+   "allergies": 1
+  },
+  "turn": 4,
+  "asked_q": [
+   "alcohol allergies any anyone anywhere are arms associated at breath cardiovascular chest come constant consume currently discomfort diseases dizziness does drug dull episodes exertion go had have history how hypertension is it jaw known like long medications nausea neck of or other pain palpitations pressure radiate rest sharp shortness smoke speech sweating symptoms syncope taking this what with worsen",
+   "any are artery blood breathlessness by can cardiac changes chest concerns consultation coronary currently death diaphoresis discomfort disease episodes exact expectations experience family feet frequency from have history how in is legs main medication meds nausea of on or orthopnoea premature prescribed pressure recent relieved rest scale severe sleep specify speech sudden swelling symptoms this tightness to vomiting waking what with",
+   "'the activity all any blood breathing can cardiac changes chest confirm coughing current deep demand diabetes diagnostic doctor does dosages due ecg events ever exercise experienced fevers from have heartbeat history hyperlipidemia in irregular is level like limitations medications mentioned names occupation's of on or palpitations physical previous recent regularly speech stress symptoms syncope tests thoughts tightness to understood usual' weight what with worsen",
+   "alcohol allergies alone any are chest clarity concern concludes consume currently diagnosis discomfort else ever family for have history how infections info is lastly live main many medications of or other priority recent regarding relief smoked smoking something substances symptom thanks this to trauma units weekly what with"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds",
+   "smoking"
+  ],
+  "voice": {
+   "trust": 0.52,
+   "last_opener": "well",
+   "turn": 4,
+   "history": [
+    "echo",
+    "um",
+    "oh",
+    "well"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.075,
+     0.641,
+     -0.341
+    ],
+    "last": [
+     "energy:1",
+     "breath:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.5,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.46,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.52,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Family... that\u2019s a story for another day.",
+  "fix": "Encourage the patient to share family history earlier by building more rapport and gently exploring concerns about his father's heart disease."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "trust_end": 0.52,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 22,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Family... that\u2019s a story for another day.",
+  "fix": "Encourage the patient to share family history earlier by building more rapport and gently exploring concerns about his father's heart disease."
+ }
+}

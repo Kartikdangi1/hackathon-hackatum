@@ -1,0 +1,425 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you tell me more about what you mean by your chest feeling 'a bit off'?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's more like a tightness in the middle of my chest, like a band squeezing, especially when I'm climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the chest tightness constant or does it come and go?"
+  },
+  {
+   "role": "patient",
+   "text": "It comes and goes. I noticed it first last Tuesday on the depot stairs. It's happened about five times since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience the chest tightness at rest or only during physical activity?"
+  },
+  {
+   "role": "patient",
+   "text": "No, it's only when I'm moving about. Never had it when I'm just resting or at night."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness spread to your arms, neck, jaw, or back?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any shortness of breath, sweating, nausea, or dizziness when the chest tightness occurs?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you ever experienced chest pain similar to this in the past?"
+  },
+  {
+   "role": "patient",
+   "text": "No, this is the first time I've had this kind of tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any recent episodes of fainting or loss of consciousness?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking your ramipril as prescribed, and have you started any new medications recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Besides that, I take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any allergies to medications, foods, or other substances?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke cigarettes or have you smoked in the past?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume alcohol? If yes, how often?"
+  },
+  {
+   "role": "patient",
+   "text": "Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any family history of heart disease, stroke, or diabetes?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  }
+ ],
+ "state": {
+  "trust": 0.38,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "pmh": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "duration": 1,
+   "radiation": 1,
+   "breathless": 2,
+   "onset": 3,
+   "bp_meds": 2,
+   "allergies": 1,
+   "smoking": 1,
+   "alcohol": 1,
+   "pmh": 1,
+   "family_hx": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "'a about bit by can chest feeling me mean more off' tell what",
+   "chest come constant does go is it or tightness",
+   "activity at chest during experience only or physical rest tightness",
+   "arms back chest does jaw neck or spread tightness to",
+   "any breath chest dizziness have nausea noticed occurs of or shortness sweating tightness when",
+   "chest ever experienced have in pain past similar this to",
+   "any consciousness episodes fainting had have loss of or recent",
+   "any are as currently have medications new prescribed ramipril recently started taking",
+   "allergies any foods have medications or other substances to",
+   "cigarettes have in or past smoke smoked",
+   "alcohol consume how if often yes",
+   "any diabetes disease family have heart history of or stroke"
+  ],
+  "warm": 0,
+  "last": [
+   "family_hx"
+  ]
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [
+   "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  ],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day."
+  ],
+  "false_denials": [
+   "Now and then."
+  ],
+  "robotic": [],
+  "worst_moment": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient should acknowledge the occasional radiation of pain to the left arm without dismissing it as just gripping the wheel."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "trust_end": 0.38,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 24,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 1,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 1,
+  "robotic": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient should acknowledge the occasional radiation of pain to the left arm without dismissing it as just gripping the wheel."
+ }
+}

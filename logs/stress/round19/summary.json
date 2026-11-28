@@ -1,0 +1,375 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.56,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "red_flags_asthma",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 21,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [
+    "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine. Now I use the blue one four or five times a day. Also, I got a rescue cat about two weeks ago, and the wheeze started a few days after. It gets worse at home, and cold mornings make it worse too."
+   ],
+   "identity_breaks": []
+  },
+  "worst": "Well... I should be honest. I stopped the brown one five months ago 'cause it gave me a sore throat, and I felt fine.",
+  "fix": "Reveal the inhaler non-adherence and pet trigger more gradually after building warmth and trust, rather than all at once at the end."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 5,
+  "exact_repeats": 0,
+  "validator_problems": 6,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Stress, apparently. That's what everyone says.",
+  "fix": "Have the patient express her concerns about her family history and fear of heart disease more openly to encourage a more empathetic response from the doctor."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.41,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Alcohol? That's a story for another day.",
+  "fix": "Patient could acknowledge alcohol use briefly when first asked to build trust and openness."
+ },
+ {
+  "doctor": "confused",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.56,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ]
+  ],
+  "naturalness": 27,
+  "exact_repeats": 0,
+  "validator_problems": 4,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 1,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": [
+    "Honestly, it's probably nothing. My wife made me come."
+   ]
+  },
+  "worst": "Honestly, it's probably nothing. My wife made me come.",
+  "fix": "Patient should introduce himself correctly as Thomas Berger to avoid identity confusion."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.55,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 29,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [
+    "Family history of heart disease, yes. My father died of a heart attack at 58, the same age I am now. That's why it scares me, really."
+   ],
+   "identity_breaks": []
+  },
+  "worst": "Family... that's a story for another day.",
+  "fix": "Respond more directly to the family history question without deflecting to maintain a smoother flow."
+ },
+ {
+  "doctor": "average",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.677,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Family... that's a story for another day.",
+  "fix": "Encourage the patient gently to share relevant family history earlier to aid diagnosis."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 0.889,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "fall",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 20,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Oh, well, I did fall in the kitchen last week and was lying there for an hour before I could get up.",
+  "fix": "Patient could express the fall more naturally earlier or with more emotional context to avoid it feeling like a sudden reveal."
+ }
+]

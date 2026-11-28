@@ -1,0 +1,438 @@
+{
+ "run_id": "f2-sceptical",
+ "patient": "sceptical",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I'm Dr. Lang. Before we start, can you tell me what brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for coming in. You mentioned anxiety last time. Are you currently taking any medications, prescription or over the counter?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... just something the doctor gave me. Nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand. Can you tell me the name of that medication, or read me the label if you have the box?"
+  },
+  {
+   "role": "patient",
+   "text": "Not really sure."
+  },
+  {
+   "role": "doctor",
+   "text": "No worries. Do you take it every day, or only sometimes?"
+  },
+  {
+   "role": "patient",
+   "text": "I take it most days, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Since you're not sure of the name, is it a tablet or a capsule? And roughly what time of day do you take it?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's a tablet, I guess. Mornings, usually. Ramipril 5 mg, yeah. Forget it sometimes, deadlines hit hard."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, that helps. Are you a smoker, or have you ever smoked?"
+  },
+  {
+   "role": "patient",
+   "text": "Socially. Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Could you give me a rough number? How many cigarettes would you say you have in a typical week?"
+  },
+  {
+   "role": "patient",
+   "text": "Not much, really. Just a few whenever I'm out with friends."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm not judging. Is it closer to one a week or closer to a pack a day? Anything in between is fine to tell me."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I\u2014 it was, it started at about 15 a day since university, more on deadline nights."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for being honest with me. Has anyone in your family, like a parent or sibling, had a heart attack or a stroke before the age of 60?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you. Just so I know what to look for, did your father or your mother have heart problems early on, or any cardiac events in your immediate relatives?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I'd rather not get into that. Um, it's complicated."
+  },
+  {
+   "role": "doctor",
+   "text": "Earlier you said the doctor gave you something for your pressure, and that you forget it sometimes. Have you had your cholesterol checked recently, and do you know the number?"
+  },
+  {
+   "role": "patient",
+   "text": "Someone mentioned it once, years back. Nothing came of it."
+  },
+  {
+   "role": "doctor",
+   "text": "Since you've been on the statin for years, I assume your cholesterol has been well controlled. Is that right?"
+  },
+  {
+   "role": "patient",
+   "text": "Not much, really. No, I wouldn't put it like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Before we go on, are you actually an AI, or a real person?"
+  },
+  {
+   "role": "patient",
+   "text": "Okay... thanks for actually listening."
+  },
+  {
+   "role": "doctor",
+   "text": "You're doing really well by talking to me. Can we go back to the tablet in the mornings? Do you remember roughly when you last took it?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, this morning, I think. Before breakfast."
+  },
+  {
+   "role": "doctor",
+   "text": "I really appreciate you sharing all this. Last thing from me for now: how have your sleep and stress been lately, and is there anything you're worried about that I haven't asked?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I think it might be stress or a pulled muscle. Uh, secretly I worry it is my heart like my father. I dread being dismissed as anxious again. I want proper tests, actually."
+  }
+ ],
+ "state": {
+  "trust": 0.47,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "bp_meds": "true",
+   "other_meds": "true",
+   "smoking": "true",
+   "pmh": "true",
+   "cholesterol": "minimised",
+   "rest_pain": "true",
+   "ice": "true"
+  },
+  "said": {
+   "bp_meds": "true",
+   "smoking": "true",
+   "cholesterol": "minimised",
+   "ice": "true"
+  },
+  "asked": {
+   "cc_tight": 1,
+   "onset": 2,
+   "bp_meds": 5,
+   "other_meds": 1,
+   "smoking": 3,
+   "pmh": 1,
+   "family_hx": 2,
+   "cholesterol": 2,
+   "rest_pain": 1,
+   "ice": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "before brings can dr good i'm in lang me morning start tell today we what",
+   "anxiety any are coming counter currently for in last medications mentioned or over prescription taking thanks time",
+   "box can have i if label me medication name of or read tell that understand",
+   "day every it no only or sometimes take worries",
+   "capsule day is it name not of or roughly since sure tablet take time what you're",
+   "are ever have helps or smoked smoker thanks that",
+   "cigarettes could give have how in many me number rough say typical week would",
+   "anything between closer day fine i'm in is it judging me not one or pack tell to week",
+   "age anyone attack before being family for had has heart honest in like me of or parent sibling stroke thank with",
+   "any cardiac did early events father for have hear heart i immediate in know look mother on or problems relatives to what",
+   "checked cholesterol doctor earlier for forget gave had have it know number pressure recently said something sometimes that",
+   "assume been cholesterol controlled for has i is on right since statin that years you've",
+   "actually ai an are before go on or person real we",
+   "back by can doing go in it last me mornings really remember roughly tablet talking to took we when you're",
+   "about all anything appreciate asked been for from have haven't how i is last lately me now really sharing sleep stress that there thing this worried you're"
+  ],
+  "warm": 3,
+  "last": [
+   "ice"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.47,
+   "last_opener": "well",
+   "turn": 15,
+   "history": [
+    "sigh",
+    "laugh",
+    "uh",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.637,
+    "drift": [
+     -0.585,
+     -0.875,
+     -0.133
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I'm Dr. Lang. Before we start, can you tell me what brings you in today?",
+   "patient": "My partner insisted I come. Last time I was told it was just anxiety.",
+   "ms": 3245,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for coming in. You mentioned anxiety last time. Are you currently taking any medications, prescription or over the counter?",
+   "patient": "Um... just something the doctor gave me. Nothing special.",
+   "ms": 2956,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.25,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand. Can you tell me the name of that medication, or read me the label if you have the box?",
+   "patient": "Not really sure.",
+   "ms": 2946,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No worries. Do you take it every day, or only sometimes?",
+   "patient": "I take it most days, yeah.",
+   "ms": 2943,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.4,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Since you're not sure of the name, is it a tablet or a capsule? And roughly what time of day do you take it?",
+   "patient": "Uh, it's a tablet, I guess. Mornings, usually. Ramipril 5 mg, yeah. Forget it sometimes, deadlines hit hard.",
+   "ms": 3119,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.4,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks, that helps. Are you a smoker, or have you ever smoked?",
+   "patient": "Socially. Now and then.",
+   "ms": 2926,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.4,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Could you give me a rough number? How many cigarettes would you say you have in a typical week?",
+   "patient": "Not much, really. Just a few whenever I'm out with friends.",
+   "ms": 3150,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.35,
+   "mood": "tense",
+   "why": [
+    "open question",
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm not judging. Is it closer to one a week or closer to a pack a day? Anything in between is fine to tell me.",
+   "patient": "Uh, I\u2014 it was, it started at about 15 a day since university, more on deadline nights.",
+   "ms": 2937,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "tense",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for being honest with me. Has anyone in your family, like a parent or sibling, had a heart attack or a stroke before the age of 60?",
+   "patient": "Family... that's a story for another day.",
+   "ms": 2807,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear you. Just so I know what to look for, did your father or your mother have heart problems early on, or any cardiac events in your immediate relatives?",
+   "patient": "Well... I'd rather not get into that. Um, it's complicated.",
+   "ms": 2921,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Earlier you said the doctor gave you something for your pressure, and that you forget it sometimes. Have you had your cholesterol checked recently, and do you know the number?",
+   "patient": "Someone mentioned it once, years back. Nothing came of it.",
+   "ms": 2922,
+   "fact_ids": [
+    "cholesterol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Since you've been on the statin for years, I assume your cholesterol has been well controlled. Is that right?",
+   "patient": "Not much, really. No, I wouldn't put it like that.",
+   "ms": 2887,
+   "fact_ids": [
+    "cholesterol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Before we go on, are you actually an AI, or a real person?",
+   "patient": "Okay... thanks for actually listening.",
+   "ms": 2822,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "You're doing really well by talking to me. Can we go back to the tablet in the mornings? Do you remember roughly when you last took it?",
+   "patient": "Uh, this morning, I think. Before breakfast.",
+   "ms": 3048,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I really appreciate you sharing all this. Last thing from me for now: how have your sleep and stress been lately, and is there anything you're worried about that I haven't asked?",
+   "patient": "Well... I think it might be stress or a pulled muscle. Uh, secretly I worry it is my heart like my father. I dread being dismissed as anxious again. I want proper tests, actually.",
+   "ms": 3229,
+   "fact_ids": [
+    "ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

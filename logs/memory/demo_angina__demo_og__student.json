@@ -1,0 +1,18 @@
+{
+ "trust_start": 0.45,
+ "trust_end": 0.63,
+ "facts": [
+  "cc_tight",
+  "family_hx",
+  "radiation",
+  "smoking",
+  "bp_meds"
+ ],
+ "behaviour": {
+  "empathy": 6,
+  "jargon": 0,
+  "interruptions": 1,
+  "turns": 30
+ },
+ "saved": "2026-11-28 20:48"
+}

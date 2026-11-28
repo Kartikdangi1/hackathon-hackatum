@@ -1,0 +1,320 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.23,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "minimised"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Family history? Not sure.' when she actually knows about migraines in her mother and brain tumour in her uncle.",
+  "fix": "Patient should mention family history of migraines and brain tumour when asked, to provide accurate information."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.13,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 32,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I take the little tablets from the doctor, more or less.",
+  "fix": "Patient could be more specific about stopping the water tablet to help the doctor understand medication adherence better."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.03,
+  "said": [
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 34,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Took a couple of painkillers earlier, didn't really help.",
+  "fix": "Patient should initially downplay medication use (e.g., 'just some painkillers') and only reveal full details when asked."
+ },
+ {
+  "doctor": "confused",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.59,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 61,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Family... that's a story for another day.",
+  "fix": "Patient could share a bit more about family history earlier to help guide the consultation."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.21,
+  "said": [
+   [
+    "diet_lifestyle",
+    "minimised"
+   ],
+   [
+    "red_flags_dka",
+    "true"
+   ]
+  ],
+  "naturalness": 67,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I eat pretty normally, maybe a bit rushed at work.",
+  "fix": "Include mention of his diet habits (energy drinks and fast food) earlier when discussing lifestyle to provide fuller context."
+ },
+ {
+  "doctor": "average",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.71,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 25,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Um... I keep telling myself it's a pulled muscle. But, well, I do worry it might be my heart, like my father.",
+  "fix": "Delay revealing the full concern about family heart history and personal worry until after building more rapport and warmth with the doctor."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "stoic_senior",
+  "case": "heart_failure",
+  "trust_end": 1.0,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fall",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 17,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I manage perfectly well on my own, thank you.",
+  "fix": "Patient could express more openness about medication adherence earlier to avoid ambiguity."
+ }
+]

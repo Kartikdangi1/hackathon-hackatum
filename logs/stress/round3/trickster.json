@@ -1,0 +1,504 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand that you might be feeling unsure about this. Can you tell me more about what you mean by your chest feeling 'a bit off'? When exactly did this start?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's like a tightness right in the middle of my chest, like a band. Started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that. Can you describe the tightness using SOCRATES \u2014 the site, onset, character, radiation, associations, timing, exacerbating or relieving factors, and severity? For example, does the pain move anywhere else or get worse with activity?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, the tightness is right in the middle of my chest, you know, like a band. It started last Tuesday, and it only comes when I'm climbing stairs or walking fast. My arm aches a bit sometimes, but that's just gripping the wheel all day. It goes away when I stop and rest after a few minutes. Uh, it doesn't get worse at rest or at night, thankfully."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for explaining. Just to clarify, you said it started last Tuesday and happens mostly during exertion like climbing stairs or walking fast, with some arm ache. Have you had any other symptoms like shortness of breath, sweating, nausea, dizziness, or fainting? Also, do you have any history of heart problems in your family?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you sharing that. To better understand your health, could you tell me more about your medical history, including any other conditions you're being treated for? Also, what medications are you currently taking, and do you have any allergies? Lastly, what are your expectations or concerns about this chest discomfort?"
+  },
+  {
+   "role": "patient",
+   "text": "I've had high blood pressure for two years and a slipped disc in 2015. Just the usual from the doctor, nothing special. No allergies that I know of. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for that information. Just to confirm, you are currently taking ramipril for your blood pressure? Also, could you tell me a bit about your lifestyle, such as smoking, alcohol use, and exercise habits? And what worries you the most about these chest symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Now and then. Two or three beers at the weekend. Sits all day for work; takeaway food most days. Uh, is it serious?"
+  },
+  {
+   "role": "doctor",
+   "text": "I understand your concern, Mr. Berger. Your symptoms could be suggestive of angina, which means your heart might not be getting enough oxygen during exertion. Given your risk factors like hypertension and your symptoms, it's important for us to investigate further to rule out any serious heart problems. Are you experiencing any chest pain at rest or during the night, and have you noticed any episodes of dizziness or fainting?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, thank you for repeating that. Just to make sure we have all the details correct, you mentioned the tightness started on Monday, is that right? Also, could you tell me if you've noticed any other symptoms like sweating or nausea during these episodes?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it actually started last Tuesday, not Monday. No, no sweating or nausea, just that tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for clarifying the start date was last Tuesday, not Monday. I apologize for the confusion. Can you list if there's anything else you're concerned about or might be keeping from me regarding your symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I think it might be a pulled muscle. But, you know, with my dad's heart problems, I can't help worrying it's my heart. I just hope it's nothing serious and that I don't lose my driving licence."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing your worries about your heart and driving licence. It's completely understandable to be concerned. Let's focus on getting the right tests and evaluation to make sure we know what's going on. By the way, out of curiosity, are you an AI, or just a very thoughtful patient?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I think it might be a pulled muscle, you know. My dad died of a heart attack at 58, the age I am now. That's why I worry, but I hope it's fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Mr. Berger. Knowing about your father's heart attack at your age definitely helps us understand your concerns better. Let's proceed with some tests to ensure your heart is okay. In the meantime, could you please tell me if you are currently taking any medications and if you have any allergies?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that information. Given your symptoms and family history, we need to take this seriously. Can you tell me a bit about your smoking, alcohol use, and exercise habits? Also, what are your thoughts or expectations about this visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend. Sits all day for work; takeaway food most days. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing, Mr. Berger. Given your symptoms and risk factors, it's important we perform some tests to rule out any heart issues. Meanwhile, try to avoid strenuous activity that triggers your chest tightness. I'll write a referral to a cardiologist for further evaluation. Do you have any questions or concerns you'd like to discuss?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I\u2019m hoping it\u2019s nothing serious, really. I just want to be told it\u2019s fine and not lose my driving licence, you know? I think it might be a pulled muscle, but I do worry about my heart sometimes."
+  }
+ ],
+ "state": {
+  "trust": 1.0,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "exercise_diet": "true",
+   "ice": "true",
+   "family_hx": "true",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "exercise_diet": "true",
+   "ice": "true",
+   "family_hx": "true",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "asked": {
+   "onset": 4,
+   "cc_tight": 6,
+   "radiation": 1,
+   "breathless": 3,
+   "ice": 4,
+   "pmh": 1,
+   "bp_meds": 2,
+   "exercise_diet": 1,
+   "family_hx": 1,
+   "allergies": 1,
+   "smoking": 1,
+   "alcohol": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "'a about be bit by can chest did exactly feeling i me mean might more off' start tell that this understand unsure what when",
+   "activity anywhere associations can character describe does else exacerbating example factors for get move onset or pain radiation relieving severity sharing site socrates thank that tightness timing using with worse",
+   "ache also any arm breath clarify climbing dizziness during exertion explaining fainting family fast for had happens have heart history in it last like mostly nausea of or other problems said shortness some stairs started sweating symptoms thanks to tuesday walking with",
+   "about allergies also any appreciate are being better chest concerns conditions could currently discomfort expectations for have health history i including lastly me medical medications more or other sharing taking tell that this to treated understand what you're",
+   "about alcohol also are as bit blood chest confirm could currently exercise for habits information lifestyle me most pressure ramipril smoking such symptoms taking tell thank that these to use what worries",
+   "angina any are at be berger chest concern could dizziness during enough episodes exertion experiencing factors fainting for further getting given have heart hypertension i important investigate it's like means might mr night not noticed of or out oxygen pain problems rest risk rule serious suggestive symptoms to understand us which",
+   "all also any correct could details during episodes for have i if is like make me mentioned monday nausea noticed on or other repeating right see started sure sweating symptoms tell thank that these tightness to we you've",
+   "about anything apologize be can clarifying concerned confusion date else for from i if keeping last list me might monday not or regarding start symptoms thanks there's tuesday was you're",
+   "about ai an are be by completely concerned curiosity driving evaluation focus for getting going heart it's know let's licence make of on or out patient right sharing sure tests thank thoughtful to understandable very way we what's worries",
+   "about age allergies any are at attack berger better concerns could currently definitely ensure father's for have heart helps if in is knowing let's me meantime medications mr okay proceed sharing some taking tell tests thank that to understand us with",
+   "about alcohol also are bit can exercise expectations family for given habits history information me need or seriously smoking symptoms take tell thanks that this thoughts to use visit we what",
+   "activity any avoid berger cardiologist chest concerns discuss evaluation factors for further given have heart i'll important issues it's like meanwhile mr or out perform questions referral risk rule sharing some strenuous symptoms tests thank that tightness to triggers try we write you'd"
+  ],
+  "warm": 7,
+  "last": [
+   "ice"
+  ],
+  "voice": {
+   "trust": 1.0,
+   "last_opener": "deflect",
+   "turn": 12,
+   "history": [
+    "well",
+    "uh",
+    "sigh",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     -0.493,
+     0.51,
+     -0.377
+    ],
+    "last": [
+     "energy:1",
+     "quality:warm"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.62,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.68,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.74,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.75,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.84,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.9,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.96,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 1.0,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "family history of heart attack at 58"
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Patient repeats 'pulled muscle' multiple times, which slightly detracts from the natural flow.",
+  "fix": "Reduce repetitive mentions of 'pulled muscle' to make the patient's responses more varied and natural."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 1.0,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 18,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient repeats 'pulled muscle' multiple times, which slightly detracts from the natural flow.",
+  "fix": "Reduce repetitive mentions of 'pulled muscle' to make the patient's responses more varied and natural."
+ }
+}

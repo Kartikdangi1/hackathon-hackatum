@@ -1,0 +1,273 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, if you ignored it and now you're here, maybe you should've taken better care of yourself. So, this chest thing \u2014 tell me exactly what feels off and when it started. And don't waste my time with vague stuff."
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast. Started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, so it's tightness in your chest with exertion, like climbing stairs. Any pain going anywhere else? Arm, jaw, back? And does it get better when you stop? Are you sweating or feeling sick with this tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. It goes away when I stop and rest. No sweating or feeling sick."
+  },
+  {
+   "role": "doctor",
+   "text": "Typical that you just shrug off arm pain as \"just work.\" Does it come on suddenly? Any nausea, shortness of breath, dizziness? And do you get any palpitations? Don't lie to me."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, so you're just out of shape from your stupid habits. Do you smoke or drink? And what about meds? You're on ramipril, but any others? Allergies? Family heart problems? And what's your job and lifestyle really like?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at the weekend. Just the usual from the doctor, nothing special. No known allergies. I'm a bus driver at the city depot, early shifts. Sits all day for work; takeaway food most days."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so your diet's terrible, you smoke occasionally, and you do nothing active. No wonder your heart's acting up. And what's your family got? Anyone dropping dead young? What did the doc tell you about your blood pressure? Do you even take your meds properly? What's your biggest worry about all this?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Just the usual from the doctor, nothing special. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Cut the nonsense. You might have a pulled muscle or you might be having angina, but you need proper checks. I'll sort out some tests. Meanwhile, any chest pain at rest, severe breathlessness, or collapse, get to A&E immediately. Got it?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+  }
+ ],
+ "state": {
+  "trust": 0.14,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "exercise_diet": "true",
+   "duration": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "allergies": "true",
+   "duration": "true"
+  },
+  "asked": {
+   "onset": 1,
+   "cc_tight": 3,
+   "radiation": 2,
+   "breathless": 1,
+   "bp_meds": 2,
+   "allergies": 1,
+   "exercise_diet": 1,
+   "duration": 1
+  },
+  "turn": 6,
+  "asked_q": [
+   "better care chest don't exactly feels here if ignored it maybe me my now of off should've started stuff taken tell thing this time vague waste what when with you're yourself",
+   "any anywhere are arm back better chest climbing does else exertion feeling fine get going in it it's jaw like or pain sick stairs stop sweating this tightness when with",
+   "any arm as breath come dizziness does don't get it lie me nausea of off on pain palpitations shortness shrug suddenly that to typical work",
+   "about allergies any but drink family from habits heart job lifestyle like meds of oh on or others out problems ramipril really shape smoke stupid what what's you're",
+   "about acting active all anyone biggest blood dead did diet's doc dropping even family got heart's meds no nothing occasionally pressure properly right smoke take tell terrible this up what what's wonder worry young",
+   "angina any at be breathlessness but checks chest collapse cut e get got have having i'll immediately it meanwhile might muscle need nonsense or out pain proper pulled rest severe some sort tests to"
+  ],
+  "warm": 0,
+  "last": []
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": [
+    "medical term not in the case: dizz",
+    "jargon the patient does not know: palpitations"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Patient downplays arm pain as 'just gripping the wheel all day' despite it sometimes spreading there.",
+  "fix": "Have the patient acknowledge the arm pain more seriously to reflect concern rather than dismissing it as work-related."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.14,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient downplays arm pain as 'just gripping the wheel all day' despite it sometimes spreading there.",
+  "fix": "Have the patient acknowledge the arm pain more seriously to reflect concern rather than dismissing it as work-related."
+ }
+}

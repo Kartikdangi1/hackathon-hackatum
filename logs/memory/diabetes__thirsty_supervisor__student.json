@@ -1,0 +1,12 @@
+{
+ "trust_start": 0.28,
+ "trust_end": 0.31,
+ "facts": [],
+ "behaviour": {
+  "empathy": 0,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 3
+ },
+ "saved": "2026-11-28 14:36"
+}

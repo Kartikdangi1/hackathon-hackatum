@@ -1,0 +1,111 @@
+{
+ "run_id": "y3-thirsty",
+ "patient": "thirsty_supervisor",
+ "case": "diabetes",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, take a seat. What brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry to hear that. Tell me more about the tiredness. Have you noticed any weight change, and what does a typical day of eating and drinking look like?"
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry to hear that. Tell me more about the tiredness. Have you noticed any weight change, and what does a typical day of eating and drinking look like?"
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry to hear that. Tell me more about the tiredness. Have you noticed any weight change, and what does a typical day of eating and drinking look like?"
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any weight change?"
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any weight change recently?"
+  }
+ ],
+ "state": {
+  "trust": 0.31,
+  "unlocked": {
+   "cc_fatigue_osmotic": "true"
+  },
+  "said": {},
+  "asked": {
+   "cc_fatigue_osmotic": 1
+  },
+  "turn": 1,
+  "asked_q": [
+   "brings hi in seat take today what"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.31,
+   "last_opener": "uh",
+   "turn": 1,
+   "history": [
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.611,
+    "drift": [
+     0.369,
+     -1.0,
+     0.029
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, take a seat. What brings you in today?",
+   "patient": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep.",
+   "ms": 2979,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry to hear that. Tell me more about the tiredness. Have you noticed any weight change, and what does a typical day of eating and drinking look like?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Sorry to hear that. Tell me more about the tiredness. Have you noticed any weight change, and what does a typical day of eating and drinking look like?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Sorry to hear that. Tell me more about the tiredness. Have you noticed any weight change, and what does a typical day of eating and drinking look like?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Do you have any weight change?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Have you noticed any weight change recently?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  }
+ ]
+}

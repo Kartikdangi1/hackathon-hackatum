@@ -1,0 +1,450 @@
+{
+ "run_id": "h5-overwhelmed",
+ "patient": "overwhelmed",
+ "case": "chest_pain",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, I'm glad you came in today. I'd like to hear what's been bringing you here. Take your time."
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, I'm sure it's nothing. My husband made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "That's really okay, I'm glad you came. Can you tell me a bit about what's been going on for you, in your own words? Whatever feels most important."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, it started last Tuesday at school, this tight feeling in my chest, like a band. Happens when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. A tight band-like feeling since last Tuesday sounds really unsettling. How has it been affecting your day-to-day, and how are you feeling about it overall?"
+  },
+  {
+   "role": "patient",
+   "text": "It, um, only lasts a few minutes and goes away if I stop and rest. I mostly just think I'm worn out from work, really."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear you, and it makes sense you'd feel worn out. I'd like to understand the chest tightness a bit more, though. When it comes on, does it spread anywhere, like your arm, jaw, or back? And do you get any shortness of breath, sweating, or feeling sick to your stomach with it?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, my arm aches a bit sometimes, but that's just lugging school bags about. Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that's really helpful. I can see you've been carrying a lot and trying to brush it off, which is completely understandable. Do you have any other health conditions, or any medical problems you've had before?"
+  },
+  {
+   "role": "patient",
+   "text": "I've had high blood pressure for two years and a slipped disc in 2015."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. Can you tell me what medications you take at the moment, including anything over the counter or supplements? And are you allergic to any medicines or anything else?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. I take ibuprofen sometimes for my back. No allergies I know of."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, thank you. Could you tell me the names of your blood pressure tablets, if you know them, and how often you take the ibuprofen? I'd like to make sure we have the full picture."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I just take the usual from the doctor, nothing special. Mostly when my back\u2019s acting up, so not too often."
+  },
+  {
+   "role": "doctor",
+   "text": "That's alright if you don't remember the names exactly. Could you tell me a bit about your life outside of school, like who you live with, whether you smoke, drink alcohol, or use any other substances?"
+  },
+  {
+   "role": "patient",
+   "text": "I live with my husband Mark and our two boys. I have a glass or two of wine at the weekend. Now and then, I smoke."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for being so open with me. You mentioned you smoke now and then. Could you tell me roughly how much, and whether that has changed recently? I'd also like to hear a bit about your work, since you mentioned school."
+  },
+  {
+   "role": "patient",
+   "text": "Same as I said, really."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, and it's fine to be a little vague. Could you tell me a bit about your work, what you do at school, and whether the stress there has been heavier lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I'm not sure, really."
+  },
+  {
+   "role": "doctor",
+   "text": "That's okay, not being sure is very common when we're tired. I'm curious, what worries you most about all of this? And what were you hoping we could do today?"
+  },
+  {
+   "role": "patient",
+   "text": "Sigh... Honestly, I think it's just stress and being exhausted. But, um, I can\u2019t stop worrying it might be my heart, like my dad's. I just hope you can tell me it\u2019s fine. I\u2019m really scared of having to take time off work or who\u2019d look after the boys."
+  },
+  {
+   "role": "doctor",
+   "text": "I can hear how frightened you are, and it's really understandable to worry about your heart, especially with your dad's history. I'd like to ask about that: did your dad have heart problems at a young age, and do you know what happened to him?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... my dad died of a heart attack when he was 58. That\u2019s why I\u2019m so scared \u2014 who\u2019d look after the kids if it\u2019s something serious?"
+  },
+  {
+   "role": "doctor",
+   "text": "That must have been so hard, and I'm sorry about your dad. Your worry about the boys makes complete sense. Before we talk about that, can I check a few things with you right now: have you had any pain at rest, fainting, or palpitations, and has the tightness been getting worse over the last week?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing at rest or at night. The tightness hasn\u2019t got worse, just the same when I climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that's reassuring to hear, and it helps us understand what's going on. I'd like us to get a proper heart check to be safe, so you can stop carrying this alone. How do you feel about that, and is there anything that might make it hard for you to come in?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I think it\u2019s important to check it out properly. Um, just worried about missing work and juggling the boys, really."
+  }
+ ],
+ "state": {
+  "trust": 1.0,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "pmh": "true",
+   "other_meds": "true",
+   "bp_meds": "minimised",
+   "onset": "true",
+   "alcohol": "true",
+   "smoking": "true",
+   "ice": "true",
+   "family_hx": "true",
+   "duration": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "alcohol": "true",
+   "smoking": "true",
+   "ice": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "radiation": 1,
+   "breathless": 1,
+   "pmh": 1,
+   "other_meds": 1,
+   "bp_meds": 2,
+   "onset": 2,
+   "alcohol": 1,
+   "smoking": 2,
+   "ice": 3,
+   "family_hx": 1,
+   "duration": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "been bringing came glad hear hello here i'd i'm in like take time to today what's",
+   "about been bit came can feels for glad going i'm important in me most okay on own really tell that's what's whatever words",
+   "about affecting are band been day feeling for has how it last like me overall really since sounds telling thank that tight to tuesday unsettling",
+   "any anywhere arm back bit breath chest comes does feel feeling get hear i i'd it jaw like makes more of on or out sense shortness sick spread stomach sweating though tightness to understand when with worn you'd",
+   "any been before brush can carrying completely conditions had have health helpful i is it lot medical off or other problems really see thank that's to trying understandable which you've",
+   "allergic any anything are at can counter else for including me medications medicines moment or over sharing supplements take tell thanks that to what",
+   "blood could full have how i'd ibuprofen if know like make me names of often okay picture pressure sure tablets take tell thank them to we",
+   "about alcohol alright any bit could don't drink exactly if life like live me names of or other outside remember school smoke substances tell that's use whether who with",
+   "about also being bit changed could for has hear how i'd like me mentioned much now open recently roughly school since smoke tell thank that then to whether with work",
+   "about at be been bit could fine has heavier i it's lately little me school stress tell there to understand vague what whether work",
+   "about all being common could curious hoping i'm is most not of okay sure that's this tired today very we we're were what when worries",
+   "about age are ask at can dad dad's did especially frightened happened have hear heart him history how i i'd it's know like problems really that to understandable what with worry young",
+   "about any at been before boys can check complete dad fainting few getting had hard has have i i'm last makes must now or over pain palpitations rest right sense talk that things tightness we week with worry worse",
+   "about alone anything be can carrying check come feel for get going hard hear heart helps how i'd in is it like make might on proper reassuring safe stop thank that that's there this to understand us what's"
+  ],
+  "warm": 11,
+  "last": [
+   "ice"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 1.0,
+   "last_opener": "oh",
+   "turn": 14,
+   "history": [
+    "sigh",
+    "um",
+    "echo",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.768,
+    "drift": [
+     0.313,
+     -0.324,
+     0.483
+    ],
+    "last": [
+     "quality:warm",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, I'm glad you came in today. I'd like to hear what's been bringing you here. Take your time.",
+   "patient": "Sorry, I'm sure it's nothing. My husband made me come.",
+   "ms": 3269,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That's really okay, I'm glad you came. Can you tell me a bit about what's been going on for you, in your own words? Whatever feels most important.",
+   "patient": "Uh, well, it started last Tuesday at school, this tight feeling in my chest, like a band. Happens when I climb stairs or walk fast.",
+   "ms": 3148,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. A tight band-like feeling since last Tuesday sounds really unsettling. How has it been affecting your day-to-day, and how are you feeling about it overall?",
+   "patient": "It, um, only lasts a few minutes and goes away if I stop and rest. I mostly just think I'm worn out from work, really.",
+   "ms": 3331,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear you, and it makes sense you'd feel worn out. I'd like to understand the chest tightness a bit more, though. When it comes on, does it spread anywhere, like your arm, jaw, or back? And do you get any shortness of breath, sweating, or feeling sick to your stomach with it?",
+   "patient": "Well, my arm aches a bit sometimes, but that's just lugging school bags about. Bit puffed on the stairs, but I'm just run down, honestly.",
+   "ms": 3536,
+   "fact_ids": [
+    "radiation",
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.7,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that's really helpful. I can see you've been carrying a lot and trying to brush it off, which is completely understandable. Do you have any other health conditions, or any medical problems you've had before?",
+   "patient": "I've had high blood pressure for two years and a slipped disc in 2015.",
+   "ms": 3007,
+   "fact_ids": [
+    "pmh"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.76,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for sharing that. Can you tell me what medications you take at the moment, including anything over the counter or supplements? And are you allergic to any medicines or anything else?",
+   "patient": "Just the usual from the doctor, nothing special. I take ibuprofen sometimes for my back. No allergies I know of.",
+   "ms": 3415,
+   "fact_ids": [
+    "bp_meds",
+    "other_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, thank you. Could you tell me the names of your blood pressure tablets, if you know them, and how often you take the ibuprofen? I'd like to make sure we have the full picture.",
+   "patient": "Uh, I just take the usual from the doctor, nothing special. Mostly when my back\u2019s acting up, so not too often.",
+   "ms": 3705,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.78,
+   "mood": "open",
+   "why": [
+    "open question",
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's alright if you don't remember the names exactly. Could you tell me a bit about your life outside of school, like who you live with, whether you smoke, drink alcohol, or use any other substances?",
+   "patient": "I live with my husband Mark and our two boys. I have a glass or two of wine at the weekend. Now and then, I smoke.",
+   "ms": 3387,
+   "fact_ids": [
+    "alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.81,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for being so open with me. You mentioned you smoke now and then. Could you tell me roughly how much, and whether that has changed recently? I'd also like to hear a bit about your work, since you mentioned school.",
+   "patient": "Same as I said, really.",
+   "ms": 5043,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [
+    "number not allowed: 4"
+   ],
+   "withheld": [],
+   "trust": 0.84,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I understand, and it's fine to be a little vague. Could you tell me a bit about your work, what you do at school, and whether the stress there has been heavier lately?",
+   "patient": "Hm. I'm not sure, really.",
+   "ms": 4608,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 4"
+   ],
+   "withheld": [],
+   "trust": 0.93,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That's okay, not being sure is very common when we're tired. I'm curious, what worries you most about all of this? And what were you hoping we could do today?",
+   "patient": "Sigh... Honestly, I think it's just stress and being exhausted. But, um, I can\u2019t stop worrying it might be my heart, like my dad's. I just hope you can tell me it\u2019s fine. I\u2019m really scared of having to take time off work or who\u2019d look after the boys.",
+   "ms": 4408,
+   "fact_ids": [
+    "ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I can hear how frightened you are, and it's really understandable to worry about your heart, especially with your dad's history. I'd like to ask about that: did your dad have heart problems at a young age, and do you know what happened to him?",
+   "patient": "Um... my dad died of a heart attack when he was 58. That\u2019s why I\u2019m so scared \u2014 who\u2019d look after the kids if it\u2019s something serious?",
+   "ms": 3911,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That must have been so hard, and I'm sorry about your dad. Your worry about the boys makes complete sense. Before we talk about that, can I check a few things with you right now: have you had any pain at rest, fainting, or palpitations, and has the tightness been getting worse over the last week?",
+   "patient": "No, nothing at rest or at night. The tightness hasn\u2019t got worse, just the same when I climb stairs.",
+   "ms": 3333,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that's reassuring to hear, and it helps us understand what's going on. I'd like us to get a proper heart check to be safe, so you can stop carrying this alone. How do you feel about that, and is there anything that might make it hard for you to come in?",
+   "patient": "Oh, I think it\u2019s important to check it out properly. Um, just worried about missing work and juggling the boys, really.",
+   "ms": 3228,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 1.0,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

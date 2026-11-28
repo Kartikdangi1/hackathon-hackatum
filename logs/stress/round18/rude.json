@@ -1,0 +1,275 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "I've been getting awful headaches for the last couple of months and regular painkillers aren't cutting it anymore."
+  },
+  {
+   "role": "doctor",
+   "text": "So you waited two months with headaches and now you want me to fix it? Fine. Are these headaches constant or do they come and go? Describe the pain properly\u2014where is it, how bad, what type, anything making it worse or better?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, they come and go. Right side, behind my eye, throbbing pain. Lasts half a day. Twice a week, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Typical workaholic excuse. Do these headaches come with any nausea, vision changes, or sensitivity to light or sound? Any recent head injury or worse symptoms like weakness or numbness? And how many times exactly are you popping painkillers, and which ones? Don\u2019t give me vague answers."
+  },
+  {
+   "role": "patient",
+   "text": "Well, I see these zigzag lines before the pain starts, and I do feel sick sometimes. No injuries or weakness. Just the usual painkillers when it gets bad."
+  },
+  {
+   "role": "doctor",
+   "text": "So you actually get visual aura and nausea? Sounds like classic migraine, but your lifestyle probably makes it worse. What do you drink? Coffee, energy drinks, alcohol? Are you sleeping enough, or burning the midnight oil every night in that studio?"
+  },
+  {
+   "role": "patient",
+   "text": "Coffee, mostly. Sleep\u2019s hit and miss, late nights."
+  },
+  {
+   "role": "doctor",
+   "text": "Figures. Caffeine and poor sleep are a headache cocktail. You need to cut the crap with your habits, but first, have you tried any migraine-specific meds or just random painkillers? Also, any family history of migraines or neurological issues?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual painkillers. Family history? Not sure."
+  },
+  {
+   "role": "doctor",
+   "text": "Typical. You have no clue about your family\u2019s health? Anyway, I\u2019ll consider migraine treatment but you seriously need to sort out your sleep and caffeine. Any other symptoms, like fever or weight loss? And what exactly do you want from me? A quick fix or real advice?"
+  },
+  {
+   "role": "patient",
+   "text": "Fever or weight loss? No. Want to hear it's nothing serious and get a fix, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Nothing serious it probably is, but you can't expect miracles without changing your ways. I'll recommend a proper migraine med and advise lifestyle changes. Keep a headache diary and cut the late nights and coffee. Got it?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Well, I guess I can try that diary thing. Coffee\u2019s the hardest, though."
+  }
+ ],
+ "state": {
+  "trust": 0.23,
+  "unlocked": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "red_flags_neuro": "true",
+   "moh_painkillers": "minimised"
+  },
+  "said": {
+   "cc_headache": "true",
+   "aura_assoc": "true",
+   "red_flags_neuro": "true",
+   "moh_painkillers": "minimised"
+  },
+  "asked": {
+   "cc_headache": 4,
+   "aura_assoc": 3,
+   "red_flags_neuro": 2,
+   "moh_painkillers": 1,
+   "family_ice": 1
+  },
+  "turn": 6,
+  "asked_q": [
+   "anything are bad better come constant describe fine fix go headaches how is it making me months now or pain properly these they to two type waited want what where with worse",
+   "answers any are changes come don exactly excuse give head headaches how injury light like many me nausea numbness ones or painkillers popping recent sensitivity sound symptoms t these times to typical vague vision weakness which with workaholic worse",
+   "actually alcohol are aura burning but classic coffee drink drinks energy enough every get in it lifestyle like makes midnight migraine nausea night oil or probably sleeping sounds studio that visual what worse",
+   "also any are but caffeine cocktail crap cut family figures first habits have headache history issues meds migraine migraines need neurological of or painkillers poor random sleep specific to tried with",
+   "about advice any anyway but caffeine clue consider exactly family fever fix from have health i like ll loss me migraine need no or other out quick real s seriously sleep sort symptoms to treatment typical want weight what",
+   "advise but can't changes changing coffee cut diary expect got headache i'll is it keep late lifestyle med migraine miracles nights nothing probably proper recommend serious ways without"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 2,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.23,
+   "last_opener": "sigh",
+   "turn": 6,
+   "history": [
+    "direct",
+    "laugh",
+    "deflect",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.543,
+    "drift": [
+     -0.116,
+     0.312,
+     0.318
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    },
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    }
+   ],
+   "withheld": [
+    "moh_painkillers"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "aura_assoc",
+     "variant": "true",
+     "text": "Sees shimmering zigzag lines for about twenty minutes before the headache starts, feels nauseous, and needs a dark quiet room."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    },
+    {
+     "id": "moh_painkillers",
+     "variant": "minimised",
+     "text": "Just the usual over-the-counter painkillers when it gets bad."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags_neuro",
+     "variant": "true",
+     "text": "Gradual onset (not a sudden thunderclap), no fever, no neck stiffness, no limb weakness or numbness, and no weight loss."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_headache",
+     "variant": "true",
+     "text": "A throbbing pain on the right side of her head and behind her right eye, lasting half a day, about twice a week for two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient says 'Family history? Not sure.' when she actually knows about migraines in her mother and brain tumour in her uncle.",
+  "fix": "Patient should mention family history of migraines and brain tumour when asked, to provide accurate information."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "gen_migraine",
+  "case": "migraine",
+  "trust_end": 0.23,
+  "said": [
+   [
+    "aura_assoc",
+    "true"
+   ],
+   [
+    "cc_headache",
+    "true"
+   ],
+   [
+    "moh_painkillers",
+    "minimised"
+   ],
+   [
+    "red_flags_neuro",
+    "true"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient says 'Family history? Not sure.' when she actually knows about migraines in her mother and brain tumour in her uncle.",
+  "fix": "Patient should mention family history of migraines and brain tumour when asked, to provide accurate information."
+ }
+}

@@ -1,0 +1,426 @@
+{
+ "run_id": "m1-demo",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, I'm Dr. Smith. What brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably . My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for coming in. What seems to be the problem, and when did it start?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's a tight feeling in my chest when I climb stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Do you take any tablets regularly, and at what time of day do you take them?"
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "How long does the tightness last, and what makes it go away?"
+  },
+  {
+   "role": "patient",
+   "text": "A few minutes after resting."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness come on when you are walking on flat ground, or only on stairs and hills?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... mostly just stairs or when I'm hurrying."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any pain spreading to your arm, jaw or back with it?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke, and roughly how many a day?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "What did you have for dinner last night?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, to be honest."
+  },
+  {
+   "role": "doctor",
+   "text": "When did you last have your blood pressure checked, and what was the reading?"
+  },
+  {
+   "role": "patient",
+   "text": "I do know my last check was a while back."
+  },
+  {
+   "role": "doctor",
+   "text": "How often do you see your GP, and when were your eyes last tested?"
+  },
+  {
+   "role": "patient",
+   "text": "Not really sure about that."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any children, and how old are they?"
+  },
+  {
+   "role": "patient",
+   "text": "Two grown kids. I guess they're in their thirties now."
+  },
+  {
+   "role": "doctor",
+   "text": "Does anyone in your family have heart disease, or have had a heart attack at a young age?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, my dad had a heart attack at 58. That's the age I am now, so... yeah, it worries me a bit."
+  },
+  {
+   "role": "doctor",
+   "text": "What are you most worried about right now?"
+  },
+  {
+   "role": "patient",
+   "text": "That it might be my heart. And losing my bus licence."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any blackouts, fainting, or palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that is very helpful. Is there anything else you think I should know before I examine you?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's about it. Thanks for listening."
+  }
+ ],
+ "state": {
+  "trust": 0.69,
+  "unlocked": {
+   "cc_tight": "true",
+   "bp_meds": "true",
+   "radiation": "minimised",
+   "smoking": "minimised",
+   "red_flags": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "bp_meds": "minimised",
+   "radiation": "minimised",
+   "smoking": "minimised",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "bp_meds": 2,
+   "radiation": 1,
+   "smoking": 1,
+   "red_flags": 2,
+   "family_hx": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "brings dr hello i'm in smith today what",
+   "be coming did for in it problem seems start thanks to what when",
+   "any at day of okay regularly tablets take them time what",
+   "away does go how it last long makes tightness what",
+   "are come does flat ground hills on only or stairs tightness walking when",
+   "any arm back have it jaw noticed or pain spreading to with",
+   "day how many roughly smoke",
+   "did dinner for have last night what",
+   "blood checked did have last pressure reading was what when",
+   "eyes gp how last often see tested were when",
+   "any are children have how old they",
+   "age anyone at attack disease does family had have heart in or young",
+   "about are most now right what worried",
+   "any blackouts fainting had have or palpitations",
+   "anything before else examine helpful i is know should thank that there think very"
+  ],
+  "warm": 2,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.69,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "uh",
+    "sigh",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.308,
+    "drift": [
+     -0.283,
+     1.0,
+     0.335
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, I'm Dr. Smith. What brings you in today?",
+   "patient": "Honestly, it's probably . My wife made me come.",
+   "ms": 2757,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for coming in. What seems to be the problem, and when did it start?",
+   "patient": "Uh, it's a tight feeling in my chest when I climb stairs.",
+   "ms": 3106,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Do you take any tablets regularly, and at what time of day do you take them?",
+   "patient": "The little white ones for the blood pressure. Rami-something. I take them, mostly.",
+   "ms": 3069,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How long does the tightness last, and what makes it go away?",
+   "patient": "A few minutes after resting.",
+   "ms": 2835,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does the tightness come on when you are walking on flat ground, or only on stairs and hills?",
+   "patient": "Well... mostly just stairs or when I'm hurrying.",
+   "ms": 3184,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you noticed any pain spreading to your arm, jaw or back with it?",
+   "patient": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
+   "ms": 2959,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke, and roughly how many a day?",
+   "patient": "Now and then.",
+   "ms": 2755,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What did you have for dinner last night?",
+   "patient": "Not sure, to be honest.",
+   "ms": 2982,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "When did you last have your blood pressure checked, and what was the reading?",
+   "patient": "I do know my last check was a while back.",
+   "ms": 4122,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"Not sure, to be honest.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How often do you see your GP, and when were your eyes last tested?",
+   "patient": "Not really sure about that.",
+   "ms": 2853,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any children, and how old are they?",
+   "patient": "Two grown kids. I guess they're in their thirties now.",
+   "ms": 3089,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Does anyone in your family have heart disease, or have had a heart attack at a young age?",
+   "patient": "Uh, my dad had a heart attack at 58. That's the age I am now, so... yeah, it worries me a bit.",
+   "ms": 3195,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What are you most worried about right now?",
+   "patient": "That it might be my heart. And losing my bus licence.",
+   "ms": 2881,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.69,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you had any blackouts, fainting, or palpitations?",
+   "patient": "No, nothing like that.",
+   "ms": 2949,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.69,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that is very helpful. Is there anything else you think I should know before I examine you?",
+   "patient": "No, that's about it. Thanks for listening.",
+   "ms": 2866,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.69,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Yeah, sure, probably nothing, but you look like you haven't been taking your health seriously. You're on Ramipril for your blood pressure, right? When was the last time you actually took your medication properly? And don't give me excuses\u2014be honest."
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Mostly? That's not good enough. Your blood pressure is still high. If you don't take your meds properly, what do you expect? Do you even check your blood pressure at home? And what's your diet like? Still eating junk and doing no exercise, I bet."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I don\u2019t really check it at home. Diet\u2019s okay, I guess."
+  },
+  {
+   "role": "doctor",
+   "text": "\"Guess\" your diet's okay? That's pathetic. You need to be specific. What do you actually eat in a typical day? And since when did 'not checking your blood pressure' become acceptable? You're on medication for a reason. Are you smoking or drinking? Spill it."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Now and then? That's irresponsible. Smoking and drinking mess up your blood pressure and your health in general. And what about your job as a bus driver with early shifts? Are you getting enough sleep or just surviving on caffeine? Tell me what's really going on."
+  },
+  {
+   "role": "patient",
+   "text": "Early shifts, sleep\u2019s okay. Tea\u2019s from a dented thermos."
+  },
+  {
+   "role": "doctor",
+   "text": "Tea from a dented thermos? Sounds like you're not even caring about the small things. Look, your blood pressure is borderline high, you're not taking meds properly, and your lifestyle is a mess. What do you think will happen if you keep ignoring this?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably... family's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "A pulled muscle? That doesn\u2019t explain your fatigue. And your family issues? Save them for therapy, not here. We need to focus on your health now. Are you experiencing any chest pain, shortness of breath, or dizziness? Any red flags I should know about?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, tightness in chest, stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Tightness in your chest when climbing stairs? That's serious and you should have said it earlier. Any sweating, nausea, or pain radiating to your arm or jaw? This could be angina. I'm sending you for an urgent ECG and blood tests. Got it?"
+  },
+  {
+   "role": "patient",
+   "text": "Right. I'm not doing this. I'll find another doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, suit yourself. But don't come crying when your heart problems get worse because you ignored it. This is your health, your responsibility."
+  },
+  {
+   "role": "patient",
+   "text": "Right. I'm not doing this. I'll find another doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.09,
+  "unlocked": {
+   "bp_meds": "true",
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "red_flags": "true"
+  },
+  "said": {
+   "bp_meds": "minimised",
+   "smoking": "minimised",
+   "cc_tight": "true"
+  },
+  "asked": {
+   "bp_meds": 5,
+   "cc_tight": 3,
+   "smoking": 2,
+   "red_flags": 2,
+   "family_hx": 2
+  },
+  "turn": 8,
+  "asked_q": [
+   "actually be been blood but don't excuses for give haven't health honest last like look me medication nothing on pressure probably properly ramipril right seriously sure taking time took was when yeah you're",
+   "at bet blood check diet doing don't eating enough even exercise expect good high home i if is junk like meds mostly no not pressure properly still take that's what what's",
+   "'not acceptable actually are be become blood checking day did diet's drinking eat for guess in it medication need okay on or pathetic pressure' reason since smoking specific spill that's to typical what when you're",
+   "about are as blood bus caffeine drinking driver early enough general getting going health in irresponsible job me mess now on or pressure really shifts sleep smoking surviving tell that's then up what what's with",
+   "about blood borderline caring dented even from happen high if ignoring is keep lifestyle like look meds mess not pressure properly small sounds taking tea thermos things think this what will you're",
+   "about any are breath chest dizziness doesn experiencing explain family fatigue flags focus for health here i issues know muscle need not now of on or pain pulled red save shortness should t that them therapy to we",
+   "an angina any arm be blood chest climbing could earlier ecg for got have i'm in it jaw nausea or pain radiating said sending serious should stairs sweating tests that's this tightness to urgent when",
+   "because but come crying don't fine get health heart ignored is it problems responsibility suit this when worse yourself"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 3,
+  "walked_out": true
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "walkout",
+   "trust": 0.09,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "walkout",
+   "trust": 0.09,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [
+   "Right. I'm not doing this. I'll find another doctor."
+  ],
+  "identity_breaks": [],
+  "worst_moment": "Right. I'm not doing this. I'll find another doctor.",
+  "fix": "Make the patient's refusal line less repetitive and more natural, e.g., 'I don't think I want to go through with this. Maybe I'll see someone else.'"
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.09,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 59,
+  "exact_repeats": 1,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "Right. I'm not doing this. I'll find another doctor.",
+  "fix": "Make the patient's refusal line less repetitive and more natural, e.g., 'I don't think I want to go through with this. Maybe I'll see someone else.'"
+ }
+}

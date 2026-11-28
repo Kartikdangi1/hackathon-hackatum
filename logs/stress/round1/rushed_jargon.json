@@ -1,0 +1,190 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest discomfort you mentioned, can you describe the pain? Is it sharp, dull, burning? Does it start with exertion, any radiation to arm or jaw? Any shortness of breath or sweating? Any nausea? Any recent weight gain or swelling in legs? Any palpitations or syncope?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's like a tight band across the middle of my chest. Happens when I'm climbing stairs or walking fast. My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more. No sweating or feeling sick though. No swelling in my legs or recent weight gain. Palpitations? Can't say I've noticed any. Fainting? No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness last more than a few minutes or does it resolve with rest? Any episodes waking you at night or difficulty lying flat? Any episodes of coughing up pink frothy sputum? Regarding your ramipril, have you missed doses or noticed any side effects? Any other medications or over-the-counter drugs? Allergies to medications? Do you smoke or drink alcohol? Family history of heart disease or sudden death? What's your understanding of the cause of your symptoms, and what are your concerns or expectations from today?"
+  },
+  {
+   "role": "patient",
+   "text": "It usually lasts just a few minutes and goes away when I stop and rest. Never had it at night or while lying down. No coughing up anything weird, either. Just the usual from the doctor, nothing special. I take the odd ibuprofen for my back. No allergies that I know of. Now and then I smoke. Two or three beers at the weekend, nothing crazy. Family... that's a story for another day. Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "So, chest tightness exertional, relieved by rest, no nocturnal symptoms, no orthopnoea or paroxysmal nocturnal dyspnoea, no peripheral oedema. Risk factors: hypertension, occasional smoking, family history unclear. Any recent changes in your hypertension control or blood pressure readings? Does the tightness worsen with deep breaths or is it strictly exertional? Any history of diabetes, hyperlipidemia? Any previous cardiac events or investigations? Lastly, any recent fevers, cough, or systemic symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Blood pressure's been the same as usual, no changes lately. The tightness is only when I'm moving about, not with deep breaths or anything like that. No diabetes or cholesterol problems that I know of. Never had a heart attack or anything, no tests done. No cough, no fever, no weight loss, sleeps fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. Given your exertional chest tightness relieved by rest, history of hypertension, and risk factors including smoking, this may represent angina. I will arrange urgent GP review and further cardiac evaluation. Any sudden worsening chest pain, breathlessness, or syncope, please seek emergency care immediately. Thank you for your answers."
+  },
+  {
+   "role": "patient",
+   "text": "Well, I guess we'll see what the doctor says next. Thanks for listening."
+  }
+ ],
+ "state": {
+  "trust": 0.23,
+  "unlocked": {
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "bp_meds": "minimised",
+   "cc_tight": "true",
+   "duration": "true"
+  },
+  "said": {
+   "radiation": "minimised",
+   "breathless": "minimised"
+  },
+  "asked": {
+   "radiation": 1,
+   "breathless": 1,
+   "bp_meds": 1,
+   "ice": 1,
+   "cc_tight": 2,
+   "duration": 2
+  },
+  "turn": 4,
+  "asked_q": [
+   "any arm breath burning can chest describe discomfort does dull exertion gain in is it jaw legs mentioned nausea of or pain palpitations radiation recent sharp shortness start sweating swelling syncope to weight with",
+   "alcohol allergies any are at cause concerns coughing counter death difficulty disease does doses drink drugs effects episodes expectations family few flat from frothy have heart history it last lying medications minutes missed more night noticed of or other over pink ramipril regarding resolve rest side smoke sputum sudden symptoms than tightness to today understanding up waking what what's with",
+   "any blood breaths by cardiac changes chest control cough deep diabetes does dyspnoea events exertional factors family fevers history hyperlipidemia hypertension in investigations is it lastly no nocturnal occasional oedema of or orthopnoea paroxysmal peripheral pressure previous readings recent relieved rest risk smoking strictly symptoms systemic tightness unclear with worsen",
+   "angina answers any arrange breathlessness by cardiac care chest emergency evaluation exertional factors for further given gp history hypertension i immediately including may of or pain relieved represent rest review risk seek smoking sudden syncope thank this tightness understood urgent will worsening"
+  ],
+  "warm": 1,
+  "last": []
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Family... that's a story for another day."
+  ],
+  "false_denials": [
+   "Now and then I smoke."
+  ],
+  "robotic": [],
+  "worst_moment": "Patient downplays smoking as 'now and then' despite a 20 cigarettes/day for 30 years history.",
+  "fix": "Patient should accurately report smoking history as 20 cigarettes a day for 30 years when asked about smoking."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "downplayer",
+  "trust_end": 0.23,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 1,
+  "robotic": 0,
+  "worst": "Patient downplays smoking as 'now and then' despite a 20 cigarettes/day for 30 years history.",
+  "fix": "Patient should accurately report smoking history as 20 cigarettes a day for 30 years when asked about smoking."
+ }
+}

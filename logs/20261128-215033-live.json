@@ -1,0 +1,186 @@
+{
+ "session_id": "20261128-215033-live",
+ "mode": "session",
+ "patient": "cert_twin_chronic_kidney_disease_st",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hallo, Servus.",
+   "note": "you",
+   "t": 1795899029964
+  },
+  {
+   "role": "patient",
+   "text": "Oh, yeah.",
+   "note": "cert_twin_chronic_kidney_disease_st",
+   "t": 1795899030721
+  },
+  {
+   "role": "doctor",
+   "text": "There would be...",
+   "note": "you",
+   "t": 1795899031920
+  },
+  {
+   "role": "patient",
+   "text": "Um",
+   "note": "cert_twin_chronic_kidney_disease_st",
+   "t": 1795899034537
+  },
+  {
+   "role": "doctor",
+   "text": "Why don't you?",
+   "note": "you",
+   "t": 1795899035669
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, not sure what you mean, but I do have the odd drink, like anyone.",
+   "note": "cert_twin_chronic_kidney_disease_st",
+   "t": 1795899037557
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1717,
+   "label": "you stopped\u2192patient audio: silence 782 + transcript 377 + model 473 ms"
+  }
+ ],
+ "facts": [],
+ "leaks": [],
+ "tokens": {
+  "in": 7330,
+  "cached": 1792,
+  "out": 209
+ },
+ "plans": [
+  {
+   "speed": 0.96,
+   "voice_emotion": "",
+   "opener": "oh",
+   "gap_ms": 705,
+   "trust": 0.48,
+   "sensitive": false,
+   "emotion": "surprised"
+  },
+  {
+   "speed": 0.96,
+   "voice_emotion": "",
+   "opener": "um",
+   "gap_ms": 962,
+   "trust": 0.48,
+   "sensitive": false,
+   "emotion": "attentive"
+  },
+  {
+   "speed": 0.96,
+   "voice_emotion": "",
+   "opener": "uh",
+   "gap_ms": 222,
+   "trust": 0.48,
+   "sensitive": false,
+   "emotion": "attentive"
+  }
+ ],
+ "avatar_final": {
+  "emotion": "attentive",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.062,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.046,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.213,
+   "guarded": 0.36,
+   "attentive": 0.514
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.166,
+   "warm_wry": 0
+  },
+  "gesture": {
+   "kind": "none",
+   "intensity": 0,
+   "duration_ms": 0
+  },
+  "trust": 0.48,
+  "trust_vector": {
+   "rapport": 0.463,
+   "emotional_safety": 0.446,
+   "clinical_confidence": 0.586
+  },
+  "unlocks": {
+   "tier_2": true,
+   "tier_3": false,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.45,
+    "3": 0.64
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": false,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.153,
+   "au2_outer_brow_raise": 0.088,
+   "au4_brow_lowerer": 0.29,
+   "au5_upper_lid_raiser": 0.012,
+   "au6_cheek_raiser": 0.099,
+   "au7_lid_tightener": 0.152,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.065,
+   "au12_asymmetric_smirk": 0.062,
+   "au14_dimpler": 0.154,
+   "au15_lip_corner_depressor": 0,
+   "au17_chin_raiser": 0.137,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.051,
+   "au23_lip_tightener": 0.013,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.06,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": 0.03,
+   "tear_film": 0.053
+  },
+  "nonverbal": {
+   "eye_contact": 0.702,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 1.06,
+   "blink_rate_per_min": 16.8,
+   "breath_rate_per_min": 14.5,
+   "breath_depth": 0.41,
+   "head_pose": {
+    "yaw": -1.53,
+    "pitch": -0.27,
+    "roll": -0.2,
+    "lean": 0.149
+   },
+   "shoulder_tension": 0.356,
+   "skin_flush": 0.096,
+   "skin_pallor": 0,
+   "opener": "uh",
+   "phase": "idle"
+  },
+  "micro_expression": null
+ },
+ "case": "twin_chronic_kidney_disease_st"
+}

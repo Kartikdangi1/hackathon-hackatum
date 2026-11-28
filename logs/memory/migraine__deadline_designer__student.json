@@ -1,0 +1,15 @@
+{
+ "trust_start": 0.42,
+ "trust_end": 0.48,
+ "facts": [
+  "cc_headache",
+  "moh_painkillers"
+ ],
+ "behaviour": {
+  "empathy": 0,
+  "jargon": 0,
+  "interruptions": 0,
+  "turns": 8
+ },
+ "saved": "2026-11-28 14:24"
+}

@@ -1,0 +1,162 @@
+{
+ "session_id": "20261128-183719-session",
+ "mode": "session",
+ "patient": "demo_og",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)",
+   "note": "",
+   "t": 1795887436827
+  },
+  {
+   "role": "patient",
+   "text": "So, doc. Good news, I hope? I've got the late shift at the depot.",
+   "note": "demo_og",
+   "t": 1795887436829
+  },
+  {
+   "role": "doctor",
+   "text": "Hi Thomas, please have a seat. What do you understand about why we did the tests?",
+   "note": "typed",
+   "t": 1795887436830
+  },
+  {
+   "role": "patient",
+   "text": "I figured it's probably my blood pressure. Anna made me come.",
+   "note": "demo_og \u00b7 no facts",
+   "t": 1795887437728
+  },
+  {
+   "role": "doctor",
+   "text": "I'm afraid the results are not what we hoped. Two of the arteries to your heart are badly narrowed.",
+   "note": "typed",
+   "t": 1795887442827
+  },
+  {
+   "role": "patient",
+   "text": "Uh... Narrowed. Right.",
+   "note": "demo_og \u00b7 no facts",
+   "t": 1795887443636
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 896,
+   "label": "text turn"
+  },
+  {
+   "ms": 808,
+   "label": "text turn"
+  }
+ ],
+ "facts": [],
+ "leaks": [],
+ "tokens": {
+  "in": 0,
+  "cached": 0,
+  "out": 0
+ },
+ "plans": [],
+ "avatar_final": {
+  "emotion": "attentive",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0.45,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.068,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.168,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.27,
+   "guarded": 0.383,
+   "attentive": 0.552
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.593,
+   "warm_wry": 0
+  },
+  "gesture": {
+   "kind": "none",
+   "intensity": 0,
+   "duration_ms": 0
+  },
+  "trust": 0.54,
+  "trust_vector": {
+   "rapport": 0.525,
+   "emotional_safety": 0.502,
+   "clinical_confidence": 0.648
+  },
+  "unlocks": {
+   "tier_2": true,
+   "tier_3": true,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.4,
+    "3": 0.5
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": true,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.563,
+   "au2_outer_brow_raise": 0.078,
+   "au4_brow_lowerer": 0.534,
+   "au5_upper_lid_raiser": 0.034,
+   "au6_cheek_raiser": 0.122,
+   "au7_lid_tightener": 0.162,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.05,
+   "au12_asymmetric_smirk": 0.159,
+   "au14_dimpler": 0.218,
+   "au15_lip_corner_depressor": 0.247,
+   "au17_chin_raiser": 0.146,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.065,
+   "au23_lip_tightener": 0.099,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.076,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": -0.027,
+   "tear_film": 0.346
+  },
+  "nonverbal": {
+   "eye_contact": 0.695,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 1.14,
+   "blink_rate_per_min": 17.7,
+   "breath_rate_per_min": 15.1,
+   "breath_depth": 0.426,
+   "head_pose": {
+    "yaw": -1.57,
+    "pitch": -1.43,
+    "roll": -0.22,
+    "lean": 0.161
+   },
+   "shoulder_tension": 0.378,
+   "skin_flush": 0.121,
+   "skin_pallor": 0.126,
+   "opener": "direct",
+   "phase": "speaking"
+  },
+  "micro_expression": null
+ },
+ "case": "demo_angina"
+}

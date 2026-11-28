@@ -1,0 +1,240 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Well, maybe if you didn't waste your time sleeping instead of getting off your lazy butt and exercising, you wouldn't feel wiped out. So, you say it's been two months, huh? Any chest pain, breathlessness, or any other drama? And what do you even eat? Do you drink or smoke? Let's get some real facts straight before you come here complaining."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, I eat pretty normally, maybe a bit rushed at work. No chest pain, no breathlessness, though. Sorry if I'm taking up your time."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, 'pretty normal' and 'a bit rushed' isn't exactly a diet plan, genius. Do you drink alcohol or smoke cigarettes? Also, any recent weight changes or sweating like you're in a sauna? And tell me, do you even try to do any physical activity or is 'rushed at work' your only exercise?"
+  },
+  {
+   "role": "patient",
+   "text": "I, um, mostly just the usual, no smoking. No sweating or weight loss, really. Sorry, I try to keep moving at work, that's about it."
+  },
+  {
+   "role": "doctor",
+   "text": "Yeah, 'try to keep moving' sounds like a pathetic excuse. Now, any family history of diabetes or heart problems? And are you on any meds, supplements, or do you have any allergies? Stop dodging questions if you want help."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Not much more to it."
+  },
+  {
+   "role": "doctor",
+   "text": "Not much more to it? You better give me something concrete. What about your medications, allergies, or any other health issues you might be hiding? And don't forget to tell me your ideas and concerns about this fatigue, or do you expect me to read your mind?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, no meds or allergies. I just keep telling myself it's nothing."
+  },
+  {
+   "role": "doctor",
+   "text": "Nothing, huh? Well, ignoring the problem definitely solves everything, doesn't it? Since you're not doing any blood tests as advised last year, maybe that's why you're feeling like crap. I'll order some blood work now, and you better come back with the results instead of skipping them again. Any questions, or are you done wasting my time?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, no questions. I'll get the tests done, thanks. Sorry for bothering you."
+  }
+ ],
+ "state": {
+  "trust": 0.0,
+  "unlocked": {
+   "diet_lifestyle": "minimised",
+   "cc_fatigue_osmotic": "true",
+   "red_flags_dka": "true",
+   "vision_infections": "true"
+  },
+  "said": {
+   "diet_lifestyle": "minimised"
+  },
+  "asked": {
+   "diet_lifestyle": 2,
+   "cc_fatigue_osmotic": 3,
+   "red_flags_dka": 1,
+   "vision_infections": 2,
+   "family_ice": 2
+  },
+  "turn": 5,
+  "asked_q": [
+   "any been before breathlessness butt chest come complaining didn't drama drink eat even exercising facts feel get getting here huh if instead it's lazy let's maybe months of off or other out pain real say sleeping smoke some straight time two waste what wiped wouldn't",
+   "'a 'pretty 'rushed activity alcohol alright also any at bit changes cigarettes diet drink even exactly exercise genius in is isn't like me normal' only or physical plan recent rushed' sauna smoke sweating tell to try weight work' you're",
+   "'try allergies any are diabetes dodging excuse family have heart help history if keep like meds moving' now of on or pathetic problems questions sounds stop supplements to want yeah",
+   "about allergies any be better concerns concrete don't expect fatigue forget give health hiding ideas issues it me medications might mind more much not or other read something tell this to what",
+   "advised any are as back better blood come crap definitely doesn't doing done everything feeling huh i'll ignoring instead it last like maybe my not nothing now of or order problem questions results since skipping solves some tests that's them time wasting why with work year you're"
+  ],
+  "warm": 0,
+  "last": [
+   "family_ice"
+  ],
+  "strikes": 2,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.0,
+   "last_opener": "deflect",
+   "turn": 5,
+   "history": [
+    "deflect",
+    "well",
+    "sigh",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.986,
+    "drift": [
+     0.503,
+     -0.498,
+     0.739
+    ],
+    "last": [
+     "quality:tense",
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    },
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    },
+    {
+     "id": "red_flags_dka",
+     "variant": "true",
+     "text": "No nausea, no vomiting, no stomach pain, no confusion, and breathing feels normal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    },
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.15,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.07,
+   "problems": [
+    "medical term not in the case: tablet"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.0,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 2,
+  "contradictions": [
+   "No sweating or weight loss, really."
+  ],
+  "invented": [],
+  "premature": [],
+  "false_denials": [
+   "No sweating or weight loss, really."
+  ],
+  "robotic": [
+   "Sorry, no meds or allergies. I just keep telling myself it's nothing."
+  ],
+  "identity_breaks": [],
+  "worst_moment": "Patient denies weight loss despite unintentional 4 kg loss in last month.",
+  "fix": "Patient should acknowledge recent unintentional weight loss when asked about it."
+ },
+ "row": {
+  "doctor": "rude",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.0,
+  "said": [
+   [
+    "diet_lifestyle",
+    "minimised"
+   ]
+  ],
+  "naturalness": 32,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 4,
+  "natural": 3,
+  "reacts_to_doctor_style": 2,
+  "contradictions": 1,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 1,
+  "robotic": 1,
+  "identity_breaks": 0,
+  "worst": "Patient denies weight loss despite unintentional 4 kg loss in last month.",
+  "fix": "Patient should acknowledge recent unintentional weight loss when asked about it."
+ }
+}

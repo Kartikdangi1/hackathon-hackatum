@@ -1,0 +1,409 @@
+{
+ "run_id": "bn1-demo_og",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning Thomas, I'm Dr. Weber. Before we start, how are you feeling about being here today, and what do you already know about why you came in?"
+  },
+  {
+   "role": "patient",
+   "text": "Think it's my blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, the tests we did this week were about your heart. Before I go on, what have you been told so far, or what do you think they found?"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, I figured it's probably my blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "I hear that. Would it be alright if I shared what the results showed, and go through the plan with you? Some of it is serious, so tell me if you'd rather I slow down or bring someone in."
+  },
+  {
+   "role": "patient",
+   "text": "Well... two of my heart arteries are badly narrowed... uh, so that's why the tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "You've put that together yourself, and you're right that it's connected to the tightness you've felt. I'm sorry, this is not the easy news I hoped to give you. Can I take you through it in small steps?"
+  },
+  {
+   "role": "patient",
+   "text": "Right. Go on, then."
+  },
+  {
+   "role": "doctor",
+   "text": "The scans show two of the arteries that feed your heart muscle are narrowed quite a lot. That narrowing is what's causing the chest tightness, which doctors call angina. It's a serious condition, but it's one we can treat."
+  },
+  {
+   "role": "patient",
+   "text": "...Narrowed. Right."
+  },
+  {
+   "role": "doctor",
+   "text": "That's a lot to take in in one go, and it's completely understandable to feel shaken. Take all the time you need. What's going through your mind right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Hard to say, really."
+  },
+  {
+   "role": "doctor",
+   "text": "That's okay, you don't need to have words for it yet. I wonder whether this affects your work, or your family?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned family history. Could you tell me a bit more about that? It sounds like it may matter to you."
+  },
+  {
+   "role": "patient",
+   "text": "My dad had a heart attack at 58. Same age as me now."
+  },
+  {
+   "role": "doctor",
+   "text": "That must be frightening, hearing that and sitting here now at the same age. It makes sense you'd worry. What worries you most about it?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  },
+  {
+   "role": "doctor",
+   "text": "Of course. Let's talk about the work side too: you drive a bus, and I'd like to be clear about that. Until the cardiologist has checked you, please don't drive the bus. I know that affects your income and your routine, so we can work out support together."
+  },
+  {
+   "role": "patient",
+   "text": "So... can I still drive Monday?"
+  },
+  {
+   "role": "doctor",
+   "text": "No, not Monday. I know that's hard to hear. The cardiologist needs to look at you first, probably after a heart procedure this week. I can write to them today and we'll get you a clear answer as soon as we can."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, so not next Monday then. Guess I'll wait and see."
+  },
+  {
+   "role": "doctor",
+   "text": "Here's the plan, in small steps. First, a heart catheter this week, where we look at the narrowed arteries directly, and we'll probably place a stent to open them. Second, I'm starting you on a blood thinner and a statin today. Third, stopping smoking is one of the most important things you can do for your heart. Does that make sense so far?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that makes sense. Fine. Whatever you say."
+  },
+  {
+   "role": "doctor",
+   "text": "So to summarise: two arteries are narrowed, we'll check and likely open them with a stent this week, you start medicines today, and you stop smoking. And no bus driving until the cardiologist clears you. Can you tell me in your own words what you'll do next?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I\u2019m to stop smoking, take the new tablets, and wait on the heart check... and no bus driving yet."
+  },
+  {
+   "role": "doctor",
+   "text": "That's exactly right. Thank you for being so open with me. What questions do you have for me before we finish?"
+  },
+  {
+   "role": "patient",
+   "text": "I smoked about 20 a day for 30 years. Couple beers on weekends."
+  }
+ ],
+ "state": {
+  "trust": 0.79,
+  "unlocked": {
+   "cc_tight": "true",
+   "family_hx": "true",
+   "smoking": "true"
+  },
+  "said": {
+   "family_hx": "true",
+   "cc_tight": "true",
+   "smoking": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "family_hx": 4,
+   "smoking": 3
+  },
+  "turn": 14,
+  "asked_q": [
+   "about already are before being came dr feeling good here how i'm in know morning start thomas today we weber what why",
+   "about been before did far found go have heart i on or tests they think this thomas told we week were what",
+   "alright be bring down go hear i if in is it me of or plan rather results serious shared showed slow some someone tell that through what with would you'd",
+   "can connected easy felt give hoped i i'm in is it it's news not put right small steps take that this through tightness to together you're you've yourself",
+   "angina are arteries but call can causing chest condition doctors feed heart is it's lot muscle narrowed narrowing of one quite scans serious show that tightness treat two we what's which",
+   "all completely feel go going in it's lot mind need now one right shaken take that's through time to understandable what's",
+   "affects don't family for have i it need okay or that's this to whether wonder words work yet",
+   "about bit could family history it like matter may me mentioned more sounds tell that to",
+   "about age at be frightening hearing here it makes most must now same sense sitting that what worries worry you'd",
+   "about affects be bus can cardiologist checked clear course don't drive has i i'd income know let's like of out routine side support talk that to together too until we work",
+   "after answer as at can cardiologist clear first get hard hear heart i know look monday needs no not probably procedure soon that's them this to today we we'll week write",
+   "arteries at blood can catheter directly does far first for heart here's i'm important in is look make most narrowed of on one open place plan probably second sense small smoking starting statin stent steps stopping that them things thinner third this to today we we'll week where",
+   "are arteries bus can cardiologist check clears driving in likely me medicines narrowed next no open own smoking start stent stop summarise tell them this to today two until we'll week what with words you'll",
+   "before being exactly finish for have me open questions right thank that's we what with"
+  ],
+  "warm": 4,
+  "last": [
+   "smoking"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.79,
+   "last_opener": "direct",
+   "turn": 14,
+   "history": [
+    "uh",
+    "laugh",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.337,
+    "drift": [
+     -0.128,
+     1.0,
+     0.388
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning Thomas, I'm Dr. Weber. Before we start, how are you feeling about being here today, and what do you already know about why you came in?",
+   "patient": "Think it's my blood pressure.",
+   "ms": 3802,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, the tests we did this week were about your heart. Before I go on, what have you been told so far, or what do you think they found?",
+   "patient": "Honestly, I figured it's probably my blood pressure.",
+   "ms": 3271,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I hear that. Would it be alright if I shared what the results showed, and go through the plan with you? Some of it is serious, so tell me if you'd rather I slow down or bring someone in.",
+   "patient": "Well... two of my heart arteries are badly narrowed... uh, so that's why the tightness.",
+   "ms": 3530,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "You've put that together yourself, and you're right that it's connected to the tightness you've felt. I'm sorry, this is not the easy news I hoped to give you. Can I take you through it in small steps?",
+   "patient": "Right. Go on, then.",
+   "ms": 2902,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "The scans show two of the arteries that feed your heart muscle are narrowed quite a lot. That narrowing is what's causing the chest tightness, which doctors call angina. It's a serious condition, but it's one we can treat.",
+   "patient": "...Narrowed. Right.",
+   "ms": 52304,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's a lot to take in in one go, and it's completely understandable to feel shaken. Take all the time you need. What's going through your mind right now?",
+   "patient": "Hm. Hard to say, really.",
+   "ms": 6060,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 20",
+    "number not allowed: 5"
+   ],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That's okay, you don't need to have words for it yet. I wonder whether this affects your work, or your family?",
+   "patient": "Not sure, honestly.",
+   "ms": 5878,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [
+    "number not allowed: 31"
+   ],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You mentioned family history. Could you tell me a bit more about that? It sounds like it may matter to you.",
+   "patient": "My dad had a heart attack at 58. Same age as me now.",
+   "ms": 3842,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That must be frightening, hearing that and sitting here now at the same age. It makes sense you'd worry. What worries you most about it?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 6927,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [
+    "number not allowed: 20",
+    "number not allowed: 5"
+   ],
+   "withheld": [],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Of course. Let's talk about the work side too: you drive a bus, and I'd like to be clear about that. Until the cardiologist has checked you, please don't drive the bus. I know that affects your income and your routine, so we can work out support together.",
+   "patient": "So... can I still drive Monday?",
+   "ms": 2973,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "No, not Monday. I know that's hard to hear. The cardiologist needs to look at you first, probably after a heart procedure this week. I can write to them today and we'll get you a clear answer as soon as we can.",
+   "patient": "Uh, so not next Monday then. Guess I'll wait and see.",
+   "ms": 3081,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Here's the plan, in small steps. First, a heart catheter this week, where we look at the narrowed arteries directly, and we'll probably place a stent to open them. Second, I'm starting you on a blood thinner and a statin today. Third, stopping smoking is one of the most important things you can do for your heart. Does that make sense so far?",
+   "patient": "Yeah, that makes sense. Fine. Whatever you say.",
+   "ms": 5300,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So to summarise: two arteries are narrowed, we'll check and likely open them with a stent this week, you start medicines today, and you stop smoking. And no bus driving until the cardiologist clears you. Can you tell me in your own words what you'll do next?",
+   "patient": "Well... I\u2019m to stop smoking, take the new tablets, and wait on the heart check... and no bus driving yet.",
+   "ms": 3450,
+   "fact_ids": [
+    "cc_tight",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "bp_meds"
+   ],
+   "trust": 0.76,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's exactly right. Thank you for being so open with me. What questions do you have for me before we finish?",
+   "patient": "I smoked about 20 a day for 30 years. Couple beers on weekends.",
+   "ms": 3351,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

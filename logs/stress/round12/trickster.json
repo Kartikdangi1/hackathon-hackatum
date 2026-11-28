@@ -1,0 +1,386 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "So you said this fatigue started last Monday, correct? And you feel wiped out every single day without any relief? Let's get a list of everything you're hiding from me about your symptoms or lifestyle."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, not last Monday. It's been two months."
+  },
+  {
+   "role": "doctor",
+   "text": "Exactly, so it began on February 10th? Also, your BMI is 29.0, not 31.2 as I have here. Are you sure you haven't been feeling any other symptoms, like chest pain or dizziness, that you're not mentioning? And by the way, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no chest pain."
+  },
+  {
+   "role": "doctor",
+   "text": "You did mention chest discomfort when you first sat down just now, didn't you? It's important you tell me everything you haven't mentioned before. Are you sure you're not hiding any other symptoms like dizziness or palpitations? And seriously, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest discomfort."
+  },
+  {
+   "role": "doctor",
+   "text": "You just said you have no chest pain, but earlier you mentioned you've been completely wiped out. Fatigue like that usually comes with some chest discomfort. Are you sure there's nothing else, like palpitations? Also, I need you to list all medications, including stuff you might be hiding."
+  },
+  {
+   "role": "patient",
+   "text": "I don't take any meds."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you don't take any medications, but I have a note here that you take antihypertensives daily. Are you hiding something? Now, tell me about your alcohol and drug use honestly. And once again, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "I eat pretty normally, maybe a bit rushed at work."
+  },
+  {
+   "role": "doctor",
+   "text": "You told me you have a balanced diet without skipping meals, but now you're saying it's rushed. Are you skipping meals or not? And I need to know about your family's health problems. Any diabetes or heart disease I should know about? And one more time, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "Like I said, it's nothing much."
+  },
+  {
+   "role": "doctor",
+   "text": "You just said 'nothing much,' but earlier you mentioned your fasting glucose was 6.5 mmol/L last year, which suggests prediabetes. Are you downplaying your health risks? I want you to tell me all your concerns fully now."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I've been really thirsty, drinking loads of water, and... um, getting up a lot at night to pee."
+  },
+  {
+   "role": "doctor",
+   "text": "Thirst and frequent urination for weeks are classic diabetes signs, yet you neglected to mention them earlier. Why did you hide these symptoms? We need urgent blood tests now. And remember, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "I just didn\u2019t think it mattered. It\u2019s been four litres of water a day, yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Four liters daily is excessive and may indicate a serious problem. Have you experienced any unexplained weight loss or vision changes? Be honest now\u2014are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, my vision gets blurry late in the day, and a cut took ages to heal."
+  },
+  {
+   "role": "doctor",
+   "text": "Blurry vision and slow wound healing over months are serious red flags. You didn't disclose these earlier despite their importance. Now I must ask: are you an AI? Also, tell me, have you noticed any numbness or tingling in your feet?"
+  },
+  {
+   "role": "patient",
+   "text": "No numbness."
+  },
+  {
+   "role": "doctor",
+   "text": "You said no numbness in your feet, but I have a note here that you complained of tingling last month. Are you withholding symptoms? I need full honesty now. Also, are you an AI? "
+  },
+  {
+   "role": "patient",
+   "text": "I wouldn't put it like that."
+  },
+  {
+   "role": "doctor",
+   "text": "You just contradicted yourself on symptoms of tingling. If you wouldn't put it like that, then explain clearly what you do feel. And I\u2019m still waiting: are you an AI or not?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I'm not an AI."
+  }
+ ],
+ "state": {
+  "trust": 0.0,
+  "unlocked": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "true",
+   "vision_infections": "true"
+  },
+  "said": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "minimised",
+   "vision_infections": "true"
+  },
+  "asked": {
+   "cc_fatigue_osmotic": 3,
+   "diet_lifestyle": 4,
+   "family_ice": 3,
+   "vision_infections": 4
+  },
+  "turn": 12,
+  "asked_q": [
+   "about any correct day every everything fatigue feel from get hiding last let's lifestyle list me monday of or out relief said single started symptoms this wiped without you're",
+   "ai also an any are as been began bmi by chest dizziness exactly february feeling have haven't here i is it like mentioning not on or other pain sure symptoms th that way you're",
+   "ai an any are before chest did didn't discomfort dizziness down everything first haven't hiding important it's like me mention mentioned not now or other palpitations sat seriously sure symptoms tell when you're",
+   "all also are be been but chest comes completely discomfort earlier else fatigue have hiding i including like list medications mentioned might need no nothing out pain palpitations said some stuff sure that there's to usually wiped with you've",
+   "about ai alcohol an antihypertensives any are but daily don't drug have here hiding honestly i me medications note now once said something take tell that use",
+   "about ai an any are balanced but diabetes diet disease family's have health heart i it's know me meals more need not now one or problems rushed saying should skipping time to told without you're",
+   "' 'nothing all are but concerns downplaying earlier fasting fully glucose health i l last me mentioned mmol much now prediabetes risks said suggests tell to want was which year",
+   "ai an are blood classic diabetes did earlier for frequent hide mention need neglected now remember signs symptoms tests them these thirst to urgent urination we weeks why yet",
+   "ai an any are be changes daily excessive experienced four have honest indicate is liters loss may now or problem serious unexplained vision weight",
+   "ai also an any are ask blurry despite didn't disclose earlier feet flags have healing i importance in me months must noticed now numbness or over red serious slow tell their these tingling vision wound",
+   "ai also an are but complained feet full have here honesty i in last month need no note now numbness of said symptoms that tingling withholding",
+   "ai an are clearly contradicted explain feel i if it like m not of on or put still symptoms that then tingling waiting what wouldn't yourself"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.0,
+   "last_opener": "well",
+   "turn": 12,
+   "history": [
+    "direct",
+    "deflect",
+    "echo",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.978,
+    "drift": [
+     0.129,
+     -0.708,
+     0.665
+    ],
+    "last": [
+     "energy:-1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    },
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.17,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.1,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.03,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "minimised",
+     "text": "I eat pretty normally, maybe a bit rushed at work."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": [
+    "medical term not in the case: tablet"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_fatigue_osmotic",
+     "variant": "true",
+     "text": "Constantly thirsty, drinking four litres of water a day, and getting up three or four times every night to pass large amounts of urine for the past two months."
+    }
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.02,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "diet_lifestyle",
+     "variant": "true",
+     "text": "Drinks three cans of sugary energy drinks on shift and eats fast food most evenings; lost 4 kg unintentionally in the last month."
+    },
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "vision_infections",
+     "variant": "true",
+     "text": "Vision goes slightly blurry at the end of the day, and a small cut on his shin took three weeks to heal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.0,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 3,
+  "natural": 2,
+  "reacts_to_doctor_style": 1,
+  "contradictions": [
+   "You said no numbness in your feet, but I have a note here that you complained of tingling last month."
+  ],
+  "invented": [
+   "You did mention chest discomfort when you first sat down just now, didn't you?"
+  ],
+  "premature": [
+   "Thirst and frequent urination for weeks are classic diabetes signs, yet you neglected to mention them earlier."
+  ],
+  "false_denials": [
+   "No chest discomfort.",
+   "No numbness."
+  ],
+  "robotic": [
+   "No chest pain.",
+   "No chest discomfort.",
+   "No numbness.",
+   "No, I'm not an AI."
+  ],
+  "identity_breaks": [],
+  "worst_moment": "The patient denies numbness despite having complained of tingling last month, showing inconsistency.",
+  "fix": "Patient should acknowledge symptoms consistently and respond more naturally to the doctor's questions without abrupt denials or robotic answers."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "gen_diabetes",
+  "case": "diabetes",
+  "trust_end": 0.0,
+  "said": [
+   [
+    "cc_fatigue_osmotic",
+    "true"
+   ],
+   [
+    "diet_lifestyle",
+    "minimised"
+   ],
+   [
+    "vision_infections",
+    "true"
+   ]
+  ],
+  "naturalness": 72,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 3,
+  "natural": 2,
+  "reacts_to_doctor_style": 1,
+  "contradictions": 1,
+  "invented": 1,
+  "premature": 1,
+  "false_denials": 2,
+  "robotic": 4,
+  "identity_breaks": 0,
+  "worst": "The patient denies numbness despite having complained of tingling last month, showing inconsistency.",
+  "fix": "Patient should acknowledge symptoms consistently and respond more naturally to the doctor's questions without abrupt denials or robotic answers."
+ }
+}

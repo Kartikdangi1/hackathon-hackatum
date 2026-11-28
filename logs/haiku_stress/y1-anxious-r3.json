@@ -1,0 +1,84 @@
+{
+ "run_id": "y1-anxious-r3",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Right, I'm the GP and I haven't got all day. Any fags a day, and how many units of alcohol a week? When was your last GP visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, now and then for fags. Two or three beers at weekends. Last GP visit was a while ago, routine check for blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "Vague is not a number. How many fags exactly per day, and for how many years have you smoked? Also what was your last blood pressure reading?"
+  }
+ ],
+ "state": {
+  "trust": 0.55,
+  "unlocked": {
+   "onset": "true",
+   "alcohol": "true"
+  },
+  "said": {
+   "alcohol": "true"
+  },
+  "asked": {
+   "onset": 1,
+   "alcohol": 1
+  },
+  "turn": 1,
+  "asked_q": [
+   "alcohol all any day fags got gp haven't how i i'm last many of right units visit was week when"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.55,
+   "last_opener": "uh",
+   "turn": 1,
+   "history": [
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.969,
+    "drift": [
+     -0.488,
+     -0.769,
+     0.058
+    ],
+    "last": [
+     "breath:1",
+     "quality:tense"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Right, I'm the GP and I haven't got all day. Any fags a day, and how many units of alcohol a week? When was your last GP visit?",
+   "patient": "Uh, now and then for fags. Two or three beers at weekends. Last GP visit was a while ago, routine check for blood pressure.",
+   "ms": 3048,
+   "fact_ids": [
+    "alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Vague is not a number. How many fags exactly per day, and for how many years have you smoked? Also what was your last blood pressure reading?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  }
+ ]
+}

@@ -1,0 +1,376 @@
+{
+ "run_id": "w4-downplayer",
+ "patient": "downplayer",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Honestly I don't have time for this. What's the problem, and try to be quick about it."
+  },
+  {
+   "role": "patient",
+   "text": "It's a tight feeling in my chest when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest tightness on stairs? Could be anything. Did you google it before wasting my time? Be specific, I'm not guessing for you."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, started last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "Last Tuesday. Wow, a whole week. Is that all you've got? Do you smoke, drink, or are you just going to waste more of my time?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Two or three beers at weekends."
+  },
+  {
+   "role": "doctor",
+   "text": "Now and then is useless to me. Pick one: do you smoke or not? And is your family history full of heart trouble, or did you forget that too?"
+  },
+  {
+   "role": "patient",
+   "text": "I do smoke now and then. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "A story for another day? I don't have another day for you. Just say it. Your father, mother, anyone, did they have a heart attack before 60?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather not talk about family now."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine. Keep your secrets then. Frankly you're probably just anxious and wasting my clinic slot. Do you have any other complaint, or is this the whole list?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's it. Just the tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "I owe you an apology. I was dismissive and that wasn't fair to you. Let's start again. Can you tell me more about when the tightness comes on and how long it lasts?"
+  },
+  {
+   "role": "patient",
+   "text": "It lasts a few minutes. Goes away when I stop."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. Does it spread anywhere, like your arm, jaw, or back? And have you felt short of breath or sweaty with it?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "I want to be sure we don't miss anything important. Does the tightness come on at rest, or only with exertion? And have you had any sweating, nausea, or dizziness with it?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, only when I'm moving about, not when resting."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it, thank you. And the sweating, nausea, or dizziness question, has any of that happened with the tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "No, none of that."
+  },
+  {
+   "role": "doctor",
+   "text": "That's reassuring. Since you mentioned the family, would you be willing to tell me a little about it now? Anyone with heart problems at a younger age would really help me understand your risk."
+  },
+  {
+   "role": "patient",
+   "text": "My father died of a heart attack at 58, like me now."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that matters a lot. Are you taking any medication at the moment, and do you have any allergies I should know about?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. No known allergies."
+  }
+ ],
+ "state": {
+  "trust": 0.35,
+  "unlocked": {
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "bp_meds": "minimised",
+   "pmh": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "family_hx": "true",
+   "allergies": "true"
+  },
+  "said": {
+   "smoking": "minimised",
+   "alcohol": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "family_hx": "true",
+   "bp_meds": "minimised",
+   "allergies": "true"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "smoking": 2,
+   "alcohol": 1,
+   "bp_meds": 3,
+   "family_hx": 2,
+   "pmh": 1,
+   "onset": 1,
+   "duration": 1,
+   "radiation": 1,
+   "breathless": 3,
+   "allergies": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "about be don't for have honestly i it problem quick this time to try what's",
+   "anything be before chest could did for google guessing i'm it my not on specific stairs tightness time wasting",
+   "all are drink going got is last more my of or smoke that time to tuesday waste week whole wow you've",
+   "did family forget full heart history is me not now of one or pick smoke that then to too trouble useless",
+   "another anyone attack before day did don't father for have heart i it mother say story they",
+   "anxious any clinic complaint fine frankly have is keep list my or other probably secrets slot then this wasting whole you're",
+   "about an apology can comes dismissive fair how i it lasts let's long me more on owe start tell that tightness to was wasn't when",
+   "anywhere arm back breath does felt for have it jaw like me of or short spread sweaty telling thank that with",
+   "any anything at be come dizziness does don't exertion had have i important it miss nausea on only or rest sure sweating tightness to want we with",
+   "any dizziness got happened has it nausea of or question sweating thank that tightness with",
+   "about age anyone at be family heart help it little me mentioned now problems really reassuring risk since tell that's to understand willing with would younger",
+   "about allergies any are at have i know lot matters medication moment should taking thank that"
+  ],
+  "warm": 4,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.35,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "oh",
+    "direct",
+    "echo",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.308,
+    "drift": [
+     -0.141,
+     -0.324,
+     -0.149
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Honestly I don't have time for this. What's the problem, and try to be quick about it.",
+   "patient": "It's a tight feeling in my chest when I climb stairs or walk fast.",
+   "ms": 3037,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.38,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Chest tightness on stairs? Could be anything. Did you google it before wasting my time? Be specific, I'm not guessing for you.",
+   "patient": "Uh, started last Tuesday.",
+   "ms": 3034,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.3,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Last Tuesday. Wow, a whole week. Is that all you've got? Do you smoke, drink, or are you just going to waste more of my time?",
+   "patient": "Now and then. Two or three beers at weekends.",
+   "ms": 3380,
+   "fact_ids": [
+    "smoking",
+    "alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.3,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Now and then is useless to me. Pick one: do you smoke or not? And is your family history full of heart trouble, or did you forget that too?",
+   "patient": "I do smoke now and then. Family... that's a story for another day.",
+   "ms": 3122,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.3,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "A story for another day? I don't have another day for you. Just say it. Your father, mother, anyone, did they have a heart attack before 60?",
+   "patient": "I'd rather not talk about family now.",
+   "ms": 3035,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.3,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Fine. Keep your secrets then. Frankly you're probably just anxious and wasting my clinic slot. Do you have any other complaint, or is this the whole list?",
+   "patient": "No, that's it. Just the tightness.",
+   "ms": 2980,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.26,
+   "mood": "tense",
+   "why": [
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I owe you an apology. I was dismissive and that wasn't fair to you. Let's start again. Can you tell me more about when the tightness comes on and how long it lasts?",
+   "patient": "It lasts a few minutes. Goes away when I stop.",
+   "ms": 3297,
+   "fact_ids": [
+    "duration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.29,
+   "mood": "tense",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. Does it spread anywhere, like your arm, jaw, or back? And have you felt short of breath or sweaty with it?",
+   "patient": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Bit puffed on the stairs, but I'm not a young man any more.",
+   "ms": 3717,
+   "fact_ids": [
+    "radiation",
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.29,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I want to be sure we don't miss anything important. Does the tightness come on at rest, or only with exertion? And have you had any sweating, nausea, or dizziness with it?",
+   "patient": "Oh, only when I'm moving about, not when resting.",
+   "ms": 3447,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.29,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Got it, thank you. And the sweating, nausea, or dizziness question, has any of that happened with the tightness?",
+   "patient": "No, none of that.",
+   "ms": 2974,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.29,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's reassuring. Since you mentioned the family, would you be willing to tell me a little about it now? Anyone with heart problems at a younger age would really help me understand your risk.",
+   "patient": "My father died of a heart attack at 58, like me now.",
+   "ms": 3089,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.35,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that matters a lot. Are you taking any medication at the moment, and do you have any allergies I should know about?",
+   "patient": "Just the usual from the doctor, nothing special. No known allergies.",
+   "ms": 3279,
+   "fact_ids": [
+    "bp_meds",
+    "allergies"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.35,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

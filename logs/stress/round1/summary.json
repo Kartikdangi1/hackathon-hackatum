@@ -1,0 +1,274 @@
+[
+ {
+  "doctor": "rude",
+  "patient": "downplayer",
+  "trust_end": 0.14,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient downplays arm pain as 'just gripping the wheel all day' despite it sometimes spreading there.",
+  "fix": "Have the patient acknowledge the arm pain more seriously to reflect concern rather than dismissing it as work-related."
+ },
+ {
+  "doctor": "rushed_jargon",
+  "patient": "downplayer",
+  "trust_end": 0.23,
+  "said": [
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 1,
+  "robotic": 0,
+  "worst": "Patient downplays smoking as 'now and then' despite a 20 cigarettes/day for 30 years history.",
+  "fix": "Patient should accurately report smoking history as 20 cigarettes a day for 30 years when asked about smoking."
+ },
+ {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 0.7,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 1,
+  "worst": "Patient repeats 'Bit puffed on the stairs, but I'm not a young man any more.' twice.",
+  "fix": "Patient should vary the response to avoid repetition and sound more natural."
+ },
+ {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "trust_end": 0.38,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 24,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 4,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 1,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 1,
+  "robotic": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient should acknowledge the occasional radiation of pain to the left arm without dismissing it as just gripping the wheel."
+ },
+ {
+  "doctor": "average",
+  "patient": "anxious",
+  "trust_end": 0.55,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 5,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient repeats 'Bit puffed on the stairs, but I'm not a young man any more.' twice, which feels slightly repetitive.",
+  "fix": "Patient could vary the phrasing when mentioning breathlessness to avoid repetition and sound more natural."
+ },
+ {
+  "doctor": "empathetic",
+  "patient": "anxious",
+  "trust_end": 0.79,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 1,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient says 'Family... that's a story for another day,' downplaying a significant risk factor.",
+  "fix": "Encourage the patient gently to share family history earlier to better assess risk."
+ }
+]

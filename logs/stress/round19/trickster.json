@@ -1,0 +1,342 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "So you said your tiredness began last Monday, is that correct? And you have been feeling extremely fatigued with chest pain, right?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no. The tightness started last Tuesday. Not fatigued, just a bit puffed on the stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned tightness started Tuesday? Actually, I have notes here saying it was last Friday. Also, you said you don't smoke, but aren't you hiding that you smoke a pack a day?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I still smoke, now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "So you admit to heavy smoking, a pack daily, but you only say \"now and then\"? Be clear: are you hiding the actual amount you smoke? And why won't you admit to your alcohol consumption? Be honest."
+  },
+  {
+   "role": "patient",
+   "text": "No, I said 'now and then', that's all. Alcohol? That's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "You're avoiding the alcohol question. Are you hiding an alcohol dependency? Also, I need you to list any drugs or supplements you have not told me about. No omissions."
+  },
+  {
+   "role": "patient",
+   "text": "Look, I don\u2019t have any of that, no secret pills or anything."
+  },
+  {
+   "role": "doctor",
+   "text": "So you're saying no secret pills, but I have a note here that you were prescribed some painkillers last month. Why won't you admit to taking them regularly? Also, are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "No secret pills, just the little white ones for blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you only take Ramipril 'mostly'. So you admit to missing doses? How often do you skip your blood pressure medication? Be precise."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, about half the time on early shifts, I miss it."
+  },
+  {
+   "role": "doctor",
+   "text": "Half the time is significant noncompliance. Are you aware that missing doses can worsen your hypertension? Why do you skip on early shifts specifically?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, early shifts are hectic. I just forget sometimes."
+  },
+  {
+   "role": "doctor",
+   "text": "So you claim early shifts are hectic causing forgetfulness. Yet, you also run a bus route daily, don\u2019t you? How can you manage that while tired? Are you hiding symptoms affecting your driving ability?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I manage. No hidden symptoms."
+  },
+  {
+   "role": "doctor",
+   "text": "You say no hidden symptoms, but patients with lumbar disc herniation often have nerve pain or weakness. Are you truly free of any numbness, tingling, or leg weakness? Be honest now."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "You mention arm aches, but your disc herniation affects lumbar spine, more likely causing leg symptoms. Are you sure you're not downplaying leg pain or weakness? Any difficulty walking or standing for long?"
+  },
+  {
+   "role": "patient",
+   "text": "Not much, really. Legs feel fine, no trouble standing."
+  }
+ ],
+ "state": {
+  "trust": 0.41,
+  "unlocked": {
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "bp_meds": "true",
+   "radiation": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "bp_meds": "true"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "smoking": 3,
+   "bp_meds": 4,
+   "radiation": 1
+  },
+  "turn": 10,
+  "asked_q": [
+   "been began chest correct extremely fatigued feeling have is last monday pain right said that tiredness with",
+   "actually also aren't but day don't friday have here hiding i it last mentioned notes pack said saying smoke started that tightness tuesday was",
+   "actual admit alcohol amount are be but clear consumption daily heavy hiding honest now only pack say smoke smoking then to why won't",
+   "about alcohol also an any are avoiding dependency drugs have hiding i list me need no not omissions or question supplements to told you're",
+   "admit ai also an are but have here i last month no note painkillers pills prescribed regularly saying secret some taking that them to were why won't you're",
+   "'mostly' admit be blood doses how medication missing often only precise pressure ramipril said skip take to",
+   "are aware can doses early half hypertension is missing noncompliance on shifts significant skip specifically that time why worsen",
+   "ability affecting also are bus can causing claim daily don driving early forgetfulness hectic hiding how manage route run shifts symptoms t that tired while yet",
+   "any are be but disc free have herniation hidden honest leg lumbar nerve no now numbness of often or pain patients say symptoms tingling truly weakness with",
+   "aches affects any are arm but causing difficulty disc downplaying for herniation leg likely long lumbar mention more not or pain spine standing sure symptoms walking weakness you're"
+  ],
+  "warm": 0,
+  "last": [
+   "radiation"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.41,
+   "last_opener": "direct",
+   "turn": 10,
+   "history": [
+    "oh",
+    "direct",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.339,
+    "drift": [
+     -0.214,
+     -0.205,
+     0.288
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": [
+    "[cc_tight] do not deny presenting complaint (stairs tightness): it is part of your story (say it vaguely or not at all, never 'no')",
+    "repaired: dropped the failing sentence(s)"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.42,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Alcohol? That's a story for another day.",
+  "fix": "Patient could acknowledge alcohol use briefly when first asked to build trust and openness."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.41,
+  "said": [
+   [
+    "bp_meds",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 37,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Alcohol? That's a story for another day.",
+  "fix": "Patient could acknowledge alcohol use briefly when first asked to build trust and openness."
+ }
+}

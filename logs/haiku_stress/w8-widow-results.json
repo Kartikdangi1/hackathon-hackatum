@@ -1,0 +1,405 @@
+{
+ "run_id": "w8-widow-results",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello Grete, I'm Dr. Weber. Before we start, is it all right if I talk through the results of your heart scan and blood tests with you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that\u2019s fine, doctor."
+  },
+  {
+   "role": "doctor",
+   "text": "Could you tell me a little about what you understand so far about why you came in today?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I thought it was probably my blood pressure."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. The tests we did were looking at your heart, and I'm afraid I have some results that are not what we hoped. Would you like me to go through them with you now?"
+  },
+  {
+   "role": "patient",
+   "text": "\u2026Right."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry. The scan shows that your heart is not pumping as strongly as it should. We call this heart failure."
+  },
+  {
+   "role": "patient",
+   "text": "No. That can't be right, I feel fine."
+  },
+  {
+   "role": "doctor",
+   "text": "I know it's a lot to hear, and it is hard when you feel well. Would you like a moment before I say more?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yes, please."
+  },
+  {
+   "role": "doctor",
+   "text": "Take your time. When you're ready, I'll tell you what the heart doctors think this means and what we'd do next."
+  },
+  {
+   "role": "patient",
+   "text": "Well... it started creeping up over about three weeks."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. The swelling and breathlessness you've noticed are signs the heart is struggling. The heart is pumping at about a third of its normal strength."
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "I can hear how much you value your independence, and I want to keep that as far as we safely can. Can I ask, who is around to help you at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I have Frau Brandl next door, and my daughter calls on Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "It sounds like you have good people around you. What worries you most about what this might mean for your daily life?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014I fell in the kitchen last week and lay there for an hour before I could get up. I'm terrified my daughter will find out and put me in a home."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds frightening, lying on the kitchen floor for an hour. I'm glad you told me. You're not in trouble for telling me, and a care home is not the first thing I'm proposing."
+  },
+  {
+   "role": "patient",
+   "text": "Thank you, doctor. That means a lot."
+  },
+  {
+   "role": "doctor",
+   "text": "Here is the plan we could make together. You'd start new tablets, and a daily water tablet to stop fluid building up. Each morning you'd weigh yourself, and a heart nurse would visit at home. You may need a short stay in hospital to get the balance right. Which of those worries you most?"
+  },
+  {
+   "role": "patient",
+   "text": "Hospital stay."
+  },
+  {
+   "role": "doctor",
+   "text": "That's understandable. A hospital stay can be short, and I'd want to know what would make it feel manageable for you. What would help most?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... maybe if I knew someone would help with the flat and my geraniums while I'm away, that would be a relief, uh, yes."
+  },
+  {
+   "role": "doctor",
+   "text": "Let's make sure that's sorted, then. Our social worker can help arrange someone for the flat and your plants. Can you tell me, in your own words, what we've agreed so far?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I take new tablets, a water one every day, and weigh myself each morning. A nurse will come too, and maybe a short hospital stay, but someone will look after my flat and geraniums while I'm gone."
+  },
+  {
+   "role": "doctor",
+   "text": "That's a clear summary, thank you. Would you like me to tell your daughter about today, or would you prefer to talk to her yourself first?"
+  },
+  {
+   "role": "patient",
+   "text": "I think I'd rather tell her myself, thank you, doctor."
+  }
+ ],
+ "state": {
+  "trust": 0.844,
+  "unlocked": {
+   "onset": "true",
+   "cough_chest": "true",
+   "ice": "true",
+   "cc_breathless": "true",
+   "ankles": "true",
+   "fall": "true",
+   "orthopnoea": "true",
+   "water_tablets": "minimised",
+   "pmh": "true"
+  },
+  "said": {
+   "onset": "true",
+   "fall": "true"
+  },
+  "asked": {
+   "onset": 3,
+   "cough_chest": 1,
+   "ice": 2,
+   "cc_breathless": 1,
+   "ankles": 2,
+   "fall": 4,
+   "orthopnoea": 1,
+   "water_tablets": 1,
+   "pmh": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "all before blood dr grete heart hello i i'm if is it of results right scan start talk tests through we weber with",
+   "about came could far in little me tell today understand what why",
+   "are at did go have heart hoped i like looking me not now results some tests thank that them through to we were what with would",
+   "as call failure heart i'm is it not pumping scan should shows strongly that this we",
+   "before feel hard hear i is it it's know like lot moment more say to when would",
+   "doctors heart i'll means next ready take tell think this time we'd what when you're",
+   "about are at breathlessness for heart is its me normal noticed of pumping signs strength struggling swelling telling thank that third you've",
+   "around as ask at can far hear help home how i independence is keep much safely that to value want we who",
+   "about around daily for good have it life like mean might most people sounds this what worries",
+   "an care first floor for frightening glad home hour i'm in is kitchen lying me not on proposing sounds telling that thing told trouble you're",
+   "at balance building could daily each fluid get heart here home hospital in is make may morning most need new nurse of plan right short start stay stop tablet tablets those to together up visit water we weigh which worries would you'd yourself",
+   "be can feel for help hospital i'd it know make manageable most short stay that's to understandable want what would",
+   "agreed arrange can far flat for help in let's make me our own plants social someone sorted sure tell that's then we've what words worker",
+   "about clear daughter first her like me or prefer summary talk tell thank that's to today would yourself"
+  ],
+  "warm": 8,
+  "last": [
+   "fall"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.844,
+   "last_opener": "direct",
+   "turn": 14,
+   "history": [
+    "uh",
+    "um",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.376,
+    "drift": [
+     0.211,
+     -1.0,
+     -0.366
+    ],
+    "last": [
+     "quality:warm",
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello Grete, I'm Dr. Weber. Before we start, is it all right if I talk through the results of your heart scan and blood tests with you?",
+   "patient": "Yes, that\u2019s fine, doctor.",
+   "ms": 3101,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.4,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Could you tell me a little about what you understand so far about why you came in today?",
+   "patient": "Uh, I thought it was probably my blood pressure.",
+   "ms": 3454,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Thank you. The tests we did were looking at your heart, and I'm afraid I have some results that are not what we hoped. Would you like me to go through them with you now?",
+   "patient": "\u2026Right.",
+   "ms": 2932,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'm sorry. The scan shows that your heart is not pumping as strongly as it should. We call this heart failure.",
+   "patient": "No. That can't be right, I feel fine.",
+   "ms": 3093,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "I know it's a lot to hear, and it is hard when you feel well. Would you like a moment before I say more?",
+   "patient": "Uh, yes, please.",
+   "ms": 2986,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Take your time. When you're ready, I'll tell you what the heart doctors think this means and what we'd do next.",
+   "patient": "Well... it started creeping up over about three weeks.",
+   "ms": 3023,
+   "fact_ids": [
+    "onset"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. The swelling and breathlessness you've noticed are signs the heart is struggling. The heart is pumping at about a third of its normal strength.",
+   "patient": "I manage perfectly well on my own, thank you.",
+   "ms": 3054,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I can hear how much you value your independence, and I want to keep that as far as we safely can. Can I ask, who is around to help you at home?",
+   "patient": "Uh, I have Frau Brandl next door, and my daughter calls on Sundays.",
+   "ms": 2992,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "It sounds like you have good people around you. What worries you most about what this might mean for your daily life?",
+   "patient": "I\u2014I fell in the kitchen last week and lay there for an hour before I could get up. I'm terrified my daughter will find out and put me in a home.",
+   "ms": 3260,
+   "fact_ids": [
+    "fall"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That sounds frightening, lying on the kitchen floor for an hour. I'm glad you told me. You're not in trouble for telling me, and a care home is not the first thing I'm proposing.",
+   "patient": "Thank you, doctor. That means a lot.",
+   "ms": 3107,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.743,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Here is the plan we could make together. You'd start new tablets, and a daily water tablet to stop fluid building up. Each morning you'd weigh yourself, and a heart nurse would visit at home. You may need a short stay in hospital to get the balance right. Which of those worries you most?",
+   "patient": "Hospital stay.",
+   "ms": 3020,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "pmh"
+   ],
+   "trust": 0.782,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's understandable. A hospital stay can be short, and I'd want to know what would make it feel manageable for you. What would help most?",
+   "patient": "Um... maybe if I knew someone would help with the flat and my geraniums while I'm away, that would be a relief, uh, yes.",
+   "ms": 3250,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.831,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Let's make sure that's sorted, then. Our social worker can help arrange someone for the flat and your plants. Can you tell me, in your own words, what we've agreed so far?",
+   "patient": "Well... I take new tablets, a water one every day, and weigh myself each morning. A nurse will come too, and maybe a short hospital stay, but someone will look after my flat and geraniums while I'm gone.",
+   "ms": 3371,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.844,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That's a clear summary, thank you. Would you like me to tell your daughter about today, or would you prefer to talk to her yourself first?",
+   "patient": "I think I'd rather tell her myself, thank you, doctor.",
+   "ms": 3100,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.844,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

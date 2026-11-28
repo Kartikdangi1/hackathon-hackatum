@@ -1,0 +1,364 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, right, so you're feeling a bit anxious, or is it more tiredness now? Wait, what was it again? And is it your partner who made the appointment, or did you? Sorry, bit mixed up. So, tell me again, how long have you been feeling this tired feeling? Like, days, weeks, or since your last football match? Also, do you have any pains, like chest pain or headaches, or is it just tiredness like after a holiday?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it started last Tuesday. Tightness in chest. Not tiredness."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, chest tightness since last Tuesday. Got it! So, tell me, does the tightness come and go, or is it all day? Does it get worse when you breathe or move around? Sorry, just want to be clear like a football referee. And, um, did you mention any pain anywhere else? Like a headache or maybe your bad back from that lumbar disc, or no? Also, have you noticed any swelling in your legs or anything, or is that unrelated?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it comes and goes. Mostly when I move fast. My arm aches sometimes. That's from hunching over a desk all day. No swelling or headaches, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so chest tightness that comes and goes, mostly with fast movement, and some arm aches probably from desk work. Got it. Just to double-check, does the chest tightness happen when you rest, or only when you're moving? And any feelings like breathlessness or dizziness? Also, can you remind me what medication you're taking? You mentioned Ramipril before, right? By the way, do you like football? I follow the local team sometimes on weekends."
+  },
+  {
+   "role": "patient",
+   "text": "Um... only when moving. Bit puffed on stairs. Just something the doctor gave me. Nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Alright, only with movement and a bit puffed on stairs, noted. So, just to make sure, when you say \"something the doctor gave you,\" is that Ramipril for your blood pressure? Have you been taking it regularly? Also, have you noticed any swelling in your ankles or feet since starting the medication? By the way, speaking of stairs, I once tried hiking in the mountains on holiday and was totally out of breath! Do you get to go on many holidays, or is the architecture work keeping you busy?"
+  },
+  {
+   "role": "patient",
+   "text": "More or less. No swelling. Work keeps me busy."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for clarifying. So, busy work life, chest tightness with movement, no swelling, and on Ramipril but a bit unsure about adherence. Let's check your blood pressure and maybe do an ECG to rule out any heart issues causing the tightness. Meanwhile, try to avoid strenuous activity. Any concerns or questions about your meds or symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Stress, apparently."
+  },
+  {
+   "role": "doctor",
+   "text": "Ah, stress\u2014makes sense, with long studio hours and all. Stress can definitely affect how your chest feels. But just to be safe, we'll check everything properly. Have you tried any ways to relax or manage stress, like exercises or breaks? Also, do you have any family history of heart problems or high blood pressure? Sorry if I\u2019m asking again; it\u2019s just to be thorough."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it, family stuff can be a lot to talk about. We'll keep it light today. So, to wrap up, we'll do some heart tests and check your blood pressure. Meanwhile, try to take short breaks at work and maybe some gentle walks. Sound okay? Anything else on your mind before we finish?"
+  },
+  {
+   "role": "patient",
+   "text": "My dad died of a heart attack at 52."
+  }
+ ],
+ "state": {
+  "trust": 0.36,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "negatives": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "breathless": "minimised",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "negatives": "true",
+   "bp_meds": "minimised",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "duration": 1,
+   "radiation": 3,
+   "negatives": 1,
+   "onset": 3,
+   "bp_meds": 5,
+   "breathless": 1,
+   "family_hx": 1
+  },
+  "turn": 7,
+  "asked_q": [
+   "after also anxious any appointment been bit chest days did feeling football have headaches holiday how is it last like long made match me mixed more now oh or pain pains partner right since tell this tired tiredness up wait was weeks what who you're",
+   "all also any anything anywhere around back bad be breathe chest clear come day did disc does else football from get go got have headache in is it last legs like lumbar maybe me mention move no noticed oh or pain referee since swelling tell that tightness to tuesday um unrelated want when worse",
+   "aches also any arm before breathlessness by can check chest comes desk dizziness does double fast feelings follow football from goes got happen i it like local me medication mentioned mostly movement moving okay on only or probably ramipril remind rest right some sometimes taking team that tightness to way weekends what when with work you're",
+   "alright also ankles any architecture been bit blood breath busy by doctor feet for gave get go have hiking holiday holidays i in is it keeping make many medication mountains movement noted noticed of on once only or out pressure puffed ramipril regularly say since something speaking stairs starting sure swelling taking that to totally tried was way when with work",
+   "about activity adherence an any avoid bit blood busy but causing check chest clarifying concerns ecg for heart issues let's life maybe meanwhile meds movement no on or out pressure questions ramipril rule strenuous swelling symptoms thanks tightness to try unsure with work",
+   "affect ah all also any asking be blood breaks but can check chest definitely everything exercises family feels have heart high history hours how i if it like long m makes manage of or pressure problems properly relax s safe sense stress studio thorough to tried ways we'll with",
+   "about anything at be before blood breaks can check else family finish gentle got heart it keep light lot maybe meanwhile mind okay on pressure short some sound stuff take talk tests to today try up walks we we'll work wrap"
+  ],
+  "warm": 2,
+  "last": [
+   "bp_meds",
+   "family_hx"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.36,
+   "last_opener": "direct",
+   "turn": 7,
+   "history": [
+    "direct",
+    "um",
+    "well",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.655,
+    "drift": [
+     0.359,
+     -0.017,
+     -0.283
+    ],
+    "last": [
+     "breath:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "breathless"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [
+    "breathless"
+   ],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    }
+   ],
+   "withheld": [
+    "exercise_diet",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "Her father died of a heart attack at 52. This is why she is scared, and why it stings when doctors call it anxiety."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "My dad died of a heart attack at 52."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "My dad died of a heart attack at 52.",
+  "fix": "Delay revealing the family history until after establishing more warmth and trust."
+ },
+ "row": {
+  "doctor": "confused",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.36,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ]
+  ],
+  "naturalness": 45,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My dad died of a heart attack at 52.",
+  "fix": "Delay revealing the family history until after establishing more warmth and trust."
+ }
+}

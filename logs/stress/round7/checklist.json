@@ -1,0 +1,428 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you describe exactly what you mean by 'chest feels a bit off'?"
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness occur at rest or only with activity?"
+  },
+  {
+   "role": "patient",
+   "text": "Only when I'm moving about."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the chest tightness relieved by rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, it goes after I stop and rest a few minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the chest tightness accompanied by any shortness of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any pain radiating to your arms, neck, jaw, or back during the chest tightness?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you noticed any episodes of sweating, nausea, or feeling lightheaded when the chest tightness occurs?"
+  },
+  {
+   "role": "patient",
+   "text": "Nah, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": ""
+  },
+  {
+   "role": "patient",
+   "text": "Mm-hm."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any episodes of loss of consciousness or fainting recently?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any known allergies to medications or other substances?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you currently taking your ramipril as prescribed for your hypertension?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke tobacco or have you ever smoked?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you consume alcohol? If so, how often?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, two or three beers at the weekend, that's about it."
+  }
+ ],
+ "state": {
+  "trust": 0.41,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "allergies": "true",
+   "smoking": "minimised",
+   "alcohol": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "duration": 2,
+   "breathless": 2,
+   "radiation": 1,
+   "onset": 3,
+   "bp_meds": 2,
+   "allergies": 1,
+   "smoking": 1,
+   "alcohol": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "'chest bit by can describe exactly feels mean off' what",
+   "activity at chest does occur only or rest tightness with",
+   "by chest is relieved rest tightness",
+   "accompanied any breath by chest is of shortness tightness",
+   "any arms back chest during experience jaw neck or pain radiating tightness to",
+   "any chest episodes feeling have lightheaded nausea noticed occurs of or sweating tightness when",
+   "",
+   "any consciousness episodes fainting had have loss of or recently",
+   "allergies any have known medications or other substances to",
+   "are as currently for hypertension prescribed ramipril taking",
+   "ever have or smoke smoked tobacco",
+   "alcohol consume how if often"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.41,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "um",
+    "direct",
+    "well",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.346,
+    "drift": [
+     0.203,
+     0.88,
+     0.009
+    ],
+    "last": [
+     "energy:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient could acknowledge the arm pain more neutrally without attributing it prematurely to gripping the wheel, allowing the doctor to explore it further."
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "trust_end": 0.41,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 61,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+  "fix": "Patient could acknowledge the arm pain more neutrally without attributing it prematurely to gripping the wheel, allowing the doctor to explore it further."
+ }
+}

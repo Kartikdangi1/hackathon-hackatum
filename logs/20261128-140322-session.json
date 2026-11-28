@@ -1,0 +1,171 @@
+{
+ "mode": "session",
+ "patient": "sceptical",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)",
+   "t": 1795874583806
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety.",
+   "t": 1795874583806
+  },
+  {
+   "role": "doctor",
+   "text": "What brings you in today?",
+   "t": 1795874583807
+  },
+  {
+   "role": "patient",
+   "text": "I get a tightness in the middle of my chest.",
+   "t": 1795874584959
+  },
+  {
+   "role": "doctor",
+   "text": "Are you taking any medication?",
+   "t": 1795874586117
+  },
+  {
+   "role": "patient",
+   "text": "Just something the doctor gave me. Nothing special.",
+   "t": 1795874586997
+  },
+  {
+   "role": "doctor",
+   "text": "How old are you and what do you do for work?",
+   "t": 1795874587937
+  },
+  {
+   "role": "patient",
+   "text": "I'm 29. Architect.",
+   "t": 1795874588632
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1151,
+   "label": "text turn"
+  },
+  {
+   "ms": 879,
+   "label": "text turn"
+  },
+  {
+   "ms": 693,
+   "label": "text turn"
+  }
+ ],
+ "facts": [
+  "cc_tight"
+ ],
+ "leaks": [],
+ "tokens": {
+  "in": 0,
+  "cached": 0,
+  "out": 0
+ },
+ "plans": [],
+ "avatar_final": {
+  "emotion": "guarded",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.164,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.057,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.29,
+   "guarded": 0.747,
+   "attentive": 0.417
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.226,
+   "warm_wry": 0
+  },
+  "gesture": {
+   "kind": "none",
+   "intensity": 0,
+   "duration_ms": 0
+  },
+  "trust": 0.28,
+  "trust_vector": {
+   "rapport": 0.287,
+   "emotional_safety": 0.227,
+   "clinical_confidence": 0.374
+  },
+  "unlocks": {
+   "tier_2": false,
+   "tier_3": false,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.54,
+    "3": 0.72
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": false,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.209,
+   "au2_outer_brow_raise": 0.099,
+   "au4_brow_lowerer": 0.539,
+   "au5_upper_lid_raiser": 0,
+   "au6_cheek_raiser": 0.034,
+   "au7_lid_tightener": 0.331,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.011,
+   "au12_asymmetric_smirk": 0.114,
+   "au14_dimpler": 0.316,
+   "au15_lip_corner_depressor": 0,
+   "au17_chin_raiser": 0.284,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.07,
+   "au23_lip_tightener": 0.428,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.081,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": 0.111,
+   "tear_film": 0.073
+  },
+  "nonverbal": {
+   "eye_contact": 0.539,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 1.17,
+   "blink_rate_per_min": 18,
+   "breath_rate_per_min": 15.3,
+   "breath_depth": 0.431,
+   "head_pose": {
+    "yaw": -3.69,
+    "pitch": -0.58,
+    "roll": -0.53,
+    "lean": -0.108
+   },
+   "shoulder_tension": 0.57,
+   "skin_flush": 0.131,
+   "skin_pallor": 0,
+   "opener": "direct",
+   "phase": "idle"
+  },
+  "micro_expression": null
+ },
+ "case": "chest_pain"
+}

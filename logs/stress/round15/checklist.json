@@ -1,0 +1,420 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any chest pain or discomfort? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the pain sharp, dull, or burning? Please say sharp, dull, or burning."
+  },
+  {
+   "role": "patient",
+   "text": "Dull."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the pain radiate to any other part of your body, like your arm, neck, or jaw? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the pain or discomfort in your chest related to physical activity or exertion? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience shortness of breath or difficulty breathing during these activities? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any episodes of dizziness or fainting? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you experiencing any swelling in your legs or feet? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "No."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of diabetes or high cholesterol? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "High blood pressure for two years. Someone mentioned cholesterol once, years back. Nothing came of it."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take your Ramipril medication as prescribed every day? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take your Ramipril medication every day as prescribed? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "More or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any recent weight loss or gain without trying? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I'm not sure, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you a smoker or have you ever smoked tobacco? Yes or no."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  }
+ ],
+ "state": {
+  "trust": 0.35,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "onset": "true",
+   "negatives": "true",
+   "pmh": "true",
+   "cholesterol": "minimised",
+   "bp_meds": "minimised",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "negatives": "true",
+   "pmh": "true",
+   "cholesterol": "minimised",
+   "bp_meds": "minimised",
+   "smoking": "minimised"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "radiation": 1,
+   "breathless": 2,
+   "onset": 1,
+   "negatives": 2,
+   "pmh": 1,
+   "cholesterol": 1,
+   "bp_meds": 2,
+   "smoking": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "any chest discomfort have no or pain yes",
+   "burning dull is or pain say sharp",
+   "any arm body does jaw like neck no of or other pain part radiate to yes",
+   "activity chest discomfort exertion in is no or pain physical related to yes",
+   "activities breath breathing difficulty during experience no of or shortness these yes",
+   "any dizziness episodes fainting have no of or yes",
+   "any are experiencing feet in legs no or swelling yes",
+   "any cholesterol diabetes have high history no of or yes",
+   "as day every medication no or prescribed ramipril take yes",
+   "as day every medication no or prescribed ramipril take yes",
+   "any experienced gain have loss no or recent trying weight without yes",
+   "are ever have no or smoked smoker tobacco yes"
+  ],
+  "warm": 0,
+  "last": [
+   "smoking"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.35,
+   "last_opener": "echo",
+   "turn": 12,
+   "history": [
+    "well",
+    "echo",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.352,
+    "drift": [
+     0.889,
+     -0.793,
+     0.624
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": [
+    "repeats an earlier line word for word (\"No.\"); say it differently"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Now and then."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Now and then.",
+  "fix": "Patient should say 'I smoke about 20 cigarettes a day' or a similar accurate but downplayed statement instead of 'Now and then.'"
+ },
+ "row": {
+  "doctor": "checklist",
+  "patient": "downplayer",
+  "case": "chest_pain",
+  "trust_end": 0.35,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "cholesterol",
+    "minimised"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 57,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Now and then.",
+  "fix": "Patient should say 'I smoke about 20 cigarettes a day' or a similar accurate but downplayed statement instead of 'Now and then.'"
+ }
+}

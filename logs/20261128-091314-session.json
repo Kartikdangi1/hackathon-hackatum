@@ -1,0 +1,586 @@
+{
+ "mode": "session",
+ "patient": "downplayer",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hey, how's it going?",
+   "t": 1795856840541
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing.",
+   "t": 1795856841576
+  },
+  {
+   "role": "doctor",
+   "text": "What happened to you?",
+   "t": 1795856848799
+  },
+  {
+   "role": "patient",
+   "text": "Oh, just this tightness in the middle of my chest when I go up the stairs.",
+   "t": 1795856850460
+  },
+  {
+   "role": "doctor",
+   "text": "Does it happen often?",
+   "t": 1795856857373
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just this tight feeling in the middle of my chest when I go up stairs or walk fast.",
+   "t": 1795856859085
+  },
+  {
+   "role": "doctor",
+   "text": "Yeah, but then, so how long does it happen?",
+   "t": 1795856869235
+  },
+  {
+   "role": "patient",
+   "text": "Lasts a few minutes, then stops when I rest.",
+   "t": 1795856870343
+  },
+  {
+   "role": "doctor",
+   "text": "How many times a day do you see this?",
+   "t": 1795856878398
+  },
+  {
+   "role": "patient",
+   "text": "How many times? Well, about five times since last Tuesday.",
+   "t": 1795856879797
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke?",
+   "t": 1795856886724
+  },
+  {
+   "role": "patient",
+   "text": "[small sigh] Now and then.",
+   "t": 1795856887706
+  },
+  {
+   "role": "doctor",
+   "text": "How much do you smoke?",
+   "t": 1795856893589
+  },
+  {
+   "role": "patient",
+   "text": "All right, all right\u2014uh, pack a day, 30 years.",
+   "t": 1795856894965
+  },
+  {
+   "role": "doctor",
+   "text": "Do you drink as well?",
+   "t": 1795856904061
+  },
+  {
+   "role": "patient",
+   "text": "Two or three beers at the weekend\u2026",
+   "t": 1795856905057
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have asthma?",
+   "t": 1795856914973
+  },
+  {
+   "role": "patient",
+   "text": "*sigh* Asthma? Never really thought about it.",
+   "t": 1795856916615
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had a garden checkup?",
+   "t": 1795856924360
+  },
+  {
+   "role": "patient",
+   "text": "Check-up, have I had\u2026 Just the usual.",
+   "t": 1795856926172
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have cholesterol as well?",
+   "t": 1795856933729
+  },
+  {
+   "role": "patient",
+   "text": "Uh, someone mentioned it once, years back. Nothing came of it.",
+   "t": 1795856935204
+  },
+  {
+   "role": "doctor",
+   "text": "Did they take medications?",
+   "t": 1795856941043
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special.",
+   "t": 1795856942689
+  },
+  {
+   "role": "doctor",
+   "text": "Which ones do you",
+   "t": 1795856947840
+  },
+  {
+   "role": "patient",
+   "text": "Just the ones for my blood pressure, you know.",
+   "t": 1795856949405
+  },
+  {
+   "role": "doctor",
+   "text": "Do you take any other medications?",
+   "t": 1795856956290
+  },
+  {
+   "role": "patient",
+   "text": "Ibuprofen, now and then.",
+   "t": 1795856957331
+  },
+  {
+   "role": "doctor",
+   "text": "Or...",
+   "t": 1795856962246
+  },
+  {
+   "role": "patient",
+   "text": "Uh, for my back.",
+   "t": 1795856965241
+  },
+  {
+   "role": "doctor",
+   "text": "Yeah, my family history.",
+   "t": 1795856972533
+  },
+  {
+   "role": "patient",
+   "text": "*sigh* Family\u2026 that\u2019s a story for another day.",
+   "t": 1795856974053
+  },
+  {
+   "role": "doctor",
+   "text": "It's okay, you can be comfortable here. We are here to fix things.",
+   "t": 1795856983844
+  },
+  {
+   "role": "patient",
+   "text": "Fix what, exactly?",
+   "t": 1795856984895
+  },
+  {
+   "role": "doctor",
+   "text": "Fix your issues.",
+   "t": 1795856989988
+  },
+  {
+   "role": "patient",
+   "text": "Well\u2026",
+   "t": 1795856991107
+  },
+  {
+   "role": "doctor",
+   "text": "Fix your chest pain issues.",
+   "t": 1795857001319
+  },
+  {
+   "role": "patient",
+   "text": "Tightness, middle of the chest.",
+   "t": 1795857002160
+  },
+  {
+   "role": "doctor",
+   "text": "Yep.",
+   "t": 1795857006702
+  },
+  {
+   "role": "patient",
+   "text": "Chest pain issues, you say? Well, it\u2019s more like tightness, really.",
+   "t": 1795857008311
+  },
+  {
+   "role": "doctor",
+   "text": "Yes, we have to fix your tightness, that's why I need to know your family history.",
+   "t": 1795857018481
+  },
+  {
+   "role": "patient",
+   "text": "Heh, well, my dad, he had a heart attack at 58. That's my age now, so... yeah.",
+   "t": 1795857020771
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, I'm sorry.",
+   "t": 1795857031328
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's not something I talk about much, but yeah, it\u2019s there in the background.",
+   "t": 1795857033496
+  },
+  {
+   "role": "doctor",
+   "text": "I also lost my dad at that age.",
+   "t": 1795857035412
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, well, my dad died of a heart attack at 58. Same age I am now. That\u2019s part of what\u2019s on my mind, you know?",
+   "t": 1795857037728
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1572,
+   "label": "you stopped\u2192patient audio: silence 756 + transcript 286 + model 466 ms"
+  },
+  {
+   "ms": 1616,
+   "label": "you stopped\u2192patient audio: silence 918 + transcript 280 + model 386 ms"
+  },
+  {
+   "ms": 1557,
+   "label": "you stopped\u2192patient audio: silence 771 + transcript 342 + model 429 ms"
+  },
+  {
+   "ms": 1563,
+   "label": "you stopped\u2192patient audio: silence 756 + transcript 341 + model 456 ms"
+  },
+  {
+   "ms": 1655,
+   "label": "you stopped\u2192patient audio: silence 806 + transcript 348 + model 472 ms"
+  },
+  {
+   "ms": 1555,
+   "label": "you stopped\u2192patient audio: silence 803 + transcript 303 + model 431 ms"
+  },
+  {
+   "ms": 1456,
+   "label": "you stopped\u2192patient audio: silence 708 + transcript 317 + model 410 ms"
+  },
+  {
+   "ms": 1565,
+   "label": "you stopped\u2192patient audio: silence 685 + transcript 340 + model 468 ms"
+  },
+  {
+   "ms": 1972,
+   "label": "you stopped\u2192patient audio: silence 731 + transcript 304 + model 410 ms"
+  },
+  {
+   "ms": 1956,
+   "label": "you stopped\u2192patient audio: silence 762 + transcript 280 + model 447 ms"
+  },
+  {
+   "ms": 1687,
+   "label": "you stopped\u2192patient audio: silence 701 + transcript 307 + model 410 ms"
+  },
+  {
+   "ms": 2172,
+   "label": "you stopped\u2192patient audio: silence 824 + transcript 302 + model 432 ms"
+  },
+  {
+   "ms": 2062,
+   "label": "you stopped\u2192patient audio: silence 728 + transcript 290 + model 426 ms"
+  },
+  {
+   "ms": 1417,
+   "label": "you stopped\u2192patient audio: silence 704 + transcript 269 + model 400 ms"
+  },
+  {
+   "ms": 3415,
+   "label": "you stopped\u2192patient audio: silence 700 + transcript 330 + model 502 ms"
+  },
+  {
+   "ms": 1734,
+   "label": "you stopped\u2192patient audio: silence 919 + transcript 290 + model 417 ms"
+  },
+  {
+   "ms": 1581,
+   "label": "you stopped\u2192patient audio: silence 763 + transcript 385 + model 421 ms"
+  },
+  {
+   "ms": 1763,
+   "label": "you stopped\u2192patient audio: silence 1044 + transcript 304 + model 401 ms"
+  },
+  {
+   "ms": 1487,
+   "label": "you stopped\u2192patient audio: silence 706 + transcript 316 + model 449 ms"
+  },
+  {
+   "ms": 1618,
+   "label": "you stopped\u2192patient audio: silence 815 + transcript 284 + model 505 ms"
+  },
+  {
+   "ms": 1553,
+   "label": "you stopped\u2192patient audio: silence 672 + transcript 335 + model 448 ms"
+  },
+  {
+   "ms": 2001,
+   "label": "you stopped\u2192patient audio: silence 696 + transcript 307 + model 431 ms"
+  },
+  {
+   "ms": 3728,
+   "label": "you stopped\u2192patient audio: silence 2759 + transcript 334 + model 477 ms"
+  }
+ ],
+ "facts": [
+  "cc_tight",
+  "duration",
+  "onset",
+  "smoking",
+  "alcohol",
+  "cholesterol",
+  "bp_meds",
+  "other_meds",
+  "family_hx",
+  "ice"
+ ],
+ "leaks": [
+  "family_hx",
+  "ice"
+ ],
+ "tokens": {
+  "in": 60583,
+  "cached": 43904,
+  "out": 2702
+ },
+ "plans": [
+  {
+   "opener": "direct",
+   "gap_ms": 455,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "oh",
+   "gap_ms": 324,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "uh",
+   "gap_ms": 226,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "direct",
+   "gap_ms": 460,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "echo",
+   "gap_ms": 226,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "sigh",
+   "gap_ms": 410,
+   "trust": 0.35,
+   "sensitive": true,
+   "emotion": "wry_deflecting"
+  },
+  {
+   "opener": "deflect",
+   "gap_ms": 526,
+   "trust": 0.35,
+   "sensitive": true,
+   "emotion": "wry_deflecting"
+  },
+  {
+   "opener": "direct",
+   "gap_ms": 852,
+   "trust": 0.35,
+   "sensitive": true,
+   "emotion": "wry_deflecting"
+  },
+  {
+   "opener": "sigh",
+   "gap_ms": 1187,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "echo",
+   "gap_ms": 975,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "uh",
+   "gap_ms": 854,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "direct",
+   "gap_ms": 226,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "uh",
+   "gap_ms": 280,
+   "trust": 0.35,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "sigh",
+   "gap_ms": 1177,
+   "trust": 0.35,
+   "sensitive": true,
+   "emotion": "wry_deflecting"
+  },
+  {
+   "opener": "direct",
+   "gap_ms": 493,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "well",
+   "gap_ms": 664,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "direct",
+   "gap_ms": 780,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "echo",
+   "gap_ms": 226,
+   "trust": 0.41,
+   "sensitive": false,
+   "emotion": "guarded"
+  },
+  {
+   "opener": "laugh",
+   "gap_ms": 261,
+   "trust": 0.41,
+   "sensitive": true,
+   "emotion": "wry_deflecting"
+  }
+ ],
+ "avatar_final": {
+  "emotion": "vulnerable",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0.88,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.09437531250000002,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.21000000000000002,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.14795725,
+   "guarded": 0.57525,
+   "attentive": 0.4973125
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.863406655,
+   "warm_wry": 0.1512
+  },
+  "gesture": {
+   "kind": "chest_touch",
+   "intensity": 0.9597850375,
+   "duration_ms": 3400
+  },
+  "trust": 0.41,
+  "trust_vector": {
+   "rapport": 0.464,
+   "emotional_safety": 0.291,
+   "clinical_confidence": 0.497
+  },
+  "unlocks": {
+   "tier_2": false,
+   "tier_3": false,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.48,
+    "3": 0.55
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": false,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": true
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.8281292199999999,
+   "au2_outer_brow_raise": 0.070356421875,
+   "au4_brow_lowerer": 0.757011660625,
+   "au5_upper_lid_raiser": 0,
+   "au6_cheek_raiser": 0.1022,
+   "au7_lid_tightener": 0.24097513125,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.022549999999999997,
+   "au12_asymmetric_smirk": 0.20343763125000003,
+   "au14_dimpler": 0.30482512500000003,
+   "au15_lip_corner_depressor": 0.5249,
+   "au17_chin_raiser": 0.218595,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.035509740000000005,
+   "au23_lip_tightener": 0.27917635937500007,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.041428030000000005,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": -0.024780984374999995,
+   "tear_film": 0.5825893125
+  },
+  "nonverbal": {
+   "eye_contact": 0.6258451300000001,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 0.9049465624999999,
+   "blink_rate_per_min": 15.71935875,
+   "breath_rate_per_min": 13.83161525,
+   "breath_depth": 0.37846888500000003,
+   "head_pose": {
+    "yaw": -2.5417152196875,
+    "pitch": -2.9273742500000006,
+    "roll": -0.3020010000000001,
+    "lean": 0.014999999999999972
+   },
+   "shoulder_tension": 0.39188948000000007,
+   "skin_flush": 0.062142045,
+   "skin_pallor": 0.22,
+   "opener": "direct",
+   "phase": "idle"
+  },
+  "micro_expression": null
+ }
+}

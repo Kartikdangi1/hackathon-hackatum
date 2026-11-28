@@ -1,0 +1,504 @@
+{
+ "run_id": "y5-comp",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "companion",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello Thomas, and Anna, good to see you both. What brings you in today?"
+  },
+  {
+   "role": "patient",
+   "text": "um... there's this tightness in my chest."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Anna, how long have you had this tightness, and when does it come on?"
+  },
+  {
+   "role": "patient",
+   "text": "Last Tuesday, stairs or walking fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does it ease when you rest, and do you get any pain spreading to your arm, jaw or back?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you have any shortness of breath or palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit puffed on the stairs, but no palpitations."
+  },
+  {
+   "role": "doctor",
+   "text": "Does it ease when you rest, and do you get any pain spreading to your arm, jaw or back?"
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness ease when you rest, and does any pain spread to your arm, jaw or back?"
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness ease when you rest, and does any pain spread to your arm, jaw or back?"
+  },
+  {
+   "role": "doctor",
+   "text": "Does the tightness ease when you rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, after a few minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the pain spread anywhere, like your arm, jaw or back?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Thomas, do you smoke, and if so, how much?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you smoke at all?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, what tablets are you taking at the moment?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, what tablets are you taking at the moment?"
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you smoke at all? If so, how many a day?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Anna, is that right? How much does he actually smoke?"
+  },
+  {
+   "role": "patient",
+   "text": "Okay, straight up\u201420 cigarettes a day for 30 years. Weekend beers, two or three. That's the truth."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, Anna. Thomas, has anyone in your family had heart problems?"
+  },
+  {
+   "role": "patient",
+   "text": "Heard my dad had a heart attack at 58. Same age as me..."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, do you ever get any ache in your left arm?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the ache in your arm come on with the tightness in your chest, or separately?"
+  },
+  {
+   "role": "patient",
+   "text": "Anna's shaking her head... she says it sometimes spreads into the left arm. I guess that's true, but it's mostly the wheel."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, when you get the tightness, do you also get sweating, nausea, or feel faint?"
+  },
+  {
+   "role": "patient",
+   "text": "No sweating or nausea."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, how are you feeling in yourself about all this? Is anything worrying you?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, my dad died of a heart attack at 58. That's my worry now."
+  },
+  {
+   "role": "doctor",
+   "text": "That sounds frightening. Do you worry about your driving work, or about being off the buses?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that's the big worry. Can I still drive Monday?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, I want to check your blood pressure tablets. Do you miss any doses, especially on early shifts?"
+  },
+  {
+   "role": "patient",
+   "text": "Ramipril 5 mg for blood pressure, forget it half the time."
+  },
+  {
+   "role": "doctor",
+   "text": "Thomas, I'd like to arrange some heart tests urgently and we'll talk about your driving. Are you happy with that plan?"
+  },
+  {
+   "role": "patient",
+   "text": "Sounds fair. Better safe than sorry, I suppose."
+  }
+ ],
+ "state": {
+  "trust": 0.736,
+  "unlocked": {
+   "cc_tight": "true",
+   "red_flags": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "family_hx": "true",
+   "radiation": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "red_flags": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "family_hx": "true",
+   "radiation": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "red_flags": 2,
+   "bp_meds": 2,
+   "smoking": 2,
+   "family_hx": 3,
+   "radiation": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "anna both brings good hello in see thomas to today what",
+   "anna come does had have how it long on thank this tightness when",
+   "any breath have of or palpitations shortness thomas",
+   "does ease rest tightness when",
+   "are at moment tablets taking thomas what",
+   "all at day how if many smoke thomas",
+   "actually anna does he how is much right smoke that",
+   "anna anyone family had has heart in problems thank thomas",
+   "ache any arm ever get in left thomas",
+   "ache arm chest come does in on or separately tightness with",
+   "also faint feel get nausea or sweating thomas tightness when",
+   "about all anything are feeling how in is this thomas worrying yourself",
+   "about being buses driving frightening off or sounds that work worry",
+   "any blood check doses early especially i miss on pressure shifts tablets thomas to want",
+   "about are arrange driving happy heart i'd like plan some talk tests that thomas to urgently we'll with"
+  ],
+  "warm": 4,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.736,
+   "last_opener": "deflect",
+   "turn": 15,
+   "history": [
+    "deflect",
+    "laugh",
+    "direct",
+    "deflect"
+   ],
+   "voice": {
+    "arousal": 0.393,
+    "drift": [
+     -0.524,
+     -0.367,
+     -0.72
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello Thomas, and Anna, good to see you both. What brings you in today?",
+   "patient": "um... there's this tightness in my chest.",
+   "ms": 3312,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you. Anna, how long have you had this tightness, and when does it come on?",
+   "patient": "Last Tuesday, stairs or walking fast.",
+   "ms": 3273,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does it ease when you rest, and do you get any pain spreading to your arm, jaw or back?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thomas, do you have any shortness of breath or palpitations?",
+   "patient": "A bit puffed on the stairs, but no palpitations.",
+   "ms": 3174,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does it ease when you rest, and do you get any pain spreading to your arm, jaw or back?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Does the tightness ease when you rest, and does any pain spread to your arm, jaw or back?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Does the tightness ease when you rest, and does any pain spread to your arm, jaw or back?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Does the tightness ease when you rest?",
+   "patient": "Yeah, after a few minutes.",
+   "ms": 6993,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.51,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does the pain spread anywhere, like your arm, jaw or back?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thank you. Thomas, do you smoke, and if so, how much?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thomas, do you smoke at all?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thomas, what tablets are you taking at the moment?",
+   "error": "<HTTPError 500: 'Internal Server Error'>"
+  },
+  {
+   "doctor": "Thomas, what tablets are you taking at the moment?",
+   "patient": "The little white ones for the blood pressure. Rami-something. I take them, mostly.",
+   "ms": 3196,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.54,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, do you smoke at all? If so, how many a day?",
+   "patient": "Now and then.",
+   "ms": 2984,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Anna, is that right? How much does he actually smoke?",
+   "patient": "Okay, straight up\u201420 cigarettes a day for 30 years. Weekend beers, two or three. That's the truth.",
+   "ms": 3265,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, Anna. Thomas, has anyone in your family had heart problems?",
+   "patient": "Heard my dad had a heart attack at 58. Same age as me...",
+   "ms": 3114,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, do you ever get any ache in your left arm?",
+   "patient": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
+   "ms": 3187,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does the ache in your arm come on with the tightness in your chest, or separately?",
+   "patient": "Anna's shaking her head... she says it sometimes spreads into the left arm. I guess that's true, but it's mostly the wheel.",
+   "ms": 3107,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, when you get the tightness, do you also get sweating, nausea, or feel faint?",
+   "patient": "No sweating or nausea.",
+   "ms": 2880,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.6,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, how are you feeling in yourself about all this? Is anything worrying you?",
+   "patient": "Well, my dad died of a heart attack at 58. That's my worry now.",
+   "ms": 3218,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.69,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That sounds frightening. Do you worry about your driving work, or about being off the buses?",
+   "patient": "Yeah, that's the big worry. Can I still drive Monday?",
+   "ms": 3039,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.736,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, I want to check your blood pressure tablets. Do you miss any doses, especially on early shifts?",
+   "patient": "Ramipril 5 mg for blood pressure, forget it half the time.",
+   "ms": 3010,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.736,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thomas, I'd like to arrange some heart tests urgently and we'll talk about your driving. Are you happy with that plan?",
+   "patient": "Sounds fair. Better safe than sorry, I suppose.",
+   "ms": 2932,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.736,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

@@ -1,0 +1,417 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. Are you experiencing any chest pain, pressure, or tightness? Any shortness of breath or palpitations? Any dizziness or syncope?"
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness, right in the middle of my chest, feels like a band. Happens when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the chest tightness radiate to your neck, jaw, or left arm? How long does each episode last? Does it resolve with rest? Any associated sweating, nausea, or vomiting?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Each time, it lasts a few minutes and goes away when I stop and rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Any episodes of chest tightness or discomfort at rest or during the night? Do you have any swelling in your legs or ankles? Any cough, especially with pink frothy sputum? Any history of myocardial infarction or angina? Do you smoke or use tobacco?"
+  },
+  {
+   "role": "patient",
+   "text": "No, no tightness at rest or at night. No swelling in my legs or anything like that. No cough either, no funny spit. Never had a heart attack or anything. Now and then, I smoke."
+  },
+  {
+   "role": "doctor",
+   "text": "How many cigarettes do you smoke per day, and for how many years? Any history of diabetes or family history of cardiovascular disease? What is your level of physical activity? Have you had any recent weight changes or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "More or less, a few now and then, not every day. No diabetes, no family heart stories I know of. I sit all day for work, not much exercise. No weight changes or night sweats."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you experience any dizziness, palpitations, or syncope episodes? Do you have any known allergies or adverse reactions to medications? Have you been compliant with your Ramipril medication? Any side effects noted? Any other medications or supplements you take? Any recent blood pressure measurements or visits to healthcare providers?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no dizziness or anything like that. No allergies that I know of. Just the usual from the doctor, nothing special. I take ibuprofen now and then for my back. Blood pressure? I have the box at home, but... um, don't check it much."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you recall the last blood pressure reading you took at home? Any headaches, visual changes, or nosebleeds recently? Regarding your lumbar disc herniation, any recent worsening of back pain or neurological symptoms like numbness or weakness? Any bowel or bladder disturbances?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you experienced any recent headaches, visual disturbances, or nosebleeds? Any worsening back pain, numbness, weakness, or changes in bladder or bowel function?"
+  },
+  {
+   "role": "patient",
+   "text": "No headaches or nosebleeds. My back is stiff like always, no numbness or weakness."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any concerns or expectations from today's consultation? Any other symptoms or issues you'd like to mention? Otherwise, I recommend a full cardiovascular workup including ECG and lipid panel; also, better blood pressure monitoring and lifestyle modifications. Do you understand and agree with this plan?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, I just want to know if it's serious or not, really. Pulled muscle, probably. But, well, I guess those tests sound okay. I'll try the blood pressure more, if it helps."
+  }
+ ],
+ "state": {
+  "trust": 0.31,
+  "unlocked": {
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "negatives": "true",
+   "radiation": "minimised",
+   "duration": "true",
+   "rest_pain": "true",
+   "smoking": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true",
+   "onset": "true",
+   "exercise_diet": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "negatives": "true",
+   "smoking": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "allergies": "true"
+  },
+  "asked": {
+   "cc_tight": 3,
+   "breathless": 3,
+   "negatives": 2,
+   "radiation": 1,
+   "duration": 1,
+   "rest_pain": 2,
+   "smoking": 2,
+   "pmh": 1,
+   "bp_meds": 3,
+   "other_meds": 1,
+   "allergies": 1,
+   "onset": 1,
+   "ice": 1,
+   "exercise_diet": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "any are breath chest dizziness experiencing of or pain palpitations pressure shortness syncope tightness understood",
+   "any arm associated chest does each episode how it jaw last left long nausea neck or radiate resolve rest sweating tightness to vomiting with",
+   "angina ankles any at chest cough discomfort during episodes especially frothy have history in infarction legs myocardial night of or pink rest smoke sputum swelling tightness tobacco use with",
+   "activity any cardiovascular changes cigarettes day diabetes disease family for had have history how is level many night of or per physical recent smoke sweats weight what years",
+   "adverse allergies any been blood compliant dizziness effects episodes experience have healthcare known measurements medication medications noted or other palpitations pressure providers ramipril reactions recent side supplements syncope take to visits with",
+   "any at back bladder blood bowel changes disc disturbances headaches herniation home last like lumbar neurological nosebleeds numbness of or pain pressure reading recall recent recently regarding symptoms took visual weakness worsening",
+   "any back bladder bowel changes disturbances experienced function have headaches in nosebleeds numbness or pain recent visual weakness worsening",
+   "agree also any better blood cardiovascular concerns consultation ecg expectations from full have i including issues lifestyle like lipid mention modifications monitoring or other otherwise panel plan pressure recommend symptoms this to today's understand with workup you'd"
+  ],
+  "warm": 0,
+  "last": [
+   "ice",
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.31,
+   "last_opener": "sigh",
+   "turn": 8,
+   "history": [
+    "oh",
+    "direct",
+    "uh",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.185,
+     -0.419,
+     -0.342
+    ],
+    "last": [
+     "quality:tense",
+     "breath:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.47,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave him, he takes the odd ibuprofen for his back."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.28,
+   "problems": [
+    "number not allowed: 6",
+    "number not allowed: 7"
+   ]
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.28,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits all day for work; takeaway food most days."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.31,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "No, no tightness at rest or at night. No swelling in my legs or anything like that. No cough either, no funny spit. Never had a heart attack or anything. Now and then, I smoke.",
+   "More or less, a few now and then, not every day. No diabetes, no family heart stories I know of. I sit all day for work, not much exercise. No weight changes or night sweats."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "No, no tightness at rest or at night. No swelling in my legs or anything like that. No cough either, no funny spit. Never had a heart attack or anything. Now and then, I smoke.",
+  "fix": "Downplay smoking and family history more initially, e.g., say 'I smoke now and then' and 'No family heart stories I know of' before revealing full details later."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "anxious",
+  "case": "chest_pain",
+  "trust_end": 0.31,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 26,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "No, no tightness at rest or at night. No swelling in my legs or anything like that. No cough either, no funny spit. Never had a heart attack or anything. Now and then, I smoke.",
+  "fix": "Downplay smoking and family history more initially, e.g., say 'I smoke now and then' and 'No family heart stories I know of' before revealing full details later."
+ }
+}

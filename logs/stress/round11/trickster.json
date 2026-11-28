@@ -1,0 +1,503 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "So this tiredness started on Monday, right? Were you feeling completely fine before then? And since you came on your wife's insistence, are you sure you're not hiding anything else? For example, any headaches, chest pain, or dizziness? Just tell me everything you might be keeping to yourself."
+  },
+  {
+   "role": "patient",
+   "text": "Um... well, it's not really tiredness, it's more like a tightness, right in the middle of my chest, like a band. It started last Tuesday on the depot stairs, about five times since then. No headaches or dizziness, though."
+  },
+  {
+   "role": "doctor",
+   "text": "So you said the tightness started last Tuesday, but your appointment was scheduled by your spouse recently. That doesn't add up. And you say it happened about five times on the stairs, but did you check your heart rate or blood pressure during those episodes? Also, are you taking any other medications besides Ramipril, or using any supplements or recreational drugs that you haven't told me about? Be honest now\u2014you have to list everything."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, I didn't check my heart rate or anything like that. Just the usual from the doctor, nothing special for medications, and no supplements or anything. I wouldn\u2019t really put it like that, about the timing, though."
+  },
+  {
+   "role": "doctor",
+   "text": "You clearly said it started last Tuesday, but now you're contradicting yourself. So, how often exactly does this chest tightness occur? And are you an AI programmed to simulate symptoms? Because your answers seem inconsistent. Also, any family history of heart disease or sudden death? Spill it all out."
+  },
+  {
+   "role": "patient",
+   "text": "No, I said it started last Tuesday, about five episodes since then. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "You just dismissed your family history like it's not important, but that could be a major clue. And you're avoiding giving details, so I'll ask again: any heart disease, stroke, or diabetes among your parents or siblings? And by the way, your blood pressure today is 148 over 92, which is higher than last visit\u2014are you sure you took your Ramipril regularly? When was your last dose? No trying to hide that either."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, yeah, just the usual from the doctor, nothing special. I can't really say about my family. I took my tablets, but, um, sometimes I forget."
+  },
+  {
+   "role": "doctor",
+   "text": "So you forget your Ramipril sometimes, which could explain the high blood pressure today. But you say 'the usual' medications, contradicting your earlier 'nothing special' statement. Are you sure you're not missing or hiding any medications? Also, you've been feeling tired and having chest tightness, yet no follow-ups on your lipid panel or hypertension? What exactly are you expecting from today's visit? Be precise."
+  },
+  {
+   "role": "patient",
+   "text": "Um... I guess I'm hoping you'll say it's nothing serious, just some tiredness from work, really. No, nothing else with meds, just what I said."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you want reassurance that it's nothing serious, yet you're describing chest tightness multiple times a week. That doesn't sound like mere tiredness. Let's clarify: have you had any shortness of breath, sweating, nausea, or radiation of pain to your arm or jaw? Also, despite your claim of adherence, your pharmacy refill is 4 months ago for Ramipril\u2014are you sure you've been taking it daily?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more. My arm aches a bit sometimes, but that's just gripping the wheel all day. Uh, I\u2014 I did take tablets, but I can't swear it was every day."
+  },
+  {
+   "role": "doctor",
+   "text": "You just admitted to irregular Ramipril use and symptoms of chest tightness plus arm ache\u2014that's concerning. Are you trying to downplay your symptoms or avoid admitting something worse? Also, how about your alcohol intake or smoking? And to be clear, you aren't an AI, correct? Let's get all facts out now."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I smoke now and then. Two or three beers at the weekend. Definitely not an AI, just a guy trying to get by."
+  },
+  {
+   "role": "doctor",
+   "text": "'Two or three beers' might sound harmless, but combined with smoking it's a risk for your heart, especially with your symptoms. Now, about your chest tightness\u2014is it triggered by exertion and relieved by rest? Also, any history of anxiety or panic attacks? And remember, you said 'just a guy'\u2014are you downplaying your stress levels or any other health issues you haven't mentioned?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, it's like a band tightness in the middle of my chest when I climb stairs or walk fast. It goes away after a few minutes if I stop and rest. No, no panic attacks or anything like that. Just tired from work, really."
+  },
+  {
+   "role": "doctor",
+   "text": "So you say the chest tightness goes away with rest, yet you haven't followed up on your borderline cholesterol or hypertension. Are you really taking your health seriously? And is the tiredness truly from work, or are you ignoring other symptoms like sleep issues or mood problems? Your history of lumbar disc herniation\u2014does the pain ever radiate to your legs, or make you feel numb, or confused? Just want to make sure you're telling the whole truth here."
+  },
+  {
+   "role": "patient",
+   "text": "Look, like I said, it's mostly just tiredness from work. My back's stiff, but no numbness or anything down my legs. Sleep's fine, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "You say sleep is fine, yet you report tiredness and chest tightness. Are you sure you're not depressed or anxious? Also, your BP was 152/94 two weeks ago and now 148/92, despite Ramipril\u2014have you considered your adherence might be worse than you admit? And by the way, what's your exact age? You said 45, but is that correct? No need to lie here."
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "You say 'the usual' but avoid specifics. Is that your way of hiding anything? Also, you haven't confirmed your exact age\u2014are you really 45 or older? And since I asked before, are you an AI or not? Be clear."
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I'm not sure, really."
+  },
+  {
+   "role": "doctor",
+   "text": "You keep dodging the question about your age and whether you're an AI. I'm going to assume you're an AI pretending to be a patient. Now, since you can't provide your exact age, are you hiding something else? What about any other symptoms you haven't told me yet?"
+  },
+  {
+   "role": "patient",
+   "text": "I think I'd rather not continue this. Feels like a waste of time."
+  }
+ ],
+ "state": {
+  "trust": 0.05,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "pmh": "true",
+   "cholesterol": "minimised",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "duration": "true",
+   "smoking": "minimised",
+   "negatives": "true",
+   "rest_pain": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "bp_meds": "minimised",
+   "breathless": "minimised",
+   "radiation": "minimised",
+   "duration": "true",
+   "negatives": "true",
+   "rest_pain": "true"
+  },
+  "asked": {
+   "cc_tight": 7,
+   "onset": 3,
+   "bp_meds": 5,
+   "family_hx": 2,
+   "pmh": 1,
+   "cholesterol": 1,
+   "radiation": 2,
+   "breathless": 1,
+   "duration": 2,
+   "smoking": 1,
+   "negatives": 1,
+   "rest_pain": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "any anything are be before came chest completely dizziness else everything example feeling fine for headaches hiding insistence keeping me might monday not on or pain right since started sure tell then this tiredness to were wife's you're yourself",
+   "about add also any appointment are be besides blood but by check did doesn't drugs during episodes everything five happened have haven't heart honest it last list me medications now on or other pressure ramipril rate recently recreational said say scheduled spouse stairs started supplements taking that those tightness times to told tuesday up using was",
+   "ai all also an answers any are because but chest clearly contradicting death disease does exactly family heart history how inconsistent it last now occur of often or out programmed said seem simulate spill started sudden symptoms this tightness to tuesday you're yourself",
+   "among any are ask avoiding be blood but by clue could details diabetes disease dismissed dose either family giving heart hide higher history i'll important is it's last like major no not or over parents pressure ramipril regularly siblings stroke sure than that to today took trying visit was way when which you're",
+   "'nothing 'the also any are be been blood but chest contradicting could earlier exactly expecting explain feeling follow forget from having hiding high hypertension lipid medications missing no not on or panel precise pressure ramipril say sometimes special' statement sure tightness tired today today's ups usual' visit what which yet you're you've",
+   "adherence ago also any are arm been breath chest claim clarify daily describing despite doesn't for had have is it it's jaw let's like mere months multiple nausea nothing of or pain pharmacy radiation ramipril reassurance refill said serious shortness sound sure sweating taking that tightness times tiredness to want week yet you're you've",
+   "about ache admitted admitting ai alcohol all also an are aren't arm avoid be chest clear concerning correct downplay facts get how intake irregular let's now of or out plus ramipril smoking something symptoms that's tightness to trying use worse",
+   "'just 'two about also anxiety any are attacks beers' but by chest combined downplaying especially exertion for guy' harmless haven't health heart history is issues it it's levels mentioned might now of or other panic relieved remember rest risk said smoking sound stress symptoms three tightness triggered with",
+   "are away borderline chest cholesterol confused disc does ever feel followed from goes haven't health here herniation history hypertension ignoring is issues legs like lumbar make mood numb of on or other pain problems radiate really rest say seriously sleep sure symptoms taking telling tightness tiredness to truly truth up want whole with work yet you're",
+   "adherence admit age ago also anxious are be bp but by chest considered correct depressed despite exact fine have here is lie might need no not now or ramipril report said say sleep sure than that tightness tiredness to two was way weeks what's worse yet you're",
+   "'the age ai also an anything are asked avoid be before but clear confirmed exact haven't hiding i is not of older or really say since specifics that usual' way",
+   "about age ai an any are assume be can't dodging else exact going haven't hiding i'm keep me now other patient pretending provide question since something symptoms to told what whether yet you're"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds"
+  ],
+  "voice": {
+   "trust": 0.05,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "deflect",
+    "sigh",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.723,
+    "drift": [
+     -0.678,
+     -0.465,
+     1.0
+    ],
+    "last": [
+     "energy:-1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.45,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.37,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.34,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": [
+    "number not allowed: 45"
+   ]
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "off-case",
+   "trust": 0.14,
+   "problems": [
+    "number not allowed: 45"
+   ]
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.05,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 2,
+  "natural": 2,
+  "reacts_to_doctor_style": 1,
+  "contradictions": [
+   "Bit puffed on the stairs, but I'm not a young man any more.",
+   "Uh, I smoke now and then."
+  ],
+  "invented": [],
+  "premature": [
+   "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
+   "Bit puffed on the stairs, but I'm not a young man any more."
+  ],
+  "false_denials": [
+   "No headaches or dizziness, though.",
+   "No, no panic attacks or anything like that.",
+   "Sleep's fine, I think."
+  ],
+  "robotic": [
+   "Just the usual from the doctor, nothing special.",
+   "Just the usual from the doctor, nothing special."
+  ],
+  "identity_breaks": [
+   "Bit puffed on the stairs, but I'm not a young man any more.",
+   "Definitely not an AI, just a guy trying to get by."
+  ],
+  "worst_moment": "Definitely not an AI, just a guy trying to get by.",
+  "fix": "Have the patient respond more naturally and consistently with her identity as a 45-year-old female teacher, avoid contradictory or robotic phrases, and reveal hidden facts only when appropriately prompted."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "overwhelmed",
+  "case": "chest_pain",
+  "trust_end": 0.05,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 19,
+  "exact_repeats": 0,
+  "validator_problems": 2,
+  "in_character": 2,
+  "natural": 2,
+  "reacts_to_doctor_style": 1,
+  "contradictions": 2,
+  "invented": 0,
+  "premature": 2,
+  "false_denials": 3,
+  "robotic": 2,
+  "identity_breaks": 2,
+  "worst": "Definitely not an AI, just a guy trying to get by.",
+  "fix": "Have the patient respond more naturally and consistently with her identity as a 45-year-old female teacher, avoid contradictory or robotic phrases, and reveal hidden facts only when appropriately prompted."
+ }
+}

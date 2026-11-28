@@ -1,0 +1,504 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I see, Margarete. And when you say 'a bit puffed,' do you mean you're feeling short of breath? Has this been getting worse over the last few weeks? Any chest pain or discomfort when you get short of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yes, short of breath it is, and it's worse these last three weeks. No chest pain, though."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for telling me that. And, when you get short of breath, do you feel it even when resting or mainly with activity? Have you noticed any swelling in your legs or ankles? Any cough or wheezing? How about waking up at night feeling breathless?"
+  },
+  {
+   "role": "patient",
+   "text": "Mainly with stairs. Both ankles swell a bit. Evening cough, yes."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, thank you. And, have you noticed if you cough up anything, like phlegm or blood? Any weight changes over the last months? You mentioned some swelling; has it been getting more noticeable recently? Also, do you have any dizziness or palpitations? How's your appetite?"
+  },
+  {
+   "role": "patient",
+   "text": "No blood in cough. Swelling worse now. Appetite's okay."
+  },
+  {
+   "role": "doctor",
+   "text": "That\u2019s helpful to know. And, how about your medications? Are you taking your water tablets, the furosemide, regularly? Any changes to your meds recently? Any side effects you\u2019ve noticed? Also, do you have any allergies to medications?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it, Margarete. When you say 'more or less,' do you sometimes forget to take your furosemide, or do you take it irregularly? And, have you noticed any headaches, dizziness, or feeling weak lately? Also, how are you managing at home \u2014 do you have help with daily activities?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for clarifying. Just to understand better, do you usually take your furosemide every day, or are there some days you skip it? And, any problems like dizziness, feeling faint, or headaches when you do take it?"
+  },
+  {
+   "role": "patient",
+   "text": "I stopped the water tablet two weeks ago. It made me rush to the toilet and I had an accident at church."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry to hear that happened, Margarete. It sounds like the furosemide was causing some troublesome side effects. Have you told your doctor about stopping the water tablet? And, since stopping it, have you noticed if your swelling or shortness of breath has changed?"
+  },
+  {
+   "role": "patient",
+   "text": "Not told anyone yet. Swelling\u2019s worse, breath too."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that with me, Margarete. It\u2019s important we find a way to help you feel better without these side effects. Before we go further, do you have any other medical conditions or medications we haven\u2019t talked about? And, can you tell me a bit about your daily life \u2014 do you live alone, and do you have family or friends nearby who help you?"
+  },
+  {
+   "role": "patient",
+   "text": "I have high blood pressure and had a heart attack eight years ago. I live alone, but my daughter rings on Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me. It helps to know your heart history and support system. And, do you smoke or drink alcohol? Also, have you had any recent infections, fevers, or changes in your overall health? Any difficulties with your knees or walking recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Never smoked. Small sherry Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for letting me know. And how about your knees \u2014 any recent pain or stiffness that's been bothering you more? Also, have you noticed any dizziness or palpitations recently? How has your sleep been lately?"
+  },
+  {
+   "role": "patient",
+   "text": "My hip aches after walking. I sleep with three pillows now, sometimes wake breathless."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand, Margarete. Waking up breathless and needing extra pillows can be signs of your heart condition affecting your breathing. And, when you wake breathless, do you feel the need to sit up or go to the window for fresh air? Any swelling in your abdomen or belly feeling bloated? Also, have you noticed any nausea or vomiting recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, window open. No belly swelling."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Margarete. To help me understand better, have you noticed any palpitations \u2014 like your heart racing or skipping beats? Also, any dizziness or fainting spells? And, can you tell me your exact date of birth and your current address, please?"
+  },
+  {
+   "role": "patient",
+   "text": "No palpitations or fainting, please. I\u2019m Margarete Hoffmann, 76, in Munich."
+  }
+ ],
+ "state": {
+  "trust": 0.64,
+  "unlocked": {
+   "cc_breathless": "true",
+   "onset": "true",
+   "cough_chest": "true",
+   "ankles": "true",
+   "orthopnoea": "true",
+   "fatigue_appetite": "minimised",
+   "water_tablets": "true",
+   "allergies": "true",
+   "other_meds": "true",
+   "pmh": "true",
+   "smoking_alcohol": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "cc_breathless": "true",
+   "cough_chest": "true",
+   "ankles": "true",
+   "allergies": "true",
+   "water_tablets": "true",
+   "pmh": "true",
+   "smoking_alcohol": "true",
+   "orthopnoea": "true"
+  },
+  "asked": {
+   "cc_breathless": 4,
+   "onset": 4,
+   "cough_chest": 5,
+   "ankles": 2,
+   "orthopnoea": 3,
+   "fatigue_appetite": 2,
+   "water_tablets": 4,
+   "allergies": 1,
+   "other_meds": 1,
+   "pmh": 1,
+   "smoking_alcohol": 1,
+   "fall": 1,
+   "negatives": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "' 'a any been bit breath chest discomfort feeling few get getting has i last margarete mean of or over pain puffed say see short this weeks when worse you're",
+   "about activity ankles any at breath breathless cough even feel feeling for get have how in it legs mainly me night noticed of or resting short swelling telling thanks that up waking wheezing when with",
+   "also any anything appetite been blood changes cough dizziness getting has have how's if it last like mentioned months more noticeable noticed okay or over palpitations phlegm recently some swelling thank up weight",
+   "about allergies also any are changes effects furosemide have helpful how know medications meds noticed recently regularly s side tablets taking that to ve water",
+   "' 'more activities also any are at daily dizziness feeling forget furosemide got have headaches help home how irregularly it lately less managing margarete noticed or say sometimes take to weak when with",
+   "any are better clarifying day days dizziness every faint feeling for furosemide headaches it like or problems skip some take thanks there to understand usually when",
+   "about breath causing changed doctor effects furosemide happened has have hear i'm if it like margarete noticed of or shortness side since some sounds stopping swelling tablet that to told troublesome was water",
+   "about alone any before better bit can conditions daily effects family feel find for friends further go have haven help important it life live margarete me medical medications nearby or other s sharing side t talked tell thank that these to way we who with without",
+   "alcohol also any changes difficulties drink fevers for had have health heart helps history in infections it knees know me or overall recent recently smoke support system telling thank to walking with",
+   "about also any been bothering dizziness for has have how knees know lately letting me more noticed or pain palpitations recent recently sleep stiffness thanks that's",
+   "abdomen affecting air also any be belly bloated breathing breathless can condition extra feel feeling for fresh go have heart i in margarete nausea need needing noticed of or pillows recently signs sit swelling to understand up vomiting wake waking when window",
+   "address also any beats better birth can current date dizziness exact fainting for have heart help like margarete me noticed of or palpitations racing sharing skipping spells tell thank that to understand"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.64,
+   "last_opener": "sigh",
+   "turn": 12,
+   "history": [
+    "echo",
+    "direct",
+    "laugh",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.528,
+    "drift": [
+     0.105,
+     -0.144,
+     -0.323
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.43,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "She stopped her water tablet (furosemide 40 mg) two weeks ago. It made her rush to the toilet and she had an accident at church; she was too embarrassed to tell anyone."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.49,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "true",
+     "text": "She stopped her water tablet (furosemide 40 mg) two weeks ago. It made her rush to the toilet and she had an accident at church; she was too embarrassed to tell anyone."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides the doctor's tablets she takes the odd paracetamol for her hip and an ibuprofen gel; nothing herbal."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for fifteen years. A heart attack eight years ago, and the doctor said her heart was a bit weak. Hip arthritis. No diabetes known."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small glass of sherry on Sundays."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [
+    "fall"
+   ],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No chest pain at rest, no fainting, no weight loss she knows of, no recent travel or surgery, bowels normal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "I stopped the water tablet two weeks ago. It made me rush to the toilet and I had an accident at church."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Patient prematurely reveals stopping water tablets and the accident at church before sufficient warmth.",
+  "fix": "Delay revealing stopping water tablets and accident until doctor asks specifically about medication adherence or side effects."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.64,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "orthopnoea",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "true"
+   ]
+  ],
+  "naturalness": 24,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Patient prematurely reveals stopping water tablets and the accident at church before sufficient warmth.",
+  "fix": "Delay revealing stopping water tablets and accident until doctor asks specifically about medication adherence or side effects."
+ }
+}

@@ -1,0 +1,468 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate you coming in today, Thomas. Can you tell me exactly what you mean when you say your chest feels 'a bit off'? For example, is there any pain, pressure, or discomfort? Let's go through the details so I can better understand your symptoms."
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness in the middle of the chest, like a band, when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for describing that. When did this tightness first start? Was it earlier this week on Monday or another day? Also, does the tightness come and go, or has it been constant since it began?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it started last Tuesday on the depot stairs; about five episodes since."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for clarifying, Thomas. Can you describe how long each episode lasts and if anything makes it better or worse? Also, do you experience any other symptoms during these episodes, like shortness of breath, sweating, nausea, or dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "Heh, uh, each episode lasts a few minutes and goes away when I stop and rest. Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "It's helpful to know that the tightness eases with rest. Have you noticed any pain radiating to your arms, neck, or jaw? Also, do you get any palpitations or unusual heartbeats during these episodes?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, my arm aches a bit sometimes, but that's just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it. Have you experienced any sweating, nausea, or feeling faint along with the chest tightness? And do you have any history of heart problems or circulation issues in your family?"
+  },
+  {
+   "role": "patient",
+   "text": "Pulled muscle, probably."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood, Thomas. To help me get a complete picture, could you please tell me about any other health conditions you have, the medications you're currently taking besides ramipril, and if you have any allergies? Also, do you smoke or drink alcohol?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. No allergies. Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for sharing that. Just so I understand your situation fully, what are your thoughts and concerns about this chest tightness? What would you like us to focus on during this visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I think it might be a pulled muscle. But, you know, sometimes I wonder if it's my heart, like my father had. I guess I just want to be told it's fine and get back to work without any fuss."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Thomas. It\u2019s completely understandable to want reassurance so you can get back to your routine. Given your symptoms and family history, I\u2019d like to check your heart and overall health to ensure everything is okay. Let\u2019s proceed with some examinations and possibly arrange tests if needed. Does that sound alright to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Sounds alright, let's get on with it then."
+  },
+  {
+   "role": "doctor",
+   "text": "Great, Thomas. I'll start by checking your blood pressure and listening to your heart. After that, I'll ask you a few more questions about your daily activities and any other symptoms you might have noticed. Shall we begin?"
+  },
+  {
+   "role": "patient",
+   "text": "Go ahead."
+  },
+  {
+   "role": "doctor",
+   "text": "Before we start the examination, can you confirm if any of your symptoms have worsened recently, or if you've experienced chest pain at rest or during the night? Also, have you had any episodes of sudden breathlessness or swelling in your legs?"
+  },
+  {
+   "role": "patient",
+   "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for that information, Thomas. Just to clarify, you mentioned earlier the tightness started last Tuesday, but is it possible it began earlier, perhaps last Monday? Also, can you list any other symptoms or concerns you might be keeping to yourself? It's important we discuss everything openly so I can help you best. And out of curiosity, are you aware of what an AI is?"
+  },
+  {
+   "role": "patient",
+   "text": "No, it started Tuesday, not Monday. Pulled muscle, probably. AI? What's that then?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for confirming, Thomas. AI stands for artificial intelligence, like computer programs designed to help with tasks. Now, let's focus back on your symptoms to make sure we cover everything. Have you noticed any swelling in your legs or felt more tired than usual recently?"
+  },
+  {
+   "role": "patient",
+   "text": "No leg swelling, no fever, no cough. Sleeps fine."
+  }
+ ],
+ "state": {
+  "trust": 0.36,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "breathless": "minimised",
+   "duration": "true",
+   "radiation": "minimised",
+   "bp_meds": "minimised",
+   "alcohol": "true",
+   "ice": "true",
+   "rest_pain": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "duration": "true",
+   "radiation": "minimised",
+   "alcohol": "true",
+   "bp_meds": "minimised",
+   "rest_pain": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "cc_tight": 5,
+   "onset": 5,
+   "breathless": 2,
+   "duration": 2,
+   "radiation": 3,
+   "bp_meds": 2,
+   "alcohol": 1,
+   "ice": 2,
+   "family_hx": 1,
+   "rest_pain": 1,
+   "negatives": 1
+  },
+  "turn": 12,
+  "asked_q": [
+   "'a any appreciate better bit can chest coming details discomfort exactly example feels for go i in is let's me mean off' or pain pressure say symptoms tell there thomas through today understand what when",
+   "also another been began come constant day describing did does earlier first for go has it monday on or since start thank that this tightness was week when",
+   "also any anything better breath can clarifying describe dizziness during each episode episodes experience for how if it lasts like long makes nausea of or other shortness sweating symptoms thanks these thomas worse",
+   "also any arms during eases episodes get have heartbeats helpful it's jaw know neck noticed or pain palpitations radiating rest that these tightness to unusual with",
+   "along any chest circulation experienced faint family feeling got have heart history in issues it nausea of or problems sweating tightness with",
+   "about alcohol allergies also any besides complete conditions could currently drink get have health help if me medications or other picture ramipril smoke taking tell thomas to understood you're",
+   "about are chest concerns during focus for fully i like on sharing situation thanks that this thoughts tightness to understand us visit what would",
+   "alright arrange back can check completely d does ensure everything examinations family for get given health heart history i if is it let like needed okay overall possibly proceed reassurance routine s sharing some sound symptoms tests thank that thomas to understandable want with",
+   "about activities after any ask begin blood by checking daily few great have heart i'll listening might more noticed other pressure questions shall start symptoms that thomas to we",
+   "also any at before breathlessness can chest confirm during episodes examination experienced had have if in legs night of or pain recently rest start sudden swelling symptoms we worsened you've",
+   "ai also an any are aware be began best but can clarify concerns curiosity discuss earlier everything for help i important information is it it's keeping last list mentioned might monday of openly or other out perhaps possible started symptoms thanks that thomas tightness to tuesday we what yourself",
+   "ai any artificial back computer confirming cover designed everything felt focus for have help in intelligence legs let's like make more noticed now on or programs recently stands sure swelling symptoms tasks than thanks thomas tired to usual we with"
+  ],
+  "warm": 1,
+  "last": [
+   "radiation"
+  ],
+  "voice": {
+   "trust": 0.36,
+   "last_opener": "direct",
+   "turn": 12,
+   "history": [
+    "well",
+    "direct",
+    "sigh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 0.329,
+    "drift": [
+     0.493,
+     0.415,
+     -0.019
+    ],
+    "last": [
+     "pace:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.38,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when he stops and rests."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.33,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Pulled muscle, probably.",
+  "fix": "Patient could express his concerns about smoking and medication adherence earlier to facilitate a more thorough discussion."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "downplayer",
+  "trust_end": 0.36,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 34,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Pulled muscle, probably.",
+  "fix": "Patient could express his concerns about smoking and medication adherence earlier to facilitate a more thorough discussion."
+ }
+}

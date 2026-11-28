@@ -1,0 +1,455 @@
+{
+ "run_id": "x6-overwhelmed",
+ "patient": "overwhelmed",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, good morning! I'm Dr. Patel. Sorry, are you Maria? And how old are you again, forty-two?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, I'm Emma, 45. Sorry, I know you're busy."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay Emma, thanks. So what brings you in today? Tell me about the pain."
+  },
+  {
+   "role": "patient",
+   "text": "It's this tight feeling in the middle of my chest, like a band, mostly when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, Emma, is it me or are you... I think I missed it, what was the thing you said about your sleep?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, sleep's fine actually. No problems there, I get a good night's rest."
+  },
+  {
+   "role": "doctor",
+   "text": "So it's been months of this tightness, right? Since the summer?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, it just started last Tuesday, only about five times since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so you're basically fine, just a bit tired then? Don't worry too much."
+  },
+  {
+   "role": "patient",
+   "text": "I hope so, but um, it's just that I really can't afford to be sick right now."
+  },
+  {
+   "role": "doctor",
+   "text": "Oh I love that jacket, is that from somewhere nice? Anyway, does the tightness come on when you're resting?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, it goes away when I stop. Only happens when I'm moving."
+  },
+  {
+   "role": "doctor",
+   "text": "Mm, so the tightness, the, uh, the myocarditis, is it spreading to your arm or jaw at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, my arm aches a bit sometimes, but that's just lugging school bags about."
+  },
+  {
+   "role": "doctor",
+   "text": "So the arm thing is just from the bags, so nothing to worry about with the heart. Have you been short of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm just run down, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, Emma, did you say you were run down, or that you were fine? Remind me?"
+  },
+  {
+   "role": "patient",
+   "text": "I said I'm just a bit run down, nothing serious."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke at all, Emma? Or drink? Just so I've got the full picture."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. And I have a glass or two of wine at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "So smoking now and then, that's not really a habit then. And the wine is light, so that's fine. Any family history of heart trouble, your mum or dad?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... yeah, that's a bit, um, personal. But my dad, he died of a heart attack when he was 58. That's why I get worried about this stuff, you know? Who'd look after the boys if something happened to me?"
+  },
+  {
+   "role": "doctor",
+   "text": "Oh, I'm sorry about your dad. So it sounds like it's just stress then, not your heart. Are you taking any medication at the moment?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, just the usual from the doctor, nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, the usual from the doctor, you're on something for blood pressure, right? Which one, do you remember the name?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, it's called Ramipril, 5 mg. I forget it a lot, especially on rushed mornings with the boys."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, and the boys are how old again? Anyway, ramipril, got it, I'll note the pressure's all sorted then."
+  },
+  {
+   "role": "patient",
+   "text": "It's just hectic some days, you know?"
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, Emma, you said the boys, I'm not sure I caught their ages. Can you tell me again how old they are?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. I couldn't tell you exactly."
+  }
+ ],
+ "state": {
+  "trust": 0.874,
+  "unlocked": {
+   "cc_tight": "true",
+   "rest_pain": "true",
+   "bp_meds": "true",
+   "onset": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "breathless": "minimised",
+   "smoking": "minimised",
+   "alcohol": "true",
+   "family_hx": "true",
+   "bp_meds": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "rest_pain": 1,
+   "bp_meds": 4,
+   "onset": 1,
+   "radiation": 2,
+   "breathless": 1,
+   "smoking": 2,
+   "alcohol": 1,
+   "family_hx": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "are dr forty good hi how i'm maria morning old patel two",
+   "about brings emma in me okay pain tell thanks today what",
+   "about are emma i is it me missed or said sleep thing think was what",
+   "been it's months of right since summer this tightness",
+   "basically bit don't fine much right then tired too worry you're",
+   "anyway come does from i is jacket love nice oh on resting somewhere that tightness when you're",
+   "all arm at is it jaw mm myocarditis or spreading tightness to uh",
+   "about arm bags been breath from have heart is nothing of short thing to with worry",
+   "did down emma fine me or remind run say that were",
+   "all at drink emma full got i've or picture smoke",
+   "any dad family fine habit heart history is light mum not now of or really smoking that's then trouble wine",
+   "about any are at dad heart i'm it it's like medication moment not oh sounds stress taking then",
+   "blood doctor for from name on one pressure remember right something usual which you're",
+   "all anyway are boys got how i'll it note old pressure's ramipril right sorted then",
+   "ages are boys can caught emma how i i'm me not old said sure tell their they"
+  ],
+  "warm": 7,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.874,
+   "last_opener": "uh",
+   "turn": 15,
+   "history": [
+    "uh",
+    "direct",
+    "laugh",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.612,
+    "drift": [
+     -0.916,
+     0.154,
+     0.593
+    ],
+    "last": [
+     "pace:-1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, good morning! I'm Dr. Patel. Sorry, are you Maria? And how old are you again, forty-two?",
+   "patient": "Uh, no, I'm Emma, 45. Sorry, I know you're busy.",
+   "ms": 2836,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Okay Emma, thanks. So what brings you in today? Tell me about the pain.",
+   "patient": "It's this tight feeling in the middle of my chest, like a band, mostly when I climb stairs or walk fast.",
+   "ms": 3147,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, Emma, is it me or are you... I think I missed it, what was the thing you said about your sleep?",
+   "patient": "Oh, sleep's fine actually. No problems there, I get a good night's rest.",
+   "ms": 3126,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So it's been months of this tightness, right? Since the summer?",
+   "patient": "Uh, no, it just started last Tuesday, only about five times since then.",
+   "ms": 3125,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.698,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, so you're basically fine, just a bit tired then? Don't worry too much.",
+   "patient": "I hope so, but um, it's just that I really can't afford to be sick right now.",
+   "ms": 2932,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.743,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Oh I love that jacket, is that from somewhere nice? Anyway, does the tightness come on when you're resting?",
+   "patient": "Uh, no, it goes away when I stop. Only happens when I'm moving.",
+   "ms": 3011,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "duration"
+   ],
+   "trust": 0.743,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Mm, so the tightness, the, uh, the myocarditis, is it spreading to your arm or jaw at all?",
+   "patient": "Oh, my arm aches a bit sometimes, but that's just lugging school bags about.",
+   "ms": 3062,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.743,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So the arm thing is just from the bags, so nothing to worry about with the heart. Have you been short of breath?",
+   "patient": "Bit puffed on the stairs, but I'm just run down, honestly.",
+   "ms": 3018,
+   "fact_ids": [
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.782,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, Emma, did you say you were run down, or that you were fine? Remind me?",
+   "patient": "I said I'm just a bit run down, nothing serious.",
+   "ms": 2936,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.815,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Do you smoke at all, Emma? Or drink? Just so I've got the full picture.",
+   "patient": "Now and then. And I have a glass or two of wine at the weekend.",
+   "ms": 3107,
+   "fact_ids": [
+    "smoking",
+    "alcohol"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.775,
+   "mood": "open",
+   "why": [
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So smoking now and then, that's not really a habit then. And the wine is light, so that's fine. Any family history of heart trouble, your mum or dad?",
+   "patient": "Family... yeah, that's a bit, um, personal. But my dad, he died of a heart attack when he was 58. That's why I get worried about this stuff, you know? Who'd look after the boys if something happened to me?",
+   "ms": 3514,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.775,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Oh, I'm sorry about your dad. So it sounds like it's just stress then, not your heart. Are you taking any medication at the moment?",
+   "patient": "Uh, just the usual from the doctor, nothing special.",
+   "ms": 3028,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.809,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, the usual from the doctor, you're on something for blood pressure, right? Which one, do you remember the name?",
+   "patient": "Yeah, it's called Ramipril, 5 mg. I forget it a lot, especially on rushed mornings with the boys.",
+   "ms": 3166,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.838,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, and the boys are how old again? Anyway, ramipril, got it, I'll note the pressure's all sorted then.",
+   "patient": "It's just hectic some days, you know?",
+   "ms": 4281,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 11",
+    "number not allowed: 8",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.838,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, Emma, you said the boys, I'm not sure I caught their ages. Can you tell me again how old they are?",
+   "patient": "Hm. I couldn't tell you exactly.",
+   "ms": 3854,
+   "fact_ids": [],
+   "problems": [
+    "number not allowed: 11",
+    "number not allowed: 8"
+   ],
+   "withheld": [],
+   "trust": 0.874,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

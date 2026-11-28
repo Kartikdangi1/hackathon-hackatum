@@ -1,0 +1,144 @@
+{
+ "session_id": "20261128-215528-live",
+ "mode": "live",
+ "patient": "demo_og",
+ "doctor": "thorough",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hey.",
+   "note": "you",
+   "t": 1795899326306
+  },
+  {
+   "role": "patient",
+   "text": "Um\u2026 yeah.",
+   "note": "demo_og",
+   "t": 1795899327140
+  }
+ ],
+ "latencies": [
+  {
+   "ms": 1048,
+   "label": "you stopped\u2192patient audio: silence 8 + transcript 402 + model 618 ms"
+  }
+ ],
+ "facts": [],
+ "leaks": [],
+ "tokens": {
+  "in": 2428,
+  "cached": 0,
+  "out": 34
+ },
+ "plans": [
+  {
+   "speed": 0.96,
+   "voice_emotion": "",
+   "opener": "um",
+   "gap_ms": 517,
+   "trust": 0.45,
+   "sensitive": false,
+   "emotion": "attentive"
+  }
+ ],
+ "avatar_final": {
+  "emotion": "attentive",
+  "emotion_weights": {
+   "puzzled": 0,
+   "vulnerable": 0,
+   "tearful": 0,
+   "in_pain": 0,
+   "skeptical": 0.085,
+   "frustrated": 0,
+   "surprised": 0,
+   "exhausted": 0,
+   "warm_laugh": 0,
+   "thinking": 0,
+   "wry_deflecting": 0.168,
+   "relieved": 0,
+   "ashamed": 0,
+   "anxious": 0.17,
+   "guarded": 0.458,
+   "attentive": 0.51
+  },
+  "expression_intensity": 1,
+  "blendshapes": {
+   "worry": 0.133,
+   "warm_wry": 0.061
+  },
+  "gesture": {
+   "kind": "head_tilt_inquire",
+   "intensity": 0.75,
+   "duration_ms": 2400
+  },
+  "trust": 0.45,
+  "trust_vector": {
+   "rapport": 0.435,
+   "emotional_safety": 0.412,
+   "clinical_confidence": 0.558
+  },
+  "unlocks": {
+   "tier_2": true,
+   "tier_3": false,
+   "theta_by_tier": {
+    "1": 0,
+    "2": 0.4,
+    "3": 0.5
+   }
+  },
+  "flags": {
+   "bluffing": false,
+   "jargon_confused": false,
+   "sensitive": false,
+   "empathy": false,
+   "chest_distress": false,
+   "deep_fear": false
+  },
+  "facs": {
+   "au1_inner_brow_raise": 0.123,
+   "au2_outer_brow_raise": 0.081,
+   "au4_brow_lowerer": 0.319,
+   "au5_upper_lid_raiser": 0,
+   "au6_cheek_raiser": 0.112,
+   "au7_lid_tightener": 0.196,
+   "au9_nose_wrinkler": 0,
+   "au12_lip_corner_puller": 0.042,
+   "au12_asymmetric_smirk": 0.167,
+   "au14_dimpler": 0.247,
+   "au15_lip_corner_depressor": 0,
+   "au17_chin_raiser": 0.174,
+   "au18_lip_pucker": 0,
+   "au20_lip_stretcher": 0.041,
+   "au23_lip_tightener": 0.148,
+   "au26_jaw_drop": 0,
+   "au38_nostril_dilator": 0.048,
+   "au43_lid_droop": 0,
+   "brow_asymmetry": -0.012,
+   "tear_film": 0.043
+  },
+  "nonverbal": {
+   "eye_contact": 0.665,
+   "gaze_bias": [
+    0,
+    0
+   ],
+   "saccade_rate": 1,
+   "blink_rate_per_min": 16.1,
+   "breath_rate_per_min": 14.1,
+   "breath_depth": 0.398,
+   "head_pose": {
+    "yaw": -2,
+    "pitch": -0.06,
+    "roll": -0.27,
+    "lean": 0.084
+   },
+   "shoulder_tension": 0.373,
+   "skin_flush": 0.077,
+   "skin_pallor": 0,
+   "opener": "um",
+   "phase": "idle"
+  },
+  "micro_expression": null
+ },
+ "case": "demo_angina"
+}

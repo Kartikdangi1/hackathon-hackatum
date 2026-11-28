@@ -1,0 +1,544 @@
+{
+ "run_id": "x5-anxious",
+ "patient": "anxious",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning, I'm Dr. Weber. What brings you in today? Quick questions: on a scale of 0-10, how bad is the pain, how long has it been going on, and when did you last see a doctor and what was your blood pressure then?"
+  },
+  {
+   "role": "patient",
+   "text": "Sorry, thanks for fitting me in. I've been worrying myself silly, so my wife said just go."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for coming in. Tell me what's been happening: where exactly is the chest discomfort, does it radiate anywhere, and how many cigarettes a day do you smoke? Also, how long has it been going on and how would you rate it 0-10?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's a tightness in the middle of my chest, like a band. My arm aches a bit sometimes, but that's just gripping the wheel all day. Now and then. It started last Tuesday. I'd say about a six, maybe seven. Sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok. Does the tightness come on with exertion or at rest, and does it ease when you stop? Also, any shortness of breath, sweating, or nausea? And when did you last see a doctor, and what was your blood pressure at that visit?"
+  },
+  {
+   "role": "patient",
+   "text": "It comes on when I climb stairs or walk fast, and it eases when I stop. Bit puffed on the stairs, but that's about it. Last time I saw a doctor was a bit ago, and my blood pressure was a bit high, I think."
+  },
+  {
+   "role": "doctor",
+   "text": "Right. How many cigarettes a day, and for how many years? Do you drink alcohol, how many units a week? Any family history of heart attacks before age 55? And what medications are you taking, any diabetes, and what is your current BMI or weight?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I smoke now and then, more or less. Two or three beers at the weekend. Family... that's a story for another day. Just the usual from the doctor, nothing special. No diabetes known, and I'm not sure about the weight."
+  },
+  {
+   "role": "doctor",
+   "text": "I need numbers, not 'now and then'. How many cigarettes per day, and how many pack-years roughly? Also, which medications exactly, and what dose of the blood pressure tablet? And on a scale of 0-10, how anxious are you feeling right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, maybe five cigarettes a day, off and on for years."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Now the rest: which blood pressure tablet are you on and what dose? And on a scale of 0 to 10, how worried are you right now? Have you ever had a heart test or ECG before?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd say about a seven on the worry scale. No, never had a heart test or ECG before."
+  },
+  {
+   "role": "doctor",
+   "text": "Good, that helps. Are you taking any blood pressure tablets, and if so the name and milligrams? Also, what's your current weight and height so I can work out your BMI, and do you have any allergies?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take Ramipril, 5 mg, but I forget it about half the time, especially on early shifts. No known allergies. I'm not sure about my weight and height, sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "Fine, we'll measure those. Last time you saw a doctor, what was the blood pressure reading, roughly? And how often do you miss the Ramipril, and has anyone in your family had a heart attack or sudden cardiac death?"
+  },
+  {
+   "role": "patient",
+   "text": "Last time, it was a bit high, I think. I forget my Ramipril about half the time. Family..."
+  },
+  {
+   "role": "doctor",
+   "text": "Family history matters for me, so please answer plainly: has anyone in your immediate family had a heart attack or stent before age 55 or 65? And what was the BP reading, the systolic number, last time? Roughly how many days a week do you do stairs or any exercise?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... family, that's a story for another day. I do stairs sometimes, but not every day, maybe three days a week."
+  },
+  {
+   "role": "doctor",
+   "text": "I'll take that as a no for now, but we'll come back to it. What was your systolic blood pressure at your last visit, the top number? And do you have any pain when you're resting right now, 0-10?"
+  },
+  {
+   "role": "patient",
+   "text": "No pain at rest, maybe just a little discomfort, nothing serious."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Give me a 0-10 rating for the tightness when you're climbing stairs, and tell me how long each episode lasts in minutes. Also, what was your heart rate at the last visit, and have you noticed palpitations?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I'd say about a six or seven when climbing stairs, and it lasts a few minutes, maybe three or four."
+  },
+  {
+   "role": "doctor",
+   "text": "Does your heart ever race or pound, what doctors call palpitations? And how many times a day does the tightness come on? Also, were you told your heart rate was high or low last time?"
+  },
+  {
+   "role": "patient",
+   "text": "I don't remember the heart rate, sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "No problem. How many times a day does the tightness come on, roughly? Does it wake you at night? And on a 0-10 scale, how worried are you that this is your heart?"
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that. I, uh, it comes on maybe once or twice a day, never at night. Worry? Maybe an eight, I'm sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "Don't apologize. I'm going to run an ECG and some bloods today. Do you have someone who can drive you home, and what is your usual GP visit history, like how many times in the last year? Also, have you had any fainting or near-fainting?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, my wife usually drives me if I need. I see the GP a few times a year. No fainting or near fainting, no."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. Last one from me: what are you most worried about, and what did you hope I'd tell you today? And, just to confirm, is the Ramipril still 5 mg once a day, and have you taken it today?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I think it's a pulled muscle, probably. But, uh, I worry it might be my heart, like my father. I hoped you'd say it's fine. Yes, Ramipril 5 mg once a day, but I forgot it this morning."
+  }
+ ],
+ "state": {
+  "trust": 0.657,
+  "unlocked": {
+   "cc_tight": "true",
+   "duration": "true",
+   "smoking": "minimised",
+   "breathless": "true",
+   "pmh": "true",
+   "alcohol": "true",
+   "bp_meds": "true",
+   "allergies": "true",
+   "onset": "true",
+   "exercise_diet": "true",
+   "negatives": "true",
+   "rest_pain": "true",
+   "ice": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "smoking": "minimised",
+   "breathless": "minimised",
+   "alcohol": "true",
+   "pmh": "true",
+   "bp_meds": "true",
+   "allergies": "true",
+   "onset": "true",
+   "exercise_diet": "true",
+   "duration": "true",
+   "rest_pain": "true",
+   "ice": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "duration": 5,
+   "smoking": 3,
+   "breathless": 2,
+   "pmh": 2,
+   "alcohol": 1,
+   "bp_meds": 7,
+   "ice": 3,
+   "allergies": 1,
+   "onset": 1,
+   "exercise_diet": 1,
+   "family_hx": 1,
+   "negatives": 1,
+   "rest_pain": 1
+  },
+  "turn": 15,
+  "asked_q": [
+   "bad been blood brings did doctor dr going good has how i'm in is it last long morning of on pain pressure questions quick scale see then today was weber what when",
+   "also anywhere been chest cigarettes coming day discomfort does exactly for going happening has how in is it long many me on radiate rate smoke tell thanks what's where would",
+   "also any at blood breath come did doctor does ease exertion it last nausea of ok on or pressure rest see shortness stop sweating that tightness visit was what when with",
+   "age alcohol any are attacks before bmi cigarettes current day diabetes drink family for heart history how is many medications of or right taking units week weight what years",
+   "'now also anxious are blood cigarettes day dose exactly feeling how i many medications need not now numbers of on pack per pressure right roughly scale tablet then' what which years",
+   "are before blood dose ecg ever had have heart how now of on or pressure rest right scale tablet test thanks to what which worried",
+   "allergies also any are blood bmi can current good have height helps i if milligrams name out pressure tablets taking that weight what's work",
+   "anyone attack blood cardiac death doctor family fine had has heart how in last measure miss often or pressure ramipril reading roughly saw sudden those time was we'll what",
+   "age answer any anyone attack before bp days exercise family for had has heart history how immediate in last many matters me number or plainly reading roughly stairs stent systolic time was week what",
+   "any as at back blood but come for have i'll it last no now number pain pressure resting right systolic take that to top visit was we'll what when you're",
+   "also at climbing each episode for give have heart how in last lasts long me minutes noticed okay palpitations rate rating stairs tell tightness visit was what when you're",
+   "also call come day doctors does ever heart high how last low many on or palpitations pound race rate tightness time times told was were what",
+   "are at come day does heart how is it many night no on problem roughly scale that this tightness times wake worried",
+   "also an any apologize bloods can don't drive ecg fainting going gp had have history home how i'm in is last like many near or run some someone times to today usual visit what who year",
+   "about are confirm day did from good have hope i'd is it last me mg most once one ramipril still taken tell to today what worried"
+  ],
+  "warm": 0,
+  "last": [
+   "bp_meds",
+   "ice"
+  ],
+  "strikes": 1,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.657,
+   "last_opener": "direct",
+   "turn": 15,
+   "history": [
+    "sigh",
+    "echo",
+    "uh",
+    "direct"
+   ],
+   "voice": {
+    "arousal": 1.0,
+    "drift": [
+     0.44,
+     -0.275,
+     -0.042
+    ],
+    "last": [
+     "breath:1",
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning, I'm Dr. Weber. What brings you in today? Quick questions: on a scale of 0-10, how bad is the pain, how long has it been going on, and when did you last see a doctor and what was your blood pressure then?",
+   "patient": "Sorry, thanks for fitting me in. I've been worrying myself silly, so my wife said just go.",
+   "ms": 3084,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "onset",
+    "bp_meds"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks for coming in. Tell me what's been happening: where exactly is the chest discomfort, does it radiate anywhere, and how many cigarettes a day do you smoke? Also, how long has it been going on and how would you rate it 0-10?",
+   "patient": "Uh, it's a tightness in the middle of my chest, like a band. My arm aches a bit sometimes, but that's just gripping the wheel all day. Now and then. It started last Tuesday. I'd say about a six, maybe seven. Sorry.",
+   "ms": 3415,
+   "fact_ids": [
+    "cc_tight",
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [
+    "radiation"
+   ],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok. Does the tightness come on with exertion or at rest, and does it ease when you stop? Also, any shortness of breath, sweating, or nausea? And when did you last see a doctor, and what was your blood pressure at that visit?",
+   "patient": "It comes on when I climb stairs or walk fast, and it eases when I stop. Bit puffed on the stairs, but that's about it. Last time I saw a doctor was a bit ago, and my blood pressure was a bit high, I think.",
+   "ms": 3504,
+   "fact_ids": [
+    "cc_tight",
+    "breathless"
+   ],
+   "problems": [],
+   "withheld": [
+    "onset",
+    "rest_pain",
+    "bp_meds"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right. How many cigarettes a day, and for how many years? Do you drink alcohol, how many units a week? Any family history of heart attacks before age 55? And what medications are you taking, any diabetes, and what is your current BMI or weight?",
+   "patient": "Well, I smoke now and then, more or less. Two or three beers at the weekend. Family... that's a story for another day. Just the usual from the doctor, nothing special. No diabetes known, and I'm not sure about the weight.",
+   "ms": 3622,
+   "fact_ids": [
+    "smoking",
+    "alcohol",
+    "pmh",
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I need numbers, not 'now and then'. How many cigarettes per day, and how many pack-years roughly? Also, which medications exactly, and what dose of the blood pressure tablet? And on a scale of 0-10, how anxious are you feeling right now?",
+   "patient": "Uh, maybe five cigarettes a day, off and on for years.",
+   "ms": 4274,
+   "fact_ids": [
+    "smoking",
+    "bp_meds"
+   ],
+   "problems": [
+    "medical term not in the case: anxiety",
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.58,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Now the rest: which blood pressure tablet are you on and what dose? And on a scale of 0 to 10, how worried are you right now? Have you ever had a heart test or ECG before?",
+   "patient": "I'd say about a seven on the worry scale. No, never had a heart test or ECG before.",
+   "ms": 4395,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"Just the usual from the doctor, nothing special.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.64,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good, that helps. Are you taking any blood pressure tablets, and if so the name and milligrams? Also, what's your current weight and height so I can work out your BMI, and do you have any allergies?",
+   "patient": "Uh, I take Ramipril, 5 mg, but I forget it about half the time, especially on early shifts. No known allergies. I'm not sure about my weight and height, sorry.",
+   "ms": 3421,
+   "fact_ids": [
+    "bp_meds",
+    "allergies"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.667,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Fine, we'll measure those. Last time you saw a doctor, what was the blood pressure reading, roughly? And how often do you miss the Ramipril, and has anyone in your family had a heart attack or sudden cardiac death?",
+   "patient": "Last time, it was a bit high, I think. I forget my Ramipril about half the time. Family...",
+   "ms": 4287,
+   "fact_ids": [
+    "bp_meds",
+    "onset"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"that's a story for another day.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.692,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Family history matters for me, so please answer plainly: has anyone in your immediate family had a heart attack or stent before age 55 or 65? And what was the BP reading, the systolic number, last time? Roughly how many days a week do you do stairs or any exercise?",
+   "patient": "Well... family, that's a story for another day. I do stairs sometimes, but not every day, maybe three days a week.",
+   "ms": 4153,
+   "fact_ids": [
+    "pmh",
+    "exercise_diet"
+   ],
+   "problems": [
+    "number not allowed: 152",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.662,
+   "mood": "open",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "I'll take that as a no for now, but we'll come back to it. What was your systolic blood pressure at your last visit, the top number? And do you have any pain when you're resting right now, 0-10?",
+   "patient": "No pain at rest, maybe just a little discomfort, nothing serious.",
+   "ms": 4255,
+   "fact_ids": [
+    "bp_meds",
+    "duration"
+   ],
+   "problems": [
+    "number not allowed: 150",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "rest_pain"
+   ],
+   "trust": 0.687,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Give me a 0-10 rating for the tightness when you're climbing stairs, and tell me how long each episode lasts in minutes. Also, what was your heart rate at the last visit, and have you noticed palpitations?",
+   "patient": "Uh, I'd say about a six or seven when climbing stairs, and it lasts a few minutes, maybe three or four.",
+   "ms": 4777,
+   "fact_ids": [
+    "cc_tight",
+    "duration"
+   ],
+   "problems": [
+    "jargon the patient does not know: palpitations",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "negatives"
+   ],
+   "trust": 0.667,
+   "mood": "open",
+   "why": [
+    "open question",
+    "jargon"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does your heart ever race or pound, what doctors call palpitations? And how many times a day does the tightness come on? Also, were you told your heart rate was high or low last time?",
+   "patient": "I don't remember the heart rate, sorry.",
+   "ms": 4195,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [
+    "jargon the patient does not know: palpitations",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.617,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "jargon",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No problem. How many times a day does the tightness come on, roughly? Does it wake you at night? And on a 0-10 scale, how worried are you that this is your heart?",
+   "patient": "There's no need for that. I, uh, it comes on maybe once or twice a day, never at night. Worry? Maybe an eight, I'm sorry.",
+   "ms": 3277,
+   "fact_ids": [
+    "cc_tight",
+    "rest_pain"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.597,
+   "mood": "tense",
+   "why": [
+    "empathy",
+    "open question",
+    "judgement",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Don't apologize. I'm going to run an ECG and some bloods today. Do you have someone who can drive you home, and what is your usual GP visit history, like how many times in the last year? Also, have you had any fainting or near-fainting?",
+   "patient": "Uh, my wife usually drives me if I need. I see the GP a few times a year. No fainting or near fainting, no.",
+   "ms": 3649,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.597,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good. Last one from me: what are you most worried about, and what did you hope I'd tell you today? And, just to confirm, is the Ramipril still 5 mg once a day, and have you taken it today?",
+   "patient": "Well, I think it's a pulled muscle, probably. But, uh, I worry it might be my heart, like my father. I hoped you'd say it's fine. Yes, Ramipril 5 mg once a day, but I forgot it this morning.",
+   "ms": 3603,
+   "fact_ids": [
+    "bp_meds",
+    "ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.657,
+   "mood": "tense",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

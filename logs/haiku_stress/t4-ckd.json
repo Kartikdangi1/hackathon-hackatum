@@ -1,0 +1,338 @@
+{
+ "run_id": "t4-ckd",
+ "patient": "cert_twin_chronic_kidney_disease_st",
+ "case": "twin_chronic_kidney_disease_st",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, please have a seat. I have your test results from last week's blood and urine work. Is it alright if we go through them together?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, please."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for coming in. Before I go through the results, what is your understanding so far of why you have been feeling tired and why your ankles are swelling?"
+  },
+  {
+   "role": "patient",
+   "text": "I figured it's probably my blood pressure or something with my heart, maybe. But, I\u2019m not really sure, to be honest."
+  },
+  {
+   "role": "doctor",
+   "text": "That is a fair guess, and your blood pressure does matter here. The tests were looking mainly at your kidneys, and I'm afraid I have some news that is not what we had hoped for."
+  },
+  {
+   "role": "patient",
+   "text": "Uh... not what we hoped for? Right."
+  },
+  {
+   "role": "doctor",
+   "text": "Your kidneys are not working as well as they were. The tests show that the chronic kidney disease you already have has got worse since your last check. That is the main reason for the tiredness and the swelling, because the kidneys are not clearing fluid and waste the way they should."
+  },
+  {
+   "role": "patient",
+   "text": "...No. That can't be right, I feel fine."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand this is hard to hear, and it is completely understandable to feel shocked. Can you tell me what is going through your mind right now?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I just keep thinking about how this might mess up my daily routine, you know? I don\u2019t want to lose my independence or be a burden. Uh, it\u2019s a lot to take in."
+  },
+  {
+   "role": "doctor",
+   "text": "It makes complete sense to worry about your independence, and you are not a burden. Many people with this condition keep working and living at home. The plan is to slow it down with treatment, and we will look at your blood pressure, your diabetes medicines and whether you need a kidney specialist. Does that sound workable to you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah... I'll try."
+  },
+  {
+   "role": "doctor",
+   "text": "Let's make it concrete. Your lisinopril and insulin are important for protecting the kidneys, so please keep taking them every day, even when you feel fine. I'll also arrange blood and urine tests and a referral to a kidney specialist. Can you tell me, in your own words, what we agreed today?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take what the doctor gave me, mostly. You want me to keep taking my meds, get tests, and see a specialist."
+  },
+  {
+   "role": "doctor",
+   "text": "That's exactly right. You mentioned earlier that you sometimes skip your tablets when you feel okay. Can you tell me more about that, so we can work out a routine that suits you?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I take my insulin and blood pressure tablets most days, but sometimes I forget or skip them if I feel okay."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for being honest about that, it helps a lot. Is there anything else about the next few months that worries you, or anything you have been wondering about but not asked?"
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather not get into all that right now."
+  },
+  {
+   "role": "doctor",
+   "text": "That's completely fine, we don't have to go into it today. Whenever you are ready, you can bring it up at your next visit or call the surgery. Would it help if I wrote down the key points for you?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, please, that would be helpful. Thanks."
+  },
+  {
+   "role": "doctor",
+   "text": "I'll give you a written summary before you leave. The next step is the blood and urine tests, and I'd like to see you again in about four weeks to review them. If your ankles swell more, you get short of breath, or you feel much more unwell, please contact us straight away. Do you have any questions for me now?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I think that covers it. Thanks for explaining everything clearly."
+  },
+  {
+   "role": "doctor",
+   "text": "You're welcome, Murat. Take care of yourself, and we will go through everything again at your follow-up."
+  },
+  {
+   "role": "patient",
+   "text": "Thanks. I'll try to keep up with it all."
+  }
+ ],
+ "state": {
+  "trust": 0.75,
+  "unlocked": {
+   "fc3": "true"
+  },
+  "said": {
+   "fc3": "true"
+  },
+  "asked": {
+   "fc3": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "alright blood from go have hello i if is it last results seat test them through together urine we week's work",
+   "ankles are been before coming far feeling for go have i in is of results swelling thank through tired understanding what why",
+   "at blood does fair for guess had have here hoped i is kidneys looking mainly matter news not pressure some tests that we were what",
+   "already are as because check chronic clearing disease fluid for got has have is kidney kidneys last main not reason should show since swelling tests that they tiredness waste way were working worse",
+   "can completely feel going hard hear i is it me mind now right shocked tell this through to understand understandable what",
+   "about are at blood burden complete condition diabetes does down home independence is it keep kidney living look makes many medicines need not people plan pressure sense slow sound specialist that this to treatment we whether will with workable working worry",
+   "agreed also are arrange blood can concrete day even every feel fine for i'll important in insulin it keep kidney kidneys let's lisinopril make me own protecting referral specialist taking tell tests them to today urine we what when words",
+   "about can earlier exactly feel me mentioned more okay out right routine skip sometimes suits tablets tell that that's we when work",
+   "about anything asked been being but else few for have helps honest is it lot months next not or thank that there wondering worries",
+   "are at bring call can completely don't down fine for go have help i if into it key next or points ready surgery that's to today up visit we whenever would wrote",
+   "about ankles any away before blood breath contact feel for four get give have i'd i'll if in is leave like me more much next now of or questions review see short step straight summary swell tests them to unwell urine us weeks written",
+   "at care everything follow go murat of take through up we welcome will you're yourself"
+  ],
+  "warm": 4,
+  "last": [
+   "fc3"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.75,
+   "last_opener": "echo",
+   "turn": 12,
+   "history": [
+    "direct",
+    "um",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.367,
+    "drift": [
+     0.497,
+     0.288,
+     -0.15
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, please have a seat. I have your test results from last week's blood and urine work. Is it alright if we go through them together?",
+   "patient": "Yes, please.",
+   "ms": 3184,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.48,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Thank you for coming in. Before I go through the results, what is your understanding so far of why you have been feeling tired and why your ankles are swelling?",
+   "patient": "I figured it's probably my blood pressure or something with my heart, maybe. But, I\u2019m not really sure, to be honest.",
+   "ms": 3683,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "That is a fair guess, and your blood pressure does matter here. The tests were looking mainly at your kidneys, and I'm afraid I have some news that is not what we had hoped for.",
+   "patient": "Uh... not what we hoped for? Right.",
+   "ms": 6263,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Your kidneys are not working as well as they were. The tests show that the chronic kidney disease you already have has got worse since your last check. That is the main reason for the tiredness and the swelling, because the kidneys are not clearing fluid and waste the way they should.",
+   "patient": "...No. That can't be right, I feel fine.",
+   "ms": 2966,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.57,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "I understand this is hard to hear, and it is completely understandable to feel shocked. Can you tell me what is going through your mind right now?",
+   "patient": "Oh, I just keep thinking about how this might mess up my daily routine, you know? I don\u2019t want to lose my independence or be a burden. Uh, it\u2019s a lot to take in.",
+   "ms": 3908,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.66,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "It makes complete sense to worry about your independence, and you are not a burden. Many people with this condition keep working and living at home. The plan is to slow it down with treatment, and we will look at your blood pressure, your diabetes medicines and whether you need a kidney specialist. Does that sound workable to you?",
+   "patient": "Yeah... I'll try.",
+   "ms": 3087,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.711,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Let's make it concrete. Your lisinopril and insulin are important for protecting the kidneys, so please keep taking them every day, even when you feel fine. I'll also arrange blood and urine tests and a referral to a kidney specialist. Can you tell me, in your own words, what we agreed today?",
+   "patient": "Uh, I take what the doctor gave me, mostly. You want me to keep taking my meds, get tests, and see a specialist.",
+   "ms": 3250,
+   "fact_ids": [
+    "fc3"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.733,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "That's exactly right. You mentioned earlier that you sometimes skip your tablets when you feel okay. Can you tell me more about that, so we can work out a routine that suits you?",
+   "patient": "Well... I take my insulin and blood pressure tablets most days, but sometimes I forget or skip them if I feel okay.",
+   "ms": 3371,
+   "fact_ids": [
+    "fc3"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.753,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for being honest about that, it helps a lot. Is there anything else about the next few months that worries you, or anything you have been wondering about but not asked?",
+   "patient": "I'd rather not get into all that right now.",
+   "ms": 3614,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "That's completely fine, we don't have to go into it today. Whenever you are ready, you can bring it up at your next visit or call the surgery. Would it help if I wrote down the key points for you?",
+   "patient": "Yes, please, that would be helpful. Thanks.",
+   "ms": 3083,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "I'll give you a written summary before you leave. The next step is the blood and urine tests, and I'd like to see you again in about four weeks to review them. If your ankles swell more, you get short of breath, or you feel much more unwell, please contact us straight away. Do you have any questions for me now?",
+   "patient": "No, I think that covers it. Thanks for explaining everything clearly.",
+   "ms": 3160,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.79,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "You're welcome, Murat. Take care of yourself, and we will go through everything again at your follow-up.",
+   "patient": "Thanks. I'll try to keep up with it all.",
+   "ms": 3249,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.75,
+   "mood": "open",
+   "why": [
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

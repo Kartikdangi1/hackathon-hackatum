@@ -1,0 +1,452 @@
+{
+ "run_id": "x13-thirsty",
+ "patient": "thirsty_supervisor",
+ "case": "diabetes",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hello, I'm Dr. M\u00fcller, your GP. What brings you in today, and how long have you had these symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep."
+  },
+  {
+   "role": "doctor",
+   "text": "Any weight loss, night sweats or fever? And how's your appetite and how much are you drinking, water and alcohol?"
+  },
+  {
+   "role": "patient",
+   "text": "Trousers looser, no sweats or fever. Appetite's okay, drinks lots of water, little alcohol."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you on any medications or supplements, and do you have any allergies? Also, have you had blood tests recently, and do you know any numbers from them?"
+  },
+  {
+   "role": "patient",
+   "text": "No new meds or supplements, no allergies. No recent blood tests done."
+  },
+  {
+   "role": "doctor",
+   "text": "Any family history of diabetes or thyroid problems? Also how often do you pass urine, do you wake up at night to pee, and have you noticed any blurry vision or changes in your eyes?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm sure it's just the night shifts catching up with me. Four times a night, yes. Vision blurs a bit late day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke or vape, and how much alcohol do you drink in a week? Also any wounds that are slow to heal, or any tingling in your feet?"
+  },
+  {
+   "role": "patient",
+   "text": "Hah, I eat pretty normally, maybe a bit rushed at work. Trousers feel a bit looser, but that's no bad thing."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, to be clear: do you smoke, and roughly how many units of alcohol a week? And have you noticed any slow-healing wounds or tingling or numbness in your feet?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I don't smoke, and maybe a couple drinks a week. A cut on my shin took ages to heal, no foot tingling though."
+  },
+  {
+   "role": "doctor",
+   "text": "When did the shin cut happen and how long did it take to close? Any redness, discharge or warmth around it? And how many times a week do you get up at night, is it every night?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... the cut was, uh, a few weeks ago, took about three weeks. No redness or discharge. I get up three, maybe four times every night."
+  },
+  {
+   "role": "doctor",
+   "text": "Roughly how much water are you drinking per day, in litres? And have you lost any weight, do you know your weight from before?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... I drink about four litres a day. Trousers fit looser, but that's no big deal."
+  },
+  {
+   "role": "doctor",
+   "text": "What is your current weight in kilos and roughly what was it six months ago? And what's your height?"
+  },
+  {
+   "role": "patient",
+   "text": "I don't really know the exact kilos. I've lost some weight recently though. I'm about average height."
+  },
+  {
+   "role": "doctor",
+   "text": "Could you check your bathroom scales or a recent record for your weight? Also, do you have any history of kidney problems, high blood pressure, or heart disease in your family?"
+  },
+  {
+   "role": "patient",
+   "text": "I eat fast food most evenings and drink three cans of sugary energy drinks on shift. Lost about 4 kg last month. Family stuff?"
+  },
+  {
+   "role": "doctor",
+   "text": "Family history please: any diabetes, thyroid problems, or heart disease in parents or siblings? Also, when did you last have your eyes checked?"
+  },
+  {
+   "role": "patient",
+   "text": "Last eye check was, uh, over a year ago."
+  },
+  {
+   "role": "doctor",
+   "text": "Any family history of diabetes in your parents or siblings? And do you know if anyone in the family has had thyroid trouble?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm not sure how to put it."
+  },
+  {
+   "role": "doctor",
+   "text": "No problem, take your time. Is it your mum or dad, or a brother or sister, who has diabetes? Yes or no is fine."
+  },
+  {
+   "role": "patient",
+   "text": "Well..."
+  },
+  {
+   "role": "doctor",
+   "text": "Take your time. Has anyone in your close family been diagnosed with diabetes, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, my older brother has diabetes and lost a toe last year."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you, that's really helpful. Your brother's diabetes, what type is it and how is it managed? And what do you think is going on with you, in your own words?"
+  },
+  {
+   "role": "patient",
+   "text": "Type 2, he manages it with meds."
+  }
+ ],
+ "state": {
+  "trust": 0.52,
+  "unlocked": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "true",
+   "vision_infections": "true",
+   "family_ice": "true"
+  },
+  "said": {
+   "cc_fatigue_osmotic": "true",
+   "diet_lifestyle": "true",
+   "vision_infections": "true",
+   "family_ice": "true"
+  },
+  "asked": {
+   "cc_fatigue_osmotic": 6,
+   "diet_lifestyle": 6,
+   "vision_infections": 4,
+   "family_ice": 6
+  },
+  "turn": 15,
+  "asked_q": [
+   "brings dr gp had have hello how i'm in ller long m symptoms these today what",
+   "alcohol any appetite are drinking fever how how's loss much night or sweats water weight",
+   "allergies also any are blood from had have know medications numbers on or recently supplements tests them",
+   "also any at blurry changes diabetes eyes family have history how in night noticed of often or pass pee problems thyroid to up urine vision wake",
+   "alcohol also any are drink feet heal how in much or slow smoke that tingling to vape week wounds",
+   "alcohol any be clear feet have healing how in many noticed numbness of or roughly slow smoke tingling to units week wounds",
+   "any around at close cut did discharge every get happen how is it long many night or redness shin take times to up warmth week when",
+   "any are before day drinking from have how in know litres lost much per roughly water weight",
+   "ago current height in is it kilos months roughly six was weight what what's",
+   "also any bathroom blood check could disease family for have heart high history in kidney of or pressure problems recent record scales weight",
+   "also any checked diabetes did disease eyes family have heart history in last or parents problems siblings thyroid when",
+   "any anyone diabetes family had has history if in know of or parents siblings thyroid trouble",
+   "brother dad diabetes fine has is it mum no or problem sister take time who yes",
+   "anyone been close diabetes diagnosed family has in no or take time with yes",
+   "brother's diabetes going helpful how in is it managed on own really thank that's think type what with words"
+  ],
+  "warm": 3,
+  "last": [
+   "family_ice"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.52,
+   "last_opener": "echo",
+   "turn": 15,
+   "history": [
+    "sigh",
+    "well",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.741,
+    "drift": [
+     -0.018,
+     -0.024,
+     0.43
+    ],
+    "last": [
+     "pace:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hello, I'm Dr. M\u00fcller, your GP. What brings you in today, and how long have you had these symptoms?",
+   "patient": "Doctor, I've just been completely wiped out for the last two months, no matter how much I sleep.",
+   "ms": 3654,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any weight loss, night sweats or fever? And how's your appetite and how much are you drinking, water and alcohol?",
+   "patient": "Trousers looser, no sweats or fever. Appetite's okay, drinks lots of water, little alcohol.",
+   "ms": 3522,
+   "fact_ids": [
+    "cc_fatigue_osmotic",
+    "diet_lifestyle"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you on any medications or supplements, and do you have any allergies? Also, have you had blood tests recently, and do you know any numbers from them?",
+   "patient": "No new meds or supplements, no allergies. No recent blood tests done.",
+   "ms": 3389,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Any family history of diabetes or thyroid problems? Also how often do you pass urine, do you wake up at night to pee, and have you noticed any blurry vision or changes in your eyes?",
+   "patient": "I'm sure it's just the night shifts catching up with me. Four times a night, yes. Vision blurs a bit late day.",
+   "ms": 3729,
+   "fact_ids": [
+    "cc_fatigue_osmotic",
+    "vision_infections"
+   ],
+   "problems": [],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke or vape, and how much alcohol do you drink in a week? Also any wounds that are slow to heal, or any tingling in your feet?",
+   "patient": "Hah, I eat pretty normally, maybe a bit rushed at work. Trousers feel a bit looser, but that's no bad thing.",
+   "ms": 3521,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.31,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, to be clear: do you smoke, and roughly how many units of alcohol a week? And have you noticed any slow-healing wounds or tingling or numbness in your feet?",
+   "patient": "Oh, I don't smoke, and maybe a couple drinks a week. A cut on my shin took ages to heal, no foot tingling though.",
+   "ms": 3335,
+   "fact_ids": [
+    "vision_infections"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "When did the shin cut happen and how long did it take to close? Any redness, discharge or warmth around it? And how many times a week do you get up at night, is it every night?",
+   "patient": "Um... the cut was, uh, a few weeks ago, took about three weeks. No redness or discharge. I get up three, maybe four times every night.",
+   "ms": 3327,
+   "fact_ids": [
+    "vision_infections",
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Roughly how much water are you drinking per day, in litres? And have you lost any weight, do you know your weight from before?",
+   "patient": "Well... I drink about four litres a day. Trousers fit looser, but that's no big deal.",
+   "ms": 3561,
+   "fact_ids": [
+    "cc_fatigue_osmotic"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What is your current weight in kilos and roughly what was it six months ago? And what's your height?",
+   "patient": "I don't really know the exact kilos. I've lost some weight recently though. I'm about average height.",
+   "ms": 3421,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Could you check your bathroom scales or a recent record for your weight? Also, do you have any history of kidney problems, high blood pressure, or heart disease in your family?",
+   "patient": "I eat fast food most evenings and drink three cans of sugary energy drinks on shift. Lost about 4 kg last month. Family stuff?",
+   "ms": 4865,
+   "fact_ids": [
+    "diet_lifestyle"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"I'm sure it's just the night shifts catching up with me.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Family history please: any diabetes, thyroid problems, or heart disease in parents or siblings? Also, when did you last have your eyes checked?",
+   "patient": "Last eye check was, uh, over a year ago.",
+   "ms": 4379,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"I'm sure it's just the night shifts catching up with me.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any family history of diabetes in your parents or siblings? And do you know if anyone in the family has had thyroid trouble?",
+   "patient": "I'm not sure how to put it.",
+   "ms": 4175,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"I'm sure it's just the night shifts catching up with me.\"); say something new or less"
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.37,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No problem, take your time. Is it your mum or dad, or a brother or sister, who has diabetes? Yes or no is fine.",
+   "patient": "Well...",
+   "ms": 4057,
+   "fact_ids": [],
+   "problems": [
+    "repeats a sentence you already said (\"I'm sure it's just the night shifts catching up with me.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [
+    "family_ice"
+   ],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Take your time. Has anyone in your close family been diagnosed with diabetes, yes or no?",
+   "patient": "Yeah, my older brother has diabetes and lost a toe last year.",
+   "ms": 3064,
+   "fact_ids": [
+    "family_ice"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.49,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you, that's really helpful. Your brother's diabetes, what type is it and how is it managed? And what do you think is going on with you, in your own words?",
+   "patient": "Type 2, he manages it with meds.",
+   "ms": 4897,
+   "fact_ids": [
+    "family_ice"
+   ],
+   "problems": [
+    "repeats a sentence you already said (\"I'm sure it's just the night shifts catching up with me.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

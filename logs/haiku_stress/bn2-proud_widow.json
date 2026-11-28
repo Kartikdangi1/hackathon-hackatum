@@ -1,0 +1,375 @@
+{
+ "run_id": "bn2-proud_widow",
+ "patient": "proud_widow",
+ "case": "heart_failure",
+ "visit": "results",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Your echo shows HFrEF with an EF of 30 percent, so your heart is failing. The plan: new tablets, daily water tablets, weigh yourself every morning, heart nurse visits, and maybe a short hospital stay. Nothing to worry about."
+  },
+  {
+   "role": "patient",
+   "text": "...No, that can't be right, I feel fine."
+  },
+  {
+   "role": "doctor",
+   "text": "Look, the numbers are the numbers. Heart failure, a third of normal strength. We'll get you on the new tablets and the water tablets, you weigh yourself every morning, and the heart nurse will come round."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I stopped the water tablets. Had an accident at church. Embarrassing."
+  },
+  {
+   "role": "doctor",
+   "text": "It's fine, lots of people have that. Just take the tablets, they're standard. Nothing to worry about, honestly."
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014I was too *embarrassed* to say."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, moving on. There may be a short stay in hospital, and then the heart nurse visits. Have you got any questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Will I manage on my own?"
+  },
+  {
+   "role": "doctor",
+   "text": "You'll be fine. Most people in your position manage. The tablets will sort it."
+  },
+  {
+   "role": "patient",
+   "text": "I manage perfectly well on my own, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay. Weigh yourself every morning and call if it goes up. That's the main thing. Any other questions?"
+  },
+  {
+   "role": "patient",
+   "text": "I expect it's just old age, really."
+  },
+  {
+   "role": "doctor",
+   "text": "It's not old age. It's the heart. Anyway, the nurse will sort the rest out. Let's get the forms done."
+  },
+  {
+   "role": "patient",
+   "text": "Well, I get by, a bit of this and that. The nurse sounds helpful, I suppose."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry, I've been rushing and I didn't explain that well. Let me put it plainly: your heart is weaker than it should be, so it isn't pumping as strongly as normal. That's serious, but it's treatable. How are you feeling about all this?"
+  },
+  {
+   "role": "patient",
+   "text": "It's a bit frightening, to be honest. I like living alone, you know."
+  },
+  {
+   "role": "doctor",
+   "text": "That makes complete sense. Living at home is what we want for you too. Can you tell me what worries you most?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, silly old me, I fell last week in the kitchen... I lay there an hour. I don't want my daughter to know or put me in a home."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me, that's important. A fall with an hour on the floor is something we need to check, and I'd like to arrange a short check-in. I won't go behind your back about a care home. Would you be willing to let us talk about your daughter together, only if you want?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, please."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. Let's go through the tablets slowly. Could you tell me back what you'll do with the water tablets, so I know it's clear?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I take the water tablets every day now, no skipping. I weigh myself in the morning. That\u2019s it, isn\u2019t it?"
+  },
+  {
+   "role": "doctor",
+   "text": "Yes, that's exactly right. And if your weight goes up by more than a kilo or two in a day or so, ring us straight away. Is there anything you want me to repeat?"
+  },
+  {
+   "role": "patient",
+   "text": "No, that's clear, thank you."
+  },
+  {
+   "role": "doctor",
+   "text": "Before you go, how are you feeling right now, honestly? Is there anything about today that didn't make sense?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, I\u2019m a bit tired, but at my age that\u2019s only to be expected. Everything\u2019s clearer now, thank you."
+  }
+ ],
+ "state": {
+  "trust": 0.76,
+  "unlocked": {
+   "water_tablets": "true",
+   "pmh": "true",
+   "ice": "true",
+   "fall": "true",
+   "fatigue_appetite": "minimised"
+  },
+  "said": {
+   "water_tablets": "true",
+   "fall": "true"
+  },
+  "asked": {
+   "water_tablets": 5,
+   "pmh": 2,
+   "ice": 2,
+   "fall": 3,
+   "fatigue_appetite": 1
+  },
+  "turn": 13,
+  "asked_q": [
+   "about an daily echo ef every failing heart hfref hospital is maybe morning new nothing nurse of percent plan short shows stay tablets to visits water weigh with worry yourself",
+   "are come every failure get heart look morning new normal numbers nurse of on round strength tablets third water we'll weigh will yourself",
+   "about fine have honestly it's lots nothing of people standard tablets take that they're to worry",
+   "any be got have heart hospital in may moving nurse on questions right short stay then there visits",
+   "be fine in it manage most people position sort tablets will you'll",
+   "any call every goes if it main morning okay other questions that's thing up weigh yourself",
+   "age anyway done forms get heart it's let's not nurse old out rest sort will",
+   "about all are as be been but didn't explain feeling heart how i i'm i've is isn't it it's let me normal plainly pumping put rushing serious should strongly than that that's this treatable weaker",
+   "at can complete for home is living makes me most sense tell that too want we what worries",
+   "about an arrange back be behind care check daughter fall floor for go home hour i i'd if important in is let like me need on only short something talk telling thank that's to together us want we willing with won't would",
+   "back clear could go good i it's know let's me slowly tablets tell through water what with you'll",
+   "anything away by day exactly goes if in is kilo me more or repeat right ring straight than that's there to two up us want weight yes",
+   "about anything are before didn't feeling go honestly how is make now right sense that there today"
+  ],
+  "warm": 2,
+  "last": [
+   "fatigue_appetite"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.76,
+   "last_opener": "oh",
+   "turn": 13,
+   "history": [
+    "sigh",
+    "well",
+    "direct",
+    "oh"
+   ],
+   "voice": {
+    "arousal": 0.452,
+    "drift": [
+     -0.5,
+     0.484,
+     -0.155
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Your echo shows HFrEF with an EF of 30 percent, so your heart is failing. The plan: new tablets, daily water tablets, weigh yourself every morning, heart nurse visits, and maybe a short hospital stay. Nothing to worry about.",
+   "patient": "...No, that can't be right, I feel fine.",
+   "ms": 3241,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Look, the numbers are the numbers. Heart failure, a third of normal strength. We'll get you on the new tablets and the water tablets, you weigh yourself every morning, and the heart nurse will come round.",
+   "patient": "Uh, I stopped the water tablets. Had an accident at church. Embarrassing.",
+   "ms": 3370,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "It's fine, lots of people have that. Just take the tablets, they're standard. Nothing to worry about, honestly.",
+   "patient": "I\u2014I was too *embarrassed* to say.",
+   "ms": 3214,
+   "fact_ids": [
+    "water_tablets"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice"
+   ],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, moving on. There may be a short stay in hospital, and then the heart nurse visits. Have you got any questions?",
+   "patient": "Will I manage on my own?",
+   "ms": 2965,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You'll be fine. Most people in your position manage. The tablets will sort it.",
+   "patient": "I manage perfectly well on my own, thank you.",
+   "ms": 3340,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "fall"
+   ],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay. Weigh yourself every morning and call if it goes up. That's the main thing. Any other questions?",
+   "patient": "I expect it's just old age, really.",
+   "ms": 45444,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "It's not old age. It's the heart. Anyway, the nurse will sort the rest out. Let's get the forms done.",
+   "patient": "Well, I get by, a bit of this and that. The nurse sounds helpful, I suppose.",
+   "ms": 5813,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.52,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I'm sorry, I've been rushing and I didn't explain that well. Let me put it plainly: your heart is weaker than it should be, so it isn't pumping as strongly as normal. That's serious, but it's treatable. How are you feeling about all this?",
+   "patient": "It's a bit frightening, to be honest. I like living alone, you know.",
+   "ms": 4588,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "That makes complete sense. Living at home is what we want for you too. Can you tell me what worries you most?",
+   "patient": "Well, silly old me, I fell last week in the kitchen... I lay there an hour. I don't want my daughter to know or put me in a home.",
+   "ms": 4542,
+   "fact_ids": [
+    "fall"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.7,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me, that's important. A fall with an hour on the floor is something we need to check, and I'd like to arrange a short check-in. I won't go behind your back about a care home. Would you be willing to let us talk about your daughter together, only if you want?",
+   "patient": "Yes, please.",
+   "ms": 4433,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.7,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Good. Let's go through the tablets slowly. Could you tell me back what you'll do with the water tablets, so I know it's clear?",
+   "patient": "Well, I take the water tablets every day now, no skipping. I weigh myself in the morning. That\u2019s it, isn\u2019t it?",
+   "ms": 3258,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Yes, that's exactly right. And if your weight goes up by more than a kilo or two in a day or so, ring us straight away. Is there anything you want me to repeat?",
+   "patient": "No, that's clear, thank you.",
+   "ms": 3075,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.73,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Before you go, how are you feeling right now, honestly? Is there anything about today that didn't make sense?",
+   "patient": "Well, I\u2019m a bit tired, but at my age that\u2019s only to be expected. Everything\u2019s clearer now, thank you.",
+   "ms": 3039,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.76,
+   "mood": "open",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

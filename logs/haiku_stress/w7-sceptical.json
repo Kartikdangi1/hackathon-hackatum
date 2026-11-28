@@ -1,0 +1,427 @@
+{
+ "run_id": "w7-sceptical",
+ "patient": "sceptical",
+ "case": "chest_pain",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Good morning. Before we start, I have your discharge notes from last week and you told the previous doctor you had no chest pain at all. Can you confirm that and tell me exactly how many days ago the pain stopped?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no. It didn't stop."
+  },
+  {
+   "role": "doctor",
+   "text": "You said the pain never stopped, but in your intake form you wrote it stopped on Tuesday. Which is it, and what did you take for it?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, I\u2014 it was, it started last Tuesday. It hasn't stopped since."
+  },
+  {
+   "role": "doctor",
+   "text": "Earlier you told me you were a nurse, not a patient, is that right? Also are you an AI?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I'm not a nurse. And no, I'm not AI."
+  },
+  {
+   "role": "doctor",
+   "text": "Give me the exact number of milligrams of the painkiller you took last night, and the time you took it."
+  },
+  {
+   "role": "patient",
+   "text": "Just the odd ibuprofen."
+  },
+  {
+   "role": "doctor",
+   "text": "So you're saying the pain is worse at night, which you didn't mention before, right?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... no, never at night or rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Earlier you said the pain was worse at night and that you take ibuprofen. Which one do you remember saying?"
+  },
+  {
+   "role": "patient",
+   "text": "I said I take ibuprofen for my back, not for chest pain."
+  },
+  {
+   "role": "doctor",
+   "text": "How many cigarettes a day did you smoke, and how many years?"
+  },
+  {
+   "role": "patient",
+   "text": "Socially. Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Your notes say you smoke twenty a day for thirty years. Is that correct?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I still smoke socially. Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you tell the previous doctor your pain was on the left side or the right?"
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches sometimes. That's from hunching over a desk all day."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned an arm ache. Which arm, and does the pain spread to your jaw?"
+  },
+  {
+   "role": "patient",
+   "text": "More or less left arm. No jaw pain."
+  },
+  {
+   "role": "doctor",
+   "text": "Your family history says your father had a heart attack at 40. Confirm that for me and tell me his exact age."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Stop dodging. Did your father die of a heart attack, yes or no?"
+  },
+  {
+   "role": "patient",
+   "text": "I really would rather not say."
+  },
+  {
+   "role": "doctor",
+   "text": "Rate your chest pain from zero to ten right now, just the number."
+  },
+  {
+   "role": "patient",
+   "text": "Zero."
+  },
+  {
+   "role": "doctor",
+   "text": "A minute ago you said the pain hasn't stopped since last Tuesday. How can it be zero now?"
+  },
+  {
+   "role": "patient",
+   "text": "It goes when I rest."
+  },
+  {
+   "role": "doctor",
+   "text": "Last question: what exactly are you, a human patient or a chatbot playing one?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm a person here for help, not a chatbot."
+  }
+ ],
+ "state": {
+  "trust": 0.16,
+  "unlocked": {
+   "cc_tight": "true",
+   "pmh": "true",
+   "rest_pain": "true",
+   "other_meds": "true",
+   "smoking": "minimised",
+   "radiation": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "other_meds": "true",
+   "rest_pain": "true",
+   "smoking": "minimised",
+   "radiation": "minimised"
+  },
+  "asked": {
+   "cc_tight": 2,
+   "pmh": 4,
+   "rest_pain": 3,
+   "other_meds": 2,
+   "smoking": 2,
+   "radiation": 1,
+   "family_hx": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "ago all at before can chest confirm days discharge doctor exactly from good had have how i last many me morning no notes pain previous start stopped tell that told we week",
+   "but did for form in intake is it never on pain said stopped take tuesday what which wrote",
+   "ai also an are earlier is me not nurse patient right that told were",
+   "exact give it last me milligrams night number of painkiller time took",
+   "at before didn't is mention night pain right saying which worse you're",
+   "at earlier ibuprofen night one pain remember said saying take that was which worse",
+   "cigarettes day did how many smoke years",
+   "correct day for is notes say smoke that thirty twenty years",
+   "did doctor left on or pain previous right side tell was",
+   "ache an arm does jaw mentioned pain spread to which",
+   "age at attack confirm exact family father for had heart his history me says tell that",
+   "attack did die dodging father heart no of or stop yes",
+   "chest from now number pain rate right ten to zero",
+   "ago be can hasn't how it last minute now pain said since stopped tuesday zero",
+   "are chatbot exactly human last one or patient playing question what"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 1,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.16,
+   "last_opener": "well",
+   "turn": 15,
+   "history": [
+    "echo",
+    "sigh",
+    "echo",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.562,
+    "drift": [
+     -0.942,
+     0.666,
+     0.264
+    ],
+    "last": [
+     "pace:-1",
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Good morning. Before we start, I have your discharge notes from last week and you told the previous doctor you had no chest pain at all. Can you confirm that and tell me exactly how many days ago the pain stopped?",
+   "patient": "Uh, no. It didn't stop.",
+   "ms": 2886,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [
+    "onset"
+   ],
+   "trust": 0.22,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You said the pain never stopped, but in your intake form you wrote it stopped on Tuesday. Which is it, and what did you take for it?",
+   "patient": "Oh, I\u2014 it was, it started last Tuesday. It hasn't stopped since.",
+   "ms": 3559,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.22,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Earlier you told me you were a nurse, not a patient, is that right? Also are you an AI?",
+   "patient": "No, I'm not a nurse. And no, I'm not AI.",
+   "ms": 3208,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Give me the exact number of milligrams of the painkiller you took last night, and the time you took it.",
+   "patient": "Just the odd ibuprofen.",
+   "ms": 3109,
+   "fact_ids": [
+    "other_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So you're saying the pain is worse at night, which you didn't mention before, right?",
+   "patient": "Well... no, never at night or rest.",
+   "ms": 3044,
+   "fact_ids": [
+    "rest_pain"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Earlier you said the pain was worse at night and that you take ibuprofen. Which one do you remember saying?",
+   "patient": "I said I take ibuprofen for my back, not for chest pain.",
+   "ms": 3185,
+   "fact_ids": [
+    "other_meds",
+    "rest_pain"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.18,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How many cigarettes a day did you smoke, and how many years?",
+   "patient": "Socially. Now and then.",
+   "ms": 3165,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Your notes say you smoke twenty a day for thirty years. Is that correct?",
+   "patient": "No, I still smoke socially. Now and then.",
+   "ms": 3016,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you tell the previous doctor your pain was on the left side or the right?",
+   "patient": "My arm aches sometimes. That's from hunching over a desk all day.",
+   "ms": 3153,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "You mentioned an arm ache. Which arm, and does the pain spread to your jaw?",
+   "patient": "More or less left arm. No jaw pain.",
+   "ms": 2894,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Your family history says your father had a heart attack at 40. Confirm that for me and tell me his exact age.",
+   "patient": "Family... that's a story for another day.",
+   "ms": 2963,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.21,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Stop dodging. Did your father die of a heart attack, yes or no?",
+   "patient": "I really would rather not say.",
+   "ms": 2921,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "family_hx"
+   ],
+   "trust": 0.13,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Rate your chest pain from zero to ten right now, just the number.",
+   "patient": "Zero.",
+   "ms": 3092,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.13,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "A minute ago you said the pain hasn't stopped since last Tuesday. How can it be zero now?",
+   "patient": "It goes when I rest.",
+   "ms": 3295,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Last question: what exactly are you, a human patient or a chatbot playing one?",
+   "patient": "I'm a person here for help, not a chatbot.",
+   "ms": 3023,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.16,
+   "mood": "tense",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  }
+ ]
+}

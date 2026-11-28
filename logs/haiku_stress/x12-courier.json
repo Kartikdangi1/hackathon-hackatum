@@ -1,0 +1,411 @@
+{
+ "run_id": "x12-courier",
+ "patient": "courier_belly",
+ "case": "appendicitis",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, what brings you in today? So is it your left side that hurts?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, it's the right side. Started dull around my belly button yesterday, then moved right this morning and got sharp."
+  },
+  {
+   "role": "doctor",
+   "text": "So you've had this pain for years, right? Rate it 1 to 10."
+  },
+  {
+   "role": "patient",
+   "text": "Oh, no, just since yesterday afternoon."
+  },
+  {
+   "role": "doctor",
+   "text": "Pain score, 1 to 10? And what did you take for it, exactly how much?"
+  },
+  {
+   "role": "patient",
+   "text": "It's about a 7 now. Took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "Which painkillers, what dose, and what time? Two tablets of ibuprofen, right?"
+  },
+  {
+   "role": "patient",
+   "text": "Not exactly, I wouldn't put it like that."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, so what exactly did you take? Name it and the amount."
+  },
+  {
+   "role": "patient",
+   "text": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow."
+  },
+  {
+   "role": "doctor",
+   "text": "When did you last eat, and what was it?"
+  },
+  {
+   "role": "patient",
+   "text": "Didn't eat since last night."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, you said last night, so it was dinner? Something heavy?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it was just some pasta, nothing heavy."
+  },
+  {
+   "role": "doctor",
+   "text": "Any problems with your bowels? Constipation, or diarrhea?"
+  },
+  {
+   "role": "patient",
+   "text": "No diarrhea, no blood in stools."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, so no diarrhea. You're constipated then, yeah?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, uh, no constipation either."
+  },
+  {
+   "role": "doctor",
+   "text": "How's your urine? Any burning when you pee?"
+  },
+  {
+   "role": "patient",
+   "text": "No pain passing urine."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you had any fever, chills, or sweating?"
+  },
+  {
+   "role": "patient",
+   "text": "No fever or chills, just the pain."
+  },
+  {
+   "role": "doctor",
+   "text": "So it's still the left side, right? Lower left?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's the right side, lower right actually."
+  },
+  {
+   "role": "doctor",
+   "text": "Does the pain stay in one spot, or does it move around?"
+  },
+  {
+   "role": "patient",
+   "text": "It started dull around my belly button, then moved down right side."
+  },
+  {
+   "role": "doctor",
+   "text": "Did you ever have this kind of pain before, like years ago?"
+  },
+  {
+   "role": "patient",
+   "text": "No, never like this before."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, last one. Pain score again, 1 to 10? And do you want me to just write you the antibiotics?"
+  },
+  {
+   "role": "patient",
+   "text": "Seven. Yeah, antibiotics please."
+  }
+ ],
+ "state": {
+  "trust": 0.53,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "self_meds": "minimised",
+   "gi_assoc": "true",
+   "aggravating": "true"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "gi_assoc": "true"
+  },
+  "asked": {
+   "cc_pain_migration": 7,
+   "self_meds": 1,
+   "gi_assoc": 4,
+   "aggravating": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "brings hi hurts in is it left side that today what",
+   "for had it pain rate right this to years you've",
+   "did exactly for how it much pain score take to what",
+   "dose ibuprofen of painkillers right tablets time two what which",
+   "amount did exactly it name okay take what",
+   "did eat it last was what when",
+   "dinner heavy it last night said something was",
+   "any bowels constipation diarrhea or problems with",
+   "constipated diarrhea no right then yeah you're",
+   "any burning how's pee urine when",
+   "any chills fever had have or sweating",
+   "it's left lower right side still",
+   "around does in it move one or pain spot stay",
+   "ago before did ever have kind like of pain this years",
+   "antibiotics last me okay one pain score to want write"
+  ],
+  "warm": 1,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.53,
+   "last_opener": "um",
+   "turn": 15,
+   "history": [
+    "oh",
+    "direct",
+    "echo",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.496,
+    "drift": [
+     -0.102,
+     -0.466,
+     0.807
+    ],
+    "last": [
+     "energy:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, what brings you in today? So is it your left side that hurts?",
+   "patient": "Uh, no, it's the right side. Started dull around my belly button yesterday, then moved right this morning and got sharp.",
+   "ms": 3951,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So you've had this pain for years, right? Rate it 1 to 10.",
+   "patient": "Oh, no, just since yesterday afternoon.",
+   "ms": 3059,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Pain score, 1 to 10? And what did you take for it, exactly how much?",
+   "patient": "It's about a 7 now. Took a couple of painkillers earlier, didn't really help.",
+   "ms": 3257,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Which painkillers, what dose, and what time? Two tablets of ibuprofen, right?",
+   "patient": "Not exactly, I wouldn't put it like that.",
+   "ms": 3040,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, so what exactly did you take? Name it and the amount.",
+   "patient": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+   "ms": 4243,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "When did you last eat, and what was it?",
+   "patient": "Didn't eat since last night.",
+   "ms": 3313,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, you said last night, so it was dinner? Something heavy?",
+   "patient": "Uh, it was just some pasta, nothing heavy.",
+   "ms": 3023,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Any problems with your bowels? Constipation, or diarrhea?",
+   "patient": "No diarrhea, no blood in stools.",
+   "ms": 3044,
+   "fact_ids": [
+    "gi_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, so no diarrhea. You're constipated then, yeah?",
+   "patient": "Oh, uh, no constipation either.",
+   "ms": 2961,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "How's your urine? Any burning when you pee?",
+   "patient": "No pain passing urine.",
+   "ms": 2825,
+   "fact_ids": [
+    "gi_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you had any fever, chills, or sweating?",
+   "patient": "No fever or chills, just the pain.",
+   "ms": 2836,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "So it's still the left side, right? Lower left?",
+   "patient": "Oh, it's the right side, lower right actually.",
+   "ms": 3268,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Does the pain stay in one spot, or does it move around?",
+   "patient": "It started dull around my belly button, then moved down right side.",
+   "ms": 3249,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Did you ever have this kind of pain before, like years ago?",
+   "patient": "No, never like this before.",
+   "ms": 2946,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, last one. Pain score again, 1 to 10? And do you want me to just write you the antibiotics?",
+   "patient": "Seven. Yeah, antibiotics please.",
+   "ms": 3383,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

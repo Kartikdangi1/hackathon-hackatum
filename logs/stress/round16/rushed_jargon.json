@@ -1,0 +1,343 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Are you experiencing any chest pain, dyspnoea, palpitations, or syncope? Any recent weight loss, night sweats, or fever? How is your energy level overall? Any headaches or visual changes? Are you currently taking your Ramipril daily as prescribed?"
+  },
+  {
+   "role": "patient",
+   "text": "It's a tightness in the middle of my chest when I climb stairs or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "Is this tightness brought on by exertion and relieved by rest? Does it radiate to your jaw, arm, or back? How long does it last? Any associated diaphoresis, nausea, or vomiting? Any orthopnoea, paroxysmal nocturnal dyspnoea, or peripheral oedema? Smoking or alcohol use? Family history of cardiac disease or sudden death?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... yeah, it comes on with climbing the depot stairs or when I\u2019m walking fast. Goes away after a few minutes resting. My arm aches a bit sometimes, probably just gripping the wheel all day. I'm a bit puffed on the stairs, but no sweating or anything like that. Now and then I smoke. Family\u2019s a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any history of diabetes or hyperlipidaemia? Are you compliant with your hypertension medication? Any recent changes in your symptoms? How is your exercise tolerance generally? Any recent cough, sputum, or haemoptysis? Any neurological symptoms such as limb weakness or sensory changes? What is your occupation again? Are you exposed to any occupational hazards? Any issues with medication side effects previously?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual little white ones from the doctor, nothing special. No cough or anything. I drive a bus out of the city depot, early shifts. Exercise tolerance? Well, stairs are tougher now. No limb problems."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you monitor your blood pressure at home? Have you checked your blood pressure recently? Any episodes of dizziness or falls? Do you consume caffeine or energy drinks during your shifts? Are your symptoms affecting your daily activities or work performance? What are your main concerns about these chest pains? Do you want investigations or medication adjustment today?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... no, I don\u2019t check it myself. No dizziness or falls. Tea\u2019s my thing in the morning. Stairs are the worst. Just want to know if I can still drive Monday."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, considering your exertional chest tightness with some arm ache and hypertension, I recommend an urgent ECG and cardiac workup to rule out ischemia. Meanwhile, avoid strenuous activity like climbing stairs. I will also review your Ramipril dose and check labs including lipid panel and glucose. Does that plan suit you? Any other symptoms or questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, sure. Say that in English. I drive a bus."
+  },
+  {
+   "role": "doctor",
+   "text": "You have chest tightness when you climb stairs or walk fast, which might mean your heart isn't getting enough blood. We need to do some heart tests soon to be safe. Until then, try to avoid hard activities like climbing lots of stairs. I will also check your blood pressure medicine and do some blood tests to check your cholesterol and sugar levels. Does that sound okay? Do you have any other symptoms or questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, that sounds fine. No other symptoms, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Good. We'll do the tests now and adjust your medication if needed. Please avoid heavy exertion until we know more. I will arrange ECG and blood tests. You can still drive but take it easy. Any questions before we proceed?"
+  },
+  {
+   "role": "patient",
+   "text": "So... can I still drive Monday?"
+  },
+  {
+   "role": "doctor",
+   "text": "Given your symptoms, it's safest to avoid driving until we complete your heart tests and confirm you are stable. We will expedite the investigations and update you soon. Meanwhile, avoid strenuous activity. Do you understand?"
+  },
+  {
+   "role": "patient",
+   "text": "Alright, I can manage that. Thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.42,
+  "unlocked": {
+   "red_flags": "true",
+   "bp_meds": "true",
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "smoking": "minimised"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "red_flags": "true",
+   "smoking": "minimised",
+   "bp_meds": "minimised"
+  },
+  "asked": {
+   "red_flags": 2,
+   "bp_meds": 5,
+   "cc_tight": 5,
+   "radiation": 2,
+   "smoking": 2,
+   "family_hx": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "any are as changes chest currently daily dyspnoea energy experiencing fever headaches how is level loss night ok or overall pain palpitations prescribed ramipril recent sweats syncope taking visual weight",
+   "alcohol any arm associated back brought by cardiac death diaphoresis disease does dyspnoea exertion family history how is it jaw last long nausea nocturnal oedema of on or orthopnoea paroxysmal peripheral radiate relieved rest smoking sudden this tightness to use vomiting",
+   "any are as changes compliant cough diabetes effects exercise exposed generally haemoptysis have hazards history how hyperlipidaemia hypertension in is issues limb medication neurological occupation occupational of or previously recent sensory side sputum such symptoms to tolerance weakness what with",
+   "about activities adjustment affecting any are at blood caffeine checked chest concerns consume daily dizziness drinks during energy episodes falls have home investigations main medication monitor of or pains performance pressure recently shifts symptoms these today want what work",
+   "ache activity also an any arm avoid cardiac check chest climbing considering does dose ecg exertional glucose hypertension i including ischemia labs like lipid meanwhile okay or other out panel plan questions ramipril recommend review rule some stairs strenuous suit symptoms that tightness to urgent will with workup",
+   "activities also any avoid be blood check chest cholesterol climb climbing does enough fast getting hard have heart i isn't levels like lots mean medicine might need of okay or other pressure questions safe some soon sound stairs sugar symptoms tests that then tightness to try until walk we when which will",
+   "adjust any arrange avoid before blood but can drive easy ecg exertion good heavy i if it know medication more needed now proceed questions still take tests until we we'll will",
+   "activity are avoid complete confirm driving expedite given heart investigations it's meanwhile safest soon stable strenuous symptoms tests to understand until update we will"
+  ],
+  "warm": 1,
+  "last": [
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.42,
+   "last_opener": "sigh",
+   "turn": 8,
+   "history": [
+    "uh",
+    "laugh",
+    "well",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.404,
+    "drift": [
+     -0.044,
+     0.166,
+     0.292
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual little white ones from the doctor, nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.4,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "red_flags",
+     "variant": "true",
+     "text": "A bit puffed on the stairs, but never had it at rest or at night, no episode over 15 minutes, and no sweating, nausea, fainting, or fever."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual little white ones from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.35,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual little white ones from the doctor, nothing special."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.41,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, probably just gripping the wheel all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "true",
+     "text": "Ramipril 5 mg for blood pressure for two years; forgets it about half the time on early shifts. Cholesterol was also called a bit high once. No allergies."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing the depot stairs or walking fast; started last Tuesday and goes away after a few minutes of rest."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual little white ones from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [],
+   "withheld": [],
+   "proximity": "gap",
+   "trust": 0.42,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
+  "fix": "Patient could express more concern about the arm ache to prompt further exploration."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "demo_og",
+  "case": "demo_angina",
+  "trust_end": 0.42,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "red_flags",
+    "true"
+   ],
+   [
+    "smoking",
+    "minimised"
+   ]
+  ],
+  "naturalness": 36,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
+  "fix": "Patient could express more concern about the arm ache to prompt further exploration."
+ }
+}

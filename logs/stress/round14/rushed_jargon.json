@@ -1,0 +1,323 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My stomach has been killing me since yesterday \u2014 I thought it was food poisoning, but it's just getting sharper."
+  },
+  {
+   "role": "doctor",
+   "text": "On a scale from 1 to 10, how severe is the pain? Is it constant or intermittent? Does it radiate anywhere such as to your back or shoulder? Is it worse on movement or at rest?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... sharp. Worse walking."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the pain localized or generalized? Any nausea, vomiting, diarrhea, or constipation? Fever, chills, or night sweats? Any blood in stool or vomitus? Any recent trauma or heavy lifting?"
+  },
+  {
+   "role": "patient",
+   "text": "Lower right side. Threw up once. No diarrhea."
+  },
+  {
+   "role": "doctor",
+   "text": "Any urinary symptoms like dysuria, frequency, or hematuria? Any changes in bowel habits or rectal bleeding? Any chest pain, dyspnoea, or syncope? Do you have any chronic illnesses or recent weight loss?"
+  },
+  {
+   "role": "patient",
+   "text": "No pain passing urine."
+  },
+  {
+   "role": "doctor",
+   "text": "Any previous abdominal surgeries or similar episodes? Do you smoke, drink alcohol, or use recreational drugs? Any family history of gastrointestinal or autoimmune diseases? What do you think might be causing the pain, and what are you expecting from this visit?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow."
+  },
+  {
+   "role": "doctor",
+   "text": "Got it. Any medications you're currently taking or allergies to any drugs? Any chest pain, shortness of breath, or recent travel? Any vaginal or testicular pain or swelling?"
+  },
+  {
+   "role": "patient",
+   "text": "Took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. I'll need to examine your abdomen and likely order blood tests and imaging. Meanwhile, have you had any weight loss, night sweats, or changes in appetite?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... lost my appetite since yesterday evening, uh..."
+  },
+  {
+   "role": "doctor",
+   "text": "Any chills or night sweats? Any family history of inflammatory bowel disease, cancer, or malignancy? Any recent antibiotic use or hospitalization?"
+  },
+  {
+   "role": "patient",
+   "text": "No chills."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, Lukas. I will now perform an abdominal examination. After that, we'll decide on further investigations. If severe worsening occurs, seek immediate care."
+  },
+  {
+   "role": "patient",
+   "text": "Alright, thanks."
+  }
+ ],
+ "state": {
+  "trust": 0.13,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "aggravating": "true",
+   "gi_assoc": "true",
+   "self_meds": "minimised"
+  },
+  "said": {
+   "aggravating": "true",
+   "cc_pain_migration": "true",
+   "gi_assoc": "true",
+   "self_meds": "minimised"
+  },
+  "asked": {
+   "cc_pain_migration": 7,
+   "aggravating": 2,
+   "gi_assoc": 4,
+   "ice_surgery": 1,
+   "self_meds": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "anywhere as at back constant does from how intermittent is it movement on or pain radiate rest scale severe shoulder such to worse",
+   "any blood chills constipation diarrhea fever generalized heavy in is lifting localized nausea night or pain recent stool sweats trauma vomiting vomitus",
+   "any bleeding bowel changes chest chronic dyspnoea dysuria frequency habits have hematuria illnesses in like loss or pain recent rectal symptoms syncope urinary weight",
+   "abdominal alcohol any are autoimmune be causing diseases drink drugs episodes expecting family from gastrointestinal history might of or pain previous recreational similar smoke surgeries think this use visit what",
+   "allergies any breath chest currently drugs got it medications of or pain recent shortness swelling taking testicular to travel vaginal you're",
+   "abdomen any appetite blood changes examine had have i'll imaging in likely loss meanwhile need night or order sweats tests thanks to weight",
+   "antibiotic any bowel cancer chills disease family history hospitalization inflammatory malignancy night of or recent sweats use",
+   "abdominal after an care decide examination further i if immediate investigations lukas now occurs on perform seek severe thanks that we'll will worsening"
+  ],
+  "warm": 1,
+  "last": [],
+  "voice": {
+   "trust": 0.13,
+   "last_opener": "um",
+   "turn": 8,
+   "history": [
+    "oh",
+    "well",
+    "direct",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.611,
+    "drift": [
+     -1.0,
+     0.07,
+     -0.398
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.3,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "proximity": "on-case",
+   "trust": 0.19,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.16,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+  "fix": "Express more concern about the severity and nature of the pain rather than focusing on antibiotics and returning to work immediately."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.13,
+  "said": [
+   [
+    "aggravating",
+    "true"
+   ],
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 67,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+  "fix": "Express more concern about the severity and nature of the pain rather than focusing on antibiotics and returning to work immediately."
+ }
+}

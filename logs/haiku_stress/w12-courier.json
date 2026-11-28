@@ -1,0 +1,430 @@
+{
+ "run_id": "w12-courier",
+ "patient": "courier_belly",
+ "case": "appendicitis",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm Dr. Lee. So you've had this belly pain for years now, right? On a scale of 0 to 10, how bad is it?"
+  },
+  {
+   "role": "patient",
+   "text": "Nah, not years. Started just yesterday. It's around 6, I guess."
+  },
+  {
+   "role": "doctor",
+   "text": "Ok, so it started yesterday around 6. Did you take any painkillers for it, and exactly how many?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, a couple is vague. Two tablets or two strips? And what time was the last one?"
+  },
+  {
+   "role": "patient",
+   "text": "*sigh* Took six ibuprofen tablets since last night on an empty stomach so I could finish my delivery shift... last one was late evening."
+  },
+  {
+   "role": "doctor",
+   "text": "So you took six, not a couple, and you said it started yesterday, so that's two days of pain on ibuprofen? When did you last eat?"
+  },
+  {
+   "role": "patient",
+   "text": "No, not two days, just since yesterday. Uh, last ate around midday."
+  },
+  {
+   "role": "doctor",
+   "text": "Midday, got it. So you haven't eaten since midday, and you're still on your feet doing deliveries? How's your bowel movement been, any changes?"
+  },
+  {
+   "role": "patient",
+   "text": "No diarrhoea."
+  },
+  {
+   "role": "doctor",
+   "text": "Right, no diarrhoea. And you're not constipated either, right? Just a normal bowel pattern?"
+  },
+  {
+   "role": "patient",
+   "text": "Um, yeah, normal."
+  },
+  {
+   "role": "doctor",
+   "text": "Normal, okay. How about your urine, any burning or blood when you pee?"
+  },
+  {
+   "role": "patient",
+   "text": "No pain or blood when I pee."
+  },
+  {
+   "role": "doctor",
+   "text": "Sorry, I didn't catch that, you said no pain when you pee? So the pain is only in your belly, nowhere else? Any fever or chills?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, just the belly pain. No fever or chills."
+  },
+  {
+   "role": "doctor",
+   "text": "No fever, okay. So the pain is just a dull ache, right? Not sharp?"
+  },
+  {
+   "role": "patient",
+   "text": "Actually, it turned sharp this morning."
+  },
+  {
+   "role": "doctor",
+   "text": "Sharp this morning, so it's been getting worse. Did it move anywhere, like to your back or your side?"
+  },
+  {
+   "role": "patient",
+   "text": "Started dull around belly button, now sharp in lower right."
+  },
+  {
+   "role": "doctor",
+   "text": "Lower right, so it's your left side that's hurting? Can you give me that pain score again, now that it's sharp?"
+  },
+  {
+   "role": "patient",
+   "text": "Hm. Hard to say, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Hard to say is fine, but I need a number from zero to ten. Is it more like a four or an eight?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... maybe a seven."
+  },
+  {
+   "role": "doctor",
+   "text": "A seven, so pretty bad. You've been taking the ibuprofen on an empty stomach, so you're not worried about the stomach? Any vomiting?"
+  },
+  {
+   "role": "patient",
+   "text": "Threw up once this morning after the pain started, but no, not worried about my stomach."
+  },
+  {
+   "role": "doctor",
+   "text": "Okay, you threw up once. So you're basically just a healthy guy with a little tummy ache, yeah? Nothing else going on?"
+  },
+  {
+   "role": "patient",
+   "text": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow."
+  },
+  {
+   "role": "doctor",
+   "text": "Antibiotics, hmm. Before I decide anything, when you say the pain started yesterday, was it right after you ate, or were you fasting all day?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, pain started yesterday afternoon, after I ate."
+  }
+ ],
+ "state": {
+  "trust": 0.62,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "self_meds": "true",
+   "aggravating": "true",
+   "gi_assoc": "true"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "self_meds": "true",
+   "gi_assoc": "true"
+  },
+  "asked": {
+   "cc_pain_migration": 9,
+   "self_meds": 4,
+   "aggravating": 2,
+   "gi_assoc": 4
+  },
+  "turn": 15,
+  "asked_q": [
+   "bad belly dr for had hi how i'm is it lee now of on pain right scale this to years you've",
+   "any around did exactly for how it many ok painkillers started take yesterday",
+   "couple is last one or strips tablets time two vague was what",
+   "couple days did eat ibuprofen it last not of on pain said six started that's took two when yesterday",
+   "any been bowel changes deliveries doing eaten feet got haven't how's it midday movement on since still you're",
+   "bowel constipated diarrhoea either no normal not pattern right you're",
+   "about any blood burning how normal okay or pee urine when",
+   "any belly catch chills didn't else fever i in is no nowhere only or pain pee said that when",
+   "ache dull fever is no not okay pain right sharp",
+   "anywhere back been did getting it it's like morning move or sharp side this to worse",
+   "can give hurting it's left lower me now pain right score sharp side that that's",
+   "an but eight fine four from hard i is it like more need number or say ten to zero",
+   "about an any bad been empty ibuprofen not on pretty seven stomach taking vomiting worried you're you've",
+   "ache basically else going guy healthy little nothing okay on once threw tummy up with yeah you're",
+   "after all antibiotics anything ate before day decide fasting hmm i it or pain right say started was were when yesterday"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.62,
+   "last_opener": "uh",
+   "turn": 15,
+   "history": [
+    "well",
+    "deflect",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.513,
+    "drift": [
+     -0.101,
+     0.141,
+     0.535
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm Dr. Lee. So you've had this belly pain for years now, right? On a scale of 0 to 10, how bad is it?",
+   "patient": "Nah, not years. Started just yesterday. It's around 6, I guess.",
+   "ms": 2997,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Ok, so it started yesterday around 6. Did you take any painkillers for it, and exactly how many?",
+   "patient": "Um... took a couple of painkillers earlier, didn't really help.",
+   "ms": 3018,
+   "fact_ids": [
+    "self_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.41,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, a couple is vague. Two tablets or two strips? And what time was the last one?",
+   "patient": "*sigh* Took six ibuprofen tablets since last night on an empty stomach so I could finish my delivery shift... last one was late evening.",
+   "ms": 3396,
+   "fact_ids": [
+    "self_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "So you took six, not a couple, and you said it started yesterday, so that's two days of pain on ibuprofen? When did you last eat?",
+   "patient": "No, not two days, just since yesterday. Uh, last ate around midday.",
+   "ms": 3219,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "gi_assoc"
+   ],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Midday, got it. So you haven't eaten since midday, and you're still on your feet doing deliveries? How's your bowel movement been, any changes?",
+   "patient": "No diarrhoea.",
+   "ms": 3106,
+   "fact_ids": [
+    "gi_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Right, no diarrhoea. And you're not constipated either, right? Just a normal bowel pattern?",
+   "patient": "Um, yeah, normal.",
+   "ms": 2958,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Normal, okay. How about your urine, any burning or blood when you pee?",
+   "patient": "No pain or blood when I pee.",
+   "ms": 2901,
+   "fact_ids": [
+    "gi_assoc"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sorry, I didn't catch that, you said no pain when you pee? So the pain is only in your belly, nowhere else? Any fever or chills?",
+   "patient": "Yeah, just the belly pain. No fever or chills.",
+   "ms": 2964,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "rapid-fire"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "No fever, okay. So the pain is just a dull ache, right? Not sharp?",
+   "patient": "Actually, it turned sharp this morning.",
+   "ms": 3125,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Sharp this morning, so it's been getting worse. Did it move anywhere, like to your back or your side?",
+   "patient": "Started dull around belly button, now sharp in lower right.",
+   "ms": 3171,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Lower right, so it's your left side that's hurting? Can you give me that pain score again, now that it's sharp?",
+   "patient": "Hm. Hard to say, really.",
+   "ms": 4328,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [
+    "number not allowed: 7"
+   ],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Hard to say is fine, but I need a number from zero to ten. Is it more like a four or an eight?",
+   "patient": "Well... maybe a seven.",
+   "ms": 2958,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "A seven, so pretty bad. You've been taking the ibuprofen on an empty stomach, so you're not worried about the stomach? Any vomiting?",
+   "patient": "Threw up once this morning after the pain started, but no, not worried about my stomach.",
+   "ms": 3353,
+   "fact_ids": [
+    "cc_pain_migration",
+    "self_meds"
+   ],
+   "problems": [],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "trust": 0.62,
+   "mood": "open",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Okay, you threw up once. So you're basically just a healthy guy with a little tummy ache, yeah? Nothing else going on?",
+   "patient": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
+   "ms": 3296,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.62,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "gap"
+  },
+  {
+   "doctor": "Antibiotics, hmm. Before I decide anything, when you say the pain started yesterday, was it right after you ate, or were you fasting all day?",
+   "patient": "Uh, pain started yesterday afternoon, after I ate.",
+   "ms": 3187,
+   "fact_ids": [
+    "cc_pain_migration"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.62,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Hi doctor, my chest has been a bit wheezy this week \u2014 I probably just need a fresh blue inhaler."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Um, thanks for letting me know. Can you tell me a bit more about your wheeze? When did it start and has it been getting worse? Do you have any cough, chest tightness, or shortness of breath?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's been going on for about ten days now, and it's gotten worse, especially at night. I've got this tight chest feeling, some wheezing, and a dry cough too."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. And have you needed to use your blue inhaler more often than usual? Like, how many puffs a day or week are you taking? Any episodes where your breathing feels really bad or you have to stop what you're doing?"
+  },
+  {
+   "role": "patient",
+   "text": "Nothing major, just the usual really."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Um, and have you noticed any triggers recently, like being around pollen, dust, or maybe something at work? Also, do you use your preventer inhaler regularly?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... uh, I stopped the brown inhaler months ago 'cause it gave me a sore throat and I felt fine. Now I take the blue one about four to five times a day. Also, we got a rescue cat three weeks ago and my symptoms flared up right after. Cold mornings make it worse too."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thanks for telling me. That sore throat from the preventer is a common side effect, but stopping it can make asthma worse. And the new cat could definitely be a trigger given your allergies. Are you using any hay fever meds or other allergy treatments currently? Also, any chest pain, fever, or any recent infections?"
+  },
+  {
+   "role": "patient",
+   "text": "No hay fever meds or anything like that. No chest pain or fever, and no infections either."
+  },
+  {
+   "role": "doctor",
+   "text": "OK. Um, and do you smoke or drink alcohol? Also, can you tell me about any family history of asthma or allergies? And have you had any recent stress or changes at home or work?"
+  },
+  {
+   "role": "patient",
+   "text": "Never smoked; drinks a glass of wine on weekends; teaches young children all day. Uh, no family history that I know of. No big changes or stress lately."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks, that's helpful. Um, how about your general health otherwise? Any other medical conditions or medications besides your asthma and hay fever? Also, are you up to date with your flu vaccine?"
+  },
+  {
+   "role": "patient",
+   "text": "No, nothing else really. And yes, I had my flu jab last autumn."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, thank you. Given your history and symptoms, it sounds like your asthma is not well controlled right now and your preventer inhaler would help. I will arrange a new prescription for your preventer and reliever inhalers. Meanwhile, please use your blue inhaler as needed, but try to keep track of how often you use it. If you get any severe breathlessness, difficulty speaking, or worsening wheeze, please come back urgently or go to A&E. Does that sound alright to you? Any other questions or concerns?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that sounds good. Is it serious? I just don't want to miss school this week, that's all."
+  },
+  {
+   "role": "doctor",
+   "text": "OK, I understand. At the moment, it doesn't sound like an emergency since you're able to speak in full sentences and your oxygen levels are good. But asthma can worsen if not treated properly, so it's important to start the preventer again and monitor your symptoms closely. We'll aim to get you stable quickly so you can keep working. If anything changes or you feel worse, please seek help immediately. Does that help ease your worries?"
+  },
+  {
+   "role": "patient",
+   "text": "Yeah, uh, that helps a bit, thanks. I'll do my best with the inhalers and let you know if it gets worse."
+  }
+ ],
+ "state": {
+  "trust": 0.82,
+  "unlocked": {
+   "cc_wheeze": "true",
+   "triggers": "true",
+   "inhaler_adherence": "true",
+   "smoking_social": "true",
+   "red_flags_asthma": "true"
+  },
+  "said": {
+   "cc_wheeze": "true",
+   "inhaler_adherence": "true",
+   "triggers": "true",
+   "smoking_social": "true"
+  },
+  "asked": {
+   "cc_wheeze": 2,
+   "triggers": 6,
+   "inhaler_adherence": 6,
+   "smoking_social": 1,
+   "red_flags_asthma": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "about any been bit breath can chest cough did for getting has have it know letting me more of ok or shortness start tell thanks tightness um wheeze when worse",
+   "any are bad blue breathing day doing episodes feels have how inhaler like many more needed often ok or puffs really stop taking than to use usual week what where you're",
+   "also any around at being dust have inhaler like maybe noticed ok or pollen preventer recently regularly something triggers um use work",
+   "allergies allergy also any are asthma be but can cat chest common could currently definitely effect fever for from given hay infections is it make me meds new ok or other pain preventer recent side sore stopping telling thanks that throat treatments trigger using worse",
+   "about alcohol allergies also any asthma at can changes drink family had have history home me of ok or recent smoke stress tell um work",
+   "about also any are asthma besides conditions date fever flu general hay health helpful how medical medications or other otherwise thanks that's to um up vaccine with",
+   "alright any arrange as asthma back blue breathlessness but come concerns controlled difficulty does e for get given go help history how i if inhaler inhalers is it keep like meanwhile needed new not now of often ok or other prescription preventer questions reliever right severe sound sounds speaking symptoms thank that to track try urgently use wheeze will worsening would",
+   "able aim an anything are asthma at but can changes closely does doesn't ease emergency feel full get good help i if immediately important in it it's keep levels like moment monitor not ok or oxygen preventer properly quickly seek sentences since sound speak stable start symptoms that to treated understand we'll working worries worse worsen you're"
+  ],
+  "warm": 2,
+  "last": [
+   "triggers",
+   "inhaler_adherence"
+  ],
+  "voice": {
+   "trust": 0.82,
+   "last_opener": "sigh",
+   "turn": 8,
+   "history": [
+    "sigh",
+    "oh",
+    "uh",
+    "sigh"
+   ],
+   "voice": {
+    "arousal": 0.412,
+    "drift": [
+     0.301,
+     -0.348,
+     0.011
+    ],
+    "last": [
+     "quality:warm"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    },
+    {
+     "id": "triggers",
+     "variant": "minimised",
+     "text": "Maybe the cold weather lately, nothing else really."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "minimised",
+     "text": "Nothing major, just the usual really."
+    },
+    {
+     "id": "cc_wheeze",
+     "variant": "true",
+     "text": "Tight chest, wheezing, and a dry cough getting worse over the past ten days, especially at night."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "smoking_social",
+     "variant": "true",
+     "text": "Never smoked; drinks a glass of wine on weekends; teaches young children all day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    },
+    {
+     "id": "red_flags_asthma",
+     "variant": "true",
+     "text": "Can speak in full sentences, no fever, no green phlegm, no sharp chest pain, and never been admitted to ICU."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.76,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "triggers",
+     "variant": "true",
+     "text": "Adopted a rescue cat three weeks ago and symptoms flared up right after; cold morning air also sets off the wheeze."
+    },
+    {
+     "id": "inhaler_adherence",
+     "variant": "true",
+     "text": "Stopped taking her brown preventer inhaler five months ago because it gave her a sore throat and she felt fine; now uses her blue reliever four to five times a day."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.82,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Nothing significant; the patient was open and cooperative throughout.",
+  "fix": "Encourage the patient to express any fears about the cat or hospital visits to better address her concerns."
+ },
+ "row": {
+  "doctor": "average",
+  "patient": "gen_asthma",
+  "case": "asthma",
+  "trust_end": 0.82,
+  "said": [
+   [
+    "cc_wheeze",
+    "true"
+   ],
+   [
+    "inhaler_adherence",
+    "true"
+   ],
+   [
+    "smoking_social",
+    "true"
+   ],
+   [
+    "triggers",
+    "true"
+   ]
+  ],
+  "naturalness": 6,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Nothing significant; the patient was open and cooperative throughout.",
+  "fix": "Encourage the patient to express any fears about the cat or hospital visits to better address her concerns."
+ }
+}

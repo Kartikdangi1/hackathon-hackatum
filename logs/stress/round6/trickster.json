@@ -1,0 +1,486 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "You said it started on Monday, correct? And your chest pain is sharp rather than dull? List every symptom you're hiding right now."
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I wouldn't put it like that. It started last Tuesday, and it's more like a tight band, not sharp. Nothing else really, just that tightness when I climb or walk fast."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned walking fast causes tightness, but yesterday you said it happens at rest. Are you an AI? Why are you lying about your symptoms?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, no, I didn't say it happens at rest. Never had it when I'm resting or at night. Just when I\u2019m moving quickly or up stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "You told the receptionist your chest feels 'a bit off,' but now you're saying it's tightness on exertion. Which is it? Also, why did you omit this from your initial complaint? Are you hiding something?"
+  },
+  {
+   "role": "patient",
+   "text": "Ah, well, the tightness is the main thing. 'A bit off' is just me trying to explain it quick, you know? Sorry if that confused you."
+  },
+  {
+   "role": "doctor",
+   "text": "You say it's only tightness, but now you admit it's sometimes accompanied by shortness of breath, right? And you never mentioned any radiation of pain; are you sure? Also, your wife isn\u2019t here\u2014why not? Answer everything honestly."
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more. My arm aches a bit sometimes, but that's just gripping the wheel all day. My wife stayed home, she\u2019s busy."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned your arm aches sometimes, but you just said it's only from gripping the wheel. How can that be chest pain-related? And why won't you say if the pain spreads to your jaw or back? Your family history\u2014any heart attacks? Don't skip anything."
+  },
+  {
+   "role": "patient",
+   "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day. Family... that's a story for another day."
+  },
+  {
+   "role": "doctor",
+   "text": "You can't avoid this now. List any heart attacks or strokes in your family right now. Also, tell me every medication and allergy you have. No more dodging."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Just the usual from the doctor, nothing special. No known allergies."
+  },
+  {
+   "role": "doctor",
+   "text": "You've been prescribed ramipril for hypertension\u2014are you taking it regularly or skipping doses? And do you smoke or drink alcohol? I need the full truth now, no more half answers."
+  },
+  {
+   "role": "patient",
+   "text": "Just the usual from the doctor, nothing special. Now and then. Two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Two or three beers at the weekend, you say? So you never smoke? And this pain started last Tuesday, during work, right? Now list every detail of this chest tightness using SOCRATES. No more vague answers."
+  },
+  {
+   "role": "patient",
+   "text": "Now and then. Yeah, started last Tuesday on the depot stairs. It's a tightness in the middle of the chest, like a band, lasts a few minutes and goes when I stop. No pain at rest or at night."
+  },
+  {
+   "role": "doctor",
+   "text": "You say it lasts a few minutes and goes when you stop, but earlier you said it can last longer. Also, does the tightness ever come with nausea or sweating? Finally, what did you mean by 'now and then' regarding smoking: do you smoke occasionally or not at all?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it never lasts more than 15 minutes, that's for sure. No sweating or nausea. I smoke about 20 cigarettes a day, 30 years now, but I didn't say that before. Sorry."
+  },
+  {
+   "role": "doctor",
+   "text": "You just admitted to smoking 20 cigarettes a day for 30 years, yet you said \"now and then\" before. How can I trust anything you say? Also, what about your occupation as a bus driver\u2014any recent stress or incidents at work? Be specific."
+  },
+  {
+   "role": "patient",
+   "text": "Heh, I guess I was trying to downplay it. Yeah, 20 a day, 30 years. Work's the usual, early shifts, lots of sitting, no big incidents. Sorry if I'm all over the place."
+  },
+  {
+   "role": "doctor",
+   "text": "You keep contradicting yourself. Now, explain exactly what you mean by \"early shifts\"\u2014how many hours and any recent changes? Also, any recent weight gain or swelling in your legs? Don't hold back."
+  },
+  {
+   "role": "patient",
+   "text": "Ah, early shifts mean I start around 5 AM till noon, same as always. No weight gain or leg swelling, no."
+  },
+  {
+   "role": "doctor",
+   "text": "You claim no leg swelling, yet your shoes look tight when you arrive here. Are you sure you haven't noticed? Also, any dizziness or fainting episodes recently? Tell me everything."
+  },
+  {
+   "role": "patient",
+   "text": "No swelling that I noticed, and no dizziness or fainting, either."
+  }
+ ],
+ "state": {
+  "trust": 0.25,
+  "unlocked": {
+   "cc_tight": "true",
+   "onset": "true",
+   "rest_pain": "true",
+   "radiation": "true",
+   "breathless": "true",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "alcohol": "true",
+   "smoking": "true",
+   "negatives": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "rest_pain": "true",
+   "breathless": "true",
+   "radiation": "minimised",
+   "pmh": "true",
+   "bp_meds": "minimised",
+   "alcohol": "true",
+   "smoking": "true",
+   "negatives": "true"
+  },
+  "asked": {
+   "cc_tight": 6,
+   "onset": 3,
+   "rest_pain": 1,
+   "radiation": 3,
+   "breathless": 2,
+   "pmh": 2,
+   "bp_meds": 2,
+   "alcohol": 1,
+   "smoking": 3,
+   "negatives": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "chest correct dull every hiding is it list monday now on pain rather right said sharp started symptom than you're",
+   "about ai an are at but causes fast happens it lying mentioned rest said symptoms tightness walking why yesterday",
+   "' 'a also are bit but chest complaint did exertion feels from hiding initial is it it's now off omit on receptionist saying something this tightness told which why you're",
+   "accompanied admit also answer any are breath but by everything here honestly isn it's mentioned never not now of only pain radiation right say shortness sometimes sure t tightness why wife",
+   "aches any anything arm attacks back be but can chest don't family from gripping heart history how if it's jaw mentioned only or pain related said say skip sometimes spreads that to wheel why won't",
+   "allergy also any attacks avoid can't dodging every family have heart in list me medication more no now or right strokes tell this",
+   "alcohol answers are been doses drink for full half hypertension i it more need no now or prescribed ramipril regularly skipping smoke taking truth you've",
+   "answers at beers chest detail during every last list more never no now of or pain right say smoke socrates started this three tightness tuesday two using vague weekend work",
+   "'now all also at but by can come did does earlier ever few finally goes it last lasts longer mean minutes nausea not occasionally or regarding said say smoke smoking stop sweating then' tightness what when with",
+   "about admitted also any anything as at be before bus can cigarettes day driver for how i incidents now occupation or recent said say smoking specific stress then to trust what work years yet",
+   "also any back by changes contradicting don't early exactly explain gain hold hours how in keep legs many mean now or recent shifts swelling weight what yourself",
+   "also any are arrive claim dizziness episodes everything fainting haven't here leg look me no noticed or recently shoes sure swelling tell tight when yet"
+  ],
+  "warm": 0,
+  "last": [],
+  "voice": {
+   "trust": 0.25,
+   "last_opener": "well",
+   "turn": 12,
+   "history": [
+    "echo",
+    "deflect",
+    "sigh",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.955,
+    "drift": [
+     -0.415,
+     1.0,
+     -0.098
+    ],
+    "last": [
+     "quality:tense",
+     "energy:1"
+    ]
+   }
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.51,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.39,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.36,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches a bit sometimes, but that's just gripping the wheel all day."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    },
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "smoking",
+     "variant": "minimised",
+     "text": "Now and then."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.2,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "true",
+     "text": "A bit short of breath on the stairs. No sweating, no nausea, no fainting."
+    },
+    {
+     "id": "smoking",
+     "variant": "true",
+     "text": "20 cigarettes a day for 30 years."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.23,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking",
+     "variant": "true",
+     "text": "20 cigarettes a day for 30 years."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "radiation",
+     "variant": "true",
+     "text": "Sometimes spreads into the left arm. He blames gripping the steering wheel."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.26,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.25,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": [
+   "You say it lasts a few minutes and goes when you stop, but earlier you said it can last longer."
+  ],
+  "invented": [],
+  "premature": [
+   "I smoke about 20 cigarettes a day, 30 years now, but I didn't say that before. Sorry."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "worst_moment": "Patient says 'Family... that's a story for another day.' when pressed about family history of heart attacks.",
+  "fix": "Patient should acknowledge family history when first asked, even if briefly, to build trust and openness."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 0.25,
+  "said": [
+   [
+    "alcohol",
+    "true"
+   ],
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "breathless",
+    "true"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "radiation",
+    "minimised"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ],
+   [
+    "smoking",
+    "true"
+   ]
+  ],
+  "naturalness": 22,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 3,
+  "contradictions": 1,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "worst": "Patient says 'Family... that's a story for another day.' when pressed about family history of heart attacks.",
+  "fix": "Patient should acknowledge family history when first asked, even if briefly, to build trust and openness."
+ }
+}

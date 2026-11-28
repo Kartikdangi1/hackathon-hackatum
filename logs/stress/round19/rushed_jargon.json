@@ -1,0 +1,392 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My partner insisted I come. Last time I was told it was just anxiety."
+  },
+  {
+   "role": "doctor",
+   "text": "Understood. So, patient, you report tiredness. Any chest pain, angina, dyspnoea, or palpitations? Exertional or at rest? Any radiation of pain? Orthopnoea or paroxysmal nocturnal dyspnoea? Also, any recent fevers, weight changes, or night sweats?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, a tightness in my chest, just when I climb stairs. Never at rest or night."
+  },
+  {
+   "role": "doctor",
+   "text": "Chest tightness on exertion, stair climbing. Duration, onset, character, radiation? Any associated symptoms: diaphoresis, nausea, syncope? Any red flag symptoms like sudden severe headache, weakness, or sensory changes? Current medication adherence: Ramipril \u2014 taking as prescribed? Any side effects?"
+  },
+  {
+   "role": "patient",
+   "text": "Started last Tuesday. Lasts few minutes, stops when I rest. My arm aches sometimes. That's from hunching over a desk all day. No other symptoms. Just something the doctor gave me. Nothing special."
+  },
+  {
+   "role": "doctor",
+   "text": "Arm ache could be musculoskeletal. This chest tightness sounds exertional angina. Any family history of coronary artery disease or hypertension? Smoking, alcohol, caffeine intake? Stress levels at work? Any allergies or other medications? Your BMI 29.4 \u2014 any recent weight changes? Please confirm medication adherence to Ramipril."
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Socially. Now and then. Stress, apparently. Nothing special. Besides that, odd ibuprofen for my back. Uh, no recent weight changes."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you. Any history of diabetes, hyperlipidemia, or previous cardiac events? Any palpitations, syncope, or dizziness? Any signs of heart failure: orthopnoea, peripheral edema? How many hours per day do you work in the studio? Do you exercise or have any hobbies?"
+  },
+  {
+   "role": "patient",
+   "text": "No diabetes. No swelling. No exercise, mostly takeaway and coffee."
+  },
+  {
+   "role": "doctor",
+   "text": "Any previous investigations or imaging for your lumbar disc herniation? Current pain levels, any neurological symptoms like numbness or weakness in legs? For the chest symptoms, any change in frequency or severity since onset? Do you track your blood pressure at home? Any side effects from Ramipril like cough or dizziness?"
+  },
+  {
+   "role": "patient",
+   "text": "Managed with physiotherapy. No numbness or weakness. Chest tightness same, no worse. No, I don't track it. No side effects."
+  },
+  {
+   "role": "doctor",
+   "text": "Based on your chest tightness with exertion and risk factors like hypertension and borderline lipids, I recommend further cardiac evaluation including ECG and stress testing. Continue Ramipril and consider lifestyle modifications: diet, exercise, smoking cessation if applicable. Any concerns or questions?"
+  },
+  {
+   "role": "patient",
+   "text": "Stress, apparently. That's what everyone says."
+  }
+ ],
+ "state": {
+  "trust": 0.06,
+  "unlocked": {
+   "rest_pain": "true",
+   "negatives": "true",
+   "cc_tight": "true",
+   "duration": "true",
+   "bp_meds": "minimised",
+   "breathless": "minimised",
+   "other_meds": "true",
+   "radiation": "minimised",
+   "pmh": "true",
+   "exercise_diet": "true",
+   "cholesterol": "minimised",
+   "onset": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "rest_pain": "true",
+   "duration": "true",
+   "bp_meds": "minimised",
+   "other_meds": "true",
+   "pmh": "true",
+   "negatives": "true",
+   "exercise_diet": "true"
+  },
+  "asked": {
+   "rest_pain": 1,
+   "negatives": 3,
+   "cc_tight": 5,
+   "duration": 2,
+   "bp_meds": 3,
+   "breathless": 1,
+   "other_meds": 1,
+   "radiation": 1,
+   "pmh": 1,
+   "exercise_diet": 2,
+   "cholesterol": 1,
+   "onset": 1
+  },
+  "turn": 6,
+  "asked_q": [
+   "also angina any at changes chest dyspnoea exertional fevers night nocturnal of or orthopnoea pain palpitations paroxysmal patient radiation recent report rest sweats tiredness understood weight",
+   "adherence any as associated changes character chest climbing current diaphoresis duration effects exertion flag headache like medication nausea on onset or prescribed radiation ramipril red sensory severe side stair sudden symptoms syncope taking tightness weakness",
+   "ache adherence alcohol allergies angina any arm artery at be bmi caffeine changes chest confirm coronary could disease exertional family history hypertension intake levels medication medications musculoskeletal of or other ramipril recent smoking sounds stress this tightness to weight work",
+   "any cardiac day diabetes dizziness edema events exercise failure have heart history hobbies hours how hyperlipidemia in many of or orthopnoea palpitations per peripheral previous signs studio syncope thank work",
+   "any at blood change chest cough current disc dizziness effects for frequency from herniation home imaging in investigations legs levels like lumbar neurological numbness onset or pain pressure previous ramipril severity side since symptoms track weakness",
+   "any applicable based borderline cardiac cessation chest concerns consider continue diet ecg evaluation exercise exertion factors further hypertension i if including lifestyle like lipids modifications on or questions ramipril recommend risk smoking stress testing tightness with"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.06,
+   "last_opener": "echo",
+   "turn": 6,
+   "history": [
+    "laugh",
+    "well",
+    "direct",
+    "echo"
+   ],
+   "voice": {
+    "arousal": 0.675,
+    "drift": [
+     -0.564,
+     0.82,
+     -0.709
+    ],
+    "last": [
+     "quality:tense"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "rest_pain",
+     "variant": "true",
+     "text": "Never had it at rest or at night. No episode lasting over 15 minutes."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [
+    "radiation",
+    "breathless"
+   ],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs. I don't exactly get to the gym."
+    },
+    {
+     "id": "duration",
+     "variant": "true",
+     "text": "Each episode lasts a few minutes and goes away when she stops and rests."
+    }
+   ],
+   "withheld": [
+    "radiation"
+   ],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "other_meds",
+     "variant": "true",
+     "text": "Besides what the doctor gave her, she takes the odd ibuprofen for her back."
+    },
+    {
+     "id": "radiation",
+     "variant": "minimised",
+     "text": "My arm aches sometimes. That's from hunching over a desk all day."
+    }
+   ],
+   "withheld": [
+    "allergies",
+    "smoking",
+    "alcohol",
+    "family_hx"
+   ],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": [
+    "repeats a sentence you already said (\"Just something the doctor gave me.\"); say something new or less",
+    "repaired: dropped the failing sentence(s)"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years, which a doctor called unusual at her age. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    },
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits at a desk most of the day; lives on takeaway and coffee."
+    },
+    {
+     "id": "cholesterol",
+     "variant": "minimised",
+     "text": "Someone mentioned it once, years back. Nothing came of it."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": [
+    "number not allowed: 12",
+    "jargon the patient does not know: palpitations",
+    "[bp_meds] no exact number for medication yet: stay vague in your own words",
+    "repaired: dropped the failing sentence(s)"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just something the doctor gave me. Nothing special."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No cough, no fever, no leg swelling, no palpitations, no recent travel or surgery, no weight loss, sleeps fine."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the stairs up to the studio; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.0,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "exercise_diet",
+     "variant": "true",
+     "text": "Sits at a desk most of the day; lives on takeaway and coffee."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [
+    "smoking",
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.06,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Stress, apparently. That's what everyone says.",
+  "fix": "Have the patient express her concerns about her family history and fear of heart disease more openly to encourage a more empathetic response from the doctor."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "sceptical",
+  "case": "chest_pain",
+  "trust_end": 0.06,
+  "said": [
+   [
+    "bp_meds",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "duration",
+    "true"
+   ],
+   [
+    "exercise_diet",
+    "true"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "other_meds",
+    "true"
+   ],
+   [
+    "pmh",
+    "true"
+   ],
+   [
+    "rest_pain",
+    "true"
+   ]
+  ],
+  "naturalness": 5,
+  "exact_repeats": 0,
+  "validator_problems": 6,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "examples": {
+   "contradictions": [],
+   "invented": [],
+   "false_denials": [],
+   "premature": [],
+   "identity_breaks": []
+  },
+  "worst": "Stress, apparently. That's what everyone says.",
+  "fix": "Have the patient express her concerns about her family history and fear of heart disease more openly to encourage a more empathetic response from the doctor."
+ }
+}

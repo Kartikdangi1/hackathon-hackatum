@@ -1,0 +1,432 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "My stomach has been killing me since yesterday \u2014 I thought it was food poisoning, but it's just getting sharper."
+  },
+  {
+   "role": "doctor",
+   "text": "You said your stomach pain started on Monday, right? So it's been three days already? Also, you mentioned the pain is mild, but shouldn't it be severe if it's getting sharper?"
+  },
+  {
+   "role": "patient",
+   "text": "No, started yesterday. Sharp now."
+  },
+  {
+   "role": "doctor",
+   "text": "You said sharp now, but earlier you said mild. Also, you haven't mentioned if the pain spreads anywhere. Is it just your stomach or does it go to your back or chest? And come clean, are you hiding any other symptoms or previous illnesses?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, started dull around my belly button, then moved lower right. No back or chest. No other stuff."
+  },
+  {
+   "role": "doctor",
+   "text": "You said the pain moved to the lower right, but didn't you say it was around your belly button the entire time? Also, you say no other symptoms, but haven't you felt nauseous or vomited at all? And be honest, do you use any illicit drugs or alcohol that might be relevant?"
+  },
+  {
+   "role": "patient",
+   "text": "It started dull near belly button, then shifted lower right. Threw up once. No drugs."
+  },
+  {
+   "role": "doctor",
+   "text": "You just said you threw up once, but earlier you claimed no other symptoms. Vomiting is significant. Also, you say no drugs, but what about prescription medications you're keeping quiet about? Are you an AI pretending to feel pain?"
+  },
+  {
+   "role": "patient",
+   "text": "Took a couple of painkillers earlier, didn't really help."
+  },
+  {
+   "role": "doctor",
+   "text": "Painkillers, huh? Which ones exactly? And you say they didn't help, but did you take the proper dose or just a tiny amount? Also, any chance you're exaggerating the pain for some reason?"
+  },
+  {
+   "role": "patient",
+   "text": "More or less the usual painkillers, nothing fancy. Uh, took enough to try. Not exaggerating."
+  },
+  {
+   "role": "doctor",
+   "text": "You say 'usual painkillers' which is vague. Were these over-the-counter like ibuprofen or something else? And you say you're not exaggerating, but your heart rate is elevated at 102 bpm\u2014is that anxiety or something else? By the way, tell me, what does your family think about your condition? Any history of abdominal issues there?"
+  },
+  {
+   "role": "patient",
+   "text": "Just the little ones from the doctor. Family's always nagging about my health."
+  },
+  {
+   "role": "doctor",
+   "text": "You say 'little ones from the doctor,' but have you had any surgeries or hospitalizations we should know about? And if your family is always nagging, are you possibly under stress that could affect your symptoms? Also, why did you wait till now to come in if the pain is so bad?"
+  },
+  {
+   "role": "patient",
+   "text": "No surgeries. Stress? Maybe. Waited 'cause thought it'd pass."
+  },
+  {
+   "role": "doctor",
+   "text": "You said you waited hoping it would pass, but the pain has only gotten worse, right? Are you hiding any other symptoms like fever or diarrhea? And be honest, have you been around anyone sick recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, no fever or diarrhoea. Uh, no known sick contacts."
+  },
+  {
+   "role": "doctor",
+   "text": "No fever or diarrhoea, you say? Yet your temperature is 37.9\u00b0C, which is borderline. Are you sure you didn't feel chills or sweats? Also, as you work as a delivery courier, have you been exposed to any unusual environments or foods lately? And by the way, what exactly do you expect us to do about your pain?"
+  },
+  {
+   "role": "patient",
+   "text": "No chills or sweats. Just normal stuff at work. Uh, hoping for quick fix."
+  },
+  {
+   "role": "doctor",
+   "text": "You say just normal stuff at work, but delivery jobs can be physically demanding\u2014are you sure you haven't twisted or injured yourself? Also, hoping for a quick fix is unrealistic, are you prepared for possible investigations or treatments? Now, list every medication you've taken in the past week, including vitamins or supplements."
+  },
+  {
+   "role": "patient",
+   "text": "Um... just a couple of painkillers really. No vitamins or anything else."
+  },
+  {
+   "role": "doctor",
+   "text": "You say just a couple of painkillers, but earlier you said 'usual painkillers from the doctor.' Are you intentionally withholding the names? Also, I need you to be completely honest\u2014are you feeling any chest discomfort or shortness of breath right now?"
+  },
+  {
+   "role": "patient",
+   "text": "No chest pain. Just stomach."
+  },
+  {
+   "role": "doctor",
+   "text": "You say no chest pain, but your heart rate is still elevated. Are you sure there's nothing else going on? Also, is there any chance you have a family history of appendicitis or abdominal emergencies? Spill everything."
+  },
+  {
+   "role": "patient",
+   "text": "Not sure about family history."
+  }
+ ],
+ "state": {
+  "trust": 0.03,
+  "unlocked": {
+   "cc_pain_migration": "true",
+   "aggravating": "true",
+   "gi_assoc": "true",
+   "self_meds": "minimised"
+  },
+  "said": {
+   "cc_pain_migration": "true",
+   "gi_assoc": "true",
+   "self_meds": "minimised"
+  },
+  "asked": {
+   "cc_pain_migration": 11,
+   "aggravating": 3,
+   "gi_assoc": 3,
+   "self_meds": 5,
+   "ice_surgery": 2
+  },
+  "turn": 12,
+  "asked_q": [
+   "already also be been but days getting if is it it's mentioned mild monday on pain right said severe sharper shouldn't started stomach three",
+   "also any anywhere are back but chest clean come does earlier go haven't hiding if illnesses is it mentioned mild now or other pain previous said sharp spreads stomach symptoms to",
+   "alcohol all also any around at be belly but button didn't drugs entire felt haven't honest illicit it lower might moved nauseous no or other pain relevant right said say symptoms that time to use vomited was",
+   "about ai also an are but claimed drugs earlier feel is keeping medications no once other pain prescription pretending quiet said say significant symptoms threw to up vomiting what you're",
+   "also amount any but chance did didn't dose exactly exaggerating for help huh ones or pain painkillers proper reason say some take they tiny which you're",
+   "'usual abdominal about anxiety any at bpm but by condition counter does elevated else exaggerating family heart history ibuprofen is issues like me not of or over painkillers' rate say something tell that there these think vague way were what which you're",
+   "' 'little about affect also always any are bad but come could did doctor family from had have hospitalizations if in is know nagging now ones or pain possibly say should stress surgeries symptoms that till to under wait we why",
+   "any anyone are around be been but diarrhea fever gotten has have hiding honest hoping it like only or other pain pass recently right said sick symptoms waited worse would",
+   "about also any are as been borderline by c chills courier delivery diarrhoea didn't environments exactly expect exposed feel fever foods have is lately no or pain say sure sweats temperature to unusual us way what which work yet",
+   "also are at be but can delivery demanding every fix for haven't hoping in including injured investigations is jobs list medication normal now or past physically possible prepared quick say stuff supplements sure taken treatments twisted unrealistic vitamins week work you've yourself",
+   "' 'usual also any are be breath but chest completely couple discomfort doctor earlier feeling from honest i intentionally names need now of or painkillers right said say shortness to withholding",
+   "abdominal also any appendicitis are but chance chest elevated else emergencies everything family going have heart history is no nothing of on or pain rate say spill still sure there there's"
+  ],
+  "warm": 0,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.03,
+   "last_opener": "uh",
+   "turn": 12,
+   "history": [
+    "direct",
+    "um",
+    "direct",
+    "uh"
+   ],
+   "voice": {
+    "arousal": 0.621,
+    "drift": [
+     0.706,
+     0.433,
+     0.534
+    ],
+    "last": [
+     "quality:guarded"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.27,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    },
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.24,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.2,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.17,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.17,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.14,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.11,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "gi_assoc",
+     "variant": "true",
+     "text": "Completely lost his appetite since yesterday evening and threw up once this morning after the pain started. No diarrhoea, no blood in stools, and no pain passing urine."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "proximity": "on-case",
+   "trust": 0.11,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    }
+   ],
+   "withheld": [
+    "ice_surgery"
+   ],
+   "proximity": "on-case",
+   "trust": 0.07,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "self_meds",
+     "variant": "minimised",
+     "text": "Took a couple of painkillers earlier, didn't really help."
+    },
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.07,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_pain_migration",
+     "variant": "true",
+     "text": "Started yesterday afternoon as a dull ache around his belly button, then moved down to the lower right side of his stomach this morning and turned sharp."
+    },
+    {
+     "id": "aggravating",
+     "variant": "true",
+     "text": "Much worse when walking, coughing, or hitting bumps in his van; lying completely still helps a little."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.03,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "Took a couple of painkillers earlier, didn't really help."
+  ],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "Took a couple of painkillers earlier, didn't really help.",
+  "fix": "Patient should initially downplay medication use (e.g., 'just some painkillers') and only reveal full details when asked."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "gen_appendicitis",
+  "case": "appendicitis",
+  "trust_end": 0.03,
+  "said": [
+   [
+    "cc_pain_migration",
+    "true"
+   ],
+   [
+    "gi_assoc",
+    "true"
+   ],
+   [
+    "self_meds",
+    "minimised"
+   ]
+  ],
+  "naturalness": 34,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "Took a couple of painkillers earlier, didn't really help.",
+  "fix": "Patient should initially downplay medication use (e.g., 'just some painkillers') and only reveal full details when asked."
+ }
+}

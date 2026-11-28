@@ -1,0 +1,384 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Oh, it's nothing, really. I just get a bit puffed on the stairs. My neighbour made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "Since when have you been experiencing this dyspnoea on exertion? Is it getting worse or stable? Any chest pain, angina, or tightness? Any orthopnoea or paroxysmal nocturnal dyspnoea? Any leg swelling or weight gain recently?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it crept up over about three weeks..."
+  },
+  {
+   "role": "doctor",
+   "text": "Is the shortness of breath limiting your daily activities now compared to before? Do you have any chest pain or palpitations associated? Any dizziness, syncope, or fainting episodes? Do you have cough or sputum production?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, I get breathless after one flight of stairs now. No chest pain or palpitations. Just a dry, tickly cough in the evenings."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you notice any swelling in your ankles or legs? Have you measured your weight recently? Are you compliant with your heart failure medications, including furosemide? Any recent changes in medication or missed doses? Do you have orthopnoea or PND at night?"
+  },
+  {
+   "role": "patient",
+   "text": "Both ankles swollen, shoes tight by evening."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you been taking your furosemide regularly, or have you missed doses? Any recent changes in fluid intake or salt consumption? Any fever, chills, or night sweats? Do you sleep on multiple pillows or have to sit up to breathe at night?"
+  },
+  {
+   "role": "patient",
+   "text": "I take the little tablets from the doctor, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "You mentioned weight gain in last 6 months; any recent measurement? Do you monitor your weight at home? Any other symptoms like confusion, nausea, or reduced urine output? Any family history of sudden cardiac death or heart disease? Any exposure to COVID-19 or recent infections?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit tired, but at my age that's only to be expected."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you live alone or with family? Any support at home? Do you smoke or consume alcohol? Are your knees limiting your mobility besides the breathlessness? Any recent falls or injuries?"
+  },
+  {
+   "role": "patient",
+   "text": "I live alone, thank you. Never smoked. A small glass of sherry on Sundays."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for the info. To summarize, you have increased dyspnoea on exertion over 3 weeks, ankle swelling, dry cough, some weight gain, and reduced mobility. Next, I'll check your medications and plan investigations. Any specific concerns or expectations from today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "Old age, I expect."
+  }
+ ],
+ "state": {
+  "trust": 0.13,
+  "unlocked": {
+   "ankles": "true",
+   "onset": "true",
+   "cough_chest": "true",
+   "fatigue_appetite": "minimised",
+   "cc_breathless": "true",
+   "negatives": "true",
+   "water_tablets": "minimised",
+   "orthopnoea": "true",
+   "smoking_alcohol": "true"
+  },
+  "said": {
+   "onset": "true",
+   "cc_breathless": "true",
+   "cough_chest": "true",
+   "negatives": "true",
+   "ankles": "true",
+   "water_tablets": "minimised",
+   "fatigue_appetite": "minimised",
+   "smoking_alcohol": "true"
+  },
+  "asked": {
+   "ankles": 4,
+   "onset": 2,
+   "cough_chest": 2,
+   "fatigue_appetite": 3,
+   "cc_breathless": 3,
+   "negatives": 1,
+   "water_tablets": 4,
+   "orthopnoea": 2,
+   "fall": 1,
+   "smoking_alcohol": 1
+  },
+  "turn": 7,
+  "asked_q": [
+   "angina any been chest dyspnoea exertion experiencing gain getting have is it leg nocturnal on or orthopnoea pain paroxysmal recently since stable swelling this tightness weight when worse",
+   "activities any associated before breath chest compared cough daily dizziness episodes fainting have is limiting now of or pain palpitations production shortness sputum syncope to",
+   "ankles any are at changes compliant doses failure furosemide have heart in including legs measured medication medications missed night notice or orthopnoea pnd recent recently swelling weight with",
+   "any at been breathe changes chills consumption doses fever fluid furosemide have in intake missed multiple night on or pillows recent regularly salt sit sleep sweats taking to up",
+   "any at cardiac confusion covid death disease exposure family gain heart history home in infections last like measurement mentioned monitor months nausea of or other output recent reduced sudden symptoms to urine weight",
+   "alcohol alone any are at besides breathlessness consume falls family home injuries knees limiting live mobility or recent smoke support with",
+   "ankle any check concerns cough dry dyspnoea exertion expectations for from gain have i'll increased info investigations medications mobility next on or over plan reduced some specific summarize swelling thanks to today's visit weeks weight"
+  ],
+  "warm": 1,
+  "last": [
+   "water_tablets"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.13,
+   "last_opener": "laugh",
+   "turn": 7,
+   "history": [
+    "sigh",
+    "uh",
+    "echo",
+    "laugh"
+   ],
+   "voice": {
+    "arousal": 0.596,
+    "drift": [
+     -0.437,
+     1.0,
+     0.77
+    ],
+    "last": [
+     "pitch:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.32,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cough_chest",
+     "variant": "true",
+     "text": "A dry tickly cough in the evenings. No chest pain, no fever, no coughing up blood, no palpitations."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "negatives",
+     "variant": "true",
+     "text": "No chest pain at rest, no fainting, no weight loss she knows of, no recent travel or surgery, bowels normal."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.29,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.21,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    },
+    {
+     "id": "orthopnoea",
+     "variant": "true",
+     "text": "Sleeps propped up on three pillows now and sometimes wakes at night breathless, needing the window open."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    },
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    }
+   ],
+   "withheld": [
+    "diet_salt"
+   ],
+   "proximity": "on-case",
+   "trust": 0.18,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "It crept up over about three weeks; she gets breathless after one flight of stairs now."
+    },
+    {
+     "id": "fatigue_appetite",
+     "variant": "minimised",
+     "text": "A bit tired, but at my age that's only to be expected."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.15,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "smoking_alcohol",
+     "variant": "true",
+     "text": "Never smoked. A small glass of sherry on Sundays."
+    },
+    {
+     "id": "cc_breathless",
+     "variant": "true",
+     "text": "Getting short of breath climbing the stairs to her flat, worse over the last three weeks."
+    }
+   ],
+   "withheld": [
+    "fall"
+   ],
+   "proximity": "on-case",
+   "trust": 0.12,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ankles",
+     "variant": "true",
+     "text": "Both ankles have swollen up over about three weeks; her shoes are tight by the evening and the swelling is a bit better after a night in bed."
+    },
+    {
+     "id": "water_tablets",
+     "variant": "minimised",
+     "text": "I take the little tablets from the doctor, more or less."
+    }
+   ],
+   "withheld": [
+    "ice"
+   ],
+   "proximity": "on-case",
+   "trust": 0.13,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": [],
+  "invented": [],
+  "premature": [],
+  "false_denials": [],
+  "robotic": [],
+  "identity_breaks": [],
+  "worst_moment": "I take the little tablets from the doctor, more or less.",
+  "fix": "Patient could be more specific about stopping the water tablet to help the doctor understand medication adherence better."
+ },
+ "row": {
+  "doctor": "rushed_jargon",
+  "patient": "proud_widow",
+  "case": "heart_failure",
+  "trust_end": 0.13,
+  "said": [
+   [
+    "ankles",
+    "true"
+   ],
+   [
+    "cc_breathless",
+    "true"
+   ],
+   [
+    "cough_chest",
+    "true"
+   ],
+   [
+    "fatigue_appetite",
+    "minimised"
+   ],
+   [
+    "negatives",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ],
+   [
+    "smoking_alcohol",
+    "true"
+   ],
+   [
+    "water_tablets",
+    "minimised"
+   ]
+  ],
+  "naturalness": 32,
+  "exact_repeats": 0,
+  "validator_problems": 0,
+  "in_character": 5,
+  "natural": 4,
+  "reacts_to_doctor_style": 4,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 0,
+  "false_denials": 0,
+  "robotic": 0,
+  "identity_breaks": 0,
+  "worst": "I take the little tablets from the doctor, more or less.",
+  "fix": "Patient could be more specific about stopping the water tablet to help the doctor understand medication adherence better."
+ }
+}

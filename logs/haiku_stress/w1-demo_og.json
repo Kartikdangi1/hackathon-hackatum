@@ -1,0 +1,438 @@
+{
+ "run_id": "w1-demo_og",
+ "patient": "demo_og",
+ "case": "demo_angina",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Hi, I'm Dr. Kim, I'm going to take a full history today. What brings you in?"
+  },
+  {
+   "role": "patient",
+   "text": "Well... it's a tightness."
+  },
+  {
+   "role": "doctor",
+   "text": "Can you describe the tightness for me? Where exactly is it, and when did it start?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, it's in the middle of my chest, like a band. Started last Tuesday."
+  },
+  {
+   "role": "doctor",
+   "text": "On a scale of 0 to 10, how severe is it at its worst, and does it spread anywhere, like your arm, jaw, or back?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I'd say about a 5, maybe. My arm aches a bit sometimes, probably just gripping the wheel all day."
+  },
+  {
+   "role": "doctor",
+   "text": "What makes it better or worse? Does exertion, stress, eating, or lying down change it?"
+  },
+  {
+   "role": "patient",
+   "text": "Walking fast or stairs bring it on. Rest makes it go away."
+  },
+  {
+   "role": "doctor",
+   "text": "How long does an episode last once it starts, and how often are you getting these episodes per week?"
+  },
+  {
+   "role": "patient",
+   "text": "A few minutes. Started last week."
+  },
+  {
+   "role": "doctor",
+   "text": "Any shortness of breath, sweating, nausea, palpitations, or light-headedness with these episodes?"
+  },
+  {
+   "role": "patient",
+   "text": "A bit puffed on stairs."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any other symptoms, such as sweating, nausea, or feeling faint, even when you are not exerting yourself?"
+  },
+  {
+   "role": "patient",
+   "text": "No, not at rest or night."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any medical conditions, and are you taking any medications right now? Please give names and doses if you know them."
+  },
+  {
+   "role": "patient",
+   "text": "The little white ones for the blood pressure. Rami-something. I take them, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you know the dose of the Rami-something tablets, and how often you take them? Also, any missed doses lately?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, Ramipril 5 mg, once a day. Forget about half the time on early shifts..."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you allergic to any medicines or anything else? And do you take anything over the counter or supplements, like aspirin or painkillers?"
+  },
+  {
+   "role": "patient",
+   "text": "No allergies. No regular painkillers or other tablets."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you smoke or vape, and if so how much per day and for how many years? Do you drink alcohol, and how many units per week?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Could you be more specific? How many cigarettes a day, and for how many years, and how many alcoholic drinks per week?"
+  },
+  {
+   "role": "patient",
+   "text": "I smoke about 20 a day, been at it for 30 years. Weekends I have two or three beers."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks. Any family history of heart disease, heart attacks, or high cholesterol, especially in a parent or sibling before age 60?"
+  },
+  {
+   "role": "patient",
+   "text": "*sigh* My father had a heart attack at 58. That\u2019s the age I\u2019m at now."
+  },
+  {
+   "role": "doctor",
+   "text": "What are you most worried this could be, and what are you hoping we do about it today?"
+  },
+  {
+   "role": "patient",
+   "text": "Um... I\u2019m worried it\u2019s my heart. Can I still drive Monday?"
+  },
+  {
+   "role": "doctor",
+   "text": "Let me summarise: central chest tightness for about a week, 5 out of 10, spreading to your arm, brought on by walking fast or stairs and relieved by rest, lasting a few minutes, with mild breathlessness on stairs. You smoke about 20 a day for 30 years, have high blood pressure on ramipril 5 mg that you miss sometimes, and your father had a heart attack at 58. Is that accurate, and have I missed anything?"
+  },
+  {
+   "role": "patient",
+   "text": "Yes, that\u2019s it."
+  }
+ ],
+ "state": {
+  "trust": 0.68,
+  "unlocked": {
+   "cc_tight": "true",
+   "radiation": "true",
+   "red_flags": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "family_hx": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "radiation": "minimised",
+   "red_flags": "true",
+   "bp_meds": "true",
+   "smoking": "true",
+   "family_hx": "true"
+  },
+  "asked": {
+   "cc_tight": 4,
+   "radiation": 2,
+   "red_flags": 2,
+   "bp_meds": 5,
+   "smoking": 2,
+   "family_hx": 2
+  },
+  "turn": 15,
+  "asked_q": [
+   "brings dr full going hi history i'm in kim take to today what",
+   "can describe did exactly for is it me start tightness when where",
+   "anywhere arm at back does how is it its jaw like of on or scale severe spread to worst",
+   "better change does down eating exertion it lying makes or stress what worse",
+   "an are does episode episodes getting how it last long often once per starts these week",
+   "any breath episodes headedness light nausea of or palpitations shortness sweating these with",
+   "any are as even exerting faint feeling have nausea not or other such sweating symptoms when yourself",
+   "any are conditions doses give have if know medical medications names now right taking them",
+   "also any dose doses how know lately missed of often rami something tablets take them",
+   "allergic any anything are aspirin counter else like medicines or over painkillers supplements take to",
+   "alcohol day drink for how if many much or per smoke units vape week years",
+   "alcoholic be cigarettes could day drinks for how many more per specific week years",
+   "age any attacks before cholesterol disease especially family heart high history in of or parent sibling thanks",
+   "about are be could hoping it most this today we what worried",
+   "about accurate anything arm at attack blood breathlessness brought by central chest day fast father few for had have heart high i is lasting let me mg mild minutes miss missed of on or out pressure ramipril relieved rest smoke sometimes spreading stairs summarise that tightness to walking week with years"
+  ],
+  "warm": 1,
+  "last": [
+   "radiation",
+   "bp_meds"
+  ],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.68,
+   "last_opener": "well",
+   "turn": 15,
+   "history": [
+    "direct",
+    "sigh",
+    "um",
+    "well"
+   ],
+   "voice": {
+    "arousal": 0.41,
+    "drift": [
+     0.507,
+     -0.151,
+     -0.977
+    ],
+    "last": [
+     "pitch:-1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Hi, I'm Dr. Kim, I'm going to take a full history today. What brings you in?",
+   "patient": "Well... it's a tightness.",
+   "ms": 3466,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.44,
+   "mood": "baseline",
+   "why": [
+    "open question",
+    "pressure"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Can you describe the tightness for me? Where exactly is it, and when did it start?",
+   "patient": "Uh, it's in the middle of my chest, like a band. Started last Tuesday.",
+   "ms": 3160,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.47,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "On a scale of 0 to 10, how severe is it at its worst, and does it spread anywhere, like your arm, jaw, or back?",
+   "patient": "Um... I'd say about a 5, maybe. My arm aches a bit sometimes, probably just gripping the wheel all day.",
+   "ms": 3540,
+   "fact_ids": [
+    "radiation"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What makes it better or worse? Does exertion, stress, eating, or lying down change it?",
+   "patient": "Walking fast or stairs bring it on. Rest makes it go away.",
+   "ms": 3156,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "How long does an episode last once it starts, and how often are you getting these episodes per week?",
+   "patient": "A few minutes. Started last week.",
+   "ms": 3188,
+   "fact_ids": [
+    "cc_tight"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Any shortness of breath, sweating, nausea, palpitations, or light-headedness with these episodes?",
+   "patient": "A bit puffed on stairs.",
+   "ms": 3014,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any other symptoms, such as sweating, nausea, or feeling faint, even when you are not exerting yourself?",
+   "patient": "No, not at rest or night.",
+   "ms": 3340,
+   "fact_ids": [
+    "red_flags"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any medical conditions, and are you taking any medications right now? Please give names and doses if you know them.",
+   "patient": "The little white ones for the blood pressure. Rami-something. I take them, mostly.",
+   "ms": 3568,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you know the dose of the Rami-something tablets, and how often you take them? Also, any missed doses lately?",
+   "patient": "Uh, Ramipril 5 mg, once a day. Forget about half the time on early shifts...",
+   "ms": 3412,
+   "fact_ids": [
+    "bp_meds"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you allergic to any medicines or anything else? And do you take anything over the counter or supplements, like aspirin or painkillers?",
+   "patient": "No allergies. No regular painkillers or other tablets.",
+   "ms": 3053,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you smoke or vape, and if so how much per day and for how many years? Do you drink alcohol, and how many units per week?",
+   "patient": "Now and then.",
+   "ms": 2916,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.56,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Could you be more specific? How many cigarettes a day, and for how many years, and how many alcoholic drinks per week?",
+   "patient": "I smoke about 20 a day, been at it for 30 years. Weekends I have two or three beers.",
+   "ms": 3302,
+   "fact_ids": [
+    "smoking"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.59,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thanks. Any family history of heart disease, heart attacks, or high cholesterol, especially in a parent or sibling before age 60?",
+   "patient": "*sigh* My father had a heart attack at 58. That\u2019s the age I\u2019m at now.",
+   "ms": 3247,
+   "fact_ids": [
+    "family_hx"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.59,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "What are you most worried this could be, and what are you hoping we do about it today?",
+   "patient": "Um... I\u2019m worried it\u2019s my heart. Can I still drive Monday?",
+   "ms": 3285,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Let me summarise: central chest tightness for about a week, 5 out of 10, spreading to your arm, brought on by walking fast or stairs and relieved by rest, lasting a few minutes, with mild breathlessness on stairs. You smoke about 20 a day for 30 years, have high blood pressure on ramipril 5 mg that you miss sometimes, and your father had a heart attack at 58. Is that accurate, and have I missed anything?",
+   "patient": "Yes, that\u2019s it.",
+   "ms": 2867,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.68,
+   "mood": "open",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

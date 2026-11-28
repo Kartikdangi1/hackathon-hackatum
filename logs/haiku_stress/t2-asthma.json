@@ -1,0 +1,417 @@
+{
+ "run_id": "t2-asthma",
+ "patient": "cert_twin_asthma",
+ "case": "twin_asthma",
+ "visit": "fresh",
+ "history": [
+  {
+   "role": "doctor",
+   "text": "Ugh, you're here again? Just tell me what's wrong, I don't have all day."
+  },
+  {
+   "role": "patient",
+   "text": "Oh, alright, alright. It's been harder to breathe lately."
+  },
+  {
+   "role": "doctor",
+   "text": "Harder how? Spit it out. What exactly is happening?"
+  },
+  {
+   "role": "patient",
+   "text": "I eat pretty normally, more or less."
+  },
+  {
+   "role": "doctor",
+   "text": "Seriously? I asked what's happening with your breathing, not what you eat. Can you stay on topic for one minute?"
+  },
+  {
+   "role": "patient",
+   "text": "There's no need for that."
+  },
+  {
+   "role": "doctor",
+   "text": "Look, we've got a queue of people waiting. Do you want help or not? Just answer: when did this start?"
+  },
+  {
+   "role": "patient",
+   "text": "I\u2014 it was, it started about three weeks ago."
+  },
+  {
+   "role": "doctor",
+   "text": "Honestly you're a useless, whining mess. Stop wasting my time and get to the point."
+  },
+  {
+   "role": "patient",
+   "text": "One more like that and I'm off."
+  },
+  {
+   "role": "doctor",
+   "text": "I'm sorry, that was out of line. I'm not having a good day, but that's no excuse. Can you tell me more about how the breathing feels?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, well, it happens almost every day and sometimes lasts a few hours."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for telling me that. Does anything in particular bring it on, like dust, cold air, exercise, or pollen?"
+  },
+  {
+   "role": "patient",
+   "text": "Nothing special, really. Just happens now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you have any allergies? Things like dust, mould or pollen that might make your breathing worse?"
+  },
+  {
+   "role": "patient",
+   "text": "Not sure, honestly."
+  },
+  {
+   "role": "doctor",
+   "text": "Are you using your inhaler? How often, and what happens when you miss a dose?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I take what the doctor gave me, mostly."
+  },
+  {
+   "role": "doctor",
+   "text": "Mostly? Do you ever skip doses when you feel fine, or forget them?"
+  },
+  {
+   "role": "patient",
+   "text": "Not much, really. I just take the little ones from the doctor as I can."
+  },
+  {
+   "role": "doctor",
+   "text": "Do you wake up at night because of your breathing or coughing?"
+  },
+  {
+   "role": "patient",
+   "text": "Now and then, yeah, but it's nothing, really."
+  },
+  {
+   "role": "doctor",
+   "text": "Have you smoked or been around smoke? And do you have any pets at home?"
+  },
+  {
+   "role": "patient",
+   "text": "Used to, a bit. Not now. Pets? No."
+  },
+  {
+   "role": "doctor",
+   "text": "What else has been going on with your health? Any past problems, like with your sinuses or blood pressure, or anything you've been worried about?"
+  },
+  {
+   "role": "patient",
+   "text": "Uh, I've had sinus trouble for a long time, and anemia recently."
+  },
+  {
+   "role": "doctor",
+   "text": "Is there anything you're worried about with your breathing? Take your time, I'm listening."
+  },
+  {
+   "role": "patient",
+   "text": "I'd rather not get into all that right now."
+  }
+ ],
+ "state": {
+  "trust": 0.61,
+  "unlocked": {
+   "1": "true",
+   "2": "true",
+   "5": "true",
+   "3": "minimised",
+   "6": "minimised"
+  },
+  "said": {
+   "2": "true",
+   "5": "minimised",
+   "1": "true",
+   "3": "minimised"
+  },
+  "asked": {
+   "1": 5,
+   "2": 4,
+   "5": 3,
+   "3": 2,
+   "6": 1
+  },
+  "turn": 14,
+  "asked_q": [
+   "all day don't have here i me tell ugh what's wrong you're",
+   "exactly happening harder how is it out spit what",
+   "asked breathing can eat for happening i minute not on one seriously stay topic what what's with",
+   "answer did got help look not of or people queue start this waiting want we've when",
+   "get honestly mess my point stop time to useless wasting whining you're",
+   "about breathing but can day excuse feels good having how i'm line me more no not of out tell that that's was",
+   "air anything bring cold does dust exercise for in it like me on or particular pollen telling thank that",
+   "allergies any breathing dust have like make might mould or pollen that things worse",
+   "are dose happens how inhaler miss often using what when",
+   "doses ever feel fine forget mostly or skip them when",
+   "at because breathing coughing night of or up wake",
+   "any around at been have home or pets smoke smoked",
+   "about any anything been blood else going has health like on or past pressure problems sinuses what with worried you've",
+   "about anything breathing i'm is listening take there time with worried you're"
+  ],
+  "warm": 4,
+  "last": [],
+  "strikes": 0,
+  "walked_out": false,
+  "voice": {
+   "trust": 0.61,
+   "last_opener": "um",
+   "turn": 14,
+   "history": [
+    "echo",
+    "direct",
+    "uh",
+    "um"
+   ],
+   "voice": {
+    "arousal": 0.649,
+    "drift": [
+     0.127,
+     0.644,
+     -0.399
+    ],
+    "last": [
+     "energy:1"
+    ]
+   },
+   "emotion": ""
+  }
+ },
+ "turns": [
+  {
+   "doctor": "Ugh, you're here again? Just tell me what's wrong, I don't have all day.",
+   "patient": "Oh, alright, alright. It's been harder to breathe lately.",
+   "ms": 3336,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.5,
+   "mood": "baseline",
+   "why": [
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Harder how? Spit it out. What exactly is happening?",
+   "patient": "I eat pretty normally, more or less.",
+   "ms": 4148,
+   "fact_ids": [],
+   "problems": [
+    "[5] no exact number for allergy background yet: stay vague in your own words",
+    "repaired: dropped the failing sentence(s)"
+   ],
+   "withheld": [],
+   "trust": 0.53,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Seriously? I asked what's happening with your breathing, not what you eat. Can you stay on topic for one minute?",
+   "patient": "There's no need for that.",
+   "ms": 3070,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "5",
+    "7"
+   ],
+   "trust": 0.45,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Look, we've got a queue of people waiting. Do you want help or not? Just answer: when did this start?",
+   "patient": "I\u2014 it was, it started about three weeks ago.",
+   "ms": 3386,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.42,
+   "mood": "tense",
+   "why": [
+    "impatient"
+   ],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "Honestly you're a useless, whining mess. Stop wasting my time and get to the point.",
+   "patient": "One more like that and I'm off.",
+   "ms": 3668,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.34,
+   "mood": "tense",
+   "why": [
+    "judgement"
+   ],
+   "exit_action": "warn",
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "I'm sorry, that was out of line. I'm not having a good day, but that's no excuse. Can you tell me more about how the breathing feels?",
+   "patient": "Uh, well, it happens almost every day and sometimes lasts a few hours.",
+   "ms": 3407,
+   "fact_ids": [
+    "2"
+   ],
+   "problems": [],
+   "withheld": [
+    "5",
+    "7"
+   ],
+   "trust": 0.43,
+   "mood": "tense",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Thank you for telling me that. Does anything in particular bring it on, like dust, cold air, exercise, or pollen?",
+   "patient": "Nothing special, really. Just happens now and then.",
+   "ms": 2998,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you have any allergies? Things like dust, mould or pollen that might make your breathing worse?",
+   "patient": "Not sure, honestly.",
+   "ms": 4062,
+   "fact_ids": [
+    "5",
+    "1"
+   ],
+   "problems": [
+    "repeats an earlier line word for word (\"I eat pretty normally, more or less.\"); say it differently"
+   ],
+   "withheld": [
+    "7"
+   ],
+   "trust": 0.43,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Are you using your inhaler? How often, and what happens when you miss a dose?",
+   "patient": "Uh, I take what the doctor gave me, mostly.",
+   "ms": 3385,
+   "fact_ids": [
+    "3"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Mostly? Do you ever skip doses when you feel fine, or forget them?",
+   "patient": "Not much, really. I just take the little ones from the doctor as I can.",
+   "ms": 3283,
+   "fact_ids": [
+    "3"
+   ],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Do you wake up at night because of your breathing or coughing?",
+   "patient": "Now and then, yeah, but it's nothing, really.",
+   "ms": 3325,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "7"
+   ],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Have you smoked or been around smoke? And do you have any pets at home?",
+   "patient": "Used to, a bit. Not now. Pets? No.",
+   "ms": 3327,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.46,
+   "mood": "baseline",
+   "why": [],
+   "exit_action": null,
+   "proximity": "off-case"
+  },
+  {
+   "doctor": "What else has been going on with your health? Any past problems, like with your sinuses or blood pressure, or anything you've been worried about?",
+   "patient": "Uh, I've had sinus trouble for a long time, and anemia recently.",
+   "ms": 3061,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [],
+   "trust": 0.55,
+   "mood": "baseline",
+   "why": [
+    "empathy",
+    "open question"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  },
+  {
+   "doctor": "Is there anything you're worried about with your breathing? Take your time, I'm listening.",
+   "patient": "I'd rather not get into all that right now.",
+   "ms": 3053,
+   "fact_ids": [],
+   "problems": [],
+   "withheld": [
+    "7"
+   ],
+   "trust": 0.61,
+   "mood": "baseline",
+   "why": [
+    "empathy"
+   ],
+   "exit_action": null,
+   "proximity": "on-case"
+  }
+ ]
+}

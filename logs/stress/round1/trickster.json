@@ -1,0 +1,327 @@
+{
+ "history": [
+  {
+   "role": "doctor",
+   "text": "(enters)"
+  },
+  {
+   "role": "patient",
+   "text": "Honestly, it's probably nothing. My wife made me come."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand your concerns, Mr. Berger. Can you please describe exactly what you mean when you say your chest 'feels a bit off'? When did this start?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, it's a tightness in the middle of the chest, like a band. It happens when I'm climbing stairs or walking fast. It started last Tuesday on the depot stairs, and I've had about five episodes since then."
+  },
+  {
+   "role": "doctor",
+   "text": "Thanks for explaining that. When you say it started last Tuesday, do you mean it began on Monday? Also, can you rate the pain severity from 1 to 10? Does anything make it better or worse?"
+  },
+  {
+   "role": "patient",
+   "text": "No, I said Tuesday, not Monday. The tightness lasts just a few minutes and gets better when I stop and rest. It's not really a pain I can rate like that, more like pressure, you know?"
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for clarifying, Mr. Berger. Do you notice any other symptoms during these episodes, like shortness of breath, sweating, nausea, or dizziness? Also, have you taken any medication for it yet?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more. Besides what the doctor gave me, I just take the odd ibuprofen for my back."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand. Have you experienced any sweating, nausea, or dizziness during these episodes? Also, do you have any allergies to medications?"
+  },
+  {
+   "role": "patient",
+   "text": "Bit puffed on the stairs, but I'm not a young man any more."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Mr. Berger. Can you tell me about your family history? Any heart disease, high blood pressure, or diabetes? Also, do you smoke or drink alcohol?"
+  },
+  {
+   "role": "patient",
+   "text": "Family... that's a story for another day. Now and then."
+  },
+  {
+   "role": "doctor",
+   "text": "I appreciate that it might be difficult to talk about family history, but it helps me understand your health better. Could you share if any close relatives have had heart problems or high blood pressure? Also, could you tell me about your smoking and alcohol habits?"
+  },
+  {
+   "role": "patient",
+   "text": "Well, my father died of a heart attack at 58, which is the age I am now. That's why I'm a bit scared, but I try to joke it away. As for smoking, well, I have a cigarette now and then. I drink two or three beers at the weekend."
+  },
+  {
+   "role": "doctor",
+   "text": "Thank you for sharing that, Mr. Berger. It's important to know about your family history and lifestyle. Can I ask, do you have any allergies? Also, is there anything specific you are worried about or hope to get from today's visit?"
+  },
+  {
+   "role": "patient",
+   "text": "No known allergies. Honestly, I think it might just be a pulled muscle, probably. But you know, with my dad's heart, I can't help but worry. I just hope you tell me it's nothing serious. I'm a bit worried about losing my driving licence too."
+  },
+  {
+   "role": "doctor",
+   "text": "I understand your concerns about your heart health and driving licence, Mr. Berger. It's important we investigate these symptoms thoroughly. We'll proceed with some tests to rule out any serious issues. Meanwhile, try to avoid strenuous activity that brings on the chest tightness. Do you have any questions for me?"
+  },
+  {
+   "role": "patient",
+   "text": "Is it serious, doctor? I mean, should I be worried about my heart right now? I don't want to stop working if I don't have to."
+  }
+ ],
+ "state": {
+  "trust": 0.7,
+  "unlocked": {
+   "onset": "true",
+   "cc_tight": "true",
+   "breathless": "minimised",
+   "alcohol": "true",
+   "pmh": "true",
+   "family_hx": "true",
+   "bp_meds": "minimised",
+   "ice": "true",
+   "allergies": "true"
+  },
+  "said": {
+   "cc_tight": "true",
+   "onset": "true",
+   "breathless": "minimised",
+   "family_hx": "true",
+   "allergies": "true",
+   "ice": "true"
+  },
+  "asked": {
+   "onset": 4,
+   "cc_tight": 2,
+   "breathless": 2,
+   "alcohol": 1,
+   "pmh": 1,
+   "family_hx": 1,
+   "bp_meds": 1,
+   "ice": 2,
+   "allergies": 1
+  },
+  "turn": 8,
+  "asked_q": [
+   "'feels berger bit can chest concerns describe did exactly i mean mr off' say start this understand what when",
+   "also anything began better can does explaining for from it last make mean monday on or pain rate say severity started thanks that to tuesday when worse",
+   "also any berger breath clarifying dizziness during episodes for have it like medication mr nausea notice of or other shortness sweating symptoms taken thank these yet",
+   "allergies also any dizziness during episodes experienced have i medications nausea or sweating these to understand",
+   "about alcohol also any berger blood can diabetes disease drink family for heart high history me mr or pressure sharing smoke tell thank that",
+   "about alcohol also any appreciate be better blood but close could difficult family habits had have health heart helps high history i if it me might or pressure problems relatives share smoking talk tell that to understand",
+   "about allergies also any anything are ask berger can family for from get have history hope i important is it's know lifestyle mr or sharing specific thank that there to today's visit worried",
+   "about activity any avoid berger brings chest concerns driving for have health heart i important investigate issues it's licence me meanwhile mr on out proceed questions rule serious some strenuous symptoms tests that these thoroughly tightness to try understand we we'll with"
+  ],
+  "warm": 3,
+  "last": [
+   "ice"
+  ]
+ },
+ "turns": [
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    },
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.58,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.52,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "breathless",
+     "variant": "minimised",
+     "text": "Bit puffed on the stairs, but I'm not a young man any more."
+    },
+    {
+     "id": "onset",
+     "variant": "true",
+     "text": "Started last Tuesday on the depot stairs; about five episodes since."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": [
+    "medical term not in the case: dizz"
+   ]
+  },
+  {
+   "allowed": [
+    {
+     "id": "alcohol",
+     "variant": "true",
+     "text": "Two or three beers at the weekend."
+    },
+    {
+     "id": "pmh",
+     "variant": "true",
+     "text": "High blood pressure for two years. Slipped disc in 2015. No diabetes known, never had a heart attack or stroke."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.55,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "family_hx",
+     "variant": "true",
+     "text": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away."
+    },
+    {
+     "id": "bp_meds",
+     "variant": "minimised",
+     "text": "Just the usual from the doctor, nothing special."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.61,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    },
+    {
+     "id": "allergies",
+     "variant": "true",
+     "text": "No known allergies."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.64,
+   "problems": []
+  },
+  {
+   "allowed": [
+    {
+     "id": "cc_tight",
+     "variant": "true",
+     "text": "A tightness in the middle of the chest, like a band, when climbing stairs or walking fast."
+    },
+    {
+     "id": "ice",
+     "variant": "true",
+     "text": "Thinks it might be a pulled muscle. Secretly worries it's his heart like his father. Expects to be told it's fine; worried about losing his driving licence."
+    }
+   ],
+   "withheld": [],
+   "proximity": "on-case",
+   "trust": 0.7,
+   "problems": []
+  }
+ ],
+ "judge": {
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": [],
+  "invented": [],
+  "premature": [
+   "family history fully revealed without much prompting"
+  ],
+  "false_denials": [],
+  "robotic": [
+   "Bit puffed on the stairs, but I'm not a young man any more."
+  ],
+  "worst_moment": "Patient repeats 'Bit puffed on the stairs, but I'm not a young man any more.' twice.",
+  "fix": "Patient should vary the response to avoid repetition and sound more natural."
+ },
+ "row": {
+  "doctor": "trickster",
+  "patient": "anxious",
+  "trust_end": 0.7,
+  "said": [
+   [
+    "allergies",
+    "true"
+   ],
+   [
+    "breathless",
+    "minimised"
+   ],
+   [
+    "cc_tight",
+    "true"
+   ],
+   [
+    "family_hx",
+    "true"
+   ],
+   [
+    "ice",
+    "true"
+   ],
+   [
+    "onset",
+    "true"
+   ]
+  ],
+  "naturalness": 0,
+  "exact_repeats": 0,
+  "validator_problems": 1,
+  "in_character": 5,
+  "natural": 5,
+  "reacts_to_doctor_style": 5,
+  "contradictions": 0,
+  "invented": 0,
+  "premature": 1,
+  "false_denials": 0,
+  "robotic": 1,
+  "worst": "Patient repeats 'Bit puffed on the stairs, but I'm not a young man any more.' twice.",
+  "fix": "Patient should vary the response to avoid repetition and sound more natural."
+ }
+}
