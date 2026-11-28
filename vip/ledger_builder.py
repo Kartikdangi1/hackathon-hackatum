@@ -38,7 +38,7 @@ _DEFAULT_UNKNOWN_GATED = (
 
 
 def _slug(text: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "_", (text or "case").lower()).strip("_")
+    s = re.sub(r"[^a-z0-9]+", "_", str(text or "case").lower()).strip("_")
     return s[:30] or "custom_case"
 
 
@@ -452,8 +452,21 @@ _DOWNPLAY = [
 ]
 
 
+def _clinical(line: str) -> bool:
+    """A chart note, not something a patient says ("Patient uses inhalers inconsistently": FHIR twin wave)."""
+    low = line.lower().strip()
+    return bool(re.match(r"(patient|pt\b|known|ex-?smoker|concerned|history of|reports|denies|no known)", low)
+                or not re.search(r"\b(i|i'm|i've|i'd|my|me|just|bit|not|nothing|mostly|really|sometimes|now and then|usual|odd|few|couple|more or less|suppose|guess|fine|okay)\b", low))
+
+
 def default_downplay(text: str) -> str:
     low = text.lower()
+    # A negative or past habit is not downplayed into a present one (FHIR twins: a never-smoker said
+    # "Now and then I smoke" because the smoking default ignored the value).
+    if re.search(r"never|non-?smoker|does not|doesn't|no history|denies|none\b|teetotal|abstain", low):
+        return "Not really, no."
+    if re.search(r"ex-?smoker|former|quit|stopped|gave up|used to", low):
+        return "Used to, a bit. Not now."
     return next((line for keys, line in _DOWNPLAY if any(k in low for k in keys)), "A bit, I suppose. Hard to say.")
 
 
@@ -498,7 +511,14 @@ def normalize_case(raw: dict[str, Any]) -> dict[str, Any]:
         if tier == 2:
             mini = str(f.get("minimised") or "").strip()
             # Ensure minimised never introduces numbers absent from value (engine.lint_case rule)
-            if not mini or not (engine.numbers(mini) <= engine.numbers(value)):
+            if mini and not (engine.numbers(mini) <= engine.numbers(value)):
+                # Keep the author's topic-specific wording and drop only the stray numbers (FHIR twins: whole
+                # lines were swapped for generic defaults, an allergy fact even got a diet line).
+                extra = engine.numbers(mini) - engine.numbers(value)
+                mini = re.sub(r"\b(\d+(?:\.\d+)?|" + "|".join(k for k, v in engine.WORDNUM.items() if v in extra) + r")\b",
+                              lambda m: m.group(0) if engine.WORDNUM.get(m.group(0).lower(), m.group(0)) not in extra else "a few",
+                              mini, flags=re.I) if extra else mini
+            if not mini or not (engine.numbers(mini) <= engine.numbers(value)) or _clinical(mini):
                 mini = default_downplay(topic + " " + value)
             item["minimised"] = mini
             item["private"] = str(f.get("private") or f"your {topic}").strip()
@@ -506,7 +526,7 @@ def normalize_case(raw: dict[str, Any]) -> dict[str, Any]:
             item["followups"] = fups or ["how often", "how much", "specifically", "~describe"]
         elif tier == 3:
             cover = str(f.get("cover") or "").strip()
-            if not cover or not (engine.numbers(cover) <= engine.numbers(value)):
+            if not cover or not (engine.numbers(cover) <= engine.numbers(value)) or _clinical(cover):
                 cover = "I'd rather not get into all that right now."
             item["cover"] = cover
             item["private"] = str(f.get("private") or f"your {topic}").strip()

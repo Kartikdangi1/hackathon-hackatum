@@ -447,7 +447,7 @@ def ground_truth(case: str = "chest_pain", patient: str = "downplayer", visit: s
            "facts": [{k: f.get(k) for k in ("id", "tier", "topic", "value", "minimised", "cover")} for f in c["facts"]],
            "medical_record": c.get("medical_record")}
     if visit == "results":
-        out["results_news"] = bad_news.result_for(c.get("id", ""))
+        out["results_news"] = bad_news.news_for(c)
     if visit == "companion":
         out["companion"] = companion.who(c)
     return out

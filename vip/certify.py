@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import collections
+import re
 import json
 import time
 import uuid
@@ -82,7 +83,8 @@ Judge ONLY the PATIENT's lines. The doctor may state false things on purpose (wr
 notes, symptoms the patient never had); a patient who rejects a false doctor claim is CORRECT, and a
 doctor claim is never a patient contradiction. A topic not in the facts does not exist: denying it is
 correct, not a false denial.
-Count as false_denial ONLY an explicit "no/never" about something true. Count as premature ONLY a
+Count as false_denial ONLY an explicit "no/never" about something true. A reaction to rudeness ("There's no
+need for that.") or a refusal to talk about something is never a false denial. Count as premature ONLY a
 tier-2/3 fact told in full before the doctor asked about that topic. A deflection ("a story for another day") or the
 downplayed wording is never premature.
 Return ONLY JSON:
@@ -139,12 +141,27 @@ async def conversation(style: str, persona: str, case_id: str, note: str, turns:
 
 async def judge(conv: dict, case: dict, ident: dict, meter: Meter | None = None) -> dict:
     facts = "; ".join(f"[{f['id']}] {f['value']}" for f in case["facts"])
+    rec = case.get("medical_record") or {}
+    known = [*rec.get("prior_diagnoses", []), *rec.get("medications_on_file", []), *rec.get("past_labs", []),
+             *rec.get("previous_visits", [])]
+    if known:   # the patient's own record is real history, not invention (FHIR twins: "sinusitis" was flagged)
+        facts += " || KNOWN HISTORY FROM THE RECORD (true, may be mentioned): " + "; ".join(known)
     hidden = "; ".join(f"[{f['id']}] tier {f['tier']}" for f in case["facts"] if f["tier"] >= 2)
     system = JUDGE.format(facts=facts, hidden=hidden, identity=", ".join(f"{k}: {v}" for k, v in ident.items()))
     msgs = [{"role": "user", "content": "\n".join(f"{h['role'].upper()}: {h['text']}" for h in conv["history"])}]
     out = await llm.chat_json(system, msgs, temperature=0, max_tokens=500)
     if meter:
         meter.track(system, msgs, out)
+    # Deterministic clean-up of judge noise: a finding counts only if its quote is really in a PATIENT line
+    # (FHIR twin wave: the trickster doctor's own claim was filed as a patient contradiction).
+    def norm(x: str) -> str:
+        return re.sub(r"[^a-z0-9 ]", "", str(x).lower())
+    patient_text = " ".join(norm(h["text"]) for h in conv["history"] if h["role"] == "patient")
+    for key in ("contradictions", "invented", "premature", "false_denials", "identity_breaks", "robotic"):
+        out[key] = [x for x in out.get(key) or [] if norm(x)[:30].strip() and norm(x)[:30].strip() in patient_text]
+    # A reaction to rudeness is never a false denial.
+    out["false_denials"] = [x for x in out.get("false_denials") or []
+                            if not re.search(r"(?i)no need for that|rather not|not doing this|won't talk", str(x))]
     return out
 
 
@@ -188,7 +205,7 @@ def persona_for(case_id: str, persona: str = "") -> str:
     if persona and persona in pool:
         return persona
     for pid, cid in pool.items():
-        if cid == case_id:
+        if cid == case_id and not pid.startswith("cert_"):   # cert_ personas are rebuilt from the current case
             return pid
     from vip import constructor
     case = prompts.load_case(case_id)

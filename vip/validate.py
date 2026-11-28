@@ -67,6 +67,10 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
         if fid in facts:
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
     rec = case.get("medical_record") or {}
+    import datetime
+    for item in (rec.get("prior_diagnoses") or []) + (rec.get("previous_visits") or []):
+        for y in re.findall(r"(?:since|diagnosed|dx) ((?:19|20)\d\d)", str(item)):
+            ok_nums.add(str(max(1, datetime.date.today().year - int(y))))   # "about seven years ago"
     for item in (rec.get("previous_visits") or []) + (rec.get("past_labs") or []):
         for n in numbers(str(item).lower()):
             ok_nums.add(n)

@@ -85,7 +85,23 @@ def leaked_news(case: dict, reply: str, history: list[dict]) -> str:
     """A result word the patient says before the doctor has said it (the patient must not know the news)."""
     low = (reply or "").lower()
     doc = " ".join(h.get("text", "") for h in history if h.get("role") == "doctor").lower()
-    return next((w for w in result_for(case.get("id", "")).get("words", []) if w in low and w not in doc), "")
+    return next((w for w in news_for(case).get("words", []) if w in low and w not in doc), "")
+
+
+def news_for(case: dict) -> dict:
+    """The case's scripted result, or one built from its hidden diagnosis (patient twins, teacher cases)."""
+    if case.get("id") in RESULTS:
+        return RESULTS[case["id"]]
+    dx = re.sub(r"(?i)\.?\s*never state.*$", "", str(case.get("true_condition_hidden") or "")).strip(" .")
+    if not dx:
+        return DEFAULT
+    words = [w for w in re.findall(r"[a-z]{5,}", dx.lower())
+             if w not in {"chronic", "acute", "stage", "disease", "disorder", "worsening", "possible", "due", "with"}]
+    return {"tests": "some blood tests and a scan last week",
+            "result": f"the tests confirm {dx}, and it has got worse; that explains the symptoms",
+            "plan": "a change of treatment, closer check-ups and a referral to a specialist",
+            "life_hit": "your daily routine and independence", "fear": "that it is something serious",
+            "words": words[:6]}
 
 
 def result_for(case_id: str) -> dict:
@@ -101,7 +117,7 @@ def cast(case: dict, persona_id: str) -> dict:
 
 def block(case: dict, persona_id: str = "") -> str:
     """Prompt block that turns the visit into a results visit. Appended after the patient instructions."""
-    r = result_for(case.get("id", ""))
+    r = news_for(case)
     return "\n".join([
         "", "", "TODAY IS A RESULTS VISIT (one week later, the same doctor).",
         f"Last week you had {r['tests']}. You do NOT know the result. You are here to hear it.",
@@ -238,7 +254,7 @@ def heuristic(history: list[dict]) -> dict:
 
 
 async def score(case: dict, history: list[dict]) -> dict:
-    r = result_for(case.get("id", ""))
+    r = news_for(case)
     names = {k: n for k, n, _ in SPIKES}
     if llm.text_fake() or not any(h.get("role") == "doctor" for h in history):
         out = heuristic(history)

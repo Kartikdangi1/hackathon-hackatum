@@ -14,6 +14,44 @@ DATA = Path(__file__).parent / "data"
 
 
 _CUSTOM_CASES: dict[str, dict] = {}
+# Teacher-made cases and personas (studio, patient twins, certification) survive a server restart: they are
+# written to logs/custom/ (git-ignored runtime data) and loaded on first use. VIP_FAKE runs (tests) never write.
+CUSTOM_DIR = DATA.parent.parent / "logs" / "custom"
+_LOADED = {"done": False}
+
+
+def _persist_ok() -> bool:
+    import os
+    import sys
+    return os.environ.get("VIP_FAKE") != "1" and "pytest" not in sys.modules   # tests never see runtime data
+
+
+def _load_custom() -> None:
+    if _LOADED["done"]:
+        return
+    _LOADED["done"] = True
+    if not _persist_ok():
+        return
+    for p in sorted(CUSTOM_DIR.glob("case_*.json")):
+        try:
+            c = json.loads(p.read_text(encoding="utf-8"))
+            _CUSTOM_CASES.setdefault(c["id"], c)
+        except Exception:  # noqa: BLE001 - one bad file must not break startup
+            continue
+    pp = CUSTOM_DIR / "personas.json"
+    if pp.exists():
+        try:
+            for e in json.loads(pp.read_text(encoding="utf-8")):
+                if not any(x["id"] == e["id"] for x in _CUSTOM_PATIENTS):
+                    _CUSTOM_PATIENTS.append(e)
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def _save_personas() -> None:
+    if _persist_ok():
+        CUSTOM_DIR.mkdir(parents=True, exist_ok=True)
+        (CUSTOM_DIR / "personas.json").write_text(json.dumps(_CUSTOM_PATIENTS, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 @lru_cache
@@ -22,12 +60,14 @@ def _load_disk_case(case_id: str = "chest_pain") -> dict:
 
 
 def load_case(case_id: str = "chest_pain") -> dict:
+    _load_custom()
     if case_id in _CUSTOM_CASES:
         return _CUSTOM_CASES[case_id]
     return _load_disk_case(case_id)
 
 
 def list_case_ids() -> list[str]:
+    _load_custom()
     disk = sorted(p.stem.removeprefix("case_") for p in DATA.glob("case_*.json"))
     for cid in _CUSTOM_CASES:
         if cid not in disk:
@@ -36,12 +76,18 @@ def list_case_ids() -> list[str]:
 
 
 def register_case(case_dict: dict) -> dict:
+    _load_custom()
     cid = case_dict["id"]
     _CUSTOM_CASES[cid] = case_dict
+    if _persist_ok():
+        CUSTOM_DIR.mkdir(parents=True, exist_ok=True)
+        (CUSTOM_DIR / f"case_{cid}.json").write_text(json.dumps(case_dict, indent=1, ensure_ascii=False), encoding="utf-8")
     return case_dict
 
 
 def remove_case(case_id: str) -> bool:
+    _load_custom()
+    (CUSTOM_DIR / f"case_{case_id}.json").unlink(missing_ok=True)
     return _CUSTOM_CASES.pop(case_id, None) is not None
 
 
@@ -54,6 +100,7 @@ _CUSTOM_PATIENTS: list[dict] = []
 
 
 def personas() -> dict:
+    _load_custom()
     base = _base_personas()
     if not _CUSTOM_PATIENTS:
         return base
@@ -62,11 +109,14 @@ def personas() -> dict:
 
 def register_patient_persona(entry: dict) -> dict:
     """Register or update a teacher-created patient persona in memory (does not mutate personas.json)."""
+    _load_custom()
     for idx, existing in enumerate(_CUSTOM_PATIENTS):
         if existing["id"] == entry["id"]:
             _CUSTOM_PATIENTS[idx] = entry
+            _save_personas()
             return entry
     _CUSTOM_PATIENTS.append(entry)
+    _save_personas()
     return entry
 
 
@@ -74,6 +124,7 @@ def remove_patient_persona(pid: str) -> bool:
     for idx, existing in enumerate(_CUSTOM_PATIENTS):
         if existing["id"] == pid:
             _CUSTOM_PATIENTS.pop(idx)
+            _save_personas()
             return True
     return False
 

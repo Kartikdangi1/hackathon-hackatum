@@ -502,6 +502,14 @@ def instructions(case: dict, persona: dict) -> str:
     return out.replace(case["unknown_policy"], gated_policy(case)) + private_block(case) + record_block(case)
 
 
+def _years_ago(item: str) -> str:
+    """'(since 2019)' -> '(since 2019, about 7 years ago)': the model miscounted from the year (FHIR twin wave)."""
+    import datetime
+    now = datetime.date.today().year
+    return re.sub(r"(since|diagnosed|dx) (19\d\d|20\d\d)",
+                  lambda m: f"{m.group(0)}, about {max(1, now - int(m.group(2)))} years ago", item)
+
+
 def record_block(case: dict) -> str:
     """What the patient knows about their own history from earlier visits (spoiler-free record). Wave-1 agents
     caught "last time my blood pressure was okay" and "last month" when the record said 152/94, two years ago."""
@@ -518,7 +526,7 @@ def record_block(case: dict) -> str:
     for key, label in (("prior_diagnoses", "Conditions a doctor told you about"),
                        ("previous_visits", "Earlier visits you remember"),
                        ("past_labs", "Tests you had (you remember having them, not the numbers)")):
-        items = [c for c in (clean(x) for x in r.get(key) or []) if c]
+        items = [_years_ago(c) for c in (clean(x) for x in r.get(key) or []) if c]
         if items:
             lines.append(f"- {label}: " + "; ".join(items))
     refills = [m.group(0) for x in r.get("medications_on_file", []) for m in [re.search(r"last (?:pharmacy )?refill[^);,]*", x)] if m]
@@ -532,6 +540,8 @@ def record_block(case: dict) -> str:
              "school.\"). Never make up a precise new fact, a new person or a new medical event.")
     if not lines:
         return small
-    return ("\n\nWHAT YOU KNOW FROM YOUR OWN HISTORY (answer truthfully if asked, in lay words, never volunteer; "
+    return ("\n\nWHAT YOU KNOW FROM YOUR OWN HISTORY (true; answer truthfully if asked, in lay words, never "
+            "volunteer. If asked about past illnesses or 'anything like this before', these ARE the honest answer: "
+            "never say you had nothing before; "
             "a reading a doctor told you, you remember only roughly, e.g. \"a hundred and fifty-something\"; "
             "no medicine names):\n" + "\n".join(lines) + small)
