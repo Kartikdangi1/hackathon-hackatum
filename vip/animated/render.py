@@ -27,6 +27,7 @@ import numpy as np
 from vip.animated.types import ClipStats
 
 FPS = 25
+LIP_KP = (5, 6, 12, 14, 17, 19, 20)     # implicit keypoints that carry jaw/lip motion (largest speech-driven variance, measured)
 EMOTIONS = ("angry", "disgust", "fear", "happy", "neutral", "sad", "surprise", "contempt")
 NEUTRAL = EMOTIONS.index("neutral")
 OUT_SIZE = int(__import__("os").environ.get("VIP_ANIM_SIZE", "640"))     # streamed frame edge in px
@@ -128,6 +129,7 @@ class FastAvatar:
         self.pb = PutBack()
         self.step = step
         self.blink_counter = 0                             # running frame counter: continues across phrases
+        self._rest = {}
         base, M = self.av.info["img_rgb_lst"][0], np.array(self.av.info["M_c2o_lst"][0], dtype=np.float64)
         s = OUT_SIZE / max(base.shape[:2]) if OUT_SIZE and max(base.shape[:2]) > OUT_SIZE else 1.0
         if s != 1.0:                                       # paste-back straight at the streamed resolution (4x cheaper)
@@ -137,8 +139,54 @@ class FastAvatar:
         self.t_jpeg = 0.0
 
     # ---- audio -> motion -------------------------------------------------------------------------------------
-    def motion(self, wav16k: np.ndarray, emotion: str | None, intensity: float, seed: int):
-        """Per-frame motion dicts. `intensity` blends the emotion's motion toward neutral (1 = full label)."""
+    def _rest_exp(self, emotion, intensity):
+        """Expression of the face resting in silence with this emotion (mouth at its resting shape). Cached."""
+        key = (emotion, round(intensity, 1))
+        if key not in self._rest:
+            saved = self.blink_counter
+            _, sil = self._motion_raw(np.zeros(16000 * 2, dtype=np.float32), emotion, intensity, seed=3)
+            self.blink_counter = saved
+            self._rest[key] = np.mean([m["exp"].reshape(21, 3) for m in sil[10:]], axis=0)
+        return self._rest[key]
+
+    @staticmethod
+    def pause_weights(wav16k, n):
+        """Per-frame weight 0..1 = how 'silent' the audio is (smoothed): 1 in a real pause, 0 while speaking."""
+        hop = 640
+        rms = np.array([np.sqrt(np.mean(wav16k[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(wav16k) else 0.0 for i in range(n)])
+        thr = 0.06 * max(float(np.percentile(rms, 90)), 1e-4)
+        quiet = rms < thr
+        run = np.zeros(n, bool)
+        i = 0
+        while i < n:                                            # keep only pauses of >= 4 frames (160 ms): not stop consonants
+            if quiet[i]:
+                j = i
+                while j < n and quiet[j]:
+                    j += 1
+                if j - i >= 4:
+                    run[i:j] = True
+                i = j
+            else:
+                i += 1
+        k = np.array([0.25, 0.5, 0.75, 1.0, 0.75, 0.5, 0.25]); k /= k.sum()
+        return np.clip(np.convolve(run.astype(float), k, mode="same"), 0, 1)
+
+    def motion(self, wav16k: np.ndarray, emotion: str | None, intensity: float, seed: int, close_pauses: bool = True):
+        """Per-frame motion dicts. `intensity` blends the emotion's motion toward neutral (1 = full label). With `close_pauses`
+        the jaw/lip keypoints go back to the resting mouth during silent stretches: the model otherwise leaves the mouth
+        ajar between sentences (measured: lip gap 0.031 in pauses vs 0.034 while speaking, neutral face)."""
+        n, motion = self._motion_raw(wav16k, emotion, intensity, seed)
+        if close_pauses and emotion is not None:
+            rest = self._rest_exp("neutral", 0.0)     # lips rest closed whatever the emotion (fear/surprise label parts them); brows/eyes keep it
+            w = self.pause_weights(wav16k, n)
+            for i, m in enumerate(motion):
+                if w[i] > 0.01:
+                    e = m["exp"].reshape(21, 3).copy()
+                    e[list(LIP_KP)] = (1 - w[i]) * e[list(LIP_KP)] + w[i] * rest[list(LIP_KP)]
+                    motion[i] = {**m, "exp": e.reshape(m["exp"].shape)}
+        return n, motion
+
+    def _motion_raw(self, wav16k: np.ndarray, emotion: str | None, intensity: float, seed: int):
         import ampixa_talkinghead.avatar as A
         av = self.av
         n = math.ceil(len(wav16k) / A.SR * A.FPS)
