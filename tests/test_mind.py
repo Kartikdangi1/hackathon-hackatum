@@ -20,7 +20,7 @@ def chk(say, allowed=(), said=None, q="", doctor=""):
 
 
 @pytest.mark.parametrize("say", ["It's not cancer.", "No, it's not my heart.", "I don't have that.", "That's not it.",
-                                 "It can't be.", "There's nothing wrong with me."])
+                                 "It can't be.", "There's nothing wrong with me.", "Oh no, dear. I'm sure it's something else."])
 def test_denying_a_diagnosis_fails(say):
     assert any("denied" in p for p in chk(say))
 

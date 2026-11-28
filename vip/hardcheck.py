@@ -23,6 +23,7 @@ DENY = re.compile(
     r"(it|right|true|correct|possible|anything|my heart|the heart|a heart|" + _DXN + r")\b|"
     r"\bnot (cancer|a tumou?r|angina|a heart attack|diabetes|asthma)\b|"
     r"\bi (do not|don'?t|haven'?t|have not|can'?t possibly|cannot possibly) (have|got) (that|it|" + _DXN + r"|anything)\b|"
+    r"\b(i'?m|i am) (sure|certain|positive) (it'?s|that'?s|it is|that is) (something else|not|nothing)\b|\bsomething else\b.*\b(sure|certain)\b|"
     r"\bit (can'?t|cannot|couldn'?t) be\b|\bno,? (it'?s|that'?s|i'?m) not\b|\bthere'?s nothing wrong( with me)?\b|\bno way\b",
     re.I)
 # "yes, it's my heart", "so I have cancer", "I definitely have angina"

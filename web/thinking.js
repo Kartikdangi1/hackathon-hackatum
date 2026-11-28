@@ -116,7 +116,7 @@ export class Thinking {
     }
     // persona flavour on top
     if (flav === "contained") this._at(rnd(350, 600), () => { this._gaze(-rnd(0.05, 0.14), -rnd(0.12, 0.2), 900); this._breath("slow_breath_out"); });   // Thomas
-    if (flav === "restless") this._at(rnd(250, 450), () => { this._expr({ anxious: 0.5 }, 0.75, "anxious (lip bite)"); this._blink(false); });          // Walter
+    if (flav === "restless" && fam !== "relieved") this._at(rnd(250, 450), () => { this._expr({ anxious: 0.5 }, 0.75, "anxious (lip bite)"); this._blink(false); });          // Walter
     if (flav === "composed") this._at(rnd(300, 500), () => { this.av?.setFacsOverride?.({ au12: 0.22, au6: 0 }); this.log({ ev: "polite_smile_no_eyes" }); this._gaze(-rnd(0.18, 0.26), rnd(0, 0.08), 800); }); // Grete
   }
 
