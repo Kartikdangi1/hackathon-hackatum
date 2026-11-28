@@ -85,6 +85,14 @@ class Patient:
         }))
         self._aliases = {fact.id: tuple(map(normalized, fact.aliases)) for fact in case.facts}
         self._belief_aliases = {belief.topic: tuple(map(normalized, belief.aliases)) for belief in case.beliefs}
+        identity = case.identity
+        self._introductions = (
+            (("your name", "what should i call you"), f"My name is {identity.name}."),
+            (("how old are you", "your age"), f"I'm {identity.age}."),
+            (("what do you do for work", "for a living", "your occupation"),
+             f"My job is {identity.occupation[0].lower()}{identity.occupation[1:]}."),
+            (("what language", "preferred language"), f"I usually speak {identity.language}."),
+        )
 
     async def _route_paraphrase(self, utterance: str, turn: int) -> tuple[set[str], float | None]:
         options = {
@@ -140,12 +148,16 @@ class Patient:
             belief for belief in self.case.beliefs if asked and not blocked and not closing
             and any(contains(question, alias) for alias in self._belief_aliases[belief.topic])
         ]
+        introductions = [
+            answer for aliases, answer in self._introductions if asked and not blocked and not closing
+            and any(contains(question, alias) for alias in aliases)
+        ]
         opening = any(contains(question, phrase) for phrase in (
             "what brings you", "what brought you", "how can i help", "what s going on",
             "tell me why you", "tell me what brings you", "tell me what s been happening",
         ))
         first = None
-        if asked and not (matched or beliefs or opening or closing or blocked):
+        if asked and not (matched or beliefs or introductions or opening or closing or blocked):
             matched, first = await self._route_paraphrase(utterance, turn)
         classification_ms = (perf_counter() - start) * 1000
         generation_start = perf_counter()
@@ -173,11 +185,13 @@ class Patient:
             answer = fact.uncertain if style == "forgetful" and fact.uncertain else fact.answer
             if answer:
                 clauses.append(answer)
+        identity_clauses = introductions[:self.persona.max_facts - len(facts)]
+        clauses.extend(identity_clauses)
 
         expressed = set()
         for belief in beliefs:
             if not belief.misconception or style == "misinformed":
-                if len(expressed) < max(self.persona.max_facts - len(facts), 0):
+                if len(expressed) < self.persona.max_facts - len(facts) - len(identity_clauses):
                     clauses.append(belief.answer)
                     expressed.add(belief.topic)
 

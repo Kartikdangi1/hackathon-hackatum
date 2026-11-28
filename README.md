@@ -3,6 +3,17 @@
 v0: a voice-first simulated patient for history-taking practice, with configurable patient and
 doctor personas.
 
+## Run the V0 persona engine
+
+```bash
+pip install -r requirements.txt
+python -m vip.personas list
+python -m vip.personas auto --offline --case asthma --patient open --doctor expert --graph
+python -m vip.personas human --offline --case headache --patient forgetful
+```
+
+See the [persona engine demo](docs/06-prototype/personas.md) and [voice integration contract](docs/06-prototype/personas-integration.md).
+
 ## Run with Docker (recommended)
 
 Needs Docker Desktop. One command builds the image, starts the app and opens http://localhost:8000:

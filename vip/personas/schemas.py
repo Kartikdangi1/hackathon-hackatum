@@ -114,12 +114,12 @@ class DoctorPersona(Frozen):
 
 
 class Identity(Frozen):
-    name: Text
+    name: Annotated[str, Field(min_length=1, max_length=160)]
     age: int = Field(ge=0, le=120)
-    occupation: Text
+    occupation: Annotated[str, Field(min_length=1, max_length=160)]
     background: Text
     social_context: Text
-    language: Text
+    language: Annotated[str, Field(min_length=1, max_length=160)]
 
 
 class Fact(Frozen):
