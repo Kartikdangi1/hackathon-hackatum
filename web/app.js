@@ -896,13 +896,6 @@ async function init() {
   renderFacts();
 
   const firstSpec = cfg.patients[0]?.avatar;
-  state.avatar = await createPatientAvatar($("avatar-mount"), {
-    identity: firstSpec?.identity || cfg.case.identity,
-    persona: firstSpec?.persona || cfg.patients[0]?.id,
-    initialState: firstSpec?.state,
-  });
-  await syncPersonaAndVisitPreview();
-
   // Warm every roster patient's 3D rig + face in the background, so switching patient is near-instant
   // (a cold switch spent seconds downloading a 14 MB GLB). Current patient first, then the rest.
   const warm = async () => {
@@ -914,7 +907,14 @@ async function init() {
     }
     await preloadModels3D(ids.filter(Boolean));
   };
-  (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => warm().catch(() => {}), { timeout: 3000 });
+  warm().catch(() => {});   // in parallel with the first avatar (shared cache); waiting for it cost ~8 s
+  state.avatar = await createPatientAvatar($("avatar-mount"), {
+    identity: firstSpec?.identity || cfg.case.identity,
+    persona: firstSpec?.persona || cfg.patients[0]?.id,
+    initialState: firstSpec?.state,
+  });
+  await syncPersonaAndVisitPreview();
+
 
   // Live persona & visit-difficulty preview without page reload
   let lastPatient = $("patient").value;

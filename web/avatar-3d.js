@@ -13,6 +13,13 @@
 
 import * as THREE from "/static/vendor/three/three.module.min.js";
 import { GLTFLoader } from "/static/vendor/three/GLTFLoader.js";
+// Rigs are meshopt-compressed + quantized + WebP (*.min.glb, ~6x smaller: 30.8 MB -> 5.8 MB for all three);
+// the originals stay as *.glb sources for scripts/bake_face_textures.py. Decoder: meshoptimizer 0.22 (MIT).
+import { MeshoptDecoder } from "/static/vendor/three/meshopt_decoder.module.js";
+
+function newLoader() {
+  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+}
 import {
   createStudioEnvironment, createBlurredBackdrop, VideoCallPost, computeFaceLandmarks,
   createSkinUniforms, createSkinMaterial, createEyeMaterial, createHairMaterial, createGenericMaterial,
@@ -41,34 +48,34 @@ export const AVATAR_3D_MODELS = {
   avatarsdk: {
     id: "avatarsdk",
     label: "3D Realistic Male (AvatarSDK · 66 ARKit + Visemes)",
-    url: "/static/avatars3d/avatarsdk.glb",
+    url: "/static/avatars3d/avatarsdk.min.glb?v=2",
     gender: "male",
   },
   avaturn: {
     id: "avaturn",
     label: "3D Realistic Female (Avaturn · 72 Morphs + Tongue/Teeth)",
-    url: "/static/avatars3d/avaturn.glb",
+    url: "/static/avatars3d/avaturn.min.glb?v=2",
     gender: "female",
   },
   brunette: {
     id: "brunette",
     label: "3D Stylized Female (72 ARKit + Visemes)",
-    url: "/static/avatars3d/brunette.glb",
+    url: "/static/avatars3d/brunette.min.glb?v=2",
     gender: "female",
   },
   // Photo-scan patients: a base rig + a head albedo baked offline from an AI-generated portrait
   // (web/avatars3d/photos/ -> scripts/bake_face_textures.py -> web/avatars3d/faces/). Blendshapes, eyes and
   // teeth stay the rig's; the real age is in the photo, so procedural ageing is skipped.
   thomas_58: {
-    id: "thomas_58", label: "Thomas Berger, 58 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.glb",
+    id: "thomas_58", label: "Thomas Berger, 58 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.min.glb?v=2",
     faceMap: "/static/avatars3d/faces/thomas_58_albedo.png", gender: "male", age: 58, scanned: true, hairGrey: 0.15,
   },
   female_45: {
-    id: "female_45", label: "Woman, 45 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.glb",
+    id: "female_45", label: "Woman, 45 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.min.glb?v=2",
     faceMap: "/static/avatars3d/faces/female_45_albedo.png", gender: "female", age: 45, scanned: true, hairTint: 0x5a5048,
   },
   female_76: {
-    id: "female_76", label: "Woman, 76 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.glb",
+    id: "female_76", label: "Woman, 76 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.min.glb?v=2",
     faceMap: "/static/avatars3d/faces/female_76_albedo.png", gender: "female", age: 76, scanned: true, hairGrey: 0.95,
   },
 };
@@ -197,7 +204,7 @@ let _preloader = null;
  * switch only re-binds cached data. Runs sequentially so it never competes with the visible avatar.
  */
 export async function preloadModels3D(modelIds = []) {
-  _preloader = _preloader || new GLTFLoader();
+  _preloader = _preloader || newLoader();
   for (const id of new Set(modelIds)) {
     const entry = AVATAR_3D_MODELS[id];
     if (!entry) continue;
@@ -262,7 +269,7 @@ export class Real3DAvatarRenderer {
     this.rimLight.position.set(-0.35, 2.0, -1.25);
     this.scene.add(this.rimLight);
 
-    this.loader = new GLTFLoader();
+    this.loader = newLoader();
     this.currentModelId = null;
     this.avatarRoot = null;
     this.morphMeshes = [];

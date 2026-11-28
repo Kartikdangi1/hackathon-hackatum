@@ -70,6 +70,14 @@ personas plus a browser run of every panel), then fixed:
   page load on localhost); a switch then downloads nothing. Next step if still slow: compress the GLBs
   (meshopt/KTX2 textures, 14 MB → ~2–3 MB).
 - The call button says "Start Video Call".
+- **Compressed 3D rigs** (`web/avatars3d/*.min.glb`): meshopt + quantization + WebP with gltf-transform
+  4.1.1, keeping every mesh, bone and blendshape (checked by name and by morph-delta size) and every texture
+  (`--prune-solid-textures false`: folding solid textures into colours turned brunette's hair white,
+  because the custom hair shader ignores colour factors). Sizes 13.8/12.3/4.7 MB → 2.1/2.7/0.95 MB (30.8 → 5.8 MB).
+  Decoder `web/vendor/three/meshopt_decoder.module.js` (meshoptimizer 0.22, MIT). The original `*.glb` stay
+  as sources for `scripts/bake_face_textures.py`. The preload now runs in parallel with the first avatar:
+  every rig and face is cached ~2 s after page load (it was ~9 s).
+  Re-run: `docker run --rm -v <dir>:/w -w /w node:20-slim npx @gltf-transform/cli@4.1.1 optimize in.glb out.glb --compress meshopt --texture-compress webp --simplify false --join false --instance false --palette false --flatten false --prune-solid-textures false`.
 
 ## Open items (next)
 
