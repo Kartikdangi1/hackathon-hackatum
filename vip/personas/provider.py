@@ -87,6 +87,6 @@ class ChatProvider:
                 raise ValueError("expected an object")
         except httpx.HTTPStatusError as exc:
             raise InferenceError(f"Text provider returned HTTP {exc.response.status_code}.") from None
-        except (httpx.HTTPError, ValueError, AttributeError, TypeError):
+        except (httpx.HTTPError, ValueError, AttributeError, TypeError, KeyError, IndexError):
             raise InferenceError("Text provider failed or returned invalid structured output.") from None
         return Completion(data, (perf_counter() - start) * 1000, first)

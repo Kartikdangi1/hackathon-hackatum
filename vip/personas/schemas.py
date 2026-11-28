@@ -7,6 +7,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, model
 
 Identifier = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]+$", max_length=100)]
 Text = Annotated[str, Field(min_length=1, max_length=4000)]
+AuthoredSpeech = Annotated[str, Field(min_length=1, max_length=700)]
 Unit = Annotated[float, Field(ge=0, le=1)]
 Presentation = Literal["respiratory", "neurology", "psychosocial"]
 Action = Literal["ask", "close"]
@@ -126,8 +127,8 @@ class Fact(Frozen):
     topic: Text
     category: Literal["symptom", "chronology", "positive", "negative", "history", "medication", "social", "context"]
     truth: Text
-    answer: Text | None = None
-    uncertain: Text | None = None
+    answer: AuthoredSpeech | None = None
+    uncertain: AuthoredSpeech | None = None
     aliases: tuple[Text, ...]
     rule: Literal["open", "asked", "sensitive", "unknown"]
     min_turn: int = Field(default=1, ge=1, le=30)
@@ -150,7 +151,7 @@ class Fact(Frozen):
 
 class Belief(Frozen):
     topic: Text
-    answer: Text
+    answer: AuthoredSpeech
     aliases: tuple[Text, ...] = Field(min_length=1)
     misconception: bool
 
@@ -165,7 +166,7 @@ class Reference(Frozen):
 
 class PublicCase(Frozen):
     presentation: Presentation
-    chief_complaint: Text
+    chief_complaint: AuthoredSpeech
 
 
 class MedicalCase(Frozen):
@@ -173,7 +174,7 @@ class MedicalCase(Frozen):
     label: Text
     presentation: Presentation
     identity: Identity
-    chief_complaint: Text
+    chief_complaint: AuthoredSpeech
     facts: tuple[Fact, ...] = Field(min_length=1)
     beliefs: tuple[Belief, ...] = ()
     reference: Reference

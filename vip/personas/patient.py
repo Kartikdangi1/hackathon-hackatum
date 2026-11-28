@@ -11,7 +11,6 @@ from .schemas import Delivery, MedicalCase, PatientPersona
 PREFIX = {
     "open": "",
     "anxious": "Um, okay. ",
-    "talkative": "Well, let me think about that. ",
     "reserved": "",
     "forgetful": "",
     "frustrated": "Can we keep this brief? ",
@@ -30,8 +29,10 @@ PRIVACY = {
     "we are in private", "this is a private room",
 }
 PRIVACY_NEGATED = {"not alone", "not in private", "someone else is here", "your partner is here",
-                   "no longer alone", "someone came in", "someone has come in", "we are not alone",
-                   "we re not alone"}
+                   "no longer alone", "someone came in", "someone has come in", "not private",
+                   "not somewhere private", "can t speak privately", "cannot speak privately",
+                   "can t talk privately", "cannot talk privately", "can t talk in private",
+                   "cannot talk in private", "can t speak in private", "cannot speak in private"}
 EXPLICITLY_ASKING = {
     "are", "can", "could", "did", "do", "does", "has", "have", "how", "tell", "describe",
     "what", "when", "where", "which", "who", "why", "would", "is",
@@ -195,6 +196,9 @@ class Patient:
                 clauses = ["Okay."]
         elif rapport < 0 and style in {"anxious", "frustrated"}:
             clauses[0] = "I'm trying to explain. " + clauses[0]
+        elif style == "talkative":
+            prefix = ("Well, let me think. ", "", "Oh, right. ")[(turn - 1) % 3]
+            clauses[0] = prefix + clauses[0]
         elif not softened and PREFIX[style]:
             clauses[0] = PREFIX[style] + clauses[0]
 

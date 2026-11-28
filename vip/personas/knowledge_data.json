@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "validation": "draft",
+  "sources": {
+    "gina_2025": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-Summary-Guide-2025-WEB_FINAL-WMS.pdf",
+    "nice_cg150": "https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+    "who_first_line_support": "https://www.who.int/publications/i/item/WHO-RHR-14.26"
+  },
+  "nodes": [
+    {
+      "id": "opening", "collection": "general", "tier": "foundational",
+      "question": "Could you tell me more about what brings you in today?",
+      "note": "Invite the patient's description before narrowing the interview."
+    },
+    {
+      "id": "onset", "collection": "general", "tier": "foundational",
+      "question": "When did this start?",
+      "note": "Establish when the main concern first appeared.",
+      "keywords": ["started", "first noticed", "since", "weeks", "months"]
+    },
+    {
+      "id": "impact", "collection": "general", "tier": "foundational",
+      "question": "How has this been affecting your day-to-day life?",
+      "note": "Ask about limitations in daily life.",
+      "keywords": ["work", "school", "sleep", "daily", "activity", "activities"]
+    },
+    {
+      "id": "medication", "collection": "general", "tier": "foundational",
+      "question": "What medications have you tried for this?",
+      "note": "Ask what the patient has tried, including over-the-counter remedies.",
+      "keywords": ["help", "medicine", "medication", "tablets", "inhaler", "painkiller"]
+    },
+    {
+      "id": "concern", "collection": "general", "tier": "foundational",
+      "question": "What worries you most about what has been happening?",
+      "note": "Allow the patient to explain their priorities.",
+      "keywords": ["worried", "scared", "concerned", "afraid"]
+    },
+    {
+      "id": "respiratory_pattern", "collection": "respiratory", "tier": "foundational", "source": "gina_2025",
+      "hypotheses": ["Asthma", "Other causes of intermittent wheeze or dyspnea"],
+      "question": "What does a typical episode of breathing trouble feel like?",
+      "note": "Characterize variable breathing symptoms, including wheeze, cough and chest tightness.",
+      "keywords": ["breathing", "wheeze", "cough", "tight chest", "short of breath"]
+    },
+    {
+      "id": "respiratory_night", "collection": "respiratory", "tier": "foundational", "source": "gina_2025",
+      "question": "How often do the breathing symptoms wake you at night?",
+      "note": "Night waking can help characterize symptom control.",
+      "keywords": ["night", "wake", "wakes", "sleep"]
+    },
+    {
+      "id": "respiratory_triggers", "collection": "respiratory", "tier": "foundational", "source": "gina_2025",
+      "question": "What tends to bring on the breathing trouble?",
+      "note": "Ask about patterns with exertion, respiratory infections or environmental exposures.",
+      "keywords": ["exercise", "cold", "allergy", "dust", "trigger", "running", "work"]
+    },
+    {
+      "id": "respiratory_red_flags", "collection": "respiratory", "tier": "foundational", "source": "gina_2025",
+      "essential": true,
+      "question": "Has the breathing trouble ever made it hard to finish a sentence?",
+      "note": "Difficulty speaking during an episode is a marker of breathing difficulty severity.",
+      "keywords": ["talk", "speak", "sentence", "breathless", "catch my breath", "severe"]
+    },
+    {
+      "id": "respiratory_reliever", "collection": "respiratory", "tier": "intermediate", "source": "gina_2025",
+      "question": "How often have you needed your quick-relief inhaler in the past few weeks?",
+      "note": "Reliever use can help assess control once the patient has mentioned an inhaler.",
+      "keywords": ["reliever", "rescue", "inhaler", "puffer"],
+      "requires_evidence": ["inhaler", "puffer"]
+    },
+    {
+      "id": "respiratory_access", "collection": "respiratory", "tier": "advanced", "source": "gina_2025",
+      "question": "What gets in the way of using your inhaler regularly?",
+      "note": "Ask without blame about barriers to medication use, including cost and practical problems.",
+      "after": ["respiratory_reliever"],
+      "keywords": ["inhaler", "puffer", "afford", "expensive", "cost", "missed", "ran out"],
+      "requires_evidence": ["inhaler", "puffer"]
+    },
+    {
+      "id": "respiratory_exacerbations", "collection": "respiratory", "tier": "advanced", "source": "gina_2025",
+      "question": "Have you ever needed emergency care for your breathing?",
+      "note": "Severe episodes requiring urgent care are relevant when assessing future risk.",
+      "keywords": ["hospital", "emergency", "urgent care", "ambulance", "attack"]
+    },
+    {
+      "id": "headache_pattern", "collection": "neurology", "tier": "foundational", "source": "nice_cg150",
+      "question": "What does the headache feel like when it comes on?",
+      "note": "Ask about the pain's location, character and severity.",
+      "keywords": ["headache", "head hurts", "throbbing", "pressure", "pain"]
+    },
+    {
+      "id": "headache_frequency", "collection": "neurology", "tier": "foundational", "source": "nice_cg150",
+      "question": "How many days a month do you have a headache?",
+      "note": "Separate frequency of headache from the length of individual episodes.",
+      "keywords": ["frequency", "often", "days", "week", "month"]
+    },
+    {
+      "id": "headache_associated", "collection": "neurology", "tier": "foundational", "source": "nice_cg150",
+      "hypotheses": ["Migraine", "Other primary or secondary headache patterns"],
+      "question": "What other symptoms come with the headache, such as nausea or sensitivity to light?",
+      "note": "Associated symptoms help distinguish headache patterns.",
+      "keywords": ["nausea", "sick", "light", "sound", "vomit"]
+    },
+    {
+      "id": "headache_red_flags", "collection": "neurology", "tier": "foundational", "source": "nice_cg150",
+      "essential": true,
+      "question": "How quickly does the headache reach its worst?",
+      "note": "Ask about abrupt onset and rapid escalation early in a headache history.",
+      "keywords": ["sudden", "quick", "worst", "instant", "minutes", "started"]
+    },
+    {
+      "id": "headache_neurology", "collection": "neurology", "tier": "intermediate", "source": "nice_cg150",
+      "question": "Have you noticed new weakness, numbness, or difficulty speaking with the headache?",
+      "note": "Check for new neurologic symptoms as a separate concern from pain severity.",
+      "keywords": ["weak", "weakness", "numbness", "tingling", "speech", "dizzy"]
+    },
+    {
+      "id": "headache_aura", "collection": "neurology", "tier": "advanced", "source": "nice_cg150",
+      "question": "Do you notice any changes in your vision before the headache?",
+      "note": "Ask when visual symptoms occur relative to the pain and characterize the pattern.",
+      "keywords": ["vision", "visual", "spots", "flashes", "zigzag", "lights", "blur"]
+    },
+    {
+      "id": "headache_painkillers", "collection": "neurology", "tier": "advanced", "source": "nice_cg150",
+      "question": "How many days a week do you take something for the pain?",
+      "note": "Ask about frequency of acute medication use when the patient reports treating headaches.",
+      "keywords": ["painkiller", "ibuprofen", "paracetamol", "acetaminophen", "aspirin", "tablets", "medicine"],
+      "requires_evidence": ["painkiller", "ibuprofen", "paracetamol", "acetaminophen", "aspirin", "tablets", "medicine"]
+    },
+    {
+      "id": "psychosocial_stress", "collection": "psychosocial", "tier": "foundational", "source": "who_first_line_support",
+      "question": "What has felt most difficult for you lately?",
+      "note": "Listen to the patient's needs with an open invitation.",
+      "keywords": ["stress", "tired", "work", "home", "sleep", "worry"]
+    },
+    {
+      "id": "psychosocial_privacy", "collection": "psychosocial", "tier": "foundational", "source": "who_first_line_support",
+      "essential": true,
+      "question": "Are we somewhere you can speak privately?",
+      "note": "Establish privacy before asking about interpersonal safety.",
+      "keywords": ["private", "alone", "here", "partner", "home"]
+    },
+    {
+      "id": "psychosocial_permission", "collection": "psychosocial", "tier": "foundational", "source": "who_first_line_support",
+      "essential": true,
+      "question": "We can speak in private. Would it be okay if I asked about safety at home?",
+      "note": "Ask permission after confirming privacy and respect the patient's choice.",
+      "after": ["psychosocial_privacy"],
+      "requires_affirmative": ["psychosocial_privacy"]
+    },
+    {
+      "id": "psychosocial_safety", "collection": "psychosocial", "tier": "foundational", "source": "who_first_line_support",
+      "essential": true,
+      "question": "Do you feel safe at home?",
+      "note": "With consent and privacy, ask about safety at home in plain language.",
+      "after": ["psychosocial_permission"],
+      "requires_affirmative": ["psychosocial_privacy", "psychosocial_permission"],
+      "keywords": ["safe", "afraid", "scared", "home", "partner"]
+    },
+    {
+      "id": "psychosocial_harm", "collection": "psychosocial", "tier": "advanced", "source": "who_first_line_support",
+      "question": "Has anyone at home threatened, hurt, or controlled you?",
+      "note": "Follow a concern with a nonjudgmental question about behaviors, allowing the patient to decline.",
+      "after": ["psychosocial_safety"],
+      "requires_affirmative": ["psychosocial_privacy", "psychosocial_permission"],
+      "evidence_from": "psychosocial_safety",
+      "requires_evidence": ["not safe", "afraid", "scared", "worried", "threatened", "hurt", "controlled", "always angry", "shouting"],
+      "keywords": ["not safe", "afraid", "scared", "worried", "threatened", "hurt", "controlled", "always angry", "shouting"]
+    },
+    {
+      "id": "psychosocial_support", "collection": "psychosocial", "tier": "advanced", "source": "who_first_line_support",
+      "question": "Is there someone you trust who could support you right now?",
+      "note": "Ask who could help now and respect the patient's preferences about involving others.",
+      "after": ["psychosocial_safety"],
+      "requires_affirmative": ["psychosocial_privacy", "psychosocial_permission"],
+      "keywords": ["safe", "help", "support", "trust", "family", "friend"]
+    }
+  ]
+}
