@@ -56,13 +56,16 @@ def simulate_post_visit(
     trust_end: float | None = None,
     walked_out: bool = False,
     student_diagnosis: str = "",
+    case: dict[str, Any] | None = None,
+    persona: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Simulate what the patient actually does at home after the consultation."""
-    case = prompts.load_case(case_id)
-    try:
-        persona = prompts.persona("patients", patient_id)
-    except KeyError:
-        persona = {"id": patient_id, "label": patient_id}
+    case = case if case is not None else prompts.load_case(case_id)
+    if persona is None:
+        try:
+            persona = prompts.persona("patients", patient_id)
+        except KeyError:
+            persona = {"id": patient_id, "label": patient_id}
 
     name = persona.get("name") or case["identity"]["name"]
     first = name.split()[0]
@@ -227,15 +230,18 @@ def build_clinical_note(
     student_diagnosis: str = "",
     doctor_name: str = "Student Doctor",
     walked_out: bool = False,
+    case: dict[str, Any] | None = None,
+    persona: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Generate a structured SBAR or SOAP clinical note strictly from pre-visit EHR + elicited facts (no spoilers)."""
     import time as _time
 
-    case = prompts.load_case(case_id)
-    try:
-        persona = prompts.persona("patients", patient_id)
-    except KeyError:
-        persona = {"id": patient_id, "label": patient_id}
+    case = case if case is not None else prompts.load_case(case_id)
+    if persona is None:
+        try:
+            persona = prompts.persona("patients", patient_id)
+        except KeyError:
+            persona = {"id": patient_id, "label": patient_id}
 
     name = persona.get("name") or case["identity"]["name"]
     age = persona.get("age") or case["identity"].get("age", "")

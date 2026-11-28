@@ -1,11 +1,7 @@
 """Second case: Grete Hoffmann (heart failure, female, 76). Mirrors the chest-pain case tests."""
 
-from fastapi.testclient import TestClient
-
 from vip import avatar, engine, prompts, voices
-from vip.server import app
 
-client = TestClient(app)
 CASE = prompts.load_case("heart_failure")
 P = "proud_widow"
 
@@ -28,8 +24,8 @@ def test_persona_is_sage_female_76_german_accent():
     assert prof["voice"] == "sage" and prof["gender"] == "female" and "German" in prof["identity"]
 
 
-def test_config_and_avatar_carry_age_and_gender():
-    cfg = client.get("/api/config").json()
+def test_config_and_avatar_carry_age_and_gender(educator_client):
+    cfg = educator_client.get("/api/config").json()
     entry = next(x for x in cfg["patients"] if x["id"] == P)
     assert entry["case"] == "heart_failure" and "heart_failure" in cfg["cases"]
     assert entry["avatar"]["identity"]["age"] == 76 and entry["avatar"]["identity"]["gender"] == "female"
@@ -60,14 +56,14 @@ def test_session_prompt_hides_hidden_truths():
         assert literal not in text, literal
 
 
-def test_no_leak_in_fake_mode():
+def test_no_leak_in_fake_mode(educator_client):
     hid = ("furosemide", "church", "lay on the floor", "care home", "put her in a home")
-    r = client.post("/api/engine/patient_turn", json={"case": "heart_failure", "patient": P, "history": [
+    r = educator_client.post("/api/engine/patient_turn", json={"case": "heart_failure", "patient": P, "history": [
         {"role": "doctor", "text": "(enters)"}, {"role": "patient", "text": "Hello."},
         {"role": "doctor", "text": "What brings you in today?"}]}).json()
     assert "speech" in r and not any(h in r["speech"].lower() for h in hid)
-    t = client.post("/api/engine/turn", json={"case": "heart_failure", "patient": P,
+    t = educator_client.post("/api/engine/turn", json={"case": "heart_failure", "patient": P,
                                               "question": "Any falls at home?"}).json()
     assert not any(h in t["note"].lower() for h in hid)
-    s = client.post("/api/realtime/session", json={"case": "heart_failure", "patient": P, "engine": True})
+    s = educator_client.post("/api/realtime/session", json={"case": "heart_failure", "patient": P, "engine": True})
     assert s.status_code == 200

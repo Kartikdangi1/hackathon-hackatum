@@ -2,10 +2,7 @@
 
 import json
 
-from fastapi.testclient import TestClient
-
 from vip import inner_life, prompts
-from vip.server import app
 
 
 def test_every_line_cites_real_evidence():
@@ -35,7 +32,7 @@ def test_block_is_persona_specific_and_in_character():
     assert inner_life.block("no_such_case", "anxious") == ""
 
 
-def test_inner_life_reaches_the_realtime_prompt(monkeypatch):
+def test_inner_life_reaches_the_realtime_prompt(monkeypatch, educator_client):
     captured = {}
 
     async def fake_secret(instructions, voice, vad, noise):
@@ -43,6 +40,6 @@ def test_inner_life_reaches_the_realtime_prompt(monkeypatch):
         return {"value": "x", "fake": True}
 
     monkeypatch.setattr("vip.llm.realtime_secret", fake_secret)
-    TestClient(app).post("/api/realtime/session", json={"patient": "anxious", "engine": True})
+    educator_client.post("/api/realtime/session", json={"patient": "anxious", "engine": True})
     assert "YOUR INNER LIFE" in captured["i"] and "heart" in captured["i"]
     assert "20 cigarettes" not in captured["i"] and "died of a heart attack" not in captured["i"]  # gate holds

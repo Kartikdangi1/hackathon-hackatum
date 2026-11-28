@@ -14,9 +14,11 @@ services:
     dockerfilePath: ./.docker/Dockerfile
     dockerContext: .
     plan: free
-    healthCheckPath: /api/config
+    healthCheckPath: /healthz
     envVars:
       - key: OPENAI_API_KEY
+        sync: false
+      - key: ANAMNESIS_EDUCATOR_CODE
         sync: false
       - key: VIP_CORS_ORIGINS
         value: https://kartikdangi1.github.io

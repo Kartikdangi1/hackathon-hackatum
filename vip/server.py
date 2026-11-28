@@ -13,20 +13,23 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import json
+import logging
 import os
 import re
 import time
 from functools import lru_cache
 from pathlib import Path
+from uuid import uuid4
+from urllib.parse import urlencode
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, bad_news, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
+from vip import authoring_store, avatar, bad_news, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, product, prompts, roster, voices
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -34,26 +37,26 @@ LOGS = ROOT / "logs"
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
+    if not os.environ.get("ANAMNESIS_EDUCATOR_CODE"):
+        logging.getLogger("uvicorn.error").info("Anamnesis local educator code: %s", product.educator_code())
+    if authoring_store.hydrate():
+        _invalidate_persona_caches()
     try:
         yield
     finally:
         await llm.aclose()
 
 
-app = FastAPI(title="VIP – Virtual Interview Patient", lifespan=_lifespan)
+app = FastAPI(title="Anamnesis", lifespan=_lifespan)
 _cors_raw = os.environ.get("VIP_CORS_ORIGINS", "https://kartikdangi1.github.io").strip()
 _cors_origins = ["*"] if _cors_raw == "*" else [o.strip().rstrip("/") for o in _cors_raw.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_cors_origins,
-    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
-# The static client on GitHub Pages calls this API cross-origin. VIP_CORS_ORIGINS = comma list.
-app.add_middleware(CORSMiddleware, allow_methods=["*"], allow_headers=["*"],
-                   allow_origins=[o.strip() for o in os.environ.get(
-                       "VIP_CORS_ORIGINS", "https://kartikdangi1.github.io").split(",") if o.strip()])
 
 _IMMUTABLE_EXTS = (".glb", ".wasm", ".webp", ".png", ".jpg", ".woff2")
 
@@ -62,15 +65,27 @@ _IMMUTABLE_EXTS = (".glb", ".wasm", ".webp", ".png", ".jpg", ".woff2")
 async def no_stale_client(request, call_next):
     """Never let the browser reuse an old page or script: a cached app.js silently ran a test
     session without the patient engine (2026-11-28). Cache heavy immutable binary assets."""
-    resp = await call_next(request)
     path = request.url.path
-    if path == "/" or (path.startswith("/static/") and path.endswith((".js", ".html", ".css"))):
+    if path.startswith("/api/") and not path.startswith("/api/anamnesis/"):
+        if not product.is_educator(request):
+            return JSONResponse({"detail": "Educator access required."}, status_code=403,
+                                headers={"Cache-Control": "no-store"})
+        if request.method not in {"GET", "HEAD", "OPTIONS"}:
+            try:
+                product.require_same_origin(request)
+            except HTTPException as error:
+                return JSONResponse({"detail": error.detail}, status_code=error.status_code)
+    resp = await call_next(request)
+    if path == "/" or path.startswith(("/student", "/teacher", "/api/")) or (
+        path.startswith("/static/") and path.endswith((".js", ".html", ".css"))
+    ):
         resp.headers["Cache-Control"] = "no-store"
     elif path.startswith("/static/") and path.endswith(_IMMUTABLE_EXTS):
         resp.headers.setdefault("Cache-Control", "public, max-age=86400")
     return resp
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 app.include_router(engine_api.router)  # patient engine: /api/engine/* (vip/engine_api.py)
+app.include_router(product.router)
 
 
 class Turn(BaseModel):
@@ -151,14 +166,48 @@ def _persona(kind: str, pid: str) -> dict:
         raise HTTPException(404, str(e)) from e
 
 
+@app.get("/healthz")
+def health() -> dict:
+    return {"status": "ok"}
+
+
 @app.get("/")
-def index() -> FileResponse:
+def index(request: Request):
+    if any(key in request.query_params for key in ("patient", "og", "demo", "autostart")):
+        return RedirectResponse("/teacher/simulation?" + request.url.query, status_code=307)
+    return FileResponse(ROOT / "web" / "landing.html")
+
+
+@app.get("/student")
+@app.get("/student/specialties")
+@app.get("/student/consultation/{session_id}")
+@app.get("/student/review/{session_id}")
+@app.get("/teacher")
+@app.get("/teacher/cases")
+@app.get("/teacher/cases/{case_id}")
+@app.get("/teacher/assignments")
+@app.get("/teacher/sessions")
+@app.get("/teacher/sessions/{session_id}")
+def product_workspace() -> FileResponse:
+    return FileResponse(ROOT / "web" / "product.html")
+
+
+@app.get("/teacher/simulation")
+def simulation(request: Request):
+    if not product.is_educator(request):
+        target = "/teacher/simulation"
+        if request.url.query:
+            target += "?" + request.url.query
+        return RedirectResponse("/teacher?" + urlencode({"next": target}), status_code=303)
     return FileResponse(ROOT / "web" / "index.html")
 
 
+@app.get("/teacher.html", include_in_schema=False)
+@app.get("/avatar-studio.html", include_in_schema=False)
 @app.get("/avatar-studio")
-@app.get("/teacher")
-def avatar_studio() -> FileResponse:
+def avatar_studio(request: Request):
+    if not product.is_educator(request):
+        return RedirectResponse("/teacher?next=/avatar-studio", status_code=303)
     return FileResponse(ROOT / "web" / "avatar-studio.html")
 
 
@@ -525,6 +574,13 @@ async def persona_random(req: RandomPersonaReq) -> dict:
 async def persona_create(req: CreatePersonaReq) -> dict:
     """Save a teacher-created patient persona so students can immediately call them."""
     entry = constructor.build_persona_entry(req.model_dump())
+    try:
+        prompts.load_case(entry["case"])
+    except (FileNotFoundError, ValueError) as error:
+        raise HTTPException(422, "Choose an existing clinical case for this patient.") from error
+    if entry["id"] in authoring_store.built_in_patient_ids():
+        raise HTTPException(409, "Built-in patient profiles are read-only.")
+    authoring_store.save("patients", entry)
     prompts.register_patient_persona(entry)
     _invalidate_persona_caches()
     spec = avatar.build_avatar_spec(entry["case"], entry["id"])
@@ -535,8 +591,9 @@ async def persona_create(req: CreatePersonaReq) -> dict:
 @app.delete("/api/personas/{pid}")
 async def persona_delete(pid: str) -> dict:
     """Remove a teacher-created custom persona."""
-    if not prompts.remove_patient_persona(pid):
+    if pid in authoring_store.built_in_patient_ids() or not prompts.remove_patient_persona(pid):
         raise HTTPException(404, f"custom persona not found: {pid}")
+    authoring_store.delete("patients", pid)
     _invalidate_persona_caches()
     return {"deleted": pid}
 
@@ -590,6 +647,9 @@ async def lint_case_draft(case_data: dict) -> dict:
 async def save_case(case_data: dict) -> dict:
     """Register a teacher-designed or auto-generated medical case ledger."""
     case = ledger_builder.normalize_case(case_data)
+    if case["id"] in authoring_store.built_in_case_ids():
+        raise HTTPException(409, "Built-in clinical truth is read-only. Save a copy with a new case ID.")
+    authoring_store.save("cases", case)
     prompts.register_case(case)
     _jargon.cache_clear()
     _invalidate_persona_caches()
@@ -598,8 +658,11 @@ async def save_case(case_data: dict) -> dict:
 
 @app.delete("/api/cases/{case_id}")
 async def delete_case(case_id: str) -> dict:
+    if any(p.get("case") == case_id for p in prompts.personas()["patients"]):
+        raise HTTPException(409, "Remove the patient profiles using this case first.")
     if not prompts.remove_case(case_id):
         raise HTTPException(404, f"custom case not found: {case_id}")
+    authoring_store.delete("cases", case_id)
     _jargon.cache_clear()
     _invalidate_persona_caches()
     return {"deleted": case_id}
@@ -660,9 +723,13 @@ async def api_clinical_note(req: ClinicalNoteReq) -> dict:
 @app.post("/api/log")
 def log(session: dict) -> dict:
     LOGS.mkdir(exist_ok=True)
+    requested_mode = session.get("mode")
+    mode = requested_mode if requested_mode in ("auto", "live", "session", "text") else "session"
     sid = str(session.get("session_id") or "")
     # Autosave rewrites one file per consultation; anything else gets a fresh timestamped name.
-    name = sid if re.fullmatch(r"[\w-]{1,60}", sid) else f"{time.strftime('%Y%m%d-%H%M%S')}-{session.get('mode', 'x')}"
+    name = sid if re.fullmatch(r"[\w-]{1,60}", sid) else f"{time.strftime('%Y%m%d-%H%M%S')}-{mode}-{uuid4().hex[:8]}"
     path = LOGS / f"{name}.json"
-    path.write_text(json.dumps(session, indent=1))
+    temp = path.with_suffix(f".{uuid4().hex}.tmp")
+    temp.write_text(json.dumps(session, indent=1))
+    temp.replace(path)
     return {"saved": path.name}

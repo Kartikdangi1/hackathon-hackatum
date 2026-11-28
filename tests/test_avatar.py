@@ -101,21 +101,14 @@ def test_blendshapes_and_chest_gesture_trigger_on_chest_symptoms():
     assert st["gesture"]["kind"] == "chest_touch" and st["gesture"]["intensity"] > 0.5
 
 
-def test_patient_engine_turn_drives_avatar_bluff_and_trust():
-    from fastapi.testclient import TestClient
-    from vip.server import app
-
-    client = TestClient(app)
-    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
+def test_patient_engine_turn_drives_avatar_bluff_and_trust(educator_client):
+    r = educator_client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
     assert "avatar" in r
     assert r["avatar"]["trust"] == r["state"]["trust"]
     assert r["avatar"]["flags"]["bluffing"] is True  # smoking gated as minimised on first ask
 
 
-def test_expanded_expressions_blending_intensity_and_facs_overrides():
-    from fastapi.testclient import TestClient
-    from vip.server import app
-
+def test_expanded_expressions_blending_intensity_and_facs_overrides(educator_client):
     # 1. Skeptical triggers strong asymmetric single-brow raise
     skep = avatar.build_avatar_spec("chest_pain", "downplayer", emotion="skeptical")
     assert skep["state"]["emotion"] == "skeptical"
@@ -129,8 +122,7 @@ def test_expanded_expressions_blending_intensity_and_facs_overrides():
     assert pain["state"]["facs"]["au38_nostril_dilator"] > 0.5
 
     # 3. Multi-emotion blend (smiling through pain) + direct per-channel FACS override via HTTP API
-    client = TestClient(app)
-    res = client.post("/api/avatar/spec", json={
+    res = educator_client.post("/api/avatar/spec", json={
         "patient": "downplayer",
         "emotion_mix": {"in_pain": 0.7, "wry_deflecting": 0.6},
         "expression_intensity": 1.15,

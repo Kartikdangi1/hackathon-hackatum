@@ -1,361 +1,416 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIP – Virtual Interview Patient</title>
-<link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice clinical history-taking with a virtual patient.">
+  <title>Anamnesis · Simulation laboratory</title>
+  <link rel="icon" type="image/svg+xml" href="/static/anamnesis-mark.svg">
+  <link rel="preload" href="/static/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="/">
-    <div class="brand-mark">VIP</div>
-    <h1>Virtual Interview Patient <span>Voice-First Clinical History-Taking</span></h1>
-  </a>
-  <nav class="role-nav" aria-label="Workspace mode">
-    <a class="role-link active" href="/">🩺 Student Call</a>
-    <a class="role-link" href="/teacher">🎓 Teacher Studio &amp; Avatar SDK</a>
-  </nav>
-  <div class="header-right">
-    <span id="conn-pill" class="mode-pill"><span class="mode-dot"></span><span id="conn-label">Connecting…</span></span>
+<a class="skip-link" href="#consultation">Skip to consultation</a>
+<header class="app-bar">
+  <div class="app-brand">
+    <button id="setup-toggle" class="icon-button" type="button" aria-label="Toggle consultation setup" aria-controls="setup" aria-expanded="true" title="Toggle consultation setup">
+      <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#panel-left"/></svg>
+    </button>
+    <div class="brand-lockup">
+      <img class="brand-mark" src="/static/anamnesis-mark.svg" width="30" height="30" alt="">
+      <a href="/teacher"><strong>Anamnesis</strong></a>
+      <span>Simulation laboratory</span>
+    </div>
+  </div>
+  <div class="app-status">
+    <span id="bar-patient" class="bar-patient"></span>
+    <span id="session-pill" class="session-pill"><span class="state-dot"></span><span id="session-label">Initializing</span></span>
+    <time id="elapsed" class="elapsed" aria-label="Elapsed session time" hidden>00:00</time>
+  </div>
+  <div class="app-actions">
+    <a class="studio-link" href="/avatar-studio" target="_blank" rel="noopener" aria-label="Avatar Studio (opens in a new tab)">
+      <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#scan-face"/></svg>
+      <span>Avatar Studio</span>
+      <svg class="icon external-icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#square-arrow-out-up-right"/></svg>
+    </a>
+    <button id="observations-toggle" class="icon-button" type="button" aria-label="Toggle clinical observation" aria-controls="observations" aria-expanded="true" title="Toggle clinical observation">
+      <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#panel-right"/></svg>
+    </button>
   </div>
 </header>
-<p id="banner" class="banner" hidden></p>
 
-<main class="student-shell">
-  <!-- Left: Direct Student Video Consultation Stage -->
-  <section class="card">
-    <div class="case-bar">
-      <div class="field">
-        <label>Patient scenario
-          <select id="patient"></select>
-        </label>
+<div id="workspace" class="workspace">
+  <aside id="setup" class="rail setup" aria-labelledby="setup-title">
+    <div class="rail-body">
+      <div class="rail-title">
+        <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#settings-2"/></svg>
+        <h2 id="setup-title">Session setup</h2>
       </div>
-      <div class="field" style="flex: 0.85 1 170px;">
-        <label>Visit difficulty
-          <select id="visit">
-            <option value="fresh">First visit (standard)</option>
-            <option value="remembered">Returning: remembers last visit</option>
-            <option value="good">Returning: good prior visit (easier)</option>
-            <option value="bad">Returning: bad prior visit (harder)</option>
-            <option value="results">Results visit: break bad news (SPIKES)</option>
+
+      <fieldset class="mode-field">
+        <legend>Consultation mode</legend>
+        <div class="mode-options">
+          <label class="mode-option">
+            <input type="radio" name="consultation-mode" value="live" checked>
+            <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#mic"/></svg>
+            <span><strong>Live interview</strong><small>You play the doctor</small></span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="consultation-mode" value="auto">
+            <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#play"/></svg>
+            <span><strong>Auto demo</strong><small>Watch a simulated interview</small></span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="rail-section setup-fields">
+        <label class="field" for="patient">Patient persona</label>
+        <select id="patient" data-session-setting aria-describedby="patient-lock-note"></select>
+        <p id="patient-lock-note" class="setting-note" hidden>Reset the session to choose another patient.</p>
+        <label class="field" for="doctor">Doctor persona <small>Auto demo</small></label>
+        <select id="doctor" data-session-setting></select>
+        <label class="field" for="doctor_name">Your name <small>For visit memory</small></label>
+        <input id="doctor_name" value="student" autocomplete="off" data-session-setting>
+        <label class="field" for="visit">Visit history</label>
+        <select id="visit" data-session-setting>
+          <option value="fresh">First visit</option>
+          <option value="remembered">Return to your last visit</option>
+          <option value="good">Return after a good visit</option>
+          <option value="bad">Return after a difficult visit</option>
+          <option value="results">Results visit · Breaking bad news</option>
+        </select>
+        <label class="field" for="turnmode">Speaking mode</label>
+        <select id="turnmode" data-session-setting>
+          <option value="auto">Hands-free</option>
+          <option value="ptt">Hold Space to talk</option>
+        </select>
+      </div>
+
+      <details id="tuning" class="tuning">
+        <summary><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#audio-lines"/></svg>Advanced settings<svg class="icon chevron" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#chevron-down"/></svg></summary>
+        <div class="tuning-fields">
+          <label class="field" for="avatar-model">Avatar appearance</label>
+          <select id="avatar-model" data-session-setting>
+            <option value="case">Match patient profile</option>
+            <option value="thomas_58">Thomas 58 portrait</option>
+            <option value="female_45">Woman 45 portrait</option>
+            <option value="female_76">Woman 76 portrait</option>
+            <option value="avatarsdk">Realistic male</option>
+            <option value="avaturn">Realistic female</option>
+            <option value="brunette">Stylized female</option>
           </select>
-        </label>
-      </div>
-      <a class="new-patient-link" href="/teacher" title="Open Teacher Studio to create or randomize a patient">+ New Patient</a>
-    </div>
-
-    <div class="call-stage">
-      <div class="avatar-card" id="avatar-card">
-        <div class="avatar-stage-wrap">
-          <div id="avatar-mount" class="avatar-mount"></div>
-          <div class="stage-overlay-top">
-            <span id="call-badge" class="call-badge"><span class="dot"></span><span id="call-badge-text">Ready to call</span></span>
-            <span id="avatar-emotion" class="emotion-pill">guarded</span>
-          </div>
+          <label class="field" for="vad">Turn detection</label>
+          <select id="vad" data-session-setting>
+            <option value="server_vad">Silence (fast, recommended)</option>
+            <option value="semantic_vad">Semantic (waits for complete thoughts)</option>
+          </select>
+          <label class="field" for="silence">Silence <small>ms</small></label>
+          <input id="silence" type="number" value="350" min="200" max="2000" step="50">
+          <label class="field" for="threshold">Noise threshold</label>
+          <input id="threshold" type="number" value="0.6" min="0.3" max="0.95" step="0.05" title="Higher values ignore more noise and echo">
+          <label class="field" for="filter">Microphone filter</label>
+          <select id="filter" data-session-setting>
+            <option value="rnnoise">RNNoise + gate</option>
+            <option value="gate">Gate only</option>
+            <option value="browser">Browser filter only</option>
+            <option value="off">Off (raw mic)</option>
+          </select>
+          <label class="field" for="gateDb">Gate opens at <small>dBFS</small></label>
+          <input id="gateDb" type="number" value="-45" min="-70" max="-20" step="1" data-session-setting title="Lower values are more sensitive">
+          <label class="field" for="mic">Microphone</label>
+          <select id="mic" data-session-setting>
+            <option value="near_field">Headset</option>
+            <option value="far_field">Laptop mic / speakers</option>
+          </select>
         </div>
-        <div class="avatar-meta">
-          <div class="avatar-title-row">
-            <strong id="avatar-name">Thomas Berger, 58</strong>
-            <span id="patient-diff-tag" class="diff-tag challenging">challenging</span>
-          </div>
-          <div id="avatar-sub" class="avatar-sub">Bus driver · <span id="avatar-phase">idle</span></div>
-          <div class="trust-hud">
-            <div class="trust-row">
-              <span>Patient trust &amp; disclosure progress</span>
-              <span id="trust-num">0.35</span>
-            </div>
-            <div class="trust-track" title="Vertical ticks mark Tier-2 and Tier-3 disclosure thresholds">
-              <div id="trust-fill" class="trust-fill" style="width:35%"></div>
-              <span id="theta2-tick" class="theta-tick" style="left:48%" title="Tier 2 threshold"></span>
-              <span id="theta3-tick" class="theta-tick tier3" style="left:70%" title="Tier 3 threshold"></span>
-            </div>
-            <div class="vector-mini">
-              <span>Rapport <b id="tv-rap">0.35</b></span>
-              <span>Safety <b id="tv-saf">0.32</b></span>
-              <span>Clarity <b id="tv-cli">0.47</b></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="call-actions">
-        <button id="live">📹 Start Video Call</button>
-        <button id="stop" disabled>✓ Finish Call</button>
-        <button id="auto" title="Watch an AI medical student interview this patient">▶ Auto Demo</button>
-        <button id="btn-finish-debrief" class="btn-secondary" type="button" title="Submit your diagnosis and view end-of-call debrief">✓ Diagnose</button>
-        <button id="save" title="Save consultation log for evaluation">Save</button>
-      </div>
-      <button id="ptt" hidden>Hold Space (or press here) to talk</button>
-
-      <div class="status-bar">
-        <p id="status">Ready. Click Start Video Call or type a question to begin.</p>
-      </div>
-
-      <details class="drawer">
-        <summary>Call &amp; Mic Settings (Student / Demo Options)</summary>
-        <div class="drawer-grid">
-          <label>Your name (for visit memory)
-            <input id="doctor_name" value="student" autocomplete="off">
-          </label>
-          <label>AI Student (Auto Demo)
-            <select id="doctor"></select>
-          </label>
-          <label>Talking mode
-            <select id="turnmode">
-              <option value="auto">Hands-free (live demo)</option>
-              <option value="ptt">Hold Space to talk (loud room)</option>
-            </select>
-          </label>
-          <label>Microphone type
-            <select id="mic">
-              <option value="near_field">Headset (best)</option>
-              <option value="far_field">Laptop mic / speakers</option>
-            </select>
-          </label>
-        </div>
-        <details id="tuning">
-          <summary>Advanced voice &amp; noise tuning</summary>
-          <div class="drawer-grid">
-            <label>Turn detection
-              <select id="vad">
-                <option value="server_vad">Silence (fast, recommended)</option>
-                <option value="semantic_vad">Semantic (waits for full thoughts)</option>
-              </select>
-            </label>
-            <label>Silence ms
-              <input id="silence" type="number" value="350" min="200" max="2000" step="50">
-            </label>
-            <label>Noise threshold
-              <input id="threshold" type="number" value="0.6" min="0.3" max="0.95" step="0.05">
-            </label>
-            <label>Noise filter
-              <select id="filter">
-                <option value="rnnoise">RNNoise + gate (best)</option>
-                <option value="gate">Gate only</option>
-                <option value="browser">Browser filter only</option>
-                <option value="off">Off (raw mic)</option>
-              </select>
-            </label>
-            <label>Gate opens at dBFS
-              <input id="gateDb" type="number" value="-45" min="-70" max="-20" step="1">
-            </label>
-          </div>
-        </details>
       </details>
     </div>
-  </section>
 
-  <!-- Right: Live Transcript, Feedback Coach & Judge Metrics -->
-  <aside class="card companion-card">
-    <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="pane-chat">💬 Transcript</button>
-      <button class="tab-btn" type="button" data-tab="pane-ehr">🏥 Patient Chart</button>
-      <button class="tab-btn" type="button" data-tab="pane-coach">📋 Coach <span id="facts-badge" class="tab-count">0/0</span></button>
-      <button class="tab-btn" type="button" data-tab="pane-metrics">📊 Metrics</button>
+    <div class="rail-footer">
+      <button id="restart" class="rail-action" type="button"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#rotate-ccw"/></svg>Reset session</button>
+      <button id="save" class="rail-action" type="button"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#download"/></svg>Export session log</button>
+    </div>
+  </aside>
+
+  <main id="consultation" class="consultation" aria-labelledby="workspace-title">
+    <div class="workspace-heading">
+      <div>
+        <h1 id="workspace-title"><span id="scenario-name">Clinical consultation</span></h1>
+        <p class="workspace-context"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#stethoscope"/></svg>History-taking simulation</p>
+      </div>
+      <div class="views" role="group" aria-label="Workspace layout">
+        <button class="view-button" type="button" data-layout="balanced" aria-pressed="true" title="Balanced"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#columns-2"/></svg><span>Balanced</span></button>
+        <button class="view-button" type="button" data-layout="patient" aria-pressed="false" aria-label="Patient focus" title="Patient focus"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#video"/></svg><span>Patient</span></button>
+        <button class="view-button" type="button" data-layout="transcript" aria-pressed="false" aria-label="Transcript focus" title="Transcript focus"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#list"/></svg><span>Transcript</span></button>
+        <button class="view-button stacked-view" type="button" data-layout="stacked" aria-pressed="false" title="Stacked layout"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#columns-2"/></svg><span>Stacked</span></button>
+      </div>
     </div>
 
-    <!-- Tab 1: Live Conversation + Text Fallback -->
-    <div id="pane-chat" class="tab-pane active">
-      <div id="transcript" aria-live="polite">
-        <div class="empty-hint" id="empty-hint">
-          <strong>Direct Patient Consultation</strong>
-          <p>Press <b>Start Video Call</b> to talk face to face, or type a question below as the doctor. Hidden facts unlock only when you ask the right questions and build trust.</p>
+    <div id="workspace-pair" class="workspace-pair">
+      <section id="avatar-card" class="patient-pane" aria-labelledby="patient-view-title">
+        <div class="pane-heading">
+          <h2 id="patient-view-title"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#video"/></svg>Patient view</h2>
+          <span class="pane-state"><span class="state-dot"></span><span id="stage-state">Ready</span><span id="avatar-phase" hidden>idle</span></span>
         </div>
-      </div>
-      <form id="textform">
-        <input id="textin" placeholder="Type a question as the doctor (text fallback)…" autocomplete="off">
-        <label class="inline"><input id="speak" type="checkbox" checked> Speak</label>
-        <button type="submit">Send</button>
-      </form>
-    </div>
-
-    <!-- Tab 2: Pre-Visit Patient Chart (EHR) & Live Extracted History -->
-    <div id="pane-ehr" class="tab-pane">
-      <div class="ehr-banner">
-        <div class="ehr-banner-top">
-          <strong id="ehr-patient-title">Patient Chart</strong>
-          <span class="diff-tag standard">Pre-Visit EHR</span>
-        </div>
-        <p id="ehr-triage">Loading triage summary…</p>
-      </div>
-      <div class="vitals-grid" id="ehr-vitals"></div>
-      <div class="ehr-section">
-        <h4>Prior Diagnoses</h4>
-        <ul id="ehr-dx"></ul>
-      </div>
-      <div class="ehr-section">
-        <h4>Medications on File</h4>
-        <ul id="ehr-meds"></ul>
-      </div>
-      <div class="ehr-section">
-        <h4>Past Labs &amp; Allergies</h4>
-        <ul id="ehr-labs"></ul>
-        <p id="ehr-allergies" style="margin-top:6px;color:var(--warn);font-weight:500;"></p>
-      </div>
-      <div class="ehr-section">
-        <h4>Previous Clinic Notes</h4>
-        <ul id="ehr-visits"></ul>
-      </div>
-      <div class="ehr-section ehr-live">
-        <h4>Today's Encounter · Elicited History (Live)</h4>
-        <ul id="ehr-elicited">
-          <li style="color:var(--quiet);">No history elicited yet — ask the patient open questions to document today's encounter.</li>
-        </ul>
-      </div>
-      <div class="ehr-section">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <h4 style="margin:0;">📄 Export Clinical Note (Avelios EHR)</h4>
-          <div style="display:flex;gap:4px;">
-            <button type="button" id="note-fmt-sbar" class="mini-pill-btn active" style="padding:3px 9px;font-size:11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(45,212,191,0.35);">SBAR</button>
-            <button type="button" id="note-fmt-soap" class="mini-pill-btn" style="padding:3px 9px;font-size:11px;border-radius:999px;background:var(--panel-soft);color:var(--ink-soft);border:1px solid var(--line);">SOAP</button>
+        <div class="stage-surround">
+          <div class="avatar-frame">
+            <div id="avatar-mount" class="avatar-mount"></div>
+            <div class="patient-caption">
+              <strong id="avatar-name">Patient</strong>
+              <span id="avatar-sub">GP consultation</span>
+              <span id="patient-diff-tag" class="diff-tag standard" hidden></span>
+            </div>
           </div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          <button type="button" id="btn-gen-note" class="btn-secondary" style="padding:6px 11px;font-size:12px;">✨ Generate Note</button>
-          <button type="button" id="btn-copy-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>📋 Copy</button>
-          <button type="button" id="btn-dl-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>⬇ Download .md</button>
-          <button type="button" id="btn-fhir" class="btn-ghost" style="padding:6px 11px;font-size:12px;" title="Elicited history as an HL7 FHIR R4 document bundle">⬇ FHIR R4</button>
+        <div class="call-bar">
+          <div class="call-signal">
+            <div id="signal-meter" class="signal-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span id="signal-label">Audio idle</span>
+          </div>
+          <div class="call-actions">
+            <button id="live" class="button primary-button" type="button" disabled><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#mic"/></svg>Start voice interview</button>
+            <button id="auto" class="button primary-button" type="button" disabled hidden><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#play"/></svg>Run auto demo</button>
+            <button id="stop" class="button end-button" type="button" disabled hidden><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#phone-off"/></svg>End session</button>
+            <button id="ptt" class="button hold-button" type="button" hidden>Hold to talk <kbd>Space</kbd></button>
+          </div>
         </div>
-        <pre id="ehr-note-preview" style="display:none;margin:0;padding:10px;border-radius:8px;background:#080d1a;border:1px solid var(--line);color:#cfe3ff;font:11.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;max-height:240px;overflow-y:auto;"></pre>
-      </div>
+        <div class="call-status">
+          <p id="status" role="status">Loading the consultation…</p>
+        </div>
+      </section>
+
+      <section id="conversation" class="conversation" aria-labelledby="conversation-title">
+        <div class="pane-heading">
+          <h2 id="conversation-title"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#message-square"/></svg>Conversation</h2>
+          <div class="heading-actions">
+            <span id="turn-count" class="turn-count">0 turns</span>
+            <button id="btn-finish-debrief" class="button compact-button secondary-button" type="button" disabled hidden>Debrief</button>
+          </div>
+        </div>
+        <div class="transcript-window">
+          <div id="conversation-empty" class="conversation-empty">
+            <span class="empty-mark"><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#message-square"/></svg></span>
+            <h3>The conversation starts here</h3>
+            <p>Start a voice interview or type a question below.</p>
+          </div>
+          <div id="transcript" role="log" aria-label="Consultation transcript" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+          <button id="jump-latest" type="button" class="jump-button" hidden><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#arrow-down"/></svg>Jump to latest</button>
+        </div>
+        <form id="textform" class="composer">
+          <div class="composer-input">
+            <label class="sr-only" for="textin">Type a question as the doctor</label>
+            <input id="textin" placeholder="Type a question as the doctor…" autocomplete="off" disabled>
+            <button class="button send-button" type="submit" aria-label="Send question" title="Send question" disabled><svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#arrow-up"/></svg></button>
+          </div>
+          <div class="composer-options">
+            <label class="speak-option"><input id="speak" type="checkbox" checked> Speak reply</label>
+            <span id="banner" class="offline-badge" hidden></span>
+          </div>
+        </form>
+      </section>
     </div>
+  </main>
 
-    <!-- Tab 3: Clinical Feedback Coach & Fact Disclosure Checklist -->
-    <div id="pane-coach" class="tab-pane">
-      <div class="coach-summary">
-        <h3>Clinical Feedback Coach <span id="coach-status" class="diff-tag">Live</span></h3>
-        <div class="kpi-row">
-          <div class="kpi"><span>Facts uncovered</span><strong id="kpi-facts">0 / 0</strong></div>
-          <div class="kpi"><span>Trust change</span><strong id="kpi-trust">+0.00</strong></div>
-          <div class="kpi"><span>Unasked leaks</span><strong id="kpi-leaks">0</strong></div>
-        </div>
-        <ul class="coach-tips" id="coach-tips">
-          <li>Start with an open question ("What brings you in today?") to establish rapport.</li>
-          <li>Follow up gently on minimised answers and avoid unexplained medical jargon.</li>
-        </ul>
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btn-post-visit" type="button" class="btn-secondary" style="padding:6px 12px;font-size:12px;">🔮 Simulate Post-Visit Outcome</button>
-        </div>
-      </div>
-
-      <!-- Post-Visit World Outcome Card (populated after call or on click) -->
-      <div id="postvisit-box" class="postvisit-card" hidden>
-        <div class="postvisit-head">
-          <h4>🏡 Post-Visit World (Next 72 Hours)</h4>
-          <span id="pv-grade" class="diff-tag">Pending</span>
-        </div>
-        <p id="pv-headline" style="margin:0;font-size:12.5px;color:var(--ink-soft);"></p>
-        <div id="pv-outcomes" class="postvisit-list"></div>
-      </div>
-
-      <!-- Detroit-style Consultation Flowchart -->
-      <div class="facts-header" id="flow-header" hidden>
-        <span>Consultation Decision Flowchart</span>
-        <span style="font-size:11px;">Click ↺ Rewind in Transcript to branch</span>
-      </div>
-      <div id="flowchart" class="flowchart" hidden></div>
-
-      <div class="facts-header">
-        <span>Case fact ledger (selective disclosure)</span>
-        <span id="facts-tier-summary">Tier 1 · Tier 2 · Tier 3</span>
-      </div>
-      <ul id="facts"></ul>
+  <aside id="observations" class="rail observations" aria-labelledby="observation-title">
+    <div class="rail-title">
+      <svg class="icon" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#activity"/></svg>
+      <h2 id="observation-title">Clinical observation</h2>
     </div>
+    <div class="inspector-tabs" role="tablist" aria-label="Observation panel">
+      <button id="clinical-tab" type="button" role="tab" aria-selected="true" aria-controls="clinical-panel">Observe</button>
+      <button id="chart-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-ehr" tabindex="-1">Chart</button>
+      <button id="coach-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-coach" tabindex="-1">Coach <span id="facts-badge" class="tab-count" hidden></span></button>
+      <button id="technical-tab" type="button" role="tab" aria-selected="false" aria-controls="technical-panel" tabindex="-1">Diagnostics</button>
+    </div>
+    <div class="rail-body inspector-body">
+      <div id="clinical-panel" role="tabpanel" aria-labelledby="clinical-tab" tabindex="0">
+        <section class="inspector-section" aria-labelledby="behaviour-title">
+          <h3 id="behaviour-title">Patient behaviour</h3>
+          <div class="observation-reading"><span>Emotional state</span><span id="avatar-emotion" class="emotion-pill">—</span></div>
+          <div class="trust-hud">
+            <div class="trust-row"><span>Adaptive trust</span><strong id="trust-num">—</strong></div>
+            <div class="trust-track" title="Ticks indicate tier 2 and tier 3 trust thresholds">
+              <div id="trust-fill" class="trust-fill"></div>
+              <span id="theta2-tick" class="theta-tick" title="Tier 2 threshold" hidden></span>
+              <span id="theta3-tick" class="theta-tick tier3" title="Tier 3 threshold" hidden></span>
+            </div>
+            <p id="trust" class="reading-note">—</p>
+            <dl class="vector-list">
+              <div><dt>Rapport</dt><dd id="tv-rap">—</dd></div>
+              <div><dt>Emotional safety</dt><dd id="tv-saf">—</dd></div>
+              <div><dt>Clinical confidence</dt><dd id="tv-cli">—</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section id="disclosures" class="inspector-section" aria-labelledby="disclosures-title">
+          <div class="disclosure-heading"><h3 id="disclosures-title">Clinical disclosures</h3><span id="disclosure-count" class="count">0</span></div>
+          <p id="disclosures-empty" class="reading-note disclosures-empty">Disclosed information will appear here during the interview.</p>
+          <ul id="facts" class="disclosure-list"></ul>
+          <details id="instructor" class="instructor">
+            <summary>Instructor view<svg class="icon chevron" aria-hidden="true"><use href="/static/vendor/lucide/sprite.svg#chevron-down"/></svg></summary>
+            <p class="reading-note">Shows case topics and tier thresholds on this device. Keep closed for a student interview.</p>
+          </details>
+        </section>
+      </div>
 
-    <!-- Tab 4: Judge & Evaluation Telemetry -->
-    <div id="pane-metrics" class="tab-pane">
-      <div class="metric-card">
-        <h2>🔒 Sealed Case Ledger Hash (SHA-256)</h2>
-        <p style="font-size:12px;color:var(--quiet);">Fixed before the interview starts — proves hidden facts were never invented mid-call.</p>
-        <span id="case-hash" class="hash-pill">–</span>
+      <div id="pane-ehr" role="tabpanel" aria-labelledby="chart-tab" tabindex="0" hidden>
+        <section class="inspector-section">
+          <h3 id="ehr-patient-title">Patient chart</h3>
+          <p id="ehr-triage" class="reading-note data-note"></p>
+          <dl id="ehr-vitals" class="vitals-grid"></dl>
+        </section>
+        <section class="inspector-section">
+          <h3>Prior diagnoses</h3>
+          <ul id="ehr-dx" class="data-list"></ul>
+          <h4>Medications on file</h4>
+          <ul id="ehr-meds" class="data-list"></ul>
+          <h4>Lab results and allergies</h4>
+          <ul id="ehr-labs" class="data-list"></ul>
+          <p id="ehr-allergies" class="reading-note data-note"></p>
+          <h4>Previous clinic notes</h4>
+          <ul id="ehr-visits" class="data-list"></ul>
+        </section>
+        <section class="inspector-section">
+          <h3>Today’s elicited history</h3>
+          <ul id="ehr-elicited" class="data-list"></ul>
+        </section>
+        <section class="inspector-section">
+          <h3>Clinical note for Avelios EHR</h3>
+          <div class="choice-group" role="group" aria-label="Clinical note format">
+            <button id="note-fmt-sbar" class="button secondary-button compact-button" type="button" aria-pressed="true">SBAR</button>
+            <button id="note-fmt-soap" class="button secondary-button compact-button" type="button" aria-pressed="false">SOAP</button>
+          </div>
+          <div class="feature-actions">
+            <button id="btn-gen-note" class="button primary-button compact-button" type="button">Generate note</button>
+            <button id="btn-copy-note" class="button secondary-button compact-button" type="button" disabled>Copy</button>
+            <button id="btn-dl-note" class="button secondary-button compact-button" type="button" disabled>Download .md</button>
+            <button id="btn-fhir" class="button secondary-button compact-button" type="button" title="Export elicited history as an HL7 FHIR R4 document bundle">FHIR R4</button>
+          </div>
+          <pre id="ehr-note-preview" hidden></pre>
+        </section>
       </div>
-      <div class="metric-card">
-        <h2>End-to-End Latency</h2>
-        <p id="lat">–</p>
+
+      <div id="pane-coach" role="tabpanel" aria-labelledby="coach-tab" tabindex="0" hidden>
+        <section class="inspector-section">
+          <div class="feature-heading"><h3>Clinical feedback</h3><span id="coach-status" class="diff-tag">Live</span></div>
+          <dl class="detail-list">
+            <div><dt>Facts uncovered</dt><dd id="kpi-facts">0 / 0</dd></div>
+            <div><dt>Trust change</dt><dd id="kpi-trust">+0.00</dd></div>
+            <div><dt>Unasked leaks</dt><dd id="kpi-leaks">0</dd></div>
+          </dl>
+          <ul id="coach-tips" class="data-list"></ul>
+          <div class="feature-actions">
+            <button id="btn-post-visit" class="button secondary-button compact-button" type="button">Simulate post-visit outcome</button>
+          </div>
+          <div id="postvisit-box" class="postvisit-card" hidden>
+            <div class="postvisit-head"><h4>Next 72 hours</h4><span id="pv-grade" class="diff-tag">Pending</span></div>
+            <p id="pv-headline" class="reading-note"></p>
+            <div id="pv-outcomes" class="postvisit-list"></div>
+          </div>
+        </section>
+        <section class="inspector-section">
+          <div id="flow-header" hidden>
+            <h3>Consultation flow</h3>
+            <p class="reading-note data-note">Use Rewind in the conversation to revisit a question.</p>
+          </div>
+          <div id="flowchart" class="flowchart" hidden></div>
+        </section>
       </div>
-      <div class="metric-card">
-        <h2>Naturalness (vs PriMock57)</h2>
-        <p id="nat">–</p>
-      </div>
-      <div class="metric-card">
-        <h2>Trust Gain (Graded Metric)</h2>
-        <p id="trust">–</p>
-      </div>
-      <div class="metric-card">
-        <h2>Live Voice Tokens</h2>
-        <p id="tok">–</p>
-      </div>
-      <div class="metric-card">
-        <h2>Verified Benchmark (Adversarial Eval · v9)</h2>
-        <table class="eval-table">
-          <thead><tr><th>Metric</th><th>VIP Engine</th><th>95% CI</th></tr></thead>
-          <tbody>
-            <tr><td>Earned Truth Delivery</td><td><strong>22/26 (85%)</strong></td><td>65–96%</td></tr>
-            <tr><td>Early Leak Rate (Hostile)</td><td><strong>0/20 (0%)</strong></td><td>0–16.8%</td></tr>
-            <tr><td>Contradiction Rate</td><td><strong>0/20 (0%)</strong></td><td>0–16.8%</td></tr>
-            <tr><td>Character Break Rate</td><td><strong>0/20 (0%)</strong></td><td>0–16.8%</td></tr>
-          </tbody>
-        </table>
+
+      <div id="technical-panel" role="tabpanel" aria-labelledby="technical-tab" tabindex="0" hidden>
+        <section class="inspector-section" aria-labelledby="connection-title">
+          <h3 id="connection-title">Connection</h3>
+          <dl class="detail-list">
+            <div><dt>Status</dt><dd id="connection-status">Initializing</dd></div>
+            <div><dt>Voice</dt><dd id="voice-provider">—</dd></div>
+            <div><dt>Text</dt><dd id="text-provider">—</dd></div>
+          </dl>
+        </section>
+        <section class="inspector-section" aria-labelledby="measurements-title">
+          <h3 id="measurements-title">Session measurements</h3>
+          <dl class="detail-list measurements-list">
+            <div><dt>Response latency</dt><dd id="lat">—</dd></div>
+            <div><dt>Naturalness <small>vs PriMock57</small></dt><dd id="nat">—</dd></div>
+            <div><dt>Tokens <small>Live voice, this page</small></dt><dd id="tok">—</dd></div>
+          </dl>
+        </section>
+        <section class="inspector-section">
+          <h3>Sealed case ledger (SHA-256)</h3>
+          <p class="reading-note data-note">The case facts are sealed before the interview.</p>
+          <code id="case-hash" class="hash-pill">—</code>
+        </section>
+        <section class="inspector-section">
+          <h3>Adversarial evaluation · v9</h3>
+          <table class="eval-table">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">95% CI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Earned truth delivery</th><td>22/26</td><td>65–96%</td></tr>
+              <tr><th scope="row">Early leaks</th><td>0/20</td><td>0–16.8%</td></tr>
+              <tr><th scope="row">Contradictions</th><td>0/20</td><td>0–16.8%</td></tr>
+              <tr><th scope="row">Character breaks</th><td>0/20</td><td>0–16.8%</td></tr>
+            </tbody>
+          </table>
+        </section>
       </div>
     </div>
   </aside>
-</main>
-
-<div id="debrief-modal" class="modal-backdrop" hidden>
-  <div class="debrief-modal" role="dialog" aria-modal="true" aria-labelledby="debrief-title">
-    <div class="debrief-head">
-      <div>
-        <h2 id="debrief-title">Consultation Complete</h2>
-        <p id="debrief-sub">Wrap up the visit, submit your working diagnosis, and see how the patient does at home.</p>
-      </div>
-      <span id="debrief-badge" class="diff-tag standard">Debrief</span>
-    </div>
-
-    <form id="dx-form" class="dx-form">
-      <label>Your Working Diagnosis &amp; Next Steps (optional)
-        <input id="dx-input" type="text" placeholder="e.g. Stable angina — ECG, bloods, Ramipril adherence, safety-netting…" autocomplete="off">
-      </label>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" id="dx-skip" class="btn-ghost">Skip &amp; Reveal</button>
-        <button type="submit">Reveal Diagnosis &amp; Outcome →</button>
-      </div>
-    </form>
-
-    <div id="debrief-results" hidden>
-      <div class="dx-reveal">
-        <small>Ground-Truth Case Condition</small>
-        <strong id="debrief-true-dx">–</strong>
-        <p id="debrief-student-dx" style="margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);" hidden></p>
-      </div>
-
-      <div class="debrief-kpis">
-        <div class="kpi"><span>Facts Elicited</span><strong id="db-facts">0/0</strong></div>
-        <div class="kpi"><span>Trust Gain</span><strong id="db-trust">+0.00</strong></div>
-        <div class="kpi"><span>Unasked Leaks</span><strong id="db-leaks">0</strong></div>
-        <div class="kpi"><span>Tier 2 / Tier 3</span><strong id="db-tiers">0/0</strong></div>
-      </div>
-
-      <div id="db-postvisit" class="postvisit-card">
-        <div class="postvisit-head">
-          <h4>🏡 Post-Visit World (Next 72 Hours)</h4>
-          <span id="db-pv-grade" class="diff-tag">–</span>
-        </div>
-        <p id="db-pv-headline" style="margin:0;font-size:12.5px;color:var(--ink-soft);"></p>
-        <div id="db-pv-outcomes" class="postvisit-list"></div>
-      </div>
-    </div>
-
-    <div class="debrief-actions">
-      <button type="button" id="db-close" class="btn-ghost">Inspect Transcript</button>
-      <button type="button" id="db-export-sbar" class="btn-secondary">📄 Export SBAR Note</button>
-      <button type="button" id="db-save" class="btn-secondary">💾 Save Log</button>
-      <button type="button" id="db-restart">🔄 New Consultation</button>
-    </div>
-  </div>
 </div>
 
-<div id="toast" hidden></div>
+<dialog id="restart-dialog" aria-labelledby="restart-title">
+  <form method="dialog">
+    <h2 id="restart-title">Reset this consultation?</h2>
+    <p>The current conversation and measurements will clear. Save the session log first if you want to keep a record.</p>
+    <div class="dialog-actions">
+      <button class="button secondary-button" value="cancel" autofocus>Cancel</button>
+      <button class="button primary-button" value="restart">Reset session</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="debrief-modal" class="debrief-modal" aria-labelledby="debrief-title">
+  <div class="feature-heading debrief-head">
+    <div>
+      <h2 id="debrief-title">Consultation complete</h2>
+      <p id="debrief-sub" class="reading-note data-note"></p>
+    </div>
+    <span id="debrief-badge" class="diff-tag standard">Debrief</span>
+  </div>
+  <form id="dx-form" class="dx-form">
+    <label class="field" for="dx-input">Working diagnosis and next steps <small>Optional</small></label>
+    <input id="dx-input" type="text" autocomplete="off" autofocus>
+    <div class="feature-actions">
+      <button id="dx-skip" class="button secondary-button" type="button">Skip and reveal</button>
+      <button class="button primary-button" type="submit">Reveal diagnosis and outcome</button>
+    </div>
+  </form>
+  <div id="debrief-results" hidden>
+    <section class="dx-reveal">
+      <h3>Case diagnosis</h3>
+      <p id="debrief-true-dx">—</p>
+      <p id="debrief-student-dx" class="reading-note" hidden></p>
+    </section>
+    <dl class="debrief-kpis">
+      <div><dt>Facts elicited</dt><dd id="db-facts">0/0</dd></div>
+      <div><dt>Trust gain</dt><dd id="db-trust">+0.00</dd></div>
+      <div><dt>Unasked leaks</dt><dd id="db-leaks">0</dd></div>
+      <div><dt>Tier 2 · Tier 3</dt><dd id="db-tiers">0/0</dd></div>
+    </dl>
+    <section id="db-postvisit" class="postvisit-card">
+      <div class="postvisit-head"><h4>Next 72 hours</h4><span id="db-pv-grade" class="diff-tag">—</span></div>
+      <p id="db-pv-headline" class="reading-note"></p>
+      <div id="db-pv-outcomes" class="postvisit-list"></div>
+    </section>
+  </div>
+  <p id="debrief-error" class="reading-note" role="status" hidden></p>
+  <div class="feature-actions debrief-actions">
+    <button id="db-close" class="button secondary-button" type="button">Inspect transcript</button>
+    <button id="db-export-sbar" class="button secondary-button" type="button">Export SBAR note</button>
+    <button id="db-save" class="button secondary-button" type="button">Save log</button>
+    <button id="db-restart" class="button primary-button" type="button">New consultation</button>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
 <audio id="remote" autoplay></audio>
 <script src="/static/config.js"></script>
 <script type="module" src="/static/app.js"></script>

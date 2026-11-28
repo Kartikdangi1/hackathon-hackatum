@@ -106,10 +106,10 @@ class EngineState:
 _STATE_FIELDS = frozenset(f.name for f in fields(EngineState))
 
 
-def vector(patient: str) -> dict:
+def vector(patient: str, persona: dict | None = None) -> dict:
     """The persona's parameter vector (personas.json "vector"), with safe defaults."""
     try:
-        v = dict(prompts.persona("patients", patient).get("vector", {}))
+        v = dict((persona if persona is not None else prompts.persona("patients", patient)).get("vector", {}))
     except KeyError:
         v = {}
     v.setdefault("trust_start", 0.4)
@@ -278,10 +278,10 @@ def gate(f: dict, st: EngineState, v: dict, followup: bool = False, clean: bool 
 
 
 def turn(case: dict, patient: str, state: dict | None, question: str, interrupted: bool = False,
-         rng: random.Random | None = None, reply_gap_ms: int | None = None) -> dict:
+         rng: random.Random | None = None, reply_gap_ms: int | None = None, *, persona: dict | None = None) -> dict:
     """One doctor turn -> what the patient may say. Pure function of its inputs (rng is unused, kept
     for callers)."""
-    v, st = vector(patient), EngineState.from_dict(state)
+    v, st = vector(patient, persona), EngineState.from_dict(state)
     if st.trust is None:
         st.trust = v["trust_start"]
     q_low = question.lower()
@@ -321,9 +321,10 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     elif warm_now and st.strikes > 0:
         st.strikes = max(0, st.strikes - 1)
 
-    p_doc: dict = {}
+    p_doc: dict = persona or {}
     try:
-        p_doc = prompts.persona("patients", patient)
+        if persona is None:
+            p_doc = prompts.persona("patients", patient)
     except KeyError:
         pass
     exit_cfg = p_doc.get("exit") or {}

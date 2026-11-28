@@ -1,20 +1,18 @@
 """Memory of the doctor across visits: save/load, presets, prompt block, session wiring."""
 
-from fastapi.testclient import TestClient
-
 from vip import memory, prompts
-from vip.server import app
 
-client = TestClient(app)
 CASE = prompts.load_case()
 
 
-def test_save_then_remembered_visit(tmp_path, monkeypatch):
+def test_save_then_remembered_visit(tmp_path, monkeypatch, educator_client):
     monkeypatch.setattr(memory, "STORE", tmp_path)
-    r = client.post("/api/memory", json={"patient": "anxious", "doctor": "Dr Test", "trust_start": 0.55,
-                                         "trust_end": 0.8, "facts": ["smoking", "onset"],
-                                         "doctor_lines": ["I understand, that sounds hard.", "Any angina?"],
-                                         "interruptions": 1}).json()
+    r = educator_client.post("/api/memory", json={
+        "patient": "anxious", "doctor": "Dr Test", "trust_start": 0.55,
+        "trust_end": 0.8, "facts": ["smoking", "onset"],
+        "doctor_lines": ["I understand, that sounds hard.", "Any angina?"],
+        "interruptions": 1,
+    }).json()
     assert r["behaviour"] == {"empathy": 1, "jargon": 1, "interruptions": 1, "turns": 2}
     mem = memory.resolve("remembered", "chest_pain", "anxious", "dr test")  # same id after sanitising
     text, trust = memory.block(mem, CASE)
@@ -35,7 +33,7 @@ def test_remembered_without_memory_is_fresh(tmp_path, monkeypatch):
     assert memory.resolve("remembered", "chest_pain", "anxious", "nobody") is None
 
 
-def test_session_gets_memory_block_and_trust(monkeypatch):
+def test_session_gets_memory_block_and_trust(monkeypatch, educator_client):
     captured = {}
 
     async def fake_secret(instructions, voice, vad, noise):
@@ -43,10 +41,10 @@ def test_session_gets_memory_block_and_trust(monkeypatch):
         return {"value": "x", "fake": True}
 
     monkeypatch.setattr("vip.llm.realtime_secret", fake_secret)
-    r = client.post("/api/realtime/session", json={"patient": "downplayer", "visit": "bad"}).json()
+    r = educator_client.post("/api/realtime/session", json={"patient": "downplayer", "visit": "bad"}).json()
     assert r["trust_start"] == 0.15 and r["visit"] == "bad"
     assert "FOLLOW-UP VISIT" in captured["i"]
-    r = client.post("/api/realtime/session", json={"patient": "downplayer"}).json()
+    r = educator_client.post("/api/realtime/session", json={"patient": "downplayer"}).json()
     assert r["trust_start"] is None and "FOLLOW-UP VISIT" not in captured["i"]
 
 

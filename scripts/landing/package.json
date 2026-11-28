@@ -1,0 +1,20 @@
+{
+  "name": "anamnesis-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild landing.jsx --bundle --minify --format=esm --legal-comments=linked --outfile=../../web/landing/landing.bundle.js"
+  },
+  "dependencies": {
+    "@paper-design/shaders": "0.0.82",
+    "@react-three/drei": "10.7.7",
+    "@react-three/fiber": "9.7.0",
+    "gsap": "3.15.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

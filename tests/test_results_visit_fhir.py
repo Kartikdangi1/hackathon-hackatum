@@ -1,20 +1,17 @@
 """Results visit (breaking bad news, SPIKES) and FHIR R4 history export."""
 
-from fastapi.testclient import TestClient
 
 from vip import bad_news, fhir
 from vip.engine_api import _case
-from vip.server import app
-
-client = TestClient(app)
 
 
-def test_results_visit_opens_with_its_own_line_and_hides_the_news():
+
+def test_results_visit_opens_with_its_own_line_and_hides_the_news(educator_client):
     case = bad_news.cast(_case("chest_pain", "downplayer"), "downplayer")
     assert case["opening_line"] == bad_news.OPENING["downplayer"]
     block = bad_news.block(case, "downplayer")
     assert "RESULTS VISIT" in block and "never say it yourself first" in block
-    r = client.post("/api/engine/patient_turn", json={"patient": "downplayer", "visit": "results", "history": []})
+    r = educator_client.post("/api/engine/patient_turn", json={"patient": "downplayer", "visit": "results", "history": []})
     assert r.json()["speech"] == bad_news.OPENING["downplayer"]
 
 
@@ -37,15 +34,15 @@ def test_spikes_verify_rejects_late_setup_steps_and_fake_quotes():
     assert steps == {"P": 0, "E": 2, "S": 0}
 
 
-def test_spikes_offline_score_endpoint():
-    r = client.post("/api/bad_news/score", json={"patient": "downplayer", "history": [
+def test_spikes_offline_score_endpoint(educator_client):
+    r = educator_client.post("/api/bad_news/score", json={"patient": "downplayer", "history": [
         {"role": "doctor", "text": "Please take a seat. What do you understand about the tests?"},
         {"role": "doctor", "text": "I'm afraid the results are not what we hoped."}]})
     j = r.json()
     assert j["max"] == 12 and len(j["steps"]) == 6
 
 
-def test_fhir_bundle_has_document_structure_and_marks_unasked_topics():
+def test_fhir_bundle_has_document_structure_and_marks_unasked_topics(educator_client):
     case = _case("chest_pain", "downplayer")
     first = case["facts"][0]["id"]
     b = fhir.bundle(case, [first], {}, "Stable angina")
@@ -59,5 +56,5 @@ def test_fhir_bundle_has_document_structure_and_marks_unasked_topics():
         for ent in sec.get("entry", []):
             assert ent["reference"] in refs
     assert any(s.get("emptyReason", {}).get("coding", [{}])[0].get("code") == "notasked" for s in comp["section"])
-    r = client.post("/api/fhir/history", json={"patient": "downplayer", "facts": [first]})
+    r = educator_client.post("/api/fhir/history", json={"patient": "downplayer", "facts": [first]})
     assert r.json()["type"] == "document"

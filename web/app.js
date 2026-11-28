@@ -2,11 +2,12 @@
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
 import { createPatientAvatar } from "/static/avatar-sdk.js";
 import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
+import { createWorkspace } from "/static/workspace.js";
 
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
 const _qpApi = new URLSearchParams(location.search).get("api");
-const API_BASE = (_qpApi || window.VIP_API_URL || "").trim().replace(/\/+$/, "");
+const API_BASE = (_qpApi || window.VIP_API || window.VIP_API_URL || "").trim().replace(/\/+$/, "");
 const apiUrl = (path) => (API_BASE && path.startsWith("/") ? `${API_BASE}${path}` : path);
 const state = {
   history: [], latencies: [], facts: new Set(), mode: "idle", pc: null, rec: null, stop: false, cfg: null,
@@ -14,6 +15,12 @@ const state = {
   avatar: null, trustState: {}, voice: null,
   snapshots: [], flow: [], walkedOut: false, silenceTimer: null, silenceCount: 0, lastPatientDoneAt: 0,
 };
+const workspace = createWorkspace({
+  signals: () => ({ mic: state.meter?.rms, patient: state.avatar?.audio?.analyser }),
+});
+const htmlText = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[character]));
 // Cost guard: a live OpenAI voice session ends itself after this long (a forgotten open mic in a
 // noisy room keeps triggering paid replies).
 const LIVE_MAX_MS = 10 * 60 * 1000;
@@ -33,10 +40,9 @@ function renderAvatarHud(avState, identity) {
   if (!avState) return;
   if (identity) {
     $("avatar-name").textContent = `${identity.name || "Patient"}, ${identity.age ?? 58}`;
-    const jobShort = (identity.job || "").split(",")[0] || identity.gender || "";
-    $("avatar-sub").innerHTML = `${jobShort} · <span id="avatar-phase">${avState.nonverbal?.phase || "idle"}</span>`;
-  } else if ($("avatar-phase")) {
-    $("avatar-phase").textContent = avState.nonverbal?.phase || "idle";
+    $("bar-patient").textContent = identity.name || "Patient";
+    const job = (identity.job || "").split(",")[0];
+    $("avatar-sub").textContent = job ? `${job[0].toUpperCase()}${job.slice(1)}` : "GP consultation";
   }
 
   const pill = $("avatar-emotion");
@@ -52,18 +58,16 @@ function renderAvatarHud(avState, identity) {
   $("trust-fill").style.width = `${Math.round(trust * 100)}%`;
 
   const theta = avState.unlocks?.theta_by_tier || {};
-  if (theta["2"] != null) $("theta2-tick").style.left = `${Math.round(theta["2"] * 100)}%`;
-  if (theta["3"] != null) $("theta3-tick").style.left = `${Math.round(theta["3"] * 100)}%`;
+  for (const tier of [2, 3]) {
+    const tick = $(`theta${tier}-tick`);
+    tick.hidden = theta[tier] == null;
+    if (!tick.hidden) tick.style.left = `${Math.round(theta[tier] * 100)}%`;
+  }
 
   const tv = avState.trust_vector || {};
   if (tv.rapport != null) $("tv-rap").textContent = tv.rapport.toFixed(2);
   if (tv.emotional_safety != null) $("tv-saf").textContent = tv.emotional_safety.toFixed(2);
   if (tv.clinical_confidence != null) $("tv-cli").textContent = tv.clinical_confidence.toFixed(2);
-
-  const phase = avState.nonverbal?.phase || "idle";
-  const card = $("avatar-card");
-  card.classList.toggle("speaking", phase === "speaking");
-  card.classList.toggle("listening", phase === "listening");
 }
 
 function setAvatarPhase(phase) {
@@ -72,22 +76,17 @@ function setAvatarPhase(phase) {
   const card = $("avatar-card");
   card.classList.toggle("speaking", phase === "speaking");
   card.classList.toggle("listening", phase === "listening");
-}
-
-function syncCallBadge() {
-  const badge = $("call-badge");
-  const text = $("call-badge-text");
-  if (!badge || !text) return;
-  const active = state.mode === "live" || state.mode === "auto";
-  badge.classList.toggle("live", active);
-  text.textContent = state.mode === "live" ? "Live Call" : state.mode === "auto" ? "Auto Demo" : "Ready to call";
+  workspace.phase(phase);
+  if (phase === "idle" && $("status").textContent === "Patient speaking…") status("");
 }
 
 function updateCoachPanel() {
   const curCase = caseView($("patient").value);
   const totalFacts = curCase?.facts?.length || 0;
   const got = state.facts.size;
-  if ($("facts-badge")) $("facts-badge").textContent = `${got}/${totalFacts}`;
+  workspace.debriefAvailable(hasDoctorTurn());
+  $("facts-badge").hidden = got === 0;
+  $("facts-badge").textContent = `${got}/${totalFacts}`;
   if ($("kpi-facts")) $("kpi-facts").textContent = `${got} / ${totalFacts}`;
   if ($("kpi-leaks")) $("kpi-leaks").textContent = String(state.leaks.length);
 
@@ -120,11 +119,11 @@ function updateCoachPanel() {
       state.newsBrief = { case: cid };
       api(`/api/bad_news/${encodeURIComponent(cid)}`).then((r) => r.json()).then((b) => { state.newsBrief = b; updateCoachPanel(); }).catch(() => {});
     } else if (state.newsBrief.result) {
-      tips.unshift(`<strong>Results to deliver:</strong> ${state.newsBrief.tests} showed that ${state.newsBrief.result}. Plan: ${state.newsBrief.plan}.`,
+      tips.unshift(`Results to deliver: ${state.newsBrief.tests} showed that ${state.newsBrief.result}. Plan: ${state.newsBrief.plan}.`,
         "Use SPIKES: Setting · Perception (what do they know?) · Invitation · Knowledge (warning shot, plain words) · Emotions (pause, name the feeling) · Strategy & summary.");
     }
   }
-  tipsEl.innerHTML = tips.map((t) => `<li>${t}</li>`).join("");
+  tipsEl.innerHTML = tips.map((t) => `<li>${htmlText(t)}</li>`).join("");
   if ($("coach-status")) {
     $("coach-status").textContent = state.mode === "idle" && docTurns > 0 ? "Session Summary" : "Live";
   }
@@ -144,14 +143,14 @@ function renderEhrChart() {
 
   const vitals = mr.vitals || {};
   $("ehr-vitals").innerHTML = Object.entries(vitals)
-    .map(([k, v]) => `<div class="vital-tile"><span>${k}</span><strong>${v}</strong></div>`)
-    .join("") || `<div class="vital-tile"><span>Vitals</span><strong>Not recorded</strong></div>`;
+    .map(([k, v]) => `<div class="vital-tile"><dt>${htmlText(k)}</dt><dd>${htmlText(v)}</dd></div>`)
+    .join("") || `<div class="vital-tile"><dt>Vitals</dt><dd>Not recorded</dd></div>`;
 
   const fillList = (elId, items, fallback) => {
     const arr = (items || []).filter(Boolean);
     $(elId).innerHTML = arr.length
-      ? arr.map((x) => `<li>${x}</li>`).join("")
-      : `<li style="color:var(--quiet);">${fallback}</li>`;
+      ? arr.map((x) => `<li>${htmlText(x)}</li>`).join("")
+      : `<li class="reading-note">${fallback}</li>`;
   };
   fillList("ehr-dx", mr.prior_diagnoses, "No prior diagnoses on file.");
   fillList("ehr-meds", mr.medications_on_file, "No regular medications on file.");
@@ -159,7 +158,7 @@ function renderEhrChart() {
   fillList("ehr-visits", mr.previous_visits, "No prior clinic notes recorded.");
   $("ehr-allergies").textContent = `Allergies: ${mr.allergies || "NKDA"}`;
   if ($("case-hash")) {
-    const rawHash = state.cfg?.cases?.[caseOf(patientId)]?.case_hash || curCase?.case_hash || "–";
+    const rawHash = curCase?.case_hash || state.cfg?.cases?.[caseOf(patientId)]?.case_hash || "–";
     $("case-hash").textContent = rawHash.length > 24 ? `${rawHash.slice(0, 16)}…${rawHash.slice(-8)}` : rawHash;
     $("case-hash").title = rawHash;
   }
@@ -172,10 +171,10 @@ function renderEhrLive() {
   const curCase = caseView($("patient").value);
   const disclosed = (curCase?.facts || []).filter((f) => state.facts.has(f.id));
   if (!disclosed.length) {
-    el.innerHTML = `<li style="color:var(--quiet);">No history elicited yet — ask the patient open questions to document today's encounter.</li>`;
+    el.innerHTML = `<li class="reading-note">No history elicited yet — ask the patient open questions to document today's encounter.</li>`;
     return;
   }
-  el.innerHTML = disclosed.map((f) => `<li><strong>${f.topic}</strong> <small style="color:var(--quiet);">(${f.id} · Tier ${f.tier})</small></li>`).join("");
+  el.innerHTML = disclosed.map((f) => `<li><strong>${htmlText(f.topic)}</strong> <small class="reading-note">(${htmlText(f.id)} · Tier ${htmlText(f.tier)})</small></li>`).join("");
 }
 
 async function syncPersonaAndVisitPreview() {
@@ -187,6 +186,7 @@ async function syncPersonaAndVisitPreview() {
 
   if ($("patient-diff-tag")) {
     const diff = entry.difficulty || "standard";
+    $("patient-diff-tag").hidden = false;
     $("patient-diff-tag").textContent = diff;
     $("patient-diff-tag").className = `diff-tag ${diff}`;
   }
@@ -296,6 +296,7 @@ function micMeter(stream) {
     an.getFloatTimeDomainData(buf);
     let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
     const rms = Math.sqrt(sum / buf.length);
+    m.rms = rms;
     m.floor = Math.min(0.05, m.floor * 0.995 + (rms < m.floor * 2 ? rms * 0.005 : 0));
     if (rms > Math.max(0.02, m.floor * 3)) m.lastVoice = performance.now();
   }, 20);
@@ -325,22 +326,30 @@ function resetSession() {
   clearTimeout(state.silenceTimer); state.silenceTimer = null;
   autosave(true);            // flush the previous consultation before its state is cleared
   state.sessionId = null;
+  workspace.reset();
+  state.sessionSelection = null;
   Object.assign(state, {
     history: [], latencies: [], leaks: [], plans: [], trustState: {}, voice: null,
     gateText: undefined, tok: { in: 0, cached: 0, out: 0 },
     snapshots: [], flow: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
   });
   state.facts.clear();
-  factNodes.forEach((li) => li.classList.remove("on", "leak"));
-  const tr = $("transcript");
-  if (tr && !$("empty-hint")) {
-    tr.replaceChildren();
-    const hint = document.createElement("div");
-    hint.className = "empty-hint"; hint.id = "empty-hint";
-    hint.innerHTML = "<strong>Direct Patient Consultation</strong><p>Press <b>Start Video Call</b> to talk face to face, or type a question below as the doctor. Hidden facts unlock only when you ask the right questions and build trust.</p>";
-    tr.append(hint);
-  }
-  if ($("postvisit-box")) $("postvisit-box").hidden = true;
+  factNodes.forEach((li) => {
+    li.classList.remove("on", "leak");
+    const warning = li.querySelector(".disclosure-state");
+    if (warning) warning.hidden = true;
+  });
+  workspace.transcript.clear();
+  updateDisclosureCount();
+  $("postvisit-box").hidden = true;
+  $("db-spikes")?.remove();
+  if ($("debrief-modal").open) $("debrief-modal").close();
+  $("dx-input").value = "";
+  lastGeneratedNote = null;
+  $("ehr-note-preview").hidden = true;
+  $("ehr-note-preview").textContent = "";
+  $("btn-copy-note").disabled = true;
+  $("btn-dl-note").disabled = true;
   renderFlowchart();
   for (const id of ["lat", "nat", "trust", "tok"]) if ($(id)) $(id).textContent = "–";
   updateCoachPanel();
@@ -372,10 +381,10 @@ function renderFlowchart() {
     const warnTxt = n.exit_action === "walkout" ? " · 🚪 WALKED OUT" : n.exit_action === "warn" ? " · ⚠ WARNING" : "";
     return `<div class="flow-node ${cls}">
       <div class="flow-meta">
-        <span>Turn ${i + 1}${factsTxt}${warnTxt}</span>
-        <span class="flow-delta ${cls}">${sign}${(n.delta || 0).toFixed(2)}${whyTxt}</span>
+        <span>Turn ${i + 1}${htmlText(factsTxt)}${warnTxt}</span>
+        <span class="flow-delta ${cls}">${sign}${(n.delta || 0).toFixed(2)}${htmlText(whyTxt)}</span>
       </div>
-      <div>${n.question}</div>
+      <div>${htmlText(n.question)}</div>
     </div>`;
   }).join("");
 }
@@ -398,9 +407,13 @@ function openDebriefModal(autoReveal = false) {
     ? "The patient ended the visit early. Review what happened and how they fared at home."
     : "Enter your working diagnosis & plan to reveal the ground-truth condition and post-visit outcome.";
   $("dx-input").value = "";
+  $("debrief-error").hidden = true;
   $("dx-form").hidden = autoReveal;
   $("debrief-results").hidden = !autoReveal;
-  modal.hidden = false;
+  $("debrief-badge").textContent = "Debrief";
+  $("debrief-badge").className = "diff-tag standard";
+  $("db-spikes")?.remove();
+  if (!modal.open) modal.showModal();
   if (autoReveal) {
     renderDebriefResults("");
   } else {
@@ -410,6 +423,7 @@ function openDebriefModal(autoReveal = false) {
 
 async function renderDebriefResults(studentDx = "") {
   const { patient } = sel();
+  const history = state.history;
   try {
     const r = await (await api("/api/post_visit", {
       patient,
@@ -420,6 +434,8 @@ async function renderDebriefResults(studentDx = "") {
       walked_out: !!state.walkedOut,
       student_diagnosis: studentDx,
     })).json();
+    if (history !== state.history || !$("debrief-modal").open) return;
+    $("debrief-error").hidden = true;
     $("dx-form").hidden = true;
     $("debrief-results").hidden = false;
     $("debrief-true-dx").textContent = r.true_diagnosis || "Clinical case";
@@ -449,10 +465,12 @@ async function renderDebriefResults(studentDx = "") {
     $("db-pv-headline").textContent = r.headline;
     if ($("visit")?.value === "results") renderSpikes(patient);
     $("db-pv-outcomes").innerHTML = (r.outcomes || []).map((o) =>
-      `<div class="pv-item"><strong><span>${o.task}</span><span class="pv-tag ${o.status}">${o.status}</span></strong><p>${o.detail}</p></div>`
+      `<div class="pv-item"><strong><span>${htmlText(o.task)}</span><span class="pv-tag ${htmlText(o.status)}">${htmlText(o.status)}</span></strong><p>${htmlText(o.detail)}</p></div>`
     ).join("");
   } catch (err) {
-    status(`Debrief failed: ${err.message}`);
+    if (history !== state.history || !$("debrief-modal").open) return;
+    $("debrief-error").textContent = "Debrief failed. " + err.message;
+    $("debrief-error").hidden = false;
   }
 }
 
@@ -465,18 +483,17 @@ async function renderSpikes(patient) {
     box.className = "postvisit-card";
     $("db-postvisit").before(box);
   }
-  box.innerHTML = "<div class='postvisit-head'><h4>🗣️ Breaking bad news · SPIKES</h4><span class='diff-tag'>scoring…</span></div>";
+  box.innerHTML = "<div class='postvisit-head'><h4>Breaking bad news · SPIKES</h4><span class='diff-tag'>scoring…</span></div>";
   try {
     const r = await (await api("/api/bad_news/score", { patient, history: state.history })).json();
-    const esc = (t) => String(t || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-    const rows = r.steps.map((s) => `<div class="pv-item"><strong><span>${s.name}</span><span class="pv-tag ${s.score === 2 ? "passed" : s.score === 1 ? "partial" : "missed"}">${s.score}/2</span></strong>`
-      + (s.evidence ? `<p>“${esc(s.evidence)}”</p>` : "") + (s.tip ? `<p><em>Next time:</em> ${esc(s.tip)}</p>` : "") + "</div>").join("");
-    const extra = [(r.jargon || []).length ? `Unexplained jargon: ${esc(r.jargon.join(", "))}` : "",
-      (r.false_reassurance || []).length ? `False reassurance: “${esc(r.false_reassurance[0])}”` : ""].filter(Boolean).map((t) => `<p>${t}</p>`).join("");
-    box.innerHTML = `<div class="postvisit-head"><h4>🗣️ Breaking bad news · SPIKES</h4><span class="diff-tag">${r.total}/${r.max}</span></div>`
-      + `<p style="margin:0;font-size:12.5px;color:var(--ink-soft);">${esc(r.headline)}</p>${extra}<div class="postvisit-list">${rows}</div>`;
+    const rows = r.steps.map((s) => `<div class="pv-item"><strong><span>${htmlText(s.name)}</span><span class="pv-tag ${s.score === 2 ? "passed" : s.score === 1 ? "partial" : "missed"}">${s.score}/2</span></strong>`
+      + (s.evidence ? `<p>“${htmlText(s.evidence)}”</p>` : "") + (s.tip ? `<p><em>Next time:</em> ${htmlText(s.tip)}</p>` : "") + "</div>").join("");
+    const extra = [(r.jargon || []).length ? `Unexplained jargon: ${htmlText(r.jargon.join(", "))}` : "",
+      (r.false_reassurance || []).length ? `False reassurance: “${htmlText(r.false_reassurance[0])}”` : ""].filter(Boolean).map((t) => `<p>${t}</p>`).join("");
+    box.innerHTML = `<div class="postvisit-head"><h4>Breaking bad news · SPIKES</h4><span class="diff-tag">${r.total}/${r.max}</span></div>`
+      + `<p class="reading-note">${htmlText(r.headline)}</p>${extra}<div class="postvisit-list">${rows}</div>`;
   } catch (err) {
-    box.innerHTML = `<p>SPIKES scoring failed: ${err.message}</p>`;
+    box.innerHTML = `<p>SPIKES scoring failed: ${htmlText(err.message)}</p>`;
   }
 }
 
@@ -498,6 +515,10 @@ let lastGeneratedNote = null;
 
 async function generateClinicalNote(fmt = noteFormat, downloadImmediately = false) {
   noteFormat = fmt;
+  const history = state.history;
+  for (const format of ["sbar", "soap"]) {
+    $("note-fmt-" + format).setAttribute("aria-pressed", String(format === fmt));
+  }
   const { patient } = sel();
   try {
     const r = await (await api("/api/clinical_note", {
@@ -509,11 +530,12 @@ async function generateClinicalNote(fmt = noteFormat, downloadImmediately = fals
       doctor_name: $("doctor_name")?.value?.trim() || "Student Doctor",
       walked_out: !!state.walkedOut,
     })).json();
+    if (history !== state.history || noteFormat !== fmt) return;
     lastGeneratedNote = r;
     const pre = $("ehr-note-preview");
     if (pre) {
       pre.textContent = r.markdown;
-      pre.style.display = "block";
+      pre.hidden = false;
     }
     if ($("btn-copy-note")) $("btn-copy-note").disabled = false;
     if ($("btn-dl-note")) $("btn-dl-note").disabled = false;
@@ -542,6 +564,7 @@ async function simulatePostVisit(openCoachTab = false) {
   const box = $("postvisit-box");
   if (!box) return;
   const { patient } = sel();
+  const history = state.history;
   try {
     const r = await (await api("/api/post_visit", {
       patient,
@@ -551,16 +574,17 @@ async function simulatePostVisit(openCoachTab = false) {
       trust_end: state.voice?.trust ?? state.trustState?.trust ?? null,
       walked_out: !!state.walkedOut,
     })).json();
+    if (history !== state.history) return;
     box.className = `postvisit-card ${r.tone || "warn"}`;
     box.hidden = false;
     $("pv-grade").textContent = r.grade;
     $("pv-grade").className = `diff-tag ${r.tone === "good" ? "easy" : r.tone === "danger" ? "hard" : "challenging"}`;
     $("pv-headline").textContent = `${r.headline} (Tier-2: ${r.tier2_ratio}, Tier-3: ${r.tier3_ratio})`;
     $("pv-outcomes").innerHTML = (r.outcomes || []).map((o) =>
-      `<div class="pv-item"><strong><span>${o.task}</span><span class="pv-tag ${o.status}">${o.status}</span></strong><p>${o.detail}</p></div>`
+      `<div class="pv-item"><strong><span>${htmlText(o.task)}</span><span class="pv-tag ${htmlText(o.status)}">${htmlText(o.status)}</span></strong><p>${htmlText(o.detail)}</p></div>`
     ).join("");
     if (openCoachTab) {
-      document.querySelector('.tab-btn[data-tab="pane-coach"]')?.click();
+      workspace.showObservation("coach-tab");
     }
   } catch (err) {
     status(`Post-visit simulation failed: ${err.message}`);
@@ -568,14 +592,19 @@ async function simulatePostVisit(openCoachTab = false) {
 }
 
 function rewindToSnapshot(snapIdx) {
-  const wasLive = state.mode === "live";
-  if (state.mode === "auto") { stopAll(); }
   const snap = state.snapshots[snapIdx];
   if (!snap) return;
+  const wasLive = state.mode === "live" && Boolean(state.liveRewind);
+  if (!wasLive && state.mode !== "idle") stopAll();
   const prevQuestion = snap.question || "";
   state.history = JSON.parse(JSON.stringify(snap.history));
   state.facts = new Set(snap.facts);
   state.leaks = [...snap.leaks];
+  state.latencies = snap.latencies.slice();
+  state.plans = snap.plans.slice();
+  renderLatency();
+  $("nat").textContent = "–";
+  updateNaturalness();
   state.gateText = snap.gateText ? JSON.parse(JSON.stringify(snap.gateText)) : undefined;
   state.trustState = JSON.parse(JSON.stringify(snap.trustState || {}));
   state.voice = snap.voice ? JSON.parse(JSON.stringify(snap.voice)) : state.voice;
@@ -583,50 +612,42 @@ function rewindToSnapshot(snapIdx) {
   state.flow = JSON.parse(JSON.stringify(snap.flow || []));
   state.snapshots = state.snapshots.slice(0, snapIdx);
   state.walkedOut = false;
+  state.stop = false;
+  state.lastPatientDoneAt = 0;
+  lastGeneratedNote = null;
+  $("ehr-note-preview").hidden = true;
+  $("btn-copy-note").disabled = $("btn-dl-note").disabled = true;
 
   // If a live video call is active, keep it running and rewind the Realtime session in-place!
   if (wasLive && state.liveRewind) {
     state.liveRewind(snap);
   }
 
-  // Rebuild transcript DOM cleanly while keeping ↺ Rewind buttons on earlier doctor turns
-  const tr = $("transcript");
-  tr.replaceChildren();
-  const rebuilt = [...state.history];
-  const savedSnaps = [...state.snapshots];
-  state.history = [];
-  let docSnapCursor = 0;
-  for (const h of rebuilt) {
-    const isRealDoc = h.role === "doctor" && h.text !== "(enters)";
-    const div = document.createElement("div");
-    div.className = `msg ${h.role}`;
-    if (isRealDoc && docSnapCursor < savedSnaps.length) {
-      const idx = docSnapCursor++;
-      div.innerHTML = `<div class="msg-head"><small>${h.role}${h.note ? " · " + h.note : ""}</small><button type="button" class="rewind-btn" title="Rewind consultation to before this question">↺ Rewind</button></div>`;
-      div.querySelector(".rewind-btn").onclick = () => rewindToSnapshot(idx);
-    } else {
-      div.innerHTML = `<small>${h.role}${h.note ? " · " + h.note : ""}</small>`;
-    }
-    div.append(h.text);
-    tr.append(div);
-    state.history.push(h);
+  workspace.transcript.clear();
+  let doctorTurn = 0;
+  for (const utterance of state.history) {
+    if (utterance.text === "(enters)") continue;
+    const index = utterance.role === "doctor" ? doctorTurn++ : -1;
+    const rewind = index >= 0 && index < state.snapshots.length ? () => rewindToSnapshot(index) : null;
+    workspace.transcript.final(utterance, speakerName(utterance.role, utterance.note || ""), null, rewind);
   }
-  tr.scrollTop = 1e9;
-  state.snapshots = savedSnaps;
 
   // Rebuild fact checklist & avatar
   factNodes.forEach((li, fid) => {
     li.classList.toggle("on", state.facts.has(fid));
     li.classList.toggle("leak", state.leaks.includes(fid));
+    li.querySelector(".disclosure-state").hidden = !state.leaks.includes(fid);
   });
   if (state.trustState?.trust != null) {
     state.avatar?.update({ trust: state.trustState.trust, trust_vector: state.trustState.trust_vector });
     renderAvatarHud(state.avatar?.getSnapshot()?.state);
   }
   if ($("postvisit-box")) $("postvisit-box").hidden = true;
+  updateDisclosureCount();
   trustMeter();
   updateCoachPanel();
   renderFlowchart();
+  autosave(true);
   if (!wasLive && $("textin")) { $("textin").value = prevQuestion; $("textin").focus(); }
   status(wasLive
     ? `Rewound to last patient reply — video call is still live, speak your new question!`
@@ -639,16 +660,29 @@ function rewindToSnapshot(snapIdx) {
 async function api(path, body) {
   if (body && body.patient && !body.case) body = { ...body, case: caseOf(body.patient) };
   const r = await fetch(apiUrl(path), body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
-  if (!r.ok) throw new Error(`${path}: ${r.status} ${await r.text()}`);
+  if (!r.ok) {
+    if (r.status === 403 && !API_BASE && location.pathname === "/teacher/simulation") {
+      location.assign("/teacher?next=/teacher/simulation");
+    }
+    throw new Error(`${path}: ${r.status} ${await r.text()}`);
+  }
   return r;
 }
 
-function say(role, text, note = "", skipSnap = false) {
-  autosave();
-  const hint = $("empty-hint");
-  if (hint) hint.remove();
+function speakerName(role, note) {
+  if (role === "patient") {
+    const patientId = note.split(" · ")[0] || $("patient").value;
+    return state.cfg?.patients?.find((p) => p.id === patientId)?.avatar?.identity?.name || "Patient";
+  }
+  if (note !== "you" && note !== "typed") return "Doctor";
+  const name = $("doctor_name").value.trim();
+  return name && name.toLowerCase() !== "student" ? `${name} (doctor)` : "You (doctor)";
+}
+
+function say(role, text, note = "", itemId) {
+  state.sessionSelection ||= sel();
   let snapIdx = -1;
-  if (!skipSnap && role === "doctor" && text !== "(enters)") {
+  if (role === "doctor" && text !== "(enters)") {
     snapIdx = state.snapshots.length;
     const liveInfo = state.liveSnap ? state.liveSnap() : {};
     state.snapshots.push({
@@ -656,6 +690,8 @@ function say(role, text, note = "", skipSnap = false) {
       history: JSON.parse(JSON.stringify(state.history)),
       facts: [...state.facts],
       leaks: [...state.leaks],
+      latencies: state.latencies.slice(),
+      plans: state.plans.slice(),
       gateText: state.gateText ? JSON.parse(JSON.stringify(state.gateText)) : null,
       trustState: JSON.parse(JSON.stringify(state.trustState || {})),
       voice: state.voice ? JSON.parse(JSON.stringify(state.voice)) : null,
@@ -663,18 +699,14 @@ function say(role, text, note = "", skipSnap = false) {
       ...liveInfo,
     });
   }
-  state.history.push({ role, text, note, t: Date.now() });
-  const div = document.createElement("div");
-  div.className = `msg ${role}`;
-  if (snapIdx >= 0) {
-    div.innerHTML = `<div class="msg-head"><small>${role}${note ? " · " + note : ""}</small><button type="button" class="rewind-btn" title="Rewind consultation to before this question">↺ Rewind</button></div>`;
-    div.querySelector(".rewind-btn").onclick = () => rewindToSnapshot(snapIdx);
-  } else {
-    div.innerHTML = `<small>${role}${note ? " · " + note : ""}</small>`;
+  const utterance = { role, text, note, t: Date.now() };
+  state.history.push(utterance);
+  if (text !== "(enters)") {
+    workspace.lockPatient();
+    const rewind = snapIdx >= 0 ? () => rewindToSnapshot(snapIdx) : null;
+    workspace.transcript.final(utterance, speakerName(role, note), itemId, rewind);
+    autosave();
   }
-  div.append(text);
-  $("transcript").append(div);
-  $("transcript").scrollTop = 1e9;
   if (role === "patient") updateNaturalness();
   updateCoachPanel();
 }
@@ -682,50 +714,79 @@ function say(role, text, note = "", skipSnap = false) {
 function updateNaturalness() {
   const el = $("nat");
   if (!el) return;
-  const turns = state.history.filter((h) => h.role === "patient").map((h) => h.text).slice(1);
+  const history = state.history;
+  const turns = history.filter((h) => h.role === "patient").map((h) => h.text);
   if (!turns.length) return;
   const latencies_ms = state.latencies.map((l) => l.ms);
   api("/api/naturalness", { turns, latencies_ms }).then((r) => r.json()).then((d) => {
-    if (d.score == null) return;
+    if (d.score == null || history !== state.history) return;
     const m = d.metrics || {};
-    const parts = [`${d.score}/100`];
+    const parts = [];
     if (m.words_per_turn) parts.push(`${m.words_per_turn.ours}w/turn`);
     if (m.short_turns) parts.push(`${Math.round(m.short_turns.ours * 100)}% short`);
     if (m.filler_rate) parts.push(`${m.filler_rate.ours} fillers/100w`);
-    el.textContent = parts.join(" · ");
+    renderReading(el, `${d.score}/100`, parts.join(" · "));
   }).catch(() => {});
 }
 
 function latency(ms, label) {
   state.latencies.push({ ms, label });
+  renderLatency();
+}
+
+function renderLatency() {
+  const latest = state.latencies.at(-1);
+  if (!latest) { $("lat").textContent = "–"; return; }
+  const { ms, label } = latest;
   const xs = state.latencies.map((l) => l.ms).sort((a, b) => a - b);
   const pct = (p) => xs[Math.min(xs.length - 1, Math.floor(p * xs.length))];
-  $("lat").textContent = `last ${ms} ms (${label}) · P50 ${pct(0.5)} · P95 ${pct(0.95)} · n=${xs.length}`;
+  renderReading($("lat"), `${ms} ms`, `P50 ${pct(0.5)} ms · P95 ${pct(0.95)} ms · n=${xs.length}`, label);
+}
+
+function renderReading(element, value, summary, detail) {
+  const number = document.createElement("strong");
+  number.className = "measurement-value";
+  number.textContent = value;
+  element.replaceChildren(number);
+  for (const text of [summary, detail]) {
+    if (!text) continue;
+    const line = document.createElement("span");
+    line.className = "measurement-note";
+    line.textContent = text;
+    element.append(line);
+  }
 }
 
 const factNodes = new Map();
+function updateDisclosureCount() {
+  const disclosed = [...factNodes.values()].filter((node) => node.classList.contains("on")).length;
+  workspace.disclosures(disclosed);
+}
+
 function markFacts(ids = []) {
   for (const id of ids) {
     state.facts.add(id);
     factNodes.get(id)?.classList.add("on");
   }
+  updateDisclosureCount();
   updateCoachPanel();
 }
 
 function markLeaks(ids = []) {
   for (const id of ids) {
     if (!state.leaks.includes(id)) state.leaks.push(id);
-    factNodes.get(id)?.classList.add("leak");
+    const node = factNodes.get(id);
+    if (!node) continue;
+    node.classList.add("leak");
+    node.querySelector(".disclosure-state").hidden = false;
   }
   updateCoachPanel();
 }
 
-function status(s) { $("status").textContent = s; }
+function status(s, error = false) { workspace.status(s, error); }
 function busy(on, mode) {
   state.mode = on ? mode : "idle";
-  $("live").disabled = $("auto").disabled = on;
-  $("stop").disabled = !on;
-  syncCallBadge();
+  workspace.busy(on, mode);
   updateCoachPanel();
 }
 const sel = () => ({ patient: $("patient").value, doctor: $("doctor").value });
@@ -786,6 +847,13 @@ async function startLive() {
   resetSession();
   if (!state.cfg.openai_voice) return startBrowserLive();
   busy(true, "live");
+  state.stop = false;
+  const history = state.history;
+  const isCurrent = () => history === state.history && !state.stop;
+  const releaseMic = ({ raw, info }) => {
+    info.close();
+    raw.getTracks().forEach((track) => track.stop());
+  };
   status("Requesting session & mic…");
   const { patient } = sel();
   const ptt = $("turnmode").value === "ptt";
@@ -794,19 +862,29 @@ async function startLive() {
   const micSetup = navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: filter === "browser", autoGainControl: true },
   }).then((raw) => cleanMic(raw, filter).then((cleaned) => ({ raw, ...cleaned })));
-  const [, sess, micRes] = await Promise.all([
-    syncPersonaAndVisitPreview(),
-    api("/api/realtime/session", {
-      patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
-      threshold: +$("threshold").value, noise: $("mic").value,
-      visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
-    }).then((r) => r.json()),
-    micSetup,
-  ]);
-  const { stream: mic, info, raw } = micRes;
+  let sess, micRes;
+  try {
+    [, sess, micRes] = await Promise.all([
+      syncPersonaAndVisitPreview(),
+      api("/api/realtime/session", {
+        patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
+        threshold: +$("threshold").value, noise: $("mic").value,
+        visit: $("visit").value, doctor: $("doctor_name").value, engine: true,
+      }).then((r) => r.json()),
+      micSetup,
+    ]);
+  } catch (error) {
+    micSetup.then(releaseMic).catch(() => {});
+    if (isCurrent()) throw error;
+    return;
+  }
+  if (!isCurrent()) {
+    releaseMic(micRes);
+    return;
+  }
+  const { stream: mic, info } = micRes;
   if (sess.secret.fake) {
-    info.close();
-    raw.getTracks().forEach((t) => t.stop());
+    releaseMic(micRes);
     status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box.");
     busy(false);
     return;
@@ -826,7 +904,7 @@ async function startLive() {
     $("remote").srcObject = e.streams[0];
     state.avatar?.connectAudioStream(e.streams[0]);
   };
-  state.cleanup = () => { info.close(); raw.getTracks().forEach((t) => t.stop()); };
+  state.cleanup = () => releaseMic(micRes);
   status(`Mic: ${info.label}. Connecting…`);
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
   const meter = micMeter(mic);
@@ -836,6 +914,10 @@ async function startLive() {
   const dc = pc.createDataChannel("oai-events");
   const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
   const audio = $("remote");
+  let patientUtterance;
+  const transcriptId = (event) => event.item_id
+    ? `${event.item_id}:${event.content_index ?? 0}`
+    : event.response_id && `${event.response_id}:${event.output_index ?? 0}:${event.content_index ?? 0}`;
 
   let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
   let userSpeaking = false, turnSeq = 0, closingCall = false;
@@ -851,6 +933,8 @@ async function startLive() {
   });
   state.liveRewind = (snap) => {
     turnSeq++;
+    closingCall = false;
+    clearTimeout(state.walkoutTimer); state.walkoutTimer = null;
     clearTimeout(hold); hold = null;
     clearTimeout(gapTimer); gapTimer = null;
     clearTimeout(state.silenceTimer); state.silenceTimer = null;
@@ -929,6 +1013,7 @@ async function startLive() {
     return pv.variants[key];
   };
   const respond = (plan, gate, resumedFrom = "") => {
+    if (state.pc !== pc) return;
     clearTimeout(hold); hold = null;
     clearTimeout(gapTimer); gapTimer = null;
     pending = "";
@@ -940,7 +1025,7 @@ async function startLive() {
       if (gate.exit_action === "walkout") {
         state.walkedOut = true;
         showToast(`🚪 Patient walked out: "${gate.exit_line}"`);
-        setTimeout(() => { if (state.mode === "live") { stopAll(); simulatePostVisit(true); } }, 4500);
+        state.walkoutTimer = setTimeout(() => { if (state.pc === pc && state.walkedOut) stopAll(true); }, 4500);
       }
     }
     if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
@@ -1016,6 +1101,7 @@ async function startLive() {
     }
   };
   dc.onmessage = (e) => {
+    if (state.pc !== pc) return;
     const ev = JSON.parse(e.data);
     switch (ev.type) {
       case "input_audio_buffer.speech_started":
@@ -1037,20 +1123,30 @@ async function startLive() {
         speechStopped = performance.now();
         userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
         break;
+      case "conversation.item.input_audio_transcription.delta":
+        workspace.transcript.partial("doctor", transcriptId(ev), ev.delta, speakerName("doctor", "you"));
+        break;
+      case "conversation.item.input_audio_transcription.failed":
+        workspace.transcript.discard("doctor", transcriptId(ev));
+        status("Transcription failed. Try speaking again or type your question.", true);
+        break;
       case "conversation.item.input_audio_transcription.completed": {
         transcribed = performance.now();
+        const id = transcriptId(ev);
         if (ptt) {
           const real = !echoesPrompt(ev.transcript) && turnKind(ev.transcript) !== "noise";
           if (real) {
-            say("doctor", ev.transcript.trim(), "you");
+            say("doctor", ev.transcript.trim(), "you", id);
             if (ev.item_id) liveItems.push(ev.item_id);
-          }
+            if (CLOSING_RE.test(ev.transcript) && state.snapshots.length >= 2) closingCall = true;
+          } else workspace.transcript.discard("doctor", id);
           pttHeard(real ? ev.transcript.trim() : "");
           break;
         }
         const rawText = (ev.transcript || "").trim();
         const kind = echoesPrompt(rawText) ? "noise" : turnKind(rawText);
         if (kind === "noise") {
+          workspace.transcript.discard("doctor", id);
           send({ type: "conversation.item.delete", item_id: ev.item_id });
           audio.volume = 1;
           if (!patientTalking) {
@@ -1063,7 +1159,7 @@ async function startLive() {
           }
           break;
         }
-        say("doctor", rawText, "you");
+        say("doctor", rawText, "you", id);
         if (ev.item_id) liveItems.push(ev.item_id);
         if (CLOSING_RE.test(rawText) && state.history.filter((h) => h.role === "doctor").length >= 2) {
           closingCall = true;
@@ -1076,6 +1172,7 @@ async function startLive() {
           send({ type: "output_audio_buffer.clear" });
           waiting = false;
           if (patientTalking) {
+            workspace.transcript.discard("patient", patientUtterance, { interrupted: true });
             state.voice.interruptions++;
             cutIn = true;
             setAvatarPhase("interrupted");
@@ -1102,12 +1199,11 @@ async function startLive() {
         break;
       }
       case "output_audio_buffer.stopped": case "output_audio_buffer.cleared":
-        state.avatar?.resetSpeechText?.();
         patientTalking = false; meter.paused = false; audio.volume = 1;
         state.lastPatientDoneAt = performance.now();
         state.avatar?.resetSpeechText?.();
         setAvatarPhase("idle");
-        if (closingCall) {
+        if (closingCall && ev.type === "output_audio_buffer.stopped") {
           closingCall = false;
           stopAll(true);
         } else {
@@ -1132,16 +1228,21 @@ async function startLive() {
       case "response.audio_transcript.delta":
         currentPatientTranscript += ev.delta || "";
         state.avatar?.pushSpeechText?.(ev.delta || "");
+        patientUtterance = transcriptId(ev);
+        workspace.transcript.partial("patient", patientUtterance, ev.delta, speakerName("patient", patient));
         break;
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         if (ev.item_id) liveItems.push(ev.item_id);
         currentPatientTranscript = ev.transcript || currentPatientTranscript;
         state.avatar?.endSpeechText?.(ev.transcript || null);
-        say("patient", ev.transcript || "…", patient);
+        patientUtterance = transcriptId(ev);
+        say("patient", ev.transcript || "…", patient, patientUtterance);
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
+          const history = state.history;
           api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
             .then((r) => {
+              if (history !== state.history) return;
               const earned = new Set(state.facts);           // a fact said again after it was earned is no leak
               markFacts(r.fact_ids); markLeaks((r.leaks || []).filter((id) => !earned.has(id)));
               if (r.fact_ids?.length) {
@@ -1157,11 +1258,19 @@ async function startLive() {
         break;
       case "response.done":
         if (ev.response?.usage) tokens(ev.response.usage);
+        if (ev.response?.status === "cancelled") {
+          for (const item of ev.response.output || []) {
+            if (item.role !== "assistant") continue;
+            item.content?.forEach((_, content_index) => {
+              workspace.transcript.discard("patient", transcriptId({ item_id: item.id, content_index }), { interrupted: true });
+            });
+          }
+        }
         // A cancelled reply must not delete the note of the reply that replaces it.
         if (liveDirective && ev.response?.status !== "cancelled") { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
         break;
       case "error":
-        if (!/cancel|not.?active|no active/i.test(ev.error?.message || "")) status(`Error: ${ev.error?.message || "unknown"}`);
+        if (!/cancel|not.?active|no active/i.test(ev.error?.message || "")) status(`Error: ${ev.error?.message || "unknown"}`, true);
         break;
     }
   };
@@ -1171,8 +1280,17 @@ async function startLive() {
     method: "POST", body: offer.sdp,
     headers: { Authorization: `Bearer ${sess.secret.value}`, "Content-Type": "application/sdp" },
   });
-  if (!r.ok) { status(`WebRTC setup failed: ${r.status}`); stopAll(); return; }
+  if (state.pc !== pc) return;
+  if (!r.ok) { stopAll(); status(`WebRTC setup failed (${r.status}). Try again or use text.`, true); return; }
   await pc.setRemoteDescription({ type: "answer", sdp: await r.text() });
+  pc.addEventListener("connectionstatechange", () => {
+    if (state.pc !== pc) return;
+    if (["failed", "disconnected"].includes(pc.connectionState)) {
+      status("Voice connection interrupted. You can end the session or continue by text.", true);
+    } else if (pc.connectionState === "connected") {
+      status(ptt ? "Connected. Hold Space to talk." : "Connected. Speak when ready.");
+    }
+  });
   status(ptt ? "Connected. Hold Space and greet your patient." : "Connected. Greet your patient.");
   if (ptt) {
     const track = mic.getAudioTracks()[0];
@@ -1185,7 +1303,10 @@ async function startLive() {
         send({ type: "response.cancel" });
         send({ type: "output_audio_buffer.clear" });
         waiting = false;
-        if (patientTalking) state.voice.interruptions++;
+        if (patientTalking) {
+          workspace.transcript.discard("patient", patientUtterance, { interrupted: true });
+          state.voice.interruptions++;
+        }
         setAvatarPhase("interrupted");
       }
       send({ type: "input_audio_buffer.clear" });
@@ -1218,7 +1339,10 @@ async function startLive() {
         });
       }, 200);
     };
-    const typing = (e) => /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+    const typing = (e) => {
+      const control = e.target.closest?.("input, textarea, select, button, summary, a[href], [contenteditable], dialog");
+      return control && control.id !== "ptt";
+    };
     const kd = (e) => { if (e.code === "Space" && !typing(e)) { e.preventDefault(); if (!e.repeat) down(); } };
     const ku = (e) => { if (e.code === "Space" && !typing(e)) { e.preventDefault(); up(); } };
     window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
@@ -1251,6 +1375,7 @@ async function startBrowserLive() {
   });
   if (!state.history.length) {
     const o = await patientTurn({ patient, history: [], state: state.trustState });
+    if (!o) return;
     if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
     await browserSpeak(o.speech, patient, null, "patients");
@@ -1265,12 +1390,16 @@ async function startBrowserLive() {
     setAvatarPhase("thinking");
     status("Patient thinking…");
     const p = await patientTurn({ patient, history: state.history, state: state.trustState });
-    if (state.stop) break;
+    if (state.stop || !p) break;
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
+    recordFlowNode(heard, p.trust_delta || 0, p.why || [], p.fact_ids || [], p.exit_action);
+    if (p.exit_action === "warn") showToast(p.exit_line);
+    if (p.exit_action === "walkout") state.walkedOut = true;
     status("Patient speaking…");
     await browserSpeak(p.speech, patient, () => latency(Math.round(performance.now() - ended), "voice→voice (browser)"), "patients");
+    if (!state.stop && (state.walkedOut || (CLOSING_RE.test(heard) && state.snapshots.length >= 2))) stopAll(true);
   }
 }
 
@@ -1299,6 +1428,7 @@ async function runAuto() {
     setAvatarPhase("listening");
     status("Doctor thinking…");
     const d = await (await api("/api/doctor_turn", { patient, doctor, history: state.history })).json();
+    if (state.stop) break;
     say("doctor", d.speech, `${doctor} · ${d.ms} ms`);
     await speak(d.speech, "doctors", doctor);
     if (state.stop) break;
@@ -1306,36 +1436,42 @@ async function runAuto() {
     status("Patient thinking…");
     const t0 = performance.now();
     const p = await patientTurn({ patient, doctor, history: state.history, state: state.trustState });
+    if (state.stop || !p) break;
     latency(Math.round(performance.now() - t0), "text turn");
     applyTextAvatarTurn(p);
     say("patient", p.speech, `${patient} · ${p.fact_ids.join(", ") || "no facts"}`);
     markFacts(p.fact_ids);
+    recordFlowNode(d.speech, p.trust_delta || 0, p.why || [], p.fact_ids || [], p.exit_action);
+    if (p.exit_action === "warn") showToast(p.exit_line);
+    if (p.exit_action === "walkout") state.walkedOut = true;
     await speak(p.speech, "patients", patient);
-    if (/goodbye/i.test(d.speech)) break;
+    if (CLOSING_RE.test(d.speech) || state.walkedOut) break;
   }
-  setAvatarPhase("idle");
-  status(state.stop ? "Stopped." : "Auto demo finished.");
-  busy(false);
+  if (!state.stop) stopAll(true);
 }
 
 // ---------- text fallback ----------
 // Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
 // vip/engine_api.py); the engine's state is kept here and echoed back each turn.
 async function patientTurn(body) {
+  const history = state.history;
   const j = await (await api("/api/engine/patient_turn", { ...body, visit: $("visit")?.value || "fresh", state: state.gateText || {} })).json();
+  if (history !== state.history) return null;
   if (j.state) state.gateText = j.state;
   return j;
 }
 
 async function sendText(e) {
   e.preventDefault();
-  if (state.mode === "auto") { status("Auto demo is running: stop it before typing."); return; }
+  if (state.mode === "auto") return;
+  if (state.walkedOut) { status("Rewind to an earlier turn or start a new consultation.", true); return; }
   const q = $("textin").value.trim();
   if (!q) return;
   $("textin").value = "";
   const { patient } = sel();
   if (!state.history.length) {
     const o = await patientTurn({ patient, history: [], state: state.trustState });
+    if (!o) return;
     if (o.avatar) { state.avatar?.applyServerSpec(o.avatar); renderAvatarHud(o.avatar); }
     say("doctor", "(enters)"); say("patient", o.speech, patient);
   }
@@ -1343,6 +1479,7 @@ async function sendText(e) {
   setAvatarPhase("thinking");
   const t0 = performance.now();
   const p = await patientTurn({ patient, history: state.history, state: state.trustState });
+  if (!p) return;
   latency(Math.round(performance.now() - t0), "text turn");
   applyTextAvatarTurn(p);
   recordFlowNode(q, p.trust_delta || 0, p.why || [], p.fact_ids || [], p.exit_action);
@@ -1357,9 +1494,7 @@ async function sendText(e) {
   }
   if ($("speak").checked) await speak(p.speech, "patients", patient);
   else setAvatarPhase("idle");
-  if (CLOSING_RE.test(q) && !state.walkedOut) {
-    openDebriefModal(false);
-  }
+  if (CLOSING_RE.test(q) || state.walkedOut) stopAll(true);
 }
 
 function stopAll(showDebrief = false) {
@@ -1368,6 +1503,7 @@ function stopAll(showDebrief = false) {
   state.liveRewind = null;
   clearTimeout(state.liveTimer); state.liveTimer = null;
   clearTimeout(state.silenceTimer); state.silenceTimer = null;
+  clearTimeout(state.walkoutTimer); state.walkoutTimer = null;
   if (state.pttOff) { state.pttOff(); state.pttOff = null; }
   if (state.cleanup) { state.cleanup(); state.cleanup = null; }
   if (state.meter) { clearInterval(state.meter.timer); state.meter.ctx.close(); state.meter = null; }
@@ -1377,13 +1513,14 @@ function stopAll(showDebrief = false) {
   setAvatarPhase("idle");
   busy(false);
   status(state.walkedOut ? "Consultation ended — patient walked out." : "Consultation finished.");
-  saveVisit();
+  const savedVisit = saveVisit();
   autosave(true);
   const hasTurns = state.history.filter((h) => h.role === "doctor" && h.text !== "(enters)").length >= 1;
   if (hasTurns) {
     simulatePostVisit(false);
     if (showDebrief) openDebriefModal(state.walkedOut);
   }
+  return savedVisit;
 }
 
 // ---------- visit memory + trust meter (vip/memory.py, docs/04-plan/patient-realism-roadmap.md §2) ----------
@@ -1427,10 +1564,10 @@ function logPayload() {
   const mode = state.mode === "idle" ? "session" : state.mode;
   if (!state.sessionId) {
     const d = new Date(), z = (n) => String(n).padStart(2, "0");
-    state.sessionId = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}-${mode}`;
+    state.sessionId = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}-${mode}-${crypto.randomUUID().slice(0, 8)}`;
   }
   return {
-    session_id: state.sessionId, mode, ...sel(),
+    session_id: state.sessionId, mode, ...(state.sessionSelection || sel()),
     history: state.history, latencies: state.latencies, facts: [...state.facts],
     leaks: state.leaks, tokens: state.tok, plans: state.plans,
     avatar_final: state.avatar?.getSnapshot()?.state || null,
@@ -1448,8 +1585,13 @@ addEventListener("pagehide", () => {
 });
 
 async function save() {
-  const r = await (await api("/api/log", logPayload())).json();
-  status(`Saved logs/${r.saved}`);
+  const record = logPayload();
+  const r = await (await api("/api/log", record)).json();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: "application/json" }));
+  const download = Object.assign(document.createElement("a"), { href: url, download: r.saved });
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status(`Session log saved and downloaded as ${r.saved}.`);
 }
 
 // Hosted on GitHub Pages the page has no server of its own: ask for the backend URL once.
@@ -1464,31 +1606,36 @@ function backendPrompt(err) {
   b.append(inp, go);
 }
 
+function reportError(error) {
+  const message = error.message || String(error);
+  if (error.name === "NotAllowedError" || /recognition: (?:not-allowed|service-not-allowed)/i.test(message)) {
+    status("Microphone access was denied. Allow access in Chrome or continue by text.", true);
+  } else if (error.name === "NotFoundError") {
+    status("No microphone was found. Connect a microphone or continue by text.", true);
+  } else {
+    status(message, true);
+  }
+}
+
+async function selectAvatarAppearance() {
+  const select = $("avatar-model");
+  const model = select.value;
+  select.disabled = true;
+  try {
+    const identity = state.avatar.getSnapshot().identity;
+    await state.avatar.setAvatarModel(model === "case" ? await pickModel3D(identity) : model);
+    // The SDK pins explicit Studio choices. Release that pin for normal persona-driven selection.
+    if (model === "case") state.avatar.explicitModel3D = null;
+  } finally {
+    select.disabled = state.mode !== "idle";
+  }
+}
+
 async function init() {
   let cfg;
   try { cfg = await (await api("/api/config")).json(); }
   catch (err) { backendPrompt(err); return; }
   state.cfg = cfg;
-  const note = cfg.fake
-    ? "Offline mode: no model key, replies are stubs. Add a key with ./container.bash -r (or .\\container.ps1 -r)."
-    : !cfg.openai_voice
-      ? `No OpenAI key: replies come from ${cfg.text_provider} (${cfg.text_model}); voice uses the browser's built-in speech (free, more delay, no barge-in).`
-      : "";
-  $("banner").textContent = note;
-  $("banner").hidden = !note;
-  if ($("conn-label")) {
-    const pill = $("conn-pill");
-    if (cfg.fake) {
-      $("conn-label").textContent = "Offline Demo";
-      pill?.classList.add("warn");
-    } else if (!cfg.openai_voice) {
-      $("conn-label").textContent = "Browser Voice";
-      pill?.classList.add("warn");
-    } else {
-      $("conn-label").textContent = "Live Voice Ready";
-      pill?.classList.remove("warn");
-    }
-  }
   cfg.patients.forEach((p) => {
     const tag = p.custom ? " ★ Custom" : "";
     $("patient").add(new Option(`${p.label}${tag}`, p.id));
@@ -1507,34 +1654,40 @@ async function init() {
   }
 
   // URL handoff from Teacher Studio (/?patient=<id>&visit=<visit>)
+  const restoredSettings = workspace.restoreSettings();
   const qp = new URLSearchParams(location.search);
-  if (qp.has("patient") && cfg.patients.some((p) => p.id === qp.get("patient"))) {
-    $("patient").value = qp.get("patient");
-  }
+  const demo = qp.get("demo");
+  const ogDemo = qp.get("og") === "1" || ["og", "demo_og", "1"].includes(demo);
+  const incomingPatient = qp.get("patient") || (ogDemo ? "demo_og" : null);
+  if (cfg.patients.some((p) => p.id === incomingPatient)) $("patient").value = incomingPatient;
+  const autoStart = qp.get("autostart") === "1";
+  if (!restoredSettings && (autoStart || demo === "auto")) workspace.selectMode("auto");
   if (qp.has("visit") && ["fresh", "remembered", "good", "bad", "results"].includes(qp.get("visit"))) {
     $("visit").value = qp.get("visit");
   }
 
-  // Companion tabs (Transcript / Feedback Coach / Judge Metrics)
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.onclick = () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      $(btn.dataset.tab)?.classList.add("active");
-    };
-  });
-
   const renderFacts = () => {
+    const caseId = caseOf($("patient").value);
+    workspace.patientCase(caseId, caseView($("patient").value));
     factNodes.clear(); $("facts").replaceChildren();
-    caseView($("patient").value).facts.forEach((f) => {
-      const li = document.createElement("li");
-      li.dataset.id = f.id;
-      li.innerHTML = `<span>${f.topic} <small style="color:var(--quiet)">(${f.id})</small></span><span class="diff-tag">Tier ${f.tier}</span>`;
-      factNodes.set(f.id, li);
-      $("facts").append(li);
-    });
-    updateCoachPanel();
+    for (const fact of caseView($("patient").value).facts) {
+      const item = document.createElement("li");
+      item.dataset.id = fact.id;
+      const topic = document.createElement("span");
+      topic.textContent = fact.topic.charAt(0).toUpperCase() + fact.topic.slice(1);
+      const tier = document.createElement("small");
+      tier.className = "disclosure-meta";
+      tier.textContent = `Tier ${fact.tier}`;
+      tier.title = fact.id;
+      const warning = document.createElement("small");
+      warning.className = "disclosure-state";
+      warning.textContent = "Potential leak";
+      warning.hidden = true;
+      item.append(topic, tier, warning);
+      factNodes.set(fact.id, item);
+      $("facts").append(item);
+    }
+    updateDisclosureCount();
   };
   renderFacts();
 
@@ -1559,10 +1712,12 @@ async function init() {
     showBadge: false,
   });
   await syncPersonaAndVisitPreview();
+  if ($("avatar-model").value !== "case") await selectAvatarAppearance();
+  setAvatarPhase("idle");
 
 
-  if (qp.has("patient")) {
-    status(`Loaded ${initialEntry?.avatar?.identity?.name || initialEntry?.label} from Teacher Studio. Click Start Video Call to begin!`);
+  if (incomingPatient === initialEntry?.id) {
+    status(`Loaded ${initialEntry?.avatar?.identity?.name || initialEntry?.label} from Teacher Studio.`);
   }
 
   // Live persona & visit-difficulty preview without page reload
@@ -1575,39 +1730,38 @@ async function init() {
     lastPatient = $("patient").value;
     if (state.mode === "idle") resetSession();
     renderFacts();
-    syncPersonaAndVisitPreview();
+    syncPersonaAndVisitPreview().catch(reportError);
     if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
   };
-  $("visit").onchange = () => { if (state.mode === "idle") resetSession(); syncPersonaAndVisitPreview(); updateCoachPanel(); };
+  $("visit").onchange = () => { if (state.mode === "idle") resetSession(); syncPersonaAndVisitPreview().catch(reportError); };
+  $("avatar-model").onchange = () => selectAvatarAppearance().catch(reportError);
 
-  const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
+  const guard = (fn) => () => fn().catch((err) => {
+    stopAll();
+    reportError(err);
+  });
   $("live").onclick = guard(startLive);
   $("auto").onclick = guard(runAuto);
   $("stop").onclick = () => stopAll(true);
-  $("save").onclick = guard(save);
+  $("save").onclick = () => save().catch(reportError);
   if ($("btn-post-visit")) $("btn-post-visit").onclick = () => simulatePostVisit(false);
   if ($("btn-finish-debrief")) $("btn-finish-debrief").onclick = () => {
-    if (state.mode !== "idle") stopAll(true);
-    else openDebriefModal(false);
+    stopAll(true);
   };
   if ($("dx-form")) $("dx-form").onsubmit = (e) => { e.preventDefault(); renderDebriefResults($("dx-input").value.trim()); };
   if ($("dx-skip")) $("dx-skip").onclick = () => renderDebriefResults("");
-  if ($("db-close")) $("db-close").onclick = () => { $("debrief-modal").hidden = true; };
+  $("db-close").onclick = () => $("debrief-modal").close();
   if ($("db-export-sbar")) $("db-export-sbar").onclick = () => generateClinicalNote("sbar", true);
-  if ($("db-save")) $("db-save").onclick = guard(save);
-  if ($("db-restart")) $("db-restart").onclick = () => { $("debrief-modal").hidden = true; resetSession(); syncPersonaAndVisitPreview(); };
-  if ($("note-fmt-sbar")) $("note-fmt-sbar").onclick = () => {
-    noteFormat = "sbar";
-    $("note-fmt-sbar").style.background = "var(--accent-soft)"; $("note-fmt-sbar").style.color = "var(--accent)";
-    $("note-fmt-soap").style.background = "var(--panel-soft)"; $("note-fmt-soap").style.color = "var(--ink-soft)";
-    generateClinicalNote("sbar", false);
+  $("db-save").onclick = () => save().catch(reportError);
+  $("db-restart").onclick = () => {
+    $("debrief-modal").close();
+    resetSession();
+    syncPersonaAndVisitPreview().catch(reportError);
+    status("");
   };
-  if ($("note-fmt-soap")) $("note-fmt-soap").onclick = () => {
-    noteFormat = "soap";
-    $("note-fmt-soap").style.background = "var(--accent-soft)"; $("note-fmt-soap").style.color = "var(--accent)";
-    $("note-fmt-sbar").style.background = "var(--panel-soft)"; $("note-fmt-sbar").style.color = "var(--ink-soft)";
-    generateClinicalNote("soap", false);
-  };
+  for (const format of ["sbar", "soap"]) {
+    $("note-fmt-" + format).onclick = () => generateClinicalNote(format);
+  }
   if ($("btn-gen-note")) $("btn-gen-note").onclick = () => generateClinicalNote(noteFormat, false);
   if ($("btn-copy-note")) $("btn-copy-note").onclick = async () => {
     if (!lastGeneratedNote) return;
@@ -1615,7 +1769,17 @@ async function init() {
     catch { showToast("Copy failed — use Download .md"); }
   };
   if ($("btn-dl-note")) $("btn-dl-note").onclick = downloadClinicalNote;
-  if ($("btn-fhir")) $("btn-fhir").onclick = guard(downloadFhir);
-  $("textform").onsubmit = (e) => sendText(e).catch((err) => status(err.message));
+  $("btn-fhir").onclick = () => downloadFhir().catch(reportError);
+  $("textform").onsubmit = (e) => {
+    e.preventDefault();
+    if (!$("textin").value.trim() || $("textform").querySelector("button").disabled) return;
+    workspace.textStarted();
+    workspace.textPending(true);
+    sendText(e).catch(reportError).finally(() => workspace.textPending(false));
+  };
+  workspace.onRestart(() => stopAll());
+  workspace.ready(cfg);
+  if (incomingPatient !== initialEntry?.id) status("");
+  if (autoStart && !restoredSettings) $("auto").click();
 }
-init();
+init().catch(reportError);

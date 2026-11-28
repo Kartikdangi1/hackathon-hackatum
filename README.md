@@ -1,7 +1,10 @@
-# VIP – Virtual Interview Patient (hackaTUM 2026, Avelios challenge)
+# Anamnesis
 
-v0: a voice-first simulated patient for history-taking practice, with configurable patient and
-doctor personas.
+Anamnesis is a medical education platform for practicing clinical interviewing with virtual patients. The existing VIP simulation engine powers the student interviews and educator laboratory.
+
+Open the local app at **http://localhost:8000**. Students can choose a specialty and start an interview. Educators can manage case pools and open the laboratory. Set `ANAMNESIS_EDUCATOR_CODE` or read the generated educator code from the Uvicorn startup log.
+
+See [the Anamnesis handoff](docs/06-prototype/anamnesis.md) for routes, persistence, the optical renderer and verification.
 
 ## Run with Docker (recommended)
 
@@ -19,7 +22,7 @@ The first run asks once for `OPENAI_API_KEY` (and optional model overrides) and 
 `.docker/.env`, which is git-ignored. Flags: `-t` shell, `-b` rebuild, `-s` stop, `-d` delete,
 `-r` change key/models, `--test` pytest in the container, `--bench` latency benchmark.
 Code edits in `vip/` reload automatically. The microphone and WebRTC run in Chrome on your machine,
-not in the container (localhost is a secure context, so mic permission works). Details:
+in Chrome rather than the container. Localhost permits microphone access. Details:
 [`docs/08-setup/docker.md`](docs/08-setup/docker.md).
 
 ## Run without Docker
@@ -42,7 +45,7 @@ mode with stub replies, so the UI and tests still work.
 The right panel shows voice-to-voice latency (end of your speech → first patient audio, P50/P95)
 and which case facts the patient has disclosed (text and auto modes).
 
-## How it works
+## How the VIP laboratory works
 
 - `vip/data/case_chest_pain.json`: the case is the single source of truth. Each fact has an id, a
   tier (1 surface, 2 minimised first, 3 hidden until warmth or the right question), an optional
@@ -55,7 +58,7 @@ and which case facts the patient has disclosed (text and auto modes).
 - `vip/server.py`: FastAPI. `/api/realtime/session` mints an ephemeral key (semantic or silence
   VAD, barge-in on); `/api/patient_turn` returns `{speech, fact_ids}`; `/api/doctor_turn`;
   `/api/tts`; `/api/log` saves sessions to `logs/` for evaluation.
-- `web/`: one static page, no build step.
+- `web/`: the public site, student and educator workspaces, and the simulation laboratory. FastAPI serves the prebuilt assets.
 
 **No OpenAI key yet?** Patient replies can come from any OpenAI-compatible provider (local
 open-source models via Ollama, or Groq, Gemini, OpenRouter, or any custom endpoint) and voice then

@@ -12,3 +12,5 @@ README.md
 CLAUDE.md
 container.bash
 container.ps1
+_site/
+**/node_modules/

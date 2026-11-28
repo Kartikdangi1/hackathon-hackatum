@@ -14,6 +14,7 @@ Supports two teacher workflows for the Avelios VIP Case Creator ("Patient Constr
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 import time
@@ -528,6 +529,8 @@ def normalize_case(raw: dict[str, Any]) -> dict[str, Any]:
         "source_reference": raw.get("source_reference") or {},
         "custom": True,
     }
+    if isinstance(raw.get("specialty_id"), str):
+        case_out["specialty_id"] = raw["specialty_id"]
     return case_out
 
 
@@ -539,7 +542,9 @@ async def generate_case_ledger(
     scrape_web: bool = True,
 ) -> dict[str, Any]:
     """Automatically generate a clinically grounded, lint-clean VIP Case Ledger."""
-    web_ref = fetch_clinical_reference(condition) if scrape_web else {"source": "osce_library", "title": condition, "summary": "", "url": ""}
+    web_ref = (await asyncio.to_thread(fetch_clinical_reference, condition)) if scrape_web else {
+        "source": "osce_library", "title": condition, "summary": "", "url": ""
+    }
     bp = _match_blueprint(condition)
 
     # Use live LLM synthesis when a real key is configured and no exact curated blueprint matches

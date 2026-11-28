@@ -3,12 +3,10 @@
 import copy
 import random
 
-from fastapi.testclient import TestClient
 
 import json
 
 from vip import delivery, llm, prompts, voices
-from vip.server import app
 
 GRAN = {"id": "gran", "age": 76, "gender": "female", "vector": {"anxiety": 0.4, "openness": 0.7}}
 LAD = {"id": "lad", "age": 26, "gender": "male", "vector": {"anxiety": 0.7, "openness": 0.4}}
@@ -80,7 +78,7 @@ def test_session_config_gets_identity_and_speed():
     assert other["instructions"] == "PROMPT" and other["audio"]["output"] == {"voice": "verse"}
 
 
-def test_the_server_route_reaches_the_profile(monkeypatch):
+def test_the_server_route_reaches_the_profile(monkeypatch, educator_client):
     """Guards the coupling: voices.match needs the server to keep tts_instructions word for word."""
     seen = {}
 
@@ -91,7 +89,7 @@ def test_the_server_route_reaches_the_profile(monkeypatch):
     monkeypatch.setattr("vip.llm.realtime_secret", fake_secret)
     for pid in ("downplayer", "anxious"):
         for engine in (False, True):
-            TestClient(app).post("/api/realtime/session", json={"patient": pid, "engine": engine})
+            educator_client.post("/api/realtime/session", json={"patient": pid, "engine": engine})
             assert voices.match(seen["i"], seen["v"]) == voices.profile(pid)
 
 

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIP – Teacher Studio &amp; Avatar Builder SDK</title>
-<link rel="stylesheet" href="/static/style.css">
+<title>Patient authoring · Anamnesis</title>
+<link rel="icon" href="/static/anamnesis-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/product.css">
 <style>
   .studio-shell {
     max-width: 1440px;
@@ -340,20 +341,23 @@
   }
   .lint-pill.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(251, 191, 36, 0.4); }
 </style>
+<link rel="stylesheet" href="/static/avatar-studio.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="/">
-    <div class="brand-mark">VIP</div>
-    <h1>Virtual Interview Patient <span>Teacher Studio &amp; Avatar Builder SDK</span></h1>
-  </a>
-  <nav class="role-nav" aria-label="Workspace mode">
-    <a class="role-link" href="/">🩺 Student Call</a>
-    <a class="role-link active" href="/teacher">🎓 Teacher Studio &amp; Avatar SDK</a>
+<header class="studio-bar">
+  <a class="product-brand" href="/teacher"><img src="/static/anamnesis-mark.svg" width="32" height="25" alt=""><span>Anamnesis</span></a>
+  <nav class="studio-nav" aria-label="Educator navigation">
+    <a href="/teacher">Educator overview</a>
+    <a href="/teacher/cases">Clinical cases</a>
+    <a href="/teacher/assignments">Patient pools</a>
+    <a href="/teacher/simulation">Simulation laboratory</a>
   </nav>
-  <div class="header-right">
-    <button id="top-launch-btn" type="button" class="btn-random" style="padding:7px 14px;">🎙️ Launch Student Call →</button>
-  </div>
+  <button id="top-launch-btn" type="button" class="button secondary">Open laboratory preview</button>
+</header>
+<header class="studio-intro">
+  <p class="eyebrow">Educator workspace</p>
+  <h1>Patient authoring</h1>
+  <p>Build patient profiles, design case ledgers and preview expressions in the existing avatar engine.</p>
 </header>
 
 <main class="studio-shell">
@@ -380,16 +384,16 @@
       </div>
 
       <div class="quick-test-row" title="Test how this patient reacts in real time">
-        <button class="mini-pill-btn" id="ev-speak" type="button">🗣️ Speak line</button>
-        <button class="mini-pill-btn" id="ev-empathy" type="button">💚 Empathy</button>
-        <button class="mini-pill-btn" id="ev-jargon" type="button">🩺 Jargon</button>
-        <button class="mini-pill-btn" id="ev-chest" type="button">🫀 Pain wince</button>
-        <button class="mini-pill-btn" id="ev-tier3" type="button">💔 Deep fear</button>
+        <button class="mini-pill-btn" id="ev-speak" type="button">Speak line</button>
+        <button class="mini-pill-btn" id="ev-empathy" type="button">Empathy</button>
+        <button class="mini-pill-btn" id="ev-jargon" type="button">Jargon</button>
+        <button class="mini-pill-btn" id="ev-chest" type="button">Pain wince</button>
+        <button class="mini-pill-btn" id="ev-tier3" type="button">Deep fear</button>
       </div>
 
       <div class="stage-cta">
-        <button id="btn-save-launch" type="button" class="primary-launch">Save &amp; Start Student Call →</button>
-        <button id="btn-save-only" type="button" class="btn-secondary save-roster">Save to Roster</button>
+        <button id="btn-save-launch" type="button" class="primary-launch">Save and preview in lab</button>
+        <button id="btn-save-only" type="button" class="btn-secondary save-roster">Save profile</button>
       </div>
 
       <details class="drawer" style="margin-top:14px;">
@@ -405,6 +409,9 @@
             <button class="chip" type="button" data-model="female_34">Sofia 34F</button>
             <button class="chip" type="button" data-model="female_45">Emma 45F</button>
             <button class="chip" type="button" data-model="female_76">Grete 76F</button>
+            <button class="chip" type="button" data-model="avatarsdk">Realistic male rig</button>
+            <button class="chip" type="button" data-model="avaturn">Realistic female rig</button>
+            <button class="chip" type="button" data-model="brunette">Stylized female rig</button>
             <button class="chip" type="button" data-model="photo">Photo + 3DMM</button>
           </div>
           <small style="color:var(--quiet);display:block;margin-bottom:4px;">Render Style</small>
@@ -433,21 +440,21 @@
 
   <!-- Right Column: Tabbed Teacher Constructor, Case Ledger Designer & Avatar SDK Lab -->
   <section class="card builder-card">
-    <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="tab-teacher">🎓 Patient Constructor</button>
-      <button class="tab-btn" type="button" data-tab="tab-ledger">📋 Case Ledger Designer</button>
-      <button class="tab-btn" type="button" data-tab="tab-sdk">🧩 Avatar SDK &amp; Lab</button>
+    <div class="tab-bar" role="tablist" aria-label="Patient authoring tools">
+      <button class="tab-btn active" type="button" data-tab="tab-teacher" id="button-tab-teacher" role="tab" aria-controls="tab-teacher" aria-selected="true">Patient profiles</button>
+      <button class="tab-btn" type="button" data-tab="tab-ledger" id="button-tab-ledger" role="tab" aria-controls="tab-ledger" aria-selected="false">Case ledger</button>
+      <button class="tab-btn" type="button" data-tab="tab-sdk" id="button-tab-sdk" role="tab" aria-controls="tab-sdk" aria-selected="false">Avatar SDK</button>
     </div>
 
     <!-- TAB 1: TEACHER PATIENT CONSTRUCTOR -->
-    <div id="tab-teacher" class="tab-pane active builder-body">
+    <div id="tab-teacher" role="tabpanel" aria-labelledby="button-tab-teacher" class="tab-pane active builder-body">
       <div class="randomizer-box">
         <div class="randomizer-head">
           <div>
-            <h2>Quick Random Character Generator</h2>
+            <h2>Generate a patient profile</h2>
             <p>Pick a clinical difficulty preset to instantly generate a realistic patient with matching personality, voice &amp; 3D avatar.</p>
           </div>
-          <button id="btn-randomize" type="button" class="btn-random">🎲 Generate Random Patient</button>
+          <button id="btn-randomize" type="button" class="btn-random">Generate random patient</button>
         </div>
         <div class="diff-grid" id="difficulty-cards">
           <button type="button" class="diff-card" data-diff="easy">
@@ -553,19 +560,20 @@
         </div>
       </details>
 
-      <div class="section-head"><span>3. Active Student Call Roster</span></div>
+      <div class="section-head"><span>3. Patient profile roster</span></div>
+      <p class="roster-note">Saving a profile makes it available for laboratory previews and educator patient pools.</p>
       <div id="roster-list" class="roster-list"></div>
     </div>
 
     <!-- TAB 2: AUTOMATIC & INTERACTIVE CASE LEDGER DESIGNER -->
-    <div id="tab-ledger" class="tab-pane builder-body">
+    <div id="tab-ledger" role="tabpanel" aria-labelledby="button-tab-ledger" class="tab-pane builder-body">
       <div class="randomizer-box">
         <div class="randomizer-head">
           <div>
             <h2>Automatic Web-Grounded Medical Ledger</h2>
             <p>Enter any medical condition to scrape clinical references &amp; auto-build a selective-disclosure case ledger + pre-visit EHR.</p>
           </div>
-          <button id="btn-gen-ledger" type="button" class="btn-random">✨ Auto-Generate Ledger</button>
+          <button id="btn-gen-ledger" type="button" class="btn-random">Generate case ledger</button>
         </div>
         <div class="form-grid" style="margin-bottom:8px;">
           <label style="margin-bottom:0;">Medical Condition / OSCE Topic
@@ -581,6 +589,7 @@
           <button class="chip" type="button" data-q="Acute appendicitis">Acute Appendicitis</button>
           <button class="chip" type="button" data-q="New-onset Type 2 Diabetes">Type 2 Diabetes</button>
         </div>
+        <label class="studio-option"><input type="checkbox" id="ld-reference" checked> Look up a public clinical reference</label>
         <div id="ld-source-note" style="font-size:11.5px;color:var(--ink-soft);margin-top:8px;"></div>
       </div>
 
@@ -602,6 +611,8 @@
           <input id="ld-hidden" type="text" placeholder="Hidden ground-truth diagnosis…">
         </label>
       </div>
+
+      <label class="studio-specialty">Medical specialty <select id="ld-specialty"><option value="general_medicine">General medicine</option></select></label>
 
       <div class="section-head"><span>2. Student Pre-Visit Medical Record (Spoiler-Free EHR)</span></div>
       <div class="form-grid">
@@ -631,14 +642,15 @@
       </div>
       <div id="ld-facts-list" class="fact-editor-list"></div>
 
-      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
-        <button id="btn-save-ledger" type="button" class="btn-random" style="padding:10px 18px;">💾 Save Case Ledger &amp; Attach to Patient</button>
-        <button id="btn-lint-ledger" type="button" class="btn-secondary">Validate Ledger</button>
+      <div class="ledger-actions">
+        <button id="btn-save-ledger" type="button" class="btn-random" style="padding:10px 18px;">Save case ledger</button>
+        <button id="btn-lint-ledger" type="button" class="btn-secondary">Validate ledger</button>
+        <button id="btn-delete-ledger" type="button" class="button danger" hidden>Delete saved case</button>
       </div>
     </div>
 
     <!-- TAB 3: AVATAR SDK & 3D EXPRESSION LAB -->
-    <div id="tab-sdk" class="tab-pane builder-body">
+    <div id="tab-sdk" role="tabpanel" aria-labelledby="button-tab-sdk" class="tab-pane builder-body">
       <div class="section-head"><span>16-Expression Clinical Palette &amp; Blend Mixer</span></div>
       <div class="chip-row" id="emotion-chips">
         <button class="chip active" type="button" data-em="auto">Auto (vectors)</button>
@@ -753,27 +765,15 @@
   </section>
 </main>
 
-<div id="toast" hidden></div>
+<div id="toast" role="status" hidden></div>
 
 <script type="module">
 import { createPatientAvatar, PERSONA_PRESETS } from "/static/avatar-sdk.js";
+import { api, html } from "/static/product-shared.js";
 
 const $ = (id) => document.getElementById(id);
-const _qpApi = new URLSearchParams(location.search).get("api");
-const API_BASE = (_qpApi || window.VIP_API_URL || "").trim().replace(/\/+$/, "");
-const apiUrl = (path) => (API_BASE && path.startsWith("/") ? `${API_BASE}${path}` : path);
-const studentHref = (params = "") => {
-  const base = location.pathname.endsWith(".html") ? "./index.html" : "/";
-  const sp = new URLSearchParams(params);
-  if (_qpApi) sp.set("api", _qpApi);
-  const qs = sp.toString();
-  return qs ? `${base}?${qs}` : base;
-};
-if (_qpApi) {
-  document.querySelectorAll('a[href="/"], a[href="./"]').forEach((a) => {
-    a.setAttribute("href", studentHref());
-  });
-}
+const apiUrl = path => path;
+const simulationHref = (params = "") => "/teacher/simulation" + (params ? "?" + params : "");
 let selectedDifficulty = "challenging";
 let selectedArchetype = "downplayer";
 let selectedEmotion = "auto";
@@ -807,14 +807,33 @@ function toast(msg) {
 }
 
 // Tab switching
-document.querySelectorAll(".tab-btn").forEach((btn) => {
+const authorTabs = [...document.querySelectorAll(".tab-btn")];
+authorTabs.forEach((btn, index) => {
+  btn.tabIndex = index === 0 ? 0 : -1;
   btn.onclick = () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+      b.tabIndex = -1;
+    });
     document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    btn.tabIndex = 0;
     $(btn.dataset.tab)?.classList.add("active");
   };
+  btn.onkeydown = (event) => {
+    const next = { Home: 0, End: authorTabs.length - 1, ArrowLeft: (index + authorTabs.length - 1) % authorTabs.length,
+      ArrowRight: (index + 1) % authorTabs.length }[event.key];
+    if (next == null) return;
+    event.preventDefault();
+    authorTabs[next].focus();
+    authorTabs[next].click();
+  };
 });
+
+const requestedTab = { "#ledger": "tab-ledger", "#avatar": "tab-sdk" }[location.hash];
+if (requestedTab) document.querySelector('[data-tab="' + requestedTab + '"]').click();
 
 // Copy snippet buttons
 document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -933,7 +952,7 @@ function setDifficultyUI(diff) {
   const pill = $("st-diff-pill");
   if (pill) {
     pill.textContent = diff;
-    pill.className = `diff-tag ${diff}`;
+    pill.className = `diff-tag ${html(diff)}`;
   }
 }
 
@@ -1156,9 +1175,9 @@ async function saveCurrentPersona(launchAfter = false) {
     await loadRoster();
     if (launchAfter) {
       const visit = selectedDifficulty === "hard" ? "bad" : "fresh";
-      location.href = studentHref(`patient=${encodeURIComponent(data.persona.id)}&visit=${visit}`);
+      location.href = simulationHref(`patient=${encodeURIComponent(data.persona.id)}&visit=${visit}`);
     } else {
-      toast(`Saved "${data.persona.label}" to Student Call roster (voice: ${data.voice || "auto"}).`);
+      toast(`Saved "${data.persona.label}" to the educator roster (voice: ${data.voice || "auto"}).`);
     }
   } catch (err) {
     toast(`Save failed: ${err.message}`);
@@ -1174,16 +1193,16 @@ async function loadRoster() {
       const id = p.avatar?.identity || {};
       const sub = `${id.age || ""} ${id.gender || ""} · ${p.case.replace("_", " ")}`;
       const delBtn = p.custom
-        ? `<button type="button" class="roster-del" data-del="${p.id}">Remove</button>`
+        ? `<button type="button" class="roster-del" data-del="${html(p.id)}">Remove</button>`
         : "";
       return `<div class="roster-item">
         <div class="roster-item-top">
-          <strong>${p.label}</strong>
-          <span class="diff-tag ${diff}">${diff}</span>
+          <strong>${html(p.label)}</strong>
+          <span class="diff-tag ${html(diff)}">${html(diff)}</span>
         </div>
-        <small>${sub}${p.custom ? " · Teacher-created" : " · Built-in"}</small>
+        <small>${html(sub)}${p.custom ? " · Teacher-created" : " · Built-in"}</small>
         <div class="roster-actions">
-          <a class="roster-call" href="${studentHref(`patient=${encodeURIComponent(p.id)}`)}">🩺 Start Call →</a>
+          <a class="roster-call" href="${simulationHref(`patient=${encodeURIComponent(p.id)}`)}">Preview in laboratory</a>
           ${delBtn}
         </div>
       </div>`;
@@ -1375,6 +1394,7 @@ await loadRoster();
 
 // ---------- Automatic & Interactive Medical Case Ledger Designer ----------
 let currentLedger = null;
+let savedCustomCaseIds = new Set();
 
 function renderLintBadge(problems = []) {
   const el = $("ld-lint-badge");
@@ -1390,11 +1410,12 @@ function renderLintBadge(problems = []) {
 }
 
 function renderFactsEditor(facts = []) {
+  currentLedger = { ...(currentLedger || {}), facts };
   const list = $("ld-facts-list");
   list.innerHTML = facts.map((f, idx) => `
     <div class="fact-row-card" data-idx="${idx}">
       <div class="fact-row-head">
-        <input class="f-topic" value="${(f.topic || "").replace(/"/g, "&quot;")}" placeholder="Topic (e.g. medication adherence)">
+        <input class="f-topic" value="${html(f.topic)}" placeholder="Topic (e.g. medication adherence)">
         <select class="f-tier">
           <option value="1" ${f.tier === 1 ? "selected" : ""}>Tier 1 (Open)</option>
           <option value="2" ${f.tier === 2 ? "selected" : ""}>Tier 2 (Minimised)</option>
@@ -1404,14 +1425,14 @@ function renderFactsEditor(facts = []) {
       </div>
       <div class="fact-row-grid">
         <label style="margin:0;">True Clinical Fact
-          <textarea class="f-value">${f.value || ""}</textarea>
+          <textarea class="f-value">${html(f.value)}</textarea>
         </label>
         <label style="margin:0;">Minimised / Cover Line (Tier 2/3)
-          <textarea class="f-cover" placeholder="What the patient says before trust/follow-up…">${f.minimised || f.cover || ""}</textarea>
+          <textarea class="f-cover" placeholder="What the patient says before trust/follow-up…">${html(f.minimised || f.cover)}</textarea>
         </label>
       </div>
       <label style="margin:6px 0 0;">Trigger Keywords (comma-separated)
-        <input class="f-concepts" value="${(f.concepts || []).join(", ")}" placeholder="inhaler, puffer, medication, steroid">
+        <input class="f-concepts" value="${html((f.concepts || []).join(", "))}" placeholder="inhaler, puffer, medication, steroid">
       </label>
     </div>
   `).join("");
@@ -1429,8 +1450,14 @@ function renderFactsEditor(facts = []) {
 function populateLedgerForm(c, lint = [], ref = null) {
   currentLedger = c;
   $("ld-id").value = c.id || "";
+  $("btn-delete-ledger").hidden = !savedCustomCaseIds.has(c.id);
   $("ld-title").value = c.title || "";
   $("ld-opening").value = c.opening_line || "";
+  if (c.specialty_id && [...$("ld-specialty").options].some(option => option.value === c.specialty_id)) {
+    $("ld-specialty").value = c.specialty_id;
+  } else if (c.custom) {
+    $("ld-specialty").value = "general_medicine";
+  }
   $("ld-hidden").value = c.true_condition_hidden || "";
   const mr = c.medical_record || {};
   $("ld-triage").value = mr.triage_note || "";
@@ -1442,8 +1469,8 @@ function populateLedgerForm(c, lint = [], ref = null) {
   renderFactsEditor(c.facts || []);
   renderLintBadge(lint);
   if ($("ld-source-note")) {
-    if (ref?.source === "wikipedia_live" && ref?.url) {
-      $("ld-source-note").innerHTML = `🌐 Grounded with live web reference: <a href="${ref.url}" target="_blank" rel="noopener" style="color:var(--accent);">${ref.title}</a>`;
+    if (ref?.source === "wikipedia_live" && /^https:\/\/(?:[a-z]+\.)?wikipedia\.org\//i.test(ref?.url || "")) {
+      $("ld-source-note").innerHTML = `🌐 Grounded with live web reference: <a href="${html(ref.url)}" target="_blank" rel="noopener" style="color:var(--accent);">${html(ref.title)}</a>`;
     } else if (ref?.source) {
       $("ld-source-note").textContent = `📚 Built from OSCE clinical history-taking library (${ref.title || c.title}).`;
     } else {
@@ -1486,6 +1513,7 @@ function collectLedgerFromForm() {
     ...(currentLedger || {}),
     id: $("ld-id").value.trim() || "custom_case",
     title: $("ld-title").value.trim() || "Custom Clinical Case",
+    specialty_id: $("ld-specialty").value,
     opening_line: $("ld-opening").value.trim(),
     true_condition_hidden: $("ld-hidden").value.trim(),
     medical_record: {
@@ -1505,6 +1533,7 @@ async function refreshCasesDropdown(selectId = null) {
   try {
     const data = await (await fetch(apiUrl("/api/cases"))).json();
     const cases = data.cases || [];
+    savedCustomCaseIds = new Set(cases.filter(item => item.custom).map(item => item.id));
     const selMain = $("in-case");
     const selLoad = $("ld-load-case");
     const prevMain = selectId || selMain.value;
@@ -1530,7 +1559,7 @@ async function loadCaseIntoDesigner(cid) {
 async function autoGenerateLedger(condition) {
   const btn = $("btn-gen-ledger");
   btn.disabled = true;
-  btn.textContent = "✨ Scraping & Building…";
+  btn.textContent = "Generating…";
   try {
     const r = await fetch(apiUrl("/api/cases/generate"), {
       method: "POST",
@@ -1539,7 +1568,7 @@ async function autoGenerateLedger(condition) {
         condition: condition || $("ld-query").value.trim() || "Asthma exacerbation",
         age: +$("in-age").value,
         gender: $("in-gender").value === "female" ? "female" : "male",
-        scrape_web: true,
+        scrape_web: $("ld-reference").checked,
       }),
     });
     if (!r.ok) throw new Error(await r.text());
@@ -1550,7 +1579,7 @@ async function autoGenerateLedger(condition) {
     toast(`Ledger generation failed: ${err.message}`);
   } finally {
     btn.disabled = false;
-    btn.textContent = "✨ Auto-Generate Ledger";
+    btn.textContent = "Generate case ledger";
   }
 }
 
@@ -1580,16 +1609,42 @@ $("btn-save-ledger").onclick = async () => {
   const r = await fetch(apiUrl("/api/cases"), {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(draft),
   });
-  if (!r.ok) { toast("Failed to save case ledger."); return; }
+  if (!r.ok) {
+    const error = await r.json();
+    toast(error.detail || "Failed to save case ledger.");
+    return;
+  }
   const data = await r.json();
   populateLedgerForm(data.case, data.lint);
   await refreshCasesDropdown(data.case.id);
+  $("btn-delete-ledger").hidden = !savedCustomCaseIds.has(data.case.id);
   renderTelemetry();
   toast(`Saved ledger "${data.case.title}" and selected it for your patient!`);
 };
 
-await refreshCasesDropdown();
-await loadCaseIntoDesigner("chest_pain");
+$("btn-delete-ledger").onclick = async () => {
+  const id = currentLedger?.id;
+  if (!savedCustomCaseIds.has(id) || !confirm("Delete this saved case ledger?")) return;
+  const response = await fetch(apiUrl("/api/cases/" + encodeURIComponent(id)), { method: "DELETE" });
+  if (!response.ok) {
+    const result = await response.json();
+    toast(result.detail || "Unable to delete the case ledger.");
+    return;
+  }
+  await refreshCasesDropdown("chest_pain");
+  await loadCaseIntoDesigner("chest_pain");
+  toast("Saved case deleted.");
+};
+
+const selectedCase = new URLSearchParams(location.search).get("case") || "chest_pain";
+const { specialties, cases } = await api("/teacher/catalog");
+const specialtySelect = $("ld-specialty");
+for (const item of specialties) {
+  if (item.id !== "general_medicine") specialtySelect.add(new Option(item.name, item.id));
+}
+specialtySelect.value = cases.find(item => item.id === selectedCase)?.specialty_id || "general_medicine";
+await refreshCasesDropdown(selectedCase);
+await loadCaseIntoDesigner(selectedCase);
 
 // URL query-param hooks for automated visual testing
 const qp = new URLSearchParams(location.search);

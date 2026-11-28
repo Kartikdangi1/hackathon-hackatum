@@ -102,6 +102,7 @@ class TextTurn(BaseModel):
     history: list[dict] = []   # [{"role": "doctor"|"patient", "text": ...}]
     state: dict = {}
     visit: str = "fresh"       # "results" = breaking-bad-news visit (vip/bad_news.py)
+    reply_gap_ms: int | None = None
 
 
 # Replies people really do repeat; anything else said twice word for word sounds scripted.
@@ -134,20 +135,24 @@ def _messages(history: list[dict]) -> list[dict]:
 
 @router.post("/api/engine/patient_turn")
 async def engine_patient_turn(t: TextTurn) -> dict:
-    t.history = [{"role": h.get("role", "doctor"), "text": h.get("text") or ""} for h in t.history]
-    """Text-mode turn loop from the engine plan: gate -> one LLM call with ONLY allowed facts ->
-    validator -> regenerate once -> fallback phrasing -> said ledger."""
     case = _case(t.case, t.patient)
-    if t.visit == "results":
-        case = bad_news.cast(case, t.patient)
     try:
         persona = prompts.persona("patients", t.patient)
     except KeyError as e:
         raise HTTPException(404, str(e)) from e
+    return await patient_text_turn(t, case, persona)
+
+
+async def patient_text_turn(t: TextTurn, case: dict, persona: dict) -> dict:
+    """Generate and validate a reply against the supplied case and persona."""
+    t.history = [{"role": h.get("role", "doctor"), "text": h.get("text") or ""} for h in t.history]
+    if t.visit == "results":
+        case = bad_news.cast(case, t.patient)
     if not t.history:
         return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0}
     question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
-    g = engine.turn(case, t.patient, t.state, question)
+    g = engine.turn(case, t.patient, t.state, question, persona=persona,
+                    reply_gap_ms=t.reply_gap_ms)
     if g.get("exit_action") == "walkout":
         av = avatar.build_avatar_state(
             t.case, t.patient,

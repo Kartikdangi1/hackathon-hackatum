@@ -1,4 +1,4 @@
-name: Deploy VIP Frontend to GitHub Pages
+name: Deploy Anamnesis landing to GitHub Pages
 
 on:
   push:
@@ -30,31 +30,7 @@ jobs:
       - name: Prepare static site with VIP_API_URL
         env:
           VIP_API_URL: ${{ vars.VIP_API_URL }}
-        run: |
-          mkdir -p _site/static
-          cp -r web/* _site/static/
-          # Drop unused uncompressed source GLBs & raw bake photos (runtime uses *.min.glb + faces/*_albedo.png)
-          rm -f _site/static/avatars3d/avatarsdk.glb _site/static/avatars3d/avaturn.glb _site/static/avatars3d/brunette.glb
-          rm -rf _site/static/avatars3d/photos
-          cp web/index.html _site/index.html
-          cp web/avatar-studio.html _site/teacher.html
-          cp web/avatar-studio.html _site/avatar-studio.html
-          python3 - <<'PY'
-          import os, pathlib, re
-          api = os.environ.get("VIP_API_URL", "").strip().rstrip("/")
-          inject = f'<script>window.VIP_API_URL = {api!r};</script>\n</head>'
-          for name in ("index.html", "teacher.html", "avatar-studio.html"):
-              p = pathlib.Path("_site") / name
-              s = p.read_text(encoding="utf-8")
-              s = s.replace('href="/static/', 'href="./static/').replace('src="/static/', 'src="./static/')
-              s = s.replace('href="/teacher"', 'href="./teacher.html"').replace('href="/"', 'href="./"')
-              s = s.replace('</head>', inject, 1)
-              p.write_text(s, encoding="utf-8")
-          for js in pathlib.Path("_site/static").rglob("*.js"):
-              s = js.read_text(encoding="utf-8")
-              s = s.replace('"/static/', '"./static/').replace("'/static/", "'./static/")
-              js.write_text(s, encoding="utf-8")
-          PY
+        run: python3 scripts/build_pages.py "${GITHUB_REPOSITORY#*/}" "$VIP_API_URL"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

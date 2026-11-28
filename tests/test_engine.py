@@ -2,12 +2,8 @@
 
 import random
 
-from fastapi.testclient import TestClient
-
 from vip import engine, prompts, validate
-from vip.server import app
 
-client = TestClient(app)
 CASE = prompts.load_case()
 
 
@@ -66,15 +62,15 @@ def test_validator():
     assert any("20" in p for p in probs) and any("angina" in p for p in probs)
 
 
-def test_engine_endpoints():
-    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
+def test_engine_endpoints(educator_client):
+    r = educator_client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
     assert r["note"].startswith("CASE FACTS FOR THIS REPLY ONLY") and r["plan"]["directive"]
     assert r["plan"]["state"]["trust"] == r["state"]["trust"]           # one trust, no double count
-    t = client.post("/api/engine/patient_turn", json={"patient": "anxious", "history": [
+    t = educator_client.post("/api/engine/patient_turn", json={"patient": "anxious", "history": [
         {"role": "doctor", "text": "(enters)"}, {"role": "patient", "text": "Hi."},
         {"role": "doctor", "text": "What brings you in?"}]}).json()
     assert "speech" in t and "state" in t and t["proximity"] == "on-case"
-    assert client.get("/api/engine/lint").json()["problems"] is not None
+    assert educator_client.get("/api/engine/lint").json()["problems"] is not None
 
 
 # ---------- cover sheet and release rule (docs/03-ideas/moonshot-brief-v8.md) ----------
@@ -136,8 +132,8 @@ def test_tier_3_needs_warmth():
     assert warm[1]["ice"] == "true"
 
 
-def test_voice_turn_records_the_said_ledger():
-    r = client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
+def test_voice_turn_records_the_said_ledger(educator_client):
+    r = educator_client.post("/api/engine/turn", json={"patient": "downplayer", "question": "Do you smoke?"}).json()
     assert r["state"]["said"] == {"smoking": "minimised"}
 
 

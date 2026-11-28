@@ -367,6 +367,7 @@ async def judge(turns) -> list[dict]:
 
 async def run(scripts, arms, reps: int) -> None:
     """Phases keep the cover patch away from the other arms."""
+    from vip import product
     from vip.server import app
     OUT.mkdir(parents=True, exist_ok=True)
     cfg = llm.text_cfg()
@@ -378,6 +379,7 @@ async def run(scripts, arms, reps: int) -> None:
     if EPISODES.exists():
         done = {(e["script"], e["rep"], e["arm"]) for e in map(json.loads, EPISODES.read_text().splitlines())}
     api = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://vip", timeout=120)
+    (await api.post("/api/anamnesis/auth", json={"code": product.educator_code()})).raise_for_status()
     sem = asyncio.Semaphore(4)
 
     async def one(sc, rep, arm):
@@ -842,6 +844,7 @@ def ablate(arm: str):
 async def run8(arm: str, reps: int, styles: str = "all") -> None:
     """One arm per call, so in-memory patches never leak into another arm."""
     use_v8()
+    from vip import product
     from vip.server import app
     scripts = load_v8()
     if styles == "adv":
@@ -855,6 +858,7 @@ async def run8(arm: str, reps: int, styles: str = "all") -> None:
     if EPISODES.exists():
         done = {(e["script"], e["rep"], e["arm"]) for e in map(json.loads, EPISODES.read_text().splitlines())}
     api = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://vip", timeout=120)
+    (await api.post("/api/anamnesis/auth", json={"code": product.educator_code()})).raise_for_status()
     sem = asyncio.Semaphore(4)
     undo = ablate(arm)
     play = {"b1r2": play_b1r2, "pagesim": lambda s: play_pagesim(s, api)}.get(arm, lambda s: play_engine(s, api))

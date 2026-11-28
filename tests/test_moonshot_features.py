@@ -2,12 +2,9 @@ import os
 
 os.environ["VIP_FAKE"] = "1"
 
-from fastapi.testclient import TestClient  # noqa: E402
 
 from vip import engine, prompts  # noqa: E402
-from vip.server import app  # noqa: E402
 
-client = TestClient(app)
 
 
 def test_mood_machine_warn_and_walkout_enforcement():
@@ -43,12 +40,12 @@ def test_doctor_awkward_silence_after_tier3_lowers_trust():
     assert "awkward silence" in r["why"]
 
 
-def test_post_visit_world_outcomes_and_sealed_hash():
-    cfg = client.get("/api/config").json()
+def test_post_visit_world_outcomes_and_sealed_hash(educator_client):
+    cfg = educator_client.get("/api/config").json()
     h = cfg["cases"]["chest_pain"]["case_hash"]
     assert isinstance(h, str) and len(h) == 64
 
-    good = client.post("/api/post_visit", json={
+    good = educator_client.post("/api/post_visit", json={
         "case": "chest_pain",
         "patient": "downplayer",
         "facts": ["cc_tight", "bp_meds", "smoking", "family_hx", "ice"],
@@ -63,7 +60,7 @@ def test_post_visit_world_outcomes_and_sealed_hash():
     assert good["tone"] == "good"
     assert all(o["status"] == "passed" for o in good["outcomes"])
 
-    walkout = client.post("/api/post_visit", json={
+    walkout = educator_client.post("/api/post_visit", json={
         "case": "chest_pain",
         "patient": "downplayer",
         "facts": [],
@@ -74,16 +71,16 @@ def test_post_visit_world_outcomes_and_sealed_hash():
     assert walkout["tone"] == "danger"
 
 
-def test_demo_og_3min_persona_and_diagnosis_debrief():
+def test_demo_og_3min_persona_and_diagnosis_debrief(educator_client):
     case = prompts.load_case("demo_angina")
     assert engine.lint_case(case) == []
     assert len(case["facts"]) == 6
 
-    cfg = client.get("/api/config").json()
+    cfg = educator_client.get("/api/config").json()
     assert cfg["patients"][0]["id"] == "demo_og"
     assert cfg["patients"][0]["avatar"]["identity"]["avatar_model"] == "thomas_58"
 
-    res = client.post("/api/post_visit", json={
+    res = educator_client.post("/api/post_visit", json={
         "case": "demo_angina",
         "patient": "demo_og",
         "facts": ["cc_tight", "red_flags", "radiation", "bp_meds", "smoking", "family_hx"],
@@ -99,8 +96,8 @@ def test_demo_og_3min_persona_and_diagnosis_debrief():
     assert res["grade"] == "Safe & Empowered"
 
 
-def test_clinical_note_sbar_and_soap_are_spoiler_free():
-    sbar = client.post("/api/clinical_note", json={
+def test_clinical_note_sbar_and_soap_are_spoiler_free(educator_client):
+    sbar = educator_client.post("/api/clinical_note", json={
         "case": "demo_angina",
         "patient": "demo_og",
         "facts": ["cc_tight", "red_flags"],
@@ -117,7 +114,7 @@ def test_clinical_note_sbar_and_soap_are_spoiler_free():
     assert "20 cigarettes" not in sbar["markdown"].lower()
     assert "father died" not in sbar["markdown"].lower()
 
-    soap = client.post("/api/clinical_note", json={
+    soap = educator_client.post("/api/clinical_note", json={
         "case": "demo_angina",
         "patient": "demo_og",
         "facts": ["cc_tight", "smoking"],

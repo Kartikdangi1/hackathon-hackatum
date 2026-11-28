@@ -3,12 +3,7 @@
 import random
 from collections import Counter
 
-from fastapi.testclient import TestClient
-
 from vip import delivery
-from vip.server import app
-
-client = TestClient(app)
 
 
 def run(patient, questions, seed=1):
@@ -51,15 +46,15 @@ def test_trust_moves_with_doctor_behaviour():
     assert up > t.trust_start > down
 
 
-def test_metrics_can_override_traits_and_trust():
-    r = client.post("/api/voice/plan", json={"patient": "anxious", "question": "Do you smoke?",
+def test_metrics_can_override_traits_and_trust(educator_client):
+    r = educator_client.post("/api/voice/plan", json={"patient": "anxious", "question": "Do you smoke?",
                                               "traits": {"trust_start": 0.1}, "state": {"trust": 0.9}}).json()
     assert r["traits"]["trust_start"] == 0.1 and r["state"]["trust"] >= 0.9
     assert r["directive"].startswith("DELIVERY FOR THIS REPLY ONLY") and r["sensitive"] is True
 
 
-def test_variants_cover_all_question_features():
-    r = client.post("/api/voice/plan", json={"patient": "downplayer", "variants": True}).json()
+def test_variants_cover_all_question_features(educator_client):
+    r = educator_client.post("/api/voice/plan", json={"patient": "downplayer", "variants": True}).json()
     assert set(r["variants"]) == {f"{a}{b}{c}" for a in "01" for b in "01" for c in "01"}
     assert r["variants"]["100"]["sensitive"] and not r["variants"]["000"]["sensitive"]
     assert "angina" in r["patterns"]["jargon"]
