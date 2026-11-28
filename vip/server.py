@@ -19,14 +19,14 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, bad_news, casting, companion, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
+from vip import access, avatar, bad_news, casting, companion, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -184,7 +184,7 @@ def _static_config() -> dict:
             "medical_record": c.get("medical_record", {}),
             "case_hash": post_visit.sealed_case_hash(c),
             "custom": bool(c.get("custom", False)),
-            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+            "facts": [{"id": f["id"], "tier": f["tier"], "topic": engine.neutral_label(c, f)} for f in c["facts"]],
         }
 
     # The case each persona actually lives (vip/casting.py): own identity, pronouns, triage note, so the
@@ -206,7 +206,7 @@ def _static_config() -> dict:
             "medical_record": c.get("medical_record", {}),
             "case_hash": post_visit.sealed_case_hash(c),
             "custom": bool(c.get("custom", False)),
-            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+            "facts": [{"id": f["id"], "tier": f["tier"], "topic": engine.neutral_label(c, f)} for f in c["facts"]],
         }
     case = cases["chest_pain"]
     return {
@@ -566,7 +566,9 @@ async def list_cases() -> dict:
 
 
 @app.get("/api/cases/{case_id}")
-async def get_case(case_id: str) -> dict:
+async def get_case(case_id: str, request: Request) -> dict:
+    """The full case (every hidden value, the diagnosis): teacher only (vip/access.py)."""
+    access.require_teacher(request)
     try:
         c = prompts.load_case(case_id)
     except FileNotFoundError as e:

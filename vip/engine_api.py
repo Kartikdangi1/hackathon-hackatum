@@ -12,10 +12,10 @@ from __future__ import annotations
 import re
 import time
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-from vip import avatar, bad_news, casting, companion, delivery, engine, fhir, inner_life, llm, prompts, validate
+from vip import access, avatar, bad_news, casting, companion, delivery, engine, fhir, inner_life, llm, prompts, validate
 
 router = APIRouter()
 
@@ -417,8 +417,10 @@ async def osce_mark(r: OsceReq) -> dict:
 
 
 @router.get("/api/engine/ground_truth")
-def ground_truth(case: str = "chest_pain", patient: str = "downplayer", visit: str = "fresh") -> dict:
-    """The case as this persona plays it (identity, every fact, results-visit news): for auditing a transcript."""
+def ground_truth(request: Request, case: str = "chest_pain", patient: str = "downplayer", visit: str = "fresh") -> dict:
+    """The case as this persona plays it (identity, every fact, results-visit news): for auditing a transcript.
+    Teacher only: it holds every hidden value."""
+    access.require_teacher(request)
     c = _case(case, patient)
     out = {"identity": c["identity"], "opening_line": c["opening_line"], "hidden_diagnosis": c.get("true_condition_hidden"),
            "facts": [{k: f.get(k) for k in ("id", "tier", "topic", "value", "minimised", "cover")} for f in c["facts"]],

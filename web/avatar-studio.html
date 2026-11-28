@@ -1541,7 +1541,10 @@ async function refreshCasesDropdown(selectId = null) {
 
 async function loadCaseIntoDesigner(cid) {
   try {
-    const r = await (await fetch(apiUrl(`/api/cases/${encodeURIComponent(cid)}`))).json();
+    // The full case holds every hidden value: the server only gives it to the teacher (local, or X-Teacher-Key).
+    let teacherKey = ""; try { teacherKey = localStorage.getItem("vip_teacher_key") || ""; } catch {}
+    const r = await (await fetch(apiUrl(`/api/cases/${encodeURIComponent(cid)}`), { headers: teacherKey ? { "X-Teacher-Key": teacherKey } : {} })).json();
+    if (!r.case) return;
     populateLedgerForm(r.case, r.lint);
     $("ld-cert-report").hidden = true;
     refreshCertBadge(cid);

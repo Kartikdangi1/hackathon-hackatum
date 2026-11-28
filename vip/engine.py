@@ -30,7 +30,7 @@ import re
 from dataclasses import dataclass, field, fields
 from functools import lru_cache
 
-from vip import delivery, prompts
+from vip import delivery, leakcheck, prompts
 
 MAX_FACTS_PER_TURN = 2
 # All patterns below are lowercase ASCII and applied to lowercased text (faster than re.I).
@@ -126,6 +126,15 @@ def vector(patient: str) -> dict:
     return v
 
 
+def neutral_label(case: dict, f: dict) -> str:
+    """The topic as the model or the browser may read it: names the area, never the hidden value. The case
+    topics are neutral at the source (lint_case checks it); this is the second lock for a case that is not."""
+    topic = f.get("topic") or f.get("id", "")
+    if f.get("tier", 1) >= 2 and leakcheck.tokens_in(topic, leakcheck.terms(case, f, strict=True)):
+        return "something personal"
+    return topic
+
+
 def cover_line(f: dict) -> str:
     """What he says while holding a hidden fact back."""
     return f.get("cover") or f.get("minimised") or ""
@@ -163,6 +172,9 @@ def lint_case(case: dict) -> list[str]:
         mini = f.get("minimised")
         if mini and not numbers(mini) <= numbers(f.get("value", "")):
             out.append(f"{fid}: minimised phrasing has numbers the true value lacks")
+        if f.get("tier", 1) >= 2 and leakcheck.tokens_in(f.get("topic", ""), leakcheck.terms(case, f, strict=True)):
+            out.append(f"{fid}: topic names its own hidden value ({f.get('topic')}): use a neutral label such as "
+                       f"'smoking and drinking'")
         if f.get("tier") == 2 and not mini:
             out.append(f"warn: {fid}: tier-2 fact without a minimised phrasing (it is withheld until earned)")
         if f.get("tier") in (2, 3):
@@ -438,7 +450,7 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
             parts.append(f"- [{a['id']}] {how}")
     if withheld:
         for w in withheld:
-            parts.append(f"- Holding back on {facts[w]['topic']}: answer vaguely, close to "
+            parts.append(f"- Holding back on {neutral_label(case, facts[w])}: answer vaguely, close to "
                          f'"{cover_line(facts[w])}". Do not reveal it. Never say no, nothing or fine.')
     if proximity == "jargon":
         parts.append("- The doctor used a word you don't understand: ask what it means, in your own words.")

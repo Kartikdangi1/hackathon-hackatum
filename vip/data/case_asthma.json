@@ -76,7 +76,7 @@
     "cold"
    ],
    "minimised": "Maybe the cold weather lately, nothing else really.",
-   "private": "pets, triggers at home",
+   "private": "your home and what sets it off",
    "followups": [
     "pet",
     "cat",
@@ -87,6 +87,11 @@
     "allerg",
     "~trigger",
     "~worse"
+   ],
+   "leak_terms": [
+    "adopted",
+    "days later",
+    "gets worse at home"
    ]
   },
   {
@@ -108,7 +113,7 @@
     "spacer"
    ],
    "minimised": "Nothing major, just the usual really.",
-   "private": "your brown preventer inhaler and how often you use the blue one",
+   "private": "your inhalers and how you use them",
    "followups": [
     "how often",
     "every day",
@@ -120,6 +125,12 @@
     "salbutamol",
     "spacer",
     "~regularly"
+   ],
+   "leak_terms": [
+    "stopped taking",
+    "five months",
+    "sore throat",
+    "four to five"
    ]
   },
   {
@@ -175,8 +186,13 @@
     "on your mind"
    ],
    "cover": "I just don't want to miss school this week, that's all.",
-   "private": "what worries you most, giving up the cat",
-   "worry_unlocks": true
+   "private": "what worries you most",
+   "worry_unlocks": true,
+   "leak_terms": [
+    "give away",
+    "cousin",
+    "terrified"
+   ]
   }
  ],
  "vocabulary": {

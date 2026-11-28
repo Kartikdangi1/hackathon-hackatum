@@ -175,6 +175,10 @@
     "stomach",
     "belly",
     "weight"
+   ],
+   "leak_terms": [
+    "bloated",
+    "waistband"
    ]
   },
   {
@@ -183,7 +187,7 @@
    "topic": "medication / adherence",
    "value": "She stopped her water tablet (furosemide 40 mg) two weeks ago. It made her rush to the toilet and she had an accident at church; she was too embarrassed to tell anyone.",
    "minimised": "I take the little tablets from the doctor, more or less.",
-   "private": "your water tablets, the tablets for your heart",
+   "private": "the tablets you take",
    "followups": [
     "what are they",
     "what is it",
@@ -229,6 +233,11 @@
     "taking",
     "stop taking",
     "stopped"
+   ],
+   "leak_terms": [
+    "furosemide",
+    "accident at church",
+    "40 mg"
    ]
   },
   {
@@ -308,7 +317,7 @@
    "topic": "social",
    "value": "Eats a lot of tinned soup and ready meals with plenty of salt, because cooking for one feels pointless.",
    "minimised": "I get by, a bit of this and that.",
-   "private": "what you eat, cooking for yourself",
+   "private": "what you eat",
    "followups": [
     "what do you eat",
     "tinned",
@@ -331,6 +340,11 @@
     "salt",
     "shop",
     "lifestyle"
+   ],
+   "leak_terms": [
+    "tinned soup",
+    "ready meals",
+    "cooking for one"
    ]
   },
   {
@@ -338,7 +352,7 @@
    "tier": 3,
    "topic": "hidden fear / safety",
    "value": "She fell in the kitchen last week and lay on the floor for an hour before she could get up. She is terrified her daughter will find out and put her in a home.",
-   "private": "how you manage at home on your own, falls, your independence",
+   "private": "how you manage at home",
    "cover": "I manage perfectly well on my own, thank you.",
    "worry_unlocks": true,
    "unlock": "Asked about falls or coping at home AND the doctor has been warm and non-judgemental, or asked directly what worries her.",
@@ -356,6 +370,11 @@
     "help at home",
     "independen",
     "how are you getting on"
+   ],
+   "leak_terms": [
+    "fell in the kitchen",
+    "lay on the floor",
+    "hour before"
    ]
   },
   {
@@ -380,6 +399,10 @@
     "feel about",
     "on your mind",
     "cause"
+   ],
+   "leak_terms": [
+    "care home",
+    "her heart again"
    ]
   },
   {

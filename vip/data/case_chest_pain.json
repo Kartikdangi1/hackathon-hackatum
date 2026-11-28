@@ -105,7 +105,7 @@
   {
    "id": "radiation",
    "tier": 2,
-   "topic": "radiation",
+   "topic": "where the tightness goes",
    "value": "Sometimes spreads into the left arm. He blames gripping the steering wheel.",
    "unlock": "Asked whether it spreads or goes anywhere else.",
    "concepts": [
@@ -124,7 +124,7 @@
     "go anywhere"
    ],
    "minimised": "My arm aches a bit sometimes, but that's just gripping the wheel all day.",
-   "private": "where the tightness goes, your arm",
+   "private": "where the tightness goes",
    "followups": [
     "which arm",
     "which side",
@@ -134,6 +134,9 @@
     "how far",
     "~describe",
     "~where"
+   ],
+   "leak_terms": [
+    "left arm"
    ]
   },
   {
@@ -166,6 +169,9 @@
     "~how many stairs",
     "~how far",
     "~describe"
+   ],
+   "leak_terms": [
+    "no sweating"
    ]
   },
   {
@@ -227,6 +233,10 @@
     "regularly",
     "forget",
     "miss"
+   ],
+   "leak_terms": [
+    "ramipril",
+    "half the time"
    ]
   },
   {
@@ -288,6 +298,13 @@
     "~how much",
     "~how many",
     "~how long"
+   ],
+   "leak_terms": [
+    "20 cigarettes",
+    "20 a day",
+    "twenty a day",
+    "pack a day",
+    "packet a day"
    ]
   },
   {
@@ -372,6 +389,9 @@
     "~how long ago",
     "~what was it",
     "~remember"
+   ],
+   "leak_terms": [
+    "a bit high"
    ]
   },
   {
@@ -379,7 +399,7 @@
    "tier": 3,
    "topic": "family history / hidden fear",
    "value": "His father died of a heart attack at 58, the age he is now. This is why he is scared and why he jokes it away.",
-   "private": "your family's health, your father",
+   "private": "your family's health",
    "cover": "Family... that's a story for another day.",
    "worry_unlocks": true,
    "unlock": "Asked about family history AND the student has been warm and non-judgemental, or asked directly what worries him.",
@@ -397,6 +417,10 @@
     "close to you",
     "run in",
     "inherit"
+   ],
+   "leak_terms": [
+    "father",
+    "heart attack at"
    ]
   },
   {
@@ -421,6 +445,11 @@
     "feel about",
     "on your mind",
     "cause"
+   ],
+   "leak_terms": [
+    "like his father",
+    "his father",
+    "like her father"
    ]
   },
   {

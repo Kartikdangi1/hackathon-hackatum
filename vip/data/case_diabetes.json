@@ -112,7 +112,7 @@
     "smok"
    ],
    "minimised": "I eat pretty normally, maybe a bit rushed at work. Trousers feel a bit looser, but that's no bad thing.",
-   "private": "your diet, sugary drinks, and recent weight loss",
+   "private": "what you eat and drink",
    "followups": [
     "what do you eat",
     "sweet",
@@ -123,6 +123,12 @@
     "lost weight",
     "how much",
     "~diet"
+   ],
+   "leak_terms": [
+    "energy drink",
+    "fast food",
+    "4 kg",
+    "lost four"
    ]
   },
   {
@@ -145,8 +151,14 @@
     "think it is"
    ],
    "cover": "I'm sure it's just the night shifts catching up with me.",
-   "private": "your brother's diabetes and your fear of needles or amputation",
-   "worry_unlocks": true
+   "private": "your family's health and what worries you",
+   "worry_unlocks": true,
+   "leak_terms": [
+    "brother",
+    "lost a toe",
+    "losing his foot",
+    "needles"
+   ]
   }
  ],
  "vocabulary": {

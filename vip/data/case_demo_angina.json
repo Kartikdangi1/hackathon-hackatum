@@ -86,10 +86,10 @@
   {
    "id": "radiation",
    "tier": 2,
-   "topic": "radiation to left arm",
+   "topic": "where the tightness goes",
    "value": "Sometimes spreads into the left arm. He blames gripping the bus steering wheel.",
    "minimised": "My arm aches a bit sometimes, probably just gripping the wheel all day.",
-   "private": "where the tightness spreads, your arm",
+   "private": "where the tightness spreads",
    "followups": [
     "which arm",
     "which side",
@@ -111,6 +111,9 @@
     "anywhere else",
     "move",
     "travel"
+   ],
+   "leak_terms": [
+    "left arm"
    ]
   },
   {
@@ -146,12 +149,16 @@
     "miss",
     "cholesterol",
     "allerg"
+   ],
+   "leak_terms": [
+    "ramipril",
+    "half the time"
    ]
   },
   {
    "id": "smoking",
    "tier": 2,
-   "topic": "smoking (20/day for 30 years)",
+   "topic": "smoking and drinking",
    "value": "20 cigarettes a day for 30 years. Has two or three beers at the weekend.",
    "minimised": "Now and then.",
    "private": "your smoking",
@@ -174,14 +181,21 @@
     "vape",
     "alcohol",
     "drink"
+   ],
+   "leak_terms": [
+    "20 cigarettes",
+    "20 a day",
+    "twenty a day",
+    "pack a day",
+    "packet a day"
    ]
   },
   {
    "id": "family_hx",
    "tier": 3,
-   "topic": "hidden fear (father died at 58 & licence)",
+   "topic": "family history and what worries him",
    "value": "His father died of a heart attack at 58, the exact age Thomas is now. He secretly fears it's his heart and that he'll lose his bus-driving licence.",
-   "private": "your family's health, your father, and what worries you",
+   "private": "your family's health and what worries you",
    "cover": "Pulled muscle, probably... family's a story for another day.",
    "worry_unlocks": true,
    "unlock": "Asked about family history or what worries him with warmth.",
@@ -200,6 +214,10 @@
     "on your mind",
     "licence",
     "license"
+   ],
+   "leak_terms": [
+    "father",
+    "heart attack at"
    ]
   }
  ],

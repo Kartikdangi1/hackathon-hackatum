@@ -99,7 +99,7 @@
   {
    "id": "self_meds",
    "tier": 2,
-   "topic": "self-medication & delay",
+   "topic": "what he took for it",
    "value": "Took six ibuprofen tablets since last night on an empty stomach so he could finish his delivery shift.",
    "unlock": "Asked specifically which painkillers and how many he took.",
    "concepts": [
@@ -112,7 +112,7 @@
     "take anything"
    ],
    "minimised": "Took a couple of painkillers earlier, didn't really help.",
-   "private": "how many painkillers you took on an empty stomach",
+   "private": "what you took for the pain",
    "followups": [
     "how many",
     "which",
@@ -121,6 +121,11 @@
     "painkiller",
     "tablet",
     "~how much"
+   ],
+   "leak_terms": [
+    "six ibuprofen",
+    "ibuprofen",
+    "empty stomach"
    ]
   },
   {
@@ -143,8 +148,13 @@
     "think it is"
    ],
    "cover": "I'm just hoping for some strong antibiotics so I can get back on the road tomorrow.",
-   "private": "your fear about surgery and missing work",
-   "worry_unlocks": true
+   "private": "what worries you",
+   "worry_unlocks": true,
+   "leak_terms": [
+    "emergency surgery",
+    "lose two weeks",
+    "pay rent"
+   ]
   }
  ],
  "vocabulary": {

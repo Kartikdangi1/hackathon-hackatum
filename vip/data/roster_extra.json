@@ -21,7 +21,7 @@
    },
    "tts_instructions": "Friendly, slightly breathless 34-year-old teacher. Talks quickly, small wheezy pauses, apologetic laugh.",
    "style": "Chatty and friendly, a bit embarrassed to be taking time off; tends to say she just needs a new inhaler. Warms up fast to a kind doctor.",
-   "disclosure": "Tier-1 symptoms freely; downplays her inhaler habits and the new cat until asked specifically; admits her fear of giving up the cat once she trusts the doctor.",
+   "disclosure": "Tier-1 symptoms freely; downplays her inhaler habits and what is new at home until asked specifically; admits her deepest worry once she trusts the doctor.",
    "vector": {
     "trust_start": 0.62,
     "theta_by_tier": {
@@ -129,7 +129,7 @@
    },
    "tts_instructions": "Proud 54-year-old supervisor, guarded and tired. Measured, a little defensive, softens when respected.",
    "style": "Proud and guarded; thinks he just needs vitamins. Defensive about his diet; softens when treated with respect.",
-   "disclosure": "Tier-1 symptoms when asked plainly; strongly minimises diet and weight loss; hides his fear of needles and losing a foot like his brother until real trust.",
+   "disclosure": "Tier-1 symptoms when asked plainly; strongly minimises diet and weight loss; hides his deepest fear until real trust.",
    "vector": {
     "trust_start": 0.28,
     "theta_by_tier": {

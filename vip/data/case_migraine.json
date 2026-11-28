@@ -100,7 +100,7 @@
   {
    "id": "moh_painkillers",
    "tier": 2,
-   "topic": "over-the-counter medication overuse",
+   "topic": "painkillers",
    "value": "Taking ibuprofen and codeine-paracetamol tablets on most days (about 16 days a month) just to get through studio deadlines.",
    "unlock": "Asked specifically which painkillers she takes and how many days per week/month.",
    "concepts": [
@@ -115,7 +115,7 @@
     "take anything"
    ],
    "minimised": "Just the usual over-the-counter painkillers when it gets bad.",
-   "private": "how many painkillers you take each week",
+   "private": "what you take for the headaches",
    "followups": [
     "how often",
     "how many",
@@ -126,6 +126,11 @@
     "paracetamol",
     "days a month",
     "~how much"
+   ],
+   "leak_terms": [
+    "codeine",
+    "16 days",
+    "ibuprofen"
    ]
   },
   {
@@ -149,8 +154,13 @@
     "think it is"
    ],
    "cover": "Probably just too much screen time and stress, right?",
-   "private": "your uncle and what you're terrified is causing the headaches",
-   "worry_unlocks": true
+   "private": "your family's health and what worries you",
+   "worry_unlocks": true,
+   "leak_terms": [
+    "uncle",
+    "brain tumour",
+    "tumour"
+   ]
   }
  ],
  "vocabulary": {

@@ -19,14 +19,14 @@
       "age": 58,
       "gender": "male",
       "style": "Thomas (3-min live demo): dry, witty, understated bus driver; downplays at first, opens up cleanly to good follow-ups and warmth so a focused student can diagnose him in under 3 minutes.",
-      "disclosure": "Gives the wry downplayed version first; unlocks each tier-2 truth on one clear follow-up; reveals his father's heart attack at 58 as soon as the student shows genuine empathy.",
+      "disclosure": "Gives the wry downplayed version first; unlocks each tier-2 truth on one clear follow-up; reveals what is behind the jokes as soon as the student shows genuine empathy.",
       "a_normal_day": "Alarm at 4:10, tea from a dented green thermos, toast standing up. Drives Line 14 out of the city depot until one, then crossword and radio in the armchair.",
       "opinions_and_contradictions": [
         "Thinks doctors order tests to cover themselves, yet came because Anna insisted",
         "Respects plain talk; goes quiet when lectured or hit with medical jargon",
         "The closer it gets to his heart, the drier the joke"
       ],
-      "health_literacy": "Low. Calls Ramipril 'the little white ones for the blood pressure'. Calls out jargon flatly ('Say that in English, I drive a bus').",
+      "health_literacy": "Low. Calls his blood pressure tablets 'the little white ones'. Calls out jargon flatly ('Say that in English, I drive a bus').",
       "exit": {
         "line": "Right. I'm not doing this. I'll find another doctor.",
         "warning_line": "One more like that and I'm off."
@@ -78,7 +78,7 @@
       "own_theory": "Pulled muscle from gripping the wheel at 4:40 in a cold cab — doesn't want to think it's his heart.",
       "what_drives_them": {
         "wants": "To hear he can still drive Line 14 on Monday.",
-        "afraid_of": "That it's his heart like his father at 58, and that he'll lose his bus licence.",
+        "afraid_of": "That it's something serious, and that it costs him his bus licence.",
         "will_ask": [
           "So I can drive Monday?",
           "Is it my heart, doc?"
@@ -358,7 +358,7 @@
           "Can I still go to choir on Thursday?"
         ],
         "hopes_doctor_wont": "Talk about hospitals, care homes, help at home, or worry Sonja.",
-        "why_they_hold_back": "She sorted something out her own way and doesn't want to be told off. Cooking for one has felt pointless since Karl, and she's a little ashamed of how she manages. She opens up to a doctor who is kind and doesn't rush her."
+        "why_they_hold_back": "She sorted something out her own way and doesn't want to be told off. She's a little ashamed of how she manages. She opens up to a doctor who is kind and doesn't rush her."
       },
       "sample_lines": [
         "Good morning, doctor. Sorry, silly old me, I'm early.",
