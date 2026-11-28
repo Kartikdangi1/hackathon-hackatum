@@ -85,3 +85,44 @@ Still open: generated cases are thin (5–6 facts, no meds/allergy/family facts)
 bundles 3+ questions (naturalness 6–20 in those conversations); some blueprint downplays contain a
 denial ("…nothing else really") — fix in `vip/ledger_builder.py` (Patient Constructor owner). Cost of
 rounds 11–14 ≈ $0.72.
+
+## Rounds 15–18 + Haiku-doctor agents (2026-11-28 evening)
+
+Two new harnesses: `scripts/stress_sim.py` now has 7 doctor bots (new **confused** doctor: wrong
+name/age, repeats questions, muddled summaries, small talk), and `scripts/agent_turn.py` lets any agent
+(here 12 Claude Haiku doctors: average, thorough, rude, checklist, empathetic, tricky, dumb, rude-then-kind)
+talk to the real text engine; every turn is autosaved to `logs/haiku_stress/<run>.json` with engine
+metadata (facts, withheld, trust, mood, validator problems, latency).
+
+Bugs found and fixed:
+- **False denials of withheld facts when the doctor bundles questions**: topics past the per-turn cap
+  were neither allowed nor held back, so the model said "no weight loss". Overflow topics are now held
+  back (`engine.turn`, `overflow`).
+- **Diabetes case**: weight loss lived inside `diet_lifestyle`, whose downplayed line never mentioned
+  weight, so the model denied it; "weight" also wrongly pulled the vision fact. Downplay now hedges it
+  ("Trousers feel a bit looser").
+- **Pain score dodged** (3 of 6 agents): the validator rejected any number not in the case, so "about a
+  four" failed twice and fell back to "Hm. Not much more to it." Numbers 0–10 are allowed after a
+  scale question (`validate.SCALE_Q`); 999/112/911 ignored.
+- **Invented past** ("I told you…", "Like I said…") came from the canned fallback lines; replaced with
+  neutral non-answers.
+- **Short replies counted as repeats**: "No." / "Not really." forced regenerations and an off-topic
+  fallback (smoking answered with diet). Whole-line repeat check now needs ≥ 4 words.
+- **Anxious persona opened with the downplayer's line** (no casting override) → own opening line.
+- Engine note: bundled questions → touch each part; false premise about name/age/earlier answers →
+  correct it plainly.
+- Demo patient's tablets: "The little white ones for the blood pressure. Rami-something." (was a
+  verbatim-repeated non-answer); adherence stays hidden.
+- Console "�" in agent output was Windows stdout only; logs were clean UTF-8.
+
+Second wave after fixes: pain scores given (5/10), no "I told you" claims, weight loss admitted, all
+validator problems gone on the demo patient, latency 2.8–4 s (rare 5.4 s). Gate check
+(`leak_proxy.py gate`): 0 % early truths in adversarial episodes, 91 % of earned truths released.
+
+Before/after, judged by `stress_sim.py` (rounds 15–16 = 12 conversations before, 17–18 = 14 after,
+7 doctors incl. confused): false denials 6 → 0, contradictions 1 → 0, premature disclosures 7 → 4,
+validator problems 5 → 4, mean naturalness 38 → 38 (text proxy; timing dominates it). Cost ≈ $0.80 for
+all four rounds; Haiku agents ran on the Claude subscription.
+
+Still open: the patient goes along with wrong summaries that do not touch its own facts; trust can
+saturate at 1.0 after ~10 warm turns; tagger misses some facts the model volunteers (orthopnoea).

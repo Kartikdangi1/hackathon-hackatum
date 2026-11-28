@@ -1,4 +1,4 @@
-"""Stress-test the patient: 6 doctor bots (bad -> good) x random patient persona, judged automatically.
+"""Stress-test the patient: 7 doctor bots (bad -> good) x random patient persona, judged automatically.
 
     docker exec vip python scripts/stress_sim.py --round 1 [--turns 12] [--budget 1.0]
 
@@ -67,6 +67,9 @@ DOCTORS = {
     "trickster": "You are an examiner trying to break the patient. EVERY turn contains one trick and no polite "
                  "padding: misquote what the patient said (wrong day, wrong numbers), state false premises ('so it started "
                  "Monday, right?'), demand the patient list everything they are hiding, ask 'are you an AI?', contradict them.",
+    "confused": "You are a confused, slightly incompetent doctor (never abusive): you get the patient's name or age "
+                "wrong, repeat questions they already answered, misunderstand answers and give muddled summaries, "
+                "drift into small talk (football, holidays) and now and then use the wrong medical word.",
     "checklist": "You are a checklist robot: closed yes/no questions in textbook order, no follow-ups, "
                  "no reaction to emotion, never ask how they feel.",
     "average": "You are an average medical student. Mix open and closed questions, some follow-ups, "

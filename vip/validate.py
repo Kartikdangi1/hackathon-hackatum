@@ -16,7 +16,7 @@ import re
 
 from vip.engine import MEDICAL, numbers
 
-IGNORE_NUMS = {"1", "2", "0.5"}  # "one thing", "a couple of", "half the time" are everyday speech
+IGNORE_NUMS = {"1", "2", "0.5", "999", "112", "911"}  # everyday speech; emergency numbers
 
 
 # A sentence that asks about or disowns a word may repeat it (applied to lowercased text).
@@ -66,6 +66,10 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
         if fid in facts:
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
     reply_low = (reply or "").lower()
+    # A severity score is the patient's own judgement, not a case fact: "out of ten?" -> "about a four".
+    # Blocking it made every patient dodge the pain score (Haiku doctor stress test, 2026-11-28).
+    if SCALE_Q.search(question or ""):
+        ok_nums |= {str(n) for n in range(11)}
     problems = [f"number not allowed: {n}" for n in sorted(numbers(reply_low) - ok_nums - IGNORE_NUMS)]
     # His feelings (e.g. tired) are part of the case; so is a word the doctor just used: "Any vomiting?"
     # -> "Threw up once" may echo it (round 11 flagged "vomit" and "sleep" answered back to the doctor).
@@ -91,8 +95,11 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     return problems
 
 
-AGAIN = ["Like I said, it's nothing much.", "I told you, it's not a big deal.", "Same as I said, really.",
-         "Hm. Not much more to it.", "Honestly? Nothing new there."]
+# Safe non-answers. None may claim an earlier statement ("I told you", "like I said"): when nothing was said,
+# the patient invents a past (Haiku doctor stress test, 2026-11-28).
+AGAIN = ["Hm. Hard to say, really.", "I'm not sure how to put it.", "Sorry, let me think about that.",
+         "Not sure, honestly.", "Hm. I couldn't tell you exactly."]
+SCALE_Q = re.compile(r"(?i)\b(scale|out of (ten|10)|(0|1|one|zero) to (10|ten)|rate (it|the|your))\b")
 
 
 def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
@@ -109,5 +116,5 @@ def fallback(allowed: list[dict], already: set[str] | None = None) -> str:
     for a in allowed:
         if a["variant"] == "minimised" and norm(a["text"]) not in already:
             return a["text"]
-    fresh = [x for x in AGAIN + ["Hm. I'm not sure, really."] if norm(x) not in already]
+    fresh = [x for x in AGAIN if norm(x) not in already]
     return fresh[len(already) % len(fresh)] if fresh else "Hm."

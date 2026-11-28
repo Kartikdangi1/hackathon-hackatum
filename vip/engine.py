@@ -296,8 +296,12 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     # A good doctor bundles questions ("smoke or drink? and your family?"): allow one fact per ask, max 4.
     cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(_ALSO_ABOUT_RE.findall(asks))))
     followed_set = set(followed)
-    touched = ([(fid, 1.0) for fid in followed] +
-               [t for t in tagged if t[0] not in followed_set])[:cap]
+    all_touched = ([(fid, 1.0) for fid in followed] +
+                   [t for t in tagged if t[0] not in followed_set])
+    touched = all_touched[:cap]
+    # Topics asked about beyond the cap are not answered this turn, but they must still be held back
+    # (vague cover line), never left open: the model then denied real facts ("no weight loss", round 15).
+    overflow = [fid for fid, _ in all_touched[cap:]]
     # Two warm questions in a breath are not an interrogation; three, or two cold ones, are.
     warm_now = bool(WARM.search(q_low))
     judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or q_low.count("?") > 2))
@@ -323,6 +327,9 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             allowed.append({"id": fid, "variant": g, "text": text})
             if st.unlocked.get(fid) != "true":
                 st.unlocked[fid] = g
+    for fid in overflow:
+        if fid not in withheld and not st.unlocked.get(fid):
+            withheld.append(fid)
     hidden = [fid for fid, _ in touched if facts[fid]["tier"] >= 2]
     if touched:
         st.last = hidden
@@ -381,7 +388,12 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
                      "say you would rather leave. Reveal nothing new.")
     if leading:
         parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
-                     "true; say you would not put it like that, and add no new fact.")
+                     "true. If it gets your name, age, or something you already said wrong, correct that "
+                     "plainly with the true version (\"No, I still smoke.\"); otherwise say you would not put "
+                     "it like that. Add no new fact.")
+    if question.count("?") >= 2:
+        parts.append("- The doctor asked several things at once. Touch each one briefly, in order, within the "
+                     "rules above (a vague word is fine for anything you hold back); don't answer only one.")
     parts.append("Say nothing medical beyond this list and what you already said earlier.")
     parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
                  "differently or give a little more of the cover line, like a real person warming up.")

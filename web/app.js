@@ -192,6 +192,8 @@ function caseView(patientId) {
 // A new consultation: switching patient (or visit) or starting a call / auto demo must not carry the
 // previous patient's transcript, facts, leaks or engine state over.
 function resetSession() {
+  autosave(true);            // flush the previous consultation before its state is cleared
+  state.sessionId = null;
   Object.assign(state, { history: [], latencies: [], leaks: [], plans: [], gateText: undefined,
                          tok: { in: 0, cached: 0, out: 0 } });
   state.facts.clear();
@@ -208,6 +210,7 @@ async function api(path, body) {
 }
 
 function say(role, text, note = "") {
+  autosave();
   state.history.push({ role, text, t: Date.now() });
   const div = document.createElement("div");
   div.className = `msg ${role}`;
@@ -818,6 +821,7 @@ function stopAll() {
   busy(false);
   status("Stopped.");
   saveVisit();
+  autosave(true);
 }
 
 // ---------- visit memory + trust meter (vip/memory.py, docs/04-plan/patient-realism-roadmap.md §2) ----------
@@ -855,13 +859,34 @@ async function saveVisit() {
   } catch { /* memory is optional */ }
 }
 
-async function save() {
-  const r = await (await api("/api/log", {
-    mode: state.mode === "idle" ? "session" : state.mode, ...sel(),
+// Every consultation is logged automatically (one file per session, rewritten as it grows), so no visit is
+// lost when nobody clicks Save. The Save button writes the same file.
+function logPayload() {
+  const mode = state.mode === "idle" ? "session" : state.mode;
+  if (!state.sessionId) {
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    state.sessionId = `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}-${mode}`;
+  }
+  return {
+    session_id: state.sessionId, mode, ...sel(),
     history: state.history, latencies: state.latencies, facts: [...state.facts],
     leaks: state.leaks, tokens: state.tok, plans: state.plans,
     avatar_final: state.avatar?.getSnapshot()?.state || null,
-  })).json();
+  };
+}
+const hasDoctorTurn = () => state.history.some((h) => h.role === "doctor" && h.text !== "(enters)");
+function autosave(now = false) {
+  clearTimeout(state.autosaveTimer);
+  if (!hasDoctorTurn()) return;
+  const go = () => api("/api/log", logPayload()).catch(() => {});
+  if (now) go(); else state.autosaveTimer = setTimeout(go, 1500);
+}
+addEventListener("pagehide", () => {
+  if (hasDoctorTurn()) navigator.sendBeacon((window.VIP_API || "") + "/api/log", new Blob([JSON.stringify(logPayload())], { type: "application/json" }));
+});
+
+async function save() {
+  const r = await (await api("/api/log", logPayload())).json();
   status(`Saved logs/${r.saved}`);
 }
 

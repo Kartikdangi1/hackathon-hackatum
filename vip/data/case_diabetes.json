@@ -73,8 +73,7 @@
     "infect",
     "thrush",
     "itch",
-    "skin",
-    "weight"
+    "skin"
    ]
   },
   {
@@ -112,7 +111,7 @@
     "alcohol",
     "smok"
    ],
-   "minimised": "I eat pretty normally, maybe a bit rushed at work.",
+   "minimised": "I eat pretty normally, maybe a bit rushed at work. Trousers feel a bit looser, but that's no bad thing.",
    "private": "your diet, sugary drinks, and recent weight loss",
    "followups": [
     "what do you eat",

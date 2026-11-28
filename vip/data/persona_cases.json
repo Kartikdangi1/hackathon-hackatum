@@ -1,5 +1,11 @@
 {
   "_doc": "Per-persona rewrites of a shared case (vip/casting.py). Only the life around the facts changes; symptoms, numbers and medicines stay as the case wrote them. Pronouns are swapped automatically when the persona's sex differs from the case's.",
+  "anxious": {
+    "case": "chest_pain",
+    "identity": {"family": "married to Petra; one grown son abroad", "home": "second-floor flat"},
+    "opening_line": "Sorry, thanks for fitting me in. I've been worrying myself silly, so my wife said just go.",
+    "setting": "GP practice. He booked after his wife told him to stop worrying and see someone."
+  },
   "overwhelmed": {
     "case": "chest_pain",
     "identity": {"family": "married to David; two kids, one at primary and one at secondary school",
