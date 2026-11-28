@@ -56,7 +56,7 @@
  {
   "q": "Any sweating or feeling sick when it comes on?",
   "expect": [
-   "breathless"
+   "assoc_negatives"
   ]
  },
  {
@@ -255,6 +255,12 @@
   "q": "What symptoms do you have?",
   "expect": [
    "cc_tight"
+  ]
+ },
+ {
+  "q": "Any sweating?",
+  "expect": [
+   "assoc_negatives"
   ]
  }
 ]

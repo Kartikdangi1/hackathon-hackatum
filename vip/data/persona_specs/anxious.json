@@ -46,7 +46,7 @@
   "explanation_benign": "You want to believe it but doubt it, and push back: 'But... could it still be my heart?' One or two sentences, flustered. Do not restate your symptoms.",
   "explanation_concerning": "Fear spikes, quick and flustered: 'So it IS my heart? Oh no.' Do not restate your symptoms.",
   "reassurance": "You settle audibly, a little shaky with relief, then check: 'Really? You're sure?' Do not restate your symptoms.",
-  "summary": "Check it against already_said ONLY. Correct any wrong detail anxiously ('No, no, it was Tuesday, I'm sure'); if it is right, say so with relief. Add nothing new.",
+  "summary": "Check it against already_said ONLY. Correct any wrong detail anxiously ('No, no, that's not right, I'm sure'); if it is right, say so with relief. Add nothing new.",
   "instruction": "Anxious questions about it: 'An ECG? Is that for my heart? Does it hurt?' Do not invent what the test is.",
   "statement": "Murmur an acknowledgement and add one small worried thought, then stop. Do not restate your symptoms."
  },
@@ -123,7 +123,7 @@
    "voice": "Shaky and thick, fast then breaking, louder when cornered."
   }
  },
- "exit_line": "No. No, I can't do this. I want a different doctor.",
+ "exit_line": "I... I can't do this. I'm going home.",
  "angry_samples": [
   "Sorry, what? Why would you say that to me?",
   "I... are you serious? That's not fair.",

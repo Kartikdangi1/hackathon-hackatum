@@ -28,7 +28,7 @@ def test_instructions_hold_no_case_facts():
     for pid in PERSONAS:
         case, spec, init = memory.load("chest_pain", pid)
         text = prompts.persona_realtime_instructions(spec, init).lower()
-        for word in ("ramipril", "cigarette", "cholesterol", "licence", "pulled", "tuesday", "father", "tight", "heart"):
+        for word in ("ramipril", "cigarette", "cholesterol", "licence", "pulled", "tuesday", "father", "tight"):   # "heart" is allowed: the anxious reaction to a benign explanation is "could it still be my heart?"
             assert word not in text
         assert "training simulation" in text and "let's keep this respectful" in text   # frame and named bans
 
@@ -282,7 +282,7 @@ def test_hard_stop_controller_runs_in_node():
     node = shutil.which("node")
     if not node:
         pytest.skip("node not installed")
-    r = subprocess.run([node, str(__import__("pathlib").Path(__file__).parent / "leave_controller.test.js")],
+    r = subprocess.run([node, str(__import__("pathlib").Path(__file__).parent / "exit_controller.test.js")],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
 
@@ -460,3 +460,65 @@ def test_untooled_medical_answers_are_logged():
 def test_every_complaint_variant_states_the_location(pid, q):
     r = mem(pid).ask(q)
     assert r["say"][0]["id"] == "cc_tight" and "middle" in r["say"][0]["text"].lower()
+
+
+def test_broad_symptom_question_gets_one_minimised_symptom_and_no_negatives():
+    for pid in PERSONAS:
+        m = mem(pid); m.ask("What's the issue?")
+        r = m.ask("Any other symptoms? Any other issues?")
+        assert [x["id"] for x in r["say"]] == ["breathless"] and "ONE symptom" in r["guidance"]
+        text = r["say"][0]["text"].lower()
+        assert not any(w in text for w in ("sweat", "nausea", "faint")), text      # no checklist negatives volunteered
+
+
+def test_negatives_only_for_the_specific_symptom_asked_with_a_plain_no():
+    m = mem("downplayer"); m.ask("What's the issue?")
+    r = m.ask("Any sweating?")
+    assert r["say"][0]["id"] == "assoc_negatives" and r["say"][0]["negative"] and "plain 'No.'" in r["negative_rule"]
+    assert "Never list the others" in r["negative_rule"]
+
+
+HYPOTHESES = ["Maybe it's just from sitting all day?", "Could it be because you sit so much?", "Is it just stress?", "Is it because you're tired?",
+              "Perhaps it's the long shifts.", "What if it's just a pulled muscle?"]
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+@pytest.mark.parametrize("line", HYPOTHESES)
+def test_hypotheses_even_phrased_as_questions_take_the_statement_path(pid, line):
+    assert memory.utterance_kind(line) == "explanation", line
+    m = mem(pid); m.ask("What's the issue?")
+    r = m.ask(line, tone=memory.heuristic_tone(line))
+    assert r["statement"] == "explanation" and not r["say"]
+    assert r["reaction"] == m.spec["reactions"]["explanation_benign"]
+    assert utter_ok(r)
+
+
+def utter_ok(r): return "Do NOT restate your complaint" in r["guidance"]
+
+
+def test_real_side_question_is_still_a_question_not_a_hypothesis():
+    assert memory.utterance_kind("Is it the right side or the left side?") == "question"
+    assert memory.utterance_kind("Is it worse when you climb the stairs?") == "question"
+
+
+def test_instructions_carry_the_reactions_to_explanations_even_without_a_tool_call():
+    for pid in PERSONAS:
+        _, spec, init = memory.load("chest_pain", pid)
+        t = prompts.persona_realtime_instructions(spec, init)
+        assert spec["reactions"]["explanation_benign"] in t and "harmless explanation" in t
+        assert "call it when the doctor offers an explanation" in t.lower().replace("also c", "c") or "Also call it when the doctor offers an explanation" in t
+
+
+def test_assistant_phrases_are_logged_as_critical_and_exit_audio_is_offered():
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    import vip.server as server
+    c = TestClient(server.app)
+    s = c.post("/api/realtime/session", json={"patient": "downplayer"}).json()
+    assert s["exit_line"] == "Right. I'm not doing this. I'll find another doctor."
+    assert "exit_audio" in s                                           # URL when the pre-generated clip exists, else None
+    for bad in ("Let's keep this conversation respectful. I'm here to help.", "How can I help you today?"):
+        out = c.post("/api/patient/said", json={"session_id": s["session_id"], "text": bad}).json()
+        assert out.get("critical"), bad
+    assert len(server.MEMORY[s["session_id"]].critical) == 2
+    assert not c.post("/api/patient/said", json={"session_id": s["session_id"], "text": "Bit of tightness, that's all."}).json().get("critical")

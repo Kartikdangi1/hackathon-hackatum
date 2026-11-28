@@ -58,6 +58,10 @@ class Live(BaseModel):
     vad: str | None = None             # semantic_vad | server_vad
 
 
+ASSISTANT_PHRASES = re.compile(r"(i.m here to help|let.s keep this|respectful|how can i help|let.s focus|how may i assist|"
+                               r"what do you need to ask me|what would you like to know|as an ai|language model)", re.I)
+
+
 class Said(BaseModel):
     session_id: str
     text: str
@@ -171,7 +175,9 @@ async def realtime_session(lv: Live) -> dict:
         prompts.persona_realtime_instructions(spec, init, "baseline"), spec["voice"]["name"],
         turn_detection(over), tools=[MEMORY_TOOL], speed=spec["voice"]["speed"],
         noise_reduction=TUNING["noise_reduction"], transcription=TUNING["transcription"])
-    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": mem.opening(), "exit_line": spec["exit_line"], "session_id": sid}
+    clip = ROOT / "web" / "static" / f"exit_{lv.patient}.wav"
+    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": mem.opening(), "exit_line": spec["exit_line"],
+            "exit_audio": f"/static/static/exit_{lv.patient}.wav" if clip.exists() else None, "session_id": sid}
 
 
 @app.post("/api/patient/memory")
@@ -223,6 +229,15 @@ def patient_said(a: Said) -> dict:
     mem.mark_spoken(a.text)
     mem.note_patient_utterance(a.text)
     res = {"repeat": repeat}
+    bad = ASSISTANT_PHRASES.search(a.text)
+    if bad:     # an assistant-style line is a critical failure of the simulation: log it where the session log can find it
+        mem.critical.append({"phrase": bad.group(0), "text": a.text[:200]})
+        print(f"[CRITICAL assistant phrase] {bad.group(0)!r} in {a.text[:100]!r}", flush=True)
+        LOGS.mkdir(exist_ok=True)
+        with (LOGS / "critical.jsonl").open("a") as f:
+            f.write(json.dumps({"time": time.strftime("%Y%m%d-%H%M%S"), "session": a.session_id, "persona": mem.spec["id"],
+                                "phrase": bad.group(0), "text": a.text[:200]}) + "\n")
+        res["critical"] = bad.group(0)
     if not mem.opened:
         mem.opened = True
         res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, memory.band(mem.rapport),

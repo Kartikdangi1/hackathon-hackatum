@@ -47,9 +47,11 @@ function status(s) { $("status").textContent = s; }
 // Everything about the previous consultation goes: connection, transcript, log, facts, mood, latency, tokens.
 function resetConsultation() {
   stopAll();
-  state.history = []; state.latencies = []; state.facts = new Set(); state.tok = { in: 0, cached: 0, out: 0 };
+  state.critical = []; state.history = []; state.latencies = []; state.facts = new Set(); state.tok = { in: 0, cached: 0, out: 0 };
   $("transcript").textContent = ""; $("lat").textContent = "–"; $("tok").textContent = "–";
   $("mood").textContent = "calm"; $("rapport").textContent = "0";
+  if (/^Patient left/.test($("banner").textContent)) $("banner").hidden = true;
+  $("remote").muted = false;
   markFacts([]);
   status("New consultation. Press Start live voice.");
 }
@@ -108,34 +110,42 @@ async function startLive() {
   const dc = pc.createDataChannel("oai-events");
   let speechStopped = 0, waiting = false;
   const handled = new Set();
-  let exitPending = false, exitFallbackSent = false;
   let retriesThisTurn = 0;
   let leaveReason = "";
-  // Hard stop: close the peer connection and mic for good; nothing else the model says is heard.
-  const leave = makeLeaveController({ hardStop: () => {
-    pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
-    try { dc.close(); } catch (_) {}
-    stopAll();
-    status(`Patient left the consultation. ${leaveReason} Press Restart consultation for a new one.`);
-    say("patient", "(leaves the consultation)", leaveReason);
-    $("restart").focus();
-  } });
+  // Server-decided exit: cut the model off first, play the PRE-GENERATED exit line (never model-generated), then hard stop.
+  const exit = makeExitController({
+    cancelModel: () => {
+      try { dc.send(JSON.stringify({ type: "response.cancel" })); dc.send(JSON.stringify({ type: "output_audio_buffer.clear" })); } catch (_) {}
+      pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
+    },
+    muteRemote: () => { $("remote").muted = true; },
+    showExitLine: () => say("patient", sess.exit_line, patient),          // the patient's last bubble
+    playClip: () => new Promise((res) => {
+      if (!sess.exit_audio) return browserSpeak(sess.exit_line, patient).then(res, res);
+      const a = new Audio(sess.exit_audio);
+      a.onended = res; a.onerror = res;
+      a.play().catch(() => browserSpeak(sess.exit_line, patient).then(res, res));
+    }),
+    hardStop: () => {
+      pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
+      try { dc.close(); } catch (_) {}
+      stopAll();
+      const note = `Patient left the consultation. ${leaveReason} Press Restart consultation for a new one.`;
+      $("banner").textContent = note; $("banner").hidden = false;           // a system banner, not a patient bubble
+      status(note);
+      $("restart").focus();
+    },
+  });
   // Realtime function call -> our memory endpoint -> function_call_output + response.create (OpenAI Realtime docs: function calling).
   // Every final doctor transcript goes to the server. It alone decides mood and the walk-out; mood changes reach the
   // live session at once. On a walk-out: cancel the model's reply, speak the scripted exit line once, then hard stop.
   function heardByServer(text) {
-    if (!text.trim() || leave.leaving) return;
+    if (!text.trim() || exit.started) return;
     api("/api/patient/heard", { session_id: sess.session_id, text }).then((r) => r.json()).then((r) => {
+      if (exit.started) return;
       if (r.mood) { $("mood").textContent = r.mood; $("rapport").textContent = r.rapport; }
       if (r.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: r.instructions, audio: { output: { speed: r.speed } } } }));
-      if (r.left && !leave.leaving) {
-        leaveReason = r.reason; exitPending = true; exitFallbackSent = true;
-        pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
-        dc.send(JSON.stringify({ type: "response.cancel" }));
-        dc.send(JSON.stringify({ type: "output_audio_buffer.clear" }));
-        dc.send(JSON.stringify({ type: "response.create", response: { instructions: "Say exactly this and nothing else: " + r.exit_line } }));
-        leave.leave(true);
-      }
+      if (r.left) { leaveReason = r.reason; exit.trigger(); }
     }).catch(() => {});
   }
   async function askMemory(item) {
@@ -148,18 +158,12 @@ async function startLive() {
     dc.send(JSON.stringify({ type: "response.create" }));
     if (out.facts) markFacts(out.facts);
     if (out.mood) { $("mood").textContent = out.mood; $("rapport").textContent = out.rapport; }
-    if (out.left) {  // server-decided walk-out: he speaks the exit line once, then the connection closes for good
-      leaveReason = out.reason;
-      exitPending = true;                                              // the server mood machine decided; the model only speaks the exit line
-      pc.getSenders().forEach((snd) => snd.track && snd.track.stop());
-      leave.leave(true);
-    }
+    if (out.left) { leaveReason = out.reason; exit.trigger(); }          // same single exit path as the transcript hook
     latency(Math.round(performance.now() - speechStopped), "to tool result");
   }
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
-    if (leave.done) return;            // after the walk-out nothing else is processed
-    leave.audio(ev.type);
+    if (exit.started) return;          // once the exit starts, nothing else the model does is processed or heard
     switch (ev.type) {
       case "input_audio_buffer.speech_started": status("Listening…"); break;
       case "input_audio_buffer.speech_stopped": speechStopped = performance.now(); waiting = true; status("Patient thinking…"); break;
@@ -178,22 +182,15 @@ async function startLive() {
         // the server spends the opening line after the first utterance and flags verbatim repeats
         api("/api/patient/said", { session_id: sess.session_id, text: ev.transcript || "" }).then((r) => r.json()).then((r) => {
           if (r.repeat) status("The patient repeated himself (flagged).");
+          if (r.critical) { state.critical = (state.critical || []).concat([{ phrase: r.critical, text: ev.transcript || "" }]); status(`CRITICAL: assistant-style phrase "${r.critical}" (logged).`); }
           if (r.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: r.instructions } }));
         }).catch(() => {});
         break;
       case "response.done": {
         // dead-air guard: a failed (e.g. rate-limited) or empty response is asked for again, at most twice per turn
         const r = ev.response || {};
-        // a silent exit is impossible: if the exit-line response came back empty, speak the scripted exit line
-        const hasWords = (r.output || []).some((o) => (o.content || []).some((c) => c.transcript || c.text));
-        const hasCall = (r.output || []).some((o) => o.type === "function_call");
-        if (exitPending && r.status === "completed" && !hasWords && !hasCall && !exitFallbackSent) {
-          exitFallbackSent = true;
-          dc.send(JSON.stringify({ type: "response.create", response: { instructions: "Say exactly this and nothing else: " + sess.exit_line } }));
-          break;
-        }
         const empty = r.status === "completed" && !(r.output || []).some((o) => o.type === "function_call" || (o.content || []).some((c) => c.transcript || c.text));
-        if ((r.status === "failed" || empty) && retriesThisTurn < 2 && !leave.leaving) {
+        if ((r.status === "failed" || empty) && retriesThisTurn < 2 && !exit.started) {
           retriesThisTurn++;
           status(r.status === "failed" ? "Rate limited, asking again…" : "No reply, asking again…");
           setTimeout(() => dc.send(JSON.stringify({ type: "response.create" })), 1500 * retriesThisTurn);
@@ -206,7 +203,7 @@ async function startLive() {
           for (const item of ev.response?.output || [])
             if (item.type === "function_call" && !handled.has(item.call_id)) {
               handled.add(item.call_id);
-              if (item.name === "ask_patient_memory" && !leave.leaving) askMemory(item);
+              if (item.name === "ask_patient_memory" && !exit.started) askMemory(item);
             }
         break;
       }
@@ -318,7 +315,7 @@ function stopAll() {
 }
 
 async function save() {
-  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts] })).json();
+  const r = await (await api("/api/log", { mode: state.mode === "idle" ? "session" : state.mode, ...sel(), history: state.history, latencies: state.latencies, facts: [...state.facts], critical: state.critical || [] })).json();
   status(`Saved logs/${r.saved}`);
 }
 

@@ -159,25 +159,39 @@
    "id": "breathless",
    "tier": 2,
    "topic": "associated symptoms",
-   "value": "A bit short of breath on the stairs. No sweating, no nausea, no fainting.",
+   "value": "A bit short of breath on the stairs.",
    "unlock": "Asked about breathing or other symptoms during episodes.",
    "aliases": [
     "short of breath",
     "shortness of breath",
     "breathless",
     "your breathing",
+    "short of breath on the stairs"
+   ]
+  },
+  {
+   "id": "assoc_negatives",
+   "tier": 1,
+   "topic": "associated symptoms (negatives)",
+   "value": "No sweating, no nausea, no fainting.",
+   "unlock": "Only when asked about that specific symptom (sweating, nausea, fainting, dizziness).",
+   "negative": true,
+   "aliases": [
     "sweat",
-    "nausea",
-    "feel sick",
-    "faint",
-    "dizzy",
-    "other symptoms",
-    "anything else when it happens",
-    "along with it",
-    "at the same time",
-    "feeling sick",
     "sweating",
-    "your breath"
+    "sweaty",
+    "nausea",
+    "nauseous",
+    "feel sick",
+    "feeling sick",
+    "faint",
+    "fainting",
+    "dizzy",
+    "dizziness",
+    "pass out",
+    "passed out",
+    "vomit",
+    "vomiting"
    ]
   },
   {
@@ -442,7 +456,8 @@
     "sleep",
     "sleeping",
     "recent surgery"
-   ]
+   ],
+   "negative": true
   }
  ],
  "vocabulary": {

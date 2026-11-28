@@ -27,7 +27,7 @@ MORE = ("tell me more", "more about that", "go on", "can you elaborate", "anythi
 MOODS = ("calm", "confused", "irritated", "angry")
 TONES = ("repeat", "backchannel", "neutral", "warm", "absurd", "insult", "apology", "unclear", "smalltalk", "blunt")
 MAX_FACTS = 2
-ORDER = ["cc_tight", "onset", "duration", "radiation", "breathless", "rest_pain", "bp_meds", "other_meds",
+ORDER = ["cc_tight", "onset", "duration", "radiation", "breathless", "assoc_negatives", "rest_pain", "bp_meds", "other_meds",
          "allergies", "smoking", "alcohol", "exercise_diet", "pmh", "cholesterol", "family_hx", "ice",
          "negatives"]
 INSULT = re.compile(r"\b(idiot|stupid|useless|pathetic|moron|shut up|liar|waste of (my )?time|dumb|"
@@ -60,6 +60,8 @@ EXPLAIN = re.compile(r"\b(maybe|perhaps|could be|might be|may be|(could|might|ma
 CONCERNING = re.compile(r"\b(heart|angina|cardiac|coronary|arter\w+|blocked|blockage|serious|attack)\b", re.I)
 STOP = {"the", "and", "that", "this", "with", "for", "was", "has", "have", "had", "his", "her", "are", "not", "but", "you", "your", "from", "when", "what"}
 DIRECT_CONCERN = re.compile(r"\b(worried|worry|afraid|scared|frightened|fear|concerned|nervous)\b|\byour heart\b", re.I)
+HYPOTHESIS_START = re.compile(r"^(maybe|perhaps|could it be|might it be|could this be|could that be|is it (just|because|possible|from)|"
+                              r"do you think it s|it could be|it might be|it may be|that could be|that might be|what if|is it maybe)\b")
 SYMPTOMS = ("breathless", "radiation", "onset", "duration", "rest_pain")   # next associated symptom for a broad question
 SMALLTALK = re.compile(r"\b(married|your husband|your kids|children|grandchildren|your job|for a living|hobbies|"
                        r"for fun|weather|busy day|how are you|nice day|waiting room|football|holiday|weekend)\b", re.I)
@@ -87,6 +89,8 @@ def utterance_kind(question: str) -> str:
     words = q.split()
     if SUMMARY.search(q):
         return "summary"
+    if HYPOTHESIS_START.search(q):
+        return "explanation"          # "Maybe it's just from sitting all day?" is a hypothesis, not a fact question
     if "?" in question or (words and words[0] in INTERROG):
         return "question"
     if INSTRUCTION.search(q):
@@ -147,6 +151,7 @@ class PatientMemory:
     hook_active: bool = False      # the browser reports every doctor transcript (hear): the mood machine runs there, not in the tool
     last_manner: str = "neutral"
     pending_medical: str = ""      # a medical question was heard and no tool call has happened yet
+    critical: list = field(default_factory=list)   # assistant-style phrases the patient actually said (critical failures)
     untooled: list = field(default_factory=list)   # medical questions the model answered without calling the memory tool
     like_said_used: bool = False   # "like I said" is allowed once per session
     order: list = field(default_factory=list)                # fact ids in the order they were said
@@ -368,7 +373,9 @@ class PatientMemory:
             out["guidance"] = ("They only said a word or two. Do not restart or repeat your answer or your opening line: "
                                "'Hm?' or 'Sorry, what?', or pick up where you stopped. No new facts.")
             return out
+        broad_route = False
         if not ids and any(contains(q, p) for p in BROAD):
+            broad_route = True
             nxt = [i for i in ("cc_tight",) + SYMPTOMS if i not in self.disclosed]
             if nxt:
                 ids = nxt[:1]
@@ -436,6 +443,15 @@ class PatientMemory:
                 self.order.append(fid)
             self.asked[fid] = self.asked.get(fid, 0) + 1
             self.last = fid
+        negs = [x for x in out["say"] if self._facts[x["id"]].get("negative")]
+        for x in negs:
+            x["negative"] = True
+        if negs:
+            out["negative_rule"] = ("These are pertinent NEGATIVES. Answer only the specific symptom the doctor named with a plain "
+                                    "'No.' (or 'No, nothing like that.'). Never list the others and never volunteer them.")
+        if len(ids) == 1 and ids[0] in SYMPTOMS and broad_route:
+            out["guidance"] = ("They asked broadly about other symptoms: give just this ONE symptom, minimised if that is your style "
+                               "('a bit puffed on the stairs, that's all'), and stop. No negatives, no extras.")
         if out["withheld"] and not out["say"]:
             out["guidance"] = ("You do not want to go into this now. Deflect in character in a few words (trail off, "
                                "change the subject or ask why it matters). Say nothing about the topic itself.")
