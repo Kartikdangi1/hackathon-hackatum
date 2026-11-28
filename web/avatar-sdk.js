@@ -1896,6 +1896,10 @@ export class PatientAvatar {
   applyServerSpec(specOrState) {
     if (!specOrState) return this;
     if (specOrState.identity && specOrState.state) {
+      const nid = specOrState.identity;
+      if (nid.age !== this.identity.age || nid.gender !== this.identity.gender || nid.name !== this.identity.name) {
+        this.setIdentity(nid).catch(() => {}); // new patient: swap 3D head / face before overwriting identity
+      }
       this.identity = { ...this.identity, ...specOrState.identity };
       this.morph = specOrState.morph || computeDemographicMorph(this.identity.age, this.identity.gender);
       if (specOrState.persona) this.persona = { ...this.persona, ...specOrState.persona };

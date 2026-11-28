@@ -81,7 +81,7 @@ async function syncPersonaAndVisitPreview() {
   else if (visit === "bad") startTrust = 0.15;
   else if (visit === "remembered") {
     try {
-      const m = await (await api(`/api/memory?patient=${encodeURIComponent(patientId)}&doctor=${encodeURIComponent($("doctor_name")?.value || "student")}`)).json();
+      const m = await (await api(`/api/memory?case=${caseOf(patientId)}&patient=${encodeURIComponent(patientId)}&doctor=${encodeURIComponent($("doctor_name")?.value || "student")}`)).json();
       if (m.memory?.trust_end != null) startTrust = m.memory.trust_end;
     } catch {}
   }
@@ -179,7 +179,12 @@ function tokens(u) {
   $("tok").textContent = `in ${state.tok.in} (cached ${state.tok.cached}) · out ${state.tok.out}`;
 }
 
+function caseOf(patientId) {  // each patient persona belongs to one case (config.patients[].case)
+  return state.cfg?.patients?.find((p) => p.id === patientId)?.case || "chest_pain";
+}
+
 async function api(path, body) {
+  if (body && body.patient && !body.case) body = { ...body, case: caseOf(body.patient) };
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   if (!r.ok) throw new Error(`${path}: ${r.status} ${await r.text()}`);
   return r;
@@ -807,7 +812,7 @@ function trustMeter() {
 }
 function remember() {
   const t = $("toast");
-  t.textContent = `${state.cfg.patient_name || "The patient"} will remember that.`;
+  t.textContent = `${(state.cfg.cases?.[caseOf($("patient").value)]?.identity.name.split(" ")[0]) || state.cfg.patient_name || "The patient"} will remember that.`;
   t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2200);
 }
 async function saveVisit() {
@@ -848,7 +853,11 @@ async function init() {
   $("banner").hidden = !note;
   cfg.patients.forEach((p) => $("patient").add(new Option(p.label, p.id)));
   cfg.doctors.forEach((d) => $("doctor").add(new Option(d.label, d.id)));
-  cfg.case.facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; factNodes.set(f.id, li); $("facts").append(li); });
+  const renderFacts = () => {
+    factNodes.clear(); $("facts").replaceChildren();
+    (cfg.cases?.[caseOf($("patient").value)] || cfg.case).facts.forEach((f) => { const li = document.createElement("li"); li.dataset.id = f.id; li.textContent = `${f.id} · ${f.topic} (tier ${f.tier})`; factNodes.set(f.id, li); $("facts").append(li); });
+  };
+  renderFacts();
 
   const firstSpec = cfg.patients[0]?.avatar;
   state.avatar = await createPatientAvatar($("avatar-mount"), {
@@ -860,6 +869,7 @@ async function init() {
 
   // Live persona & visit-difficulty preview without page reload
   $("patient").onchange = () => {
+    renderFacts();
     syncPersonaAndVisitPreview();
     if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
   };

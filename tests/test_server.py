@@ -13,7 +13,7 @@ client = TestClient(app)
 def test_config_lists_personas_and_facts():
     cfg = client.get("/api/config").json()
     assert cfg["fake"] is True
-    assert {p["id"] for p in cfg["patients"]} == {"downplayer", "anxious"}
+    assert {p["id"] for p in cfg["patients"]} == {"downplayer", "anxious", "proud_widow"}
     assert {d["id"] for d in cfg["doctors"]} == {"thorough", "rushed"}
     assert len(cfg["case"]["facts"]) >= 15
 

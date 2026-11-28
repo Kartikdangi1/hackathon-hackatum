@@ -20,6 +20,7 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 | Inner life | First-person lived moment; every feeling cites a case fact; hidden facts only as feelings | `vip/inner_life.py`, `vip/data/inner_life.json` | |
 | Memory | Returning patient remembers the doctor (teacher Visit switch: first / remembered / after good / after bad); trust graded on gain; "will remember that" toast | `vip/memory.py` | simulated |
 | Avatar | Talking-head / 3D avatar work by a separate concurrent process | `vip/avatar.py`, `web/avatar-*.js` | not reviewed by this session |
+| Second case | Female patient: Grete Hoffmann, 76, heart failure (case `heart_failure`, persona `proud_widow`, voice sage). Pick "Proud widow (Grete, 76)" in the Patient dropdown; each persona names its case, the page sends it | `vip/data/case_heart_failure.json`, `tests/test_case_heart_failure.py` | tested (92 pass) |
 | Evaluation | Naturalness vs PriMock57 (words/turn, fillers, filler openers, short turns, gap); 6-doctor stress harness with judge | `vip/naturalness.py`, `scripts/naturalness.py`, `scripts/stress_sim.py` | verified |
 
 ## Numbers that matter [V]

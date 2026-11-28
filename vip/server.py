@@ -148,13 +148,20 @@ def avatar_studio() -> FileResponse:
 @lru_cache(maxsize=1)
 def _static_config() -> dict:
     p = prompts.personas()
-    case = prompts.load_case()
+    cases = {}
+    for x in p["patients"]:
+        cid = x.get("case", "chest_pain")
+        if cid not in cases:
+            c = prompts.load_case(cid)
+            cases[cid] = {"id": c["id"], "title": c["title"], "identity": c["identity"],
+                          "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]]}
+    case = cases["chest_pain"]
     return {
         "patient_name": case["identity"]["name"].split()[0],
-        "case": {"id": case["id"], "title": case["title"], "identity": case["identity"],
-                 "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in case["facts"]]},
-        "patients": [{k: x[k] for k in ("id", "label")}
-                     | {"avatar": avatar.build_avatar_spec(case["id"], x["id"])}
+        "case": case,       # default case; each patient entry names its own in "case"
+        "cases": cases,
+        "patients": [{k: x[k] for k in ("id", "label")} | {"case": x.get("case", "chest_pain")}
+                     | {"avatar": avatar.build_avatar_spec(x.get("case", "chest_pain"), x["id"])}
                      for x in p["patients"]],
         "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]],
     }

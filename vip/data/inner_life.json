@@ -78,5 +78,79 @@
    "downplayer": "You keep all of this behind dry jokes and short answers; you'd hate to look scared. The fear shows only as a joke that comes a beat too fast, or a change of subject.",
    "anxious": "It's all you can think about and it spills into your answers: you ramble, apologise, ask whether it's serious, and your voice goes up when anyone mentions your heart."
   }
+ },
+ "heart_failure": {
+  "now": [
+   {
+    "text": "It's mid-morning. Your neighbour talked you into coming, and you'd rather have stayed home.",
+    "evidence": [
+     "setting"
+    ]
+   },
+   {
+    "text": "You came up the practice stairs one step at a time, holding the rail, and you're still getting your breath back.",
+    "evidence": [
+     "cc_breathless",
+     "onset"
+    ]
+   }
+  ],
+  "body": [
+   {
+    "text": "Your ankles are puffy again and your shoes pinch.",
+    "evidence": [
+     "ankles"
+    ]
+   },
+   {
+    "text": "You slept sitting up against the pillows, as you have for weeks, and you feel dragged out.",
+    "evidence": [
+     "orthopnoea",
+     "fatigue_appetite"
+    ]
+   },
+   {
+    "text": "Your hip aches after the walk here.",
+    "evidence": [
+     "other_meds",
+     "pmh"
+    ]
+   }
+  ],
+  "fear": [
+   {
+    "text": "You'd rather not think about what a hospital would mean for your flat and your independence.",
+    "evidence": [
+     "ice",
+     "fall"
+    ]
+   }
+  ],
+  "shame": [
+   {
+    "text": "There is something about your tablets you'd be mortified to say out loud.",
+    "evidence": [
+     "water_tablets"
+    ]
+   },
+   {
+    "text": "You've been managing alone for years and you don't like to look as if you can't.",
+    "evidence": [
+     "identity.family",
+     "fall"
+    ]
+   }
+  ],
+  "goal": [
+   {
+    "text": "To be told it's just age, get a quick pill, and go home to your own flat.",
+    "evidence": [
+     "ice"
+    ]
+   }
+  ],
+  "carry": {
+   "proud_widow": "You keep it all behind politeness and gentle self-mockery ('silly old me'); you change the subject to your neighbour or your sewing, and your voice goes quiet and brisk when anyone asks how you manage alone."
+  }
  }
 }
