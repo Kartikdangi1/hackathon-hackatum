@@ -12,6 +12,32 @@
  "setting": "GP practice. His wife made him book the appointment.",
  "opening_line": "Honestly, it's probably nothing. My wife made me come.",
  "true_condition_hidden": "Stable angina, high risk of coronary artery disease. Never state a diagnosis.",
+ "medical_record": {
+  "triage_note": "Appointment booked by spouse — patient reports feeling 'a bit tired lately'. No acute distress at reception.",
+  "vitals": {
+   "BP": "148/92 mmHg",
+   "HR": "78 bpm",
+   "RR": "16 /min",
+   "SpO2": "98% RA",
+   "Temp": "36.7 °C",
+   "BMI": "29.4"
+  },
+  "prior_diagnoses": [
+   "Essential hypertension (diagnosed 2024)",
+   "Lumbar disc herniation L4/L5 (2015, managed conservatively)"
+  ],
+  "medications_on_file": [
+   "Ramipril 5 mg PO once daily (prescribed 2024 — last pharmacy refill 4 months ago)"
+  ],
+  "past_labs": [
+   "Lipid panel (2023): Total cholesterol 6.2 mmol/L (borderline elevated; no follow-up visit logged)",
+   "Fasting glucose (2024): 5.3 mmol/L (normal)"
+  ],
+  "allergies": "NKDA (No known drug allergies)",
+  "previous_visits": [
+   "2024-09-14 · GP Clinic: Routine BP 152/94 mmHg. Initiated Ramipril 5 mg OD. Advised follow-up in 4 weeks (DNA)."
+  ]
+ },
  "facts": [
   {
    "id": "cc_tight",

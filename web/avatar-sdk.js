@@ -17,7 +17,7 @@
 
 const DEFAULT_MANIFEST_URL = "/static/avatars/manifest.json";
 
-import { Real3DAvatarRenderer, AVATAR_3D_MODELS, pickModel3D, buildVisemeTimeline, OCULUS_VISEMES } from "/static/avatar-3d.js";
+import { Real3DAvatarRenderer, AVATAR_3D_MODELS, pickModel3D, buildVisemeTimeline, textToVisemeUnits, OCULUS_VISEMES } from "/static/avatar-3d.js";
 export { AVATAR_3D_MODELS, OCULUS_VISEMES, buildVisemeTimeline };
 
 export const PERSONA_PRESETS = {
@@ -1449,6 +1449,8 @@ export class PatientAvatar {
     this.visemeTimeline = [];
     this.visemeStartAt = 0;
     this.visemeOverride = null;
+    // Live transcript -> viseme units, advanced by the audio that is actually playing (see _streamVisemes).
+    this.speech = { units: [], pos: 0, pending: "", rate: 1, silentMs: 1e4, armed: false, lastT: 0 };
     this.state = options.initialState || computeClientAvatarState(this.persona, { trust: options.trust });
 
     this.cur = {
@@ -1508,6 +1510,7 @@ export class PatientAvatar {
 
     this.badge = document.createElement("div");
     this.badge.style.cssText = "position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(11,16,32,0.62);backdrop-filter:blur(6px);color:#e8ecf8;font:600 11px/1.3 system-ui,sans-serif;pointer-events:none;border:1px solid rgba(255,255,255,0.12);";
+    if (options.showBadge === false) this.badge.style.display = "none";
     this.badgeDot = document.createElement("span");
     this.badgeDot.style.cssText = "width:7px;height:7px;border-radius:50%;background:#2ee6b6;box-shadow:0 0 6px #2ee6b6;";
     this.badgeText = document.createElement("span");
@@ -1787,12 +1790,18 @@ export class PatientAvatar {
       return this;
     }
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
+    const nextModel = identity.avatar_model ?? identity.avatarModel;
+    if (nextModel !== undefined) {
+      this.identity.avatar_model = nextModel || undefined;
+      this.explicitModel3D = null;
+    }
     this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient video call`);
     if (this.engineMode === "3d" && this.renderer3d && !this.explicitModel3D) {
       const targetModel = await pickModel3D(this.identity);
       if (this.renderer3d.currentModelId !== targetModel) {
         await this.renderer3d.loadModel(targetModel);
       }
+      this.renderer3d.setIdentity(this.identity);
     } else if (this.engineMode !== "3d") {
       await this._ensurePortraitsLoaded();
     }
@@ -2080,6 +2089,38 @@ export class PatientAvatar {
     } else {
       start();
     }
+    return this;
+  }
+
+  /**
+   * Feed the spoken transcript as it streams (e.g. Realtime `response.output_audio_transcript.delta`).
+   * Words become viseme units; playback position is clocked by the live audio energy, so the lips form
+   * the actual words (closing on M/B/P, teeth on F/V, rounding on O/U) instead of guessing from loudness.
+   */
+  pushSpeechText(delta = "") {
+    const sp = this.speech;
+    sp.pending += String(delta);
+    const cut = Math.max(sp.pending.search(/[\s,.!?;:—–][^\s,.!?;:—–]*$/), -1);
+    if (cut >= 0) {
+      const ready = sp.pending.slice(0, cut + 1);
+      sp.pending = sp.pending.slice(cut + 1);
+      for (const u of textToVisemeUnits(ready)) sp.units.push(u);
+    }
+    return this;
+  }
+
+  /** The transcript is complete: flush the trailing word. */
+  endSpeechText(fullText = null) {
+    const sp = this.speech;
+    if (fullText != null && !sp.units.length && !sp.pending) sp.pending = String(fullText);
+    if (sp.pending) { for (const u of textToVisemeUnits(sp.pending)) sp.units.push(u); sp.pending = ""; }
+    return this;
+  }
+
+  /** New reply or interruption: drop whatever is left. Keeps the learned speaking rate. */
+  resetSpeechText() {
+    const sp = this.speech;
+    sp.units.length = 0; sp.pos = 0; sp.pending = ""; sp.silentMs = 1e4; sp.armed = false;
     return this;
   }
 
@@ -2594,6 +2635,76 @@ export class PatientAvatar {
     if (pA?._img) ctx.drawImage(pA._img, 0, 0, w, h);
   }
 
+  /**
+   * Audio-clocked transcript lip-sync. The transcript arrives ahead of (or alongside) the audio, so we keep a
+   * cursor into its viseme units and advance it only while the voice is actually sounding. Pauses in the audio
+   * are matched to punctuation (cursor snaps forward and the speaking rate adapts); reaching punctuation while
+   * the voice keeps going means we ran ahead, so the rate slows. Returns false when there is nothing queued.
+   */
+  _streamVisemes(out, now, amp, voicedNow) {
+    const sp = this.speech;
+    const dtMs = sp.lastT ? clamp(now - sp.lastT, 0, 50) : 16;
+    sp.lastT = now;
+    if (voicedNow) { sp.silentMs = 0; sp.armed = true; } else sp.silentMs += dtMs;
+    const U = sp.units;
+    if (sp.pos >= U.length) {
+      if (U.length > 400) { U.length = 0; sp.pos = 0; }
+      return false;
+    }
+    const BASE = 82; // ms of voiced audio per unit of articulation weight at rate 1 (~160 wpm)
+    const i0 = Math.floor(sp.pos);
+    const unit = U[i0];
+    const step = (w, k = 1) => dtMs * k / (Math.max(0.2, w) * BASE);
+    if (voicedNow) {
+      if (unit.kind === "punct") { sp.rate = Math.max(0.7, sp.rate * 0.985); sp.pos += step(unit.weight, 4); }
+      else sp.pos += step(unit.weight, sp.rate);
+    } else if (unit.kind === "gap" || unit.kind === "punct") {
+      sp.pos += step(unit.weight, 1);                             // pauses are consumed by silence
+    } else if (i0 === 0 || U[i0 - 1].kind === "gap" || U[i0 - 1].kind === "punct") {
+      // At the start of a word: hold until the voice comes back (don't start words into silence).
+    } else if (sp.armed && sp.silentMs < 110) {
+      sp.pos += step(unit.weight, sp.rate);                       // stop closures (p, t, k) are silent: keep going
+    } else if (sp.armed && sp.silentMs > 200) {
+      // A real pause in the voice belongs at a phrase boundary: jump there if it is close, else to the word end.
+      let j = i0, ahead = 0;
+      while (j < U.length && U[j].kind !== "punct" && ahead < 5) { ahead += U[j].weight; j++; }
+      if (j < U.length && U[j].kind === "punct") {          // at most ~0.4 s of speech skipped
+        if (j - i0 > 2) sp.rate = Math.min(1.5, sp.rate * 1.05);
+        sp.pos = j;
+      } else {
+        let k = i0;
+        while (k < U.length && U[k].kind !== "gap") k++;
+        sp.pos = k;
+      }
+      sp.armed = false;                                           // wait for the voice before moving again
+    }
+
+    const i = Math.min(U.length - 1, Math.floor(sp.pos));
+    const u = sp.pos - i;
+    const cur = U[i], nxt = U[i + 1];
+    // Coarticulation: the next shape starts forming over the last 45% of the current one.
+    const x = clamp((u - 0.55) / 0.45, 0, 1);
+    const blend = x * x * (3 - 2 * x);
+    const gate = clamp(1 - (sp.silentMs - 90) / 140, 0, 1);       // relax to rest during real silence
+    const loud = clamp(0.6 + amp * 0.85, 0.6, 1.15);
+    let jaw = 0, peak = 0;
+    const add = (un, w) => {
+      if (!un || un.amp <= 0 || w <= 0) return;
+      const contact = un.viseme === "viseme_PP" || un.viseme === "viseme_FF" || un.viseme === "viseme_TH";
+      const v = clamp(un.amp * w * gate * (contact ? 1 : loud), 0, 1);
+      out[un.viseme] = Math.max(out[un.viseme] || 0, v);
+      jaw += un.jaw * w * gate * loud;
+      peak = Math.max(peak, v);
+    };
+    add(cur, 1 - blend);
+    add(nxt, blend);
+    out._speechEnergy = Math.max(peak, voicedNow ? amp : 0);
+    out._jaw = clamp(jaw, 0, 0.55);
+    out._pucker = (out.viseme_U || 0) * 0.62 + (out.viseme_O || 0) * 0.38;
+    out._funnel = (out.viseme_O || 0) * 0.50 + (out.viseme_CH || 0) * 0.45;
+    return true;
+  }
+
   _sampleOculusVisemes(now) {
     const out = this._vis3d || (this._vis3d = Object.create(null));
     for (const k in out) out[k] = 0;
@@ -2612,7 +2723,7 @@ export class PatientAvatar {
       return out;
     }
 
-    // 1. Live WebRTC / TTS audio formant -> multi-viseme classifier
+    // 1. Live audio: transcript visemes clocked by the audio energy; formant guess only while no text is queued
     if (this.audio.analyser && this.audio.freqBuf) {
       this.audio.analyser.getByteFrequencyData(this.audio.freqBuf);
       const b = this.audio.freqBuf;
@@ -2624,9 +2735,22 @@ export class PatientAvatar {
       const rawE = f1 * 0.60 + f2 * 0.40;
       this.audio.floor = Math.min(0.06, this.audio.floor * 0.995 + (rawE < this.audio.floor * 1.8 ? rawE * 0.005 : 0));
       const cleanE = Math.max(0, rawE - Math.max(0.032, this.audio.floor * 1.5));
+      const amp = clamp(cleanE * 2.4, 0, 0.95);
+      // Voicing from time-domain RMS against a slowly decaying peak: the log-scaled spectrum above still
+      // reads breaths and quiet gaps as sound, which let the transcript cursor run through real pauses.
+      const an = this.audio.analyser;
+      const tb = this.audio.timeBuf || (this.audio.timeBuf = new Float32Array(an.fftSize));
+      an.getFloatTimeDomainData(tb);
+      let sq = 0;
+      for (let i = 0; i < tb.length; i++) sq += tb[i] * tb[i];
+      const rms = Math.sqrt(sq / tb.length);
+      this.audio.peak = Math.max(rms, (this.audio.peak || 0.05) * 0.9993, 0.02);
+      const rel = rms / this.audio.peak;
+      const voicedRms = rms > 0.004 && rel > 0.11;
+
+      if (this._streamVisemes(out, now, clamp(rel * 1.1, 0, 1), voicedRms)) return out;
 
       if (cleanE > 0.008) {
-        const amp = clamp(cleanE * 2.4, 0, 0.95);
         out._speechEnergy = amp;
         if (hi > 0.17 && f1 < 0.18) {
           out.viseme_SS = clamp(hi * 2.6, 0, 0.85);

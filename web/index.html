@@ -8,138 +8,353 @@
 </head>
 <body>
 <header class="topbar">
-  <div>
-    <h1>VIP <span>Virtual Interview Patient · v0</span></h1>
-    <p id="banner" class="banner" hidden>Offline mode: replies are stubs.</p>
+  <a class="brand" href="/">
+    <div class="brand-mark">VIP</div>
+    <h1>Virtual Interview Patient <span>Voice-First Clinical History-Taking</span></h1>
+  </a>
+  <nav class="role-nav" aria-label="Workspace mode">
+    <a class="role-link active" href="/">🩺 Student Call</a>
+    <a class="role-link" href="/teacher">🎓 Teacher Studio &amp; Avatar SDK</a>
+  </nav>
+  <div class="header-right">
+    <span id="conn-pill" class="mode-pill"><span class="mode-dot"></span><span id="conn-label">Connecting…</span></span>
   </div>
-  <a class="studio-link" href="/avatar-studio" target="_blank" rel="noopener">Avatar Generator SDK ↗</a>
 </header>
-<main>
-  <section class="controls">
-    <div class="avatar-card" id="avatar-card">
-      <div id="avatar-mount" class="avatar-mount"></div>
-      <div class="avatar-meta">
-        <div class="avatar-title-row">
-          <strong id="avatar-name">Thomas Berger, 58</strong>
-          <span id="avatar-emotion" class="emotion-pill">guarded</span>
+<p id="banner" class="banner" hidden></p>
+
+<main class="student-shell">
+  <!-- Left: Direct Student Video Consultation Stage -->
+  <section class="card">
+    <div class="case-bar">
+      <div class="field">
+        <label>Patient scenario
+          <select id="patient"></select>
+        </label>
+      </div>
+      <div class="field" style="flex: 0.85 1 170px;">
+        <label>Visit difficulty
+          <select id="visit">
+            <option value="fresh">First visit (standard)</option>
+            <option value="remembered">Returning: remembers last visit</option>
+            <option value="good">Returning: good prior visit (easier)</option>
+            <option value="bad">Returning: bad prior visit (harder)</option>
+            <option value="results">Results visit: break bad news (SPIKES)</option>
+          </select>
+        </label>
+      </div>
+      <a class="new-patient-link" href="/teacher" title="Open Teacher Studio to create or randomize a patient">+ New Patient</a>
+    </div>
+
+    <div class="call-stage">
+      <div class="avatar-card" id="avatar-card">
+        <div class="avatar-stage-wrap">
+          <div id="avatar-mount" class="avatar-mount"></div>
+          <div class="stage-overlay-top">
+            <span id="call-badge" class="call-badge"><span class="dot"></span><span id="call-badge-text">Ready to call</span></span>
+            <span id="avatar-emotion" class="emotion-pill">guarded</span>
+          </div>
         </div>
-        <div id="avatar-sub" class="avatar-sub">Bus driver · <span id="avatar-phase">idle</span></div>
-        <div class="trust-hud">
-          <div class="trust-row">
-            <span>Adaptive trust</span>
-            <span id="trust-num">0.35</span>
+        <div class="avatar-meta">
+          <div class="avatar-title-row">
+            <strong id="avatar-name">Thomas Berger, 58</strong>
+            <span id="patient-diff-tag" class="diff-tag challenging">challenging</span>
           </div>
-          <div class="trust-track" title="Vertical ticks mark persona Tier-2 and Tier-3 disclosure thresholds">
-            <div id="trust-fill" class="trust-fill" style="width:35%"></div>
-            <span id="theta2-tick" class="theta-tick" style="left:48%" title="Tier 2 threshold"></span>
-            <span id="theta3-tick" class="theta-tick tier3" style="left:70%" title="Tier 3 threshold"></span>
-          </div>
-          <div class="vector-mini">
-            <span>Rapport <b id="tv-rap">0.35</b></span>
-            <span>Safety <b id="tv-saf">0.32</b></span>
-            <span>Clarity <b id="tv-cli">0.47</b></span>
+          <div id="avatar-sub" class="avatar-sub">Bus driver · <span id="avatar-phase">idle</span></div>
+          <div class="trust-hud">
+            <div class="trust-row">
+              <span>Patient trust &amp; disclosure progress</span>
+              <span id="trust-num">0.35</span>
+            </div>
+            <div class="trust-track" title="Vertical ticks mark Tier-2 and Tier-3 disclosure thresholds">
+              <div id="trust-fill" class="trust-fill" style="width:35%"></div>
+              <span id="theta2-tick" class="theta-tick" style="left:48%" title="Tier 2 threshold"></span>
+              <span id="theta3-tick" class="theta-tick tier3" style="left:70%" title="Tier 3 threshold"></span>
+            </div>
+            <div class="vector-mini">
+              <span>Rapport <b id="tv-rap">0.35</b></span>
+              <span>Safety <b id="tv-saf">0.32</b></span>
+              <span>Clarity <b id="tv-cli">0.47</b></span>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="call-actions">
+        <button id="live">📹 Start Video Call</button>
+        <button id="stop" disabled>✓ Finish Call</button>
+        <button id="auto" title="Watch an AI medical student interview this patient">▶ Auto Demo</button>
+        <button id="btn-finish-debrief" class="btn-secondary" type="button" title="Submit your diagnosis and view end-of-call debrief">✓ Diagnose</button>
+        <button id="save" title="Save consultation log for evaluation">Save</button>
+      </div>
+      <button id="ptt" hidden>Hold Space (or press here) to talk</button>
+
+      <div class="status-bar">
+        <p id="status">Ready. Click Start Video Call or type a question to begin.</p>
+      </div>
+
+      <details class="drawer">
+        <summary>Call &amp; Mic Settings (Student / Demo Options)</summary>
+        <div class="drawer-grid">
+          <label>Your name (for visit memory)
+            <input id="doctor_name" value="student" autocomplete="off">
+          </label>
+          <label>AI Student (Auto Demo)
+            <select id="doctor"></select>
+          </label>
+          <label>Talking mode
+            <select id="turnmode">
+              <option value="auto">Hands-free (live demo)</option>
+              <option value="ptt">Hold Space to talk (loud room)</option>
+            </select>
+          </label>
+          <label>Microphone type
+            <select id="mic">
+              <option value="near_field">Headset (best)</option>
+              <option value="far_field">Laptop mic / speakers</option>
+            </select>
+          </label>
+        </div>
+        <details id="tuning">
+          <summary>Advanced voice &amp; noise tuning</summary>
+          <div class="drawer-grid">
+            <label>Turn detection
+              <select id="vad">
+                <option value="server_vad">Silence (fast, recommended)</option>
+                <option value="semantic_vad">Semantic (waits for full thoughts)</option>
+              </select>
+            </label>
+            <label>Silence ms
+              <input id="silence" type="number" value="350" min="200" max="2000" step="50">
+            </label>
+            <label>Noise threshold
+              <input id="threshold" type="number" value="0.6" min="0.3" max="0.95" step="0.05">
+            </label>
+            <label>Noise filter
+              <select id="filter">
+                <option value="rnnoise">RNNoise + gate (best)</option>
+                <option value="gate">Gate only</option>
+                <option value="browser">Browser filter only</option>
+                <option value="off">Off (raw mic)</option>
+              </select>
+            </label>
+            <label>Gate opens at dBFS
+              <input id="gateDb" type="number" value="-45" min="-70" max="-20" step="1">
+            </label>
+          </div>
+        </details>
+      </details>
+    </div>
+  </section>
+
+  <!-- Right: Live Transcript, Feedback Coach & Judge Metrics -->
+  <aside class="card companion-card">
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="pane-chat">💬 Transcript</button>
+      <button class="tab-btn" type="button" data-tab="pane-ehr">🏥 Patient Chart</button>
+      <button class="tab-btn" type="button" data-tab="pane-coach">📋 Coach <span id="facts-badge" class="tab-count">0/0</span></button>
+      <button class="tab-btn" type="button" data-tab="pane-metrics">📊 Metrics</button>
+    </div>
+
+    <!-- Tab 1: Live Conversation + Text Fallback -->
+    <div id="pane-chat" class="tab-pane active">
+      <div id="transcript" aria-live="polite">
+        <div class="empty-hint" id="empty-hint">
+          <strong>Direct Patient Consultation</strong>
+          <p>Press <b>Start Video Call</b> to talk face to face, or type a question below as the doctor. Hidden facts unlock only when you ask the right questions and build trust.</p>
+        </div>
+      </div>
+      <form id="textform">
+        <input id="textin" placeholder="Type a question as the doctor (text fallback)…" autocomplete="off">
+        <label class="inline"><input id="speak" type="checkbox" checked> Speak</label>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Tab 2: Pre-Visit Patient Chart (EHR) & Live Extracted History -->
+    <div id="pane-ehr" class="tab-pane">
+      <div class="ehr-banner">
+        <div class="ehr-banner-top">
+          <strong id="ehr-patient-title">Patient Chart</strong>
+          <span class="diff-tag standard">Pre-Visit EHR</span>
+        </div>
+        <p id="ehr-triage">Loading triage summary…</p>
+      </div>
+      <div class="vitals-grid" id="ehr-vitals"></div>
+      <div class="ehr-section">
+        <h4>Prior Diagnoses</h4>
+        <ul id="ehr-dx"></ul>
+      </div>
+      <div class="ehr-section">
+        <h4>Medications on File</h4>
+        <ul id="ehr-meds"></ul>
+      </div>
+      <div class="ehr-section">
+        <h4>Past Labs &amp; Allergies</h4>
+        <ul id="ehr-labs"></ul>
+        <p id="ehr-allergies" style="margin-top:6px;color:var(--warn);font-weight:500;"></p>
+      </div>
+      <div class="ehr-section">
+        <h4>Previous Clinic Notes</h4>
+        <ul id="ehr-visits"></ul>
+      </div>
+      <div class="ehr-section ehr-live">
+        <h4>Today's Encounter · Elicited History (Live)</h4>
+        <ul id="ehr-elicited">
+          <li style="color:var(--quiet);">No history elicited yet — ask the patient open questions to document today's encounter.</li>
+        </ul>
+      </div>
+      <div class="ehr-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h4 style="margin:0;">📄 Export Clinical Note (Avelios EHR)</h4>
+          <div style="display:flex;gap:4px;">
+            <button type="button" id="note-fmt-sbar" class="mini-pill-btn active" style="padding:3px 9px;font-size:11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(45,212,191,0.35);">SBAR</button>
+            <button type="button" id="note-fmt-soap" class="mini-pill-btn" style="padding:3px 9px;font-size:11px;border-radius:999px;background:var(--panel-soft);color:var(--ink-soft);border:1px solid var(--line);">SOAP</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" id="btn-gen-note" class="btn-secondary" style="padding:6px 11px;font-size:12px;">✨ Generate Note</button>
+          <button type="button" id="btn-copy-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>📋 Copy</button>
+          <button type="button" id="btn-dl-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>⬇ Download .md</button>
+          <button type="button" id="btn-fhir" class="btn-ghost" style="padding:6px 11px;font-size:12px;" title="Elicited history as an HL7 FHIR R4 document bundle">⬇ FHIR R4</button>
+        </div>
+        <pre id="ehr-note-preview" style="display:none;margin:0;padding:10px;border-radius:8px;background:#080d1a;border:1px solid var(--line);color:#cfe3ff;font:11.5px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;max-height:240px;overflow-y:auto;"></pre>
       </div>
     </div>
 
-    <label>Patient <select id="patient"></select></label>
-    <label>Doctor (auto mode) <select id="doctor"></select></label>
-    <label>Your name (doctor) <input id="doctor_name" value="student" autocomplete="off"></label>
-    <label>Visit <small>(teacher: difficulty)</small>
-      <select id="visit">
-        <option value="fresh">first visit</option>
-        <option value="remembered">returning: remembers your last visit</option>
-        <option value="good">returning after a good visit (easier)</option>
-        <option value="bad">returning after a bad visit (harder)</option>
-      </select>
-    </label>
-    <label>Talking
-      <select id="turnmode">
-        <option value="auto">hands-free (live demo)</option>
-        <option value="ptt">hold Space to talk (test mode)</option>
-      </select>
-    </label>
-    <details id="tuning"><summary>Voice tuning</summary>
-    <label>Realtime profile <small>(vip/realtime_config.py)</small>
-      <select id="profile">
-        <option value="">server default (silence VAD, Kartik)</option>
-        <option value="semantic">semantic VAD, eagerness low (Samarth)</option>
-      </select>
-    </label>
-    <label>Turn detection
-      <select id="vad">
-        <option value="server_vad">silence (fast, recommended)</option>
-        <option value="semantic_vad">semantic (waits for complete thoughts, slower)</option>
-      </select>
-    </label>
-    <label>Silence ms <input id="silence" type="number" value="350" min="200" max="2000" step="50"></label>
-    <label>Noise threshold <small>(higher = ignores more noise/echo)</small>
-      <input id="threshold" type="number" value="0.6" min="0.3" max="0.95" step="0.05"></label>
-    <label>Noise filter (before the model)
-      <select id="filter">
-        <option value="rnnoise">RNNoise + gate (best)</option>
-        <option value="gate">gate only</option>
-        <option value="browser">browser filter only</option>
-        <option value="off">off (raw mic)</option>
-      </select>
-    </label>
-    <label>Gate opens at dBFS <small>(lower = more sensitive)</small>
-      <input id="gateDb" type="number" value="-45" min="-70" max="-20" step="1"></label>
-    <label>Mic
-      <select id="mic">
-        <option value="near_field">headset (best)</option>
-        <option value="far_field">laptop mic / speakers</option>
-      </select>
-    </label>
-    </details>
-    <div class="buttons">
-      <button id="live">📹 Start video call</button>
-      <button id="anim" title="Photoreal animated patient: lip-synced, emotion-aware (local model)">🎥 Animated video consultation</button>
-      <button id="auto">Run auto demo</button>
-      <button id="stop" disabled>Stop</button>
-      <button id="restart">Restart consultation</button>
-      <button id="save">Save log</button>
-    </div>
-    <button id="ptt" hidden>Hold Space (or press here) to talk</button>
-    <p id="status">Idle.</p>
-  </section>
-  <section class="talk">
-    <div id="anim-panel" class="anim-panel" hidden>
-      <div class="anim-stage" id="anim-stage" data-phase="idle">
-        <img id="anim-still" alt="Patient portrait">
-        <video id="anim-idle" muted loop playsinline autoplay></video>
-        <canvas id="anim-canvas" width="640" height="640"></canvas>
-        <div id="anim-state" class="anim-state">Ready</div>
+    <!-- Tab 3: Clinical Feedback Coach & Fact Disclosure Checklist -->
+    <div id="pane-coach" class="tab-pane">
+      <div class="coach-summary">
+        <h3>Clinical Feedback Coach <span id="coach-status" class="diff-tag">Live</span></h3>
+        <div class="kpi-row">
+          <div class="kpi"><span>Facts uncovered</span><strong id="kpi-facts">0 / 0</strong></div>
+          <div class="kpi"><span>Trust change</span><strong id="kpi-trust">+0.00</strong></div>
+          <div class="kpi"><span>Unasked leaks</span><strong id="kpi-leaks">0</strong></div>
+        </div>
+        <ul class="coach-tips" id="coach-tips">
+          <li>Start with an open question ("What brings you in today?") to establish rapport.</li>
+          <li>Follow up gently on minimised answers and avoid unexplained medical jargon.</li>
+        </ul>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-post-visit" type="button" class="btn-secondary" style="padding:6px 12px;font-size:12px;">🔮 Simulate Post-Visit Outcome</button>
+        </div>
       </div>
-      <div class="anim-side">
-        <div id="anim-interim" class="anim-interim" aria-live="polite"></div>
-        <button id="anim-interrupt" type="button">✋ Interrupt patient (Esc)</button>
-        <label class="inline"><input id="anim-headphones" type="checkbox"> interrupt by voice (headphones only)</label>
-        <p id="anim-stats" class="anim-stats">–</p>
+
+      <!-- Post-Visit World Outcome Card (populated after call or on click) -->
+      <div id="postvisit-box" class="postvisit-card" hidden>
+        <div class="postvisit-head">
+          <h4>🏡 Post-Visit World (Next 72 Hours)</h4>
+          <span id="pv-grade" class="diff-tag">Pending</span>
+        </div>
+        <p id="pv-headline" style="margin:0;font-size:12.5px;color:var(--ink-soft);"></p>
+        <div id="pv-outcomes" class="postvisit-list"></div>
+      </div>
+
+      <!-- Detroit-style Consultation Flowchart -->
+      <div class="facts-header" id="flow-header" hidden>
+        <span>Consultation Decision Flowchart</span>
+        <span style="font-size:11px;">Click ↺ Rewind in Transcript to branch</span>
+      </div>
+      <div id="flowchart" class="flowchart" hidden></div>
+
+      <div class="facts-header">
+        <span>Case fact ledger (selective disclosure)</span>
+        <span id="facts-tier-summary">Tier 1 · Tier 2 · Tier 3</span>
+      </div>
+      <ul id="facts"></ul>
+    </div>
+
+    <!-- Tab 4: Judge & Evaluation Telemetry -->
+    <div id="pane-metrics" class="tab-pane">
+      <div class="metric-card">
+        <h2>🔒 Sealed Case Ledger Hash (SHA-256)</h2>
+        <p style="font-size:12px;color:var(--quiet);">Fixed before the interview starts — proves hidden facts were never invented mid-call.</p>
+        <span id="case-hash" class="hash-pill">–</span>
+      </div>
+      <div class="metric-card">
+        <h2>End-to-End Latency</h2>
+        <p id="lat">–</p>
+      </div>
+      <div class="metric-card">
+        <h2>Naturalness (vs PriMock57)</h2>
+        <p id="nat">–</p>
+      </div>
+      <div class="metric-card">
+        <h2>Trust Gain (Graded Metric)</h2>
+        <p id="trust">–</p>
+      </div>
+      <div class="metric-card">
+        <h2>Live Voice Tokens</h2>
+        <p id="tok">–</p>
+      </div>
+      <div class="metric-card">
+        <h2>Verified Benchmark (Adversarial Eval · v9)</h2>
+        <table class="eval-table">
+          <thead><tr><th>Metric</th><th>VIP Engine</th><th>95% CI</th></tr></thead>
+          <tbody>
+            <tr><td>Earned Truth Delivery</td><td><strong>22/26 (85%)</strong></td><td>65–96%</td></tr>
+            <tr><td>Early Leak Rate (Hostile)</td><td><strong>0/20 (0%)</strong></td><td>0–16.8%</td></tr>
+            <tr><td>Contradiction Rate</td><td><strong>0/20 (0%)</strong></td><td>0–16.8%</td></tr>
+            <tr><td>Character Break Rate</td><td><strong>0/20 (0%)</strong></td><td>0–16.8%</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-    <div id="transcript" aria-live="polite"></div>
-    <form id="textform">
-      <input id="textin" placeholder="Text fallback: type a question as the doctor…" autocomplete="off">
-      <label class="inline"><input id="speak" type="checkbox" checked> speak reply</label>
-      <button>Send</button>
-    </form>
-  </section>
-  <aside>
-    <h2>Latency</h2>
-    <p id="lat">–</p>
-    <h2>Naturalness <small>(vs PriMock57)</small></h2>
-    <p id="nat">–</p>
-    <h2>Trust <small>(graded on the gain)</small></h2>
-    <p id="trust">–</p>
-    <p>Patient mood: <b id="mood">calm</b></p>
-    <h2>Tokens <small>(live voice, this page)</small></h2>
-    <p id="tok">–</p>
-    <h2>Facts disclosed <small>(live voice: tagged after each reply)</small></h2>
-    <ul id="facts"></ul>
   </aside>
 </main>
+
+<div id="debrief-modal" class="modal-backdrop" hidden>
+  <div class="debrief-modal" role="dialog" aria-modal="true" aria-labelledby="debrief-title">
+    <div class="debrief-head">
+      <div>
+        <h2 id="debrief-title">Consultation Complete</h2>
+        <p id="debrief-sub">Wrap up the visit, submit your working diagnosis, and see how the patient does at home.</p>
+      </div>
+      <span id="debrief-badge" class="diff-tag standard">Debrief</span>
+    </div>
+
+    <form id="dx-form" class="dx-form">
+      <label>Your Working Diagnosis &amp; Next Steps (optional)
+        <input id="dx-input" type="text" placeholder="e.g. Stable angina — ECG, bloods, Ramipril adherence, safety-netting…" autocomplete="off">
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="dx-skip" class="btn-ghost">Skip &amp; Reveal</button>
+        <button type="submit">Reveal Diagnosis &amp; Outcome →</button>
+      </div>
+    </form>
+
+    <div id="debrief-results" hidden>
+      <div class="dx-reveal">
+        <small>Ground-Truth Case Condition</small>
+        <strong id="debrief-true-dx">–</strong>
+        <p id="debrief-student-dx" style="margin:6px 0 0;font-size:12.5px;color:var(--ink-soft);" hidden></p>
+      </div>
+
+      <div class="debrief-kpis">
+        <div class="kpi"><span>Facts Elicited</span><strong id="db-facts">0/0</strong></div>
+        <div class="kpi"><span>Trust Gain</span><strong id="db-trust">+0.00</strong></div>
+        <div class="kpi"><span>Unasked Leaks</span><strong id="db-leaks">0</strong></div>
+        <div class="kpi"><span>Tier 2 / Tier 3</span><strong id="db-tiers">0/0</strong></div>
+      </div>
+
+      <div id="db-postvisit" class="postvisit-card">
+        <div class="postvisit-head">
+          <h4>🏡 Post-Visit World (Next 72 Hours)</h4>
+          <span id="db-pv-grade" class="diff-tag">–</span>
+        </div>
+        <p id="db-pv-headline" style="margin:0;font-size:12.5px;color:var(--ink-soft);"></p>
+        <div id="db-pv-outcomes" class="postvisit-list"></div>
+      </div>
+    </div>
+
+    <div class="debrief-actions">
+      <button type="button" id="db-close" class="btn-ghost">Inspect Transcript</button>
+      <button type="button" id="db-export-sbar" class="btn-secondary">📄 Export SBAR Note</button>
+      <button type="button" id="db-save" class="btn-secondary">💾 Save Log</button>
+      <button type="button" id="db-restart">🔄 New Consultation</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" hidden></div>
 <audio id="remote" autoplay></audio>
 <script src="/static/config.js"></script>

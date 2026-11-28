@@ -21,7 +21,7 @@ import re
 from vip import acts
 from vip.engine import MEDICAL, numbers
 
-IGNORE_NUMS = {"1", "2", "0.5"}  # "one thing", "a couple of", "half the time" are everyday speech
+IGNORE_NUMS = {"1", "2", "0.5", "999", "112", "911"}  # everyday speech; emergency numbers
 
 
 # A sentence that asks about or disowns a word may repeat it (applied to lowercased text).
@@ -127,20 +127,12 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
         if fid in facts:
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
     reply_low = (reply or "").lower()
-    topics = _case_topics(case)
-    problems = []
-    # Numbers: only in medical sentences, or in any sentence when the doctor asked a medical question ("Twenty a day." answers
-    # "Do you smoke?"): zone 1. "Married 31 years" or "ten stops" in life talk are free.
-    q_low = (question or "").lower()
-    if zone is not None:                    # the engine's own verdict on this turn
-        health_q = zone == "medical"
-    else:
-        health_q = bool(not q_low.strip() or MEDICAL.search(q_low) or acts.is_health_question(question) or topics.search(q_low))
-    bad_nums = set()
-    for sent in _SENT_RE.findall(reply_low):
-        if health_q or MEDICAL.search(sent) or topics.search(sent):
-            bad_nums |= numbers(sent) - ok_nums - IGNORE_NUMS
-    problems += [f"number not allowed: {n}" for n in sorted(bad_nums)]
+    # A severity score is the patient's own judgement, not a case fact: "out of ten?" -> "about a four".
+    # Blocking it made every patient dodge the pain score (Haiku doctor stress test, 2026-11-28).
+    ok_nums |= numbers((question or "").lower())     # echoing the doctor's own number is not inventing one
+    if SCALE_Q.search(question or ""):
+        ok_nums |= {str(n) for n in range(11)}
+    problems = [f"number not allowed: {n}" for n in sorted(numbers(reply_low) - ok_nums - IGNORE_NUMS)]
     # His feelings (e.g. tired) are part of the case; so is a word the doctor just used: "Any vomiting?"
     # -> "Threw up once" may echo it (round 11 flagged "vomit" and "sleep" answered back to the doctor).
     known = case_text(case) + " " + _inner_life_text(case.get("id", "")) + " " + (question or "").lower()
@@ -190,16 +182,11 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     return problems
 
 
-def repair(reply: str, case: dict, allowed: list[dict], said: dict | None = None, question: str = "",
-           zone: str | None = None, kind: str | None = None) -> str:
-    """Keep the sentences that pass the zone-1 checks, drop the rest. Better than a canned fallback: a life answer with
-    one invented medical sentence keeps its life. '' if nothing passes."""
-    kept = [x.strip() for x in _SENT_RE.findall(reply or "")
-            if x.strip() and not validate(x, case, allowed, said, question, zone, kind)]
-    return " ".join(kept)
-
-
-AGAIN = ["Sorry, I lost my thread there.", "Hm. Give me a second.", "Sorry, what was I saying?", "Right. Er... sorry."]   # claim nothing
+# Safe non-answers. None may claim an earlier statement ("I told you", "like I said"): when nothing was said,
+# the patient invents a past (Haiku doctor stress test, 2026-11-28).
+AGAIN = ["Hm. Hard to say, really.", "I'm not sure how to put it.", "Sorry, let me think about that.",
+         "Not sure, honestly.", "Hm. I couldn't tell you exactly."]
+SCALE_Q = re.compile(r"(?i)\b(scale|out of (ten|10)|(0|1|one|zero) to (10|ten)|rate (it|the|your))\b")
 
 
 def fallback(allowed: list[dict], already: set[str] | None = None) -> str:

@@ -5,6 +5,20 @@ One page for anyone picking this up. Owner of voice + demo: Kartik (Person A). B
 open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./container.bash --test`
 (81 pass). Final Devpost deadline: **Sun 29.11, 10:00** (registration done).
 
+## Architecture diagram
+
+**For the 3-minute pitch:** [architecture-pitch.png](architecture-pitch.png) (5 boxes; the engine box shows example trust bars with tier thresholds;
+source `scripts/arch_pitch.py`). The challenge asks for a live demo (video backup allowed) and at most a slide or
+two or a quick architecture sketch, all within 3 minutes.
+
+**Full implementation:**
+
+![VIP architecture](architecture.png)
+
+Whole implementation on one page: browser, backend, OpenAI, case data, and the offline pipeline; ①–④ show one
+live voice turn. Source: `scripts/arch_diagram.py` → `architecture.svg` (edit the boxes there when the code
+changes); the PNG is the SVG rendered at 2× in Chromium.
+
 ## What the app does now
 
 | Layer | What | Code | Status |
@@ -20,6 +34,7 @@ open http://localhost:8000 in Chrome (Ctrl+Shift+R after updates). Tests: `./con
 | Inner life | First-person lived moment; every feeling cites a case fact; hidden facts only as feelings | `vip/inner_life.py`, `vip/data/inner_life.json` | |
 | Memory | Returning patient remembers the doctor (teacher Visit switch: first / remembered / after good / after bad); trust graded on gain; "will remember that" toast | `vip/memory.py` | simulated |
 | Avatar | Talking-head / 3D avatar work by a separate concurrent process | `vip/avatar.py`, `web/avatar-*.js` | not reviewed by this session |
+| Lip-sync (2026-11-28) | Live replies: Realtime transcript deltas -> English G2P -> 15 Oculus visemes (`textToVisemeUnits`), cursor clocked by the playing audio (time-domain RMS voicing; holds at word starts in pauses, snaps to punctuation, adapts rate). Formant guess only while no text is queued. Checked on TTS audio: phrase starts within ~0.1 s, end within 0.07 s. Lower lip fix: `mouthClose` capped at the open jaw (on a shut jaw it pushed the lower lip up to the nose on M/B/P), PP/FF press/roll companions reduced | `web/avatar-3d.js`, `web/avatar-sdk.js` (`pushSpeechText`/`endSpeechText`/`resetSpeechText`), `web/app.js` | browser-tested, not in pytest |
 | Persona casting | A shared case is cast onto each persona: own identity, pronouns, life details (`persona_cases.json`); medical facts unchanged | `vip/casting.py`, `tests/test_casting.py` | stress-tested (rounds 11–14) |
 | Second case | Female patient: Grete Hoffmann, 76, heart failure (case `heart_failure`, persona `proud_widow`, voice sage). Pick "Proud widow (Grete, 76)" in the Patient dropdown; each persona names its case, the page sends it | `vip/data/case_heart_failure.json`, `tests/test_case_heart_failure.py` | tested (92 pass) |
 | Evaluation | Naturalness vs PriMock57 (words/turn, fillers, filler openers, short turns, gap); 6-doctor stress harness with judge | `vip/naturalness.py`, `scripts/naturalness.py`, `scripts/stress_sim.py` | verified |

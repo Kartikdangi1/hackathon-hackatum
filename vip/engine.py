@@ -123,15 +123,8 @@ class EngineState:
     asked_q: list = field(default_factory=list)
     warm: int = 0
     last: list = field(default_factory=list)
-    # mood machine (vip/mood.py)
-    mood: int = 0
-    grudge: int = 0
-    cold: int = 0
-    cool: int = 0
-    rude: int = 0
-    warned: bool = False
-    left: bool = False
-    leave_reason: str = ""
+    strikes: int = 0
+    walked_out: bool = False
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "EngineState":
@@ -364,7 +357,7 @@ def _mood_out(st: EngineState, patient: str) -> dict:
 
 
 def turn(case: dict, patient: str, state: dict | None, question: str, interrupted: bool = False,
-         rng: random.Random | None = None, fresh: str | None = None) -> dict:
+         rng: random.Random | None = None, reply_gap_ms: int | None = None) -> dict:
     """One doctor turn -> what the patient may say. Pure function of its inputs (rng is unused, kept
     for callers). `fresh` = only the words the doctor has added since the last turn that was applied (the
     live client joins fragments into `question`); the mood machine counts those, never the joined text."""
@@ -381,13 +374,12 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     jargon = case["vocabulary"]["does_not_understand"]
     feats = delivery.features(q_strip, jargon)
     d, why = trust_delta(question, interrupted, jargon, _feats=feats, _q_low=q_strip)
-    f_low = (fresh if fresh is not None else question).lower()
-    insult = bool(INSULT.search(f_low))
-    hostile = (not insult) and bool(JUDGEMENT.search(MILD.sub(" ", f_low)))
-    mood.advance(st, fresh if fresh is not None else question, insult=insult, judged=hostile)
-    if insult:
-        d -= mood.EXTRA_TRUST_LOSS
-        why.append("insult")
+    # 007 First Light timing mechanic: awkward long silence (>7 s) right after a vulnerable Tier-3 confession
+    if reply_gap_ms is not None and reply_gap_ms > 7000 and any(
+        f["tier"] == 3 and f["id"] in st.last for f in case["facts"]
+    ):
+        d -= 0.03
+        why.append("awkward silence")
     st.trust = round(min(1.0, max(0.0, st.trust + d)), 3)
     if st.left:
         st.turn += 1
@@ -408,12 +400,42 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     # A good doctor bundles questions ("smoke or drink? and your family?"): allow one fact per ask, max 4.
     cap = min(4, max(MAX_FACTS_PER_TURN, asks.count("?") + len(_ALSO_ABOUT_RE.findall(asks))))
     followed_set = set(followed)
-    touched = ([(fid, 1.0) for fid in followed] +
-               [t for t in tagged if t[0] not in followed_set])[:cap]
+    all_touched = ([(fid, 1.0) for fid in followed] +
+                   [t for t in tagged if t[0] not in followed_set])
+    touched = all_touched[:cap]
+    # Topics asked about beyond the cap are not answered this turn, but they must still be held back
+    # (vague cover line), never left open: the model then denied real facts ("no weight loss", round 15).
+    overflow = [fid for fid, _ in all_touched[cap:]]
     # Two warm questions in a breath are not an interrogation; three, or two cold ones, are.
     warm_now = bool(WARM.search(q_low))
     judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or q_low.count("?") > 2))
     st.warm = 0 if judged else st.warm + warm_now
+
+    # Mood machine & walk-out enforcement (PWP exit.warning_line / exit.line)
+    if "judgement" in why:
+        st.strikes += 1
+    elif warm_now and st.strikes > 0:
+        st.strikes = max(0, st.strikes - 1)
+
+    p_doc: dict = {}
+    try:
+        p_doc = prompts.persona("patients", patient)
+    except KeyError:
+        pass
+    exit_cfg = p_doc.get("exit") or {}
+    exit_action = None
+    exit_line = ""
+    if st.walked_out or st.strikes >= 3:
+        st.walked_out = True
+        exit_action = "walkout"
+        exit_line = exit_cfg.get("line") or "Right. I'm not doing this. I'll find another doctor."
+    elif st.strikes == 2 and "judgement" in why:
+        exit_action = "warn"
+        exit_line = exit_cfg.get("warning_line") or "One more like that and I'm off."
+
+    mood = "tense" if (st.trust < 0.25 or st.strikes >= 1) else ("open" if st.trust >= 0.62 else "baseline")
+    mood_band = (p_doc.get("delivery_bands") or {}).get(mood, "")
+
     key = " ".join(sorted(set(_WORD_RE.findall(q_low)) - FILLER))
     leading = bool(LEADING.search(q_low) or (CLAIM.search(q_low) and not REQUEST.search(q_low)))
     clean = not (judged or "jargon" in why or interrupted or leading or DEMAND.search(q_low)) and st.mood < mood.IRRITATED
@@ -425,19 +447,21 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks") and f["id"] not in touched_ids]
             touched = (touched + extra)[:cap]
     allowed, withheld = [], []
-    for fid, _ in touched:
-        g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean,
-                 direct=bool(SPECIFIC.search(q_low)) and not PUSH.search(q_low) and new)
-        if st.mood >= mood.ANGRY and st.said.get(fid) != "true":
-            g = "withhold"                                  # an angry patient gives nothing new
-        st.asked[fid] = st.asked.get(fid, 0) + 1
-        if g == "withhold":
-            withheld.append(fid)
-        else:
-            text = facts[fid]["minimised"] if g == "minimised" else facts[fid]["value"]
-            allowed.append({"id": fid, "variant": g, "text": text})
-            if st.unlocked.get(fid) != "true":
-                st.unlocked[fid] = g
+    if not st.walked_out:
+        for fid, _ in touched:
+            g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
+            st.asked[fid] = st.asked.get(fid, 0) + 1
+            if g == "withhold":
+                withheld.append(fid)
+            else:
+                text = facts[fid]["minimised"] if g == "minimised" else facts[fid]["value"]
+                allowed.append({"id": fid, "variant": g, "text": text})
+                if st.unlocked.get(fid) != "true":
+                    st.unlocked[fid] = g
+    if not st.walked_out:
+        for fid in overflow:
+            if fid not in withheld and not st.unlocked.get(fid):
+                withheld.append(fid)
     hidden = [fid for fid, _ in touched if facts[fid]["tier"] >= 2]
     if touched:
         st.last = hidden
@@ -454,37 +478,21 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     else:
         proximity, zone = "off-case", "life"                                  # zone 2: everyday life, free
     st.turn += 1
-    mood_note = mood.directive(st, patient)
-    if st.mood >= mood.ANGRY:
-        st.warned = True                                    # the one warning is offered once
-    return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "zone": zone, "kind": kind, "left": False,
-            "trust_delta": round(d, 3), "why": why, "mood": _mood_out(st, patient),
-            "note": note(allowed, withheld, proximity, facts, case, leading, why, question, mood_note,
-                         kind=kind, zone=zone, patient=patient, st=st, vec=v, heard=heard),
-            "state": _state_dict(st)}
-
-
-def _reaction_line(kind: str, heard: str, patient: str, st, vec: dict | None) -> str:
-    """What the doctor just DID, in one line; the character reacts (persona: how_they_react, motives). No reactions table."""
-    if kind == "explanation":
-        grave = bool(CONCERNING.search(acts.normalized(heard)))
-        return "The doctor offers an explanation" + (" that sounds worrying." if grave else ".") + " React to it as you would; don't list your symptoms again."
-    if kind == "reassurance":
-        return "The doctor reassures you. React to it as you would; don't list your symptoms again."
-    if kind == "summary":
-        return "The doctor sums up what you said. If a detail is wrong, correct it; add nothing new."
-    if kind == "instruction":
-        return "The doctor announces a plan or a test. React as you would, and ask what you would really want to know; don't list your symptoms again."
-    if kind == "invite":
-        qs = persona_spec.will_ask(patient)
-        return "The doctor invites your questions." + (f" You would ask one or two of: {'; '.join(qs)}." if qs else "")
-    if kind == "repeat":
-        return "The doctor asks you to repeat or did not hear: say it again in different words."
-    if kind == "backchannel":
-        return "That was only a sound of acknowledgement: a word or nothing."
-    if kind == "unclear":
-        return "You could not make that out: 'Sorry, what?' and nothing else, and not your opening line."
-    return "The doctor made a remark rather than asking a question. React as you would; don't list your symptoms again."
+    st_dict = {
+        "trust": st.trust, "unlocked": dict(st.unlocked), "said": dict(st.said),
+        "asked": dict(st.asked), "turn": st.turn, "asked_q": list(st.asked_q),
+        "warm": st.warm, "last": list(st.last), "strikes": st.strikes, "walked_out": st.walked_out,
+    }
+    turn_note = note(allowed, withheld, proximity, facts, case, leading, why, question)
+    if mood_band:
+        turn_note += f"\n- Vocal mood ({mood}): {mood_band}"
+    if exit_action == "warn":
+        turn_note += f'\n- WARNING: You have had enough of being spoken to like this. Say something close to: "{exit_line}" and reveal nothing new.'
+    elif exit_action == "walkout":
+        turn_note = f'The patient is walking out of the consultation. Say ONLY: "{exit_line}"'
+    return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
+            "why": why, "mood": mood, "exit_action": exit_action, "exit_line": exit_line,
+            "note": turn_note, "state": st_dict}
 
 
 def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict, leading: bool = False,
@@ -524,12 +532,18 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
     if "judgement" in (why or []):
         parts.append("The doctor was rude: react the way you do under pressure, short, nothing new.")
     if leading:
-        parts.append("The doctor is putting words in your mouth: don't just agree; say what is actually so.")
-    if mood_note:
-        parts.append(mood_note)
-    if st is not None and st.turn >= 2:
-        parts.append("(Your opening line is already said.)")
-    parts.append("Medical facts: only those above, or ones you have already said.")
+        parts.append("- The student is putting words in your mouth. Do not agree or repeat their summary as "
+                     "true. If it gets your name, age, or something you already said wrong, correct that "
+                     "plainly with the true version (\"No, I still smoke.\"); otherwise say you would not put "
+                     "it like that. Add no new fact.")
+    if question.count("?") >= 2:
+        parts.append("- The doctor asked several things at once. Touch each one briefly, in order, within the "
+                     "rules above (a vague word is fine for anything you hold back); don't answer only one.")
+    parts.append("Say nothing medical beyond this list and what you already said earlier.")
+    parts.append("Never repeat a sentence you already said in this visit. If you deflect again, deflect "
+                 "differently or give a little more of the cover line, like a real person warming up.")
+    parts.append("Keep it short and spoken, like real patients: most replies under 12 words, many just a few; "
+                 "the odd 'uh' or 'um' where you'd hesitate. Several questions at once: answer briefly, not a list.")
     return "\n".join(parts)
 
 

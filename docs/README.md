@@ -15,6 +15,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [domain-background.md](02-context/domain-background.md): OSCE, SOCRATES, Calgary-Cambridge, VR-CoDES, real patient behaviour
 
 ## 03 Ideas: everything we considered
+- [avelios-winning-strategy.md](03-ideas/avelios-winning-strategy.md): challenge slides decoded, pipeline limits, results visit (SPIKES), FHIR export, extraction benchmark, ranked ideas, demo script
 - [why-standard-patients-fail.md](03-ideas/why-standard-patients-fail.md): hidden assumptions, sycophancy, prior art
 - [first-principles-concepts.md](03-ideas/first-principles-concepts.md): canon-locked patient, case closure, write-once ledger, adversarial benchmark
 - [research-log-architectures.md](03-ideas/research-log-architectures.md): PALIMPSEST, EPISTEME & CHRONOS, VITA, PROOF, RL self-play, vision and the EU AI Act
@@ -62,10 +63,8 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 06 Prototype
 - [current-version.md](06-prototype/current-version.md): **start here: what the app does now, key numbers, session timeline, open items**
-- [stress-test.md](06-prototype/stress-test.md): 6 doctor bots (rude → empathetic) × 6 rounds against the patient engine: results, bugs fixed, limits
-- [combined-personas.md](06-prototype/combined-personas.md): branch `combined-personas`: Kartik's engine + Samarth's persona work, three-zone anti-bot fix, rules removed/loosened, novelty numbers
-- [lean-personas.md](06-prototype/lean-personas.md): character-not-rulebook rewrite: what moved into code, rules removed, before/after numbers, off-script answers
-- [animated-patient.md](06-prototype/animated-patient.md): branch `feature/animated-patient`: photoreal lip-synced patient (Ampixa TalkingHead), setup, measured numbers, limitations
+- [stress-test.md](06-prototype/stress-test.md): 7 doctor bots (rude, confused, trickster … empathetic) + Haiku doctor agents against the patient engine: results, bugs fixed, limits
+- [persona-contrast.md](06-prototype/persona-contrast.md): same 8 doctor lines to four chest-pain personas, style markers measured
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
 
 ## 07 Submission

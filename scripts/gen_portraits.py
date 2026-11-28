@@ -25,6 +25,8 @@ PEOPLE = {
                  "light stubble, mild forehead lines and crow's feet, slightly tired eyes, average build, plain navy polo shirt.",
     "female_45": "A 45-year-old woman of Turkish-German heritage, shoulder-length dark brown hair tied back, "
                  "faint smile lines, light olive skin, plain grey cardigan over a white top.",
+    "female_34": "A 34-year-old Italian woman, primary school teacher, wavy dark brown hair tied back in a low ponytail, "
+                 "warm brown eyes, light olive skin, a few freckles, friendly but slightly tired look, plain mustard-yellow knit jumper.",
     "female_76": "A 76-year-old white German woman, short soft white hair, natural deep wrinkles, age spots, "
                  "thin lips, kind but worried eyes, plain lilac blouse.",
 }

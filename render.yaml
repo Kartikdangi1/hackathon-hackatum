@@ -1,0 +1,24 @@
+# Render Blueprint: 1-click Docker deployment for VIP (Virtual Interview Patient)
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy steps:
+#   1. Connect this GitHub repo in Render -> New -> Blueprint
+#   2. Enter your capped OPENAI_API_KEY when prompted (never committed to git)
+#   3. Render builds .docker/Dockerfile and gives you https://<service>.onrender.com
+#      (serves both the Student/Teacher web UI and the /api/* backend over HTTPS).
+
+services:
+  - type: web
+    name: vip-virtual-patient
+    runtime: docker
+    dockerfilePath: ./.docker/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: VIP_CORS_ORIGINS
+        value: https://kartikdangi1.github.io
+      - key: PORT
+        value: "8000"
