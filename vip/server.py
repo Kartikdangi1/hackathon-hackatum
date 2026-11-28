@@ -21,7 +21,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import delivery, inner_life, llm, prompts
+from vip import delivery, inner_life, llm, memory, prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -85,6 +85,8 @@ class Live(BaseModel):
     threshold: float = 0.6      # server_vad: 0..1, higher ignores more background noise and echo
     eagerness: str = "high"     # semantic_vad: low | medium | high | auto
     noise: str = "near_field"   # mic noise reduction: near_field (headset) | far_field (laptop) | off
+    visit: str = "fresh"        # fresh | remembered | good | bad (teacher difficulty, vip/memory.py)
+    doctor: str = "student"     # whose memory: the student's name
 
 
 def _messages(history: list[dict], me: str) -> list[dict]:
@@ -113,6 +115,7 @@ def config() -> dict:
     return {"fake": llm.text_fake(),            # text turns are offline stubs
             "openai_voice": not llm.fake(),     # False -> browser speech recognition + synthesis
             "text_provider": text["provider"], "text_model": text["model"],
+            "patient_name": case["identity"]["name"].split()[0],
             "case": {"id": case["id"], "title": case["title"],
                      "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in case["facts"]]},
             "patients": [{k: x[k] for k in ("id", "label")} for x in p["patients"]],
@@ -188,12 +191,42 @@ async def realtime_session(lv: Live) -> dict:
     if vad:
         vad |= {"create_response": lv.auto_respond, "interrupt_response": lv.auto_respond}
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
-    instructions = (prompts.patient_instructions(case, p) + VOICE_RULES
+    mem = memory.resolve(lv.visit, lv.case, lv.patient, lv.doctor)
+    mem_block, trust_start = memory.block(mem, case)
+    instructions = (prompts.patient_instructions(case, p) + VOICE_RULES + mem_block
                     + inner_life.block(lv.case, lv.patient)
                     + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
-            "transcribe_prompt": llm.TRANSCRIBE_PROMPT}  # the client drops transcripts that echo it
+            "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
+            "visit": lv.visit if (mem or lv.visit == "fresh") else "fresh",  # "remembered" w/o memory -> fresh
+            "trust_start": trust_start}                  # None = persona default
+
+
+class VisitRecord(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    doctor: str = "student"
+    trust_start: float | None = None
+    trust_end: float
+    facts: list[str] = []          # fact ids disclosed this visit
+    doctor_lines: list[str] = []   # the doctor's transcribed turns
+    interruptions: int = 0
+
+
+@app.post("/api/memory")
+def memory_save(r: VisitRecord) -> dict:
+    """Save how this visit went, for the patient's next visit with this doctor."""
+    jargon = _jargon(r.case)
+    rec = {"trust_start": r.trust_start, "trust_end": round(r.trust_end, 3), "facts": r.facts,
+           "behaviour": memory.summarise(r.doctor_lines, r.interruptions, jargon)}
+    path = memory.save(r.case, r.patient, r.doctor, rec)
+    return {"saved": path.name, **rec}
+
+
+@app.get("/api/memory")
+def memory_get(case: str = "chest_pain", patient: str = "downplayer", doctor: str = "student") -> dict:
+    return {"memory": memory.load(case, patient, doctor)}
 
 
 class VoicePlan(BaseModel):

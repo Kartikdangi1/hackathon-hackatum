@@ -1,0 +1,582 @@
+{
+  "size": 768,
+  "bg_hex": "#1b2436",
+  "portraits": {
+    "male_26": {
+      "url": "/static/avatars/male_26.webp",
+      "gender": "male",
+      "anchor_age": 26,
+      "landmarks": {
+        "left_eye": {
+          "center": [
+            0.3932,
+            0.3763
+          ],
+          "inner": [
+            0.4433,
+            0.3803
+          ],
+          "outer": [
+            0.3431,
+            0.3783
+          ],
+          "upper_lid": 0.3595,
+          "lower_lid": 0.3917,
+          "iris_r": 0.018
+        },
+        "right_eye": {
+          "center": [
+            0.5977,
+            0.3333
+          ],
+          "inner": [
+            0.5476,
+            0.3373
+          ],
+          "outer": [
+            0.6477,
+            0.3353
+          ],
+          "upper_lid": 0.3166,
+          "lower_lid": 0.3488,
+          "iris_r": 0.018
+        },
+        "brows": {
+          "y": 0.3177,
+          "left_inner": [
+            0.4362,
+            0.3237
+          ],
+          "left_arch": [
+            0.383,
+            0.3107
+          ],
+          "left_outer": [
+            0.3319,
+            0.3277
+          ],
+          "right_inner": [
+            0.5547,
+            0.3237
+          ],
+          "right_arch": [
+            0.6079,
+            0.3107
+          ],
+          "right_outer": [
+            0.659,
+            0.3277
+          ]
+        },
+        "nose": {
+          "bridge": [
+            0.4954,
+            0.3875
+          ],
+          "tip": [
+            0.4954,
+            0.5341
+          ],
+          "base_y": 0.5521,
+          "half_w": 0.0491
+        },
+        "mouth": {
+          "center": [
+            0.4954,
+            0.6576
+          ],
+          "half_w": 0.0695,
+          "upper_lip_h": 0.032,
+          "lower_lip_h": 0.015
+        },
+        "head": {
+          "crown_y": 0.2474,
+          "chin_y": 0.7461,
+          "head_half_w": 0.1035,
+          "jaw_half_w": 0.237,
+          "neck_y": 0.8361
+        }
+      }
+    },
+    "male_58": {
+      "url": "/static/avatars/male_58.webp",
+      "gender": "male",
+      "anchor_age": 58,
+      "landmarks": {
+        "left_eye": {
+          "center": [
+            0.401,
+            0.3906
+          ],
+          "inner": [
+            0.4492,
+            0.3946
+          ],
+          "outer": [
+            0.3529,
+            0.3926
+          ],
+          "upper_lid": 0.3745,
+          "lower_lid": 0.4055,
+          "iris_r": 0.0173
+        },
+        "right_eye": {
+          "center": [
+            0.5977,
+            0.3893
+          ],
+          "inner": [
+            0.5495,
+            0.3933
+          ],
+          "outer": [
+            0.6458,
+            0.3913
+          ],
+          "upper_lid": 0.3732,
+          "lower_lid": 0.4042,
+          "iris_r": 0.0173
+        },
+        "brows": {
+          "y": 0.3581,
+          "left_inner": [
+            0.4423,
+            0.3641
+          ],
+          "left_arch": [
+            0.3912,
+            0.3511
+          ],
+          "left_outer": [
+            0.3421,
+            0.3681
+          ],
+          "right_inner": [
+            0.5564,
+            0.3641
+          ],
+          "right_arch": [
+            0.6075,
+            0.3511
+          ],
+          "right_outer": [
+            0.6566,
+            0.3681
+          ]
+        },
+        "nose": {
+          "bridge": [
+            0.4993,
+            0.4214
+          ],
+          "tip": [
+            0.4993,
+            0.5067
+          ],
+          "base_y": 0.5247,
+          "half_w": 0.0472
+        },
+        "mouth": {
+          "center": [
+            0.4993,
+            0.6159
+          ],
+          "half_w": 0.0931,
+          "upper_lip_h": 0.0169,
+          "lower_lip_h": 0.026
+        },
+        "head": {
+          "crown_y": 0.0156,
+          "chin_y": 0.7591,
+          "head_half_w": 0.2533,
+          "jaw_half_w": 0.1823,
+          "neck_y": 0.8491
+        }
+      }
+    },
+    "male_76": {
+      "url": "/static/avatars/male_76.webp",
+      "gender": "male",
+      "anchor_age": 76,
+      "landmarks": {
+        "left_eye": {
+          "center": [
+            0.4023,
+            0.3893
+          ],
+          "inner": [
+            0.4502,
+            0.3933
+          ],
+          "outer": [
+            0.3545,
+            0.3913
+          ],
+          "upper_lid": 0.3733,
+          "lower_lid": 0.4041,
+          "iris_r": 0.0172
+        },
+        "right_eye": {
+          "center": [
+            0.5977,
+            0.3906
+          ],
+          "inner": [
+            0.5498,
+            0.3946
+          ],
+          "outer": [
+            0.6455,
+            0.3926
+          ],
+          "upper_lid": 0.3746,
+          "lower_lid": 0.4054,
+          "iris_r": 0.0172
+        },
+        "brows": {
+          "y": 0.3581,
+          "left_inner": [
+            0.4434,
+            0.3641
+          ],
+          "left_arch": [
+            0.3926,
+            0.3511
+          ],
+          "left_outer": [
+            0.3438,
+            0.3681
+          ],
+          "right_inner": [
+            0.5566,
+            0.3641
+          ],
+          "right_arch": [
+            0.6074,
+            0.3511
+          ],
+          "right_outer": [
+            0.6562,
+            0.3681
+          ]
+        },
+        "nose": {
+          "bridge": [
+            0.5,
+            0.4212
+          ],
+          "tip": [
+            0.5,
+            0.5028
+          ],
+          "base_y": 0.5208,
+          "half_w": 0.0469
+        },
+        "mouth": {
+          "center": [
+            0.5,
+            0.6094
+          ],
+          "half_w": 0.0931,
+          "upper_lip_h": 0.0156,
+          "lower_lip_h": 0.038
+        },
+        "head": {
+          "crown_y": 0.0273,
+          "chin_y": 0.7448,
+          "head_half_w": 0.2617,
+          "jaw_half_w": 0.1842,
+          "neck_y": 0.8348
+        }
+      }
+    },
+    "female_26": {
+      "url": "/static/avatars/female_26.webp",
+      "gender": "female",
+      "anchor_age": 26,
+      "landmarks": {
+        "left_eye": {
+          "center": [
+            0.3984,
+            0.3698
+          ],
+          "inner": [
+            0.4482,
+            0.3738
+          ],
+          "outer": [
+            0.3487,
+            0.3718
+          ],
+          "upper_lid": 0.3531,
+          "lower_lid": 0.3851,
+          "iris_r": 0.0179
+        },
+        "right_eye": {
+          "center": [
+            0.6016,
+            0.3698
+          ],
+          "inner": [
+            0.5518,
+            0.3738
+          ],
+          "outer": [
+            0.6513,
+            0.3718
+          ],
+          "upper_lid": 0.3531,
+          "lower_lid": 0.3851,
+          "iris_r": 0.0179
+        },
+        "brows": {
+          "y": 0.3255,
+          "left_inner": [
+            0.4411,
+            0.3315
+          ],
+          "left_arch": [
+            0.3883,
+            0.3185
+          ],
+          "left_outer": [
+            0.3375,
+            0.3355
+          ],
+          "right_inner": [
+            0.5589,
+            0.3315
+          ],
+          "right_arch": [
+            0.6117,
+            0.3185
+          ],
+          "right_outer": [
+            0.6625,
+            0.3355
+          ]
+        },
+        "nose": {
+          "bridge": [
+            0.5,
+            0.4023
+          ],
+          "tip": [
+            0.5,
+            0.4781
+          ],
+          "base_y": 0.4961,
+          "half_w": 0.0488
+        },
+        "mouth": {
+          "center": [
+            0.5,
+            0.5677
+          ],
+          "half_w": 0.1056,
+          "upper_lip_h": 0.032,
+          "lower_lip_h": 0.015
+        },
+        "head": {
+          "crown_y": 0.2422,
+          "chin_y": 0.6641,
+          "head_half_w": 0.1068,
+          "jaw_half_w": 0.0755,
+          "neck_y": 0.7541
+        }
+      }
+    },
+    "female_45": {
+      "url": "/static/avatars/female_45.webp",
+      "gender": "female",
+      "anchor_age": 45,
+      "landmarks": {
+        "left_eye": {
+          "center": [
+            0.3958,
+            0.3802
+          ],
+          "inner": [
+            0.4466,
+            0.3842
+          ],
+          "outer": [
+            0.3451,
+            0.3822
+          ],
+          "upper_lid": 0.3632,
+          "lower_lid": 0.3958,
+          "iris_r": 0.0182
+        },
+        "right_eye": {
+          "center": [
+            0.6029,
+            0.3789
+          ],
+          "inner": [
+            0.5521,
+            0.3829
+          ],
+          "outer": [
+            0.6536,
+            0.3809
+          ],
+          "upper_lid": 0.3619,
+          "lower_lid": 0.3945,
+          "iris_r": 0.0182
+        },
+        "brows": {
+          "y": 0.3424,
+          "left_inner": [
+            0.4393,
+            0.3484
+          ],
+          "left_arch": [
+            0.3855,
+            0.3354
+          ],
+          "left_outer": [
+            0.3337,
+            0.3524
+          ],
+          "right_inner": [
+            0.5594,
+            0.3484
+          ],
+          "right_arch": [
+            0.6132,
+            0.3354
+          ],
+          "right_outer": [
+            0.665,
+            0.3524
+          ]
+        },
+        "nose": {
+          "bridge": [
+            0.4993,
+            0.4127
+          ],
+          "tip": [
+            0.4993,
+            0.4768
+          ],
+          "base_y": 0.4948,
+          "half_w": 0.0497
+        },
+        "mouth": {
+          "center": [
+            0.4993,
+            0.6615
+          ],
+          "half_w": 0.0742,
+          "upper_lip_h": 0.032,
+          "lower_lip_h": 0.015
+        },
+        "head": {
+          "crown_y": 0.2513,
+          "chin_y": 0.7448,
+          "head_half_w": 0.1159,
+          "jaw_half_w": 0.2337,
+          "neck_y": 0.8348
+        }
+      }
+    },
+    "female_76": {
+      "url": "/static/avatars/female_76.webp",
+      "gender": "female",
+      "anchor_age": 76,
+      "landmarks": {
+        "left_eye": {
+          "center": [
+            0.3607,
+            0.3815
+          ],
+          "inner": [
+            0.4305,
+            0.3855
+          ],
+          "outer": [
+            0.2908,
+            0.3835
+          ],
+          "upper_lid": 0.3581,
+          "lower_lid": 0.403,
+          "iris_r": 0.0251
+        },
+        "right_eye": {
+          "center": [
+            0.6458,
+            0.3789
+          ],
+          "inner": [
+            0.576,
+            0.3829
+          ],
+          "outer": [
+            0.7157,
+            0.3809
+          ],
+          "upper_lid": 0.3555,
+          "lower_lid": 0.4004,
+          "iris_r": 0.0251
+        },
+        "brows": {
+          "y": 0.2812,
+          "left_inner": [
+            0.4206,
+            0.2873
+          ],
+          "left_arch": [
+            0.3464,
+            0.2742
+          ],
+          "left_outer": [
+            0.2751,
+            0.2913
+          ],
+          "right_inner": [
+            0.586,
+            0.2873
+          ],
+          "right_arch": [
+            0.6601,
+            0.2742
+          ],
+          "right_outer": [
+            0.7314,
+            0.2913
+          ]
+        },
+        "nose": {
+          "bridge": [
+            0.5033,
+            0.4258
+          ],
+          "tip": [
+            0.5033,
+            0.5276
+          ],
+          "base_y": 0.5456,
+          "half_w": 0.0684
+        },
+        "mouth": {
+          "center": [
+            0.5033,
+            0.6602
+          ],
+          "half_w": 0.097,
+          "upper_lip_h": 0.032,
+          "lower_lip_h": 0.015
+        },
+        "head": {
+          "crown_y": 0.237,
+          "chin_y": 0.7708,
+          "head_half_w": 0.123,
+          "jaw_half_w": 0.278,
+          "neck_y": 0.86
+        }
+      }
+    }
+  }
+}

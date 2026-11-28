@@ -24,7 +24,11 @@ Hard rule (matches the engine plan's "emotional cues tied to evidence facts"): e
 sensation must come from a case fact. He may *feel* more, he may never *invent* a symptom.
 Never step out of character ("as an AI ..."), never say he is simulated.
 
-## 2. Memory of how the doctor treated him (~2–3 h)
+## 2. Memory of how the doctor treated him (built 2026-11-28)
+
+Code: `vip/memory.py` (save/load in `logs/memory/`, presets, prompt block), `POST/GET /api/memory`,
+`visit`/`doctor` in `/api/realtime/session`, client: Visit switch, name field, trust meter, toast,
+auto-save on Stop. Tests: `tests/test_memory.py`.
 
 After each visit, store a relationship memory per doctor (student): trust at the end, what the
 doctor did (interrupted, jargon, empathy, rushed, summarised), what he already disclosed.

@@ -31,3 +31,5 @@ button:disabled { opacity:.4; cursor:default; }
 #facts li.leak { color: #ff6b6b; font-weight: 600; } #facts li.leak::after { content: " (leaked)"; }
 #ptt { width: 100%; padding: 18px; font-size: 16px; margin-top: 8px; }
 #ptt.on { background: #c0392b; color: #fff; }
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #222b3a;
+  color: #fff; padding: 10px 18px; border-radius: 8px; border-left: 3px solid var(--accent); font-style: italic; }

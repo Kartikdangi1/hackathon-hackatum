@@ -15,6 +15,15 @@
   <section class="controls">
     <label>Patient <select id="patient"></select></label>
     <label>Doctor (auto mode) <select id="doctor"></select></label>
+    <label>Your name (doctor) <input id="doctor_name" value="student" autocomplete="off"></label>
+    <label>Visit <small>(teacher: difficulty)</small>
+      <select id="visit">
+        <option value="fresh">first visit</option>
+        <option value="remembered">returning: remembers your last visit</option>
+        <option value="good">returning after a good visit (easier)</option>
+        <option value="bad">returning after a bad visit (harder)</option>
+      </select>
+    </label>
     <label>Talking
       <select id="turnmode">
         <option value="auto">hands-free (live demo)</option>
@@ -68,12 +77,15 @@
   <aside>
     <h2>Latency</h2>
     <p id="lat">–</p>
+    <h2>Trust <small>(graded on the gain)</small></h2>
+    <p id="trust">–</p>
     <h2>Tokens <small>(live voice, this page)</small></h2>
     <p id="tok">–</p>
     <h2>Facts disclosed <small>(live voice: tagged after each reply)</small></h2>
     <ul id="facts"></ul>
   </aside>
 </main>
+<div id="toast" hidden></div>
 <audio id="remote" autoplay></audio>
 <script src="/static/app.js"></script>
 </body>

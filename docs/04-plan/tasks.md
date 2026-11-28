@@ -57,7 +57,7 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
   costs credit) plus the live panel's perceived P50/P95.
 
 - [x] **Embodied first-person inner state** (2026-11-28): `vip/inner_life.py` + `vip/data/inner_life.json`, every feeling cites a case fact (test-enforced), persona-specific "how you carry it", in the live voice prompt. Not yet heard by ear. Roadmap §1.
-- [ ] **Memory of the doctor across visits + teacher difficulty switch** (~2–3 h): roadmap §2.
+- [x] **Memory of the doctor across visits + teacher difficulty switch** (2026-11-28): `vip/memory.py`, Visit switch (first / remembered / after good / after bad), auto-save on Stop, trust meter graded on gain, "will remember that" toast. Verified in simulation. Roadmap §2.
 - [ ] **Naturalness score vs PriMock57** (~1–2 h): roadmap §3.
 - [ ] Game mechanics (silence timer, doctor timing → trust, "will remember that", live trust meter):
   [../03-ideas/game-dialogue-mechanics.md](../03-ideas/game-dialogue-mechanics.md).

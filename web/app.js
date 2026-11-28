@@ -170,6 +170,7 @@ async function startLive() {
   const sess = await (await api("/api/realtime/session", {
     patient, vad: ptt ? "none" : $("vad").value, silence_ms: +$("silence").value,
     threshold: +$("threshold").value, noise: $("mic").value,
+    visit: $("visit").value, doctor: $("doctor_name").value,
   })).json();
   // On near-silent audio the transcriber sometimes returns its own hint text; never treat that as speech.
   const hint = (sess.transcribe_prompt || "").toLowerCase().slice(0, 30);
@@ -201,7 +202,11 @@ async function startLive() {
   // Per-reply delivery plan (vip/delivery.py via /api/voice/plan): opener, gap, prosody, length, trust.
   // Sent as a temporary system note right before response.create and deleted after the reply, so the
   // conversation context stays clean and no extra round trip to OpenAI is needed.
-  let voiceState = {}, planN = 0, liveDirective = null, prefetch = null, pending = "";
+  // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
+  let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : {}, planN = 0, liveDirective = null, prefetch = null, pending = "";
+  state.voice = { live: true, trustStart: sess.trust_start, trust: sess.trust_start, interruptions: 0, visit: sess.visit };
+  if (sess.visit && sess.visit !== "fresh") status(`Returning patient (${sess.visit}); trust starts at ${sess.trust_start}.`);
+  trustMeter();
   // Fetched as soon as the doctor stops (or presses Space): all 8 plans keyed by question features.
   // When the transcript arrives we only pick one locally, so planning adds nothing to the reply time.
   const fetchVariants = () => (prefetch = api("/api/voice/plan", { patient, state: voiceState, variants: true })
@@ -212,12 +217,17 @@ async function startLive() {
     const q = question.toLowerCase(), pt = pv.patterns;
     const key = [new RegExp(pt.sensitive, "i").test(q), new RegExp(pt.empathy, "i").test(q),
       pt.jargon.some((j) => q.includes(j.toLowerCase()))].map(Number).join("");
+    if (state.voice.trustStart == null) state.voice.trustStart = pv.traits?.trust_start ?? null;
     return pv.variants[key];
   };
   const respond = (plan) => {
     clearTimeout(hold); hold = null; pending = "";
     if (plan) {
+      const before = state.voice.trust ?? state.voice.trustStart;
       voiceState = plan.state;
+      state.voice.trust = plan.state.trust;
+      trustMeter();
+      if (before != null && Math.abs(plan.state.trust - before) >= 0.05) remember();
       liveDirective = `vd${++planN}`;
       send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
         content: [{ type: "input_text", text: plan.directive }] } });
@@ -257,7 +267,7 @@ async function startLive() {
           break;
         }
         say("doctor", ev.transcript.trim(), "you");
-        if (patientTalking) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); } // real barge-in
+        if (patientTalking) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); state.voice.interruptions++; } // real barge-in
         audio.volume = 1;
         pending = (pending + " " + ev.transcript.trim()).trim();      // unfinished parts join up
         if (kind === "incomplete") { status("Listening… (sounds unfinished)"); const q = pending; hold = setTimeout(() => respondAfterGap(q), HOLD_MS); }
@@ -312,7 +322,7 @@ async function startLive() {
     const down = () => {
       if (downAt) return;
       downAt = performance.now();
-      if (patientTalking || waiting) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); waiting = false; }
+      if (patientTalking || waiting) { send({ type: "response.cancel" }); send({ type: "output_audio_buffer.clear" }); waiting = false; if (patientTalking) state.voice.interruptions++; }
       send({ type: "input_audio_buffer.clear" });
       fetchVariants();
       track.enabled = true;
@@ -441,6 +451,34 @@ function stopAll() {
   if (state.pc) { state.pc.getSenders().forEach((s) => s.track && s.track.stop()); state.pc.close(); state.pc = null; }
   busy(false);
   status("Stopped.");
+  saveVisit();
+}
+
+// ---------- visit memory + trust meter (vip/memory.py, docs/04-plan/patient-realism-roadmap.md §2) ----------
+function trustMeter() {
+  const v = state.voice || {}, s = v.trustStart, n = v.trust ?? s;
+  if (s == null) { $("trust").textContent = "–"; return; }
+  const d = (n - s), sign = d >= 0 ? "+" : "";
+  // Students are graded on trust GAINED, so a hostile start (bad previous visit) never penalises them.
+  $("trust").textContent = `start ${s.toFixed(2)} → now ${n.toFixed(2)} (${sign}${d.toFixed(2)})`;
+}
+function remember() {
+  const t = $("toast");
+  t.textContent = `${state.cfg.patient_name || "The patient"} will remember that.`;
+  t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 2200);
+}
+async function saveVisit() {
+  const v = state.voice;
+  if (!v?.live) return;
+  v.live = false;
+  const lines = state.history.filter((h) => h.role === "doctor" && h.text !== "(enters)").map((h) => h.text);
+  if (lines.length < 2 || v.trust == null) return;                // nothing worth remembering
+  try {
+    const r = await (await api("/api/memory", { patient: $("patient").value, doctor: $("doctor_name").value,
+      trust_start: v.trustStart, trust_end: v.trust, facts: [...state.facts], doctor_lines: lines,
+      interruptions: v.interruptions })).json();
+    status(`Stopped. Visit remembered: next "returning" visit starts at trust ${r.trust_end}.`);
+  } catch { /* memory is optional */ }
 }
 
 async function save() {
