@@ -61,7 +61,7 @@ class Traits:
 class State:
     """What changes during the consultation. The client echoes it back each turn."""
     trust: float | None = None   # current trust; None -> Traits.trust_start. The patient engine
-                                 # (docs/04-plan/patient-engine-plan.md) will own it and send it here
+                                 # (docs/04-plan/patient-engine-from-resume-pipeline.md) will own it and send it here
     last_opener: str = ""
     turn: int = 0
     history: list = field(default_factory=list)  # last few openers, to avoid patterns

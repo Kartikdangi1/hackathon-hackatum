@@ -58,7 +58,7 @@ Sun 29.11, 10:00** (edits allowed until then) · pitches Sunday.
 
 ## P1: Saturday, engine and evaluation (B)
 
-- [ ] Patient engine per [patient-engine-plan.md](patient-engine-plan.md); send its trust and persona
+- [ ] Patient engine per [patient-engine-from-resume-pipeline.md](patient-engine-from-resume-pipeline.md); send its trust and persona
   vector to the voice via `state.trust` / `personas.json` (contract in
   [voice-persona-delivery.md](voice-persona-delivery.md)).
 

@@ -24,7 +24,6 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 04 Plan: what we are building
 - [voice-persona-delivery.md](04-plan/voice-persona-delivery.md): per-reply delivery plans from persona traits (varied openers, gaps, prosody); metrics contract
-- [patient-engine-plan.md](04-plan/patient-engine-plan.md): future patient engine borrowed from the resume pipeline (Kartik's plan, owner B)
 - [voice-noise.md](04-plan/voice-noise.md): mic cleaning before the model (RNNoise + gate), measurements, papers
 - [voice-turn-taking.md](04-plan/voice-turn-taking.md): live voice turn-taking design (noise gate, unfinished-sentence hold, barge-in)
 - [tasks.md](04-plan/tasks.md): **task board: what to do next, by priority and owner, with deadlines**

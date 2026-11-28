@@ -34,7 +34,7 @@ it picks one locally with patterns sent by the server (measured: transcript → 
 ## Integration contract (for metrics and the patient engine)
 
 `Traits` (0..1, stable per persona): `trust_start`, `bluff`, `vocabulary`, `openness` (names from
-[patient-engine-plan.md](patient-engine-plan.md)) plus delivery-only `anxiety`, `humour`,
+[patient-engine-from-resume-pipeline.md](patient-engine-from-resume-pipeline.md)) plus delivery-only `anxiety`, `humour`,
 `verbosity`, and `voice`, `delivery`.
 Layering: `voice_traits.json` ← the persona in `personas.json` (any Traits-named key, top level or
 under `"vector"`; `tts_instructions` → `delivery`) ← request `traits` overrides.
