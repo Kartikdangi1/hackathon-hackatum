@@ -99,7 +99,7 @@ function updateCoachPanel() {
   if (!tipsEl || !curCase) return;
   const tips = [];
   const docTurns = state.history.filter((h) => h.role === "doctor" && h.text !== "(enters)").length;
-  if (docTurns === 0) {
+  if (docTurns === 0 && $("visit")?.value !== "results") {
     tips.push("Start with an open question (\"What brings you in today?\") to establish rapport.");
     tips.push("Follow up gently on minimised answers and avoid unexplained medical jargon.");
   } else {
@@ -113,6 +113,16 @@ function updateCoachPanel() {
     if (missedT3.length) tips.push(`Hidden Tier-3 fears still locked: ${missedT3.map((f) => f.topic).join(", ")} (ask warmly about worries or family history).`);
     if (!missedT2.length && !missedT3.length && got > 0) tips.push("Excellent history-taking — you uncovered all hidden Tier-2 and Tier-3 clinical facts!");
     if (state.leaks.length) tips.push(`Note for evaluation: ${state.leaks.length} unasked leak(s) detected.`);
+  }
+  if ($("visit")?.value === "results") {
+    const cid = caseOf($("patient").value);
+    if (state.newsBrief?.case !== cid) {
+      state.newsBrief = { case: cid };
+      api(`/api/bad_news/${encodeURIComponent(cid)}`).then((r) => r.json()).then((b) => { state.newsBrief = b; updateCoachPanel(); }).catch(() => {});
+    } else if (state.newsBrief.result) {
+      tips.unshift(`<strong>Results to deliver:</strong> ${state.newsBrief.tests} showed that ${state.newsBrief.result}. Plan: ${state.newsBrief.plan}.`,
+        "Use SPIKES: Setting · Perception (what do they know?) · Invitation · Knowledge (warning shot, plain words) · Emotions (pause, name the feeling) · Strategy & summary.");
+    }
   }
   tipsEl.innerHTML = tips.map((t) => `<li>${t}</li>`).join("");
   if ($("coach-status")) {
@@ -1148,7 +1158,7 @@ async function runAuto() {
 // Text mode + auto demo go through the patient engine loop (gate -> LLM -> validator -> said ledger,
 // vip/engine_api.py); the engine's state is kept here and echoed back each turn.
 async function patientTurn(body) {
-  const j = await (await api("/api/engine/patient_turn", { ...body, state: state.gateText || {} })).json();
+  const j = await (await api("/api/engine/patient_turn", { ...body, visit: $("visit")?.value || "fresh", state: state.gateText || {} })).json();
   if (j.state) state.gateText = j.state;
   return j;
 }
@@ -1268,6 +1278,43 @@ addEventListener("pagehide", () => {
   if (hasDoctorTurn()) navigator.sendBeacon(apiUrl("/api/log"), new Blob([JSON.stringify(logPayload())], { type: "application/json" }));
 });
 
+// Breaking-bad-news debrief (vip/bad_news.py): SPIKES steps scored 0-2 with the student's own words as evidence.
+async function renderSpikes(patient) {
+  let box = $("db-spikes");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "db-spikes";
+    box.className = "postvisit-card";
+    $("db-postvisit").before(box);
+  }
+  box.innerHTML = "<div class='postvisit-head'><h4>🗣️ Breaking bad news · SPIKES</h4><span class='diff-tag'>scoring…</span></div>";
+  try {
+    const r = await (await api("/api/bad_news/score", { patient, history: state.history })).json();
+    const esc = (t) => String(t || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const rows = r.steps.map((s) => `<div class="pv-item"><strong><span>${s.name}</span><span class="pv-tag ${s.score === 2 ? "passed" : s.score === 1 ? "partial" : "missed"}">${s.score}/2</span></strong>`
+      + (s.evidence ? `<p>“${esc(s.evidence)}”</p>` : "") + (s.tip ? `<p><em>Next time:</em> ${esc(s.tip)}</p>` : "") + "</div>").join("");
+    const extra = [(r.jargon || []).length ? `Unexplained jargon: ${esc(r.jargon.join(", "))}` : "",
+      (r.false_reassurance || []).length ? `False reassurance: “${esc(r.false_reassurance[0])}”` : ""].filter(Boolean).map((t) => `<p>${t}</p>`).join("");
+    box.innerHTML = `<div class="postvisit-head"><h4>🗣️ Breaking bad news · SPIKES</h4><span class="diff-tag">${r.total}/${r.max}</span></div>`
+      + `<p style="margin:0;font-size:12.5px;color:var(--ink-soft);">${esc(r.headline)}</p>${extra}<div class="postvisit-list">${rows}</div>`;
+  } catch (err) {
+    box.innerHTML = `<p>SPIKES scoring failed: ${err.message}</p>`;
+  }
+}
+
+// Structured history extraction: the elicited facts as an HL7 FHIR R4 document bundle (vip/fhir.py).
+async function downloadFhir() {
+  const { patient } = sel();
+  const b = await (await api("/api/fhir/history", {
+    patient, facts: [...state.facts], said: state.gateText?.said || {},
+    student_diagnosis: $("dx-input")?.value?.trim() || "", doctor_name: $("doctor_name")?.value?.trim() || "Student Doctor",
+  })).json();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(b, null, 2)], { type: "application/fhir+json" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `vip-history-${patient}.fhir.json` });
+  a.click(); URL.revokeObjectURL(url);
+  status(`FHIR bundle exported: ${b.entry.length} resources, ${b.meta.tag[0].display}.`);
+}
+
 async function save() {
   const r = await (await api("/api/log", logPayload())).json();
   status(`Saved logs/${r.saved}`);
@@ -1318,7 +1365,7 @@ async function init() {
   if (qp.has("patient") && cfg.patients.some((p) => p.id === qp.get("patient"))) {
     $("patient").value = qp.get("patient");
   }
-  if (qp.has("visit") && ["fresh", "remembered", "good", "bad"].includes(qp.get("visit"))) {
+  if (qp.has("visit") && ["fresh", "remembered", "good", "bad", "results"].includes(qp.get("visit"))) {
     $("visit").value = qp.get("visit");
   }
 
@@ -1384,7 +1431,7 @@ async function init() {
     syncPersonaAndVisitPreview();
     if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
   };
-  $("visit").onchange = () => { if (state.mode === "idle") resetSession(); syncPersonaAndVisitPreview(); };
+  $("visit").onchange = () => { if (state.mode === "idle") resetSession(); syncPersonaAndVisitPreview(); updateCoachPanel(); };
 
   const guard = (fn) => () => fn().catch((err) => { status(err.message); busy(false); });
   $("live").onclick = guard(startLive);

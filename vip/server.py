@@ -26,7 +26,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
+from vip import avatar, bad_news, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -321,6 +321,9 @@ async def realtime_session(lv: Live) -> dict:
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
     mem = memory.resolve(lv.visit, lv.case, lv.patient, lv.doctor)
     mem_block, trust_start = memory.block(mem, case)
+    if lv.visit == "results":           # breaking-bad-news visit (vip/bad_news.py)
+        case = bad_news.cast(case, lv.patient)
+        mem_block = bad_news.block(case, lv.patient)
     # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
     # only when earned (vip/engine.py); then memory, inner life, delivery.
     base = engine.instructions(case, p) if lv.engine else prompts.patient_instructions(case, p)
@@ -330,7 +333,7 @@ async def realtime_session(lv: Live) -> dict:
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
-            "visit": lv.visit if (mem or lv.visit == "fresh") else "fresh",  # "remembered" w/o memory -> fresh
+            "visit": lv.visit if (mem or lv.visit in ("fresh", "results")) else "fresh",  # "remembered" w/o memory -> fresh
             "trust_start": trust_start,                  # None = persona default
             "said": {f: "true" for f in (mem or {}).get("facts", [])}}  # engine said ledger carries over
 

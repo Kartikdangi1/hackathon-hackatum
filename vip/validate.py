@@ -68,6 +68,7 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     reply_low = (reply or "").lower()
     # A severity score is the patient's own judgement, not a case fact: "out of ten?" -> "about a four".
     # Blocking it made every patient dodge the pain score (Haiku doctor stress test, 2026-11-28).
+    ok_nums |= numbers((question or "").lower())     # echoing the doctor's own number is not inventing one
     if SCALE_Q.search(question or ""):
         ok_nums |= {str(n) for n in range(11)}
     problems = [f"number not allowed: {n}" for n in sorted(numbers(reply_low) - ok_nums - IGNORE_NUMS)]
