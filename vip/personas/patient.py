@@ -71,6 +71,11 @@ class PatientReply:
     classification_ms: float
     generation_ms: float
     first_token_ms: float | None
+    selected_facts: tuple[str, ...] = ()
+    initialization_ms: float = 0
+    validation_ms: float = 0
+    model_calls: int = 0
+    fallback: bool = False
 
 
 class Patient:
@@ -122,7 +127,8 @@ class Patient:
             return set(), result.first_token_ms
         return {item for item in ids if isinstance(item, str) and item in options}, result.first_token_ms
 
-    async def reply(self, utterance: str, state: PatientState, turn: int, *, closing: bool = False) -> PatientReply:
+    async def reply(self, utterance: str, state: PatientState, turn: int, *, closing: bool = False,
+                    portray: bool = True, classify_unknown: bool = True) -> PatientReply:
         start = perf_counter()
         question = normalized(utterance)
         blocked = any(contains(question, phrase) for phrase in BLOCKED)
@@ -157,7 +163,7 @@ class Patient:
             "tell me why you", "tell me what brings you", "tell me what s been happening",
         ))
         first = None
-        if asked and not (matched or beliefs or introductions or opening or closing or blocked):
+        if classify_unknown and asked and not (matched or beliefs or introductions or opening or closing or blocked):
             matched, first = await self._route_paraphrase(utterance, turn)
         classification_ms = (perf_counter() - start) * 1000
         generation_start = perf_counter()
@@ -182,7 +188,7 @@ class Patient:
         clauses = [self.case.chief_complaint] if opening and not blocked and not closing else []
         for fact in facts:
             # Uncertainty is stable across repeated questions and authored alongside the canonical answer.
-            answer = fact.uncertain if style == "forgetful" and fact.uncertain else fact.answer
+            answer = fact.uncertain if portray and style == "forgetful" and fact.uncertain else fact.answer
             if answer:
                 clauses.append(answer)
         identity_clauses = introductions[:self.persona.max_facts - len(facts)]
@@ -208,12 +214,12 @@ class Patient:
                 clauses = ["I'm not sure how to answer that. Could you ask me a little differently?"]
             else:
                 clauses = ["Okay."]
-        elif rapport < 0 and style in {"anxious", "frustrated"}:
+        elif portray and rapport < 0 and style in {"anxious", "frustrated"}:
             clauses[0] = "I'm trying to explain. " + clauses[0]
-        elif style == "talkative":
+        elif portray and style == "talkative":
             prefix = ("Well, let me think. ", "", "Oh, right. ")[(turn - 1) % 3]
             clauses[0] = prefix + clauses[0]
-        elif not softened and PREFIX[style]:
+        elif portray and not softened and PREFIX[style]:
             clauses[0] = PREFIX[style] + clauses[0]
 
         return PatientReply(
@@ -221,4 +227,6 @@ class Patient:
             PatientState(private, state.disclosed | {fact.id for fact in facts},
                          state.beliefs_expressed | expressed, rapport),
             classification_ms, (perf_counter() - generation_start) * 1000, first,
+            tuple(fact.id for fact in facts),
+            model_calls=int(first is not None),
         )

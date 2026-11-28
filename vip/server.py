@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import time
+from uuid import uuid4
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -20,7 +21,8 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import llm, prompts
+from vip import llm, memory, prompts
+from vip.realtime_config import TUNING, turn_detection
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -49,9 +51,24 @@ class Tag(BaseModel):
 class Live(BaseModel):
     case: str = "chest_pain"
     patient: str = "downplayer"
-    silence_ms: int = 600
-    eagerness: str = "auto"  # semantic VAD: low | medium | high | auto
-    vad: str = "semantic_vad"
+    silence_ms: int | None = None      # overrides vip/realtime_config.py (server_vad only)
+    eagerness: str | None = None       # semantic VAD: low | medium | high | auto
+    vad: str | None = None             # semantic_vad | server_vad
+
+
+class Ask(BaseModel):
+    session_id: str
+    question: str
+
+
+MEMORY: dict[str, memory.PatientMemory] = {}   # live sessions (in-memory, demo only)
+MEMORY_TOOL = {"type": "function", "name": TUNING["tool_name"],
+               "description": ("Look up what you remember and are willing to say about the doctor's question. "
+                               "Call it for every question or remark about your health, history, habits, family, "
+                               "medicines, worries or feelings. Pass the doctor's words as heard, not a paraphrase."),
+               "parameters": {"type": "object", "properties": {"question": {"type": "string",
+                              "description": "The doctor's words, as close as you heard them"}},
+                              "required": ["question"]}}
 
 
 def _messages(history: list[dict], me: str) -> list[dict]:
@@ -132,14 +149,36 @@ async def tag_facts(t: Tag) -> dict:
 
 @app.post("/api/realtime/session")
 async def realtime_session(lv: Live) -> dict:
-    case, p = prompts.load_case(lv.case), _persona("patients", lv.patient)
-    if lv.vad == "server_vad":
-        vad = {"type": "server_vad", "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
-    else:
-        vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
-    vad |= {"create_response": True, "interrupt_response": True}
-    secret = await llm.realtime_secret(prompts.patient_instructions(case, p), p["voice"], vad)
-    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"]}
+    over = {k: v for k, v in (("vad", lv.vad), ("semantic", {"eagerness": lv.eagerness} if lv.eagerness else None),
+                              ("server", TUNING["server"] | ({"silence_duration_ms": lv.silence_ms} if lv.silence_ms else {})))
+            if v}
+    try:
+        case, spec, init = memory.load(lv.case, lv.patient)
+    except FileNotFoundError as e:
+        raise HTTPException(404, f"unknown case or patient: {lv.case}/{lv.patient}") from e
+    mem = memory.PatientMemory(case, spec, init)
+    sid = uuid4().hex
+    MEMORY[sid] = mem
+    secret = await llm.realtime_secret(
+        prompts.persona_realtime_instructions(spec, init, "baseline"), spec["voice"]["name"],
+        turn_detection(over), tools=[MEMORY_TOOL], speed=spec["voice"]["speed"],
+        noise_reduction=TUNING["noise_reduction"])
+    return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": mem.opening(), "session_id": sid}
+
+
+@app.post("/api/patient/memory")
+def patient_memory(a: Ask) -> dict:
+    """The Realtime tool call: which facts may the patient say now? Pure code, no model call."""
+    mem = MEMORY.get(a.session_id)
+    if mem is None:
+        raise HTTPException(404, "unknown session")
+    before = memory.band(mem.rapport)
+    output = mem.tool_output(a.question)
+    res = {"output": output, "band": memory.band(mem.rapport), "facts": sorted(mem.disclosed)}
+    if res["band"] != before:   # rapport moved: new delivery instructions for the voice
+        res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, res["band"])
+        res["speed"] = mem.spec["voice"]["speed"]
+    return res
 
 
 @app.post("/api/log")

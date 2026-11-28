@@ -34,6 +34,7 @@ class SessionMetadata(Frozen):
     graph: bool
     max_turns: int
     initialization_ms: float = Field(ge=0)
+    patient_backend: str = "v0"
 
 
 class TurnRecord(Frozen):
@@ -61,6 +62,8 @@ class Consultation:
         limit = doctor.persona.max_turns if doctor else 20
         if max_turns is not None and not 1 <= max_turns <= 30:
             raise ValueError("max_turns must be between 1 and 30")
+        if claim := getattr(patient, "claim_session", None):
+            claim()
         self.patient = patient
         self.doctor = doctor
         self.public_case = patient.case.public()
@@ -76,13 +79,14 @@ class Consultation:
             patient_id=patient.persona.id,
             doctor_id=doctor.persona.id if doctor else None,
             config_sha256=sha256("\n".join(configs).encode()).hexdigest(),
-            patient_model=patient.provider.model if patient.provider else None,
+            patient_model=getattr(patient, "runtime_model", None) or (patient.provider.model if patient.provider else None),
             doctor_model=(doctor.persona.model or doctor.provider.model) if doctor and doctor.provider else None,
             seed=patient.seed,
             rag=bool(doctor and doctor.rag),
             graph=bool(doctor and doctor.graph),
             max_turns=min(limit, max_turns) if max_turns is not None else limit,
             initialization_ms=initialization_ms + (perf_counter() - start) * 1000,
+            patient_backend=getattr(patient, "backend", "v0"),
         )
 
     @property
@@ -119,6 +123,10 @@ class Consultation:
                 total_ms=elapsed,
                 doctor_generation_ms=decision.generation_ms if decision else None,
                 doctor_first_token_ms=decision.first_token_ms if decision else None,
+                patient_initialization_ms=result.initialization_ms,
+                patient_validation_ms=result.validation_ms,
+                patient_model_calls=result.model_calls,
+                patient_fallback=result.fallback,
             ),
         )
         record = TurnRecord(

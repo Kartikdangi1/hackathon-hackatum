@@ -239,6 +239,10 @@ class Latency(Frozen):
     total_ms: float = Field(ge=0)
     doctor_generation_ms: float | None = Field(default=None, ge=0)
     doctor_first_token_ms: float | None = Field(default=None, ge=0)
+    patient_initialization_ms: float = Field(default=0, ge=0)
+    patient_validation_ms: float = Field(default=0, ge=0)
+    patient_model_calls: int = Field(default=0, ge=0)
+    patient_fallback: bool = False
 
 
 class TurnResponse(Versioned):

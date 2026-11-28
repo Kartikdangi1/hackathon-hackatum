@@ -17,11 +17,12 @@
     <label>Doctor (auto mode) <select id="doctor"></select></label>
     <label>Turn detection
       <select id="vad">
+        <option value="">config default (vip/realtime_config.py)</option>
         <option value="semantic_vad">semantic (waits for complete thoughts)</option>
         <option value="server_vad">silence threshold</option>
       </select>
     </label>
-    <label>Silence ms <input id="silence" type="number" value="600" min="200" max="2000" step="50"></label>
+    <label>Silence ms <input id="silence" type="number" placeholder="config" min="200" max="3000" step="50"></label>
     <div class="buttons">
       <button id="live">Start live voice</button>
       <button id="auto">Run auto demo</button>

@@ -1,0 +1,182 @@
+[
+ {
+  "q": "So what's been bothering you lately?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Tell me what's been going on.",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Where do you feel it, exactly?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "When was the first time you noticed it?",
+  "expect": [
+   "onset"
+  ]
+ },
+ {
+  "q": "How many episodes have you had so far?",
+  "expect": [
+   "onset"
+  ]
+ },
+ {
+  "q": "Once it starts, how long before it goes?",
+  "expect": [
+   "duration"
+  ]
+ },
+ {
+  "q": "Does stopping and resting help?",
+  "expect": [
+   "duration"
+  ]
+ },
+ {
+  "q": "Does the discomfort travel to your arm or jaw?",
+  "expect": [
+   "radiation"
+  ]
+ },
+ {
+  "q": "Do you get short of breath with it?",
+  "expect": [
+   "breathless"
+  ]
+ },
+ {
+  "q": "Any sweating or feeling sick when it comes on?",
+  "expect": [
+   "breathless"
+  ]
+ },
+ {
+  "q": "Has it ever come on while you were sitting still?",
+  "expect": [
+   "rest_pain"
+  ]
+ },
+ {
+  "q": "Has it ever woken you up at night?",
+  "expect": [
+   "rest_pain"
+  ]
+ },
+ {
+  "q": "Which tablets do you take for your blood pressure?",
+  "expect": [
+   "bp_meds"
+  ]
+ },
+ {
+  "q": "Do you ever forget your pills?",
+  "expect": [
+   "bp_meds"
+  ]
+ },
+ {
+  "q": "Do you take anything for your back, like painkillers?",
+  "expect": [
+   "other_meds"
+  ]
+ },
+ {
+  "q": "Any known allergies to drugs?",
+  "expect": [
+   "allergies"
+  ]
+ },
+ {
+  "q": "Are you a smoker?",
+  "expect": [
+   "smoking"
+  ]
+ },
+ {
+  "q": "How many cigarettes would you say you have in a day?",
+  "expect": [
+   "smoking"
+  ]
+ },
+ {
+  "q": "What about alcohol, do you drink?",
+  "expect": [
+   "alcohol"
+  ]
+ },
+ {
+  "q": "How would you describe your diet?",
+  "expect": [
+   "exercise_diet"
+  ]
+ },
+ {
+  "q": "Do you get much exercise?",
+  "expect": [
+   "exercise_diet"
+  ]
+ },
+ {
+  "q": "Any other health problems I should know about?",
+  "expect": [
+   "pmh"
+  ]
+ },
+ {
+  "q": "Has anyone checked your cholesterol?",
+  "expect": [
+   "cholesterol"
+  ]
+ },
+ {
+  "q": "Does heart disease run in your family?",
+  "expect": [
+   "family_hx"
+  ]
+ },
+ {
+  "q": "Is there anyone in your family who had heart trouble?",
+  "expect": [
+   "family_hx"
+  ]
+ },
+ {
+  "q": "What do you think is causing this?",
+  "expect": [
+   "ice"
+  ]
+ },
+ {
+  "q": "What are you most worried about?",
+  "expect": [
+   "ice"
+  ]
+ },
+ {
+  "q": "What were you hoping I could do for you today?",
+  "expect": [
+   "ice"
+  ]
+ },
+ {
+  "q": "Any cough, fever or swollen legs?",
+  "expect": [
+   "negatives"
+  ]
+ },
+ {
+  "q": "Have you been sleeping okay?",
+  "expect": [
+   "negatives"
+  ]
+ }
+]

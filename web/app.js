@@ -86,7 +86,7 @@ async function startLive() {
   status("Requesting session…");
   const { patient } = sel();
   const sess = await (await api("/api/realtime/session", {
-    patient, vad: $("vad").value, silence_ms: +$("silence").value,
+    patient, vad: $("vad").value || null, silence_ms: +$("silence").value || null,
   })).json();
   if (sess.secret.fake) { status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box."); busy(false); return; }
   const pc = new RTCPeerConnection();
@@ -96,6 +96,18 @@ async function startLive() {
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
   const dc = pc.createDataChannel("oai-events");
   let speechStopped = 0, waiting = false;
+  // Realtime function call -> our memory endpoint -> function_call_output + response.create (OpenAI Realtime docs: function calling).
+  async function askMemory(item) {
+    let question = "";
+    try { question = JSON.parse(item.arguments || "{}").question || ""; } catch (_) {}
+    let out = { output: JSON.stringify({ unknown: true, guidance: "Be vague and short." }) };
+    try { out = await (await api("/api/patient/memory", { session_id: sess.session_id, question })).json(); } catch (_) {}
+    dc.send(JSON.stringify({ type: "conversation.item.create", item: { type: "function_call_output", call_id: item.call_id, output: out.output } }));
+    if (out.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: out.instructions, audio: { output: { speed: out.speed } } } }));
+    dc.send(JSON.stringify({ type: "response.create" }));
+    if (out.facts) markFacts(out.facts);
+    latency(Math.round(performance.now() - speechStopped), "to tool result");
+  }
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
@@ -110,9 +122,11 @@ async function startLive() {
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         say("patient", ev.transcript || "…", patient);
-        api("/api/tag_facts", { text: ev.transcript || "" }).then((r) => r.json()).then((r) => markFacts(r.fact_ids)).catch(() => {});
         break;
-      case "response.done": if (ev.response?.usage) tokens(ev.response.usage); break;
+      case "response.done":
+        if (ev.response?.usage) tokens(ev.response.usage);
+        for (const item of ev.response?.output || []) if (item.type === "function_call" && item.name === "ask_patient_memory") askMemory(item);
+        break;
       case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
     }
   };

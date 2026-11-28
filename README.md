@@ -88,3 +88,7 @@ Avelios key allows and change them there.
 ## Project knowledge
 
 Everything the team knows (challenge, ideas, plan, research, decisions) lives in [`docs/`](docs/README.md). Work split: [`docs/04-plan/work-split.md`](docs/04-plan/work-split.md).
+
+## Credits
+Persona model (HEXACO levels, disclosure grid) follows PatientsWithPersonality by M. Schlager et al.
+(MIT, arXiv:2606.17441). See `NOTICE-PWP.md`.

@@ -26,14 +26,27 @@ async def _provider(args):
     if args.offline:
         yield None
     else:
-        async with httpx.AsyncClient(timeout=25) as client:
+        timeout = 120 if args.patient_backend == "pwp" else 25
+        async with httpx.AsyncClient(timeout=timeout) as client:
             yield ChatProvider(client, model=args.model)
 
 
 def _session(args, provider):
     start = perf_counter()
     case = catalog.cases().get(args.case)
-    patient = Patient(case, catalog.patients().get(args.patient), provider, seed=args.seed)
+    persona = catalog.patients().get(args.patient)
+    if args.patient_backend == "pwp":
+        from .pwp import make_patient
+        from .pwp_runtime import PWPClient
+
+        if provider is None:
+            raise InferenceError("PWP requires a text model. Use a configured local or hosted provider.")
+        runtime = PWPClient(provider.client, model=args.model, seed=args.seed)
+        patient = make_patient(case, persona, provider, backend="pwp", seed=args.seed,
+                               root=args.pwp_root, runtime_client=runtime,
+                               level=args.pwp_level, register=args.pwp_register)
+    else:
+        patient = Patient(case, persona, provider, seed=args.seed)
     doctor = None
     if args.command in {"auto", "bench"}:
         doctor = Doctor(catalog.doctors().get(args.doctor), provider, rag=args.rag,
@@ -88,9 +101,13 @@ async def _bench(args, provider):
     metrics = {name: _distribution(getattr(row, name) for row in rows) for name in (
         "classification_ms", "retrieval_ms", "generation_ms", "first_token_ms",
         "first_speakable_ms", "total_ms", "doctor_generation_ms", "doctor_first_token_ms",
+        "patient_initialization_ms", "patient_validation_ms",
     )}
     print(json.dumps({
         "mode": "offline deterministic" if args.offline else "hosted",
+        "patient_backend": args.patient_backend,
+        "patient_model_calls": sum(row.patient_model_calls for row in rows),
+        "patient_fallbacks": sum(row.patient_fallback for row in rows),
         "initialization": _distribution(initializations),
         "first_turn": _distribution(first_turns),
         "subsequent_turns": _distribution(later_turns),
@@ -140,6 +157,11 @@ def main():
         command = commands.add_parser(name)
         command.add_argument("--case", default="asthma")
         command.add_argument("--patient", default="open")
+        command.add_argument("--patient-backend", choices=("v0", "pwp"), default="v0",
+                             help="PWP is an external research backend")
+        command.add_argument("--pwp-root", type=Path)
+        command.add_argument("--pwp-level", choices=("A", "B", "C"), default="B")
+        command.add_argument("--pwp-register", choices=("spoken", "written"), default="spoken")
         command.add_argument("--offline", action="store_true")
         command.add_argument("--model")
         command.add_argument("--seed", type=int)
