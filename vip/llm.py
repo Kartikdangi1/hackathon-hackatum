@@ -132,13 +132,14 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
     return r.content
 
 
-async def realtime_secret(instructions: str, voice: str, vad: dict) -> dict:
+async def realtime_secret(instructions: str, voice: str, vad: dict, noise: str | None = "far_field") -> dict:
     """Mint a short-lived client secret so the browser can open a WebRTC session directly."""
     if fake():
         return {"value": "fake-ephemeral-key", "fake": True}
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
                "max_output_tokens": MAX_VOICE_TOKENS,
                "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL},
+                                   "noise_reduction": {"type": noise} if noise else None,
                                    "turn_detection": vad},
                          "output": {"voice": voice}}}
     async with httpx.AsyncClient(timeout=30) as c:

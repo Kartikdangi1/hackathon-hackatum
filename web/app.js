@@ -7,6 +7,24 @@ const state = { history: [], latencies: [], facts: new Set(), mode: "idle", pc: 
 // noisy room keeps triggering paid replies).
 const LIVE_MAX_MS = 10 * 60 * 1000;
 
+// RMS level of the mic every 20 ms; lastVoice = last time it was above the speech floor.
+function micMeter(stream) {
+  const ctx = new AudioContext();
+  const an = ctx.createAnalyser();
+  an.fftSize = 512;
+  ctx.createMediaStreamSource(stream).connect(an);
+  const buf = new Float32Array(an.fftSize);
+  const m = { lastVoice: 0, paused: false, floor: 0.01, timer: null, ctx };
+  m.timer = setInterval(() => {
+    an.getFloatTimeDomainData(buf);
+    let sum = 0; for (const x of buf) sum += x * x;
+    const rms = Math.sqrt(sum / buf.length);
+    m.floor = Math.min(0.05, m.floor * 0.995 + (rms < m.floor * 2 ? rms * 0.005 : 0)); // slow noise floor
+    if (!m.paused && rms > Math.max(0.02, m.floor * 3)) m.lastVoice = performance.now();
+  }, 20);
+  return m;
+}
+
 function tokens(u) {
   state.tok.in += u.input_tokens || 0;
   state.tok.cached += u.input_token_details?.cached_tokens || 0;
@@ -87,6 +105,7 @@ async function startLive() {
   const { patient } = sel();
   const sess = await (await api("/api/realtime/session", {
     patient, vad: $("vad").value, silence_ms: +$("silence").value,
+    threshold: +$("threshold").value, noise: $("mic").value,
   })).json();
   if (sess.secret.fake) { status("Offline mode: live voice needs OPENAI_API_KEY. Use the text box."); busy(false); return; }
   const pc = new RTCPeerConnection();
@@ -94,17 +113,32 @@ async function startLive() {
   pc.ontrack = (e) => { $("remote").srcObject = e.streams[0]; };
   const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
+  // Local mic level meter: marks when you *actually* stopped talking, so the latency panel shows
+  // what you hear (turn-detector wait + model), not just the model's share after the detector fires.
+  const meter = micMeter(mic);
+  state.meter = meter;
+  let patientTalking = false;
   const dc = pc.createDataChannel("oai-events");
-  let speechStopped = 0, waiting = false;
+  let speechStopped = 0, userEnd = 0, waiting = false;
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
       case "input_audio_buffer.speech_started": status("Listening…"); break;
-      case "input_audio_buffer.speech_stopped": speechStopped = performance.now(); waiting = true; status("Patient thinking…"); break;
+      case "input_audio_buffer.speech_stopped":
+        speechStopped = performance.now();
+        userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
+        waiting = true; status("Patient thinking…"); break;
+      case "output_audio_buffer.stopped": case "output_audio_buffer.cleared": patientTalking = false; meter.paused = false; break;
       case "output_audio_buffer.started": // first patient audio actually playing (WebRTC)
       case "response.output_audio.delta":
       case "response.audio.delta":
-        if (waiting) { waiting = false; latency(Math.round(performance.now() - speechStopped), "voice→voice"); status("Patient speaking…"); }
+        if (!patientTalking) { patientTalking = true; meter.paused = true; } // ignore echo in the meter
+        if (waiting) {
+          waiting = false;
+          const now = performance.now();
+          latency(Math.round(now - userEnd), `you stopped→patient audio: detector ${Math.round(speechStopped - userEnd)} + model ${Math.round(now - speechStopped)} ms`);
+          status("Patient speaking…");
+        }
         break;
       case "conversation.item.input_audio_transcription.completed": say("doctor", ev.transcript || "…", "you"); break;
       case "response.output_audio_transcript.done":
@@ -213,6 +247,7 @@ async function sendText(e) {
 function stopAll() {
   state.stop = true;
   clearTimeout(state.liveTimer); state.liveTimer = null;
+  if (state.meter) { clearInterval(state.meter.timer); state.meter.ctx.close(); state.meter = null; }
   if (state.rec) { state.rec.abort(); state.rec = null; }
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (state.pc) { state.pc.getSenders().forEach((s) => s.track && s.track.stop()); state.pc.close(); state.pc = null; }

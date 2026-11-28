@@ -17,11 +17,19 @@
     <label>Doctor (auto mode) <select id="doctor"></select></label>
     <label>Turn detection
       <select id="vad">
-        <option value="semantic_vad">semantic (waits for complete thoughts)</option>
-        <option value="server_vad">silence threshold</option>
+        <option value="server_vad">silence (fast, recommended)</option>
+        <option value="semantic_vad">semantic (waits for complete thoughts, slower)</option>
       </select>
     </label>
-    <label>Silence ms <input id="silence" type="number" value="600" min="200" max="2000" step="50"></label>
+    <label>Silence ms <input id="silence" type="number" value="500" min="200" max="2000" step="50"></label>
+    <label>Noise threshold <small>(higher = ignores more noise/echo)</small>
+      <input id="threshold" type="number" value="0.6" min="0.3" max="0.95" step="0.05"></label>
+    <label>Mic
+      <select id="mic">
+        <option value="near_field">headset (best)</option>
+        <option value="far_field">laptop mic / speakers</option>
+      </select>
+    </label>
     <div class="buttons">
       <button id="live">Start live voice</button>
       <button id="auto">Run auto demo</button>

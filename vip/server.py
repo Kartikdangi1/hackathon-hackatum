@@ -49,9 +49,13 @@ class Tag(BaseModel):
 class Live(BaseModel):
     case: str = "chest_pain"
     patient: str = "downplayer"
-    silence_ms: int = 600
-    eagerness: str = "auto"  # semantic VAD: low | medium | high | auto
-    vad: str = "semantic_vad"
+    # Defaults tuned after the first real test (2026-11-28): semantic VAD on "auto" waited seconds
+    # before answering, and noise/echo triggered replies nobody asked for.
+    vad: str = "server_vad"     # server_vad (silence, predictable) | semantic_vad
+    silence_ms: int = 500       # server_vad: silence that ends your turn
+    threshold: float = 0.6      # server_vad: 0..1, higher ignores more background noise and echo
+    eagerness: str = "high"     # semantic_vad: low | medium | high | auto
+    noise: str = "near_field"   # mic noise reduction: near_field (headset) | far_field (laptop) | off
 
 
 def _messages(history: list[dict], me: str) -> list[dict]:
@@ -134,11 +138,13 @@ async def tag_facts(t: Tag) -> dict:
 async def realtime_session(lv: Live) -> dict:
     case, p = prompts.load_case(lv.case), _persona("patients", lv.patient)
     if lv.vad == "server_vad":
-        vad = {"type": "server_vad", "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
+        vad = {"type": "server_vad", "threshold": min(max(lv.threshold, 0.0), 1.0),
+               "silence_duration_ms": lv.silence_ms, "prefix_padding_ms": 300}
     else:
         vad = {"type": "semantic_vad", "eagerness": lv.eagerness}
     vad |= {"create_response": True, "interrupt_response": True}
-    secret = await llm.realtime_secret(prompts.patient_instructions(case, p), p["voice"], vad)
+    noise = lv.noise if lv.noise in ("near_field", "far_field") else None
+    secret = await llm.realtime_secret(prompts.patient_instructions(case, p), p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"]}
 
 
