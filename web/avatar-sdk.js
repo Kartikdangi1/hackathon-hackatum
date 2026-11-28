@@ -1,26 +1,16 @@
 /**
- * VIP Human Patient Avatar Generator & Real-Time Emotion SDK (`web/avatar-sdk.js`)
+ * VIP Human Patient Video-Call Avatar & Real-Time Emotion SDK (`web/avatar-sdk.js`)
  *
- * Zero-dependency ES Module + Custom Element (<patient-avatar>) for lifelike clinical virtual patients.
- *
- * Features:
- * - WebGL2 Dual-Mesh Anatomical Portrait Rig (60 FPS) with Canvas2D fallback.
- * - Continuous demographic generation (`age` 18..92, `gender`: "male" | "female" | "nonbinary")
- *   using sub-pixel landmark-aligned dual-portrait GPU morphing + physiological skin/hair aging shaders.
- * - FACS Action Units (AU1, AU2, AU4, AU5, AU6, AU7, AU12, asymmetric smirk, AU14, AU15, AU17, AU23)
- *   driven by Persona Vectors (`trust_start`, `theta_by_tier`, `bluff`, `openness`, `anxiety`,
- *   `humour`, `vocabulary`) and 3D Adaptive Trust Vectors (`rapport`, `emotional_safety`,
- *   `clinical_confidence`).
- * - Ekman micro-expressions (e.g. ~260ms flash of suppressed worry before dry deflection when bluffing).
- * - Living eye gaze, micro-saccades, natural asymmetric blinking, breathing chest/shoulder mechanics,
- *   2.5D head pose parallax, listening backchannel nods, and formant-based WebAudio/TTS/SpeechSynthesis
- *   viseme lip-sync.
- *
- * Quickstart (3 lines):
- *   import { createPatientAvatar } from "/static/avatar-sdk.js";
- *   const avatar = await createPatientAvatar("#mount", { age: 58, gender: "male", persona: "downplayer" });
- *   avatar.connectAudioStream(remoteStream);
- *   avatar.update({ trust: 0.68, sensitive: true, opener: "sigh", phase: "speaking" });
+ * Engineered for lifelike GP consultation telehealth presence with zero GPU `NaN` artifacts,
+ * zero rubber-sheet mesh stretching, and smooth, critically-damped speech & facial biomechanics:
+ * - 4:3 GP Consultation Office medium chest-up framing (`896x672`) with rock-solid background stability.
+ * - Per-pixel anatomical articulation in `FRAG_SRC` (896x672 sub-pixel precision instead of coarse triangle stretching):
+ *   1. Landmark-registered photographic open-mouth blendshape (`male_58_talk.webp`) with exact mandible registration.
+ *   2. Skull-anchored dental arch + mandible-anchored jaw/lip cushion (`mouth_interior.webp`) so teeth progressively
+ *      reveal as the jaw drops without ever stretching vertically.
+ *   3. Supraorbital-masked brow articulation (brow motion never pulls eyelids/eyeballs) + subtle zygomatic cheek/lip lift.
+ * - Critically-damped 2nd-order spring-damper jaw/lip physics + pre-parsed syllable coarticulation envelope
+ *   (zero character-hopping jitter, zero syllable-rate head bobbing).
  */
 
 const DEFAULT_MANIFEST_URL = "/static/avatars/manifest.json";
@@ -82,6 +72,68 @@ const FEMALE_ANCHORS = [[26, "female_26"], [45, "female_45"], [76, "female_76"]]
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, Number.isFinite(+v) ? +v : lo));
 const lerp = (a, b, t) => a + (b - a) * t;
 
+/** Critically-damped 2nd-order spring-damper step (`omega` in rad/s). Guarantees C1 smooth velocity with zero overshoot/jitter. */
+function springStep(pos, vel, target, omega, dt) {
+  const f = 1 + 2 * dt * omega;
+  const oo = omega * omega;
+  const hoo = dt * oo;
+  const hhoo = dt * hoo;
+  const detInv = 1 / (f + hhoo);
+  const nextPos = (f * pos + dt * vel + hhoo * target) * detInv;
+  const nextVel = (vel + hoo * (target - pos)) * detInv;
+  return [nextPos, nextVel];
+}
+
+/** Build a smooth, coarticulated syllable viseme schedule from text (replaces jittery character-stepping). */
+function buildSyllableSchedule(text, totalMs) {
+  const clean = String(text || "Well, honestly it is probably nothing.").trim();
+  const tokens = clean.match(/[a-zA-Z']+|[,.!?;:—–-]+/g) || ["well"];
+  const units = [];
+
+  for (const tok of tokens) {
+    if (/^[,.!?;:—–-]+$/.test(tok)) {
+      units.push({ pause: true, weight: tok.includes(",") ? 0.85 : 1.35, open: 0.02, spread: 0.06, pucker: 0.04, bilabial: false });
+      continue;
+    }
+    const lower = tok.toLowerCase();
+    // Split word into approximate vowel-centered syllable nuclei
+    const nuclei = lower.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy]+(?=[^aeiouy][aeiouy])|[^aeiouy]*$)|[a-z]+/g) || [lower];
+    nuclei.forEach((syl, idx) => {
+      const bilabial = /^[mbp]/.test(syl);
+      const rounded = /oo|ou|ow|aw|u|o|w/.test(syl);
+      const wide = /ee|ea|ai|ay|ey|i|e/.test(syl) && !rounded;
+      const openVowel = /aa|ah|ar|al|a|o/.test(syl);
+      const stressed = idx === 0 && lower.length > 3 ? 1.12 : 0.94;
+
+      const open = clamp((openVowel ? 0.52 : rounded ? 0.38 : wide ? 0.34 : 0.40) * stressed, 0.18, 0.62);
+      const spread = wide ? 0.34 : openVowel ? 0.14 : 0.06;
+      const pucker = rounded ? 0.36 : 0.04;
+      units.push({
+        pause: false,
+        weight: Math.max(0.72, Math.min(1.45, 0.65 + syl.length * 0.14)),
+        open,
+        spread,
+        pucker,
+        bilabial,
+      });
+    });
+  }
+
+  if (!units.length) {
+    units.push({ pause: false, weight: 1, open: 0.35, spread: 0.12, pucker: 0.05, bilabial: false });
+  }
+
+  const sumW = units.reduce((acc, u) => acc + u.weight, 0) || 1;
+  const dur = Math.max(350, totalMs);
+  let cursor = 0;
+  return units.map((u) => {
+    const span = (u.weight / sumW) * dur;
+    const item = { ...u, t0: cursor, t1: cursor + span };
+    cursor += span;
+    return item;
+  });
+}
+
 export function normalizeGender(raw) {
   const s = String(raw || "male").trim().toLowerCase();
   if (["f", "female", "woman", "girl", "she", "her"].includes(s)) return "female";
@@ -90,15 +142,17 @@ export function normalizeGender(raw) {
 }
 
 function bracketBlend(age, anchors) {
-  if (age <= anchors[0][0]) return [anchors[0][1], anchors[0][1], 0];
-  if (age >= anchors[anchors.length - 1][0]) {
+  if (age <= anchors[0][0] + 0.25) return [anchors[0][1], anchors[0][1], 0];
+  if (age >= anchors[anchors.length - 1][0] - 0.25) {
     const last = anchors[anchors.length - 1][1];
     return [last, last, 0];
   }
   for (let i = 0; i < anchors.length - 1; i++) {
     const [a0, id0] = anchors[i];
     const [a1, id1] = anchors[i + 1];
-    if (age >= a0 && age <= a1) {
+    if (Math.abs(age - a0) <= 0.25) return [id0, id0, 0];
+    if (Math.abs(age - a1) <= 0.25) return [id1, id1, 0];
+    if (age > a0 && age < a1) {
       return [id0, id1, clamp((age - a0) / Math.max(1, a1 - a0))];
     }
   }
@@ -131,10 +185,6 @@ export function computeDemographicMorph(age = 58, gender = "male") {
   };
 }
 
-/**
- * Pure client-side mirror of `vip/avatar.py:compute_avatar_state`, so the SDK works
- * both standalone in the browser (0 server calls needed) and with server-computed states.
- */
 export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
   const p = { ...PERSONA_PRESETS.downplayer, ...(persona || {}) };
   const theta = { 1: 0, 2: 0.48, 3: 0.70, ...(p.theta_by_tier || {}) };
@@ -172,7 +222,7 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
   const opener = turn.opener || "direct";
   const phase = turn.phase || "idle";
 
-  const isBluffing = !!turn.bluffing || (p.bluff >= 0.55 && (turn.sensitive || shameTopic) && safety < (+theta[2] || 0.45) + 0.1);
+  const isBluffing = !!turn.bluffing || (p.bluff >= 0.55 && (turn.sensitive || shameTopic) && safety < (+theta[2] || 0.48) + 0.1);
   const jargonConfused = !!turn.jargon && p.vocabulary < 0.55;
 
   let guardedW = clamp((1 - tVal) * (0.65 + 0.55 * p.bluff - 0.35 * p.openness));
@@ -180,11 +230,10 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
   let wryW = clamp(p.humour * p.bluff * ((opener === "deflect" || opener === "laugh" || isBluffing) ? 1.25 : 0.35));
   let puzzledW = jargonConfused ? 0.88 : (opener === "echo" ? 0.25 : 0);
   let ashamedW = clamp(((shameTopic || isBluffing) ? 0.75 : 0) * (1 - safety) + (turn.judgemental ? 0.35 : 0));
-  let vulnerableW = clamp(deepFear ? 0.88 : (turn.sensitive && tVal >= (+theta[3] || 0.68) ? 0.45 : 0));
+  let vulnerableW = clamp(deepFear ? 0.88 : (turn.sensitive && tVal >= (+theta[3] || 0.70) ? 0.45 : 0));
   let relievedW = clamp((turn.empathy ? 0.72 : 0) * (0.5 + 0.5 * tVal));
   let attentiveW = clamp(0.30 + 0.55 * tVal * (1 - 0.5 * p.anxiety));
 
-  // Explicit emotion override support for SDK playground / testing
   if (turn.emotion && turn.emotion !== "auto") {
     const em = turn.emotion;
     guardedW = em === "guarded" ? 0.92 : guardedW * 0.25;
@@ -213,6 +262,9 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
     if (v > best) { best = v; emotion = k; }
   }
 
+  const photoWorry = clamp(0.78 * anxiousW + 0.85 * vulnerableW + 0.42 * puzzledW + (chestPain ? 0.35 : 0) - 0.35 * relievedW);
+  const photoWarm = clamp(0.72 * wryW + 0.78 * relievedW + 0.32 * Math.max(0, tVal - 0.50) * p.openness - 0.45 * photoWorry);
+
   const au1 = clamp(0.72 * anxiousW + 0.82 * vulnerableW + 0.25 * ashamedW + (opener === "sigh" ? 0.30 : 0));
   const au2 = clamp((opener === "oh" ? 0.55 : 0) + 0.22 * puzzledW + 0.18 * p.openness * tVal);
   const au4 = clamp(0.68 * puzzledW + 0.52 * anxiousW + 0.42 * guardedW + 0.45 * vulnerableW + (chestPain ? 0.30 : 0) - 0.30 * relievedW);
@@ -226,18 +278,27 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
   const au17 = clamp((isBluffing ? 0.48 : 0) + 0.38 * guardedW + 0.30 * ashamedW);
   const au23 = clamp(0.58 * guardedW + 0.45 * ashamedW + (turn.judgemental ? 0.30 : 0) - 0.35 * p.openness);
 
-  const eyeContact = clamp(0.42 + 0.46 * tVal + 0.14 * p.openness - 0.28 * ashamedW - (isBluffing ? 0.22 : 0) - 0.12 * anxiousW, 0.15, 0.95);
+  let gesture = turn.gesture || { kind: "none", intensity: 0, duration_ms: 0 };
+  if (!turn.gesture) {
+    if (chestPain || deepFear) gesture = { kind: "chest_touch", intensity: clamp(0.60 + 0.35 * (anxiousW + vulnerableW)), duration_ms: 3400 };
+    else if (isBluffing || opener === "deflect" || opener === "well") gesture = { kind: "shrug", intensity: clamp(0.50 + 0.42 * p.bluff), duration_ms: 1700 };
+    else if (jargonConfused || opener === "um" || opener === "echo") gesture = { kind: "head_tilt_inquire", intensity: 0.75, duration_ms: 2200 };
+  }
+
+  const eyeContact = clamp(0.42 + 0.46 * tVal + 0.14 * p.openness - 0.28 * ashamedW - (isBluffing ? 0.22 : 0) - 0.12 * anxiousW, 0.18, 0.95);
   const gazeBias = (ashamedW > 0.45 || isBluffing)
-    ? [-0.34, -0.28]
-    : puzzledW > 0.5 ? [0.08, 0.06] : phase === "thinking" ? [0.26, 0.18] : [0, 0];
+    ? [-0.34, -0.22]
+    : puzzledW > 0.5 ? [0.05, 0.03] : phase === "thinking" ? [0.26, 0.15] : [0, 0];
 
   const micro = (p.bluff >= 0.5 && (turn.sensitive || deepFear) && wryW >= 0.25)
-    ? { kind: "suppressed_worry", duration_ms: 260, intensity: clamp(0.45 + 0.45 * p.bluff) }
-    : turn.judgemental ? { kind: "guarded_flinch", duration_ms: 220, intensity: 0.65 } : null;
+    ? { kind: "suppressed_worry", duration_ms: 280, intensity: clamp(0.48 + 0.42 * p.bluff) }
+    : turn.judgemental ? { kind: "guarded_flinch", duration_ms: 240, intensity: 0.65 } : null;
 
   return {
     emotion,
     emotion_weights: weights,
+    blendshapes: { worry: photoWorry, warm_wry: photoWarm },
+    gesture,
     trust: +tVal.toFixed(3),
     trust_vector: {
       rapport: +rapport.toFixed(3),
@@ -245,8 +306,8 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
       clinical_confidence: +clinical.toFixed(3),
     },
     unlocks: {
-      tier_2: tVal >= (+theta[2] || 0.45),
-      tier_3: tVal >= (+theta[3] || 0.68),
+      tier_2: tVal >= (+theta[2] || 0.48),
+      tier_3: tVal >= (+theta[3] || 0.70),
       theta_by_tier: theta,
     },
     flags: {
@@ -274,19 +335,19 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
     nonverbal: {
       eye_contact: eyeContact,
       gaze_bias: gazeBias,
-      saccade_rate: 0.7 + 1.4 * anxiousW,
-      blink_rate_per_min: 13 + 16 * anxiousW + (isBluffing ? 5 : 0) + (puzzledW > 0.5 ? 4 : 0),
-      breath_rate_per_min: 12.5 + 9.5 * anxiousW + (chestPain ? 3 : 0) - 1.5 * relievedW,
-      breath_depth: clamp(0.32 + 0.28 * anxiousW + (opener === "sigh" ? 0.50 : 0)),
+      saccade_rate: 0.72 + 1.25 * anxiousW,
+      blink_rate_per_min: 13.5 + 15.0 * anxiousW + (isBluffing ? 5 : 0) + (puzzledW > 0.5 ? 4 : 0),
+      breath_rate_per_min: 12.5 + 9.0 * anxiousW + (chestPain ? 3 : 0) - 1.5 * relievedW,
+      breath_depth: clamp(0.34 + 0.26 * anxiousW + (opener === "sigh" ? 0.45 : 0)),
       head_pose: {
-        yaw: (-4.5 * guardedW - 3.5 * (isBluffing ? 1 : 0)) * (1 - 0.6 * tVal),
-        pitch: -5.5 * ashamedW - 3.0 * vulnerableW + 2.5 * wryW + (tVal > 0.65 ? 2.0 : -1.5 * guardedW),
-        roll: (puzzledW > 0.5 ? 6.5 : 0) + (opener === "deflect" ? 3.2 : 0) + 2.2 * relievedW,
-        lean: clamp((tVal - 0.45) * 0.85 + 0.20 * p.openness - (turn.judgemental ? 0.35 : 0), -0.5, 0.6),
+        yaw: (-4.2 * guardedW - 3.2 * (isBluffing ? 1 : 0)) * (1 - 0.6 * tVal),
+        pitch: -4.5 * ashamedW - 2.8 * vulnerableW + 2.0 * wryW + (tVal > 0.65 ? 1.8 : -1.2 * guardedW),
+        roll: (puzzledW > 0.5 ? 6.2 : 0) + (opener === "deflect" ? 3.0 : 0) + 2.2 * relievedW,
+        lean: clamp((tVal - 0.45) * 0.75 + 0.18 * p.openness - (turn.judgemental ? 0.30 : 0), -0.45, 0.55),
       },
-      shoulder_tension: clamp(0.25 + 0.52 * anxiousW + 0.32 * guardedW - 0.35 * relievedW - 0.25 * tVal),
-      skin_flush: clamp(0.45 * anxiousW + 0.55 * ashamedW),
-      skin_pallor: clamp((chestPain ? 0.42 : 0) + 0.28 * vulnerableW),
+      shoulder_tension: clamp(0.25 + 0.48 * anxiousW + 0.28 * guardedW - 0.32 * relievedW - 0.22 * tVal),
+      skin_flush: clamp(0.42 * anxiousW + 0.50 * ashamedW),
+      skin_pallor: clamp((chestPain ? 0.38 : 0) + 0.25 * vulnerableW),
       opener,
       phase,
     },
@@ -294,7 +355,6 @@ export function computeClientAvatarState(persona, trustState = {}, turn = {}) {
   };
 }
 
-// ---------------- Landmark Interpolation Helpers ----------------
 function lerp2(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
 
 function blendLandmarks(lmA, lmB, t) {
@@ -342,27 +402,23 @@ function blendLandmarks(lmA, lmB, t) {
   };
 }
 
-// ---------------- WebGL2 Shaders ----------------
+// ---------------- WebGL2 Shaders (100% NaN-Free on D3D11/ANGLE, Metal, Vulkan & OpenGL) ----------------
+// VERT_SRC handles ONLY smooth whole-head/torso posture & dual-rig landmark correspondence.
+// Local facial articulation (lips, jaw, eyelids, gaze, brows, cheeks) runs per-pixel in FRAG_SRC!
 const VERT_SRC = `#version 300 es
 precision highp float;
 
-in vec2 aGrid; // canonical [0..1] x [0..1], y=0 top, y=1 bottom
+in vec2 aGrid; // [0..1] x [0..1], y=0 top, y=1 bottom
 
 uniform vec2 uLeftEye;
 uniform vec2 uRightEye;
-uniform vec2 uBrowInnerL;
-uniform vec2 uBrowArchL;
-uniform vec2 uBrowOuterL;
-uniform vec2 uBrowInnerR;
-uniform vec2 uBrowArchR;
-uniform vec2 uBrowOuterR;
 uniform vec2 uNoseTip;
 uniform vec2 uMouthCenter;
-uniform float uMouthHalfW;
 uniform float uChinY;
 uniform float uNeckY;
+uniform float uHeadHalfW;
 
-// Correspondence offsets from blended landmarks -> portrait A & portrait B landmarks
+// Dual-portrait landmark correspondence offsets (zero when single anchor)
 uniform vec2 uMouthDeltaA;
 uniform vec2 uMouthDeltaB;
 uniform vec2 uNoseDeltaA;
@@ -374,30 +430,22 @@ uniform vec2 uEyeLDeltaB;
 uniform vec2 uEyeRDeltaA;
 uniform vec2 uEyeRDeltaB;
 
-// Pose & Breathing
+// Whole-subject posture, breathing & subtle gestures (never stretches skin features!)
 uniform vec4 uHeadPose;   // yaw(deg), pitch(deg), roll(deg), lean
-uniform float uBreath;    // -1..1
+uniform vec2 uChairShift;
+uniform float uBreath;
 uniform float uShoulderTension;
-
-// FACS & Speech
-uniform float uAu1;
-uniform float uAu2;
-uniform float uAu4;
-uniform float uAu6;
-uniform float uAu12;
-uniform float uSmirk;
-uniform float uAu14;
-uniform float uAu15;
-uniform float uAu17;
-uniform float uAu23;
-uniform float uJawOpen;
-uniform float uMouthSpread;
-uniform float uMouthPucker;
+uniform vec2 uShrugLR;
+uniform float uChestGuard;
+uniform vec2 uCamDrift;
 
 out vec2 vCanon;
 out vec2 vUvA;
 out vec2 vUvB;
 out float vHeadMask;
+out float vTorsoMask;
+
+float sq(float x) { return x * x; }
 
 float gauss(vec2 p, vec2 c, vec2 r) {
   vec2 d = (p - c) / r;
@@ -406,11 +454,11 @@ float gauss(vec2 p, vec2 c, vec2 r) {
 
 vec2 corrOffset(vec2 p, vec2 dEyeL, vec2 dEyeR, vec2 dNose, vec2 dMouth, float dChin) {
   vec2 off = vec2(0.0);
-  off += dEyeL * gauss(p, uLeftEye, vec2(0.075, 0.055));
-  off += dEyeR * gauss(p, uRightEye, vec2(0.075, 0.055));
-  off += dNose * gauss(p, uNoseTip, vec2(0.085, 0.075));
-  off += dMouth * gauss(p, uMouthCenter, vec2(0.12, 0.075));
-  off.y += dChin * gauss(p, vec2(uMouthCenter.x, uChinY), vec2(0.14, 0.075));
+  off += dEyeL * gauss(p, uLeftEye, vec2(0.065, 0.055));
+  off += dEyeR * gauss(p, uRightEye, vec2(0.065, 0.055));
+  off += dNose * gauss(p, uNoseTip, vec2(0.075, 0.070));
+  off += dMouth * gauss(p, uMouthCenter, vec2(0.105, 0.075));
+  off.y += dChin * gauss(p, vec2(uMouthCenter.x, uChinY), vec2(0.115, 0.075));
   return off;
 }
 
@@ -418,100 +466,70 @@ void main() {
   vec2 p = aGrid;
   vCanon = p;
 
-  // Dual-mesh correspondence UVs so morphing two portraits aligns every facial feature cleanly
   vUvA = p + corrOffset(p, uEyeLDeltaA, uEyeRDeltaA, uNoseDeltaA, uMouthDeltaA, uChinDeltaA);
   vUvB = p + corrOffset(p, uEyeLDeltaB, uEyeRDeltaB, uNoseDeltaB, uMouthDeltaB, uChinDeltaB);
 
-  // Border pin: outer border stays glued to canvas edges so background never tears
-  float edgePin = smoothstep(0.01, 0.10, p.x) * smoothstep(0.99, 0.90, p.x)
-                * smoothstep(0.005, 0.06, p.y);
+  // Pin outer frame borders so background bookshelves, frames & walls stay 100% straight (all smoothstep lo < hi!)
+  float edgePin = smoothstep(0.02, 0.16, p.x) * (1.0 - smoothstep(0.84, 0.98, p.x))
+                * smoothstep(0.02, 0.10, p.y);
 
-  // Subject silhouette weights
-  vec2 hc = (p - vec2(0.50, 0.40)) / vec2(0.31, 0.38);
-  float headMask = exp(-0.5 * dot(hc, hc) * 1.15) * edgePin;
-  float torsoMask = smoothstep(0.62, 0.86, p.y) * smoothstep(0.02, 0.14, p.x) * smoothstep(0.98, 0.86, p.x);
-  float subjectMask = clamp(headMask + torsoMask * 0.85, 0.0, 1.0);
+  // Smooth anatomical head volume (strictly non-negative squared terms — zero pow() NaN risk!)
+  float hw = max(0.145, uHeadHalfW * 1.08);
+  vec2 hc = (p - vec2(0.50, 0.36)) / vec2(hw, 0.255);
+  float headMask = exp(-0.5 * dot(hc, hc) * 1.30) * edgePin;
+
+  // Tight foreground shoulder/torso mask (bx*bx + bx^4 super-Gaussian: completely NaN-free for all p.x!)
+  float bx = (p.x - 0.50) / 0.235;
+  float bx2 = bx * bx;
+  float bodyX = exp(-0.5 * bx2 * (1.0 + 0.35 * bx2));
+  float torsoMask = smoothstep(0.58, 0.74, p.y) * bodyX * edgePin;
+  float subjectMask = clamp(headMask + torsoMask * 0.90, 0.0, 1.0);
+
   vHeadMask = headMask;
+  vTorsoMask = torsoMask;
 
   vec2 disp = vec2(0.0);
 
-  // 1. Breathing & shoulder tension
-  disp.y -= (0.0048 * uBreath + 0.010 * uShoulderTension) * torsoMask;
-  disp.x += (p.x - 0.5) * (0.0045 * uBreath) * torsoMask;
-  disp.y -= 0.0016 * uBreath * headMask;
+  // 1. Subtle chair presence & calm breathing rise
+  disp += uChairShift * subjectMask;
+  disp.y -= (0.0036 * uBreath + 0.0052 * uShoulderTension) * torsoMask;
+  disp.x += (p.x - 0.50) * (0.0028 * uBreath) * torsoMask;
+  disp.y -= 0.0012 * uBreath * headMask;
 
-  // 2. FACS Action Units in canonical space
-  // AU1: Inner brow raise (oblique worry/vulnerability)
-  float wBiL = gauss(p, uBrowInnerL, vec2(0.048, 0.036));
-  float wBiR = gauss(p, uBrowInnerR, vec2(0.048, 0.036));
-  disp.y -= 0.0165 * uAu1 * (wBiL + wBiR);
-  disp.x += 0.0032 * uAu1 * (wBiL - wBiR);
+  // 2. Subtle asymmetric shoulder shrug (kept strictly inside foreground shoulders)
+  float shL = gauss(p, vec2(0.34, 0.79), vec2(0.105, 0.13)) * torsoMask;
+  float shR = gauss(p, vec2(0.66, 0.79), vec2(0.105, 0.13)) * torsoMask;
+  disp.y -= 0.015 * uShrugLR.x * shL + 0.012 * uShrugLR.y * shR;
+  disp.x += -0.004 * uShrugLR.x * shL + 0.004 * uShrugLR.y * shR;
 
-  // AU2: Outer/arch brow raise
-  float wBoL = gauss(p, uBrowArchL, vec2(0.055, 0.034)) + 0.6 * gauss(p, uBrowOuterL, vec2(0.045, 0.032));
-  float wBoR = gauss(p, uBrowArchR, vec2(0.055, 0.034)) + 0.6 * gauss(p, uBrowOuterR, vec2(0.045, 0.032));
-  disp.y -= 0.0115 * uAu2 * (wBoL + wBoR);
+  // 3. Protective somatic posture draw-in when describing chest tightness
+  float guardZone = gauss(p, vec2(0.38, 0.84), vec2(0.115, 0.13)) * torsoMask;
+  disp.x += 0.016 * uChestGuard * guardZone;
+  disp.y -= 0.015 * uChestGuard * guardZone;
 
-  // AU4: Brow lowerer & glabellar knit (confusion / concentration / pain / guardedness)
-  disp.y += 0.0105 * uAu4 * (wBiL + wBiR + 0.45 * (wBoL + wBoR));
-  disp.x += 0.0072 * uAu4 * (wBiL - wBiR);
-
-  // AU6: Cheek raiser (genuine warmth / Duchenne eye crinkle)
-  float wChkL = gauss(p, uLeftEye + vec2(-0.01, 0.068), vec2(0.065, 0.052));
-  float wChkR = gauss(p, uRightEye + vec2(0.01, 0.068), vec2(0.065, 0.052));
-  disp.y -= 0.0095 * uAu6 * (wChkL + wChkR);
-
-  // Mouth corner landmarks
-  vec2 mL = uMouthCenter + vec2(-uMouthHalfW, 0.0);
-  vec2 mR = uMouthCenter + vec2(uMouthHalfW, 0.0);
-  float wML = gauss(p, mL, vec2(0.048, 0.042));
-  float wMR = gauss(p, mR, vec2(0.048, 0.042));
-
-  // AU12: Symmetric lip corner puller (warm/nervous smile)
-  disp.x += (-0.0105 * wML + 0.0105 * wMR) * uAu12;
-  disp.y -= 0.0125 * (wML + wMR) * uAu12;
-
-  // Asymmetric dry smirk (downplayer persona signature tell)
-  disp.x += (-0.0120 * wML + 0.0025 * wMR) * uSmirk;
-  disp.y += (-0.0140 * wML + 0.0025 * wMR) * uSmirk;
-
-  // AU14 + AU23: Dimpler & lip tightener (guarded / withholding)
-  float wLipMid = gauss(p, uMouthCenter, vec2(uMouthHalfW * 1.15, 0.032));
-  disp.x += (uMouthCenter.x - p.x) * 0.11 * (uAu23 + 0.4 * uAu14) * wLipMid;
-
-  // AU15: Lip corner depressor (sadness / vulnerability / fear)
-  disp.y += 0.0110 * (wML + wMR) * uAu15;
-
-  // AU17: Chin raiser ("probably nothing" shrug / doubt)
-  float wChin = gauss(p, vec2(uMouthCenter.x, (uMouthCenter.y + uChinY) * 0.54), vec2(0.075, 0.048));
-  disp.y -= 0.0075 * uAu17 * wChin;
-
-  // Viseme mouth width & jaw drop
-  float widthDelta = 0.010 * uMouthSpread - 0.012 * uMouthPucker;
-  disp.x += (-widthDelta * wML + widthDelta * wMR);
-
-  float jawRegion = smoothstep(uMouthCenter.y - 0.010, uMouthCenter.y + 0.045, p.y)
-                  * gauss(p, vec2(uMouthCenter.x, (uMouthCenter.y + uChinY) * 0.52), vec2(0.145, 0.125));
-  disp.y += 0.030 * uJawOpen * jawRegion;
-
-  // 3. 2.5D Head Pose: lean (zoom), roll around cervical pivot, yaw/pitch volumetric depth parallax
-  vec2 posed = p + disp * edgePin;
-
+  // 4. Rigid-feel head tilt, nod & subtle consultation lean around cervical neck pivot
+  vec2 posed = p + disp;
   vec2 pivot = vec2(0.50, uNeckY);
-  float leanScale = 1.0 + 0.032 * uHeadPose.w * subjectMask;
+
+  float leanScale = 1.0 + 0.018 * clamp(uHeadPose.w, -0.5, 0.6) * subjectMask;
   posed = pivot + (posed - pivot) * leanScale;
 
-  float rollRad = radians(uHeadPose.z) * headMask;
+  float rollDeg = clamp(uHeadPose.z, -6.5, 6.5);
+  float rollRad = radians(rollDeg) * (headMask * 0.88 + 0.12 * torsoMask);
   float cr = cos(rollRad), sr = sin(rollRad);
   vec2 rel = posed - pivot;
   posed = pivot + vec2(rel.x * cr - rel.y * sr, rel.x * sr + rel.y * cr);
 
-  // Volumetric pseudo-depth: nose tip sits forward (+1.0), eyes/mouth (+0.7), cheeks (+0.4), ears (-0.12)
-  float noseDepth = 0.40 * gauss(p, uNoseTip, vec2(0.065, 0.075));
-  float centerFace = 0.72 * gauss(p, vec2(0.50, 0.49), vec2(0.15, 0.19)) - 0.14;
-  float depth = (centerFace + noseDepth) * headMask;
-  posed.x += radians(uHeadPose.x) * 0.052 * depth;
-  posed.y -= radians(uHeadPose.y) * 0.045 * depth;
+  // Gentle, wide-envelope 2.5D head yaw/pitch (broad ellipsoid prevents cheek/nose stretching!)
+  float yawRad = radians(clamp(uHeadPose.x, -8.0, 8.0));
+  float pitchRad = radians(clamp(uHeadPose.y, -7.0, 7.0));
+  float faceEllip = gauss(p, vec2(0.50, 0.42), vec2(0.155, 0.21)) * headMask;
+  float noseRelief = 0.22 * gauss(p, uNoseTip, vec2(0.055, 0.065)) * headMask;
+  posed.x += yawRad * 0.026 * (faceEllip + noseRelief);
+  posed.y -= pitchRad * 0.022 * (faceEllip + noseRelief);
+
+  posed += uCamDrift * smoothstep(0.0, 0.14, p.x) * (1.0 - smoothstep(0.86, 1.0, p.x))
+                     * smoothstep(0.0, 0.14, p.y) * (1.0 - smoothstep(0.86, 1.0, p.y));
 
   gl_Position = vec4(posed.x * 2.0 - 1.0, 1.0 - posed.y * 2.0, 0.0, 1.0);
 }
@@ -524,202 +542,371 @@ in vec2 vCanon;
 in vec2 vUvA;
 in vec2 vUvB;
 in float vHeadMask;
+in float vTorsoMask;
 
 uniform sampler2D uTexA;
 uniform sampler2D uTexB;
+uniform sampler2D uTalkTex;
+uniform sampler2D uMouthTex;
 uniform float uMorphBlend;
+uniform float uHasTalkTex;
+uniform float uHasMouthTex;
+uniform vec3 uTalkMeta; // (upper_lift, lower_drop, chin_drop)
 
-// Eye & mouth landmarks in canonical [0..1] space
 uniform vec2 uLeftEye;
-uniform vec4 uLeftEyeBounds;   // innerX, outerX, upperLidY, lowerLidY
+uniform vec4 uLeftEyeBounds;
 uniform vec2 uRightEye;
-uniform vec4 uRightEyeBounds;  // innerX, outerX, upperLidY, lowerLidY
+uniform vec4 uRightEyeBounds;
 uniform float uIrisR;
+
+uniform vec2 uBrowInnerL;
+uniform vec2 uBrowArchL;
+uniform vec2 uBrowOuterL;
+uniform vec2 uBrowInnerR;
+uniform vec2 uBrowArchR;
+uniform vec2 uBrowOuterR;
 
 uniform vec2 uMouthCenter;
 uniform float uMouthHalfW;
 uniform float uUpperLipH;
 uniform float uLowerLipH;
+uniform float uChinY;
 
-// Dynamic animation uniforms
-uniform vec2 uGaze;          // [-1..1]^2
-uniform float uBlink;        // 0..1
+uniform vec2 uGaze;
+uniform float uBlink;
+uniform float uAu1;
+uniform float uAu2;
 uniform float uAu4;
 uniform float uAu5;
 uniform float uAu6;
 uniform float uAu7;
-uniform float uMouthOpen;    // 0..1
-uniform float uMouthSpread;  // 0..1
-uniform float uMouthPucker;  // 0..1
-uniform float uFlush;        // 0..1 cheek/brow warmth
-uniform float uPallor;       // 0..1 distress pallor
-uniform vec4 uAging;         // creases, hairSilver, underEye, youthSmooth
+uniform float uAu12;
+uniform float uSmirk;
+uniform float uAu14;
+uniform float uAu15;
+uniform float uAu17;
+uniform float uAu23;
+uniform float uMouthOpen;
+uniform float uMouthSpread;
+uniform float uMouthPucker;
+uniform float uFlush;
+uniform float uPallor;
+uniform vec4 uAging;
 
 out vec4 outColor;
 
-vec3 sampleBlended(vec2 deltaUv) {
+float sq(float x) { return x * x; }
+
+float gauss(vec2 p, vec2 c, vec2 r) {
+  vec2 d = (p - c) / r;
+  return exp(-0.5 * dot(d, d));
+}
+
+vec3 samplePortrait(vec2 deltaUv) {
   vec3 a = texture(uTexA, clamp(vUvA + deltaUv, 0.001, 0.999)).rgb;
   if (uMorphBlend <= 0.001) return a;
   vec3 b = texture(uTexB, clamp(vUvB + deltaUv, 0.001, 0.999)).rgb;
   return mix(a, b, uMorphBlend);
 }
 
-// Compute eye blink skin sweep, iris gaze shift, and living corneal specular catchlight
 void evalEye(
   vec2 p, vec2 ec, float xMin, float xMax, float ulOpen, float llOpen,
-  float closeAmt, inout vec2 uvShift, inout float lashDarken, inout float catchlight
+  float closeAmt, float tearGlint,
+  inout vec2 uvShift, inout float lidShade, inout float catchlight
 ) {
   float cx = 0.5 * (xMin + xMax);
-  float hw = 0.5 * abs(xMax - xMin) * 1.06;
+  float hw = 0.5 * abs(xMax - xMin) * 1.08;
   float nx = (p.x - cx) / max(0.001, hw);
-  if (abs(nx) >= 1.08) return;
+  if (abs(nx) >= 1.12) return;
 
   float arch = max(0.0, 1.0 - nx * nx);
-  float yTopOpen = mix(ec.y + 0.002, ulOpen, arch);
-  float yBotOpen = mix(ec.y + 0.004, llOpen, arch);
+  float yTopOpen = mix(ec.y + 0.0015, ulOpen, arch);
+  float yBotOpen = mix(ec.y + 0.0032, llOpen, arch);
 
   float lidSweep = clamp(closeAmt, 0.0, 1.0);
-  float yTopCur = mix(yTopOpen, yBotOpen + 0.0015, lidSweep * 0.90);
-  float yBotCur = mix(yBotOpen, yTopOpen, lidSweep * 0.12 + 0.18 * uAu6 + 0.14 * uAu7);
+  float yTopCur = mix(yTopOpen, yBotOpen + 0.0008, lidSweep * 0.90);
+  float yBotCur = mix(yBotOpen, yTopOpen, lidSweep * 0.12 + 0.20 * uAu6 + 0.15 * uAu7);
 
-  float hMask = smoothstep(1.06, 0.78, abs(nx));
+  float hMask = 1.0 - smoothstep(0.76, 1.10, abs(nx));
 
-  // Descending upper eyelid skin occlusion during blink
+  // Smooth curved upper-eyelid blink sweep (uses sq() — 100% NaN-safe!)
   if (lidSweep > 0.015 && p.y >= yTopOpen - 0.004 && p.y <= yTopCur + 0.003) {
-    float span = max(0.002, yTopCur - (yTopOpen - 0.014));
-    float tLid = clamp((p.y - (yTopOpen - 0.014)) / span, 0.0, 1.0);
-    float srcY = mix(yTopOpen - 0.016, yTopOpen - 0.003, tLid);
-    float cover = smoothstep(yTopCur + 0.0025, yTopCur - 0.002, p.y) * hMask;
+    float span = max(0.002, yTopCur - (yTopOpen - 0.012));
+    float tLid = clamp((p.y - (yTopOpen - 0.012)) / span, 0.0, 1.0);
+    float srcY = mix(yTopOpen - 0.014, yTopOpen - 0.003, tLid);
+    float cover = (1.0 - smoothstep(yTopCur - 0.0018, yTopCur + 0.0022, p.y)) * hMask;
     uvShift.y += (srcY - p.y) * cover;
-    // Soft eyelash crease along meeting line
-    float crease = exp(-pow((p.y - yTopCur) / 0.0028, 2.0)) * hMask * lidSweep;
-    lashDarken = max(lashDarken, crease * 0.52);
+
+    float lashCrease = exp(-sq((p.y - yTopCur) / 0.0024)) * hMask * lidSweep;
+    float orbitalFold = exp(-sq((p.y - (yTopOpen - 0.002)) / 0.003)) * hMask * lidSweep;
+    lidShade += (0.45 * lashCrease + 0.12 * orbitalFold);
   }
 
-  // Open eye interior: subtle iris/pupil gaze glide + wet corneal catchlight
+  // Open eye interior: subtle iris saccade + corneal catchlight + emotional tear meniscus
   if (p.y > yTopCur && p.y < yBotCur) {
-    float openMask = smoothstep(0.0, 0.0035, p.y - yTopCur)
-                   * smoothstep(0.0, 0.0035, yBotCur - p.y)
+    float openMask = smoothstep(0.0, 0.0028, p.y - yTopCur)
+                   * smoothstep(0.0, 0.0028, yBotCur - p.y)
                    * hMask;
-    uvShift -= uGaze * vec2(0.0082, 0.0050) * openMask;
+    uvShift -= uGaze * vec2(0.0058, 0.0038) * openMask;
 
-    vec2 irisPos = ec + uGaze * vec2(0.0075, 0.0045);
-    vec2 specPos = irisPos + vec2(-uIrisR * 0.28, -uIrisR * 0.28);
-    float dSpec = length((p - specPos) / vec2(1.0, 1.1));
-    float spec = exp(-pow(dSpec / (uIrisR * 0.19), 2.0)) * openMask * (1.0 - lidSweep * 0.9);
-    catchlight = max(catchlight, spec * 0.18);
+    vec2 irisPos = ec + uGaze * vec2(0.0054, 0.0035);
+    vec2 specPos = irisPos + vec2(-uIrisR * 0.30, -uIrisR * 0.26);
+    float dSpec = length((p - specPos) / vec2(1.0, 1.25));
+    float spec = exp(-sq(dSpec / max(0.0005, uIrisR * 0.21))) * openMask * (1.0 - lidSweep * 0.9);
+
+    float meniscus = exp(-sq((p.y - (yBotCur - 0.0016)) / 0.0015))
+                   * (1.0 - smoothstep(0.10, 0.65, abs(nx))) * tearGlint * (1.0 - lidSweep);
+
+    catchlight = max(catchlight, spec * 0.18 + meniscus * 0.10);
   }
 }
 
 void main() {
   vec2 p = vCanon;
   vec2 uvShift = vec2(0.0);
-  float lashDarken = 0.0;
+  float lidShade = 0.0;
   float catchlight = 0.0;
 
-  float closeAmt = clamp(uBlink + 0.20 * uAu7 - 0.16 * uAu5, 0.0, 1.0);
+  // ---------------- 1. Per-Pixel Anatomical Brow & Cheek Micro-Articulation ----------------
+  // Strictly masked ABOVE the upper eyelids so moving eyebrows NEVER stretches the eyes!
+  float eyeTopY = min(uLeftEyeBounds.z, uRightEyeBounds.z);
+  float browShield = 1.0 - smoothstep(eyeTopY - 0.015, eyeTopY - 0.003, p.y);
 
-  // Left eye: outer is smaller x, inner is larger x
+  if (browShield > 0.005) {
+    float wBiL = gauss(p, uBrowInnerL, vec2(0.028, 0.018)) * browShield;
+    float wBiR = gauss(p, uBrowInnerR, vec2(0.028, 0.018)) * browShield;
+    float wBoL = (gauss(p, uBrowArchL, vec2(0.032, 0.017)) + 0.6 * gauss(p, uBrowOuterL, vec2(0.026, 0.016))) * browShield;
+    float wBoR = (gauss(p, uBrowArchR, vec2(0.032, 0.017)) + 0.6 * gauss(p, uBrowOuterR, vec2(0.026, 0.016))) * browShield;
+
+    // In texture sampling, shifting uvShift.y POSITIVE moves skin features UPWARD on screen!
+    uvShift.y += (0.0068 * uAu1 * (wBiL + wBiR) + 0.0052 * uAu2 * (wBoL + wBoR));
+    // AU4 brow knit: pulls inner brows subtly downward and medially toward glabella
+    uvShift.y -= 0.0046 * uAu4 * (wBiL + wBiR + 0.35 * (wBoL + wBoR));
+    uvShift.x -= 0.0038 * uAu4 * (wBiL - wBiR);
+  }
+
+  // Subtle zygomatic cheek apple lift on genuine warmth / wry crinkle (masked below lower eyelids)
+  float eyeBotY = max(uLeftEyeBounds.w, uRightEyeBounds.w);
+  float cheekShield = smoothstep(eyeBotY + 0.004, eyeBotY + 0.018, p.y);
+  if (uAu6 > 0.02 && cheekShield > 0.01) {
+    float cL = gauss(p, uLeftEye + vec2(-0.008, 0.052), vec2(0.042, 0.034)) * cheekShield;
+    float cR = gauss(p, uRightEye + vec2(0.008, 0.052), vec2(0.042, 0.034)) * cheekShield;
+    uvShift.y += 0.0042 * uAu6 * (cL + cR);
+  }
+
+  // ---------------- 2. Subtle Per-Pixel Oral Commissure Expression (Smile / Smirk / Guarded) ----------------
+  // Attenuated smoothly during active speech syllables so mouth corners NEVER fight speech articulation!
+  float speechRelax = 1.0 - 0.72 * clamp(uMouthOpen * 1.9, 0.0, 1.0);
+  float effMW = uMouthHalfW * (1.0 + 0.075 * uMouthSpread - 0.095 * uMouthPucker);
+
+  vec2 mCornerL = uMouthCenter + vec2(-uMouthHalfW, 0.0);
+  vec2 mCornerR = uMouthCenter + vec2(uMouthHalfW, 0.0);
+  float wCL = gauss(p, mCornerL, vec2(0.028, 0.024));
+  float wCR = gauss(p, mCornerR, vec2(0.028, 0.024));
+
+  float liftL = (0.0058 * uAu12 + 0.0064 * uSmirk - 0.0038 * uAu15) * speechRelax;
+  float liftR = (0.0058 * uAu12 + 0.0012 * uSmirk - 0.0038 * uAu15) * speechRelax;
+  float pullOutL = (0.0042 * uAu12 + 0.0048 * uSmirk) * speechRelax;
+  float pullOutR = (0.0042 * uAu12 + 0.0008 * uSmirk) * speechRelax;
+
+  uvShift.y += liftL * wCL + liftR * wCR;
+  uvShift.x += pullOutL * wCL - pullOutR * wCR;
+
+  // Subtle lip press (AU23) & speech vowel rounding/spread around mouth corners
+  float widthRatio = effMW / max(0.01, uMouthHalfW);
+  float wMouthBand = gauss(p, uMouthCenter, vec2(uMouthHalfW * 1.35, 0.032));
+  uvShift.x += (p.x - uMouthCenter.x) * (1.0 / widthRatio - 1.0) * wMouthBand * 0.65;
+  if (uAu23 > 0.02 && uMouthOpen < 0.04) {
+    float wLipPress = gauss(p, uMouthCenter, vec2(uMouthHalfW * 0.95, 0.018));
+    uvShift.y -= (p.y - uMouthCenter.y) * 0.22 * uAu23 * wLipPress;
+  }
+
+  // ---------------- 3. Eyelids, Blink & Gaze ----------------
+  float closeAmt = clamp(uBlink + 0.16 * uAu7 - 0.13 * uAu5, 0.0, 1.0);
+  float tearGlint = clamp(0.70 * uAu1 + 0.30 * uFlush, 0.0, 1.0);
+
   evalEye(
     p, uLeftEye,
     min(uLeftEyeBounds.x, uLeftEyeBounds.y), max(uLeftEyeBounds.x, uLeftEyeBounds.y),
     uLeftEyeBounds.z, uLeftEyeBounds.w,
-    closeAmt, uvShift, lashDarken, catchlight
+    closeAmt, tearGlint, uvShift, lidShade, catchlight
   );
-  // Right eye
   evalEye(
     p, uRightEye,
     min(uRightEyeBounds.x, uRightEyeBounds.y), max(uRightEyeBounds.x, uRightEyeBounds.y),
     uRightEyeBounds.z, uRightEyeBounds.w,
-    closeAmt, uvShift, lashDarken, catchlight
+    closeAmt, tearGlint, uvShift, lidShade, catchlight
   );
 
-  // Lip parting & oral cavity visemes when speaking
-  float effMW = uMouthHalfW * (1.0 + 0.12 * uMouthSpread - 0.16 * uMouthPucker);
+  // ---------------- 4. Anatomically Grounded Speech & Oral Cavity (Zero Rubber Stretching!) ----------------
   float mNx = (p.x - uMouthCenter.x) / max(0.001, effMW);
-  float oralMix = 0.0;
-  vec3 oralCol = vec3(0.0);
+  vec3 col;
 
-  if (uMouthOpen > 0.004 && abs(mNx) < 1.02) {
-    float lipArch = pow(max(0.0, 1.0 - mNx * mNx), 1.35);
-    float halfGap = 0.020 * uMouthOpen * lipArch;
-    float dy = p.y - uMouthCenter.y;
+  if (uHasTalkTex > 0.5 && uMorphBlend <= 0.01) {
+    // PATH A: Landmark-registered Photographic Open-Mouth Blendshape (male_58_talk.webp)
+    // Upper face & collar stay 100% locked; only the anatomical mandible interpolates cleanly!
+    float openAmt = clamp(uMouthOpen, 0.0, 0.85);
+    vec2 closedUv = vUvA + uvShift;
+    vec2 talkUv = vUvA + uvShift;
 
-    if (abs(dy) >= halfGap) {
-      // Displace upper lip upward and lower lip downward cleanly around the parted seam
-      float distOut = abs(dy) - halfGap;
-      float falloff = exp(-distOut / 0.026);
-      uvShift.y -= sign(dy) * halfGap * falloff;
-    } else if (halfGap > 0.0004) {
-      // Inside parted lips: shaded anatomical oral cavity + subtle shadowed upper teeth & tongue
-      float t = (dy + halfGap) / (2.0 * halfGap); // 0 = upper inner lip, 1 = lower inner lip
-      vec3 cav = vec3(0.115, 0.044, 0.052);
+    // Measured exact mandible displacement in male_58_talk.webp (occurs around conversational open=0.58)
+    float refOpen = 0.58;
+    float frac = clamp(openAmt / refOpen, 0.0, 1.18);
+    float upperLiftRef = uTalkMeta.x;
+    float lowerDropRef = uTalkMeta.y;
 
-      // Upper teeth hint with soft upper-lip ambient occlusion (never cartoon bright!)
-      if (uMouthOpen > 0.07 && abs(mNx) < 0.76 && t < 0.34) {
-        float toothMask = smoothstep(0.34, 0.18, t) * smoothstep(0.76, 0.56, abs(mNx));
-        float lipAO = 0.46 + 0.54 * smoothstep(0.0, 0.22, t);
-        float sep = 0.93 + 0.07 * cos(mNx * 22.0);
-        vec3 teeth = vec3(0.75, 0.71, 0.67) * lipAO * sep * (1.0 - 0.35 * mNx * mNx);
-        cav = mix(cav, teeth, toothMask * 0.85);
+    // Mandible envelope: starts cleanly at lip seam, covers lower lip + chin boss, tapers to 0 before neck/collar!
+    float mandX = exp(-0.5 * sq((p.x - uMouthCenter.x) / (effMW * 1.45)));
+    float mandY = smoothstep(uMouthCenter.y - 0.005, uMouthCenter.y + 0.016, p.y)
+                * (1.0 - smoothstep(uChinY - 0.032, uChinY + 0.018, p.y));
+    float mandMask = mandX * mandY;
+
+    // Tiny upper-vermilion lift (confined strictly below philtrum!)
+    float upMask = exp(-0.5 * sq((p.x - uMouthCenter.x) / (effMW * 1.15)))
+                 * smoothstep(uMouthCenter.y - 0.022, uMouthCenter.y - 0.003, p.y)
+                 * (1.0 - smoothstep(uMouthCenter.y - 0.002, uMouthCenter.y + 0.006, p.y));
+
+    float curDrop = lowerDropRef * frac;
+    float curLift = upperLiftRef * frac;
+
+    closedUv.y += (-curDrop * mandMask + curLift * upMask);
+    talkUv.y += ((lowerDropRef - curDrop) * mandMask - (upperLiftRef - curLift) * upMask);
+
+    vec3 cClosed = texture(uTexA, clamp(closedUv, 0.001, 0.999)).rgb;
+    vec3 cTalk = texture(uTalkTex, clamp(talkUv, 0.001, 0.999)).rgb;
+
+    float mouthCore = exp(-0.5 * (sq((p.x - uMouthCenter.x) / (effMW * 1.38))
+                                + sq((p.y - (uMouthCenter.y + 0.016)) / 0.068)));
+    float blendTalk = smoothstep(0.03, 0.36, openAmt) * smoothstep(0.04, 0.32, mouthCore);
+    col = mix(cClosed, cTalk, blendTalk);
+  } else {
+    // PATH B: Skull-Anchored Dental Arch + Solid Mandible Jaw Pivot (mouth_interior.webp)
+    // Upper teeth stay fixed to the maxilla (revealed progressively, NEVER stretched vertically!).
+    float openAmt = clamp(uMouthOpen, 0.0, 0.80);
+    float oralMix = 0.0;
+    vec3 oralCol = vec3(0.0);
+    float lowerLipSpec = 0.0;
+    float innerLipShadow = 0.0;
+
+    // Local lip-parting line follows subtle corner smile/droop
+    float cornerCurve = -0.5 * (liftL * (1.0 - clamp(mNx + 1.0, 0.0, 2.0) * 0.5)
+                              + liftR * clamp(mNx + 1.0, 0.0, 2.0) * 0.5) * max(0.0, mNx * mNx);
+    float seamY = uMouthCenter.y + cornerCurve;
+
+    if (openAmt > 0.005) {
+      float archBase = max(0.0, 1.0 - mNx * mNx);
+      float lipArch = archBase * sqrt(archBase); // smooth C1 arch^1.5 with zero pow()!
+
+      // Human jaw ratio: upper vermilion lifts ~20%, mandible (lower lip + chin) drops ~80%
+      float topGap = 0.0072 * openAmt * lipArch;
+      float botGap = 0.0275 * openAmt * lipArch;
+
+      float yTopInner = seamY - topGap;
+      float yBotInner = seamY + botGap;
+
+      if (abs(mNx) < 1.02 && p.y > yTopInner && p.y < yBotInner && (topGap + botGap) > 0.0005) {
+        // Inside parted lips: sample upper teeth in SKULL-ANCHORED vertical coordinates!
+        float skullDy = p.y - (seamY - topGap * 0.45);
+        float fixedOralSpan = 0.029; // anatomical height of full open dental+tongue view
+        float vSkull = clamp(skullDy / fixedOralSpan, 0.0, 1.0);
+        // Blend slightly with lower tongue floor near bottom inner lip so tongue sits naturally above lower lip
+        float vRel = (p.y - yTopInner) / max(0.0005, yBotInner - yTopInner);
+        float atlasV = mix(vSkull, 0.88, smoothstep(0.65, 1.0, vRel) * 0.45);
+
+        if (uHasMouthTex > 0.5) {
+          vec2 mUv = vec2(0.5 + mNx * 0.46, clamp(atlasV, 0.03, 0.97));
+          oralCol = texture(uMouthTex, mUv).rgb;
+          // Natural shadow cast by upper & lower lips into oral cavity + dark buccal corners
+          float topLipShadow = 0.54 + 0.46 * smoothstep(0.0, 0.0042, p.y - yTopInner);
+          float botLipShadow = 0.68 + 0.32 * smoothstep(0.0, 0.0038, yBotInner - p.y);
+          float cornerAO = 1.0 - 0.55 * sq(mNx);
+          oralCol *= topLipShadow * botLipShadow * cornerAO;
+        } else {
+          oralCol = vec3(0.09, 0.04, 0.045);
+        }
+
+        float edgeDist = min(p.y - yTopInner, yBotInner - p.y);
+        oralMix = smoothstep(0.0, 0.0020, edgeDist) * (1.0 - smoothstep(0.86, 1.01, abs(mNx)));
+      } else {
+        // Outside oral aperture: move upper vermilion slightly up & mandible (lower lip + chin) smoothly down!
+        if (p.y <= yTopInner && abs(mNx) < 1.18) {
+          float dUp = yTopInner - p.y;
+          // Strictly confined to upper lip vermilion (zero philtrum/nose squash!)
+          float upFalloff = exp(-sq(dUp / max(0.008, uUpperLipH * 1.15)));
+          uvShift.y += topGap * upFalloff;
+        } else if (p.y >= yBotInner) {
+          // Solid anatomical mandible shift: carries lower lip AND chin pad smoothly down together,
+          // tapering cleanly to zero at the jawline (uChinY) so neck/collar never stretches!
+          float mandHoriz = exp(-0.5 * sq((p.x - uMouthCenter.x) / (effMW * 1.32)));
+          float centerDrop = 0.0275 * openAmt;
+          float localDrop = mix(centerDrop * mandHoriz, botGap, 1.0 - smoothstep(0.0, 0.022, p.y - yBotInner));
+          float chinLo = min(uMouthCenter.y + uLowerLipH, uChinY - 0.01);
+          float chinHi = max(chinLo + 0.02, uChinY + 0.018);
+          float chinTaper = 1.0 - smoothstep(chinLo, chinHi, p.y);
+          uvShift.y -= localDrop * chinTaper;
+
+          float dBot = p.y - yBotInner;
+          if (abs(mNx) < 0.95 && dBot < uLowerLipH * 0.85) {
+            lowerLipSpec = exp(-sq((dBot - uLowerLipH * 0.28) / max(0.003, uLowerLipH * 0.25)))
+                         * lipArch * min(1.0, openAmt * 2.2) * 0.042;
+          }
+        }
       }
-      // Subtle warm lower tongue hint on open vowels
-      if (uMouthOpen > 0.14 && abs(mNx) < 0.60 && t > 0.64) {
-        float tongueMask = smoothstep(0.64, 0.86, t) * (1.0 - mNx * mNx);
-        cav = mix(cav, vec3(0.35, 0.145, 0.165), tongueMask * 0.68);
-      }
-
-      oralCol = cav;
-      // Soft mucosal blend at inner lip rims
-      oralMix = smoothstep(0.0, 0.22, min(t, 1.0 - t)) * smoothstep(1.02, 0.86, abs(mNx));
     }
+
+    col = samplePortrait(uvShift);
+    col += vec3(lowerLipSpec);
+    col = mix(col, oralCol, oralMix);
   }
 
-  vec3 col = sampleBlended(uvShift);
+  // ---------------- 5. Subtle Natural Expression Relighting ----------------
+  col *= (1.0 - lidShade);
+  col += vec3(0.96, 0.98, 1.0) * catchlight;
 
-  // Micro-contrast & silvering adjustments for continuous age morphing between anchor portraits
+  if (uAu4 > 0.05 || uAu1 > 0.10) {
+    vec2 glab = vec2(0.5 * (uLeftEye.x + uRightEye.x), 0.5 * (uLeftEye.y + uRightEye.y) - 0.026);
+    float glabFold = exp(-sq((p.x - glab.x) / 0.010)) * exp(-sq((p.y - glab.y) / 0.025));
+    col *= (1.0 - 0.072 * uAu4 * glabFold);
+  }
+
+  float smileL = clamp(uAu12 + uSmirk, 0.0, 1.0) * speechRelax;
+  float smileR = clamp(uAu12 + 0.2 * uSmirk, 0.0, 1.0) * speechRelax;
+  if (smileL > 0.05 || uAu6 > 0.05) {
+    float appleL = gauss(p, uLeftEye + vec2(-0.012, 0.058), vec2(0.036, 0.026));
+    float appleR = gauss(p, uRightEye + vec2(0.012, 0.058), vec2(0.036, 0.026));
+    col *= 1.0 + 0.028 * (smileL * appleL + smileR * appleR + 0.35 * uAu6 * (appleL + appleR));
+
+    vec2 nlfL = uMouthCenter + vec2(-effMW * 1.15, -0.015);
+    vec2 nlfR = uMouthCenter + vec2(effMW * 1.15, -0.015);
+    float foldL = gauss(p, nlfL, vec2(0.012, 0.030));
+    float foldR = gauss(p, nlfR, vec2(0.012, 0.030));
+    col *= 1.0 - 0.048 * (smileL * foldL + smileR * foldR);
+  }
+
   if (uAging.x > 0.05 || uAging.w > 0.05) {
     vec3 blur = 0.25 * (
-      sampleBlended(uvShift + vec2(0.0022, 0.0)) +
-      sampleBlended(uvShift - vec2(0.0022, 0.0)) +
-      sampleBlended(uvShift + vec2(0.0, 0.0022)) +
-      sampleBlended(uvShift - vec2(0.0, 0.0022))
+      samplePortrait(uvShift + vec2(0.0016, 0.0)) +
+      samplePortrait(uvShift - vec2(0.0016, 0.0)) +
+      samplePortrait(uvShift + vec2(0.0, 0.0020)) +
+      samplePortrait(uvShift - vec2(0.0, 0.0020))
     );
     vec3 hiFreq = col - blur;
-    float wrinkleZone = exp(-pow((p.y - 0.44) / 0.18, 2.0)) * vHeadMask;
-    col += hiFreq * (0.42 * uAging.x - 0.55 * uAging.w) * wrinkleZone;
+    float wrinkleZone = exp(-sq((p.y - 0.39) / 0.15)) * vHeadMask;
+    col += hiFreq * (0.32 * uAging.x - 0.45 * uAging.w) * wrinkleZone;
   }
 
-  // Eyelash crease & corneal catchlight
-  col *= (1.0 - lashDarken);
-  col += vec3(0.95, 0.97, 1.0) * catchlight;
-
-  // Glabellar furrow shadow on AU4 (brow knit in confusion, worry, or chest tightness)
-  if (uAu4 > 0.05) {
-    vec2 glab = vec2(0.5 * (uLeftEye.x + uRightEye.x), 0.5 * (uLeftEye.y + uRightEye.y) - 0.032);
-    float furrow = exp(-pow((p.x - glab.x) / 0.014, 2.0)) * exp(-pow((p.y - glab.y) / 0.032, 2.0));
-    col *= (1.0 - 0.11 * uAu4 * furrow);
-  }
-
-  // Physiological cheek warmth (flush on anxiety/shame) & distress pallor
-  float cheekL = exp(-0.5 * dot((p - (uLeftEye + vec2(-0.015, 0.095))) / vec2(0.065, 0.050),
-                                (p - (uLeftEye + vec2(-0.015, 0.095))) / vec2(0.065, 0.050)));
-  float cheekR = exp(-0.5 * dot((p - (uRightEye + vec2(0.015, 0.095))) / vec2(0.065, 0.050),
-                                (p - (uRightEye + vec2(0.015, 0.095))) / vec2(0.065, 0.050)));
+  float cheekL = gauss(p, uLeftEye + vec2(-0.012, 0.078), vec2(0.046, 0.040));
+  float cheekR = gauss(p, uRightEye + vec2(0.012, 0.078), vec2(0.046, 0.040));
   float malar = clamp(cheekL + cheekR, 0.0, 1.0) * vHeadMask;
-  col += vec3(0.048, -0.012, -0.014) * uFlush * malar;
+  col += vec3(0.036, -0.008, -0.010) * uFlush * malar;
 
   if (uPallor > 0.02) {
     float luma = dot(col, vec3(0.299, 0.587, 0.114));
-    col = mix(col, vec3(luma * 1.02, luma * 1.02, luma * 1.04), 0.24 * uPallor * vHeadMask);
+    col = mix(col, vec3(luma * 1.01, luma * 1.02, luma * 1.03), 0.18 * uPallor * vHeadMask);
   }
 
-  // Blend oral cavity inside parted lips
-  col = mix(col, oralCol, oralMix);
-
-  // Subtle ambient clinical vignette framing the studio background (#1b2436)
-  float vig = smoothstep(0.95, 0.35, length((p - vec2(0.5, 0.48)) * vec2(1.05, 1.0)));
-  col *= mix(0.86, 1.02, vig);
+  float vig = 1.0 - smoothstep(0.38, 1.15, length((p - vec2(0.5, 0.48)) * vec2(1.0, 0.9)));
+  col *= mix(0.92, 1.01, vig);
 
   outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }
@@ -737,7 +924,6 @@ function compileShader(gl, type, src) {
   return sh;
 }
 
-// Shared manifest + decoded image cache across avatar instances
 let _manifestPromise = null;
 const _imageCache = new Map();
 
@@ -789,57 +975,81 @@ export class PatientAvatar {
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
     this.state = options.initialState || computeClientAvatarState(this.persona, { trust: options.trust });
 
-    // Live spring-damped animation variables
     this.cur = {
       au1: 0, au2: 0, au4: 0, au5: 0, au6: 0, au7: 0,
       au12: 0, smirk: 0, au14: 0, au15: 0, au17: 0, au23: 0,
       yaw: 0, pitch: 0, roll: 0, lean: 0,
       shoulderTension: 0.3, flush: 0, pallor: 0,
-      gazeX: 0, gazeY: 0, blink: 0,
-      mouthOpen: 0, jawOpen: 0, mouthSpread: 0, mouthPucker: 0,
-      sighBoost: 0,
+      gazeX: 0, gazeY: 0, headFollowX: 0, headFollowY: 0, blink: 0,
+      mouthOpen: 0, mouthOpenVel: 0,
+      mouthSpread: 0, mouthSpreadVel: 0,
+      mouthPucker: 0, mouthPuckerVel: 0,
+      speakingEnv: 0,
+      sighBoost: 0, shrugL: 0, shrugR: 0, chestGuard: 0,
     };
 
-    // Autonomous physiological timers (blinks, saccades, breathing, micro-expressions, nods)
+    const now = performance.now();
     this.clock = {
-      lastT: performance.now(),
+      lastT: now,
       breathPhase: Math.random() * Math.PI * 2,
-      swayPhase: Math.random() * 10,
-      nextBlinkAt: performance.now() + 1800,
+      lifePhase: Math.random() * 20,
+      nextBlinkAt: now + 1500,
       blinkStart: -1,
-      blinkDur: 230,
       doubleBlinkPending: false,
-      nextSaccadeAt: performance.now() + 900,
+      nextSaccadeAt: now + 800,
       saccadeTarget: [0, 0],
-      lookingAtDoctor: true,
+      socialTriIdx: 0,
       microUntil: 0,
       microKind: null,
       microPeak: 0,
       sighStart: -1,
-      nextNodAt: performance.now() + 2600,
+      shrugStart: -1,
+      shrugIntensity: 0,
+      chestGuardUntil: 0,
+      chestGuardPeak: 0,
+      nextNodAt: now + 2400,
       nodStart: -1,
+      nextSwallowAt: now + 7500,
+      swallowStart: -1,
+      synthStartAt: 0,
       synthSpeakingUntil: 0,
-      synthTextEnergy: 0,
-      synthPhase: 0,
+      synthSchedule: [],
     };
 
-    // Audio formant lip-sync analyser state
-    this.audio = { ctx: null, analyser: null, src: null, freqBuf: null, connectedEl: new WeakMap() };
+    this.audio = { ctx: null, analyser: null, freqBuf: null, floor: 0.02, connectedEl: new WeakMap() };
 
-    // Build DOM wrapper + canvas
     this.canvas = document.createElement("canvas");
-    const res = options.resolution || 640;
-    this.canvas.width = res;
-    this.canvas.height = res;
+    const w = options.width || 896;
+    const h = options.height || 672;
+    this.canvas.width = w;
+    this.canvas.height = h;
     this.canvas.className = "vip-avatar-canvas";
     this.canvas.setAttribute("role", "img");
-    this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient avatar`);
-    this.canvas.style.cssText = "width:100%;height:100%;display:block;border-radius:inherit;object-fit:cover;background:#1b2436;";
-    this.mount.replaceChildren(this.canvas);
+    this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient video call`);
+    this.canvas.style.cssText = "width:100%;height:100%;display:block;object-fit:cover;background:#1b2436;";
+
+    this.badge = document.createElement("div");
+    this.badge.style.cssText = "position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(11,16,32,0.62);backdrop-filter:blur(6px);color:#e8ecf8;font:600 11px/1.3 system-ui,sans-serif;pointer-events:none;border:1px solid rgba(255,255,255,0.12);";
+    this.badgeDot = document.createElement("span");
+    this.badgeDot.style.cssText = "width:7px;height:7px;border-radius:50%;background:#2ee6b6;box-shadow:0 0 6px #2ee6b6;";
+    this.badgeText = document.createElement("span");
+    this.badgeText.textContent = "GP Consultation · Live";
+    this.badge.append(this.badgeDot, this.badgeText);
+
+    if (getComputedStyle(this.mount).position === "static") {
+      this.mount.style.position = "relative";
+    }
+    this.mount.replaceChildren(this.canvas, this.badge);
 
     this.gl = null;
     this.textures = new Map();
-    this._initGL();
+    try {
+      this._initGL();
+    } catch (err) {
+      console.error("PatientAvatar WebGL init error:", err);
+      this.gl = null;
+      this.ctx2d = this.canvas.getContext("2d");
+    }
   }
 
   _initGL() {
@@ -861,7 +1071,6 @@ export class PatientAvatar {
     this.prog = prog;
     gl.useProgram(prog);
 
-    // Build 64x64 dense smooth grid
     const N = 64;
     const verts = new Float32Array((N + 1) * (N + 1) * 2);
     let vi = 0;
@@ -900,7 +1109,6 @@ export class PatientAvatar {
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ebo);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
 
-    // Cache uniform locations
     this.u = {};
     const count = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < count; i++) {
@@ -909,14 +1117,35 @@ export class PatientAvatar {
     }
     gl.uniform1i(this.u.uTexA, 0);
     gl.uniform1i(this.u.uTexB, 1);
+    gl.uniform1i(this.u.uTalkTex, 2);
+    gl.uniform1i(this.u.uMouthTex, 3);
+  }
+
+  _uploadTex(key, img) {
+    if (!this.gl || this.textures.has(key)) return;
+    const gl = this.gl;
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    this.textures.set(key, tex);
   }
 
   async ready() {
     try {
       this.manifest = await loadManifest(this.manifestUrl);
+      if (this.manifest.mouth_interior_url) {
+        const mImg = await loadImage(this.manifest.mouth_interior_url);
+        this._uploadTex("__mouth__", mImg);
+      }
       await this._ensurePortraitsLoaded();
     } catch (err) {
-      console.warn("PatientAvatar: falling back to procedural canvas mode:", err);
+      console.warn("PatientAvatar: falling back to 2D canvas mode:", err);
       this.gl = null;
       this.ctx2d = this.canvas.getContext("2d");
     }
@@ -932,20 +1161,12 @@ export class PatientAvatar {
       const entry = this.manifest.portraits[k];
       if (!entry) return;
       const img = await loadImage(entry.url);
-      if (this.gl && !this.textures.has(k)) {
-        const gl = this.gl;
-        const tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        this.textures.set(k, tex);
-      }
+      this._uploadTex(k, img);
       entry._img = img;
+      if (entry.talk_url) {
+        const tImg = await loadImage(entry.talk_url);
+        this._uploadTex(`${k}__talk`, tImg);
+      }
     }));
   }
 
@@ -974,24 +1195,28 @@ export class PatientAvatar {
     this.cur.pallor = nv.skin_pallor || 0;
   }
 
-  // ---------------- Public SDK API ----------------
-
-  /** Change patient age, gender, or name dynamically (regenerates morph weights seamlessly). */
   async setIdentity(identity = {}) {
+    const nextAge = clamp(identity.age ?? this.identity.age, 18, 92);
+    const nextGender = normalizeGender(identity.gender ?? identity.sex ?? this.identity.gender);
+    const nextName = identity.name ?? this.identity.name;
+    const changed = nextAge !== this.identity.age || nextGender !== this.identity.gender || nextName !== this.identity.name;
     this.identity = {
       ...this.identity,
       ...identity,
-      age: clamp(identity.age ?? this.identity.age, 18, 92),
-      gender: normalizeGender(identity.gender ?? identity.sex ?? this.identity.gender),
+      name: nextName,
+      age: nextAge,
+      gender: nextGender,
     };
+    if (!changed && this.textures.has(this.morph.primary) && this.textures.has(this.morph.secondary)) {
+      return this;
+    }
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
-    this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient avatar`);
+    this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient video call`);
     await this._ensurePortraitsLoaded();
     this._emit();
     return this;
   }
 
-  /** Switch persona preset ("downplayer" | "anxious" | ...) or pass a custom persona vector. */
   setPersona(persona, resetTrust = true) {
     const next = typeof persona === "string"
       ? (PERSONA_PRESETS[persona] || PERSONA_PRESETS.downplayer)
@@ -1003,7 +1228,6 @@ export class PatientAvatar {
     return this;
   }
 
-  /** Apply a pre-computed spec/state block directly from `/api/config`, `/api/voice/plan`, `/api/patient_turn`, or `/api/avatar/spec`. */
   applyServerSpec(specOrState) {
     if (!specOrState) return this;
     if (specOrState.identity && specOrState.state) {
@@ -1020,11 +1244,7 @@ export class PatientAvatar {
     return this;
   }
 
-  /**
-   * High-level SDK update for live conversation & Patient Engine adaptive trust vectors.
-   * Accepts `{ trust, trustVector, phase, opener, sensitive, empathy, jargon, bluffing, fact_ids, emotion }`.
-   */
-  update(turnOrState = {}) {
+  update(turnOrState = {}, options = {}) {
     if (turnOrState.facs && turnOrState.nonverbal) {
       return this.applyServerSpec(turnOrState);
     }
@@ -1033,37 +1253,66 @@ export class PatientAvatar {
       trust_vector: turnOrState.trust_vector || turnOrState.trustVector || this.state?.trust_vector,
     };
     this.state = computeClientAvatarState(this.persona, trustPart, turnOrState);
-    this._triggerTurnImpulses(this.state);
+    if (options.impulses !== false) {
+      this._triggerTurnImpulses(this.state);
+    }
     this._emit();
     return this;
   }
 
-  /** Alias matching the documented Engine integration contract. */
   updateConversation(payload) { return this.update(payload); }
 
-  /** Full single-call hook for Person B's future `vip/engine.py`. */
   async applyEngineTurn({ identity, vector, state, turn } = {}) {
     if (identity) await this.setIdentity(identity);
     if (vector) this.persona = { ...this.persona, ...vector };
     return this.update({ ...(state || {}), ...(turn || {}) });
   }
 
-  /** Set current turn phase ("idle" | "listening" | "thinking" | "speaking" | "interrupted"). */
+  /** Trigger an explicit upper-body/arm gesture ("shrug" | "chest_touch" | "sigh"). */
+  triggerGesture(kind = "shrug", intensity = 0.75) {
+    const now = performance.now();
+    if (kind === "shrug") {
+      this.clock.shrugStart = now;
+      this.clock.shrugIntensity = clamp(intensity, 0.2, 1.0);
+    } else if (kind === "chest_touch") {
+      this.clock.chestGuardUntil = now + 3200;
+      this.clock.chestGuardPeak = clamp(intensity, 0.3, 1.0);
+    } else if (kind === "sigh") {
+      this.clock.sighStart = now;
+    }
+    return this;
+  }
+
   setPhase(phase) {
     if (!this.state?.nonverbal) return this;
     this.state.nonverbal.phase = phase;
     if (phase === "interrupted") {
-      // Immediate startled blink + mouth stop on barge-in
       this.clock.blinkStart = performance.now();
       this.clock.synthSpeakingUntil = 0;
-      this.cur.mouthOpen *= 0.25;
-      this.cur.jawOpen *= 0.25;
     } else if (phase === "thinking") {
-      this.clock.saccadeTarget = [0.28, -0.16];
-      this.clock.nextSaccadeAt = performance.now() + 650;
+      this.clock.saccadeTarget = [0.28, -0.15];
+      this.clock.nextSaccadeAt = performance.now() + 750;
     }
+    this._updateBadge(phase);
     this._emit();
     return this;
+  }
+
+  _updateBadge(phase) {
+    if (!this.badgeDot || !this.badgeText) return;
+    if (phase === "speaking") {
+      this.badgeDot.style.background = "#2ee6b6";
+      this.badgeText.textContent = `${this.identity.name.split(" ")[0]} · Speaking`;
+    } else if (phase === "listening") {
+      this.badgeDot.style.background = "#5aa2ff";
+      this.badgeText.textContent = `${this.identity.name.split(" ")[0]} · Listening`;
+    } else if (phase === "thinking") {
+      this.badgeDot.style.background = "#ffcf5a";
+      this.badgeText.textContent = `${this.identity.name.split(" ")[0]} · Thinking…`;
+    } else {
+      this.badgeDot.style.background = "#2ee6b6";
+      this.badgeText.textContent = "GP Consultation · Live";
+    }
   }
 
   _triggerTurnImpulses(st) {
@@ -1071,15 +1320,22 @@ export class PatientAvatar {
     if (st?.micro_expression) {
       this.clock.microKind = st.micro_expression.kind;
       this.clock.microPeak = st.micro_expression.intensity || 0.7;
-      this.clock.microUntil = now + (st.micro_expression.duration_ms || 260);
+      this.clock.microUntil = now + (st.micro_expression.duration_ms || 280);
     }
     if (st?.nonverbal?.opener === "sigh") {
       this.clock.sighStart = now;
     }
+    if (st?.gesture?.kind === "shrug") {
+      this.clock.shrugStart = now;
+      this.clock.shrugIntensity = st.gesture.intensity || 0.65;
+    } else if (st?.gesture?.kind === "chest_touch") {
+      this.clock.chestGuardUntil = now + (st.gesture.duration_ms || 3200);
+      this.clock.chestGuardPeak = st.gesture.intensity || 0.7;
+    }
+    this._updateBadge(st?.nonverbal?.phase || "idle");
   }
 
-  // ---------------- Audio Lip-Sync Connectors ----------------
-
+  // ---------------- Smooth Audio Formant & Coarticulated Speech Lip-Sync ----------------
   _ensureAudioAnalyser() {
     if (!this.audio.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1087,7 +1343,7 @@ export class PatientAvatar {
       const ctx = new AC();
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 512;
-      analyser.smoothingTimeConstant = 0.55;
+      analyser.smoothingTimeConstant = 0.74; // Smooth acoustic envelope, prevents 60fps FFT chatter
       this.audio.ctx = ctx;
       this.audio.analyser = analyser;
       this.audio.freqBuf = new Uint8Array(analyser.frequencyBinCount);
@@ -1098,21 +1354,17 @@ export class PatientAvatar {
     return this.audio.analyser;
   }
 
-  /** Connect a WebRTC / MediaStream (e.g. OpenAI Realtime remote audio) for 60fps formant lip-sync. */
   connectAudioStream(mediaStream) {
     if (!mediaStream) return this;
     const analyser = this._ensureAudioAnalyser();
     if (!analyser) return this;
-    try {
-      if (this.audio.streamSrc) this.audio.streamSrc.disconnect();
-    } catch {}
+    try { if (this.audio.streamSrc) this.audio.streamSrc.disconnect(); } catch {}
     const src = this.audio.ctx.createMediaStreamSource(mediaStream);
     src.connect(analyser);
     this.audio.streamSrc = src;
     return this;
   }
 
-  /** Connect an HTMLAudioElement (e.g. `/api/tts` MP3 playback) for real-time formant lip-sync. */
   connectAudioElement(audioEl) {
     if (!audioEl) return this;
     const analyser = this._ensureAudioAnalyser();
@@ -1127,15 +1379,18 @@ export class PatientAvatar {
     return this;
   }
 
-  /** Drive syllable/viseme lip-sync during browser `speechSynthesis` (offline / keyless fallback). */
   notifySpeechSynthesis(utterance, text = "") {
-    const words = Math.max(1, String(text || utterance?.text || "").trim().split(/\s+/).length);
-    const estMs = Math.min(20000, words * 360 + 350);
-    this.clock.synthText = String(text || utterance?.text || "");
-    this.clock.synthCharIdx = 0;
+    const rawText = String(text || utterance?.text || "Well, honestly it is probably nothing.").trim();
+    const words = Math.max(1, rawText.split(/\s+/).length);
+    const rate = utterance?.rate || 1.0;
+    const estMs = Math.min(22000, Math.max(700, (words * 340 + 260) / Math.max(0.65, rate)));
+    const schedule = buildSyllableSchedule(rawText, estMs);
 
     const start = () => {
-      this.clock.synthSpeakingUntil = performance.now() + estMs;
+      const t0 = performance.now();
+      this.clock.synthStartAt = t0;
+      this.clock.synthSpeakingUntil = t0 + estMs;
+      this.clock.synthSchedule = schedule;
       this.setPhase("speaking");
     };
     const end = () => {
@@ -1145,10 +1400,6 @@ export class PatientAvatar {
 
     if (utterance && typeof utterance.addEventListener === "function") {
       utterance.addEventListener("start", start);
-      utterance.addEventListener("boundary", (ev) => {
-        this.clock.synthCharIdx = ev.charIndex || 0;
-        this.clock.synthPulseAt = performance.now();
-      });
       utterance.addEventListener("end", end);
       utterance.addEventListener("error", end);
     } else {
@@ -1157,14 +1408,27 @@ export class PatientAvatar {
     return this;
   }
 
-  /** Trigger a short standalone simulated speech envelope (handy in SDK Studio demos). */
-  simulateSpeech(durationMs = 2400, text = "Honestly, it is probably nothing, my wife made me come.") {
-    this.clock.synthText = text;
-    this.clock.synthSpeakingUntil = performance.now() + durationMs;
+  /** Pin a manual mouth/viseme state (or pass null to resume automatic audio/speech visemes). */
+  setMouthOverride(viseme = null) {
+    this.mouthOverride = viseme;
+    if (viseme && Number.isFinite(+viseme.open)) {
+      this.cur.mouthOpen = clamp(+viseme.open, 0, 0.85);
+      this.cur.mouthOpenVel = 0;
+      this.cur.mouthSpread = clamp(+(viseme.spread ?? 0.1), 0, 1);
+      this.cur.mouthPucker = clamp(+(viseme.pucker ?? 0.05), 0, 1);
+    }
+    return this;
+  }
+
+  simulateSpeech(durationMs = 2800, text = "Honestly, it's probably nothing. My wife made me come.") {
+    const t0 = performance.now();
+    this.clock.synthStartAt = t0;
+    this.clock.synthSpeakingUntil = t0 + durationMs;
+    this.clock.synthSchedule = buildSyllableSchedule(text, durationMs);
     this.setPhase("speaking");
     setTimeout(() => {
       if (performance.now() >= this.clock.synthSpeakingUntil - 20) this.setPhase("idle");
-    }, durationMs + 30);
+    }, durationMs + 40);
     return this;
   }
 
@@ -1194,60 +1458,91 @@ export class PatientAvatar {
     if (this.audio.ctx) this.audio.ctx.close().catch(() => {});
   }
 
-  // ---------------- 60 FPS Biomechanical & Shader Step ----------------
+  // ---------------- 60 FPS Smooth Human Biomechanics ----------------
 
   _sampleVisemes(now) {
-    let open = 0, jaw = 0, spread = 0, pucker = 0;
+    if (this.mouthOverride) {
+      const o = clamp(this.mouthOverride.open ?? 0, 0, 0.85);
+      return {
+        open: o,
+        spread: clamp(this.mouthOverride.spread ?? 0.1, 0, 0.7),
+        pucker: clamp(this.mouthOverride.pucker ?? 0.05, 0, 0.7),
+        speaking: o > 0.04,
+      };
+    }
 
-    // 1. WebAudio spectral formant energy (live WebRTC or TTS MP3)
+    let open = 0, spread = 0, pucker = 0, speaking = false;
+
+    // 1. Live WebRTC / TTS audio formant envelope
     if (this.audio.analyser && this.audio.freqBuf) {
       this.audio.analyser.getByteFrequencyData(this.audio.freqBuf);
       const b = this.audio.freqBuf;
-      // At 48kHz / 512 FFT -> ~93.75 Hz per bin:
-      // Low (180..650 Hz: vowel F1 / jaw openness): bins 2..7
-      // Mid (750..2300 Hz: front vowel F2 / spread 'ee'/'eh'): bins 8..24
-      // High (2600..6000 Hz: sibilants/fricatives 's'/'f'): bins 28..64
       let low = 0, mid = 0, hi = 0;
-      for (let i = 2; i <= 7; i++) low += b[i];
-      for (let i = 8; i <= 24; i++) mid += b[i];
-      for (let i = 28; i <= 64; i++) hi += b[i];
-      low /= (6 * 255);
-      mid /= (17 * 255);
-      hi /= (37 * 255);
+      for (let i = 2; i <= 8; i++) low += b[i];
+      for (let i = 9; i <= 26; i++) mid += b[i];
+      for (let i = 27; i <= 60; i++) hi += b[i];
+      low /= (7 * 255);
+      mid /= (18 * 255);
+      hi /= (34 * 255);
 
-      const energy = Math.max(0, low * 0.65 + mid * 0.45 - 0.055);
-      if (energy > 0.01) {
-        open = clamp(energy * 2.15, 0, 0.92);
-        jaw = clamp(low * 1.95 - 0.08, 0, 0.88);
-        spread = clamp((mid - low * 0.55) * 2.2, 0, 0.85);
-        pucker = clamp((low - mid * 1.15) * 1.8, 0, 0.75);
-        if (hi > 0.18 && low < 0.22) {
-          // Fricative / sibilant ('s', 'sh', 'f'): narrow lip aperture, slight spread
-          open = Math.min(open, 0.24);
-          spread = Math.max(spread, 0.35);
+      const rawEnergy = low * 0.62 + mid * 0.38;
+      this.audio.floor = Math.min(0.06, this.audio.floor * 0.995 + (rawEnergy < this.audio.floor * 1.8 ? rawEnergy * 0.005 : 0));
+      const cleanE = Math.max(0, rawEnergy - Math.max(0.035, this.audio.floor * 1.6));
+
+      if (cleanE > 0.008) {
+        speaking = true;
+        // Natural conversational aperture (softly compressed so loud syllables never over-stretch!)
+        open = clamp(Math.pow(cleanE * 2.1, 0.85) * 0.64, 0, 0.62);
+        spread = clamp((mid - low * 0.62) * 1.4, 0, 0.48);
+        pucker = clamp((low - mid * 1.15) * 1.25, 0, 0.45);
+        if (hi > 0.18 && low < 0.20) {
+          open = Math.min(open, 0.18);
+          spread = Math.max(spread, 0.24);
         }
       }
     }
 
-    // 2. Browser SpeechSynthesis fallback envelope
-    if (now < this.clock.synthSpeakingUntil && open < 0.03) {
-      const t = now * 0.001;
-      const syl = Math.max(0, Math.sin(t * 17.5) * 0.6 + Math.sin(t * 9.3 + 1.1) * 0.45);
-      const ch = (this.clock.synthText || "a")[(Math.floor(t * 13)) % Math.max(1, (this.clock.synthText || "a").length)].toLowerCase();
-      const closedCons = "mbp".includes(ch);
-      open = closedCons ? 0.01 : clamp(syl * 0.72, 0, 0.78);
-      jaw = open * 0.85;
-      spread = "eiay".includes(ch) ? 0.52 : 0.1;
-      pucker = "ouw".includes(ch) ? 0.55 : 0.05;
+    // 2. Smooth pre-parsed syllable coarticulation schedule (browser SpeechSynthesis / simulateSpeech)
+    if (!speaking && now < this.clock.synthSpeakingUntil && this.clock.synthSchedule.length) {
+      speaking = true;
+      const elapsed = Math.max(0, now - this.clock.synthStartAt);
+      const sched = this.clock.synthSchedule;
+      let curSyl = sched[sched.length - 1];
+      let idx = sched.length - 1;
+      for (let i = 0; i < sched.length; i++) {
+        if (elapsed <= sched[i].t1) {
+          curSyl = sched[i];
+          idx = i;
+          break;
+        }
+      }
+      const prevSyl = sched[Math.max(0, idx - 1)];
+      const nextSyl = sched[Math.min(sched.length - 1, idx + 1)];
+      const span = Math.max(1, curSyl.t1 - curSyl.t0);
+      const u = clamp((elapsed - curSyl.t0) / span, 0, 1);
+
+      if (curSyl.pause) {
+        open = 0.015;
+        spread = lerp(prevSyl.spread, nextSyl.spread, u) * 0.4;
+        pucker = lerp(prevSyl.pucker, nextSyl.pucker, u) * 0.4;
+      } else {
+        // Raised-cosine syllable bell: smooth closure on bilabial [m/b/p] onset, gentle coarticulation between vowels
+        const minDip = curSyl.bilabial ? 0.0 : 0.34 * Math.min(prevSyl.open, curSyl.open);
+        const bell = Math.sin(u * Math.PI);
+        open = lerp(minDip, curSyl.open, bell);
+        // Smooth cosine vowel-shape coarticulation across adjacent syllables
+        const shapeMix = 0.5 - 0.5 * Math.cos(u * Math.PI);
+        spread = lerp(prevSyl.spread, curSyl.spread, shapeMix);
+        pucker = lerp(prevSyl.pucker, curSyl.pucker, shapeMix);
+      }
     }
 
-    // 3. Audible sigh exhale parts lips softly even before words start
-    if (this.cur.sighBoost > 0.15) {
-      open = Math.max(open, 0.18 * this.cur.sighBoost);
-      jaw = Math.max(jaw, 0.12 * this.cur.sighBoost);
+    if (this.cur.sighBoost > 0.12) {
+      open = Math.max(open, 0.20 * this.cur.sighBoost);
+      pucker = Math.max(pucker, 0.18 * this.cur.sighBoost);
     }
 
-    return { open, jaw, spread, pucker };
+    return { open, spread, pucker, speaking };
   }
 
   _stepPhysics(now) {
@@ -1259,102 +1554,175 @@ export class PatientAvatar {
     const nv = st.nonverbal || {};
     const hp = nv.head_pose || {};
 
-    // Breathing & sigh impulse
+    this.clock.lifePhase += dt;
+    const lp = this.clock.lifePhase;
+
+    // 1. Calm physiological breathing & audible sigh
     const bpm = nv.breath_rate_per_min || 14;
     this.clock.breathPhase += dt * (bpm / 60) * Math.PI * 2;
     let sigh = 0;
     if (this.clock.sighStart > 0) {
       const el = (now - this.clock.sighStart) * 0.001;
-      if (el < 0.55) sigh = Math.sin((el / 0.55) * Math.PI * 0.5);           // deep inhale lift
-      else if (el < 1.55) sigh = Math.cos(((el - 0.55) / 1.0) * Math.PI * 0.5) - 0.35; // shoulder drop exhale
+      if (el < 0.55) sigh = Math.sin((el / 0.55) * Math.PI * 0.5);
+      else if (el < 1.65) sigh = Math.cos(((el - 0.55) / 1.1) * Math.PI * 0.5) - 0.28;
       else this.clock.sighStart = -1;
     }
     this.cur.sighBoost = Math.max(0, sigh);
-    this.breathVal = Math.sin(this.clock.breathPhase) * (nv.breath_depth ?? 0.38) + sigh * 0.85;
+    this.breathVal = Math.sin(this.clock.breathPhase) * (nv.breath_depth ?? 0.35) + sigh * 0.80;
 
-    // Ekman micro-expression transient override (~260ms flash before persona mask settles)
+    // 2. Smooth shoulder shrug & somatic chest-guarding gestures
+    let targetShrugL = 0, targetShrugR = 0;
+    if (this.clock.shrugStart > 0) {
+      const se = (now - this.clock.shrugStart) * 0.001;
+      if (se < 1.20) {
+        const env = Math.sin((se / 1.20) * Math.PI) * this.clock.shrugIntensity;
+        targetShrugL = env * 0.90;
+        targetShrugR = env * 0.58;
+      } else {
+        this.clock.shrugStart = -1;
+      }
+    }
+    const targetGuard = now < this.clock.chestGuardUntil ? this.clock.chestGuardPeak : 0;
+    const bodyRate = 1 - Math.exp(-dt * 5.0);
+    this.cur.shrugL = lerp(this.cur.shrugL, targetShrugL, bodyRate);
+    this.cur.shrugR = lerp(this.cur.shrugR, targetShrugR, bodyRate);
+    this.cur.chestGuard = lerp(this.cur.chestGuard, targetGuard, 1 - Math.exp(-dt * 3.0));
+
+    // 3. Ekman micro-expression flash
     let microAu1 = 0, microAu4 = 0, microAu5 = 0;
     if (now < this.clock.microUntil) {
-      const rem = (this.clock.microUntil - now) / 260;
+      const rem = (this.clock.microUntil - now) / 280;
       const env = Math.sin(clamp(rem) * Math.PI) * this.clock.microPeak;
       if (this.clock.microKind === "suppressed_worry") {
-        microAu1 = 0.72 * env;
-        microAu4 = 0.58 * env;
-        microAu5 = 0.42 * env;
+        microAu1 = 0.65 * env;
+        microAu4 = 0.52 * env;
+        microAu5 = 0.35 * env;
       } else {
-        microAu4 = 0.65 * env;
+        microAu4 = 0.58 * env;
       }
     }
 
-    // Listening backchannel micro-nods when doctor is speaking
+    // 4. Subtle swallow micro-habit when idle
+    if (this.clock.swallowStart < 0 && now >= this.clock.nextSwallowAt && this.cur.mouthOpen < 0.03) {
+      this.clock.swallowStart = now;
+      this.clock.nextSwallowAt = now + 8000 + Math.random() * 6000;
+    }
+    let swallowLip = 0;
+    if (this.clock.swallowStart > 0) {
+      const sw = (now - this.clock.swallowStart) * 0.001;
+      if (sw < 0.44) swallowLip = 0.24 * Math.sin((sw / 0.44) * Math.PI);
+      else this.clock.swallowStart = -1;
+    }
+
+    // 5. Listening backchannel nods
     let nodPitch = 0;
     if (nv.phase === "listening" && now >= this.clock.nextNodAt) {
       this.clock.nodStart = now;
-      this.clock.nextNodAt = now + 2600 + Math.random() * 2400;
+      this.clock.nextNodAt = now + 2400 + Math.random() * 2200;
     }
     if (this.clock.nodStart > 0) {
       const ne = (now - this.clock.nodStart) * 0.001;
-      if (ne < 0.52) nodPitch = -3.2 * Math.sin((ne / 0.52) * Math.PI) * (0.45 + 0.55 * (st.trust ?? 0.5));
+      if (ne < 0.72) nodPitch = -3.0 * Math.sin((ne / 0.36) * Math.PI) * Math.exp(-ne * 1.4) * (0.45 + 0.55 * (st.trust ?? 0.5));
       else this.clock.nodStart = -1;
     }
 
-    // Natural physiological head micro-sway so face never freezes like a photograph
-    this.clock.swayPhase += dt;
-    const swayYaw = Math.sin(this.clock.swayPhase * 0.9) * 0.55 + Math.sin(this.clock.swayPhase * 2.1) * 0.22;
-    const swayPitch = Math.cos(this.clock.swayPhase * 0.75) * 0.42 + nodPitch;
-    const swayRoll = Math.sin(this.clock.swayPhase * 0.62 + 1.3) * 0.38;
-
-    // Smooth exponential spring damping for facial muscles & posture
-    const muscleRate = 1 - Math.exp(-dt * 8.5);
-    const poseRate = 1 - Math.exp(-dt * 4.2);
-
-    this.cur.au1 = lerp(this.cur.au1, clamp((f.au1_inner_brow_raise || 0) + microAu1), muscleRate);
-    this.cur.au2 = lerp(this.cur.au2, f.au2_outer_brow_raise || 0, muscleRate);
-    this.cur.au4 = lerp(this.cur.au4, clamp((f.au4_brow_lowerer || 0) + microAu4), muscleRate);
-    this.cur.au5 = lerp(this.cur.au5, clamp((f.au5_upper_lid_raiser || 0) + microAu5), muscleRate);
-    this.cur.au6 = lerp(this.cur.au6, f.au6_cheek_raiser || 0, muscleRate);
-    this.cur.au7 = lerp(this.cur.au7, f.au7_lid_tightener || 0, muscleRate);
-    this.cur.au12 = lerp(this.cur.au12, f.au12_lip_corner_puller || 0, muscleRate);
-    // Suppress smirk briefly while suppressed-worry micro-expression flashes!
-    const smirkTarget = now < this.clock.microUntil ? 0 : (f.au12_asymmetric_smirk || 0);
-    this.cur.smirk = lerp(this.cur.smirk, smirkTarget, muscleRate);
-    this.cur.au14 = lerp(this.cur.au14, f.au14_dimpler || 0, muscleRate);
-    this.cur.au15 = lerp(this.cur.au15, f.au15_lip_corner_depressor || 0, muscleRate);
-    this.cur.au17 = lerp(this.cur.au17, f.au17_chin_raiser || 0, muscleRate);
-    this.cur.au23 = lerp(this.cur.au23, f.au23_lip_tightener || 0, muscleRate);
-
-    const speakEnergy = this.cur.mouthOpen;
-    const speechHeadAccent = speakEnergy > 0.12 ? Math.sin(now * 0.011) * 1.1 * speakEnergy : 0;
-
-    this.cur.yaw = lerp(this.cur.yaw, (hp.yaw || 0) + swayYaw, poseRate);
-    this.cur.pitch = lerp(this.cur.pitch, (hp.pitch || 0) + swayPitch + speechHeadAccent, poseRate);
-    this.cur.roll = lerp(this.cur.roll, (hp.roll || 0) + swayRoll, poseRate);
-    this.cur.lean = lerp(this.cur.lean, hp.lean || 0, poseRate);
-    this.cur.shoulderTension = lerp(this.cur.shoulderTension, nv.shoulder_tension ?? 0.3, poseRate);
-    this.cur.flush = lerp(this.cur.flush, nv.skin_flush || 0, poseRate * 0.5);
-    this.cur.pallor = lerp(this.cur.pallor, nv.skin_pallor || 0, poseRate * 0.5);
-
-    // Saccadic eye gaze: alternates between direct eye contact with doctor and persona-driven gaze breaks
+    // 6. Social-triangle eye tracking + delayed head follow-through
     if (now >= this.clock.nextSaccadeAt) {
       const ecProb = nv.eye_contact ?? 0.65;
       const lookDirect = Math.random() < ecProb;
       const bias = nv.gaze_bias || [0, 0];
       if (lookDirect) {
-        this.clock.saccadeTarget = [(Math.random() - 0.5) * 0.10, (Math.random() - 0.5) * 0.08];
+        const tri = [[-0.07, -0.04], [0.07, -0.04], [0.0, 0.07]];
+        this.clock.socialTriIdx = (this.clock.socialTriIdx + 1) % 3;
+        const base = tri[this.clock.socialTriIdx];
+        this.clock.saccadeTarget = [base[0] + (Math.random() - 0.5) * 0.04, base[1] + (Math.random() - 0.5) * 0.03];
       } else {
         this.clock.saccadeTarget = [
-          clamp(bias[0] + (Math.random() - 0.5) * 0.28, -0.75, 0.75),
-          clamp(bias[1] + (Math.random() - 0.5) * 0.22, -0.60, 0.60),
+          clamp(bias[0] + (Math.random() - 0.5) * 0.26, -0.68, 0.68),
+          clamp(bias[1] + (Math.random() - 0.5) * 0.20, -0.50, 0.50),
         ];
       }
       const rate = nv.saccade_rate || 1.0;
-      this.clock.nextSaccadeAt = now + (750 + Math.random() * 1650) / rate;
+      this.clock.nextSaccadeAt = now + (1000 + Math.random() * 1800) / rate;
     }
-    const gazeRate = 1 - Math.exp(-dt * 18.0); // human saccades are crisp & fast
+    const gazeRate = 1 - Math.exp(-dt * 16.0);
     this.cur.gazeX = lerp(this.cur.gazeX, this.clock.saccadeTarget[0], gazeRate);
     this.cur.gazeY = lerp(this.cur.gazeY, this.clock.saccadeTarget[1], gazeRate);
 
-    // Natural asymmetric blinking (fast 80ms close, 150ms open + occasional double-blink on anxiety)
+    const headFollowRate = 1 - Math.exp(-dt * 2.6);
+    this.cur.headFollowX = lerp(this.cur.headFollowX, this.cur.gazeX * 3.0, headFollowRate);
+    this.cur.headFollowY = lerp(this.cur.headFollowY, -this.cur.gazeY * 2.2, headFollowRate);
+
+    // 7. Critically-damped jaw/lip spring-damper + slow phrase-level conversational presence
+    const vis = this._sampleVisemes(now);
+    if (this.mouthOverride) {
+      this.cur.mouthOpen = vis.open;
+      this.cur.mouthSpread = vis.spread;
+      this.cur.mouthPucker = vis.pucker;
+    } else {
+      [this.cur.mouthOpen, this.cur.mouthOpenVel] = springStep(
+        this.cur.mouthOpen, this.cur.mouthOpenVel, vis.open, 19.5, dt
+      );
+      [this.cur.mouthSpread, this.cur.mouthSpreadVel] = springStep(
+        this.cur.mouthSpread, this.cur.mouthSpreadVel, vis.spread, 10.5, dt
+      );
+      [this.cur.mouthPucker, this.cur.mouthPuckerVel] = springStep(
+        this.cur.mouthPucker, this.cur.mouthPuckerVel, vis.pucker, 10.5, dt
+      );
+      this.cur.mouthOpen = clamp(this.cur.mouthOpen, 0, 0.78);
+      this.cur.mouthSpread = clamp(this.cur.mouthSpread, 0, 0.65);
+      this.cur.mouthPucker = clamp(this.cur.mouthPucker, 0, 0.65);
+    }
+
+    // Slow phrase-level speaking envelope (tau ~ 0.45s: head NEVER jitters per syllable!)
+    const isSpeaking = vis.speaking || nv.phase === "speaking";
+    this.cur.speakingEnv = lerp(this.cur.speakingEnv, isSpeaking ? 1.0 : 0.0, 1 - Math.exp(-dt * 2.2));
+    const spkEnv = this.cur.speakingEnv;
+
+    const prosodyBrow = 0.10 * spkEnv * (0.5 + 0.5 * Math.sin(lp * 2.1));
+    const prosodyPitch = Math.sin(lp * 2.3) * 0.85 * spkEnv;
+    const prosodyRoll = Math.cos(lp * 1.6) * 0.75 * spkEnv;
+
+    const organicBrowDrift = 0.04 * Math.sin(lp * 0.75) + 0.025 * Math.cos(lp * 1.6);
+    const swayYaw = Math.sin(lp * 0.46) * 1.05 + Math.sin(lp * 1.1) * 0.35;
+    const swayPitch = Math.cos(lp * 0.39) * 0.75 + nodPitch + prosodyPitch;
+    const swayRoll = Math.sin(lp * 0.33 + 1.1) * 1.10 + prosodyRoll + (this.cur.shrugL - this.cur.shrugR) * 4.2;
+
+    this.chairShift = [
+      Math.sin(lp * 0.25) * 0.0022 + Math.cos(lp * 0.55) * 0.0009,
+      Math.cos(lp * 0.30) * 0.0012,
+    ];
+    this.camDrift = [Math.sin(lp * 0.38) * 0.0008, Math.cos(lp * 0.49) * 0.0006];
+
+    const muscleRate = 1 - Math.exp(-dt * 6.5);
+    const poseRate = 1 - Math.exp(-dt * 3.0);
+
+    this.cur.au1 = lerp(this.cur.au1, clamp((f.au1_inner_brow_raise || 0) + microAu1 + organicBrowDrift), muscleRate);
+    this.cur.au2 = lerp(this.cur.au2, clamp((f.au2_outer_brow_raise || 0) + prosodyBrow + 0.20 * this.cur.shrugL), muscleRate);
+    this.cur.au4 = lerp(this.cur.au4, clamp((f.au4_brow_lowerer || 0) + microAu4 - organicBrowDrift * 0.4), muscleRate);
+    this.cur.au5 = lerp(this.cur.au5, clamp((f.au5_upper_lid_raiser || 0) + microAu5), muscleRate);
+    this.cur.au6 = lerp(this.cur.au6, f.au6_cheek_raiser || 0, muscleRate);
+    this.cur.au7 = lerp(this.cur.au7, f.au7_lid_tightener || 0, muscleRate);
+    this.cur.au12 = lerp(this.cur.au12, f.au12_lip_corner_puller || 0, muscleRate);
+    const smirkTarget = now < this.clock.microUntil ? 0 : (f.au12_asymmetric_smirk || 0);
+    this.cur.smirk = lerp(this.cur.smirk, smirkTarget, muscleRate);
+    this.cur.au14 = lerp(this.cur.au14, f.au14_dimpler || 0, muscleRate);
+    this.cur.au15 = lerp(this.cur.au15, f.au15_lip_corner_depressor || 0, muscleRate);
+    this.cur.au17 = lerp(this.cur.au17, clamp((f.au17_chin_raiser || 0) + swallowLip), muscleRate);
+    this.cur.au23 = lerp(this.cur.au23, clamp((f.au23_lip_tightener || 0) + swallowLip), muscleRate);
+
+    const guardedCounterGaze = (st.trust ?? 0.5) < 0.38 ? 0.18 * (1 - (st.trust ?? 0.5) * 2) : 0;
+    const chestLookDown = this.cur.chestGuard > 0.25 ? -2.8 * this.cur.chestGuard : 0;
+
+    this.cur.yaw = lerp(this.cur.yaw, (hp.yaw || 0) + swayYaw + this.cur.headFollowX - guardedCounterGaze * 6.5, poseRate);
+    this.cur.pitch = lerp(this.cur.pitch, (hp.pitch || 0) + swayPitch + this.cur.headFollowY + chestLookDown, poseRate);
+    this.cur.roll = lerp(this.cur.roll, (hp.roll || 0) + swayRoll + this.cur.headFollowX * 0.22, poseRate);
+    this.cur.lean = lerp(this.cur.lean, (hp.lean || 0) + 0.14 * this.cur.chestGuard, poseRate);
+    this.cur.shoulderTension = lerp(this.cur.shoulderTension, nv.shoulder_tension ?? 0.3, poseRate);
+    this.cur.flush = lerp(this.cur.flush, nv.skin_flush || 0, poseRate * 0.5);
+    this.cur.pallor = lerp(this.cur.pallor, nv.skin_pallor || 0, poseRate * 0.5);
+
+    // 8. Natural blinking
     if (this.clock.blinkStart < 0 && now >= this.clock.nextBlinkAt) {
       this.clock.blinkStart = now;
       const bRate = nv.blink_rate_per_min || 16;
@@ -1362,30 +1730,21 @@ export class PatientAvatar {
       if (this.clock.doubleBlinkPending) {
         this.clock.doubleBlinkPending = false;
         this.clock.nextBlinkAt = now + meanGap * (0.55 + Math.random() * 0.85);
-      } else if (Math.random() < 0.16 + 0.18 * (this.persona.anxiety || 0.3)) {
+      } else if (Math.random() < 0.15 + 0.16 * (this.persona.anxiety || 0.3)) {
         this.clock.doubleBlinkPending = true;
-        this.clock.nextBlinkAt = now + 290;
+        this.clock.nextBlinkAt = now + 280;
       } else {
         this.clock.nextBlinkAt = now + meanGap * (0.55 + Math.random() * 0.90);
       }
     }
     if (this.clock.blinkStart > 0) {
       const be = now - this.clock.blinkStart;
-      if (be < 80) this.cur.blink = be / 80;
-      else if (be < 235) this.cur.blink = 1 - (be - 80) / 155;
+      if (be < 78) this.cur.blink = be / 78;
+      else if (be < 230) this.cur.blink = 1 - (be - 78) / 152;
       else { this.cur.blink = 0; this.clock.blinkStart = -1; }
     } else {
       this.cur.blink = 0;
     }
-
-    // Audio / speech viseme smoothing (fast attack, smooth release)
-    const vis = this._sampleVisemes(now);
-    const lipAttack = 1 - Math.exp(-dt * 28.0);
-    const lipRelease = 1 - Math.exp(-dt * 15.0);
-    this.cur.mouthOpen = lerp(this.cur.mouthOpen, vis.open, vis.open > this.cur.mouthOpen ? lipAttack : lipRelease);
-    this.cur.jawOpen = lerp(this.cur.jawOpen, vis.jaw, vis.jaw > this.cur.jawOpen ? lipAttack : lipRelease);
-    this.cur.mouthSpread = lerp(this.cur.mouthSpread, vis.spread, lipRelease);
-    this.cur.mouthPucker = lerp(this.cur.mouthPucker, vis.pucker, lipRelease);
   }
 
   _renderGL() {
@@ -1398,10 +1757,14 @@ export class PatientAvatar {
     const texB = this.textures.get(this.morph.secondary) || texA;
     if (!pA || !texA) return;
 
+    const talkTex = this.textures.get(`${this.morph.primary}__talk`);
+    const mouthTex = this.textures.get("__mouth__");
+
     const blend = texB === texA ? 0 : (this.morph.blend || 0);
     const lmA = pA.landmarks;
     const lmB = pB.landmarks;
     const lm = blendLandmarks(lmA, lmB, blend);
+    const tm = pA.talk_meta || { upper_lift: 0.0086, lower_drop: 0.0235, chin_drop: 0.021 };
 
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     gl.clearColor(27 / 255, 36 / 255, 54 / 255, 1);
@@ -1414,11 +1777,19 @@ export class PatientAvatar {
     gl.bindTexture(gl.TEXTURE_2D, texA);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, texB);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, talkTex || texA);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, mouthTex || texA);
 
     const u = this.u;
     const c = this.cur;
 
     gl.uniform1f(u.uMorphBlend, blend);
+    gl.uniform1f(u.uHasTalkTex, talkTex && blend <= 0.01 ? 1.0 : 0.0);
+    gl.uniform1f(u.uHasMouthTex, mouthTex ? 1.0 : 0.0);
+    gl.uniform3f(u.uTalkMeta, tm.upper_lift, tm.lower_drop, tm.chin_drop);
+
     gl.uniform2fv(u.uLeftEye, lm.left_eye.center);
     gl.uniform4f(u.uLeftEyeBounds, lm.left_eye.inner[0], lm.left_eye.outer[0], lm.left_eye.upper_lid, lm.left_eye.lower_lid);
     gl.uniform2fv(u.uRightEye, lm.right_eye.center);
@@ -1439,8 +1810,8 @@ export class PatientAvatar {
     gl.uniform1f(u.uLowerLipH, lm.mouth.lower_lip_h);
     gl.uniform1f(u.uChinY, lm.head.chin_y);
     gl.uniform1f(u.uNeckY, lm.head.neck_y);
+    gl.uniform1f(u.uHeadHalfW, lm.head.head_half_w || 0.16);
 
-    // Dual-portrait landmark correspondence deltas
     gl.uniform2f(u.uMouthDeltaA, lmA.mouth.center[0] - lm.mouth.center[0], lmA.mouth.center[1] - lm.mouth.center[1]);
     gl.uniform2f(u.uMouthDeltaB, lmB.mouth.center[0] - lm.mouth.center[0], lmB.mouth.center[1] - lm.mouth.center[1]);
     gl.uniform2f(u.uNoseDeltaA, lmA.nose.tip[0] - lm.nose.tip[0], lmA.nose.tip[1] - lm.nose.tip[1]);
@@ -1453,8 +1824,12 @@ export class PatientAvatar {
     gl.uniform2f(u.uEyeRDeltaB, lmB.right_eye.center[0] - lm.right_eye.center[0], lmB.right_eye.center[1] - lm.right_eye.center[1]);
 
     gl.uniform4f(u.uHeadPose, c.yaw, c.pitch, c.roll, c.lean);
+    gl.uniform2fv(u.uChairShift, this.chairShift || [0, 0]);
+    gl.uniform2fv(u.uCamDrift, this.camDrift || [0, 0]);
     gl.uniform1f(u.uBreath, this.breathVal || 0);
     gl.uniform1f(u.uShoulderTension, c.shoulderTension);
+    gl.uniform2f(u.uShrugLR, c.shrugL, c.shrugR);
+    gl.uniform1f(u.uChestGuard, c.chestGuard);
 
     gl.uniform1f(u.uAu1, c.au1);
     gl.uniform1f(u.uAu2, c.au2);
@@ -1469,7 +1844,6 @@ export class PatientAvatar {
     gl.uniform1f(u.uAu17, c.au17);
     gl.uniform1f(u.uAu23, c.au23);
 
-    gl.uniform1f(u.uJawOpen, c.jawOpen);
     gl.uniform1f(u.uMouthOpen, c.mouthOpen);
     gl.uniform1f(u.uMouthSpread, c.mouthSpread);
     gl.uniform1f(u.uMouthPucker, c.mouthPucker);
@@ -1488,27 +1862,8 @@ export class PatientAvatar {
     const w = this.canvas.width, h = this.canvas.height;
     ctx.fillStyle = "#1b2436";
     ctx.fillRect(0, 0, w, h);
-
     const pA = this.manifest?.portraits?.[this.morph.primary];
-    if (pA?._img) {
-      ctx.save();
-      ctx.translate(w * 0.5, h * 0.82);
-      ctx.rotate((this.cur.roll * Math.PI) / 180);
-      const sc = 1 + 0.03 * this.cur.lean;
-      ctx.scale(sc, sc);
-      ctx.drawImage(pA._img, -w * 0.5, -h * 0.82 - this.breathVal * 3, w, h);
-      ctx.restore();
-      return;
-    }
-
-    // Pure procedural fallback if offline with no image assets
-    ctx.save();
-    ctx.translate(w * 0.5, h * 0.46 - (this.breathVal || 0) * 3);
-    ctx.fillStyle = "#d9ad92";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, w * 0.21, h * 0.27, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    if (pA?._img) ctx.drawImage(pA._img, 0, 0, w, h);
   }
 
   _loop = () => {
@@ -1521,13 +1876,11 @@ export class PatientAvatar {
   };
 }
 
-/** One-call factory for creating and awaiting a ready human patient avatar. */
 export async function createPatientAvatar(mount, options = {}) {
   const avatar = new PatientAvatar(mount, options);
   return avatar.ready();
 }
 
-/** Custom Web Component: `<patient-avatar age="58" gender="male" persona="downplayer" trust="0.35"></patient-avatar>` */
 export class PatientAvatarElement extends HTMLElement {
   static get observedAttributes() {
     return ["age", "gender", "name", "persona", "trust", "emotion", "phase"];

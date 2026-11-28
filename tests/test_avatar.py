@@ -82,9 +82,23 @@ def test_portrait_manifest_and_assets_exist():
         asset = ROOT / "web" / "avatars" / f"{key}.webp"
         assert asset.exists() and asset.stat().st_size > 5000
         lm = info["landmarks"]
-        assert 0.35 < lm["left_eye"]["center"][0] < 0.45
-        assert 0.55 < lm["right_eye"]["center"][0] < 0.65
-        assert 0.50 < lm["mouth"]["center"][1] < 0.72
+        assert 0.36 < lm["left_eye"]["center"][0] < 0.47
+        assert 0.53 < lm["right_eye"]["center"][0] < 0.64
+        assert 0.46 < lm["mouth"]["center"][1] < 0.72
+    assert (ROOT / "web" / "avatars" / "office_bg.webp").exists()
+    assert (ROOT / "web" / "avatars" / "mouth_interior.webp").exists()
+    assert (ROOT / "web" / "avatars" / "male_58_talk.webp").exists()
+
+
+def test_blendshapes_and_chest_gesture_trigger_on_chest_symptoms():
+    spec = avatar.build_avatar_spec(
+        "chest_pain", "anxious",
+        question="Where do you feel the tightness in your chest?",
+        fact_ids=["cc_tight"],
+    )
+    st = spec["state"]
+    assert st["blendshapes"]["worry"] > 0.4
+    assert st["gesture"]["kind"] == "chest_touch" and st["gesture"]["intensity"] > 0.5
 
 
 def test_patient_engine_turn_drives_avatar_bluff_and_trust():

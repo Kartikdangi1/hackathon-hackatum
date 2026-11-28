@@ -6,10 +6,10 @@
 <title>VIP Avatar Generator &amp; SDK Studio</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
-  .studio-grid { display:grid; grid-template-columns: 400px 1fr 380px; gap:18px; padding:18px 24px; align-items:start; }
+  .studio-grid { display:grid; grid-template-columns: 460px 1fr 370px; gap:18px; padding:18px 24px; align-items:start; }
   @media (max-width: 1180px) { .studio-grid { grid-template-columns: 1fr; } }
   .stage-box { position:sticky; top:16px; }
-  .stage-mount { width:100%; aspect-ratio:1/1; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#1b2436; box-shadow:0 16px 40px rgba(0,0,0,0.45); }
+  .stage-mount { width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#1b2436; box-shadow:0 16px 40px rgba(0,0,0,0.45); position:relative; }
   .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
   .chip { padding:6px 10px; font-size:12px; border-radius:999px; background:#0e1430; color:var(--ink); border:1px solid var(--line); font-weight:500; cursor:pointer; }
   .chip:hover, .chip.active { border-color:var(--accent); background:rgba(46,230,182,0.14); color:var(--accent); }
@@ -19,7 +19,7 @@
   .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px; }
   .event-btn { background:#182344; color:var(--ink); border:1px solid var(--line); font-size:12px; padding:9px 10px; text-align:left; font-weight:500; }
   .event-btn:hover { border-color:var(--accent); background:#1d2b52; }
-  .code-box { background:#080c18; border:1px solid var(--line); border-radius:8px; padding:12px; font:12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; color:#cfe3ff; overflow-x:auto; white-space:pre; margin:8px 0 14px; }
+  .code-box { background:#080c18; border:1px solid var(--line); border-radius:8px; padding:12px; font:11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; color:#cfe3ff; white-space:pre-wrap; word-break:break-word; margin:8px 0 14px; }
   .facs-bars { display:grid; grid-template-columns: 1fr 1fr; gap:6px 12px; font-size:11px; color:var(--quiet); margin-top:10px; }
   .facs-bar { display:flex; align-items:center; gap:6px; }
   .facs-bar span:first-child { width:92px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -129,13 +129,13 @@
     <div class="section-head">4. Simulate Real Conversation Events</div>
     <div class="event-grid">
       <button class="event-btn" id="ev-speak">🗣️ Speak opening line (lip-sync)</button>
+      <button class="event-btn" id="ev-chest">🫀 Chest tightness + arm guard</button>
       <button class="event-btn" id="ev-empathy">💚 Doctor shows empathy (+trust)</button>
       <button class="event-btn" id="ev-jargon">🩺 Doctor uses jargon ("dyspnoea?")</button>
-      <button class="event-btn" id="ev-bluff">🚬 Sensitive Q: bluff + Ekman flash</button>
+      <button class="event-btn" id="ev-bluff">🚬 Sensitive Q: bluff + shrug</button>
       <button class="event-btn" id="ev-tier3">💔 Unlock Tier-3 fear (father died at 58)</button>
       <button class="event-btn" id="ev-sigh">😮‍💨 Audible sigh + chest heave</button>
       <button class="event-btn" id="ev-listen">👂 Doctor speaking (listening nods)</button>
-      <button class="event-btn" id="ev-barge">✋ Barge-in / interrupt patient</button>
     </div>
   </section>
 
@@ -196,7 +196,7 @@ function readTrustVector() {
   return { rapport, emotional_safety, clinical_confidence, composite };
 }
 
-function syncAll(extraTurn = {}) {
+async function syncAll(extraTurn = {}, fireImpulses = true) {
   lastTurnFlags = extraTurn;
   const age = +$("in-age").value;
   const gender = $("in-gender").value;
@@ -216,13 +216,13 @@ function syncAll(extraTurn = {}) {
   $("v-cli").textContent = tv.clinical_confidence.toFixed(2);
 
   avatar.persona = { ...avatar.persona, ...p };
-  avatar.setIdentity({ name: currentName, age, gender });
+  await avatar.setIdentity({ name: currentName, age, gender });
   avatar.update({
     trust: tv.composite,
     trust_vector: tv,
     emotion,
     ...extraTurn,
-  });
+  }, { impulses: fireImpulses });
 
   renderTelemetry();
   renderCodeSnippets(age, gender, p, tv);
@@ -316,7 +316,7 @@ document.querySelectorAll("#persona-presets .chip").forEach((btn) => {
 
 ["in-age", "in-gender", "p-bluff", "p-anxiety", "p-openness", "p-humour", "p-vocabulary", "p-theta3",
  "tv-rapport", "tv-safety", "tv-clinical", "in-emotion"].forEach((id) => {
-  $(id).oninput = () => syncAll();
+  $(id).oninput = () => syncAll({}, false);
 });
 
 function speakSample(line) {
@@ -334,6 +334,12 @@ function speakSample(line) {
 }
 
 $("ev-speak").onclick = () => speakSample("Honestly, it's probably nothing. My wife made me book this appointment.");
+$("ev-chest").onclick = () => {
+  $("in-emotion").value = "auto";
+  syncAll({ sensitive: true, chestDistress: true, fact_ids: ["cc_tight"] });
+  avatar.triggerGesture("chest_touch", 0.85);
+  speakSample("It feels like a tight band right across the middle of my chest when I climb the depot stairs.");
+};
 $("ev-empathy").onclick = () => {
   $("tv-rapport").value = Math.min(1, +$("tv-rapport").value + 0.12);
   $("tv-safety").value = Math.min(1, +$("tv-safety").value + 0.14);
@@ -349,6 +355,7 @@ $("ev-jargon").onclick = () => {
 $("ev-bluff").onclick = () => {
   $("in-emotion").value = "auto";
   syncAll({ sensitive: true, bluffing: true, opener: "deflect", fact_ids: ["smoking"] });
+  avatar.triggerGesture("shrug", 0.85);
   speakSample("Smoking? Oh, just now and then, nothing crazy.");
 };
 $("ev-tier3").onclick = () => {
@@ -356,6 +363,7 @@ $("ev-tier3").onclick = () => {
   $("tv-safety").value = Math.max(+$("tv-safety").value, 0.76);
   $("in-emotion").value = "auto";
   syncAll({ sensitive: true, empathy: true, fact_ids: ["family_hx"], opener: "sigh" });
+  avatar.triggerGesture("chest_touch", 0.70);
   speakSample("My dad died of a heart attack at fifty-eight... the exact age I am now.");
 };
 $("ev-sigh").onclick = () => {
@@ -366,13 +374,35 @@ $("ev-listen").onclick = () => {
   avatar.setPhase("listening");
   renderTelemetry();
 };
-$("ev-barge").onclick = () => {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  avatar.setPhase("interrupted");
-  renderTelemetry();
-};
 
 syncAll();
+
+// Optional URL query-param hooks for automated visual inspection (?preset=Emma&emotion=puzzled&talk=0.65&gesture=chest_touch)
+const qp = new URLSearchParams(location.search);
+if (qp.has("age") || qp.has("gender") || qp.has("name")) {
+  if (qp.has("name")) currentName = qp.get("name");
+  if (qp.has("age")) $("in-age").value = qp.get("age");
+  if (qp.has("gender")) $("in-gender").value = qp.get("gender");
+  if (qp.has("persona")) loadPersonaPreset(qp.get("persona"));
+  document.querySelectorAll("#patient-presets .chip").forEach((c) => {
+    c.classList.toggle("active", c.dataset.name.toLowerCase().startsWith(currentName.split(" ")[0].toLowerCase()));
+  });
+  await syncAll();
+}
+if (qp.has("trust")) {
+  const tr = +qp.get("trust");
+  $("tv-rapport").value = tr;
+  $("tv-safety").value = tr;
+  $("tv-clinical").value = Math.min(1, tr + 0.08);
+  await syncAll({ empathy: tr > 0.65, judgemental: tr < 0.22 });
+}
+if (qp.has("emotion")) { $("in-emotion").value = qp.get("emotion"); await syncAll({ jargon: qp.get("emotion") === "puzzled" }); }
+if (qp.has("gesture")) avatar.triggerGesture(qp.get("gesture"), 0.92);
+if (qp.has("talk") && +qp.get("talk") > 0.01) {
+  const openVal = +qp.get("talk");
+  avatar.setPhase("speaking");
+  avatar.setMouthOverride({ open: openVal, spread: +(qp.get("spread") || 0.2), pucker: +(qp.get("pucker") || 0.05) });
+}
 </script>
 </body>
 </html>
