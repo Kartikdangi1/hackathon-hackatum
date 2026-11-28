@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, realtime_config, roster, validate
+from vip import animated_api, avatar, casting, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts, realtime_config, roster, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -61,6 +61,8 @@ async def no_stale_client(request, call_next):
         resp.headers.setdefault("Cache-Control", "public, max-age=86400")
     return resp
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
+app.include_router(animated_api.router)  # animated photoreal patient: /api/animated/*, /ws/animated (vip/animated/)
+app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
 app.include_router(engine_api.router)  # patient engine: /api/engine/* (vip/engine_api.py)
 
 
