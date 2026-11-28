@@ -448,6 +448,7 @@ async function startLive() {
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
       content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
     currentPatientTranscript = "";
+    state.avatar?.resetSpeechText?.();
     setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
@@ -564,6 +565,7 @@ async function startLive() {
         break;
       }
       case "output_audio_buffer.stopped": case "output_audio_buffer.cleared":
+        state.avatar?.resetSpeechText?.();
         patientTalking = false; meter.paused = false; audio.volume = 1;
         setAvatarPhase("idle");
         break;
@@ -584,10 +586,12 @@ async function startLive() {
       case "response.output_audio_transcript.delta":
       case "response.audio_transcript.delta":
         currentPatientTranscript += ev.delta || "";
+        state.avatar?.pushSpeechText?.(ev.delta || "");
         break;
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         currentPatientTranscript = ev.transcript || currentPatientTranscript;
+        state.avatar?.endSpeechText?.(ev.transcript || null);
         say("patient", ev.transcript || "…", patient);
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { patient, text: ev.transcript || "", question: q }).then((r) => r.json())
