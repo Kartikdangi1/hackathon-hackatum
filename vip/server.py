@@ -13,17 +13,19 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import json
+import os
 import time
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, naturalness, prompts
+from vip import avatar, casting, constructor, delivery, engine, engine_api, inner_life, ledger_builder, llm, memory, naturalness, post_visit, prompts, roster, voices
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
@@ -38,6 +40,14 @@ async def _lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="VIP – Virtual Interview Patient", lifespan=_lifespan)
+_cors_raw = os.environ.get("VIP_CORS_ORIGINS", "https://kartikdangi1.github.io").strip()
+_cors_origins = ["*"] if _cors_raw == "*" else [o.strip().rstrip("/") for o in _cors_raw.split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["*"],
+)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 _IMMUTABLE_EXTS = (".glb", ".wasm", ".webp", ".png", ".jpg", ".woff2")
@@ -74,6 +84,7 @@ class Speak(BaseModel):
 
 class Tag(BaseModel):
     case: str = "chest_pain"
+    patient: str = ""       # persona: tag against the case as this persona lives it
     text: str
     question: str = ""  # the doctor's last utterance; lets the tagger spot facts nobody asked for
 
@@ -141,27 +152,69 @@ def index() -> FileResponse:
 
 
 @app.get("/avatar-studio")
+@app.get("/teacher")
 def avatar_studio() -> FileResponse:
     return FileResponse(ROOT / "web" / "avatar-studio.html")
+
+
+def _invalidate_persona_caches() -> None:
+    voices._PROFILES["of"] = None
+    voices.hydrate()
+    delivery._CACHE["traits"].clear()
+    _static_config.cache_clear()
 
 
 @lru_cache(maxsize=1)
 def _static_config() -> dict:
     p = prompts.personas()
     cases = {}
+
+    def view(c: dict) -> dict:
+        return {
+            "id": c["id"],
+            "title": c["title"],
+            "identity": c["identity"],
+            "setting": c.get("setting", ""),
+            "opening_line": c.get("opening_line", ""),
+            "medical_record": c.get("medical_record", {}),
+            "case_hash": post_visit.sealed_case_hash(c),
+            "custom": bool(c.get("custom", False)),
+            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+        }
+
+    # The case each persona actually lives (vip/casting.py): own identity, pronouns, triage note, so the
+    # Chart / Coach / facts panels show Emma's record and not Thomas's.
+    patient_cases = {}
     for x in p["patients"]:
-        cid = x.get("case", "chest_pain")
-        if cid not in cases:
-            c = prompts.load_case(cid)
-            cases[cid] = {"id": c["id"], "title": c["title"], "identity": c["identity"],
-                          "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]]}
+        try:
+            patient_cases[x["id"]] = view(casting.case_for(x.get("case", "chest_pain"), x["id"]))
+        except FileNotFoundError:
+            pass
+    for cid in prompts.list_case_ids():
+        c = prompts.load_case(cid)
+        cases[cid] = {
+            "id": c["id"],
+            "title": c["title"],
+            "identity": c["identity"],
+            "setting": c.get("setting", ""),
+            "opening_line": c.get("opening_line", ""),
+            "medical_record": c.get("medical_record", {}),
+            "case_hash": post_visit.sealed_case_hash(c),
+            "custom": bool(c.get("custom", False)),
+            "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in c["facts"]],
+        }
     case = cases["chest_pain"]
     return {
         "patient_name": case["identity"]["name"].split()[0],
         "case": case,       # default case; each patient entry names its own in "case"
         "cases": cases,
-        "patients": [{k: x[k] for k in ("id", "label")} | {"case": x.get("case", "chest_pain")}
-                     | {"avatar": avatar.build_avatar_spec(x.get("case", "chest_pain"), x["id"])}
+        "patient_cases": patient_cases,   # persona id -> case as that persona lives it (preferred by the UI)
+        "patients": [{k: x[k] for k in ("id", "label")}
+                     | {"case": x.get("case", "chest_pain"),
+                        "difficulty": x.get("difficulty", "challenging" if x["id"] == "downplayer" else "standard"),
+                        "custom": bool(x.get("custom", False)),
+                        "archetype": x.get("archetype", x["id"]),
+                        "avatar": avatar.build_avatar_spec(x.get("case", "chest_pain"), x["id"])}
                      for x in p["patients"]],
         "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]],
     }
@@ -176,9 +229,14 @@ async def config() -> dict:
             **_static_config()}
 
 
+# More variety in the student roster: asthma, migraine, appendicitis, diabetes patients (vip/roster.py).
+if roster.register():
+    _invalidate_persona_caches()
+
+
 @app.post("/api/patient_turn")
 async def patient_turn(t: Turn) -> dict:
-    case, p = prompts.load_case(t.case), _persona("patients", t.patient)
+    case, p = casting.case_for(t.case, t.patient), _persona("patients", t.patient)
     if not t.history:
         av = avatar.build_avatar_state(t.case, t.patient, state=t.state)
         return {"speech": case["opening_line"], "fact_ids": [], "ms": 0, "avatar": av}
@@ -207,7 +265,7 @@ async def patient_turn(t: Turn) -> dict:
 
 @app.post("/api/doctor_turn")
 async def doctor_turn(t: Turn) -> dict:
-    case, d = prompts.load_case(t.case), _persona("doctors", t.doctor)
+    case, d = casting.case_for(t.case, t.patient), _persona("doctors", t.doctor)
     system = prompts.doctor_instructions(case, d) + '\nReply ONLY with JSON: {"speech": "..."}'
     t0 = time.perf_counter()
     msgs = _messages(t.history, "doctor") or [{"role": "user", "content": "(The patient sits down.)"}]
@@ -225,7 +283,7 @@ async def tts(s: Speak) -> Response:
 @app.post("/api/tag_facts")
 async def tag_facts(t: Tag) -> dict:
     """Which case facts does this patient utterance disclose? Runs after the audio, off the hot path."""
-    case = prompts.load_case(t.case)
+    case = casting.case_for(t.case, t.patient) if t.patient else prompts.load_case(t.case)
     facts = "\n".join(f'[{f["id"]}] ({f["topic"]}) {f["value"]}' for f in case["facts"])
     system = ("You label a simulated patient's utterance. Return the ids of the facts below whose "
               "CONTENT the utterance states or confirms (minimised versions count). Be strict: "
@@ -248,7 +306,7 @@ async def tag_facts(t: Tag) -> dict:
 
 @app.post("/api/realtime/session")
 async def realtime_session(lv: Live) -> dict:
-    case, p = prompts.load_case(lv.case), _persona("patients", lv.patient)
+    case, p = casting.case_for(lv.case, lv.patient), _persona("patients", lv.patient)
     if lv.vad == "none":
         vad = None  # push-to-talk: the browser commits the audio when Space is released
     elif lv.vad == "server_vad":
@@ -394,6 +452,173 @@ class NaturalnessReq(BaseModel):
 async def naturalness_score(req: NaturalnessReq) -> dict:
     """Live PriMock57 naturalness score for the current session's patient replies + latencies."""
     return naturalness.score(req.turns, req.latencies_ms)
+
+
+class RandomPersonaReq(BaseModel):
+    difficulty: str = "standard"  # easy | standard | challenging | hard
+    case: str = "random"          # chest_pain | heart_failure | random
+    gender: str = "random"        # male | female | random
+    seed: int | None = None
+
+
+class CreatePersonaReq(BaseModel):
+    id: str = ""
+    name: str = "Custom Patient"
+    age: int = 55
+    gender: str = "male"
+    job: str = ""
+    case: str = "chest_pain"
+    difficulty: str = "standard"
+    archetype: str = "downplayer"
+    label: str = ""
+    skin_tone: str = ""
+    avatar_model: str = ""
+    style: str = ""
+    disclosure: str = ""
+    vector: dict = {}
+    who_they_are: str = ""
+    a_normal_day: str = ""
+    opinions_and_contradictions: list[str] = []
+    health_literacy: str = ""
+    exit: dict = {}
+    delivery_bands: dict = {}
+    hexaco: dict = {}
+    cefr: str = ""
+    stories: list[str] = []
+    own_theory: str = ""
+    what_drives_them: dict = {}
+    sample_lines: list[str] = []
+    how_they_react: str = ""
+
+
+@app.get("/api/personas/presets")
+async def persona_presets() -> dict:
+    """Difficulty presets & clinical archetypes for the Teacher Patient Constructor."""
+    return constructor.list_presets()
+
+
+@app.post("/api/personas/random")
+async def persona_random(req: RandomPersonaReq) -> dict:
+    """Generate a random difficulty-calibrated patient character draft (not yet saved)."""
+    draft = constructor.generate_random_patient(
+        difficulty=req.difficulty, case_id=req.case, gender=req.gender, seed=req.seed
+    )
+    av = avatar.build_avatar_spec(
+        case_id=draft["case"],
+        patient=draft["archetype"] if draft["archetype"] in ("downplayer", "anxious", "proud_widow") else "downplayer",
+        identity_overrides={"name": draft["name"], "age": draft["age"], "gender": draft["gender"],
+                            "job": draft["job"], "skin_tone": draft["skin_tone"]},
+        trait_overrides=draft["vector"],
+    )
+    return {**draft, "avatar": av}
+
+
+@app.post("/api/personas")
+async def persona_create(req: CreatePersonaReq) -> dict:
+    """Save a teacher-created patient persona so students can immediately call them."""
+    entry = constructor.build_persona_entry(req.model_dump())
+    prompts.register_patient_persona(entry)
+    _invalidate_persona_caches()
+    spec = avatar.build_avatar_spec(entry["case"], entry["id"])
+    prof = voices.profile(entry["id"]) or {}
+    return {"persona": entry, "avatar": spec, "voice": prof.get("voice"), "speed": prof.get("speed")}
+
+
+@app.delete("/api/personas/{pid}")
+async def persona_delete(pid: str) -> dict:
+    """Remove a teacher-created custom persona."""
+    if not prompts.remove_patient_persona(pid):
+        raise HTTPException(404, f"custom persona not found: {pid}")
+    _invalidate_persona_caches()
+    return {"deleted": pid}
+
+
+class GenerateCaseReq(BaseModel):
+    condition: str = "asthma exacerbation"
+    age: int = 38
+    gender: str = "female"
+    scrape_web: bool = True
+
+
+@app.get("/api/cases")
+async def list_cases() -> dict:
+    items = []
+    for cid in prompts.list_case_ids():
+        c = prompts.load_case(cid)
+        items.append({
+            "id": c["id"],
+            "title": c["title"],
+            "custom": bool(c.get("custom", False)),
+            "fact_count": len(c.get("facts", [])),
+            "lint": engine.lint_case(c),
+        })
+    return {"cases": items}
+
+
+@app.get("/api/cases/{case_id}")
+async def get_case(case_id: str) -> dict:
+    try:
+        c = prompts.load_case(case_id)
+    except FileNotFoundError as e:
+        raise HTTPException(404, f"case not found: {case_id}") from e
+    return {"case": c, "lint": engine.lint_case(c)}
+
+
+@app.post("/api/cases/generate")
+async def generate_case(req: GenerateCaseReq) -> dict:
+    """Scrape web clinical reference / OSCE library and auto-generate a validated case ledger."""
+    return await ledger_builder.generate_case_ledger(
+        req.condition, age=req.age, gender=req.gender, scrape_web=req.scrape_web
+    )
+
+
+@app.post("/api/cases/lint")
+async def lint_case_draft(case_data: dict) -> dict:
+    norm = ledger_builder.normalize_case(case_data)
+    return {"lint": engine.lint_case(norm), "case": norm}
+
+
+@app.post("/api/cases")
+async def save_case(case_data: dict) -> dict:
+    """Register a teacher-designed or auto-generated medical case ledger."""
+    case = ledger_builder.normalize_case(case_data)
+    prompts.register_case(case)
+    _jargon.cache_clear()
+    _invalidate_persona_caches()
+    return {"case": case, "lint": engine.lint_case(case)}
+
+
+@app.delete("/api/cases/{case_id}")
+async def delete_case(case_id: str) -> dict:
+    if not prompts.remove_case(case_id):
+        raise HTTPException(404, f"custom case not found: {case_id}")
+    _jargon.cache_clear()
+    _invalidate_persona_caches()
+    return {"deleted": case_id}
+
+
+class PostVisitReq(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    facts: list[str] = []
+    history: list[dict] = []
+    trust_start: float | None = None
+    trust_end: float | None = None
+    walked_out: bool = False
+
+
+@app.post("/api/post_visit")
+async def api_post_visit(req: PostVisitReq) -> dict:
+    """Simulate what the patient actually does at home after the consultation."""
+    return post_visit.simulate_post_visit(
+        case_id=req.case,
+        patient_id=req.patient,
+        facts_disclosed=req.facts,
+        history=req.history,
+        trust_start=req.trust_start,
+        trust_end=req.trust_end,
+        walked_out=req.walked_out,
+    )
 
 
 @app.post("/api/log")

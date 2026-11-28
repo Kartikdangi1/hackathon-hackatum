@@ -3,163 +3,671 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VIP Avatar Generator &amp; SDK Studio</title>
+<title>VIP – Teacher Studio &amp; Avatar Builder SDK</title>
 <link rel="stylesheet" href="/static/style.css">
 <style>
-  .studio-grid { display:grid; grid-template-columns: 460px 1fr 370px; gap:18px; padding:18px 24px; align-items:start; }
-  @media (max-width: 1180px) { .studio-grid { grid-template-columns: 1fr; } }
-  .stage-box { position:sticky; top:16px; }
-  .stage-mount { width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:#1b2436; box-shadow:0 16px 40px rgba(0,0,0,0.45); position:relative; }
-  .chip-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
-  .chip { padding:5px 10px; font-size:12px; border-radius:999px; background:#0e1430; color:var(--ink); border:1px solid var(--line); font-weight:500; cursor:pointer; }
-  .chip:hover, .chip.active { border-color:var(--accent); background:rgba(46,230,182,0.14); color:var(--accent); }
-  .slider-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px 14px; }
-  .slider-item label { margin-bottom:2px; display:flex; justify-content:space-between; font-size:12px; }
-  .slider-item input[type="range"] { padding:0; height:6px; accent-color:var(--accent); cursor:pointer; }
-  .event-grid { display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px; }
-  .event-btn { background:#182344; color:var(--ink); border:1px solid var(--line); font-size:12px; padding:9px 10px; text-align:left; font-weight:500; }
-  .event-btn:hover { border-color:var(--accent); background:#1d2b52; }
-  .code-box { background:#080c18; border:1px solid var(--line); border-radius:8px; padding:12px; font:11.5px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; color:#cfe3ff; white-space:pre-wrap; word-break:break-word; margin:8px 0 14px; }
-  .facs-bars { display:grid; grid-template-columns: 1fr 1fr; gap:6px 12px; font-size:11px; color:var(--quiet); margin-top:10px; }
-  .facs-bar { display:flex; align-items:center; gap:6px; }
-  .facs-bar span:first-child { width:96px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .facs-track { flex:1; height:5px; background:#0e1430; border-radius:99px; overflow:hidden; }
-  .facs-fill { height:100%; background:var(--doc); }
-  .unlock-badges { display:flex; gap:8px; margin-top:10px; }
-  .ubadge { flex:1; text-align:center; padding:5px 8px; border-radius:6px; font-size:11px; background:#0e1430; border:1px solid var(--line); color:var(--quiet); }
-  .ubadge.open { border-color:rgba(46,230,182,0.5); color:var(--accent); background:rgba(46,230,182,0.08); }
-  .section-head { font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin:16px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
-  .section-head:first-child { margin-top:0; }
-  details.sculptor { margin-top:12px; background:#0e1430; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
-  details.sculptor summary { cursor:pointer; font-size:12.5px; font-weight:600; color:var(--ink); }
-  .sculptor-head { display:flex; justify-content:space-between; align-items:center; margin:10px 0 8px; font-size:11.5px; color:var(--quiet); }
-  .mini-btn { padding:4px 9px; font-size:11px; border-radius:6px; background:#1c284b; color:var(--ink); border:1px solid var(--line); cursor:pointer; }
-  .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .studio-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 24px 32px;
+    display: grid;
+    grid-template-columns: 450px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) { .studio-shell { grid-template-columns: 1fr; padding: 14px 16px 28px; } }
+
+  .stage-box { position: sticky; top: 76px; padding: 16px; }
+  @media (max-width: 1080px) { .stage-box { position: static; } }
+
+  .stage-mount {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #141d30;
+    position: relative;
+  }
+  .stage-meta { padding: 12px 2px 0; }
+  .unlock-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .ubadge {
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--input);
+    border: 1px solid var(--line);
+    color: var(--quiet);
+  }
+  .ubadge.open {
+    border-color: rgba(45, 212, 191, 0.45);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .quick-test-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .mini-pill-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 999px;
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+  }
+  .mini-pill-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .stage-cta {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .stage-cta .primary-launch {
+    flex: 1;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), #22c55e);
+    color: #04211b;
+    font-size: 14px;
+    box-shadow: 0 6px 20px rgba(45, 212, 191, 0.22);
+  }
+  .stage-cta .save-roster {
+    padding: 11px 15px;
+    border-radius: 999px;
+  }
+
+  /* Builder Right Card */
+  .builder-card { overflow: hidden; }
+  .builder-body { padding: 18px 20px 22px; }
+
+  /* Difficulty Randomizer Hero Box */
+  .randomizer-box {
+    background: linear-gradient(145deg, rgba(45, 212, 191, 0.10), rgba(96, 165, 250, 0.08));
+    border: 1px solid rgba(45, 212, 191, 0.30);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .randomizer-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .randomizer-head h2 { margin: 0; font-size: 15.5px; color: var(--ink); }
+  .randomizer-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+  .btn-random {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #05221e;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 780px) { .diff-grid { grid-template-columns: repeat(2, 1fr); } }
+  .diff-card {
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(12, 18, 32, 0.72);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .diff-card:hover { border-color: var(--line-strong); background: rgba(20, 30, 52, 0.9); }
+  .diff-card.active {
+    border-color: var(--accent);
+    background: rgba(45, 212, 191, 0.14);
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25);
+  }
+  .diff-card strong { font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
+  .diff-card small { font-size: 11.5px; font-weight: 400; color: var(--quiet); line-height: 1.35; }
+
+  .section-head {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin: 20px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-head:first-child { margin-top: 0; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+  .chip {
+    padding: 6px 11px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: var(--input);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chip:hover, .chip.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+  }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .slider-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+  @media (max-width: 640px) { .slider-grid { grid-template-columns: 1fr; } }
+  .slider-item label {
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .slider-item label b { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .slider-item input[type="range"] {
+    width: 100%;
+    padding: 0;
+    height: 6px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* Active Roster List */
+  .roster-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .roster-item {
+    background: var(--input);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .roster-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .roster-item strong { font-size: 13px; color: var(--ink); line-height: 1.3; }
+  .roster-item small { font-size: 11.5px; color: var(--quiet); }
+  .roster-actions { display: flex; gap: 6px; margin-top: 2px; }
+  .roster-actions a, .roster-actions button {
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .roster-call {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+  }
+  .roster-del {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid rgba(248, 113, 113, 0.30);
+  }
+
+  /* SDK & 3D Lab */
+  .code-wrap { position: relative; margin: 8px 0 14px; }
+  .code-box {
+    background: #080d1a;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    color: #cfe3ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    border-radius: 6px;
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+  }
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .facs-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 10px;
+  }
+  .facs-bar { display: flex; align-items: center; gap: 6px; }
+  .facs-bar span:first-child { width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .facs-track { flex: 1; height: 5px; background: var(--input); border-radius: 99px; overflow: hidden; }
+  .facs-fill { height: 100%; background: var(--doc); }
+
+  .mini-btn {
+    padding: 5px 10px;
+    font-size: 11.5px;
+    border-radius: 6px;
+    background: var(--panel-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .sculptor-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 8px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  textarea { resize: vertical; min-height: 62px; }
+
+  /* Ledger Designer */
+  .fact-editor-list { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+  .fact-row-card {
+    background: var(--input);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+  .fact-row-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .fact-row-head input { margin: 0; flex: 1; }
+  .fact-row-head select { margin: 0; width: 112px; }
+  .fact-row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 680px) { .fact-row-grid { grid-template-columns: 1fr; } }
+  .fact-row-grid textarea { min-height: 48px; font-size: 12.5px; }
+  .lint-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+  }
+  .lint-pill.warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(251, 191, 36, 0.4); }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div>
-    <h1>VIP Avatar Generator &amp; SDK <span>Human Embodiment · 16 Expressions &amp; Flexible FACS Engine</span></h1>
+  <a class="brand" href="/">
+    <div class="brand-mark">VIP</div>
+    <h1>Virtual Interview Patient <span>Teacher Studio &amp; Avatar Builder SDK</span></h1>
+  </a>
+  <nav class="role-nav" aria-label="Workspace mode">
+    <a class="role-link" href="/">🩺 Student Call</a>
+    <a class="role-link active" href="/teacher">🎓 Teacher Studio &amp; Avatar SDK</a>
+  </nav>
+  <div class="header-right">
+    <button id="top-launch-btn" type="button" class="btn-random" style="padding:7px 14px;">🎙️ Launch Student Call →</button>
   </div>
-  <a class="studio-link" href="/">← Back to Live Consultation</a>
 </header>
 
-<div class="studio-grid">
-  <!-- Column 1: Live WebGL2 Human Patient Stage + Real-Time FACS Telemetry -->
-  <section class="stage-box">
-    <div id="studio-mount" class="stage-mount"></div>
-    <div class="chip-row" id="model-3d-chips" style="margin:10px 0 4px;">
-      <button class="chip active" data-model="avatarsdk">3D Realistic Male</button>
-      <button class="chip" data-model="avaturn">3D Realistic Female (Tongue)</button>
-      <button class="chip" data-model="brunette">3D Stylized Female</button>
-      <button class="chip" data-model="thomas_58">Thomas 58 (scan)</button>
-      <button class="chip" data-model="female_45">Woman 45 (scan)</button>
-      <button class="chip" data-model="female_76">Woman 76 (scan)</button>
-      <button class="chip" data-model="photo">Photo + 3DMM</button>
-    </div>
-    <div class="chip-row" id="viseme-chips" style="margin:4px 0 4px;">
-      <button class="chip active" data-vis="none">Rest</button>
-      <button class="chip" data-vis="viseme_PP">M/B/P (Lips)</button>
-      <button class="chip" data-vis="viseme_FF">F/V (Teeth)</button>
-      <button class="chip" data-vis="viseme_TH">TH (Tongue)</button>
-      <button class="chip" data-vis="viseme_DD">T/D/N (Palate)</button>
-      <button class="chip" data-vis="viseme_aa">AA (Open)</button>
-      <button class="chip" data-vis="viseme_O">O (Round)</button>
-    </div>
-    <div class="chip-row" id="render-modes" style="margin:4px 0 6px;">
-      <button class="chip active" data-mode="photoreal">Photoreal</button>
-      <button class="chip" data-mode="classic">Classic 3D</button>
-      <button class="chip" data-mode="clay">3D Clay</button>
-      <button class="chip" data-mode="normals">3D Normals</button>
-      <button class="chip" data-mode="split">Split (Photo mode)</button>
-    </div>
-    <div class="avatar-meta" style="padding:12px 2px 0;">
-      <div class="avatar-title-row">
-        <strong id="st-title">Thomas Berger · 58 · male</strong>
+<main class="studio-shell">
+  <!-- Left Column: Live 3D Patient Preview & Quick Actions -->
+  <section class="card stage-box">
+    <div class="stage-mount">
+      <div id="studio-mount" style="width:100%;height:100%;"></div>
+      <div class="stage-overlay-top">
+        <span id="st-diff-pill" class="diff-tag challenging">challenging</span>
         <span id="st-emotion" class="emotion-pill">guarded</span>
       </div>
-      <div class="avatar-sub" id="st-morph-info">Morph: male_58 (100%) · Blink 16/m · Breath 14/m · Eye contact 54%</div>
+    </div>
+
+    <div class="stage-meta">
+      <div class="avatar-title-row">
+        <strong id="st-title">Thomas Berger · 58 · male</strong>
+      </div>
+      <div class="avatar-sub" id="st-morph-info">Bus driver · Chest tightness case · Eye contact 54%</div>
+
       <div class="unlock-badges">
         <div id="ub-t1" class="ubadge open">Tier 1 · Open</div>
         <div id="ub-t2" class="ubadge">Tier 2 · Locked</div>
         <div id="ub-t3" class="ubadge">Tier 3 · Locked</div>
       </div>
-      <div class="facs-bars" id="facs-list"></div>
+
+      <div class="quick-test-row" title="Test how this patient reacts in real time">
+        <button class="mini-pill-btn" id="ev-speak" type="button">🗣️ Speak line</button>
+        <button class="mini-pill-btn" id="ev-empathy" type="button">💚 Empathy</button>
+        <button class="mini-pill-btn" id="ev-jargon" type="button">🩺 Jargon</button>
+        <button class="mini-pill-btn" id="ev-chest" type="button">🫀 Pain wince</button>
+        <button class="mini-pill-btn" id="ev-tier3" type="button">💔 Deep fear</button>
+      </div>
+
+      <div class="stage-cta">
+        <button id="btn-save-launch" type="button" class="primary-launch">Save &amp; Start Student Call →</button>
+        <button id="btn-save-only" type="button" class="btn-secondary save-roster">Save to Roster</button>
+      </div>
+
+      <details class="drawer" style="margin-top:14px;">
+        <summary>3D Rig, Render Mode &amp; Live FACS Telemetry</summary>
+        <div style="margin-top:10px;">
+          <small style="color:var(--quiet);display:block;margin-bottom:4px;">3D Avatar Rig</small>
+          <div class="chip-row" id="model-3d-chips" style="margin:0 0 8px;">
+            <button class="chip active" type="button" data-model="thomas_58">Thomas 58M</button>
+            <button class="chip" type="button" data-model="walter_58">Walter 58M</button>
+            <button class="chip" type="button" data-model="male_26">Man 26M</button>
+            <button class="chip" type="button" data-model="male_74">Arthur 74M</button>
+            <button class="chip" type="button" data-model="female_29">Nadia 29F</button>
+            <button class="chip" type="button" data-model="female_34">Sofia 34F</button>
+            <button class="chip" type="button" data-model="female_45">Emma 45F</button>
+            <button class="chip" type="button" data-model="female_76">Grete 76F</button>
+            <button class="chip" type="button" data-model="photo">Photo + 3DMM</button>
+          </div>
+          <small style="color:var(--quiet);display:block;margin-bottom:4px;">Render Style</small>
+          <div class="chip-row" id="render-modes" style="margin:0 0 8px;">
+            <button class="chip active" type="button" data-mode="photoreal">Photoreal</button>
+            <button class="chip" type="button" data-mode="classic">Classic 3D</button>
+            <button class="chip" type="button" data-mode="clay">3D Clay</button>
+            <button class="chip" type="button" data-mode="normals">Normals</button>
+            <button class="chip" type="button" data-mode="split">Split</button>
+          </div>
+          <small style="color:var(--quiet);display:block;margin-bottom:4px;">Speech Viseme Test</small>
+          <div class="chip-row" id="viseme-chips" style="margin:0 0 8px;">
+            <button class="chip active" type="button" data-vis="none">Rest</button>
+            <button class="chip" type="button" data-vis="viseme_PP">M/B/P</button>
+            <button class="chip" type="button" data-vis="viseme_FF">F/V</button>
+            <button class="chip" type="button" data-vis="viseme_TH">TH</button>
+            <button class="chip" type="button" data-vis="viseme_DD">T/D/N</button>
+            <button class="chip" type="button" data-vis="viseme_aa">AA</button>
+            <button class="chip" type="button" data-vis="viseme_O">O</button>
+          </div>
+          <div class="facs-bars" id="facs-list"></div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <!-- Column 2: Demographics, Persona Vector, 16-Expression Mixer & Direct FACS Sculptor -->
-  <section>
-    <div class="section-head">1. Patient Demographics Generator (Age &amp; Gender)</div>
-    <div class="chip-row" id="patient-presets">
-      <button class="chip active" data-name="Thomas Berger" data-age="58" data-gender="male" data-persona="downplayer">Thomas, 58M (Bus driver)</button>
-      <button class="chip" data-name="Emma Lindqvist" data-age="42" data-gender="female" data-persona="anxious">Emma, 42F (Asthma)</button>
-      <button class="chip" data-name="Lukas Weber" data-age="25" data-gender="male" data-persona="anxious">Lukas, 25M (Student)</button>
-      <button class="chip" data-name="Helga Meyer" data-age="76" data-gender="female" data-persona="stoic">Helga, 76F (Retired)</button>
-      <button class="chip" data-name="Arthur König" data-age="78" data-gender="male" data-persona="cooperative">Arthur, 78M (Senior)</button>
-      <button class="chip" data-name="Alex Novak" data-age="36" data-gender="nonbinary" data-persona="downplayer">Alex, 36NB (Blended)</button>
+  <!-- Right Column: Tabbed Teacher Constructor, Case Ledger Designer & Avatar SDK Lab -->
+  <section class="card builder-card">
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="tab-teacher">🎓 Patient Constructor</button>
+      <button class="tab-btn" type="button" data-tab="tab-ledger">📋 Case Ledger Designer</button>
+      <button class="tab-btn" type="button" data-tab="tab-sdk">🧩 Avatar SDK &amp; Lab</button>
     </div>
 
-    <div class="slider-grid">
-      <div class="slider-item">
-        <label><span>Age (continuous morph)</span><b id="v-age">58</b></label>
-        <input id="in-age" type="range" min="18" max="90" value="58">
+    <!-- TAB 1: TEACHER PATIENT CONSTRUCTOR -->
+    <div id="tab-teacher" class="tab-pane active builder-body">
+      <div class="randomizer-box">
+        <div class="randomizer-head">
+          <div>
+            <h2>Quick Random Character Generator</h2>
+            <p>Pick a clinical difficulty preset to instantly generate a realistic patient with matching personality, voice &amp; 3D avatar.</p>
+          </div>
+          <button id="btn-randomize" type="button" class="btn-random">🎲 Generate Random Patient</button>
+        </div>
+        <div class="diff-grid" id="difficulty-cards">
+          <button type="button" class="diff-card" data-diff="easy">
+            <strong>🟢 Easy</strong>
+            <small>Warm &amp; open. High starting trust, low bluff. Great for beginners.</small>
+          </button>
+          <button type="button" class="diff-card" data-diff="standard">
+            <strong>🔵 Standard</strong>
+            <small>Realistic clinic patient. Needs open questions &amp; gentle follow-ups.</small>
+          </button>
+          <button type="button" class="diff-card active" data-diff="challenging">
+            <strong>🟡 Challenging</strong>
+            <small>Guarded &amp; minimising. Hides Tier-2/3 facts behind dry deflection.</small>
+          </button>
+          <button type="button" class="diff-card" data-diff="hard">
+            <strong>🔴 Hard</strong>
+            <small>Defensive / high-stakes. Low trust, sensitive to jargon &amp; rushing.</small>
+          </button>
+        </div>
       </div>
-      <div>
-        <label style="margin-bottom:2px">Gender
+
+      <div class="section-head">
+        <span>1. Character Identity &amp; Medical Case</span>
+        <span style="font-size:11px;color:var(--quiet);font-weight:500;text-transform:none;">Or start from a template below</span>
+      </div>
+      <div class="chip-row" id="patient-presets">
+        <button class="chip active" type="button" data-name="Thomas Berger" data-job="bus driver at the city depot" data-case="chest_pain" data-age="58" data-gender="male" data-persona="downplayer" data-diff="challenging">Thomas, 58M (Downplayer)</button>
+        <button class="chip" type="button" data-name="Emma Lindqvist" data-job="primary school teacher" data-case="chest_pain" data-age="45" data-gender="female" data-persona="anxious" data-diff="standard">Emma, 45F (Overwhelmed)</button>
+        <button class="chip" type="button" data-name="Margarete Hoffmann" data-job="retired seamstress" data-case="heart_failure" data-age="76" data-gender="female" data-persona="stoic" data-diff="challenging">Margarete, 76F (Proud widow)</button>
+        <button class="chip" type="button" data-name="Arthur König" data-job="retired carpenter" data-case="heart_failure" data-age="74" data-gender="male" data-persona="cooperative" data-diff="easy">Arthur, 74M (Warm stoic)</button>
+        <button class="chip" type="button" data-name="Nadia Patel" data-job="architect" data-case="chest_pain" data-age="29" data-gender="female" data-persona="defensive" data-diff="hard">Nadia, 29F (Sceptical)</button>
+        <button class="chip" type="button" data-name="Lukas Weber" data-job="delivery courier" data-case="chest_pain" data-age="26" data-gender="male" data-persona="anxious" data-diff="standard">Lukas, 26M (Anxious)</button>
+      </div>
+
+      <div class="form-grid">
+        <label>Patient Name
+          <input id="in-name" type="text" value="Thomas Berger" placeholder="e.g. Elena Lindqvist">
+        </label>
+        <label>Occupation / Life Context
+          <input id="in-job" type="text" value="bus driver at the city depot" placeholder="e.g. retired teacher">
+        </label>
+        <label>Medical Case Ledger
+          <select id="in-case">
+            <option value="chest_pain">Exertional Chest Tightness (Cardiology / GP)</option>
+            <option value="heart_failure">Breathless on the Stairs &amp; Swollen Ankles (Heart Failure)</option>
+          </select>
+        </label>
+        <label>Gender
           <select id="in-gender">
-            <option value="male">male</option>
-            <option value="female">female</option>
-            <option value="nonbinary">nonbinary (dual-rig blend)</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="nonbinary">Nonbinary (blended rig)</option>
           </select>
         </label>
-      </div>
-      <div>
-        <label style="margin-bottom:2px">Skin tone (photoreal)
+        <div class="slider-item">
+          <label><span>Age (continuous 3D morph)</span><b id="v-age">58</b></label>
+          <input id="in-age" type="range" min="18" max="90" value="58">
+        </div>
+        <label>Skin Tone (photoreal)
           <select id="in-skin">
-            <option value="">rig default</option>
-            <option value="light">light</option>
-            <option value="fair">fair</option>
-            <option value="medium">medium</option>
-            <option value="olive">olive</option>
-            <option value="brown">brown</option>
-            <option value="dark">dark</option>
+            <option value="">Rig default</option>
+            <option value="light">Light</option>
+            <option value="fair">Fair</option>
+            <option value="medium">Medium</option>
+            <option value="olive">Olive</option>
+            <option value="brown">Brown</option>
+            <option value="dark">Dark</option>
           </select>
         </label>
       </div>
-    </div>
 
-    <div class="section-head">2. 16-Expression Palette, Blend Mixer &amp; Intensity</div>
-    <div class="chip-row" id="emotion-chips">
-      <button class="chip active" data-em="auto">Auto (vectors)</button>
-      <button class="chip" data-em="attentive">Attentive</button>
-      <button class="chip" data-em="guarded">Guarded</button>
-      <button class="chip" data-em="wry_deflecting">Wry Smirk</button>
-      <button class="chip" data-em="anxious">Anxious</button>
-      <button class="chip" data-em="puzzled">Puzzled</button>
-      <button class="chip" data-em="skeptical">Skeptical</button>
-      <button class="chip" data-em="in_pain">In Pain</button>
-      <button class="chip" data-em="frustrated">Frustrated</button>
-      <button class="chip" data-em="surprised">Surprised</button>
-      <button class="chip" data-em="exhausted">Exhausted</button>
-      <button class="chip" data-em="tearful">Tearful</button>
-      <button class="chip" data-em="ashamed">Ashamed</button>
-      <button class="chip" data-em="vulnerable">Vulnerable</button>
-      <button class="chip" data-em="relieved">Relieved</button>
-      <button class="chip" data-em="warm_laugh">Warm Laugh</button>
-      <button class="chip" data-em="thinking">Thinking</button>
-    </div>
-
-    <div class="slider-grid">
-      <div class="slider-item">
-        <label><span>Expression intensity</span><b id="v-intensity">1.00×</b></label>
-        <input id="in-intensity" type="range" min="0.3" max="1.6" step="0.05" value="1.0">
+      <div class="section-head"><span>2. Personality Archetype &amp; Disclosure Dials</span></div>
+      <div class="chip-row" id="persona-presets">
+        <button class="chip" type="button" data-p="cooperative">Warm &amp; cooperative</button>
+        <button class="chip" type="button" data-p="anxious">Anxious &amp; worried</button>
+        <button class="chip active" type="button" data-p="downplayer">Dry-humoured downplayer</button>
+        <button class="chip" type="button" data-p="stoic">Stoic &amp; private</button>
+        <button class="chip" type="button" data-p="defensive">Guarded &amp; sceptical</button>
       </div>
-      <div>
-        <label style="margin-bottom:2px">Blend secondary emotion
+
+      <div class="slider-grid">
+        <div class="slider-item"><label><span>Starting Trust (rapport)</span><b id="v-rap">0.35</b></label><input id="tv-rapport" type="range" min="0" max="1" step="0.01" value="0.35"></div>
+        <div class="slider-item"><label><span>Guardedness / Bluff</span><b id="v-bluff">0.75</b></label><input id="p-bluff" type="range" min="0" max="1" step="0.01" value="0.75"></div>
+        <div class="slider-item"><label><span>Anxiety &amp; Worry</span><b id="v-anxiety">0.25</b></label><input id="p-anxiety" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+        <div class="slider-item"><label><span>Openness (eye contact / posture)</span><b id="v-openness">0.25</b></label><input id="p-openness" type="range" min="0" max="1" step="0.01" value="0.25"></div>
+      </div>
+
+      <details class="drawer" style="margin-top:12px;">
+        <summary>Fine-Tune Thresholds, Humour &amp; Custom Prompt Notes</summary>
+        <div class="slider-grid" style="margin-top:12px;">
+          <div class="slider-item"><label><span>Humour / Dry Deflection</span><b id="v-humour">0.80</b></label><input id="p-humour" type="range" min="0" max="1" step="0.01" value="0.80"></div>
+          <div class="slider-item"><label><span>θ₃ Deep-Fear Unlock Threshold</span><b id="v-theta3">0.70</b></label><input id="p-theta3" type="range" min="0.2" max="0.95" step="0.01" value="0.70"></div>
+          <div class="slider-item"><label><span>Emotional Safety (preview)</span><b id="v-saf">0.32</b></label><input id="tv-safety" type="range" min="0" max="1" step="0.01" value="0.32"></div>
+          <div class="slider-item"><label><span>Clinical Clarity (preview)</span><b id="v-cli">0.47</b></label><input id="tv-clinical" type="range" min="0" max="1" step="0.01" value="0.47"></div>
+        </div>
+        <div class="form-grid" style="margin-top:10px;">
+          <label>Speaking Style Instructions
+            <textarea id="in-style" placeholder="Optional custom personality instructions…"></textarea>
+          </label>
+          <label>Selective Disclosure Rules
+            <textarea id="in-disclosure" placeholder="Optional custom disclosure notes…"></textarea>
+          </label>
+        </div>
+      </details>
+
+      <div class="section-head"><span>3. Active Student Call Roster</span></div>
+      <div id="roster-list" class="roster-list"></div>
+    </div>
+
+    <!-- TAB 2: AUTOMATIC & INTERACTIVE CASE LEDGER DESIGNER -->
+    <div id="tab-ledger" class="tab-pane builder-body">
+      <div class="randomizer-box">
+        <div class="randomizer-head">
+          <div>
+            <h2>Automatic Web-Grounded Medical Ledger</h2>
+            <p>Enter any medical condition to scrape clinical references &amp; auto-build a selective-disclosure case ledger + pre-visit EHR.</p>
+          </div>
+          <button id="btn-gen-ledger" type="button" class="btn-random">✨ Auto-Generate Ledger</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:8px;">
+          <label style="margin-bottom:0;">Medical Condition / OSCE Topic
+            <input id="ld-query" type="text" value="Asthma exacerbation" placeholder="e.g. Asthma, Migraine, Appendicitis, Diabetes…">
+          </label>
+          <label style="margin-bottom:0;">Or load existing case to edit
+            <select id="ld-load-case"></select>
+          </label>
+        </div>
+        <div class="chip-row" id="ledger-quick-chips" style="margin:6px 0 0;">
+          <button class="chip" type="button" data-q="Asthma exacerbation">Asthma flare</button>
+          <button class="chip" type="button" data-q="Migraine with visual aura">Migraine + Aura</button>
+          <button class="chip" type="button" data-q="Acute appendicitis">Acute Appendicitis</button>
+          <button class="chip" type="button" data-q="New-onset Type 2 Diabetes">Type 2 Diabetes</button>
+        </div>
+        <div id="ld-source-note" style="font-size:11.5px;color:var(--ink-soft);margin-top:8px;"></div>
+      </div>
+
+      <div class="section-head">
+        <span>1. Case Summary &amp; Hidden Diagnosis</span>
+        <span id="ld-lint-badge" class="lint-pill">✓ Ready</span>
+      </div>
+      <div class="form-grid">
+        <label>Case ID (slug)
+          <input id="ld-id" type="text" placeholder="e.g. asthma_flare">
+        </label>
+        <label>Case Title
+          <input id="ld-title" type="text" placeholder="Clinical presentation title">
+        </label>
+        <label>Patient Opening Line (vague lay complaint)
+          <input id="ld-opening" type="text" placeholder="What the patient volunteers first…">
+        </label>
+        <label>True Diagnosis (hidden from student)
+          <input id="ld-hidden" type="text" placeholder="Hidden ground-truth diagnosis…">
+        </label>
+      </div>
+
+      <div class="section-head"><span>2. Student Pre-Visit Medical Record (Spoiler-Free EHR)</span></div>
+      <div class="form-grid">
+        <label>Triage / Reception Note
+          <input id="ld-triage" type="text" placeholder="Short triage summary (no hidden spoilers)">
+        </label>
+        <label>Vitals (<code>Key: Value</code>, comma-separated)
+          <input id="ld-vitals" type="text" placeholder="BP: 128/80 mmHg, HR: 82 bpm, SpO2: 98% RA">
+        </label>
+        <label>Prior Diagnoses (one per line)
+          <textarea id="ld-dx" placeholder="Essential hypertension (2024)"></textarea>
+        </label>
+        <label>Medications on File (one per line)
+          <textarea id="ld-meds" placeholder="Ramipril 5 mg PO OD (last refill 4 months ago)"></textarea>
+        </label>
+        <label>Past Labs (one per line)
+          <textarea id="ld-labs" placeholder="Lipid panel (2023): borderline elevated"></textarea>
+        </label>
+        <label>Allergies
+          <input id="ld-allergies" type="text" value="NKDA (No known drug allergies)">
+        </label>
+      </div>
+
+      <div class="section-head">
+        <span>3. Selective-Disclosure Fact Ledger (Tier 1 / 2 / 3)</span>
+        <button id="btn-add-fact" type="button" class="mini-btn">+ Add Fact</button>
+      </div>
+      <div id="ld-facts-list" class="fact-editor-list"></div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
+        <button id="btn-save-ledger" type="button" class="btn-random" style="padding:10px 18px;">💾 Save Case Ledger &amp; Attach to Patient</button>
+        <button id="btn-lint-ledger" type="button" class="btn-secondary">Validate Ledger</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: AVATAR SDK & 3D EXPRESSION LAB -->
+    <div id="tab-sdk" class="tab-pane builder-body">
+      <div class="section-head"><span>16-Expression Clinical Palette &amp; Blend Mixer</span></div>
+      <div class="chip-row" id="emotion-chips">
+        <button class="chip active" type="button" data-em="auto">Auto (vectors)</button>
+        <button class="chip" type="button" data-em="attentive">Attentive</button>
+        <button class="chip" type="button" data-em="guarded">Guarded</button>
+        <button class="chip" type="button" data-em="wry_deflecting">Wry Smirk</button>
+        <button class="chip" type="button" data-em="anxious">Anxious</button>
+        <button class="chip" type="button" data-em="puzzled">Puzzled</button>
+        <button class="chip" type="button" data-em="skeptical">Skeptical</button>
+        <button class="chip" type="button" data-em="in_pain">In Pain</button>
+        <button class="chip" type="button" data-em="frustrated">Frustrated</button>
+        <button class="chip" type="button" data-em="surprised">Surprised</button>
+        <button class="chip" type="button" data-em="exhausted">Exhausted</button>
+        <button class="chip" type="button" data-em="tearful">Tearful</button>
+        <button class="chip" type="button" data-em="ashamed">Ashamed</button>
+        <button class="chip" type="button" data-em="vulnerable">Vulnerable</button>
+        <button class="chip" type="button" data-em="relieved">Relieved</button>
+        <button class="chip" type="button" data-em="warm_laugh">Warm Laugh</button>
+        <button class="chip" type="button" data-em="thinking">Thinking</button>
+      </div>
+
+      <div class="slider-grid">
+        <div class="slider-item">
+          <label><span>Expression Intensity</span><b id="v-intensity">1.00×</b></label>
+          <input id="in-intensity" type="range" min="0.3" max="1.6" step="0.05" value="1.0">
+        </div>
+        <label style="margin-bottom:0;">Blend Secondary Emotion
           <select id="in-blend-em">
-            <option value="none">none (single expression)</option>
+            <option value="none">None (single expression)</option>
             <option value="in_pain">in_pain (wince)</option>
             <option value="wry_deflecting">wry_deflecting (smirk)</option>
             <option value="skeptical">skeptical (asym brow)</option>
@@ -173,111 +681,156 @@
             <option value="thinking">thinking</option>
           </select>
         </label>
+        <div class="slider-item">
+          <label><span>Secondary Blend Weight</span><b id="v-blend-w">0%</b></label>
+          <input id="in-blend-w" type="range" min="0" max="1" step="0.05" value="0">
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:6px;padding-bottom:4px;flex-wrap:wrap;">
+          <button class="mini-btn" id="micro-worry" type="button">Flash Worry</button>
+          <button class="mini-btn" id="micro-pain" type="button">Flash Pain</button>
+          <button class="mini-btn" id="micro-skep" type="button">Flash Brow</button>
+          <button class="mini-btn" id="ev-bluff" type="button">Bluff Shrug</button>
+          <button class="mini-btn" id="ev-laugh" type="button">Warm Laugh</button>
+          <button class="mini-btn" id="ev-listen" type="button">Listen Nods</button>
+        </div>
       </div>
-      <div class="slider-item">
-        <label><span>Secondary blend weight</span><b id="v-blend-w">0%</b></label>
-        <input id="in-blend-w" type="range" min="0" max="1" step="0.05" value="0">
-      </div>
-      <div style="display:flex;align-items:flex-end;gap:6px;padding-bottom:6px;">
-        <button class="mini-btn" id="micro-worry" type="button">Flash Worry</button>
-        <button class="mini-btn" id="micro-pain" type="button">Flash Pain</button>
-        <button class="mini-btn" id="micro-skep" type="button">Flash Brow</button>
-      </div>
-    </div>
 
-    <details class="sculptor" id="facs-sculptor">
-      <summary>Direct FACS &amp; Asymmetric Muscle Sculptor (Custom Overrides)</summary>
-      <div class="sculptor-head">
-        <span>Drag any muscle slider to sculpt custom expressions on top of the active state.</span>
-        <button class="mini-btn" id="reset-facs" type="button">Reset Overrides</button>
-      </div>
-      <div class="slider-grid" id="sculptor-sliders"></div>
-    </details>
+      <details class="drawer" id="facs-sculptor">
+        <summary>Direct FACS &amp; Asymmetric Muscle Sculptor</summary>
+        <div class="sculptor-head">
+          <span>Sculpt individual facial action units on top of the active expression.</span>
+          <button class="mini-btn" id="reset-facs" type="button">Reset Overrides</button>
+        </div>
+        <div class="slider-grid" id="sculptor-sliders"></div>
+      </details>
 
-    <details class="sculptor" id="panel-3dmm" open>
-      <summary>3D Parametric Face Model: P = (α Shape, γ 9-Band SH Light, R/t 3D Pose)</summary>
-      <div class="sculptor-head">
-        <span>Fitted via Analysis-by-Synthesis (E_sparse + E_dense + E_reg).</span>
-        <button class="mini-btn" id="reset-3dmm" type="button">Reset 3DMM</button>
-      </div>
-      <div class="slider-grid">
-        <div class="slider-item"><label><span>α₀ Face width</span><b id="v-a0">0.00</b></label><input id="a-width" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
-        <div class="slider-item"><label><span>α₁ Jaw &amp; chin</span><b id="v-a1">0.00</b></label><input id="a-jaw" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
-        <div class="slider-item"><label><span>α₂ Nose 3D depth</span><b id="v-a2">0.00</b></label><input id="a-nose" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
-        <div class="slider-item"><label><span>α₃ Cheek fullness</span><b id="v-a3">0.00</b></label><input id="a-cheeks" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
-        <div>
-          <label style="margin-bottom:2px">γ Illumination (9-Band SH)
+      <details class="drawer" id="panel-3dmm">
+        <summary>3D Parametric Face Model (α Shape, γ 9-Band SH Light, R/t Pose)</summary>
+        <div class="sculptor-head">
+          <span>Fitted via Analysis-by-Synthesis (E_sparse + E_dense + E_reg).</span>
+          <button class="mini-btn" id="reset-3dmm" type="button">Reset 3DMM</button>
+        </div>
+        <div class="slider-grid">
+          <div class="slider-item"><label><span>α₀ Face width</span><b id="v-a0">0.00</b></label><input id="a-width" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+          <div class="slider-item"><label><span>α₁ Jaw &amp; chin</span><b id="v-a1">0.00</b></label><input id="a-jaw" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+          <div class="slider-item"><label><span>α₂ Nose 3D depth</span><b id="v-a2">0.00</b></label><input id="a-nose" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+          <div class="slider-item"><label><span>α₃ Cheek fullness</span><b id="v-a3">0.00</b></label><input id="a-cheeks" type="range" min="-1.2" max="1.2" step="0.05" value="0"></div>
+          <label style="margin-bottom:0;">γ Illumination (9-Band SH)
             <select id="sh-preset">
-              <option value="fitted">Fitted GP Office (Analysis-by-Synthesis)</option>
-              <option value="left_window">Left Daylight Window (dramatic)</option>
+              <option value="fitted">Fitted GP Office</option>
+              <option value="left_window">Left Daylight Window</option>
               <option value="right_rim">Right Side Key Light</option>
               <option value="warm_lamp">Warm Consultation Lamp</option>
               <option value="cool_clinic">Cool Clinical Overhead</option>
               <option value="overhead">Top Dramatic Light</option>
             </select>
           </label>
+          <div class="slider-item"><label><span>γ Light Azimuth (°)</span><b id="v-sh-az">auto</b></label><input id="sh-az" type="range" min="-85" max="85" step="5" value="-38"></div>
+          <div class="slider-item"><label><span>R 3D Head Yaw (°)</span><b id="v-ryaw">auto</b></label><input id="r-yaw" type="range" min="-15" max="15" step="1" value="0"></div>
+          <div class="slider-item"><label><span>R 3D Head Pitch (°)</span><b id="v-rpitch">auto</b></label><input id="r-pitch" type="range" min="-12" max="12" step="1" value="0"></div>
         </div>
-        <div class="slider-item"><label><span>γ Light Azimuth (°)</span><b id="v-sh-az">auto</b></label><input id="sh-az" type="range" min="-85" max="85" step="5" value="-38"></div>
-        <div class="slider-item"><label><span>R 3D Head Yaw (°)</span><b id="v-ryaw">auto</b></label><input id="r-yaw" type="range" min="-15" max="15" step="1" value="0"></div>
-        <div class="slider-item"><label><span>R 3D Head Pitch (°)</span><b id="v-rpitch">auto</b></label><input id="r-pitch" type="range" min="-12" max="12" step="1" value="0"></div>
+      </details>
+
+      <div class="section-head"><span>Plug-and-Play Avatar SDK Snippets</span></div>
+      <small style="color:var(--quiet);">JavaScript ES Module</small>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" data-copy="code-js">Copy</button>
+        <pre class="code-box" id="code-js"></pre>
       </div>
-    </details>
 
-    <div class="section-head">3. Persona Vector &amp; Adaptive Trust Dials</div>
-    <div class="chip-row" id="persona-presets">
-      <button class="chip active" data-p="downplayer">Dry-humoured downplayer</button>
-      <button class="chip" data-p="anxious">Anxious catastrophiser</button>
-      <button class="chip" data-p="stoic">Stoic introvert</button>
-      <button class="chip" data-p="cooperative">Warm cooperative</button>
-    </div>
+      <small style="color:var(--quiet);">1-Line HTML Web Component</small>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" data-copy="code-html">Copy</button>
+        <pre class="code-box" id="code-html"></pre>
+      </div>
 
-    <div class="slider-grid">
-      <div class="slider-item"><label><span>bluff (minimise/smirk)</span><b id="v-bluff">0.75</b></label><input id="p-bluff" type="range" min="0" max="1" step="0.01" value="0.75"></div>
-      <div class="slider-item"><label><span>anxiety (AU1+4, blink/breath)</span><b id="v-anxiety">0.25</b></label><input id="p-anxiety" type="range" min="0" max="1" step="0.01" value="0.25"></div>
-      <div class="slider-item"><label><span>openness (posture/eye contact)</span><b id="v-openness">0.25</b></label><input id="p-openness" type="range" min="0" max="1" step="0.01" value="0.25"></div>
-      <div class="slider-item"><label><span>humour (wry deflection)</span><b id="v-humour">0.80</b></label><input id="p-humour" type="range" min="0" max="1" step="0.01" value="0.80"></div>
-      <div class="slider-item"><label><span>Rapport (warmth / open Qs)</span><b id="v-rap">0.35</b></label><input id="tv-rapport" type="range" min="0" max="1" step="0.01" value="0.35"></div>
-      <div class="slider-item"><label><span>Emotional safety</span><b id="v-saf">0.32</b></label><input id="tv-safety" type="range" min="0" max="1" step="0.01" value="0.32"></div>
-      <div class="slider-item"><label><span>Clinical confidence</span><b id="v-cli">0.47</b></label><input id="tv-clinical" type="range" min="0" max="1" step="0.01" value="0.47"></div>
-      <div class="slider-item"><label><span>θ₃ (Tier-3 fear threshold)</span><b id="v-theta3">0.70</b></label><input id="p-theta3" type="range" min="0.2" max="0.95" step="0.01" value="0.70"></div>
-    </div>
-
-    <div class="section-head">4. Simulate Real Conversation Events</div>
-    <div class="event-grid">
-      <button class="event-btn" id="ev-speak">🗣️ Speak opening line (smooth lip-sync)</button>
-      <button class="event-btn" id="ev-chest">🫀 Acute chest tightness (pain wince)</button>
-      <button class="event-btn" id="ev-empathy">💚 Doctor shows empathy (+trust)</button>
-      <button class="event-btn" id="ev-jargon">🩺 Doctor uses jargon (puzzled tilt)</button>
-      <button class="event-btn" id="ev-bluff">🚬 Sensitive Q: bluff + wry shrug</button>
-      <button class="event-btn" id="ev-tier3">💔 Tier-3 fear (tearful / vulnerable)</button>
-      <button class="event-btn" id="ev-laugh">😄 Shared dry joke (warm laugh)</button>
-      <button class="event-btn" id="ev-listen">👂 Doctor speaking (listening nods)</button>
+      <small style="color:var(--quiet);">Python Patient Engine Hook (<code>vip/avatar.py</code>)</small>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" data-copy="code-py">Copy</button>
+        <pre class="code-box" id="code-py"></pre>
+      </div>
     </div>
   </section>
+</main>
 
-  <!-- Column 3: Easy Copy-Paste SDK Snippets -->
-  <section>
-    <div class="section-head">Plug-and-Play JS SDK</div>
-    <pre class="code-box" id="code-js"></pre>
-
-    <div class="section-head">HTML Web Component (1 Line)</div>
-    <pre class="code-box" id="code-html"></pre>
-
-    <div class="section-head">Patient Engine (`vip/avatar.py`) Hook</div>
-    <pre class="code-box" id="code-py"></pre>
-  </section>
-</div>
+<div id="toast" hidden></div>
 
 <script type="module">
 import { createPatientAvatar, PERSONA_PRESETS } from "/static/avatar-sdk.js";
 
 const $ = (id) => document.getElementById(id);
-let currentName = "Thomas Berger";
+const _qpApi = new URLSearchParams(location.search).get("api");
+const API_BASE = (_qpApi || window.VIP_API_URL || "").trim().replace(/\/+$/, "");
+const apiUrl = (path) => (API_BASE && path.startsWith("/") ? `${API_BASE}${path}` : path);
+const studentHref = (params = "") => {
+  const base = location.pathname.endsWith(".html") ? "./index.html" : "/";
+  const sp = new URLSearchParams(params);
+  if (_qpApi) sp.set("api", _qpApi);
+  const qs = sp.toString();
+  return qs ? `${base}?${qs}` : base;
+};
+if (_qpApi) {
+  document.querySelectorAll('a[href="/"], a[href="./"]').forEach((a) => {
+    a.setAttribute("href", studentHref());
+  });
+}
+let selectedDifficulty = "challenging";
+let selectedArchetype = "downplayer";
 let selectedEmotion = "auto";
+let selectedModel = "";
 let activeOverrides = {};
+let lastSavedPatientId = null;
+let currentPwpDraft = {};
+
+const EXTRA_PRESETS = {
+  ...PERSONA_PRESETS,
+  defensive: {
+    id: "defensive",
+    label: "Guarded & sceptical",
+    trust_start: 0.22,
+    theta_by_tier: { 1: 0.0, 2: 0.56, 3: 0.76 },
+    bluff: 0.85,
+    vocabulary: 0.15,
+    openness: 0.14,
+    anxiety: 0.60,
+    humour: 0.25,
+    verbosity: 0.25,
+  },
+};
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(t._h);
+  t._h = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    $(btn.dataset.tab)?.classList.add("active");
+  };
+});
+
+// Copy snippet buttons
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  btn.onclick = async () => {
+    const txt = $(btn.dataset.copy)?.textContent || "";
+    try {
+      await navigator.clipboard.writeText(txt);
+      const old = btn.textContent;
+      btn.textContent = "Copied ✓";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    } catch { toast("Copy failed — select text manually."); }
+  };
+});
 
 const avatar = await createPatientAvatar($("studio-mount"), {
-  identity: { name: currentName, age: 58, gender: "male" },
+  identity: { name: "Thomas Berger", age: 58, gender: "male" },
   persona: "downplayer",
 });
 
@@ -341,14 +894,15 @@ $("reset-facs").onclick = () => {
 
 function readPersonaFromSliders() {
   return {
-    id: "custom",
+    id: selectedArchetype,
     trust_start: +$("tv-rapport").value,
-    theta_by_tier: { 1: 0, 2: 0.45, 3: +$("p-theta3").value },
+    theta_by_tier: { 1: 0, 2: Math.min(0.85, Math.max(0.25, +$("p-theta3").value - 0.18)), 3: +$("p-theta3").value },
     bluff: +$("p-bluff").value,
     anxiety: +$("p-anxiety").value,
     openness: +$("p-openness").value,
     humour: +$("p-humour").value,
     vocabulary: 0.25,
+    verbosity: selectedArchetype === "anxious" ? 0.70 : selectedArchetype === "cooperative" ? 0.60 : 0.30,
   };
 }
 
@@ -370,7 +924,20 @@ function buildEmotionMix() {
   return null;
 }
 
+function setDifficultyUI(diff) {
+  selectedDifficulty = diff;
+  document.querySelectorAll("#difficulty-cards .diff-card").forEach((c) => {
+    c.classList.toggle("active", c.dataset.diff === diff);
+  });
+  const pill = $("st-diff-pill");
+  if (pill) {
+    pill.textContent = diff;
+    pill.className = `diff-tag ${diff}`;
+  }
+}
+
 async function syncAll(extraTurn = {}, fireImpulses = true) {
+  const name = $("in-name").value.trim() || "Simulated Patient";
   const age = +$("in-age").value;
   const gender = $("in-gender").value;
   const p = readPersonaFromSliders();
@@ -391,7 +958,11 @@ async function syncAll(extraTurn = {}, fireImpulses = true) {
   $("v-cli").textContent = tv.clinical_confidence.toFixed(2);
 
   avatar.persona = { ...avatar.persona, ...p };
-  await avatar.setIdentity({ name: currentName, age, gender, skinTone: $("in-skin").value || undefined });
+  await avatar.setIdentity({
+    name, age, gender,
+    skinTone: $("in-skin").value || undefined,
+    avatar_model: selectedModel || null,
+  });
   avatar.update({
     trust: tv.composite,
     trust_vector: tv,
@@ -408,14 +979,12 @@ async function syncAll(extraTurn = {}, fireImpulses = true) {
 function renderTelemetry() {
   const snap = avatar.getSnapshot();
   const st = snap.state;
-  const m = snap.morph;
+  const job = $("in-job").value.trim();
+  const caseLabel = $("in-case").selectedOptions[0]?.text.split("(")[0].trim() || "Clinical case";
   $("st-title").textContent = `${snap.identity.name} · ${snap.identity.age} · ${snap.identity.gender}`;
   $("st-emotion").textContent = st.emotion;
-  const morphLabel = m.blend > 0.01
-    ? `${m.primary} ↔ ${m.secondary} (${Math.round(m.blend * 100)}%)`
-    : `${m.primary} (100%)`;
   $("st-morph-info").textContent =
-    `Morph: ${morphLabel} · Intensity ${snap.expressionIntensity.toFixed(2)}× · Blink ${Math.round(st.nonverbal.blink_rate_per_min)}/m · Eye contact ${Math.round(st.nonverbal.eye_contact * 100)}%`;
+    `${job ? job + " · " : ""}${caseLabel} · Eye contact ${Math.round(st.nonverbal.eye_contact * 100)}%`;
 
   $("ub-t2").className = "ubadge" + (st.unlocks.tier_2 ? " open" : "");
   $("ub-t2").textContent = `Tier 2 · ${st.unlocks.tier_2 ? "Unlocked" : "Locked"}`;
@@ -430,8 +999,10 @@ function renderTelemetry() {
 }
 
 function renderCodeSnippets() {
+  const name = $("in-name").value.trim() || "Simulated Patient";
   const age = +$("in-age").value;
   const gender = $("in-gender").value;
+  const caseId = $("in-case").value;
   const p = readPersonaFromSliders();
   const tv = readTrustVector();
   const intensity = +$("in-intensity").value;
@@ -449,21 +1020,21 @@ function renderCodeSnippets() {
 `import { createPatientAvatar } from "/static/avatar-sdk.js";
 
 const avatar = await createPatientAvatar("#mount", {
-  identity: { name: "${currentName}", age: ${age}, gender: "${gender}" },
+  identity: { name: "${name}", age: ${age}, gender: "${gender}" },
   persona: { bluff: ${p.bluff}, anxiety: ${p.anxiety}, openness: ${p.openness}, humour: ${p.humour} },
 });
 ${exprCall}${ovLine}`;
 
   $("code-html").textContent =
 `<script type="module" src="/static/avatar-sdk.js"><\/script>
-<patient-avatar name="${currentName}" age="${age}" gender="${gender}" emotion="${selectedEmotion}" intensity="${intensity}"></patient-avatar>`;
+<patient-avatar name="${name}" age="${age}" gender="${gender}" emotion="${selectedEmotion}" intensity="${intensity}"></patient-avatar>`;
 
   $("code-py").textContent =
 `from vip import avatar
 
 spec = avatar.build_avatar_spec(
-    case_id="chest_pain",
-    identity_overrides={"name": "${currentName}", "age": ${age}, "gender": "${gender}"},
+    case_id="${caseId}",
+    identity_overrides={"name": "${name}", "age": ${age}, "gender": "${gender}"},
     emotion="${selectedEmotion}",
     ${mix ? `emotion_mix=${JSON.stringify(mix)},\n    ` : ""}expression_intensity=${intensity},
     state={"trust": ${tv.composite}},
@@ -476,7 +1047,8 @@ function selectEmotionChip(em) {
 }
 
 function loadPersonaPreset(pid) {
-  const p = PERSONA_PRESETS[pid] || PERSONA_PRESETS.downplayer;
+  selectedArchetype = pid;
+  const p = EXTRA_PRESETS[pid] || EXTRA_PRESETS.downplayer;
   $("p-bluff").value = p.bluff;
   $("p-anxiety").value = p.anxiety;
   $("p-openness").value = p.openness;
@@ -489,13 +1061,162 @@ function loadPersonaPreset(pid) {
   document.querySelectorAll("#persona-presets .chip").forEach((c) => c.classList.toggle("active", c.dataset.p === pid));
 }
 
+// ---------- Teacher Randomizer & Roster API ----------
+async function generateRandomByDifficulty(diff) {
+  setDifficultyUI(diff);
+  const btn = $("btn-randomize");
+  btn.disabled = true;
+  btn.textContent = "🎲 Generating…";
+  try {
+    const r = await fetch(apiUrl("/api/personas/random"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ difficulty: diff, case: "random", gender: "random" }),
+    });
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    lastSavedPatientId = null;
+    selectedModel = "";
+    document.querySelectorAll("#model-3d-chips .chip").forEach((c) => c.classList.remove("active"));
+    currentPwpDraft = {
+      who_they_are: d.who_they_are || "",
+      a_normal_day: d.a_normal_day || "",
+      opinions_and_contradictions: d.opinions_and_contradictions || [],
+      health_literacy: d.health_literacy || "",
+      exit: d.exit || {},
+      delivery_bands: d.delivery_bands || {},
+      hexaco: d.hexaco || {},
+      cefr: d.cefr || "",
+      stories: d.stories || [],
+      own_theory: d.own_theory || "",
+      what_drives_them: d.what_drives_them || {},
+      sample_lines: d.sample_lines || [],
+      how_they_react: d.how_they_react || "",
+    };
+    $("in-name").value = d.name;
+    $("in-job").value = d.job;
+    $("in-case").value = d.case;
+    $("in-age").value = d.age;
+    $("in-gender").value = d.gender;
+    $("in-skin").value = d.skin_tone || "";
+    $("in-style").value = d.style || "";
+    $("in-disclosure").value = d.disclosure || "";
+
+    selectedArchetype = d.archetype || "downplayer";
+    document.querySelectorAll("#persona-presets .chip").forEach((c) => c.classList.toggle("active", c.dataset.p === selectedArchetype));
+    const vec = d.vector || {};
+    $("tv-rapport").value = vec.trust_start ?? 0.45;
+    $("tv-safety").value = Math.max(0.1, +((vec.trust_start ?? 0.45) - 0.05 * (vec.bluff ?? 0.4)).toFixed(2));
+    $("tv-clinical").value = Math.min(0.95, +((vec.trust_start ?? 0.45) + 0.10).toFixed(2));
+    $("p-bluff").value = vec.bluff ?? 0.45;
+    $("p-anxiety").value = vec.anxiety ?? 0.35;
+    $("p-openness").value = vec.openness ?? 0.45;
+    $("p-humour").value = vec.humour ?? 0.35;
+    $("p-theta3").value = vec.theta_by_tier?.["3"] ?? 0.62;
+    selectEmotionChip("auto");
+
+    await syncAll();
+    toast(`Generated ${d.name} (${d.age}${d.gender === "female" ? "F" : "M"}) · ${diff.toUpperCase()} difficulty`);
+  } catch (err) {
+    toast(`Generator error: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🎲 Generate Random Patient";
+  }
+}
+
+async function saveCurrentPersona(launchAfter = false) {
+  const name = $("in-name").value.trim() || "Custom Patient";
+  const vec = readPersonaFromSliders();
+  const payload = {
+    ...currentPwpDraft,
+    name,
+    age: +$("in-age").value,
+    gender: $("in-gender").value,
+    job: $("in-job").value.trim(),
+    case: $("in-case").value,
+    difficulty: selectedDifficulty,
+    archetype: selectedArchetype,
+    skin_tone: $("in-skin").value || "",
+    avatar_model: selectedModel || "",
+    style: $("in-style").value.trim(),
+    disclosure: $("in-disclosure").value.trim(),
+    vector: vec,
+  };
+  try {
+    const r = await fetch(apiUrl("/api/personas"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) throw new Error(await r.text());
+    const data = await r.json();
+    lastSavedPatientId = data.persona.id;
+    await loadRoster();
+    if (launchAfter) {
+      const visit = selectedDifficulty === "hard" ? "bad" : "fresh";
+      location.href = studentHref(`patient=${encodeURIComponent(data.persona.id)}&visit=${visit}`);
+    } else {
+      toast(`Saved "${data.persona.label}" to Student Call roster (voice: ${data.voice || "auto"}).`);
+    }
+  } catch (err) {
+    toast(`Save failed: ${err.message}`);
+  }
+}
+
+async function loadRoster() {
+  try {
+    const cfg = await (await fetch(apiUrl("/api/config"))).json();
+    const el = $("roster-list");
+    el.innerHTML = cfg.patients.map((p) => {
+      const diff = p.difficulty || "standard";
+      const id = p.avatar?.identity || {};
+      const sub = `${id.age || ""} ${id.gender || ""} · ${p.case.replace("_", " ")}`;
+      const delBtn = p.custom
+        ? `<button type="button" class="roster-del" data-del="${p.id}">Remove</button>`
+        : "";
+      return `<div class="roster-item">
+        <div class="roster-item-top">
+          <strong>${p.label}</strong>
+          <span class="diff-tag ${diff}">${diff}</span>
+        </div>
+        <small>${sub}${p.custom ? " · Teacher-created" : " · Built-in"}</small>
+        <div class="roster-actions">
+          <a class="roster-call" href="${studentHref(`patient=${encodeURIComponent(p.id)}`)}">🩺 Start Call →</a>
+          ${delBtn}
+        </div>
+      </div>`;
+    }).join("");
+    el.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.onclick = async () => {
+        await fetch(apiUrl(`/api/personas/${encodeURIComponent(btn.dataset.del)}`), { method: "DELETE" });
+        await loadRoster();
+        toast("Removed custom patient from roster.");
+      };
+    });
+  } catch {}
+}
+
+document.querySelectorAll("#difficulty-cards .diff-card").forEach((card) => {
+  card.onclick = () => generateRandomByDifficulty(card.dataset.diff);
+});
+$("btn-randomize").onclick = () => generateRandomByDifficulty(selectedDifficulty);
+$("btn-save-only").onclick = () => saveCurrentPersona(false);
+$("btn-save-launch").onclick = () => saveCurrentPersona(true);
+$("top-launch-btn").onclick = () => saveCurrentPersona(true);
+
 document.querySelectorAll("#patient-presets .chip").forEach((btn) => {
   btn.onclick = () => {
     document.querySelectorAll("#patient-presets .chip").forEach((c) => c.classList.remove("active"));
     btn.classList.add("active");
-    currentName = btn.dataset.name;
+    $("in-name").value = btn.dataset.name;
+    $("in-job").value = btn.dataset.job || "";
+    $("in-case").value = btn.dataset.case || "chest_pain";
     $("in-age").value = btn.dataset.age;
     $("in-gender").value = btn.dataset.gender;
+    $("in-style").value = "";
+    $("in-disclosure").value = "";
+    setDifficultyUI(btn.dataset.diff || "standard");
     loadPersonaPreset(btn.dataset.persona);
     syncAll();
   };
@@ -509,7 +1230,7 @@ document.querySelectorAll("#persona-presets .chip").forEach((btn) => {
   btn.onclick = () => { loadPersonaPreset(btn.dataset.p); syncAll(); };
 });
 
-["in-age", "in-gender", "in-skin", "in-intensity", "in-blend-em", "in-blend-w",
+["in-name", "in-job", "in-case", "in-age", "in-gender", "in-skin", "in-intensity", "in-blend-em", "in-blend-w",
  "p-bluff", "p-anxiety", "p-openness", "p-humour", "p-theta3",
  "tv-rapport", "tv-safety", "tv-clinical"].forEach((id) => {
   $(id).oninput = () => syncAll({}, false);
@@ -523,6 +1244,7 @@ document.querySelectorAll("#model-3d-chips .chip").forEach((btn) => {
   btn.onclick = async () => {
     document.querySelectorAll("#model-3d-chips .chip").forEach((c) => c.classList.remove("active"));
     btn.classList.add("active");
+    selectedModel = btn.dataset.model;
     await avatar.setAvatarModel(btn.dataset.model);
   };
 });
@@ -605,12 +1327,12 @@ function speakSample(line) {
   }
 }
 
-$("ev-speak").onclick = () => speakSample("Honestly, it's probably nothing. My wife made me book this appointment.");
+$("ev-speak").onclick = () => speakSample("Honestly, it's probably nothing. My family made me book this appointment.");
 $("ev-chest").onclick = () => {
   selectEmotionChip("in_pain");
   syncAll({ sensitive: true, chestDistress: true, fact_ids: ["cc_tight"] });
   avatar.triggerGesture("chest_touch", 0.85);
-  speakSample("It feels like a tight band right across the middle of my chest when I climb the depot stairs.");
+  speakSample("It feels like a tight band right across the middle of my chest when I climb the stairs.");
 };
 $("ev-empathy").onclick = () => {
   $("tv-rapport").value = Math.min(1, +$("tv-rapport").value + 0.12);
@@ -636,7 +1358,7 @@ $("ev-tier3").onclick = () => {
   selectEmotionChip("tearful");
   syncAll({ sensitive: true, empathy: true, fact_ids: ["family_hx"], opener: "sigh" });
   avatar.triggerGesture("chest_touch", 0.70);
-  speakSample("My dad died of a heart attack at fifty-eight... the exact age I am now.");
+  speakSample("My dad died of a heart attack at fifty-eight... that's what really scares me.");
 };
 $("ev-laugh").onclick = () => {
   selectEmotionChip("warm_laugh");
@@ -648,17 +1370,233 @@ $("ev-listen").onclick = () => {
 };
 
 await syncAll();
+await loadRoster();
 
-// URL query-param hooks for automated visual testing (?name=Thomas&emotion=in_pain&intensity=1.2&blend=wry_deflecting:0.4)
+// ---------- Automatic & Interactive Medical Case Ledger Designer ----------
+let currentLedger = null;
+
+function renderLintBadge(problems = []) {
+  const el = $("ld-lint-badge");
+  if (!el) return;
+  const hard = problems.filter((p) => !p.startsWith("warn:"));
+  if (!problems.length) {
+    el.className = "lint-pill";
+    el.textContent = "✓ Engine-valid · 0 issues";
+  } else {
+    el.className = "lint-pill warn";
+    el.textContent = `${hard.length ? "⚠" : "ℹ"} ${problems.length} note(s): ${problems[0]}`;
+  }
+}
+
+function renderFactsEditor(facts = []) {
+  const list = $("ld-facts-list");
+  list.innerHTML = facts.map((f, idx) => `
+    <div class="fact-row-card" data-idx="${idx}">
+      <div class="fact-row-head">
+        <input class="f-topic" value="${(f.topic || "").replace(/"/g, "&quot;")}" placeholder="Topic (e.g. medication adherence)">
+        <select class="f-tier">
+          <option value="1" ${f.tier === 1 ? "selected" : ""}>Tier 1 (Open)</option>
+          <option value="2" ${f.tier === 2 ? "selected" : ""}>Tier 2 (Minimised)</option>
+          <option value="3" ${f.tier === 3 ? "selected" : ""}>Tier 3 (Hidden fear)</option>
+        </select>
+        <button type="button" class="mini-btn f-del" title="Remove fact">✕</button>
+      </div>
+      <div class="fact-row-grid">
+        <label style="margin:0;">True Clinical Fact
+          <textarea class="f-value">${f.value || ""}</textarea>
+        </label>
+        <label style="margin:0;">Minimised / Cover Line (Tier 2/3)
+          <textarea class="f-cover" placeholder="What the patient says before trust/follow-up…">${f.minimised || f.cover || ""}</textarea>
+        </label>
+      </div>
+      <label style="margin:6px 0 0;">Trigger Keywords (comma-separated)
+        <input class="f-concepts" value="${(f.concepts || []).join(", ")}" placeholder="inhaler, puffer, medication, steroid">
+      </label>
+    </div>
+  `).join("");
+
+  list.querySelectorAll(".f-del").forEach((btn) => {
+    btn.onclick = () => {
+      const idx = +btn.closest(".fact-row-card").dataset.idx;
+      const draft = collectLedgerFromForm();
+      draft.facts.splice(idx, 1);
+      renderFactsEditor(draft.facts);
+    };
+  });
+}
+
+function populateLedgerForm(c, lint = [], ref = null) {
+  currentLedger = c;
+  $("ld-id").value = c.id || "";
+  $("ld-title").value = c.title || "";
+  $("ld-opening").value = c.opening_line || "";
+  $("ld-hidden").value = c.true_condition_hidden || "";
+  const mr = c.medical_record || {};
+  $("ld-triage").value = mr.triage_note || "";
+  $("ld-vitals").value = Object.entries(mr.vitals || {}).map(([k, v]) => `${k}: ${v}`).join(", ");
+  $("ld-dx").value = (mr.prior_diagnoses || []).join("\n");
+  $("ld-meds").value = (mr.medications_on_file || []).join("\n");
+  $("ld-labs").value = (mr.past_labs || []).join("\n");
+  $("ld-allergies").value = mr.allergies || "NKDA (No known drug allergies)";
+  renderFactsEditor(c.facts || []);
+  renderLintBadge(lint);
+  if ($("ld-source-note")) {
+    if (ref?.source === "wikipedia_live" && ref?.url) {
+      $("ld-source-note").innerHTML = `🌐 Grounded with live web reference: <a href="${ref.url}" target="_blank" rel="noopener" style="color:var(--accent);">${ref.title}</a>`;
+    } else if (ref?.source) {
+      $("ld-source-note").textContent = `📚 Built from OSCE clinical history-taking library (${ref.title || c.title}).`;
+    } else {
+      $("ld-source-note").textContent = "";
+    }
+  }
+}
+
+function collectLedgerFromForm() {
+  const vitals = {};
+  $("ld-vitals").value.split(",").forEach((pair) => {
+    const [k, ...rest] = pair.split(":");
+    if (k && rest.length) vitals[k.trim()] = rest.join(":").trim();
+  });
+  const lines = (id) => $(id).value.split("\n").map((s) => s.trim()).filter(Boolean);
+  const facts = [...$("ld-facts-list").querySelectorAll(".fact-row-card")].map((card, i) => {
+    const tier = +card.querySelector(".f-tier").value;
+    const cover = card.querySelector(".f-cover").value.trim();
+    const prev = currentLedger?.facts?.[i] || {};
+    const f = {
+      id: prev.id || `fact_${i + 1}`,
+      tier,
+      topic: card.querySelector(".f-topic").value.trim() || `topic_${i + 1}`,
+      value: card.querySelector(".f-value").value.trim(),
+      unlock: prev.unlock || `Asked about ${card.querySelector(".f-topic").value.trim()}.`,
+      concepts: card.querySelector(".f-concepts").value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean),
+    };
+    if (tier === 2) {
+      f.minimised = cover;
+      if (prev.followups) f.followups = prev.followups;
+      if (prev.private) f.private = prev.private;
+    } else if (tier === 3) {
+      f.cover = cover;
+      f.worry_unlocks = true;
+      if (prev.private) f.private = prev.private;
+    }
+    return f;
+  });
+  return {
+    ...(currentLedger || {}),
+    id: $("ld-id").value.trim() || "custom_case",
+    title: $("ld-title").value.trim() || "Custom Clinical Case",
+    opening_line: $("ld-opening").value.trim(),
+    true_condition_hidden: $("ld-hidden").value.trim(),
+    medical_record: {
+      ...(currentLedger?.medical_record || {}),
+      triage_note: $("ld-triage").value.trim(),
+      vitals,
+      prior_diagnoses: lines("ld-dx"),
+      medications_on_file: lines("ld-meds"),
+      past_labs: lines("ld-labs"),
+      allergies: $("ld-allergies").value.trim() || "NKDA",
+    },
+    facts,
+  };
+}
+
+async function refreshCasesDropdown(selectId = null) {
+  try {
+    const data = await (await fetch(apiUrl("/api/cases"))).json();
+    const cases = data.cases || [];
+    const selMain = $("in-case");
+    const selLoad = $("ld-load-case");
+    const prevMain = selectId || selMain.value;
+    selMain.replaceChildren();
+    selLoad.replaceChildren();
+    cases.forEach((c) => {
+      const label = `${c.title}${c.custom ? " ★ Custom" : ""}`;
+      selMain.add(new Option(label, c.id));
+      selLoad.add(new Option(label, c.id));
+    });
+    if (cases.some((c) => c.id === prevMain)) selMain.value = prevMain;
+    if (currentLedger && cases.some((c) => c.id === currentLedger.id)) selLoad.value = currentLedger.id;
+  } catch {}
+}
+
+async function loadCaseIntoDesigner(cid) {
+  try {
+    const r = await (await fetch(apiUrl(`/api/cases/${encodeURIComponent(cid)}`))).json();
+    populateLedgerForm(r.case, r.lint);
+  } catch {}
+}
+
+async function autoGenerateLedger(condition) {
+  const btn = $("btn-gen-ledger");
+  btn.disabled = true;
+  btn.textContent = "✨ Scraping & Building…";
+  try {
+    const r = await fetch(apiUrl("/api/cases/generate"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        condition: condition || $("ld-query").value.trim() || "Asthma exacerbation",
+        age: +$("in-age").value,
+        gender: $("in-gender").value === "female" ? "female" : "male",
+        scrape_web: true,
+      }),
+    });
+    if (!r.ok) throw new Error(await r.text());
+    const data = await r.json();
+    populateLedgerForm(data.case, data.lint, data.reference);
+    toast(`Generated ledger "${data.case.title}" (${data.case.facts.length} facts).`);
+  } catch (err) {
+    toast(`Ledger generation failed: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ Auto-Generate Ledger";
+  }
+}
+
+$("btn-gen-ledger").onclick = () => autoGenerateLedger($("ld-query").value);
+document.querySelectorAll("#ledger-quick-chips .chip").forEach((btn) => {
+  btn.onclick = () => {
+    $("ld-query").value = btn.dataset.q;
+    autoGenerateLedger(btn.dataset.q);
+  };
+});
+$("ld-load-case").onchange = () => loadCaseIntoDesigner($("ld-load-case").value);
+$("btn-add-fact").onclick = () => {
+  const draft = collectLedgerFromForm();
+  draft.facts.push({ id: `fact_${draft.facts.length + 1}`, tier: 1, topic: "new clinical detail", value: "", concepts: [] });
+  renderFactsEditor(draft.facts);
+};
+$("btn-lint-ledger").onclick = async () => {
+  const draft = collectLedgerFromForm();
+  const r = await (await fetch(apiUrl("/api/cases/lint"), {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(draft),
+  })).json();
+  renderLintBadge(r.lint);
+  toast(r.lint.length ? `Validator found ${r.lint.length} note(s).` : "Ledger passed engine validation with 0 issues!");
+};
+$("btn-save-ledger").onclick = async () => {
+  const draft = collectLedgerFromForm();
+  const r = await fetch(apiUrl("/api/cases"), {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(draft),
+  });
+  if (!r.ok) { toast("Failed to save case ledger."); return; }
+  const data = await r.json();
+  populateLedgerForm(data.case, data.lint);
+  await refreshCasesDropdown(data.case.id);
+  renderTelemetry();
+  toast(`Saved ledger "${data.case.title}" and selected it for your patient!`);
+};
+
+await refreshCasesDropdown();
+await loadCaseIntoDesigner("chest_pain");
+
+// URL query-param hooks for automated visual testing
 const qp = new URLSearchParams(location.search);
 if (qp.has("age") || qp.has("gender") || qp.has("name")) {
-  if (qp.has("name")) currentName = qp.get("name");
+  if (qp.has("name")) $("in-name").value = qp.get("name");
   if (qp.has("age")) $("in-age").value = qp.get("age");
   if (qp.has("gender")) $("in-gender").value = qp.get("gender");
   if (qp.has("persona")) loadPersonaPreset(qp.get("persona"));
-  document.querySelectorAll("#patient-presets .chip").forEach((c) => {
-    c.classList.toggle("active", c.dataset.name.toLowerCase().startsWith(currentName.split(" ")[0].toLowerCase()));
-  });
 }
 if (qp.has("skin")) $("in-skin").value = qp.get("skin");
 if (qp.has("realism")) applyRenderMode(qp.get("realism") === "0" ? "classic" : "photoreal");

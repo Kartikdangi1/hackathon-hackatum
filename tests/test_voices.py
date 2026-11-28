@@ -5,6 +5,8 @@ import random
 
 from fastapi.testclient import TestClient
 
+import json
+
 from vip import delivery, llm, prompts, voices
 from vip.server import app
 
@@ -141,7 +143,12 @@ def test_worry_cue_and_voice_cue_do_not_fight_over_pace():
 
 def test_every_api_voice_distinct_across_patients_and_doctor_differs():
     ps = voices.profiles()
-    assert len({p["voice"] for p in ps.values()}) == len(ps)
+    base = {p["id"] for p in json.loads((prompts.DATA / "personas.json").read_text(encoding="utf-8"))["patients"]}
+    core = {k: v for k, v in ps.items() if k in base}
+    assert len({p["voice"] for p in core.values()}) == len(core)
+    # Extra roster patients (vip/roster.py) may reuse a voice, but never with the same accent.
+    pairs = [(p["voice"], p.get("identity", "")) for p in ps.values()]
+    assert len(set(pairs)) == len(pairs)
     docs = {d["voice"] for d in prompts.personas()["doctors"]}
     assert not docs & {p["voice"] for p in ps.values()}
 

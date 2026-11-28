@@ -13,6 +13,13 @@
 
 import * as THREE from "/static/vendor/three/three.module.min.js";
 import { GLTFLoader } from "/static/vendor/three/GLTFLoader.js";
+// Rigs are meshopt-compressed + quantized + WebP (*.min.glb, ~6x smaller: 30.8 MB -> 5.8 MB for all three);
+// the originals stay as *.glb sources for scripts/bake_face_textures.py. Decoder: meshoptimizer 0.22 (MIT).
+import { MeshoptDecoder } from "/static/vendor/three/meshopt_decoder.module.js";
+
+function newLoader() {
+  return new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+}
 import {
   createStudioEnvironment, createBlurredBackdrop, VideoCallPost, computeFaceLandmarks,
   createSkinUniforms, createSkinMaterial, createEyeMaterial, createHairMaterial, createGenericMaterial,
@@ -41,45 +48,67 @@ export const AVATAR_3D_MODELS = {
   avatarsdk: {
     id: "avatarsdk",
     label: "3D Realistic Male (AvatarSDK · 66 ARKit + Visemes)",
-    url: "/static/avatars3d/avatarsdk.glb",
+    url: "/static/avatars3d/avatarsdk.min.glb?v=2",
     gender: "male",
   },
   avaturn: {
     id: "avaturn",
     label: "3D Realistic Female (Avaturn · 72 Morphs + Tongue/Teeth)",
-    url: "/static/avatars3d/avaturn.glb",
+    url: "/static/avatars3d/avaturn.min.glb?v=2",
     gender: "female",
   },
   brunette: {
     id: "brunette",
     label: "3D Stylized Female (72 ARKit + Visemes)",
-    url: "/static/avatars3d/brunette.glb",
+    url: "/static/avatars3d/brunette.min.glb?v=2",
     gender: "female",
   },
   // Photo-scan patients: a base rig + a head albedo baked offline from an AI-generated portrait
   // (web/avatars3d/photos/ -> scripts/bake_face_textures.py -> web/avatars3d/faces/). Blendshapes, eyes and
   // teeth stay the rig's; the real age is in the photo, so procedural ageing is skipped.
+  male_26: {
+    id: "male_26", label: "Young Man, 26 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/male_26_albedo.png?v=3", gender: "male", age: 26, scanned: true, hairGrey: 0.0,
+  },
   thomas_58: {
-    id: "thomas_58", label: "Thomas Berger, 58 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.glb",
-    faceMap: "/static/avatars3d/faces/thomas_58_albedo.png", gender: "male", age: 58, scanned: true, hairGrey: 0.15,
+    id: "thomas_58", label: "Thomas Berger, 58 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/thomas_58_albedo.png?v=3", gender: "male", age: 58, scanned: true, hairGrey: 0.20,
+  },
+  walter_58: {
+    id: "walter_58", label: "Walter Brandt, 58 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/walter_58_albedo.png?v=3", gender: "male", age: 58, scanned: true, hairGrey: 0.55,
+  },
+  male_74: {
+    id: "male_74", label: "Arthur König, 74 (photo scan)", base: "avatarsdk", url: "/static/avatars3d/avatarsdk.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/male_74_albedo.png?v=3", gender: "male", age: 74, scanned: true, hairGrey: 0.95,
+  },
+  female_29: {
+    id: "female_29", label: "Nadia Patel, 29 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/female_29_albedo.png?v=3", gender: "female", age: 29, scanned: true, hairTint: 0x26201c,
+  },
+  female_34: {
+    id: "female_34", label: "Sofia Romano, 34 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/female_34_albedo.png?v=3", gender: "female", age: 34, scanned: true, hairTint: 0x382820,
   },
   female_45: {
-    id: "female_45", label: "Woman, 45 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.glb",
-    faceMap: "/static/avatars3d/faces/female_45_albedo.png", gender: "female", age: 45, scanned: true, hairTint: 0x5a5048,
+    id: "female_45", label: "Emma Lindqvist, 45 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/female_45_albedo.png?v=3", gender: "female", age: 45, scanned: true, hairTint: 0x4a403a,
   },
   female_76: {
-    id: "female_76", label: "Woman, 76 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.glb",
-    faceMap: "/static/avatars3d/faces/female_76_albedo.png", gender: "female", age: 76, scanned: true, hairGrey: 0.95,
+    id: "female_76", label: "Margarete Hoffmann, 76 (photo scan)", base: "avaturn", url: "/static/avatars3d/avaturn.min.glb?v=2",
+    faceMap: "/static/avatars3d/faces/female_76_albedo.png?v=3", gender: "female", age: 76, scanned: true, hairGrey: 0.95,
   },
 };
 
 const _scanAvailable = new Map();
-/** Best model for a persona: the nearest-age photo scan of the same gender if its face map exists, else the base rig. */
+/** Best model for a persona: explicit avatar_model if valid, else the nearest-age photo scan of the same gender. */
 export async function pickModel3D(identity = {}) {
+  const explicit = identity.avatar_model || identity.avatarModel;
+  if (explicit && AVATAR_3D_MODELS[explicit]) return explicit;
   const gender = identity.gender === "female" ? "female" : "male";
   const age = identity.age ?? 45;
   const scans = Object.values(AVATAR_3D_MODELS)
-    .filter((m) => m.scanned && m.gender === gender && Math.abs(m.age - age) <= 15)
+    .filter((m) => m.scanned && m.gender === gender)
     .sort((a, b) => Math.abs(a.age - age) - Math.abs(b.age - age));
   for (const m of scans) {
     if (!_scanAvailable.has(m.faceMap)) {
@@ -188,6 +217,32 @@ export function buildVisemeTimeline(text, totalMs) {
 }
 
 const _gltfCache = new Map();
+let _preloader = null;
+
+/**
+ * Warm the caches for patients the student may pick next: download + parse each base-rig GLB once
+ * (shared by every patient on that rig) and decode their face maps. A first switch Thomas -> Margarete
+ * spent ~2.6 s downloading avaturn.glb (14 MB) before anything changed on screen; after preloading, a
+ * switch only re-binds cached data. Runs sequentially so it never competes with the visible avatar.
+ */
+export async function preloadModels3D(modelIds = []) {
+  _preloader = _preloader || newLoader();
+  for (const id of new Set(modelIds)) {
+    const entry = AVATAR_3D_MODELS[id];
+    if (!entry) continue;
+    try {
+      if (!_gltfCache.has(entry.url)) {
+        const p = new Promise((resolve, reject) => _preloader.load(entry.url, resolve, undefined, reject));
+        _gltfCache.set(entry.url, p);
+        p.catch(() => _gltfCache.delete(entry.url));
+        await p;
+      }
+      if (entry.faceMap) await loadFaceMap(entry.faceMap);
+    } catch (err) {
+      console.warn("avatar-3d: preload failed", id, err);
+    }
+  }
+}
 
 export class Real3DAvatarRenderer {
   constructor(mount, options = {}) {
@@ -236,7 +291,7 @@ export class Real3DAvatarRenderer {
     this.rimLight.position.set(-0.35, 2.0, -1.25);
     this.scene.add(this.rimLight);
 
-    this.loader = new GLTFLoader();
+    this.loader = newLoader();
     this.currentModelId = null;
     this.avatarRoot = null;
     this.morphMeshes = [];

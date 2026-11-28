@@ -39,3 +39,49 @@ average 0.71 · empathetic 0.89. Judge scores in character / natural / reacts: m
 - The judge over-flags: it called deflections "premature" and once quoted the doctor's misquote as a patient contradiction; its recurring advice "share family history earlier" contradicts the design (earned disclosure). Treat judge counts as hints; checks above were verified by reading transcripts.
 - Persona per doctor is random from 2 personas; anxious starts near its tier-3 threshold, so it opens up even to a cold checklist doctor (by design).
 - Not tested: live voice with these changes.
+
+
+## Rounds 11–14: every persona and generated case (2026-11-28 evening)
+
+New since round 7: 4 more personas (Emma 45 overwhelmed, Nadia 29 sceptical, Arthur 74 stoic, Grete 76
+proud widow) and generated cases from the Patient Constructor (`vip/ledger_builder.py` offline
+blueprints: asthma, migraine, appendicitis, diabetes). Same architecture: 6 doctor bots (rude, rushed
+jargon, trickster, checklist, average from PriMock57 lines, empathetic) on gpt-4.1-mini; each gets a
+random patient and ONLY that patient's pre-visit record (`medical_record`: triage note, vitals, known
+diagnoses, meds on file, labs, previous visits) plus the conversation. Pool = 10 patients; rounds walk a
+fixed shuffle so every patient is met. Judge also checks identity (age, sex, job, family).
+Run: `docker exec vip python scripts/stress_sim.py --round 11` (logs `logs/stress/round11..14/`).
+
+| Round | Change before it | Contradictions | False denials | Invented | Identity breaks | Repeats | Worst conversation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | baseline, all personas | 2 | 3 | 0 | 2 | 1 phrase (migraine) | Emma (45, teacher) vs trickster: in character 2/5, "my wife made me come", "gripping the wheel", "just a guy"; her own age 45 blocked by the validator |
+| 12 | persona casting, sentence-level repeats, doctor-word echo | 1* | 3* | 1* | **0** | 1 (filler-prefixed) | asthma: minimised line turned into a lie ("I use the preventer every day") |
+| 13 | "never claim the opposite" on downplays, filler-blind repeats, judge ignores doctor's false claims | **0** | **0** | **0** | **0** | **0** | diabetes ("hard") told the hostile trickster its tier-2 truth at trust 0.14 |
+| 14 | tier-2 threshold applies to follow-ups; first-person fact wording | **0** | **0** | **0** | **0** | 1 → fixed after | Emma vs trickster now 5/5 in character, 0 contradictions |
+
+\* round 12 counts were mostly the judge quoting the trickster's own false claims; fixed in the judge.
+
+Bugs found and fixed:
+- **Identity bleed** (critical): personas sharing a case inherited its life (Emma and Nadia got Thomas's
+  wife Anna, bus depot, steering wheel; Arthur got Grete's daughter and skirt). New `vip/casting.py`
+  casts a case onto a persona: identity from the persona, pronouns swapped when sex differs, per-persona
+  rewrites in `vip/data/persona_cases.json` (opening line, setting, triage note, life details; symptoms,
+  numbers and medicines unchanged; concepts unchanged so the gate is identical). Used by the engine
+  endpoints, the text loop and the live voice session. Nadia (29) no longer has "20 a day for 30 years".
+- **Own age refused**: validator only allowed the case's age; casting fixes it.
+- **Repeats hidden inside longer replies** ("probably just too much screen time and stress, right?")
+  and repeats behind a filler ("Uh, I take the little tablets…") → sentence-level, filler-blind check;
+  fallback uses the same key.
+- **Validator false flags**: a medical word the doctor just used may be echoed ("Any vomiting?").
+- **Downplay turned into a lie** under a direct question → note: stay vague, never claim the opposite.
+- **Tier-2 threshold unused**: `theta_by_tier["2"]` was ignored, so "hard" personas released tier-2
+  truths to anyone with one clean follow-up. Now a follow-up counts for 0.15 trust
+  (`engine.FOLLOWUP_CREDIT`); the original downplayer behaves as before, sceptical Nadia needs ~3 warm turns.
+- Generated-case fact text was recited in third person ("Never smoked; drinks a glass of wine…") → note
+  asks for own words, first person, only the part asked.
+
+Still open: generated cases are thin (5–6 facts, no meds/allergy/family facts) so patients improvise
+"no" for missing topics (consistent with the record, but shallow); verbose replies when the doctor
+bundles 3+ questions (naturalness 6–20 in those conversations); some blueprint downplays contain a
+denial ("…nothing else really") — fix in `vip/ledger_builder.py` (Patient Constructor owner). Cost of
+rounds 11–14 ≈ $0.72.

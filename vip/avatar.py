@@ -666,7 +666,17 @@ def build_avatar_spec(
         case = {"id": case_id, "identity": {"name": "Simulated Patient", "age": 50, "sex": "male", "job": ""},
                 "vocabulary": {"does_not_understand": []}}
 
-    raw_id = {**case.get("identity", {}), **(identity_overrides or {})}
+    persona_doc: dict = {}
+    try:
+        persona_doc = prompts.persona("patients", patient)
+    except KeyError:
+        pass
+    persona_id_fields = {
+        k: persona_doc[k]
+        for k in ("name", "age", "gender", "job", "skin_tone", "avatar_model")
+        if persona_doc.get(k) not in (None, "")
+    }
+    raw_id = {**case.get("identity", {}), **persona_id_fields, **(identity_overrides or {})}
     age = int(round(_clamp(raw_id.get("age", 58), 18, 92)))
     gender = normalize_gender(raw_id.get("gender") or raw_id.get("sex") or "male")
     name = raw_id.get("name") or "Patient"
@@ -675,11 +685,7 @@ def build_avatar_spec(
     traits = delivery.persona_traits(patient, trait_overrides)
     theta = _theta_for(patient, trait_overrides)
 
-    persona_label = patient
-    try:
-        persona_label = prompts.persona("patients", patient).get("label", patient)
-    except KeyError:
-        pass
+    persona_label = persona_doc.get("label", patient)
 
     jargon_terms = tuple(case.get("vocabulary", {}).get("does_not_understand", ()))
     avatar_state = build_avatar_state(
@@ -700,8 +706,13 @@ def build_avatar_spec(
         jargon_terms=jargon_terms,
     )
 
+    identity_out = {"name": name, "age": age, "gender": gender, "job": job}
+    if raw_id.get("skin_tone"):
+        identity_out["skin_tone"] = raw_id["skin_tone"]
+    if raw_id.get("avatar_model"):
+        identity_out["avatar_model"] = raw_id["avatar_model"]
     return {
-        "identity": {"name": name, "age": age, "gender": gender, "job": job},
+        "identity": identity_out,
         "morph": dict(compute_demographic_morph(age, gender)),
         "persona": {"id": patient, "label": persona_label, **asdict(traits), "theta_by_tier": theta},
         "state": avatar_state,

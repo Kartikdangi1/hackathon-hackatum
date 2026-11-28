@@ -1787,12 +1787,18 @@ export class PatientAvatar {
       return this;
     }
     this.morph = computeDemographicMorph(this.identity.age, this.identity.gender);
+    const nextModel = identity.avatar_model ?? identity.avatarModel;
+    if (nextModel !== undefined) {
+      this.identity.avatar_model = nextModel || undefined;
+      this.explicitModel3D = null;
+    }
     this.canvas.setAttribute("aria-label", `${this.identity.name}, ${this.identity.age}-year-old patient video call`);
     if (this.engineMode === "3d" && this.renderer3d && !this.explicitModel3D) {
       const targetModel = await pickModel3D(this.identity);
       if (this.renderer3d.currentModelId !== targetModel) {
         await this.renderer3d.loadModel(targetModel);
       }
+      this.renderer3d.setIdentity(this.identity);
     } else if (this.engineMode !== "3d") {
       await this._ensurePortraitsLoaded();
     }
