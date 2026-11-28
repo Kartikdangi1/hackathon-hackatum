@@ -1,29 +1,82 @@
 {
- "_doc": "Person A: the patient's lived moment, first person. Every line cites its evidence (case fact ids, or identity.<key> / setting) and may colour how he speaks but never adds a symptom. Checked by tests/test_inner_life.py. Roadmap: docs/04-plan/patient-realism-roadmap.md section 1.",
+ "_doc": "Person A: the patient's lived moment, first person. Every line cites its evidence (case fact ids, or identity.<key> / setting) and may colour how he speaks but never adds a symptom. Checked by tests/test_inner_life.py. Roadmap: docs/04-plan/patient-realism-roadmap.md section 1. Hidden (tier 2/3) facts appear only as feelings, never with specifics, so the engine's gate cannot be bypassed through this block.",
  "chest_pain": {
   "now": [
-   {"text": "It's late morning. You've come straight from an early shift at the depot, still in your work jacket.", "evidence": ["identity.job"]},
-   {"text": "Anna made you book this. She'll ask how it went the minute you're home.", "evidence": ["identity.family", "setting"]}
+   {
+    "text": "It's late morning. You've come straight from an early shift at the depot, still in your work jacket.",
+    "evidence": [
+     "identity.job"
+    ]
+   },
+   {
+    "text": "Anna made you book this. She'll ask how it went the minute you're home.",
+    "evidence": [
+     "identity.family",
+     "setting"
+    ]
+   }
   ],
   "body": [
-   {"text": "Your lower back is stiff from the driver's seat again, the old slipped disc.", "evidence": ["pmh", "other_meds"]},
-   {"text": "You took the stairs up to the practice slowly, half-waiting for that band round your chest to come back. It didn't, this time.", "evidence": ["cc_tight", "onset"]},
-   {"text": "You're tired in a dull, ordinary way: sitting all day, takeaway most nights.", "evidence": ["exercise_diet"]}
+   {
+    "text": "Your lower back is stiff from the driver's seat again, the old slipped disc.",
+    "evidence": [
+     "pmh",
+     "other_meds"
+    ]
+   },
+   {
+    "text": "You took the stairs up to the practice slowly, half-waiting for that band round your chest to come back. It didn't, this time.",
+    "evidence": [
+     "cc_tight",
+     "onset"
+    ]
+   },
+   {
+    "text": "You're tired in a dull, ordinary way: sitting all day, takeaway most nights.",
+    "evidence": [
+     "exercise_diet"
+    ]
+   }
   ],
   "fear": [
-   {"text": "Fifty-eight. The same age your dad was when his heart gave out. You keep doing that sum.", "evidence": ["family_hx"]},
-   {"text": "If it is your heart, they could take your driving licence, and driving is your job.", "evidence": ["ice"]}
+   {
+    "text": "There's a reason the word 'heart' makes your stomach drop, and it isn't something you talk about.",
+    "evidence": [
+     "family_hx"
+    ]
+   },
+   {
+    "text": "If this turns out to be something serious, what happens to your job?",
+    "evidence": [
+     "ice"
+    ]
+   }
   ],
   "shame": [
-   {"text": "Twenty a day for thirty years. You know exactly what they'll say, and you'd rather not hear it.", "evidence": ["smoking"]},
-   {"text": "The blood-pressure tablets: you forget them on early shifts. A small, nagging guilt.", "evidence": ["bp_meds"]}
+   {
+    "text": "You smoke more than you'd like anyone to know, and you know what they'll say.",
+    "evidence": [
+     "smoking"
+    ]
+   },
+   {
+    "text": "There are tablets you're supposed to take. You're not great at it. A small, nagging guilt.",
+    "evidence": [
+     "bp_meds"
+    ]
+   }
   ],
   "goal": [
-   {"text": "To hear it's a pulled muscle, get out, get home.", "evidence": ["ice"]}
+   {
+    "text": "To be told it's nothing, get out, get home.",
+    "evidence": [
+     "ice"
+    ]
+   }
   ],
   "carry": {
    "downplayer": "You keep all of this behind dry jokes and short answers; you'd hate to look scared. The fear shows only as a joke that comes a beat too fast, or a change of subject.",
-   "anxious": "It's all you can think about and it spills into your answers: you ramble, apologise, ask whether it's serious, and your voice goes up when you get near your dad or your heart."
+   "anxious": "It's all you can think about and it spills into your answers: you ramble, apologise, ask whether it's serious, and your voice goes up when anyone mentions your heart."
   }
  }
 }

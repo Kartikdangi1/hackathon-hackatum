@@ -21,12 +21,13 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from vip import delivery, inner_life, llm, memory, prompts
+from vip import avatar, delivery, engine, engine_api, inner_life, llm, memory, prompts
 
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "logs"
 app = FastAPI(title="VIP – Virtual Interview Patient")
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
+app.include_router(engine_api.router)  # patient engine: /api/engine/* (vip/engine_api.py)
 
 
 class Turn(BaseModel):
@@ -34,6 +35,7 @@ class Turn(BaseModel):
     patient: str = "downplayer"
     doctor: str = "thorough"
     history: list[dict] = []  # [{"role": "doctor"|"patient", "text": "..."}]
+    state: dict = {}          # optional adaptive consultation state (trust, trust_vector, turn)
 
 
 class Speak(BaseModel):
@@ -107,6 +109,11 @@ def index() -> FileResponse:
     return FileResponse(ROOT / "web" / "index.html")
 
 
+@app.get("/avatar-studio")
+def avatar_studio() -> FileResponse:
+    return FileResponse(ROOT / "web" / "avatar-studio.html")
+
+
 @app.get("/api/config")
 def config() -> dict:
     p = prompts.personas()
@@ -116,9 +123,11 @@ def config() -> dict:
             "openai_voice": not llm.fake(),     # False -> browser speech recognition + synthesis
             "text_provider": text["provider"], "text_model": text["model"],
             "patient_name": case["identity"]["name"].split()[0],
-            "case": {"id": case["id"], "title": case["title"],
+            "case": {"id": case["id"], "title": case["title"], "identity": case["identity"],
                      "facts": [{k: f[k] for k in ("id", "tier", "topic")} for f in case["facts"]]},
-            "patients": [{k: x[k] for k in ("id", "label")} for x in p["patients"]],
+            "patients": [{k: x[k] for k in ("id", "label")}
+                         | {"avatar": avatar.build_avatar_spec(case["id"], x["id"])}
+                         for x in p["patients"]],
             "doctors": [{k: x[k] for k in ("id", "label")} for x in p["doctors"]]}
 
 
@@ -126,13 +135,26 @@ def config() -> dict:
 async def patient_turn(t: Turn) -> dict:
     case, p = prompts.load_case(t.case), _persona("patients", t.patient)
     if not t.history:
-        return {"speech": case["opening_line"], "fact_ids": [], "ms": 0}
+        av = avatar.build_avatar_spec(t.case, t.patient, state=t.state)["state"]
+        return {"speech": case["opening_line"], "fact_ids": [], "ms": 0, "avatar": av}
     system = prompts.patient_instructions(case, p) + "\n\n" + prompts.TEXT_TURN_FORMAT
     t0 = time.perf_counter()
     out = await llm.chat_json(system, _messages(t.history, "patient"))
     known = {f["id"] for f in case["facts"]}
     out["fact_ids"] = [f for f in out.get("fact_ids", []) if f in known]
     out["ms"] = round((time.perf_counter() - t0) * 1000)
+    last_q = next((h.get("text", "") for h in reversed(t.history) if h.get("role") == "doctor"), "")
+    tr = delivery.persona_traits(t.patient)
+    feats = delivery.features(last_q, _jargon(t.case))
+    next_trust = delivery.update_trust(
+        tr.trust_start if t.state.get("trust") is None else float(t.state["trust"]), feats
+    )
+    out["avatar"] = avatar.build_avatar_spec(
+        t.case, t.patient,
+        state={**t.state, "trust": next_trust, "phase": "speaking"},
+        question=last_q,
+        fact_ids=out["fact_ids"],
+    )["state"]
     return out
 
 
@@ -193,14 +215,17 @@ async def realtime_session(lv: Live) -> dict:
     noise = lv.noise if lv.noise in ("near_field", "far_field") else None
     mem = memory.resolve(lv.visit, lv.case, lv.patient, lv.doctor)
     mem_block, trust_start = memory.block(mem, case)
-    instructions = (prompts.patient_instructions(case, p) + VOICE_RULES + mem_block
+    # engine.instructions = the patient prompt minus hidden (tier 2/3) facts: those arrive per turn,
+    # only when earned (vip/engine.py); then memory, inner life, delivery.
+    instructions = (engine.instructions(case, p) + VOICE_RULES + mem_block
                     + inner_life.block(lv.case, lv.patient)
                     + HUMAN_DELIVERY.format(delivery=p.get("tts_instructions", "")))
     secret = await llm.realtime_secret(instructions, p["voice"], vad, noise)
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": case["opening_line"],
             "transcribe_prompt": llm.TRANSCRIBE_PROMPT,  # the client drops transcripts that echo it
             "visit": lv.visit if (mem or lv.visit == "fresh") else "fresh",  # "remembered" w/o memory -> fresh
-            "trust_start": trust_start}                  # None = persona default
+            "trust_start": trust_start,                  # None = persona default
+            "said": {f: "true" for f in (mem or {}).get("facts", [])}}  # engine said ledger carries over
 
 
 class VisitRecord(BaseModel):
@@ -238,6 +263,18 @@ class VoicePlan(BaseModel):
     variants: bool = False  # True: all 8 plans keyed by question features (client picks, zero latency)
 
 
+class AvatarSpecReq(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    identity: dict = {}     # {"age": 42, "gender": "female", "name": "Emma"}
+    traits: dict = {}       # persona vector overrides
+    state: dict = {}        # {"trust": 0.62, "trust_vector": {...}, "phase": "speaking"}
+    question: str = ""
+    opener: str = "direct"
+    fact_ids: list[str] = []
+    bluffing: bool = False
+
+
 @lru_cache(maxsize=8)
 def _jargon(case_id: str) -> tuple:
     return tuple(prompts.load_case(case_id)["vocabulary"]["does_not_understand"])
@@ -245,14 +282,49 @@ def _jargon(case_id: str) -> tuple:
 
 @app.post("/api/voice/plan")
 def voice_plan(v: VoicePlan) -> dict:
-    """Per-reply delivery plan (opener, gap, prosody, length, trust). Hot path: pure Python, ~1 ms."""
+    """Per-reply delivery plan (opener, gap, prosody, length, trust, avatar FACS). Hot path: ~1 ms."""
     _persona("patients", v.patient)
     t = delivery.persona_traits(v.patient, v.traits)
+    theta = avatar._theta_for(v.patient, v.traits)
     jargon = _jargon(v.case)
     st = delivery.State.from_dict(v.state)
+    tvec_in = v.state.get("trust_vector")
     if v.variants:
-        return delivery.plan_variants(t, st, jargon) | {"traits": delivery.asdict(t)}
-    return delivery.plan_turn(t, st, v.question, jargon) | {"traits": delivery.asdict(t)}
+        res = delivery.plan_variants(t, st, jargon)
+        for key, plan in res["variants"].items():
+            s_flag, e_flag, j_flag = (key[0] == "1"), (key[1] == "1"), (key[2] == "1")
+            ctx = avatar.AvatarTurnContext(
+                question="?", sensitive=s_flag, empathy=e_flag, jargon=j_flag,
+                opener=plan["opener"], phase="speaking", turn=plan["state"]["turn"],
+            )
+            plan["avatar"] = avatar.compute_avatar_state(
+                t, theta_by_tier=theta, trust=plan["state"]["trust"], trust_vector=tvec_in, ctx=ctx
+            )
+        return res | {"traits": delivery.asdict(t)}
+
+    plan = delivery.plan_turn(t, st, v.question, jargon)
+    av_spec = avatar.build_avatar_spec(
+        v.case, v.patient, trait_overrides=v.traits,
+        state={**v.state, "trust": plan["state"]["trust"], "phase": "speaking"},
+        question=v.question, opener=plan["opener"],
+    )
+    return plan | {"traits": delivery.asdict(t), "avatar": av_spec["state"]}
+
+
+@app.post("/api/avatar/spec")
+def avatar_spec(req: AvatarSpecReq) -> dict:
+    """Standalone Avatar Generator SDK endpoint for custom age/gender/persona/trust vectors."""
+    return avatar.build_avatar_spec(
+        case_id=req.case,
+        patient=req.patient,
+        identity_overrides=req.identity,
+        trait_overrides=req.traits,
+        state=req.state,
+        question=req.question,
+        opener=req.opener,
+        fact_ids=req.fact_ids,
+        bluffing=req.bluffing,
+    )
 
 
 @app.post("/api/log")

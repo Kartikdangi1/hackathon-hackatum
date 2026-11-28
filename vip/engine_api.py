@@ -1,0 +1,115 @@
+"""HTTP routes for the patient engine (mounted by vip/server.py). Kept separate from server.py so the
+engine can evolve without touching the main app file.
+
+  POST /api/engine/turn          live voice: gate one doctor turn -> note + delivery plan (~1 ms of work)
+  POST /api/engine/check         validate a spoken/written patient reply (deterministic)
+  POST /api/engine/patient_turn  text mode: full loop (gate -> LLM -> validate -> retry/fallback -> ledger)
+  GET  /api/engine/lint          case problems
+"""
+
+from __future__ import annotations
+
+import time
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+
+from vip import delivery, engine, llm, prompts, validate
+
+router = APIRouter()
+
+
+class EngineTurn(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    question: str = ""
+    interrupted: bool = False
+    state: dict = {}        # engine.EngineState echoed by the client
+    voice: dict = {}        # delivery.State echoed by the client (openers so far)
+
+
+def _case(case_id: str) -> dict:
+    try:
+        return prompts.load_case(case_id)
+    except FileNotFoundError as e:
+        raise HTTPException(404, f"no case {case_id}") from e
+
+
+def _plan(patient: str, question: str, trust: float, voice: dict, jargon) -> dict:
+    """Delivery plan using the ENGINE's trust (empathy/jargon already counted there: no double count)."""
+    t = delivery.persona_traits(patient)
+    f = delivery.features(question, jargon)
+    vs = delivery.State.from_dict(voice)
+    vs.trust = trust
+    return delivery.plan_turn(t, vs, feats={"sensitive": f["sensitive"], "empathy": False, "jargon": False})
+
+
+@router.post("/api/engine/turn")
+def engine_turn(r: EngineTurn) -> dict:
+    case = _case(r.case)
+    out = engine.turn(case, r.patient, r.state, r.question, r.interrupted)
+    out["plan"] = _plan(r.patient, r.question, out["state"]["trust"], r.voice,
+                        case["vocabulary"]["does_not_understand"])
+    return out
+
+
+class Check(BaseModel):
+    case: str = "chest_pain"
+    reply: str
+    allowed: list[dict] = []
+    said: dict = {}
+
+
+@router.post("/api/engine/check")
+def engine_check(c: Check) -> dict:
+    return {"problems": validate.validate(c.reply, _case(c.case), c.allowed, c.said)}
+
+
+@router.get("/api/engine/lint")
+def engine_lint(case: str = "chest_pain") -> dict:
+    return {"problems": engine.lint_case(_case(case))}
+
+
+class TextTurn(BaseModel):
+    case: str = "chest_pain"
+    patient: str = "downplayer"
+    history: list[dict] = []   # [{"role": "doctor"|"patient", "text": ...}]
+    state: dict = {}
+
+
+def _messages(history: list[dict]) -> list[dict]:
+    return [{"role": "assistant" if h["role"] == "patient" else "user", "content": h["text"]} for h in history]
+
+
+@router.post("/api/engine/patient_turn")
+async def engine_patient_turn(t: TextTurn) -> dict:
+    """Text-mode turn loop from the engine plan: gate -> one LLM call with ONLY allowed facts ->
+    validator -> regenerate once -> fallback phrasing -> said ledger."""
+    case = _case(t.case)
+    try:
+        persona = prompts.persona("patients", t.patient)
+    except KeyError as e:
+        raise HTTPException(404, str(e)) from e
+    if not t.history:
+        return {"speech": case["opening_line"], "fact_ids": [], "state": t.state, "problems": [], "ms": 0}
+    question = next((h["text"] for h in reversed(t.history) if h["role"] == "doctor"), "")
+    g = engine.turn(case, t.patient, t.state, question)
+    system = engine.instructions(case, persona) + "\n\n" + g["note"] + "\n\n" + prompts.TEXT_TURN_FORMAT
+    t0 = time.perf_counter()
+    out = await llm.chat_json(system, _messages(t.history))
+    problems = validate.validate(out.get("speech", ""), case, g["allowed"], g["state"]["said"])
+    if problems and not llm.text_fake():
+        retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
+        out = await llm.chat_json(retry, _messages(t.history))
+        problems = validate.validate(out.get("speech", ""), case, g["allowed"], g["state"]["said"])
+        if problems:
+            out = {"speech": validate.fallback(g["allowed"]), "fact_ids": [a["id"] for a in g["allowed"]]}
+    allowed_ids = {a["id"]: a["variant"] for a in g["allowed"]}
+    said_now = [f for f in out.get("fact_ids", []) if f in allowed_ids]
+    st = g["state"]
+    for f in said_now:                      # write-once: "true" never goes back to "minimised"
+        if st["said"].get(f) != "true":
+            st["said"][f] = allowed_ids[f]
+    return {"speech": out.get("speech", ""), "fact_ids": said_now, "state": st, "problems": problems,
+            "allowed": g["allowed"], "withheld": g["withheld"], "proximity": g["proximity"],
+            "trust": st["trust"], "ms": round((time.perf_counter() - t0) * 1000)}
