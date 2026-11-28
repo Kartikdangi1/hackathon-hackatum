@@ -17,6 +17,10 @@ TUNING = {
     # near_field = headset / close-talking mic; far_field = laptop mic. strength 0..1 (API default 1).
     "noise_reduction": {"type": os.environ.get("VIP_NOISE", "near_field"), "strength": 1},
     "max_output_tokens": int(os.environ.get("VIP_MAX_VOICE_TOKENS", "300")),
+    # English only, with context, so a short "yeah" is not transcribed as Korean or Swedish (fields: model, language
+    # in ISO-639-1, prompt). Noise or echo can still be mis-transcribed; the memory tool ignores such lines.
+    "transcription": {"model": os.environ.get("VIP_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe"), "language": "en",
+                      "prompt": "A medical consultation in English between a doctor and a patient."},
     "tool_name": "ask_patient_memory",
 }
 

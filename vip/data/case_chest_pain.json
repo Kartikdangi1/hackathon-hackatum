@@ -57,7 +57,25 @@
     "what s troubling you",
     "what seems to be",
     "what s been going on",
-    "been going on"
+    "been going on",
+    "right side",
+    "left side",
+    "which side",
+    "where is it",
+    "where exactly",
+    "where do you feel",
+    "whereabouts",
+    "what does it feel like",
+    "what is it like",
+    "describe it",
+    "describe the pain",
+    "how does it feel",
+    "sharp or dull",
+    "what kind of pain",
+    "what type of pain",
+    "where is the pain",
+    "where does it hurt",
+    "does it hurt"
    ],
    "minimised": "A bit of tightness in the chest. Nothing much."
   },
@@ -189,7 +207,7 @@
    "tier": 2,
    "topic": "medication",
    "value": "Ramipril 5 mg for blood pressure, prescribed two years ago. Forgets it about half the time, especially on early shifts.",
-   "minimised": "Nothing special.",
+   "minimised": "Just the one for blood pressure. Nothing special.",
    "unlock": "Asked specifically about tablets, blood pressure or how regularly he takes them.",
    "aliases": [
     "tablets",
@@ -316,7 +334,13 @@
     "heart attack",
     "stroke",
     "other illnesses",
-    "other health"
+    "other health",
+    "past illnesses",
+    "any illnesses",
+    "past illness",
+    "health history",
+    "past health",
+    "medical problems"
    ]
   },
   {

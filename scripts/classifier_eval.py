@@ -1,6 +1,6 @@
 """Accuracy of the question -> fact-id classifiers on tests/paraphrases.json (30 paraphrases).
 
-alias    : keyword aliases in vip/memory.py (instant, no model)  -> always runs
+alias    : the tool's routing in vip/memory.py: aliases + opener/broad fallbacks (instant, no model)  -> always runs
 llm_ours : the persona engine's routing prompt (vip/personas/patient.py _route_paraphrase)  -> needs a text model key
 llm_pwp  : PatientsWithPersonality field-classifier prompt (PWP_CLASS, MIT, Schlager et al.) -> needs a text model key
 Exact set match counts as correct. Usage: python scripts/classifier_eval.py [--llm]
@@ -39,7 +39,9 @@ async def run(llm_on: bool):
     score = {"alias": 0, "llm_ours": 0, "llm_pwp": 0}
     for row in data:
         want = set(row["expect"])
-        got = set(mem.match(row["q"]))
+        fresh = memory.PatientMemory(case, spec, init)          # routing as the tool does it, fresh session
+        r = fresh.ask(row["q"], tone=memory.heuristic_tone(row["q"]))
+        got = {x["id"] for x in r["say"]} | set(r["withheld"])
         score["alias"] += got == want
         if got != want:
             print(f"  alias miss: {row['q']!r} want {sorted(want)} got {sorted(got)}")

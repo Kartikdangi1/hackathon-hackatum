@@ -226,5 +226,35 @@
   "expect": [
    "cc_tight"
   ]
+ },
+ {
+  "q": "Is it the right side or the left side?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Where exactly do you feel it?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "What does it feel like?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "Can you describe the pain?",
+  "expect": [
+   "cc_tight"
+  ]
+ },
+ {
+  "q": "What symptoms do you have?",
+  "expect": [
+   "cc_tight"
+  ]
  }
 ]

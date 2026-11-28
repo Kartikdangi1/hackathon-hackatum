@@ -133,13 +133,14 @@ async def tts(text: str, voice: str, instructions: str) -> bytes:
 
 
 async def realtime_secret(instructions: str, voice: str, vad: dict, *, tools: list | None = None,
-                          speed: float | None = None, noise_reduction: dict | None = None) -> dict:
+                          speed: float | None = None, noise_reduction: dict | None = None,
+                          transcription: dict | None = None) -> dict:
     """Mint a short-lived client secret so the browser can open a WebRTC session directly."""
     if fake():
         return {"value": "fake-ephemeral-key", "fake": True}
     session = {"type": "realtime", "model": REALTIME_MODEL, "instructions": instructions,
                "max_output_tokens": MAX_VOICE_TOKENS,
-               "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL},
+               "audio": {"input": {"transcription": transcription or {"model": TRANSCRIBE_MODEL},
                                    "turn_detection": vad},
                          "output": {"voice": voice}}}
     if speed is not None:

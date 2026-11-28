@@ -11,7 +11,9 @@ Every session can be saved with /api/log for the evaluation harness.
 
 from __future__ import annotations
 
+import difflib
 import json
+import re
 import time
 from uuid import uuid4
 from pathlib import Path
@@ -54,6 +56,11 @@ class Live(BaseModel):
     silence_ms: int | None = None      # overrides vip/realtime_config.py (server_vad only)
     eagerness: str | None = None       # semantic VAD: low | medium | high | auto
     vad: str | None = None             # semantic_vad | server_vad
+
+
+class Said(BaseModel):
+    session_id: str
+    text: str
 
 
 class Ask(BaseModel):
@@ -163,7 +170,7 @@ async def realtime_session(lv: Live) -> dict:
     secret = await llm.realtime_secret(
         prompts.persona_realtime_instructions(spec, init, "baseline"), spec["voice"]["name"],
         turn_detection(over), tools=[MEMORY_TOOL], speed=spec["voice"]["speed"],
-        noise_reduction=TUNING["noise_reduction"])
+        noise_reduction=TUNING["noise_reduction"], transcription=TUNING["transcription"])
     return {"secret": secret, "model": llm.REALTIME_MODEL, "opening_line": mem.opening(), "session_id": sid}
 
 
@@ -181,7 +188,27 @@ async def patient_memory(a: Ask) -> dict:
            "facts": sorted(mem.disclosed), "left": mem.left, "reason": mem.leave_reason}
     if not mem.left and (memory.band(mem.rapport), mem.mood_name) != before:
         # mood or rapport moved: push new behaviour and delivery into the live session
-        res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, res["band"], mem.mood_name)
+        res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, res["band"], mem.mood_name, mem.opened)
+        res["speed"] = mem.spec["voice"]["speed"]
+    return res
+
+
+@app.post("/api/patient/said")
+def patient_said(a: Said) -> dict:
+    """The browser reports each finished patient utterance: the opening line is spent after the first, and a
+    verbatim repeat is flagged."""
+    mem = MEMORY.get(a.session_id)
+    if mem is None:
+        raise HTTPException(404, "unknown session")
+    norm = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))
+    repeat = any(len(norm(a.text)) > 15 and difflib.SequenceMatcher(None, norm(a.text), norm(u)).ratio() > 0.9
+                 for u in mem.utterances)
+    mem.utterances.append(a.text)
+    res = {"repeat": repeat}
+    if not mem.opened:
+        mem.opened = True
+        res["instructions"] = prompts.persona_realtime_instructions(mem.spec, mem.init, memory.band(mem.rapport),
+                                                                    "calm" if mem.mood_name == "calm" else mem.mood_name, True)
         res["speed"] = mem.spec["voice"]["speed"]
     return res
 

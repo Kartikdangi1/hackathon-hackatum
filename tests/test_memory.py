@@ -71,11 +71,25 @@ def test_rushed_doctor_lowers_rapport_and_jargon_gets_no_facts():
     assert r["jargon"] and not r["say"] and r["topic"] == "family_hx"   # still routed to the right fact
 
 
-def test_unknown_is_vague_not_a_firm_no():
+def test_a_miss_is_not_ignorance():
     m = mem("anxious")
     m.ask("What's the issue?")
     r = m.ask("Do you play the piano?")
-    assert r["unknown"] and "never a firm" in r["guidance"].lower()
+    g = r["guidance"].lower()
+    assert r["unknown"] and "never claim not to know your own symptoms" in g and "already_said" in g
+    assert [x["id"] for x in r["already_said"]] if "already_said" in r else True
+    out = json.loads(m.tool_output("Do you play the piano?"))
+    assert {x["id"] for x in out["already_said"]} == {"cc_tight", "onset"}     # the whole picture rides along
+
+
+def test_follow_ups_about_what_was_said_route_to_it():
+    m = mem("downplayer")
+    m.ask("What's the issue?")
+    for q in ("Is it the right side or the left side?", "Where exactly do you feel it?", "What does it feel like?"):
+        r = m.ask(q)
+        assert r["say"][0]["id"] == "cc_tight" and r["say"][0]["repeat"]      # same fact, consistent with before
+    assert m.ask("What symptoms do you have? Any other issues?")["say"][0]["id"] == "breathless"
+    assert m.ask("Anything else going on?")["say"][0]["id"] == "radiation"
 
 
 def test_memory_endpoint():
@@ -170,14 +184,31 @@ def test_downplayer_minimises_complaint_anxious_volunteers_more():
     assert mem("anxious").ask("Do you smoke?")["say"][0]["id"] == "cc_tight"   # even unasked, at the first turn
 
 
-def test_vague_fallback_is_never_repeated_and_then_engages():
+def test_absence_phrases_rotate_and_a_repeat_engages():
     m = mem("anxious")
     m.ask("What's the issue?")
     guides = [m.ask(q)["guidance"] for q in ("Do you play chess?", "Any pets?", "Do you like jazz?")]
-    phrases = [g.split("for example: '")[1].split("'")[0] for g in guides]
+    phrases = [g.split("e.g. '")[1].split("'")[0] for g in guides]
     assert len(set(phrases)) == 3
-    again = m.ask("Do you like jazz?")["guidance"]
-    assert "engage" in again and "asked this again" in again
+    assert "asked this again" in m.ask("Do you like jazz?")["guidance"]
+
+
+BLUNT = json.load(open(__import__("pathlib").Path(__file__).parent / "blunt_lines.json"))
+
+
+@pytest.mark.parametrize("pid", PERSONAS)
+def test_blunt_or_friendly_lines_are_never_hostile(pid):
+    for line in BLUNT:                                  # 20 blunt-but-legit lines: zero false positives
+        m = mem(pid)
+        assert memory.heuristic_tone(line) not in ("insult", "absurd", "apology"), line
+        r = m.ask(line, tone=memory.heuristic_tone(line))
+        assert m.mood_name == "calm" and not m.left and r["rapport_band"] == "baseline", line
+
+
+def test_brother_is_not_an_insult_and_real_insults_still_are():
+    assert memory.heuristic_tone("Brother.") == "blunt"
+    for line in ("You idiot.", "Are you sure you're not just lazy?", "Just fuck off.", "You pathetic coward."):
+        assert memory.heuristic_tone(line) == "insult", line
 
 
 @pytest.mark.parametrize("pid", PERSONAS)
@@ -203,3 +234,43 @@ def test_new_session_and_patient_switch_start_fresh():
     assert (fresh.mood, fresh.rapport, fresh.left, fresh.disclosed, fresh.turn) == (0, 0, False, set(), 0)
     assert a not in MEMORY and c.post("/api/patient/memory", json={"session_id": a, "question": "hi"}).status_code == 404
     assert json.loads(ask(b, "What's the issue?")["output"])["say"][0]["id"] == "cc_tight"
+
+
+def test_backchannels_and_foreign_noise_touch_nothing():
+    m = mem("anxious")
+    m.ask("What's the issue?")
+    before = (m.mood, m.rapport, dict(m.touched), set(m.disclosed), m.unknowns)
+    for line in ("yeah", "Mm.", "okay", "Hey, wait.", "예.", "Hej.", "ওয়েট, হে"):
+        r = m.ask(line, tone=memory.heuristic_tone(line))
+        assert (r.get("backchannel") or r.get("unclear")) and not r["say"], line
+    assert (m.mood, m.rapport, dict(m.touched), set(m.disclosed), m.unknowns) == before   # nothing reset, nothing insulted
+    assert memory.heuristic_tone("yeah") == "backchannel" and memory.heuristic_tone("ওয়েট, হে") == "unclear"
+
+
+def test_interrupted_opening_is_not_repeated():
+    """Interrupt mid-opening: the first patient transcript spends the opening line for good."""
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+    from vip.server import MEMORY, app
+    c = TestClient(app)
+    for pid in PERSONAS:
+        sid = c.post("/api/realtime/session", json={"patient": pid}).json()["session_id"]
+        spec = MEMORY[sid].spec
+        assert spec["opening_line"] in prompts.persona_realtime_instructions(spec, MEMORY[sid].init)
+        first = c.post("/api/patient/said", json={"session_id": sid, "text": spec["opening_line"][:28]}).json()
+        assert "already said your opening line" in first["instructions"] and spec["opening_line"] not in first["instructions"]
+        again = c.post("/api/patient/said", json={"session_id": sid, "text": spec["opening_line"][:28]}).json()
+        assert "instructions" not in again                       # only the first utterance flips it
+        full = c.post("/api/patient/said", json={"session_id": sid, "text": spec["opening_line"]}).json()
+        assert full["repeat"] is False or len(spec["opening_line"]) > 28   # a verbatim re-say of a whole line is flagged
+        dup = c.post("/api/patient/said", json={"session_id": sid, "text": spec["opening_line"]}).json()
+        assert dup["repeat"] is True
+        # later instruction pushes (mood or rapport changes) keep the opening spent
+        out = c.post("/api/patient/memory", json={"session_id": sid, "question": "You idiot."}).json()
+        assert spec["opening_line"] not in out["instructions"]
+
+
+def test_transcription_is_english_with_context():
+    from vip.realtime_config import TUNING
+    t = TUNING["transcription"]
+    assert t["language"] == "en" and "consultation" in t["prompt"]

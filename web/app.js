@@ -107,6 +107,7 @@ async function startLive() {
   mic.getTracks().forEach((t) => pc.addTrack(t, mic));
   const dc = pc.createDataChannel("oai-events");
   let speechStopped = 0, waiting = false;
+  const handled = new Set();
   // Realtime function call -> our memory endpoint -> function_call_output + response.create (OpenAI Realtime docs: function calling).
   async function askMemory(item) {
     let question = "";
@@ -140,10 +141,18 @@ async function startLive() {
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
         say("patient", ev.transcript || "…", patient);
+        // the server spends the opening line after the first utterance and flags verbatim repeats
+        api("/api/patient/said", { session_id: sess.session_id, text: ev.transcript || "" }).then((r) => r.json()).then((r) => {
+          if (r.repeat) status("The patient repeated himself (flagged).");
+          if (r.instructions) dc.send(JSON.stringify({ type: "session.update", session: { type: "realtime", instructions: r.instructions } }));
+        }).catch(() => {});
         break;
       case "response.done":
         if (ev.response?.usage) tokens(ev.response.usage);
-        for (const item of ev.response?.output || []) if (item.type === "function_call" && item.name === "ask_patient_memory") askMemory(item);
+        // a cancelled response (barge-in) must not run its tool call again; each call_id runs once
+        if (ev.response?.status === "completed")
+          for (const item of ev.response?.output || [])
+            if (item.type === "function_call" && item.name === "ask_patient_memory" && !handled.has(item.call_id)) { handled.add(item.call_id); askMemory(item); }
         break;
       case "error": status(`Error: ${ev.error?.message || "unknown"}`); break;
     }
