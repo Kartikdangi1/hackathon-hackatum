@@ -1,5 +1,8 @@
 # Task board (single source for what to do next)
 
+**Latest status (2026-11-28 ~11:00):** engine wired into the page and stress-tested; see
+[../06-prototype/current-version.md](../06-prototype/current-version.md) for what is built and the open items.
+
 Updated 2026-11-28 ~01:30 after the first real live-voice test. Replaces the scattered checklists in
 `person-a-voice-demo.md`, `work-split.md` and `06-prototype/v0.md` (those keep the background).
 A = Kartik (voice and demo), B = Samarth (patient engine and evaluation). Tick boxes here.

@@ -68,6 +68,8 @@ Avelios key allows and change them there.
 
 ## Status
 
+Current version and open items: [`docs/06-prototype/current-version.md`](docs/06-prototype/current-version.md).
+
 - Tested: the server API and the web client end to end in offline mode (`pytest`, headless browser).
 - Live voice tested with a real key (2026-11-28): it connects; the first test showed slow, phantom
   turns from the semantic turn detector and noise, now fixed by new defaults (retest pending).

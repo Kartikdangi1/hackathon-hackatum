@@ -61,6 +61,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [data/](05-research/data/): raw scan data: all 1,624 papers with abstracts (`records.jsonl.gz`), tagged catalog, probe counts, citation counts
 
 ## 06 Prototype
+- [current-version.md](06-prototype/current-version.md): **start here: what the app does now, key numbers, session timeline, open items**
 - [stress-test.md](06-prototype/stress-test.md): 6 doctor bots (rude → empathetic) × 6 rounds against the patient engine: results, bugs fixed, limits
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
 
