@@ -46,7 +46,7 @@ JUDGEMENT = re.compile(r"you should(n't| not)?|why didn't you|why haven't you|yo
                        r"you(?:'re| are) (?:dumb|stupid|an idiot|lazy|useless)|\bidiot\b|shut up")
 # The doctor's own sympathy ("that sounds worrying") must not count as a question about worries.
 SYMPATHY = re.compile(r"\b(that|this|it)( really| must)? (sounds?|must be)\b(?:(?! - )[^.,;:!?\u2013\u2014])*|"
-                      r"\b(health|medical|heart) concerns?\b|\bno worries\b")
+                      r"\b(health|medical|heart) concerns?\b|\bno worries\b|\bdon'?t worry\b")
 WARM = re.compile(r"understand|sorry\b(?![,.!?]* ?(say|what|pardon|can you|could you|come again|i missed|did you))|must be|take your time|that sounds|no rush|\bi see\b|no judge?ment|"
                   r"no lecture|thank|appreciate|completely normal|it'?s (ok|okay)\b")
 # Words the doctor puts in the patient's mouth: agreeing or correcting them earns nothing.

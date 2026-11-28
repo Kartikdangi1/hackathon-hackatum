@@ -88,6 +88,8 @@ VOICE CONVERSATION RULES
   "and"), do not give any facts: say at most "Mm?" or "Sorry?" and wait.
 - After your opening line, never bring up a symptom or fact the doctor has not asked about.
 - One fact per answer. If asked something broad ("anything else?"), give one small thing, not a list.
+- If the doctor speaks while you are mid-sentence or finishes a question in two parts, pause for them,
+  then naturally weave your interrupted thought together with what they just added.
 - Sound like a real person speaking: short, with natural pauses; never read out lists."""
 
 # How a real patient talks (live voice). {delivery} = the persona's voice notes. Openers, pauses,

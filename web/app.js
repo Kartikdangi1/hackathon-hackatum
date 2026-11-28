@@ -139,15 +139,19 @@ function sampleGap() {
 }
 let modelMs = 550;
 
-const HOLD_MS = 1800;
+const HOLD_MS = 2200;
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
 const OPEN_ENDS = new Set(["a", "an", "the", "and", "or", "but", "so", "to", "of", "in", "on", "with", "your", "my",
-  "for", "about", "because", "like", "if", "any", "is", "are", "do", "does", "did", "have", "has", "was", "when", "that"]);
+  "for", "about", "because", "like", "if", "any", "is", "are", "do", "does", "did", "have", "has", "was", "when", "that",
+  "it's", "that's", "there's", "don't", "doesn't", "didn't", "can't", "won't", "just", "other", "else"]);
+const CONTINUATION_START = /^(and|or|but|also|else|so|because|except|other than|plus)\b/i;
 function turnKind(text = "") {
-  const words = (text.toLowerCase().match(/[a-z']+/g) || []);
+  const trimmed = text.trim();
+  const words = (trimmed.toLowerCase().match(/[a-z']+/g) || []);
   if (!words.length || words.every((w) => FILLERS.has(w))) return "noise";
-  if (/\?\s*$/.test(text.trim())) return "complete";
-  return OPEN_ENDS.has(words[words.length - 1]) || /(\.\.\.|…)\s*$/.test(text.trim()) ? "incomplete" : "complete";
+  if (/\?\s*$/.test(trimmed)) return "complete";
+  if (/(\.\.\.|…)\s*$/.test(trimmed)) return "incomplete";
+  return OPEN_ENDS.has(words[words.length - 1]) ? "incomplete" : "complete";
 }
 
 function micMeter(stream) {
@@ -345,7 +349,9 @@ async function startLive() {
   const send = (ev) => { if (dc.readyState === "open") dc.send(JSON.stringify(ev)); };
   const audio = $("remote");
 
-  let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, target = 0;
+  let speechStopped = 0, userEnd = 0, transcribed = 0, asked = 0, waiting = false, hold = null, gapTimer = null, target = 0;
+  let userSpeaking = false, turnSeq = 0;
+  let currentPatientTranscript = "", cutOffDraft = "", lastDoctorTurn = { text: "", at: 0 };
   // Visit memory (vip/memory.py): a returning patient starts from the remembered trust.
   let voiceState = sess.trust_start != null ? { trust: sess.trust_start } : { ...state.trustState };
   let planN = 0, liveDirective = null, prefetch = null, pending = "";
@@ -383,8 +389,10 @@ async function startLive() {
     if (state.voice.trustStart == null) state.voice.trustStart = pv.traits?.trust_start ?? null;
     return pv.variants[key];
   };
-  const respond = (plan, gate) => {
-    clearTimeout(hold); hold = null; pending = "";
+  const respond = (plan, gate, resumedFrom = "") => {
+    clearTimeout(hold); hold = null;
+    clearTimeout(gapTimer); gapTimer = null;
+    pending = "";
     if (gate?.state) gateState = gate.state;
     if (liveDirective) { send({ type: "conversation.item.delete", item_id: liveDirective }); liveDirective = null; }
     const av = gate?.avatar || plan?.avatar;
@@ -409,39 +417,69 @@ async function startLive() {
         sensitive: plan.sensitive, emotion: av?.emotion,
       });
     }
+    const continuityNote = resumedFrom
+      ? `The doctor spoke while you were mid-sentence (you had started saying: "${resumedFrom}"). Pause-and-flow naturally: address what the doctor just added AND smoothly finish your interrupted thought without awkwardly repeating words you already said.`
+      : "";
     // A conversation item, not response.create instructions: those would replace the session prompt.
     liveDirective = `vd${++planN}`;
     send({ type: "conversation.item.create", item: { id: liveDirective, type: "message", role: "system",
-      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
+      content: [{ type: "input_text", text: [gate?.note || GATE_DOWN, continuityNote, recentLines(), plan?.directive].filter(Boolean).join("\n\n") }] } }); // delivery last = most salient
+    currentPatientTranscript = "";
     setAvatarPhase("thinking");
     asked = performance.now(); waiting = true; status("Patient thinking…");
     send({ type: "response.create" });
   };
   const respondAfterGap = async (question) => {
+    const seq = ++turnSeq;
     const interrupted = cutIn; cutIn = false;
+    const resumedFrom = cutOffDraft; cutOffDraft = "";
     // /api/engine/turn already returns the synchronized delivery plan + avatar state; fall back to
     // prefetched variants only if the gate timed out.
     const gate = await gateFor(question, interrupted);
+    if (seq !== turnSeq || userSpeaking) {
+      // Doctor started speaking again while gate was in-flight: preserve continuity & wait for them.
+      if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
+      if (interrupted) cutIn = true;
+      return;
+    }
     const plan = gate?.plan || (await planFor(question));
+    if (seq !== turnSeq || userSpeaking) {
+      if (resumedFrom && !cutOffDraft) cutOffDraft = resumedFrom;
+      if (interrupted) cutIn = true;
+      return;
+    }
     target = plan?.gap_ms ?? sampleGap();
     const realEnd = speechStopped - (+$("silence").value || 550);
     const extra = Math.max(0, target - (performance.now() - realEnd) - modelMs);
     if (extra > 0) {
       setAvatarPhase("thinking");
-      setTimeout(() => respond(plan, gate), extra);
+      clearTimeout(gapTimer);
+      gapTimer = setTimeout(() => {
+        gapTimer = null;
+        if (seq === turnSeq && !userSpeaking) respond(plan, gate, resumedFrom);
+      }, extra);
     } else {
-      respond(plan, gate);
+      respond(plan, gate, resumedFrom);
     }
   };
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
       case "input_audio_buffer.speech_started":
+        userSpeaking = true;
+        turnSeq++;
         clearTimeout(hold); hold = null;
-        if (patientTalking) audio.volume = 0.3;
+        clearTimeout(gapTimer); gapTimer = null;
+        if (waiting && !patientTalking) {
+          // Model hasn't started speaking yet: cancel silently so it never talks over the doctor.
+          send({ type: "response.cancel" });
+          waiting = false;
+        }
+        if (patientTalking) audio.volume = 0.08; // nearly silent pause while doctor speaks
         setAvatarPhase("listening");
         status("Listening…"); break;
       case "input_audio_buffer.speech_stopped":
+        userSpeaking = false;
         speechStopped = performance.now();
         userEnd = meter.lastVoice && speechStopped - meter.lastVoice < 5000 ? meter.lastVoice : speechStopped;
         break;
@@ -453,25 +491,53 @@ async function startLive() {
           pttHeard(real ? ev.transcript.trim() : "");
           break;
         }
-        const kind = echoesPrompt(ev.transcript) ? "noise" : turnKind(ev.transcript);
+        const rawText = (ev.transcript || "").trim();
+        const kind = echoesPrompt(rawText) ? "noise" : turnKind(rawText);
         if (kind === "noise") {
           send({ type: "conversation.item.delete", item_id: ev.item_id });
           audio.volume = 1;
-          if (!patientTalking) { status("Listening…"); setAvatarPhase("idle"); }
+          if (!patientTalking) {
+            if (pending && !userSpeaking) {
+              const q = pending;
+              hold = setTimeout(() => respondAfterGap(q), 400);
+            } else {
+              status("Listening…"); setAvatarPhase("idle");
+            }
+          }
           break;
         }
-        say("doctor", ev.transcript.trim(), "you");
-        if (patientTalking) {
+        say("doctor", rawText, "you");
+        if (patientTalking || waiting) {
+          if (patientTalking && currentPatientTranscript.trim()) {
+            cutOffDraft = currentPatientTranscript.trim();
+          }
           send({ type: "response.cancel" });
           send({ type: "output_audio_buffer.clear" });
-          state.voice.interruptions++;
-          cutIn = true;
-          setAvatarPhase("interrupted");
+          waiting = false;
+          if (patientTalking) {
+            state.voice.interruptions++;
+            cutIn = true;
+            setAvatarPhase("interrupted");
+          }
         }
         audio.volume = 1;
-        pending = (pending + " " + ev.transcript.trim()).trim();
-        if (kind === "incomplete") { status("Listening… (sounds unfinished)"); const q = pending; hold = setTimeout(() => respondAfterGap(q), HOLD_MS); }
-        else respondAfterGap(pending);
+        // If this fragment continues the doctor's previous turn ("or any pain other than that", "else"),
+        // combine it with the previous turn so the engine & model see the full question.
+        const isContinuation = !pending && lastDoctorTurn.text
+          && (transcribed - lastDoctorTurn.at < 6000)
+          && (CONTINUATION_START.test(rawText) || rawText.split(/\s+/).length <= 2);
+        const combined = isContinuation ? `${lastDoctorTurn.text} ${rawText}` : rawText;
+        lastDoctorTurn = { text: combined, at: transcribed };
+        pending = (pending ? `${pending} ${rawText}` : combined).trim();
+        if (userSpeaking) {
+          status("Listening…");
+        } else if (kind === "incomplete") {
+          status("Listening… (sounds unfinished)");
+          const q = pending;
+          hold = setTimeout(() => respondAfterGap(q), HOLD_MS);
+        } else {
+          respondAfterGap(pending);
+        }
         break;
       }
       case "output_audio_buffer.stopped": case "output_audio_buffer.cleared":
@@ -492,8 +558,13 @@ async function startLive() {
           status("Patient speaking…");
         }
         break;
+      case "response.output_audio_transcript.delta":
+      case "response.audio_transcript.delta":
+        currentPatientTranscript += ev.delta || "";
+        break;
       case "response.output_audio_transcript.done":
       case "response.audio_transcript.done":
+        currentPatientTranscript = ev.transcript || currentPatientTranscript;
         say("patient", ev.transcript || "…", patient);
         { const q = [...state.history].reverse().find((h) => h.role === "doctor")?.text || "";
           api("/api/tag_facts", { text: ev.transcript || "", question: q }).then((r) => r.json())
