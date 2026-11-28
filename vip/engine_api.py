@@ -55,7 +55,7 @@ async def engine_turn(r: EngineTurn) -> dict:
     out = engine.turn(case, r.patient, r.state, r.question, r.interrupted, reply_gap_ms=r.reply_gap_ms)
     if r.visit == "companion":
         cnote, cids = companion.note(case, out["allowed"], {f["id"]: f for f in case["facts"]},
-                                     out["state"].get("asked", {}), r.question)
+                                     out["state"].get("asked", {}), r.question, r.state.get("said", {}))
         if cnote:
             out["note"] += "\n" + cnote
             for a in out["allowed"]:
@@ -120,11 +120,15 @@ _NORM_RE = re.compile(r"[a-z']+")
 _SENT = re.compile(r"[^.!?]+[.!?]*")
 # Stage directions the model sometimes writes ("*sigh*", "[laughs]", "(pauses)"): read aloud or shown, they break
 # the illusion (wave-1 agents saw "*sigh* Uh, I smoke...").
-_STAGE = re.compile(r"\*[^*\n]{1,40}\*|\[[^\]\n]{1,40}\]|\((?:sighs?|laughs?|chuckles?|pauses?|coughs?|shrugs?|nods?|smiles?|winces?)[^)]{0,30}\)", re.I)
+# Only real stage directions go; "*nothing*" is emphasis and keeps its word (minor-issue wave: the opening line
+# came out as "it's probably ." because "*nothing*" was stripped).
+_STAGE = re.compile(r"\*\s*(?:sighs?|sighing|laughs?|laughing|chuckles?|pauses?|coughs?|coughing|shrugs?|nods?|smiles?|winces?|clears? throat|breathes?|exhales?|groans?|looks? away)[^*\n]{0,30}\*|\[[^\]\n]{1,40}\]|\(\s*(?:sighs?|sighing|laughs?|laughing|chuckles?|pauses?|coughs?|coughing|shrugs?|nods?|smiles?|winces?|clears? throat|breathes?|exhales?|groans?|looks? away)[^)]{0,30}\)", re.I)
+_EMPH = re.compile(r"\*{1,2}([^*\n]{1,40})\*{1,2}")
 
 
 def sanitize(text: str) -> str:
     t = _STAGE.sub(" ", text or "")
+    t = _EMPH.sub(r"\1", t)                  # emphasis: keep the word, drop the asterisks
     t = re.sub(r"\s+", " ", t).strip()
     return t.lstrip(",;: ").strip()
 
@@ -169,7 +173,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
     companion_ids: list[str] = []
     if t.visit == "companion":
         cnote, companion_ids = companion.note(case, g["allowed"], {f["id"]: f for f in case["facts"]},
-                                              g["state"].get("asked", {}), question)
+                                              g["state"].get("asked", {}), question, t.state.get("said", {}))
         if cnote:
             g["note"] += "\n" + cnote
             for a in g["allowed"]:
@@ -226,6 +230,7 @@ async def engine_patient_turn(t: TextTurn) -> dict:
         probs = validate.validate(sp, case, g["allowed"], g["state"]["said"], question)
         probs += validate.guarded_numbers(sp, case, g["allowed"], g["withheld"], g["state"]["said"])
         probs += validate.false_denials(sp, case)
+        probs += validate.invented_people(sp, case, inner_life.block(t.case, t.patient) + " " + question)
         if t.visit == "results" and (w := bad_news.leaked_news(case, sp, t.history)):
             probs.append(f'you said the test result ("{w}") before the doctor told you; you do not know it yet')
         if not sp:
@@ -271,6 +276,24 @@ async def engine_patient_turn(t: TextTurn) -> dict:
             else:
                 out = {"speech": validate.fallback(g["allowed"], earlier, key=_core),
                        "fact_ids": [a["id"] for a in g["allowed"]]}
+    sp = out.get("speech") or ""
+    # Filler tic (agent waves: "Uh," opened most replies): the delivery plan chose the opener; if it chose a
+    # direct start, a filler the model added anyway is dropped.
+    if plan.get("opener") == "direct":
+        sp = re.sub(r"^(?:uh+|um+|er+|erm|well|oh|hm+)[,.…]*\s+(?=\w)", "", sp, flags=re.I)
+        sp = sp[:1].upper() + sp[1:]
+    # The companion speaks through the patient: make the reported speech explicit when it is missing.
+    if companion_ids:
+        c = companion.who(case)
+        if not re.search(rf"\b({re.escape(c['name'])}|she says|he says|they say|she said|he said)\b", sp, re.I):
+            poss = {"she": "her", "he": "his"}.get(c["pronoun"], "their")
+            n = c["name"]
+            framings = [f"{n}'s shaking {poss} head.", f"{n}'s giving me a look.", f"{n} cuts in.",
+                        f"{n}'s nodding at me to say it.", f"{n} won't let me off."]
+            fresh = [x for x in framings if _core(x) not in " ".join(earlier)]
+            if not n.islower() and fresh:
+                sp = f"{fresh[0]} {sp}"
+    out["speech"] = sp
     if g.get("exit_action") == "warn" and g.get("exit_line"):
         # The student must hear the last warning before a walk-out (wave 3: it was silently skipped).
         sp = out.get("speech") or ""

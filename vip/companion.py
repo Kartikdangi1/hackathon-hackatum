@@ -48,16 +48,18 @@ def block(case: dict) -> str:
     ])
 
 
-def note(case: dict, allowed: list[dict], facts: dict, asked: dict, question: str) -> tuple[str, list[str]]:
+def note(case: dict, allowed: list[dict], facts: dict, asked: dict, question: str,
+         said: dict | None = None) -> tuple[str, list[str]]:
     """Per-turn line: which downplayed facts the companion corrects now. Returns (note, fact ids made true)."""
     c = who(case)
     earned = bool(ADDRESS.search(question or "")) or c["name"].lower() in (question or "").lower()
     lines, ids = [], []
     for a in allowed:
         f = facts.get(a["id"], {})
-        if a["variant"] != "minimised" or f.get("tier") != 2:
+        if f.get("tier") != 2:
             continue
-        if earned or asked.get(a["id"], 0) >= 2:
+        first_truth = a["variant"] == "true" and (said or {}).get(a["id"]) != "true"
+        if a["variant"] == "minimised" and (earned or asked.get(a["id"], 0) >= 2) or (earned and first_truth):
             lines.append(f"- [{a['id']}] {c['name']} cuts in with the truth. START your reply by reporting what "
                          f"{c['pronoun']} says (\"{c['name']}'s shaking {'her' if c['pronoun'] == 'she' else 'his' if c['pronoun'] == 'he' else 'their'} "
                          f"head... {c['pronoun']} says ...\"), then grudgingly confirm it yourself. The truth: {f['value']}")

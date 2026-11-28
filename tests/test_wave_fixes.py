@@ -122,3 +122,37 @@ def test_earned_fact_numbers_must_match_the_truth():
     case = _case("chest_pain", "anxious")
     assert validate.guarded_numbers("That day I had maybe 15 cigarettes.", case, [], [], {"smoking": "true"})
     assert not validate.guarded_numbers("About 20 a day, for 30 years.", case, [], [], {"smoking": "true"})
+
+
+def test_rough_memory_of_a_reading_is_allowed_but_not_new_numbers():
+    case = _case("demo_angina", "demo_og")
+    q = "What was your blood pressure last time?"
+    for ok in ("They said a hundred and fifty-something.", "About 150 over 90."):
+        assert not [p for p in validate.validate(ok, case, [], {}, q) if p.startswith("number")], ok
+    assert [p for p in validate.validate("It was 180.", case, [], {}, q) if p.startswith("number")]
+    assert validate.validate("Twenty a day.", case, [])          # years in the record never unlock numbers
+
+
+def test_small_details_rule_is_in_the_session_prompt():
+    text = engine.instructions(_case("demo_angina", "demo_og"), prompts.persona("patients", "demo_og"))
+    assert "SMALL DETAILS THAT ARE NOT IN YOUR STORY" in text
+
+
+def test_companion_frames_a_first_truth_when_addressed():
+    from vip import companion
+    case = _case("demo_angina", "demo_og")
+    facts = {f["id"]: f for f in case["facts"]}
+    sm = facts["smoking"]
+    allowed = [{"id": "smoking", "variant": "true", "text": sm["value"]}]
+    _, ids = companion.note(case, allowed, facts, {"smoking": 2}, "Anna, what have you noticed?", {"smoking": "minimised"})
+    assert ids == ["smoking"]
+    _, ids = companion.note(case, allowed, facts, {"smoking": 2}, "Anna, what have you noticed?", {"smoking": "true"})
+    assert ids == []                                              # already told: not the companion's news
+
+
+def test_emphasis_keeps_its_word_and_new_people_are_flagged():
+    assert sanitize("Honestly, it's probably *nothing*. My wife made me come.") == \
+        "Honestly, it's probably nothing. My wife made me come."
+    case = _case("demo_angina", "demo_og")
+    assert validate.invented_people("My brother smokes too.", case)
+    assert not validate.invented_people("My wife worries, the kids are grown.", case)

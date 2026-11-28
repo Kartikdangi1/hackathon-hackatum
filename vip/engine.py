@@ -521,9 +521,17 @@ def record_block(case: dict) -> str:
         items = [c for c in (clean(x) for x in r.get(key) or []) if c]
         if items:
             lines.append(f"- {label}: " + "; ".join(items))
+    refills = [m.group(0) for x in r.get("medications_on_file", []) for m in [re.search(r"last (?:pharmacy )?refill[^);,]*", x)] if m]
+    if refills:                       # timing without the medicine name ("a few weeks ago" vs 4 months: agent wave)
+        lines.append("- Your tablets: " + "; ".join(refills))
     if r.get("allergies"):
         lines.append(f"- Allergies: {r['allergies']}")
+    small = ("\n\nSMALL DETAILS THAT ARE NOT IN YOUR STORY (times of day, meals, dates, how often you see a doctor, "
+             "other people's names, children's exact ages, past tests not listed): answer like a real person who is "
+             "not sure: short and vague (\"Not sure, to be honest.\", \"A while back.\", \"She's at secondary "
+             "school.\"). Never make up a precise new fact, a new person or a new medical event.")
     if not lines:
-        return ""
-    return ("\n\nWHAT YOU KNOW FROM YOUR OWN HISTORY (answer truthfully if asked, in lay words, never volunteer, "
-            "never quote numbers or medical names you would not remember):\n" + "\n".join(lines))
+        return small
+    return ("\n\nWHAT YOU KNOW FROM YOUR OWN HISTORY (answer truthfully if asked, in lay words, never volunteer; "
+            "a reading a doctor told you, you remember only roughly, e.g. \"a hundred and fifty-something\"; "
+            "no medicine names):\n" + "\n".join(lines) + small)

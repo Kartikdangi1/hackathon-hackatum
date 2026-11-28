@@ -12,6 +12,7 @@ Fail -> the caller regenerates once, then falls back to the pre-written phrasing
 from __future__ import annotations
 
 from functools import lru_cache
+import json
 import re
 
 from vip.engine import MEDICAL, numbers
@@ -65,6 +66,14 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
     for fid, variant in (said or {}).items():
         if fid in facts:
             ok_nums |= numbers(facts[fid]["value"] if variant == "true" else facts[fid].get("minimised") or "")
+    rec = case.get("medical_record") or {}
+    for item in (rec.get("previous_visits") or []) + (rec.get("past_labs") or []):
+        for n in numbers(str(item).lower()):
+            ok_nums.add(n)
+            if n.isdigit() and 20 <= int(n) < 400:       # readings only, never years like 2024
+                ok_nums.add(str(int(n) // 10 * 10))      # "a hundred and fifty-something" for 152
+                if int(n) >= 100:                         # spoken: "a hundred and fifty" parses as 50
+                    ok_nums |= {str(int(n) % 100 // 10 * 10), str(int(n) % 100)}
     reply_low = (reply or "").lower()
     # A severity score is the patient's own judgement, not a case fact: "out of ten?" -> "about a four".
     # Blocking it made every patient dodge the pain score (Haiku doctor stress test, 2026-11-28).
@@ -93,6 +102,30 @@ def validate(reply: str, case: dict, allowed: list[dict], said: dict | None = No
             if any(pat.search(s) and not ASKS.search(s) for s in sentences):
                 problems.append(f"jargon the patient does not know: {j}")
     return problems
+
+
+_PEOPLE = re.compile(r"\b(nephew|niece|brother|sister|son|daughter|husband|wife|partner|grandson|granddaughter|"
+                     r"grandchild(?:ren)?|cousin|uncle|aunt|neighbou?r|friend|carer|lodger|flatmate|boyfriend|girlfriend|"
+                     r"kids?|children|boys|girls|mum|mother|dad|father)\b")
+_IMPLIED = {"married": {"wife", "husband", "partner"}, "widow": {"husband", "wife"},
+            "children": {"son", "daughter", "kids", "kid", "children", "boys", "girls"},
+            "kids": {"son", "daughter", "kids", "kid", "children", "boys", "girls"},
+            "son": {"son", "kids", "children", "boys"}, "daughter": {"daughter", "kids", "children", "girls"},
+            "teenage": {"son", "daughter", "kids", "children"}, "father": {"dad", "father"}, "mother": {"mum", "mother"},
+            "parent": {"mum", "mother", "dad", "father"}, "neighbour": {"neighbour", "neighbor"}}
+
+
+def invented_people(reply: str, case: dict, known_text: str = "") -> list[str]:
+    """A relative or helper the case never mentions ("My nephew helps with the shopping": minor-issue wave)."""
+    known = (case_text(case) + " " + json.dumps(case.get("identity", {})) + " " + known_text).lower()
+    allowed = {w for w in _PEOPLE.findall(known)}
+    for key, words in _IMPLIED.items():
+        if key in known:
+            allowed |= words
+    probs = []
+    for w in sorted(set(_PEOPLE.findall((reply or "").lower())) - allowed):
+        probs.append(f"no new people: your story has no {w}; talk only about people in your story, or none")
+    return probs
 
 
 _BODY = ("chest", "head", "back", "stomach", "belly", "throat", "neck", "ankle", "should")
