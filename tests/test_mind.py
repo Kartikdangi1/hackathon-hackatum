@@ -143,7 +143,9 @@ def test_he_is_asked_about_one_thing_and_answers_in_his_own_measure():
     assert "talk readily" in mind.turn_block(CASE, walter, g, [])
     sys = engine.instructions(CASE, thomas)
     assert "tightness in the middle" not in sys and "YOUR FACTS" not in sys         # no case facts in the base prompt
-    assert "OTHER THINGS YOU KNOW" in blk and "depot stairs" in blk                  # they reach him only per turn
+    assert "OTHER THINGS YOU KNOW" in blk and "depot stairs" not in blk              # an open question: the rest is named by topic only
+    g2 = engine.turn(CASE, "downplayer", None, "When did it start?")
+    assert "depot" in mind.turn_block(CASE, thomas, g2, [])                           # asked about now: the fact itself, per turn
 
 
 def test_a_gentle_tone_line_inside_a_longer_answer_is_not_a_copy():

@@ -99,8 +99,18 @@ def facts_disclosed(say: str, case: dict) -> list[str]:
     return [fid for fid, uniq in _unique_tokens(case).items() if len(uniq & toks) >= 2]
 
 
+def restates_earlier(say: str, patient_lines: list[str]) -> str:
+    """A sentence of the reply that repeats (>= 50% of its content words) something he already said earlier."""
+    earlier = [set(w for w in leakcheck._words(s) if len(w) >= 4) for line in patient_lines for s in _SENT.findall(line)]
+    for sent in _SENT.findall(say or ""):
+        cw = {w for w in leakcheck._words(sent) if len(w) >= 4}
+        if len(cw) >= 3 and any(e and len(cw & e) / len(cw | e) >= 0.5 for e in earlier):
+            return sent.strip()
+    return ""
+
+
 def over_disclosure_problems(say: str, case: dict, asked_ids: list[str], said_before: dict | None, max_extra: int = 0,
-                             accepted: bool = False, doctor_line: str = "") -> list[str]:
+                             accepted: bool = False, doctor_line: str = "", patient_lines: list[str] | None = None) -> list[str]:
     """Truth check: the reply may disclose the facts that were asked about (plus one more for a talkative patient), not the rest.
     Once he has accepted the diagnosis he does not go back over his symptoms unless the doctor asks."""
     got = facts_disclosed(say, case)
@@ -111,8 +121,10 @@ def over_disclosure_problems(say: str, case: dict, asked_ids: list[str], said_be
     if accepted and "?" not in doctor_line:
         tier1 = {f["id"] for f in case["facts"] if f.get("tier", 1) == 1}
         back = [f for f in got if f in tier1 and f not in asked_ids] or [f for f in got if f in tier1 and f in (said_before or {})]
-        if back:
-            out.append("you have accepted what the doctor said: do not go back over your symptoms; move on to what happens next or what it means for you")
+        again = restates_earlier(say, patient_lines or [])
+        if back or again:
+            out.append("you have accepted what the doctor said: do not go back over your symptoms"
+                       + (f' (you already said: "{again}")' if again else "") + "; move on to what happens next or what it means for you")
     return out
 
 

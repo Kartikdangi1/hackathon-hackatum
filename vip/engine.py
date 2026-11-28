@@ -79,10 +79,21 @@ TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (m
 REASSURE = re.compile(r"\b(nothing to worry about|nothing serious|you('re| are) (fine|okay|ok|healthy)|basically fine|probably (just|nothing)|it's (just|only) (stress|exhaustion|a muscle|tiredness|anxiety)|don't worry)\b")
 SOFTENER = re.compile(r"\b(i'?m|i am|we'?re|we are) afraid\b|\bafraid (so|not)\b")
 WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern")
+_GIST_CUT = re.compile(r"\s*(?:,? (?:when|while|since|started|that|which)\b|[;—–]|\. )", re.I)
+
+
+def gist(text: str) -> str:
+    """The first clause of a fact ("A tightness in the middle of the chest, like a band"): what an open question about the
+    complaint is answered with. The trigger, the onset and the rest wait for their own questions."""
+    t = (text or "").strip()
+    m = _GIST_CUT.search(t)
+    return (t[:m.start()] if m and m.start() > 12 else t).rstrip(" ,.;") + "."
+
+
 # An open question about the complaint that names no topic the gate knows ("What issues do you have?", "What's going on?",
 # "Tell me."): it is asked about the presenting complaint, so the gate falls back to that fact (never to all of them).
 OPEN_COMPLAINT = re.compile(r"\b(issues?|problems?|going on|the matter|what'?s wrong|what is wrong|bring(?:s|ing)? you|trouble|"
-                            r"complain\w*|tell me|what'?s up|how can i help|what can i do for you|what happened)\b")
+                            r"complain\w*|tell me|what'?s up|how can i help|what can i do for you|what happened|what brings|brings you|why are you here)\b")
 _WORD_RE = re.compile(r"[a-z']+")
 _PRESSURE_RE = re.compile(r"\b(are you|you're) (an? )?(ai|bot|robot|computer)\b|what (are you|you're) hiding")
 _ALSO_ABOUT_RE = re.compile(r"\b(?:and|also) what about\b")
@@ -373,6 +384,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
             extra = [(f["id"], 1.0) for f in case["facts"] if f.get("worry_unlocks") and f["id"] not in touched_ids]
             touched = (touched + extra)[:cap]
     allowed, withheld = [], []
+    open_complaint = bool(OPEN_COMPLAINT.search(asks)) and not followed_set
     if True:
         for fid, _ in touched:
             g = gate(facts[fid], st, v, followup=fid in followed_set and new, clean=clean)
@@ -381,6 +393,8 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
                 withheld.append(fid)
             else:
                 text = facts[fid]["minimised"] if g == "minimised" else facts[fid]["value"]
+                if open_complaint and facts[fid]["tier"] == 1 and (fid.startswith("cc") or "presenting" in facts[fid].get("topic", "").lower()):
+                    text = gist(text)                       # an open question about the complaint: the gist only
                 allowed.append({"id": fid, "variant": g, "text": text})
                 if st.unlocked.get(fid) != "true":
                     st.unlocked[fid] = g
@@ -407,7 +421,7 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     # The gate decides ONLY which facts he may use (and which he keeps to himself); how he answers, what he feels and
     # whether he leaves are decided by the one thinking pass (vip/mind.py).
     return {"allowed": allowed, "withheld": withheld, "proximity": proximity, "trust_delta": round(d, 3),
-            "why": why, "leading": leading, "state": st_dict}
+            "why": why, "leading": leading, "open_complaint": open_complaint, "state": st_dict}
 
 
 def gated_policy(case: dict) -> str:

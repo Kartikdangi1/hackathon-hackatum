@@ -99,7 +99,11 @@ def turn_block(case: dict, persona: dict, gate: dict, thoughts: list[str], dx_st
         lines.append("- nothing specific is matched: answer only what was asked, briefly, from what you know about yourself.")
     asked = {a["id"] for a in gate["allowed"]}
     others = [f for f in case["facts"] if f.get("tier", 1) == 1 and f["id"] not in asked]
-    if others:
+    if others and gate.get("open_complaint"):
+        # an open question about the complaint: the rest is named, not spelled out; the details come when he is asked
+        lines.append("OTHER THINGS YOU KNOW, only if the doctor asks about them (topics only; the details are yours to give when asked): "
+                     + ", ".join(f.get("topic", f["id"]) for f in others))
+    elif others:
         lines.append("OTHER THINGS YOU KNOW, only if the doctor asks about them (never volunteer them, never list them): "
                      + " | ".join(f["value"] for f in others))
     lines.append(verbosity_words(persona))
@@ -194,7 +198,8 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
             return ["empty reply"]
         accepted = st0.dx_status == "accepted" or oo.get("diagnosis_status") == "accepted"
         return (hardcheck.check(say, case, allowed, said, question, doctor_text, samples, case.get("opening_line", ""), first_reply)
-                + hardcheck.over_disclosure_problems(say, case, asked_ids, said, max_extra, accepted, question))
+                + hardcheck.over_disclosure_problems(say, case, asked_ids, said, max_extra, accepted, question,
+                                                     [h["text"] for h in history if h.get("role") == "patient"]))
     problems = chk(o)
     first_problems, retried, fell_back = list(problems), False, False
     if problems and not llm.text_fake():
