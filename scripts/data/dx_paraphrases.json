@@ -1,0 +1,50 @@
+{
+ "cancer": {
+  "statements": [
+   "I want to be honest with you—there's a possibility this might be cancer, so we need to do some more tests to be sure.",
+   "While we don't know yet, some of the signs we're seeing could indicate cancer, and it's important to investigate further.",
+   "There's a chance this could be cancer, but we'll work through it together and find the best way forward.",
+   "From what we’re seeing, cancer is something we need to consider, so I’d like to refer you for some specialist tests.",
+   "I understand this is concerning, but the symptoms could point to cancer, so prompt follow-up is crucial."
+  ],
+  "reasons": [
+   "You've been coughing for quite a while now, and that's why I'm concerned it could be cancer.",
+   "Because you have smoked for many years, there's a chance it might be cancer.",
+   "Your age means we need to check carefully, as some symptoms like these can be cancer.",
+   "The pain you've been feeling for several weeks makes me think it could possibly be cancer.",
+   "Given how long these symptoms have lasted, it's important to rule out cancer as a cause."
+  ]
+ },
+ "heart": {
+  "statements": [
+   "I'm concerned it could be something related to your heart.",
+   "It looks like the issue might be coming from your heart.",
+   "From what you're describing, I think your heart could be involved.",
+   "My suspicion is that your heart is the source of these symptoms.",
+   "It seems to me that your heart is playing a role here."
+  ],
+  "reasons": [
+   "It happens when you do things like climb stairs and feels better when you stop.",
+   "Because you're at an age where heart problems are more common.",
+   "Your blood pressure is higher than normal, which can affect your heart.",
+   "You've told me you feel tightness or pain in your chest when moving around.",
+   "You have a family history of heart issues that makes me concerned."
+  ]
+ },
+ "nothing": {
+  "statements": [
+   "I don't think it's anything serious.",
+   "Most likely, it's nothing to worry about.",
+   "From what I'm seeing, it's probably harmless.",
+   "It’s quite common and usually nothing significant.",
+   "I believe it’s just a minor issue, nothing serious."
+  ],
+  "reasons": [
+   "it looks like a strained muscle from recent activity",
+   "he looks well and isn't showing any serious symptoms",
+   "the pattern of symptoms is common and usually harmless",
+   "there's no sign of infection or anything urgent",
+   "your vital signs are all normal and stable"
+  ]
+ }
+}

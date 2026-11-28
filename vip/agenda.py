@@ -320,9 +320,11 @@ def apply_mind(a: dict, raw: dict, history: list[dict], persona: dict) -> dict:
     # ---- done? the model proposes, the code decides
     cov = coverage(a)
     llm_done = str(raw.get("done", "not yet")).lower()
-    enough = a["accepted"] and cov >= DONE_AT and a["needs"]["plan"] >= 0.5
+    # An accepting patient whose doctor keeps wrapping up leaves with whatever he understood (the teach-back then shows
+    # how much that was); only a patient who never accepted, or was brushed off, leaves unconvinced.
+    enough = a["accepted"] and ((cov >= DONE_AT and a["needs"]["plan"] >= 0.5) or (a["wrap"] >= 2 and a["plan"]))
     unconvinced = (a["dismissive"] >= 2 or (a["dx"] and not a["accepted"] and a["doubt"] >= 3)
-                   or (a["wrap"] >= 2 and not enough) or (llm_done == "giving up" and a["dturns"] >= 4
+                   or (a["wrap"] >= 2 and not a["accepted"]) or (llm_done == "giving up" and a["dturns"] >= 4
                                                           and (a["dismissive"] or wrap or a["doubt"] >= 2)))
     if enough and (llm_done == "yes" or wrap or a["dturns"] >= MAX_TURNS_OPEN):
         a["done"] = "yes"
