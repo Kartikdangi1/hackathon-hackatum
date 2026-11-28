@@ -65,6 +65,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [current-version.md](06-prototype/current-version.md): **start here: what the app does now, key numbers, session timeline, open items**
 - [stress-test.md](06-prototype/stress-test.md): 7 doctor bots (rude, confused, trickster … empathetic) + Haiku doctor agents against the patient engine: results, bugs fixed, limits
 - [persona-contrast.md](06-prototype/persona-contrast.md): same 8 doctor lines to four chest-pain personas, style markers measured
+- [ui-polish.md](06-prototype/ui-polish.md): projector polish of the live-voice page (CSS only), before/after screenshots
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
 
 ## 07 Submission
