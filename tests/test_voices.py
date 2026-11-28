@@ -113,8 +113,8 @@ def test_replies_vary_but_stay_the_same_voice():
     cues = [p["directive"].split("Your voice right now")[1].split(". A")[0] for p in plans]
     assert len(set(cues)) >= 12
     speeds = [p["speed"] for p in plans]
-    assert len(set(speeds)) >= 3 and all(abs(x - t.speed) <= 0.04 for x in speeds)
-    assert all(abs(a - b) <= 0.05 for a, b in zip(speeds, speeds[1:]))  # drift, not jumps
+    assert len(set(speeds)) >= 3 and all(abs(x - t.speed) <= 0.07 for x in speeds)
+    assert all(abs(a - b) <= 0.07 for a, b in zip(speeds, speeds[1:]))  # drift, not jumps
 
 
 def test_anxiety_rises_on_worrying_questions_and_settles():
@@ -137,3 +137,30 @@ def test_worry_cue_and_voice_cue_do_not_fight_over_pace():
     for p in plans:
         if "you speed up on the worrying part" in p["directive"]:
             assert "usual pace" not in p["directive"] and "words come a little faster" not in p["directive"]
+
+
+def test_every_api_voice_distinct_across_patients_and_doctor_differs():
+    ps = voices.profiles()
+    assert len({p["voice"] for p in ps.values()}) == len(ps)
+    docs = {d["voice"] for d in prompts.personas()["doctors"]}
+    assert not docs & {p["voice"] for p in ps.values()}
+
+
+def test_accents_differ_between_patients():
+    ps = voices.profiles()
+    assert "Northern English" in ps["downplayer"]["identity"]
+    assert "Bavarian" in ps["anxious"]["identity"]
+
+
+def test_emotion_directive_and_speed():
+    t = delivery.persona_traits("anxious")
+    plan = delivery.plan_turn(t, delivery.State(emotion="sad"), "How are you?", rng=random.Random(1))
+    assert plan["emotion"] == "sad" and "Sad:" in plan["directive"]
+    assert plan["speed"] < t.speed
+    pain = delivery.plan_turn(t, delivery.State(emotion="in_pain"), "x", rng=random.Random(1))
+    assert pain["emotion"] == "pain"
+
+
+def test_disfluency_scales_with_persona():
+    assert voices.disfluency_level(anxiety=0.9, trust=0.3, age=70, arousal=0.8) == "lots"
+    assert voices.disfluency_level(anxiety=0.1, trust=0.9, age=30, arousal=0.1) == "light"

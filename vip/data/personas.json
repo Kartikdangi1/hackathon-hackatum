@@ -8,11 +8,20 @@
       "age": 58,
       "gender": "male",
       "voice": "ash",
-      "voice_profile": {"texture": "dry, slightly gravelly", "register": "speaks low in the voice's range", "habit": "lets the ends of sentences trail off"},
+      "voice_profile": {
+        "texture": "dry, slightly gravelly",
+        "register": "speaks low in the voice's range",
+        "habit": "lets the ends of sentences trail off",
+        "accent": "Northern English (Yorkshire): flat vowels, short 'a', dropped 'the' now and then, understated"
+      },
       "tts_instructions": "Gruff, relaxed 58-year-old man. Dry, slightly sarcastic tone, short pauses, sighs when the topic gets serious.",
       "vector": {
         "trust_start": 0.35,
-        "theta_by_tier": {"1": 0.0, "2": 0.48, "3": 0.55},
+        "theta_by_tier": {
+          "1": 0.0,
+          "2": 0.48,
+          "3": 0.55
+        },
         "bluff": 0.75,
         "vocabulary": 0.2,
         "openness": 0.25,
@@ -29,11 +38,20 @@
       "age": 58,
       "gender": "male",
       "voice": "verse",
-      "voice_profile": {"texture": "thin and a little tight", "register": "speaks a little high in the voice's range", "habit": "lifts the pitch slightly at the end when unsure"},
+      "voice_profile": {
+        "texture": "thin and a little tight",
+        "register": "speaks a little high in the voice's range",
+        "habit": "lifts the pitch slightly at the end when unsure",
+        "accent": "Bavarian-German English: rolled r, 'v' and 'w' a little mixed, German sentence melody, 'ja' and 'so' as fillers"
+      },
       "tts_instructions": "Nervous, fast-talking 58-year-old man. Slight tremor, rising pitch on worries, quick breaths, occasional nervous laugh.",
       "vector": {
         "trust_start": 0.55,
-        "theta_by_tier": {"1": 0.0, "2": 0.35, "3": 0.55},
+        "theta_by_tier": {
+          "1": 0.0,
+          "2": 0.35,
+          "3": 0.55
+        },
         "bluff": 0.35,
         "vocabulary": 0.3,
         "openness": 0.7,

@@ -1,27 +1,171 @@
 {
  "_doc": "Voice-profile layer (vip/voices.py, docs/04-plan/voice-diversity.md). The 10 ids were accepted by a minted gpt-realtime session on 2026-11-28 [V]. gender/age/energy/warmth are NOT published by OpenAI: they are starting guesses for automatic assignment [H]. Tune them by ear.",
  "voices": {
-  "ash":     {"gender": "male",    "age": 52, "energy": 0.35, "warmth": 0.45},
-  "ballad":  {"gender": "male",    "age": 62, "energy": 0.30, "warmth": 0.75},
-  "cedar":   {"gender": "male",    "age": 45, "energy": 0.40, "warmth": 0.65},
-  "echo":    {"gender": "male",    "age": 32, "energy": 0.50, "warmth": 0.35},
-  "verse":   {"gender": "male",    "age": 30, "energy": 0.80, "warmth": 0.60},
-  "coral":   {"gender": "female",  "age": 32, "energy": 0.65, "warmth": 0.80},
-  "marin":   {"gender": "female",  "age": 40, "energy": 0.50, "warmth": 0.70},
-  "sage":    {"gender": "female",  "age": 60, "energy": 0.30, "warmth": 0.60},
-  "shimmer": {"gender": "female",  "age": 28, "energy": 0.60, "warmth": 0.55},
-  "alloy":   {"gender": "neutral", "age": 35, "energy": 0.50, "warmth": 0.45}
+  "ash": {
+   "gender": "male",
+   "age": 52,
+   "energy": 0.35,
+   "warmth": 0.45
+  },
+  "ballad": {
+   "gender": "male",
+   "age": 62,
+   "energy": 0.3,
+   "warmth": 0.75
+  },
+  "cedar": {
+   "gender": "male",
+   "age": 45,
+   "energy": 0.4,
+   "warmth": 0.65
+  },
+  "echo": {
+   "gender": "male",
+   "age": 32,
+   "energy": 0.5,
+   "warmth": 0.35
+  },
+  "verse": {
+   "gender": "male",
+   "age": 30,
+   "energy": 0.8,
+   "warmth": 0.6
+  },
+  "coral": {
+   "gender": "female",
+   "age": 32,
+   "energy": 0.65,
+   "warmth": 0.8
+  },
+  "marin": {
+   "gender": "female",
+   "age": 40,
+   "energy": 0.5,
+   "warmth": 0.7
+  },
+  "sage": {
+   "gender": "female",
+   "age": 60,
+   "energy": 0.3,
+   "warmth": 0.6
+  },
+  "shimmer": {
+   "gender": "female",
+   "age": 28,
+   "energy": 0.6,
+   "warmth": 0.55
+  },
+  "alloy": {
+   "gender": "neutral",
+   "age": 35,
+   "energy": 0.5,
+   "warmth": 0.45
+  }
  },
  "age_bands": [
-  {"max_age": 34,  "name": "young",   "speed": 0.03,   "note": "a young voice: light, quick, casual rhythm, sentence ends relaxed"},
-  {"max_age": 54,  "name": "adult",   "speed": 0.0,    "note": "a full, steady adult voice"},
-  {"max_age": 69,  "name": "older",   "speed": -0.015, "note": "a late-middle-aged voice: a little drier and rougher, in no hurry"},
-  {"max_age": 200, "name": "elderly", "speed": -0.07,  "note": "an old voice: thinner and a bit breathy, slightly unsteady on long vowels, slower, pausing for breath inside longer sentences"}
+  {
+   "max_age": 34,
+   "name": "young",
+   "speed": 0.03,
+   "note": "a young voice: light, quick, casual rhythm, sentence ends relaxed"
+  },
+  {
+   "max_age": 54,
+   "name": "adult",
+   "speed": 0.0,
+   "note": "a full, steady adult voice"
+  },
+  {
+   "max_age": 69,
+   "name": "older",
+   "speed": -0.015,
+   "note": "a late-middle-aged voice: a little drier and rougher, in no hurry"
+  },
+  {
+   "max_age": 200,
+   "name": "elderly",
+   "speed": -0.07,
+   "note": "an old voice: thinner and a bit breathy, slightly unsteady on long vowels, slower, pausing for breath inside longer sentences"
+  }
  ],
  "default_accent": "everyday conversational English, not a presenter or narrator voice",
  "timbre": {
-  "register": ["speaks low in the voice's range", "speaks in the middle of the voice's range", "speaks a little high in the voice's range"],
-  "texture": ["dry, slightly gravelly", "plain and clear", "soft, a little breathy", "slightly nasal", "a bit husky"],
-  "habit": ["lets the ends of sentences trail off", "ends sentences firmly", "lifts the pitch slightly at the end when unsure", "gets quieter on personal things", "runs short words together"]
+  "register": [
+   "speaks low in the voice's range",
+   "speaks in the middle of the voice's range",
+   "speaks a little high in the voice's range"
+  ],
+  "texture": [
+   "dry, slightly gravelly",
+   "plain and clear",
+   "soft, a little breathy",
+   "slightly nasal",
+   "a bit husky"
+  ],
+  "habit": [
+   "lets the ends of sentences trail off",
+   "ends sentences firmly",
+   "lifts the pitch slightly at the end when unsure",
+   "gets quieter on personal things",
+   "runs short words together"
+  ]
+ },
+ "accents": [
+  "Northern English (Yorkshire): flat vowels, short 'a', dropped 'the' now and then, understated",
+  "Bavarian-German English: rolled r, 'v' and 'w' a little mixed, German sentence melody, 'ja' and 'so' as fillers",
+  "Indian English: crisp consonants, syllable-timed rhythm, rising-falling sentence melody, 'no?' at the end of phrases",
+  "Scottish English: rolled r, 'wee' and 'aye' occasionally, warm and clipped",
+  "Irish English: lilting melody, soft 't', 'sure' and 'grand' as fillers",
+  "London English: glottal stops, relaxed vowels, quick and casual",
+  "American Midwestern English: flat, friendly, even pace",
+  "Southern US English: slow drawl, long vowels, polite",
+  "Nigerian English: musical, emphatic stress, 'abeg' or 'ehn' now and then",
+  "Polish-accented English: dark l, firm consonants, slightly flat melody"
+ ],
+ "emotions": {
+  "anxious": {
+   "speed": 1.06,
+   "text": "Anxious: faster and clipped, pitch a little high, one extra 'um' or restart, quick shallow breaths."
+  },
+  "sad": {
+   "speed": 0.92,
+   "text": "Sad: slower and softer, longer pauses, voice dropping at the end of phrases, a small unsteady breath."
+  },
+  "pain": {
+   "speed": 0.95,
+   "text": "In pain: strained and short, words come in bursts, a tight breath or grunt between phrases."
+  },
+  "guarded": {
+   "speed": 0.98,
+   "text": "Guarded: flat, matter-of-fact, minimal inflection, giving little away."
+  },
+  "relieved": {
+   "speed": 1.0,
+   "text": "Relieved: loosened, a soft exhale before speaking, a little warmer."
+  },
+  "embarrassed": {
+   "speed": 0.97,
+   "text": "Embarrassed: quieter, a short nervous laugh or cleared throat, trailing off at the awkward word."
+  }
+ },
+ "avatar_emotions": {
+  "anxious": "anxious",
+  "worried": "anxious",
+  "afraid": "anxious",
+  "scared": "anxious",
+  "sad": "sad",
+  "in_pain": "pain",
+  "pain": "pain",
+  "skeptical": "guarded",
+  "wry_deflecting": "guarded",
+  "relieved": "relieved",
+  "ashamed": "embarrassed",
+  "embarrassed": "embarrassed"
+ },
+ "disfluency": {
+  "none": "",
+  "light": "Speak cleanly; at most one small 'uh' or breath in the reply.",
+  "some": "Natural disfluency: one 'um' or 'uh', or a half-restart ('I— it was, it started...'), no more.",
+  "lots": "Hesitant: a couple of 'um's, a self-correction, maybe a sentence that trails off; still understandable."
  }
 }

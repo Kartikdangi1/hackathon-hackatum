@@ -92,7 +92,18 @@ plan [V, measured in the container]. Whether the longer prompt changes model lat
   word for word, identity and speed would drop out.
 - `llm.tts` (auto demo, text mode) appends the identity notes for patients. No `speed` is sent to TTS.
 
-### Not wired yet: per-reply speed in the live client
+### Update 2026-11-28 (later)
+
+- Per-reply `speed` is now wired in `web/app.js` `respond()` (session.update before response.create).
+- Catalog gained `accents` (10 regional pools; hash-picked for new patients; downplayer = Northern English,
+  anxious = Bavarian-German English), `emotions` (anxious/sad/pain/guarded/relieved/embarrassed: directive +
+  speed nudge), `disfluency` (light/some/lots, scaled by anxiety, low trust, age >= 65). Emotion is inferred
+  from voice levels or passed as `state.emotion` (avatar names like `in_pain` map via `avatar_emotions`).
+- Voices: downplayer = ash, anxious = verse; AI doctors thorough = coral, rushed = echo (all four differ; test).
+- Browser-speech fallback: per-persona pitch/rate and male/female voice pick instead of round-robin.
+- Sample clips (gpt-4o-mini-tts, about $0.01): `logs/voice_samples/*.mp3`. Not yet listened to.
+
+### (Done, kept for history) per-reply speed in the live client
 
 Base speed already applies. The per-reply `plan.speed` needs one line in `web/app.js`, inside
 `respond(plan)`, in the `if (plan)` block, before `response.create` (not edited here: another session

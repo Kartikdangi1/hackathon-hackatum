@@ -55,10 +55,15 @@ def age_band(age: float) -> dict:
     return next(b for b in catalog()["age_bands"] if age <= b["max_age"])
 
 
+@lru_cache(maxsize=1)
+def _voice_traits_raw() -> dict:
+    path = DATA / "voice_traits.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def _dials(p: dict) -> dict:
     """The persona's traits as delivery sees them: voice_traits.json <- persona <- persona.vector."""
-    path = DATA / "voice_traits.json"
-    base = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    base = _voice_traits_raw()
     return {"age": 58, "gender": "male", "anxiety": 0.3, "openness": 0.4,
             **base.get(p["id"], {}), **p, **p.get("vector", {})}
 
@@ -82,7 +87,8 @@ def _identity(d: dict, own: dict) -> dict:
     """Age, accent and timbre notes; picked by a hash of the id, any of them settable by hand."""
     pools = catalog()["timbre"]
     notes = {k: opts[_hash(d["id"], k) % len(opts)] for k, opts in pools.items()}
-    notes["accent"] = catalog()["default_accent"]
+    accents = catalog().get("accents") or [catalog()["default_accent"]]
+    notes["accent"] = accents[_hash(d["id"], "accent") % len(accents)]
     notes.update(own)
     noun = {"male": "man", "female": "woman"}.get(_gender(d["gender"]), "person")
     notes["who"] = f"A {int(d['age'])}-year-old {noun}"
@@ -246,3 +252,27 @@ def vary(*, anxiety: float, trust: float, age: float, speed: float, turn: int, s
             "levels": {**level, "arousal": round(arousal, 3), "fatigue": tired},
             "memory": {"arousal": round(arousal, 3), "drift": drift,
                        "last": [f"{k[0]}:{k[1]}" for k in picked]}}
+
+
+# ---------- emotion-dependent delivery and disfluency ----------
+
+def emotion_of(levels: dict, sensitive: bool, trust: float, explicit: str = "") -> str:
+    """Voice emotion key (catalog "emotions"). An explicit emotion (avatar or engine name) wins."""
+    cat = catalog()
+    if explicit:
+        key = cat["avatar_emotions"].get(explicit, explicit)
+        if key in cat["emotions"]:
+            return key
+    if levels.get("arousal", 0) > 0.65:
+        return "anxious"
+    if sensitive and trust < 0.35:
+        return "guarded"
+    if levels.get("fatigue", 0) > 0.5 and levels.get("energy", 0) < -0.4:
+        return "sad"
+    return ""
+
+
+def disfluency_level(*, anxiety: float, trust: float, age: float, arousal: float) -> str:
+    """How hesitant this person is right now: anxious, low-trust and old people stumble more."""
+    score = 0.45 * max(anxiety, arousal) + 0.25 * (1 - trust) + (0.15 if age >= 65 else 0.0)
+    return "lots" if score > 0.6 else "some" if score > 0.35 else "light"

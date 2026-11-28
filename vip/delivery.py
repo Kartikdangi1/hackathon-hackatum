@@ -20,6 +20,7 @@ import random
 import re
 import time
 from dataclasses import asdict, dataclass, field, fields
+from functools import lru_cache
 from pathlib import Path
 
 from vip import voices
@@ -33,10 +34,10 @@ DATA = Path(__file__).resolve().parent / "data" / "voice_traits.json"
 GAP_Q = [(0.10, 235), (0.25, 235), (0.50, 517), (0.75, 904), (0.90, 1353)]
 
 SENSITIVE = re.compile(r"heart|father|dad|die|death|attack|serious|worr|scared|afraid|concern|"
-                       r"smok|cigar|drink|alcohol|weight|tablet|forget|famil", re.I)
+                       r"smok|cigar|drink|alcohol|weight|tablet|forget|famil")
 EMPATHY = re.compile(r"understand|sorry|must be|take your time|how do you feel|worr|concern|"
                      r"that sounds|it's okay|no rush|i see|safe space|won't judge|not (?:here to )?judg|"
-                     r"tell me anything|here for you|here to help|comfortable|in good hands|you're not alone", re.I)
+                     r"tell me anything|here for you|here to help|comfortable|in good hands|you're not alone")
 
 
 @dataclass
@@ -56,13 +57,18 @@ class Traits:
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "Traits":
-        names = {f.name for f in fields(cls)}
-        t = cls(**{k: v for k, v in (d or {}).items() if k in names})
-        for f in fields(cls):
-            v = getattr(t, f.name)
-            if isinstance(v, (int, float)) and f.type in ("float", float):
-                setattr(t, f.name, min(1.0, max(0.0, float(v))))
+        if not d:
+            return cls()
+        t = cls(**{k: v for k, v in d.items() if k in _TRAITS_FIELDS})
+        for name in _TRAITS_FLOAT_FIELDS:
+            v = getattr(t, name)
+            if isinstance(v, (int, float)):
+                setattr(t, name, min(1.0, max(0.0, float(v))))
         return t
+
+
+_TRAITS_FIELDS = frozenset(f.name for f in fields(Traits))
+_TRAITS_FLOAT_FIELDS = tuple(f.name for f in fields(Traits) if f.type in ("float", float))
 
 
 @dataclass
@@ -74,14 +80,19 @@ class State:
     turn: int = 0
     history: list = field(default_factory=list)  # last few openers, to avoid patterns
     voice: dict = field(default_factory=dict)    # voice shading memory: arousal, drift, last cues
+    emotion: str = ""   # optional explicit emotion (avatar/engine name); else inferred from voice levels
 
     @classmethod
     def from_dict(cls, d: dict | None) -> "State":
-        names = {f.name for f in fields(cls)}
-        return cls(**{k: v for k, v in (d or {}).items() if k in names})
+        if not d:
+            return cls()
+        return cls(**{k: v for k, v in d.items() if k in _STATE_FIELDS})
 
 
-_CACHE: dict = {"at": -1e9, "data": {}}
+_STATE_FIELDS = frozenset(f.name for f in fields(State))
+
+
+_CACHE: dict = {"at": -1e9, "data": {}, "traits": {}}
 
 
 def _voice_traits() -> dict:
@@ -91,6 +102,7 @@ def _voice_traits() -> dict:
     if now - _CACHE["at"] > 2.0:
         _CACHE["data"] = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
         _CACHE["at"] = now
+        _CACHE["traits"].clear()
     return _CACHE["data"]
 
 
@@ -98,7 +110,12 @@ def persona_traits(patient: str, overrides: dict | None = None) -> Traits:
     """Traits for a patient, layered: voice_traits.json defaults (Person A) <- the persona entry in
     personas.json (voice, tts_instructions, and the engine's vector once Person B adds it: any key
     named like a Traits field, at top level or under "vector") <- overrides (e.g. live metrics)."""
-    base = _voice_traits().get(patient, {})
+    vt = _voice_traits()
+    if not overrides:
+        cached = _CACHE["traits"].get(patient)
+        if cached is not None:
+            return cached
+    base = vt.get(patient, {})
     persona: dict = {}
     prof = voices.profile(patient) or {}
     auto = {k: prof[k] for k in ("voice", "speed", "age") if k in prof}
@@ -110,7 +127,10 @@ def persona_traits(patient: str, overrides: dict | None = None) -> Traits:
             persona["delivery"] = p["tts_instructions"]
     except KeyError:
         pass
-    return Traits.from_dict({**base, **persona, **auto, **(overrides or {})})
+    t = Traits.from_dict({**base, **persona, **auto, **(overrides or {})})
+    if not overrides:
+        _CACHE["traits"][patient] = t
+    return t
 
 
 def sample_gap(rng: random.Random, scale: float = 1.0) -> int:
@@ -121,12 +141,18 @@ def sample_gap(rng: random.Random, scale: float = 1.0) -> int:
     return round(GAP_Q[-1][1] * scale)
 
 
+@lru_cache(maxsize=32)
+def _lower_tuple(items: tuple[str, ...]) -> tuple[str, ...]:
+    return tuple(j.lower() for j in items)
+
+
 def features(question: str, jargon: list[str] | tuple = ()) -> dict:
     """What about the doctor's turn shapes the reply. The client computes the same three flags with
     the patterns from /api/voice/plan (variants mode), so the logic lives here only."""
     q = question.lower()
+    j_terms = _lower_tuple(jargon) if isinstance(jargon, tuple) else (j.lower() for j in jargon)
     return {"sensitive": bool(SENSITIVE.search(q)), "empathy": bool(EMPATHY.search(q)),
-            "jargon": any(j.lower() in q for j in jargon)}
+            "jargon": any(j in q for j in j_terms)}
 
 
 def update_trust(trust: float, f: dict) -> float:
@@ -203,6 +229,16 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
                         skip=("pace",) if paced else ())
     notes.append("Your voice right now (still clearly the same voice, only slightly changed): "
                  + "; ".join(shade["cues"]) + ".")
+    emo = voices.emotion_of(shade["levels"], sensitive, trust, s.emotion)
+    speed = shade["speed"]
+    if emo:
+        e = voices.catalog()["emotions"][emo]
+        notes.append(e["text"])
+        speed = round(min(voices.REPLY_SPEED[1], max(voices.REPLY_SPEED[0], speed * (1 + 0.5 * (e["speed"] - 1)))), 2)
+    dis = voices.catalog()["disfluency"][voices.disfluency_level(
+        anxiety=t.anxiety, trust=trust, age=t.age, arousal=shade["levels"]["arousal"])]
+    if dis and not any("uh" in c for c in cues[:2]):
+        notes.append(dis)
 
     # Length and guard follow verbosity, openness and current trust.
     talk = 0.5 * t.verbosity + 0.3 * t.openness + 0.2 * trust + rng.uniform(-0.3, 0.3)
@@ -219,9 +255,9 @@ def plan_turn(t: Traits, s: State, question: str = "", jargon: list[str] | tuple
     directive = "DELIVERY FOR THIS REPLY ONLY: " + " ".join(notes)
     hist = (s.history + [opener])[-4:]
     return {"directive": directive, "gap_ms": gap, "opener": opener, "sensitive": sensitive,
-            "speed": shade["speed"], "voice_levels": shade["levels"],
-            "state": asdict(State(trust=trust, last_opener=opener, turn=s.turn + 1, history=hist,
-                                  voice=shade["memory"]))}
+            "speed": speed, "emotion": emo, "voice_levels": shade["levels"],
+            "state": {"trust": trust, "last_opener": opener, "turn": s.turn + 1, "history": hist,
+                      "voice": shade["memory"], "emotion": ""}}
 
 
 def plan_variants(t: Traits, s: State, jargon: list[str] | tuple = (), rng: random.Random | None = None) -> dict:

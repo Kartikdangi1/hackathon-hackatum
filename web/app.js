@@ -208,16 +208,24 @@ function busy(on, mode) {
 const sel = () => ({ patient: $("patient").value, doctor: $("doctor").value });
 
 // ---------- browser speech (no OpenAI key): Web Speech API synthesis + recognition ----------
+// Per-persona pitch/rate and a preferred voice kind; each persona gets a different installed voice.
 const VOICE_STYLE = {
-  downplayer: { pitch: 0.75, rate: 0.95, n: 0 }, anxious: { pitch: 1.15, rate: 1.15, n: 1 },
-  thorough: { pitch: 1.05, rate: 1.0, n: 2 }, rushed: { pitch: 0.95, rate: 1.3, n: 3 },
+  downplayer: { pitch: 0.7, rate: 0.93, g: "male", n: 0 }, anxious: { pitch: 1.1, rate: 1.18, g: "male", n: 1 },
+  thorough: { pitch: 1.1, rate: 1.0, g: "female", n: 0 }, rushed: { pitch: 0.9, rate: 1.3, g: "male", n: 2 },
 };
+const FEMALE_VOICE = /zira|hazel|susan|samantha|victoria|karen|moira|tessa|female|libby|sonia|jenny|aria|google uk english female/i;
+function pickBrowserVoice(st, taken) {
+  const all = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  const want = all.filter((v) => (FEMALE_VOICE.test(v.name) ? "female" : "male") === st.g);
+  const pool = want.length ? want : all;
+  return pool.length ? pool[st.n % pool.length] : null;
+}
 function browserSpeak(text, persona, onstart, kind = "patients") {
   if (!("speechSynthesis" in window) || !text) return Promise.resolve();
   const st = VOICE_STYLE[persona] || { pitch: 1, rate: 1, n: 0 };
   const u = new SpeechSynthesisUtterance(text);
-  const voices = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
-  if (voices.length) u.voice = voices[st.n % voices.length];
+  const bv = pickBrowserVoice(st);
+  if (bv) u.voice = bv;
   u.lang = "en-US"; u.pitch = st.pitch; u.rate = st.rate;
   if (kind === "patients") state.avatar?.notifySpeechSynthesis(u, text);
   else setAvatarPhase("listening");
@@ -344,8 +352,10 @@ async function startLive() {
         state.avatar?.applyServerSpec(plan.avatar);
         renderAvatarHud(plan.avatar);
       }
+      if (plan.speed && !patientTalking) send({ type: "session.update",
+        session: { type: "realtime", audio: { output: { speed: plan.speed } } } });
       state.plans.push({
-        opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust,
+        speed: plan.speed, voice_emotion: plan.emotion, opener: plan.opener, gap_ms: plan.gap_ms, trust: plan.state.trust,
         sensitive: plan.sensitive, emotion: plan.avatar?.emotion,
       });
     }
