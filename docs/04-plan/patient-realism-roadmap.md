@@ -10,8 +10,9 @@ Code: `vip/inner_life.py`, data `vip/data/inner_life.json` (each line cites its 
 `tests/test_inner_life.py`), appended to the live voice prompt in `/api/realtime/session`.
 
 Write the persona as a lived moment in first person, present tense, not as a fact list:
-"You came straight from the depot, your shift starts at two. The stairs up here made your chest go
-tight again; it eased at the top. Your wife texted twice. You would rather be anywhere else."
+"You've come straight from an early shift at the depot. You took the stairs up slowly, half-waiting
+for that band round your chest to come back. It didn't, this time." (An earlier draft had a new
+episode on the stairs; dropped because it would add an event the case does not contain.)
 
 Inner state block, refreshed per turn:
 - **Body**: tiredness, his back (`other_meds`: ibuprofen for his back).
