@@ -64,12 +64,14 @@ The single source of truth for the team. Start with **Challenge** if you are new
 ## 06 Prototype
 - [current-version.md](06-prototype/current-version.md): **start here: what the app does now, key numbers, session timeline, open items**
 - [stress-test.md](06-prototype/stress-test.md): 7 doctor bots (rude, confused, trickster … empathetic) + Haiku doctor agents against the patient engine: results, bugs fixed, limits
+- [demo-emma-script.md](06-prototype/demo-emma-script.md): pitch questions for Emma: trust down, trust up, tier 2 and tier 3 unlocked (verified)
 - [persona-contrast.md](06-prototype/persona-contrast.md): same 8 doctor lines to four chest-pain personas, style markers measured
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
 
 ## 07 Submission
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
-- [pitch-3min.md](07-submission/pitch-3min.md): 3-minute pitch order, script, hooks
+- [pitch-3min.md](07-submission/pitch-3min.md): initial 3-minute pitch order, script, hooks
+- [pitch-masterplan.md](07-submission/pitch-masterplan.md): **full-stack 3-minute pitch choreography, 2-slide design, and complete feature mapping**
 
 ## 08 Setup
 - [openai-budget.md](08-setup/openai-budget.md): keep OpenAI costs down on the $20 credit: platform settings and code guards

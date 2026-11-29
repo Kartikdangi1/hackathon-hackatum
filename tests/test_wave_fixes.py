@@ -163,3 +163,19 @@ def test_patient_never_takes_on_a_wrong_name():
     assert validate.wrong_name("I'm Hannah, and I just want to know.", c)
     for ok in ("I'm Ingrid, actually.", "I'm fine, thanks.", "I'm worried."):
         assert not validate.wrong_name(ok, c), ok
+
+
+def test_emma_pitch_script_drops_then_rises_and_unlocks():
+    """The presentation's 3-turn Emma demo (docs/06-prototype/demo-emma-script.md) must keep working."""
+    case = _case("chest_pain", "overwhelmed")
+    st, trust, unlocked = None, [], []
+    for q in ("Come on, you're wasting my time. Any exertional angina? And do you smoke?",
+              "I'm sorry, that was rude of me. No judgement at all: you said now and then, roughly how many a day?",
+              "I can see you're carrying a lot. What worries you most about this?"):
+        g = engine.turn(case, "overwhelmed", st, q)
+        st = g["state"]
+        trust.append(st["trust"])
+        unlocked.append({a["id"]: a["variant"] for a in g["allowed"]})
+    assert trust[0] < 0.52 and trust[2] > trust[1] > trust[0]
+    assert unlocked[0].get("smoking") == "minimised" and unlocked[1].get("smoking") == "true"
+    assert unlocked[2].get("family_hx") == "true" and unlocked[2].get("ice") == "true"

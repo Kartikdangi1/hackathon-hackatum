@@ -77,6 +77,8 @@ SINCERE = re.compile(r"worr|afraid|scared|\bfear|on your mind|what do you think|
 # Words that point back at the last answer and name no fact of their own.
 TAIL = re.compile(r"\band (for )?(how long|since when)\b|\bwhen (you say|they (mentioned|said))\b[^,?]*")
 REASSURE = re.compile(r"\b(nothing to worry about|nothing serious|you('re| are) (fine|okay|ok|healthy)|basically fine|probably (just|nothing)|it's (just|only) (stress|exhaustion|a muscle|tiredness|anxiety)|don't worry)\b")
+# An empathic statement (not just a question about worries): counts as warm for the tier gates.
+EMPATHIC = re.compile(r"\b(i can see|i can imagine|that must|that sounds|sounds (really )?(hard|difficult|tough|stressful)|carrying a lot|i'?m (so )?sorry|thank you|thanks for|take your time|no judgement|that'?s a lot)\b")
 SOFTENER = re.compile(r"\b(i'?m|i am|we'?re|we are) afraid\b|\bafraid (so|not)\b")
 WORRY = re.compile(r"worr|afraid|scared|\bfear|on your mind|concern")
 _WORD_RE = re.compile(r"[a-z']+")
@@ -334,7 +336,9 @@ def turn(case: dict, patient: str, state: dict | None, question: str, interrupte
     # (vague cover line), never left open: the model then denied real facts ("no weight loss", round 15).
     overflow = [fid for fid, _ in all_touched[cap:]]
     # Two warm questions in a breath are not an interrogation; three, or two cold ones, are.
-    warm_now = bool(WARM.search(q_low))
+    # One notion of warmth: an empathic turn that raised trust also counts for the tier gates (Emma demo:
+    # "I can see you're carrying a lot" earned +0.09 trust but did not count as warm, so the fear stayed locked).
+    warm_now = bool(WARM.search(q_low)) or ("empathy" in why and bool(EMPATHIC.search(q_low)))
     judged = "judgement" in why or ("rapid-fire" in why and (not warm_now or q_low.count("?") > 2))
     st.warm = 0 if judged else st.warm + warm_now
     if warm_now and not judged and WORRY.search(SYMPATHY.sub(" ", q_low)):
