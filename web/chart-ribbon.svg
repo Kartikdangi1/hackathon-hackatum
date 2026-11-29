@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 164" fill="none">
+  <defs>
+    <linearGradient id="ribbon" x1="40" y1="142" x2="526" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e1d4bf" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#96b8a7" stop-opacity=".62"/>
+      <stop offset=".63" stop-color="#a1c7c4" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#cfacd7" stop-opacity=".68"/>
+    </linearGradient>
+    <linearGradient id="opalescence" x1="110" y1="140" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#f5ecdc" stop-opacity=".68"/>
+      <stop offset=".65" stop-color="#e3efee" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#e8c9ee" stop-opacity=".48"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="70" y1="125" x2="515" y2="45" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 154C68 154 98 55 191 45c119-13 151 93 279 66 45-10 77-33 100-57V20c-44 40-93 48-140 41-81-11-114-63-194-54C126 20 79 154 0 154Z" fill="url(#ribbon)" stroke="url(#edge)"/>
+  <path d="M48 152C124 125 173 38 258 40c86 2 123 77 223 49 33-9 62-27 89-50v23c-34 27-67 49-115 55-107 13-140-71-239-57-68 10-118 75-168 92Z" fill="url(#opalescence)" stroke="url(#edge)"/>
+  <path d="M104 121c72-63 111-82 181-63 70 18 115 49 181 27 38-12 71-33 104-57" stroke="url(#edge)"/>
+</svg>

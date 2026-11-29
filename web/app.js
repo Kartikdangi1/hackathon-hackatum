@@ -145,7 +145,10 @@ function renderEhrChart() {
 
   const vitals = mr.vitals || {};
   $("ehr-vitals").innerHTML = Object.entries(vitals)
-    .map(([k, v]) => `<div class="vital-tile"><span>${k}</span><strong>${v}</strong></div>`)
+    .map(([k, v]) => `<div class="vital-tile" data-vital="${encodeURIComponent(k)}"><span class="vital-label">${k}</span><strong>${String(v).replace(
+      /^([+-]?[\d./]+%?)(\s+)([^<]+)$/u,
+      '<span class="vital-value">$1</span>$2<span class="vital-unit">$3</span>',
+    )}</strong></div>`)
     .join("") || `<div class="vital-tile"><span>Vitals</span><strong>Not recorded</strong></div>`;
 
   const fillList = (elId, items, fallback) => {

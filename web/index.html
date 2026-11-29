@@ -9,12 +9,18 @@
 <body>
 <header class="topbar">
   <a class="brand" href="/">
-    <div class="brand-mark">VIP</div>
+    <span class="brand-mark">
+      <svg aria-hidden="true" viewBox="0 0 66 22" fill="none">
+        <path d="M1 12c6 0 7-4 13-4 7 0 11 8 19 8 11 0 12-12 21-12" />
+        <path d="M16 14c6 0 9-11 18-11 12 0 12 10 23 10 4 0 5-1 8-1" />
+      </svg>
+      Anamnesis
+    </span>
     <h1>Virtual Interview Patient <span>Voice-First Clinical History-Taking</span></h1>
   </a>
   <nav class="role-nav" aria-label="Workspace mode">
-    <a class="role-link active" href="/">🩺 Student Call</a>
-    <a class="role-link" href="/teacher">🎓 Teacher Studio &amp; Avatar SDK</a>
+    <a class="role-link active" href="/"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2Z"/></svg> Student Call</a>
+    <a class="role-link" href="/teacher"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M8 15h8"/></svg> Teacher Studio &amp; Avatar SDK</a>
   </nav>
   <div class="header-right">
     <span id="conn-pill" class="mode-pill"><span class="mode-dot"></span><span id="conn-label">Connecting…</span></span>
@@ -31,7 +37,7 @@
           <select id="patient"></select>
         </label>
       </div>
-      <div class="field" style="flex: 0.85 1 170px;">
+      <div class="field">
         <label>Visit difficulty
           <select id="visit">
             <option value="fresh">First visit (standard)</option>
@@ -43,7 +49,7 @@
           </select>
         </label>
       </div>
-      <div class="field" style="flex: 0.6 1 140px;">
+      <div class="field">
         <label>Mode
           <select id="osce" title="OSCE station: 8-minute timer, no hints, examiner sheet in the debrief">
             <option value="">Practice (coach on)</option>
@@ -90,11 +96,11 @@
       </div>
 
       <div class="call-actions">
-        <button id="live">📹 Start Video Call</button>
-        <button id="stop" disabled>✓ Finish Call</button>
-        <button id="auto" title="Watch an AI medical student interview this patient">▶ Auto Demo</button>
-        <button id="btn-finish-debrief" class="btn-secondary" type="button" title="Submit your diagnosis and view end-of-call debrief">✓ Diagnose</button>
-        <button id="save" title="Save consultation log for evaluation">Save</button>
+        <button id="live"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h13v12H3Zm13 4 5-3v10l-5-3"/></svg> Start Video Call</button>
+        <button id="stop" disabled><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15c0-5 18-5 18 0v3h-5v-3a12 12 0 0 0-8 0v3H3Z"/></svg> Finish Call</button>
+        <button id="auto" title="Watch an AI medical student interview this patient"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4v16l13-8Z"/></svg> Auto Demo</button>
+        <button id="btn-finish-debrief" class="btn-secondary" type="button" title="Submit your diagnosis and view end-of-call debrief"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v5a5 5 0 0 0 10 0V4m-10 0h2m6 0h2M9 14v2a4 4 0 0 0 8 0v-2m4-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> Diagnose</button>
+        <button id="save" title="Save consultation log for evaluation"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4Z"/></svg> Save</button>
       </div>
       <button id="ptt" hidden>Hold Space (or press here) to talk</button>
 
@@ -162,9 +168,9 @@
       <!-- Transcript tab hidden for the final submission (the pane stays in the page: the app still writes to it).
       <button class="tab-btn" type="button" data-tab="pane-chat">💬 Transcript</button>
       -->
-      <button class="tab-btn active" type="button" data-tab="pane-ehr">🏥 Patient Chart</button>
-      <button class="tab-btn" type="button" data-tab="pane-coach">📋 Coach <span id="facts-badge" class="tab-count">0/0</span></button>
-      <button class="tab-btn" type="button" data-tab="pane-metrics">📊 Metrics</button>
+      <button class="tab-btn active" type="button" data-tab="pane-ehr"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 3h6v5H9Zm0 10h6m-6 4h4"/></svg> Patient Chart</button>
+      <button class="tab-btn" type="button" data-tab="pane-coach"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-5-5m2 7a4 4 0 1 1-4-4m0 4 7-7m0 0v3m0-3h-3"/></svg> Coach <span id="facts-badge" class="tab-count">0/0</span></button>
+      <button class="tab-btn" type="button" data-tab="pane-metrics"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20v-5h4v5Zm7 0v-9h4v9Zm7 0V5h4v15Z"/></svg> Metrics</button>
     </div>
 
     <!-- Tab 1: Live Conversation + Text Fallback -->
@@ -185,6 +191,7 @@
     <!-- Tab 2: Pre-Visit Patient Chart (EHR) & Live Extracted History -->
     <div id="pane-ehr" class="tab-pane active">
       <div class="ehr-banner">
+        <p class="ehr-overview">Patient Overview</p>
         <div class="ehr-banner-top">
           <strong id="ehr-patient-title">Patient Chart</strong>
           <span class="diff-tag standard">Pre-Visit EHR</span>
@@ -192,38 +199,38 @@
         <p id="ehr-triage">Loading triage summary…</p>
       </div>
       <div class="vitals-grid" id="ehr-vitals"></div>
-      <div class="ehr-section">
-        <h4>Prior Diagnoses</h4>
+      <div class="ehr-section ehr-history">
+        <h4><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v5a5 5 0 0 0 10 0V4m-10 0h2m6 0h2M9 14v2a4 4 0 0 0 8 0v-2m4-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg> Prior Diagnoses</h4>
         <ul id="ehr-dx"></ul>
       </div>
-      <div class="ehr-section">
-        <h4>Medications on File</h4>
+      <div class="ehr-section ehr-history">
+        <h4><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 20a4.2 4.2 0 0 1-6-6L14 2a4.2 4.2 0 0 1 6 6Zm1-13 6 6"/></svg> Medications on File</h4>
         <ul id="ehr-meds"></ul>
       </div>
-      <div class="ehr-section">
-        <h4>Past Labs &amp; Allergies</h4>
+      <div class="ehr-section ehr-history">
+        <h4><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M8 15h8"/></svg> Past Labs &amp; Allergies</h4>
         <ul id="ehr-labs"></ul>
         <p id="ehr-allergies" style="margin-top:6px;color:var(--warn);font-weight:500;"></p>
       </div>
-      <div class="ehr-section">
-        <h4>Previous Clinic Notes</h4>
+      <div class="ehr-section ehr-history">
+        <h4><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Zm8 0v5h4m-9 4h6m-6 4h6"/></svg> Previous Clinic Notes</h4>
         <ul id="ehr-visits"></ul>
       </div>
       <div class="ehr-section ehr-live">
-        <h4>Today's Encounter · Elicited History (Live)</h4>
+        <h4><span>Today's Encounter</span> Elicited History (Live)</h4>
         <ul id="ehr-elicited">
           <li style="color:var(--quiet);">No history elicited yet — ask the patient open questions to document today's encounter.</li>
         </ul>
       </div>
-      <div class="ehr-section">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <div class="ehr-section ehr-export">
+        <div class="ehr-export-head">
           <h4 style="margin:0;">📄 Export Clinical Note (Avelios EHR)</h4>
           <div style="display:flex;gap:4px;">
             <button type="button" id="note-fmt-sbar" class="mini-pill-btn active" style="padding:3px 9px;font-size:11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(45,212,191,0.35);">SBAR</button>
             <button type="button" id="note-fmt-soap" class="mini-pill-btn" style="padding:3px 9px;font-size:11px;border-radius:999px;background:var(--panel-soft);color:var(--ink-soft);border:1px solid var(--line);">SOAP</button>
           </div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <div class="ehr-export-actions">
           <button type="button" id="btn-gen-note" class="btn-secondary" style="padding:6px 11px;font-size:12px;">✨ Generate Note</button>
           <button type="button" id="btn-copy-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>📋 Copy</button>
           <button type="button" id="btn-dl-note" class="btn-ghost" style="padding:6px 11px;font-size:12px;" disabled>⬇ Download .md</button>

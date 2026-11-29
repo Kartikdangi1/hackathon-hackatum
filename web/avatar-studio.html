@@ -75,10 +75,10 @@
     flex: 1;
     padding: 11px 16px;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent), #22c55e);
-    color: #04211b;
+    background: var(--action-gradient);
+    color: var(--on-accent);
     font-size: 14px;
-    box-shadow: 0 6px 20px rgba(45, 212, 191, 0.22);
+    box-shadow: var(--button-shadow);
   }
   .stage-cta .save-roster {
     padding: 11px 15px;
@@ -91,8 +91,8 @@
 
   /* Difficulty Randomizer Hero Box */
   .randomizer-box {
-    background: linear-gradient(145deg, rgba(45, 212, 191, 0.10), rgba(96, 165, 250, 0.08));
-    border: 1px solid rgba(45, 212, 191, 0.30);
+    background: linear-gradient(145deg, var(--accent-soft), var(--panel));
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     padding: 16px;
     margin-bottom: 18px;
@@ -114,7 +114,7 @@
     padding: 9px 16px;
     border-radius: 999px;
     background: var(--accent);
-    color: #05221e;
+    color: var(--on-accent);
     font-weight: 700;
     font-size: 13px;
     white-space: nowrap;
@@ -130,7 +130,7 @@
     text-align: left;
     padding: 11px 12px;
     border-radius: var(--radius-sm);
-    background: rgba(12, 18, 32, 0.72);
+    background: var(--panel);
     border: 1px solid var(--line);
     color: var(--ink);
     display: flex;
@@ -138,10 +138,10 @@
     gap: 4px;
     cursor: pointer;
   }
-  .diff-card:hover { border-color: var(--line-strong); background: rgba(20, 30, 52, 0.9); }
+  .diff-card:hover { border-color: var(--line-strong); background: var(--panel-soft); }
   .diff-card.active {
     border-color: var(--accent);
-    background: rgba(45, 212, 191, 0.14);
+    background: var(--accent-soft);
     box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25);
   }
   .diff-card strong { font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
@@ -254,12 +254,12 @@
   /* SDK & 3D Lab */
   .code-wrap { position: relative; margin: 8px 0 14px; }
   .code-box {
-    background: #080d1a;
+    background: var(--input);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
     font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
-    color: #cfe3ff;
+    color: var(--ink);
     white-space: pre-wrap;
     word-break: break-word;
     margin: 0;
@@ -316,7 +316,7 @@
   .cert-report table { width: 100%; border-collapse: collapse; margin-top: 8px; }
   .cert-report th, .cert-report td { text-align: left; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
   .cert-report .bad { color: var(--danger, #f87171); font-weight: 700; }
-  .cert-report .ok { color: #34d399; font-weight: 700; }
+  .cert-report .ok { color: var(--accent); font-weight: 700; }
   .cert-report details { margin-top: 6px; }
   .cert-report pre { white-space: pre-wrap; font-size: 11.5px; max-height: 220px; overflow: auto; }
   .fact-row-card {
@@ -351,12 +351,18 @@
 <body>
 <header class="topbar">
   <a class="brand" href="/">
-    <div class="brand-mark">VIP</div>
+    <span class="brand-mark">
+      <svg aria-hidden="true" viewBox="0 0 66 22" fill="none">
+        <path d="M1 12c6 0 7-4 13-4 7 0 11 8 19 8 11 0 12-12 21-12" />
+        <path d="M16 14c6 0 9-11 18-11 12 0 12 10 23 10 4 0 5-1 8-1" />
+      </svg>
+      Anamnesis
+    </span>
     <h1>Virtual Interview Patient <span>Teacher Studio &amp; Avatar Builder SDK</span></h1>
   </a>
   <nav class="role-nav" aria-label="Workspace mode">
-    <a class="role-link" href="/">🩺 Student Call</a>
-    <a class="role-link active" href="/teacher">🎓 Teacher Studio &amp; Avatar SDK</a>
+    <a class="role-link" href="/"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2Z"/></svg> Student Call</a>
+    <a class="role-link active" href="/teacher"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M8 15h8"/></svg> Teacher Studio &amp; Avatar SDK</a>
   </nav>
   <div class="header-right">
     <button id="top-launch-btn" type="button" class="btn-random" style="padding:7px 14px;">🎙️ Launch Student Call →</button>
