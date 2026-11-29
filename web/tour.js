@@ -2,7 +2,7 @@
 // F8 = next section, Shift+F8 = previous; F8 after the last section ends the tour, opens the patient chart
 // and starts the video call.
 // F8 types nothing and has no browser default (only while DevTools is paused), so it never interferes
-// with the app. Order: patient video -> patient dropdown (opened) -> switch to Emma -> patient chart -> doctor coach -> trust vector.
+// with the app. Order: patient video -> patient dropdown (opened) -> Nadia -> Emma -> patient chart -> doctor coach -> trust vector.
 (() => {
   const STEPS = [
     { title: "Live patient video", sub: "3D avatar, real-time voice and lip-sync",
@@ -10,9 +10,10 @@
       zoom: 1.03 },
     { title: "Patient scenarios", sub: "Every available persona and case, one click away",
       target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, dropdown: true },
-    { title: "Meet the patients", sub: "Same engine, a different person each time",
-      target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, switchTo: "overwhelmed",
-      passBy: "sceptical" },   // Nadia Patel, 29F loads first (face + voice), then Emma
+    { title: "Another patient", sub: "Same engine, a different person",
+      target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, switchTo: "sceptical" },
+    { title: "Switching to Emma", sub: "Same engine, a different person",
+      target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, switchTo: "overwhelmed", finalSwitch: true },
     { title: "Patient chart", sub: "Pre-visit record, like a real hospital chart",
       target: () => document.querySelector(".companion-card"), tab: "pane-ehr", zoom: 1.02 },
     { title: "Doctor coach", sub: "Locked secrets: each right question unlocks one",
@@ -116,6 +117,7 @@
     const target = step.target();
     if (!target) return;
     const my = ++token;
+    lastPlace = null;                            // a scroll before the first place() must not redraw the old step
     step._cap = null;
     const later = (fn, ms) => setTimeout(() => { if (my === token) fn(); }, ms);
     unzoom();
@@ -140,7 +142,7 @@
         return final ? `Switched to ${who.split(" ")[0]}<small>New persona, voice and face, same engine</small>`
                      : `${who}<small>Every patient is a different person</small>`;
       };
-      const stops = [step.passBy, step.switchTo].filter((v) => v && idxOf(v) >= 0);
+      const stops = [step.switchTo].filter((v) => v && idxOf(v) >= 0);
       const STOP = 3800;                           // ms per pass-by stop: select, then ~2.5 s on the new face
       const hover = (idx) => {
         const b = list?.children[idx];
@@ -149,7 +151,7 @@
         b.scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
       stops.forEach((v, k) => {
-        const t = k * STOP, idx = idxOf(v), final = k === stops.length - 1;
+        const t = k * STOP, idx = idxOf(v), final = !!step.finalSwitch;
         later(() => {                              // back to the dropdown with the list open
           step._cap = null;
           if (zoomed && zoomed !== target) { unzoom(); target.classList.add("vip-zoom"); target.style.transform = `scale(${step.zoom || 1})`; zoomed = target; }
