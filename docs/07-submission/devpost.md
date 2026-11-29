@@ -13,53 +13,60 @@ Anamnesis: The Patient Who Won't Tell You Everything
 ```
 Alternatives: `VIP: A Virtual Patient That Never Breaks Character` · `Thomas: Your 11 pm Practice Patient`
 
-**Elevator pitch** (max 200 chars; 196 used):
+**Elevator pitch** (max 200 chars; 190 used):
 ```
-A voice-first virtual patient for history-taking practice. It hides facts until you ask the right way, never contradicts itself, pushes back on leading questions, and proves it across many runs.
+A voice-first virtual patient with a 3D face. She hides facts until you earn her trust, never invents one, and lives with your mistakes afterwards. 0/60 fact leaks under hostile questioning.
 ```
 
-**Thumbnail:** 3:2 JPG/PNG, max 5 MB. TODO: screenshot of the live voice screen or a simple title card.
+**Thumbnail:** 3:2. Use `docs/06-prototype/architecture-visual/assets/emma-call.png` or a crop of
+`vip-architecture.png`.
 
-## Step 3 · Project details
-**About the project** (Markdown; placeholder is allowed for registration, final by Sunday 10:00):
+## Step 3 · Project details (FINAL, 2026-11-29)
+**About the project:**
 ```markdown
 ## Inspiration
-Medical students practise history-taking with trained actors: one actor, many students, a handful of 20-minute slots. Avelios asked for a patient that is always ready to talk, at 11 pm, with no one watching. Our question: what makes a simulated patient feel *real*? Real patients don't recite their chart. They say "it's probably nothing", minimise their smoking, forget their tablets, and only mention that their father died of a heart attack when they trust you.
+Medical students practise history-taking on trained actors: one actor, many students, a handful of slots. Avelios asked for a patient who is always ready to talk, at 11 pm, with no one watching. Every AI patient we tried said: "Doctor, I have chest pain radiating to my left arm, I smoke 20 a day and my dad died at 58." Real patients say: "It's probably nothing." So we built a patient who makes you earn the history.
 
 ## What it does
-- **Talk to Thomas by voice.** A 58-year-old bus driver with chest tightness on the stairs. Low-latency speech in and out; you can interrupt him.
-- **Facts only on request.** 17 facts in three tiers: surface facts come with the right question, sensitive ones start minimised ("now and then" = 20 a day for 30 years), and his hidden fear only comes out with warmth.
-- **Same disease, different person.** A dry-humoured downplayer and an anxious catastrophiser share one case file, so judges can hear the same history told two ways.
-- **Lay language.** He doesn't know "angina" or "dyspnoea" and will ask what you mean.
-- **Auto mode.** An AI doctor persona (thorough or rushed and jargon-heavy) interviews the patient with two voices, which feeds our evaluation.
-- **Live panels.** Latency (P50/P95) and which facts have been disclosed.
+- **Video call with a patient.** A live 3D face (built from one portrait, lip-synced on every word) and a real voice you can interrupt. Or type, if the room is loud.
+- **Trust decides what she tells you.** Every case is a ledger of facts in three tiers. Surface facts come with the right question; sensitive ones start minimised ("now and then" = 20 a day); the deepest fear only comes out with warmth. Rush or judge her and trust drops: she clams up, warns you, and eventually walks out.
+- **Same disease, different person.** Seven personas share the engine. Thomas, 58, downplays with dry humour and asks if he can still drive Monday; Emma, 45, apologises, talks more and worries who would mind the kids.
+- **She lives with your mistakes.** After the visit you enter a diagnosis and plan and see her next 72 hours: if you never asked about adherence, she keeps skipping her tablets; if you gave no safety-netting, she would "sleep off" chest pain at rest.
+- **Built for a hospital.** Import a real FHIR R4 record, get a de-identified patient twin, certified by adversarial AI doctors before any student sees it. After the visit: Calgary-Cambridge grading, OSCE marking, a SPIKES bad-news visit, a scribe check, and the history exported back as FHIR.
+- **For teachers.** Teacher Studio builds a new case and persona; a presenter-ready coach panel shows which secrets are still locked.
 
 ## How we built it
-FastAPI backend and a single static web page. Live voice runs browser-to-model over WebRTC with OpenAI's realtime speech API and a short-lived key, so no audio passes through our server. Auto and text modes use a chat model plus expressive TTS with per-persona emotion instructions. The case file is the single source of truth; the patient prompt is generated from it. We mapped 1,624 papers across 29 research areas (patient simulation, sycophancy, turn-taking, LLM-judge reliability…) with our open-source literature tool Eidothea to find what is already solved and what isn't.
+FastAPI in one Docker container and a static web client. Live voice runs browser-to-model over WebRTC on OpenAI `gpt-realtime` with a short-lived key; text turns, the certification judge and grading use `gpt-4.1-mini`. The 3D avatar is Three.js on an ARKit rig (52 blendshapes, 15 visemes) with a face baked from one AI portrait. The core is our own **patient engine** in Python: a fact gate (three trust tiers with thresholds), a trust vector (rapport, safety, clarity) moved by empathy, jargon, judgement and interruptions, and a **validator** that checks every reply before it is spoken (numbers, false denials, invented people, wrong names) and repairs it. The case ledger is the single source of truth: the model never sees a hidden fact until the gate releases it. Visit memory carries trust into the next visit.
 
 ## Challenges we ran into
-- LLMs are trained to be agreeable, which is the opposite of a real patient: they accept false premises and volunteer everything.
-- Keeping facts consistent 15 minutes into a conversation.
-- Latency and turn-taking in a loud hackathon room.
+- LLMs are trained to be agreeable: they accept false premises and volunteer everything. A single prompt leaked hidden facts 36 times out of 60 under hostile questioning.
+- Keeping a patient consistent 15 minutes in, across voice and text, without her inventing numbers or relatives.
+- Making two patients with the same disease feel like two different people.
+- Lip-sync that matches the words, in real time, in a browser.
 
 ## Accomplishments that we're proud of
-TODO after testing: measured latency, consistency and leak rates over many runs.
+- **0 / 60** premature fact leaks with our fact gate (vs **36 / 60** for a single prompt).
+- **10 / 10** real Synthea FHIR records turned into certified patient twins.
+- Waves of adversarial AI doctors (rude, confused, trickster, checklist, dumb, warm) against every persona: contradictions and hallucinations driven to zero, with every log autosaved.
+- Personality you can measure: same case, 5.5 vs 15 words per turn between personas; turn timing grounded in 57 real GP consultations (PriMock57, 517 ms gaps).
+- 156 automated tests, all offline.
 
 ## What we learned
-Personality plus selective disclosure is already in the literature (e.g. Patients With Personality, 2026). What is still missing is a voice-first patient whose consistency is *measured*, not assumed.
+Personality and selective disclosure alone are not new. What makes a simulated patient trustworthy as a teaching tool is control *outside* the model: a gate that decides what she may say and a validator that checks what she did say. And a patient feels real when your mistakes have consequences.
 
 ## What's next for Anamnesis
-A fact validator outside the model, a write-once memory of everything the patient has said, an evaluation harness with confidence intervals, post-visit consequences, and a debrief that lets students rewind a turn and try again.
+Rewind-and-retry debriefs, more specialties and languages, a multi-patient OSCE circuit, and running inside the Avelios hospital OS so every practice session also benchmarks the clinical AI scribe.
 ```
 
 **Built with** (tags, max 25):
-`python` `fastapi` `uvicorn` `javascript` `html5` `css3` `webrtc` `openai` `openai-realtime-api` `gpt-4o-mini-tts` `httpx` `pytest` `playwright` `arxiv` `semantic-scholar`
+`python` `fastapi` `uvicorn` `docker` `javascript` `html5` `css3` `three.js` `webrtc` `openai` `gpt-realtime` `gpt-4.1-mini` `gpt-4o-mini-tts` `gpt-4o-mini-transcribe` `fhir` `synthea` `pytest` `playwright`
 
-**"Try it out" links:** https://github.com/Kartikdangi1/hackathon-hackatum (make sure the branch is merged or linked before judging).
+**"Try it out" links:** https://github.com/Kartikdangi1/hackathon-hackatum (branch `final-submission`).
 
-**Video demo link:** TODO: record the backup demo video (the slides ask for one) and upload to YouTube (unlisted).
+**Video demo link:** upload the 2026-11-29 recording (or a re-take under 3:00) to YouTube, unlisted.
 
-**Image gallery:** TODO: live voice screen, persona contrast, metrics dashboard, architecture diagram (3:2).
+**Image gallery (3:2):** `docs/06-prototype/architecture-visual/vip-architecture.png` (architecture),
+`assets/emma-call.png` (live call), the clay → live strip, the results screen (post-visit world).
 
 ## Step 4 · Additional info
 - **Sponsor / Special Prizes:** Avelios. Up to two sponsors are allowed if the project fits both challenges; we have no second challenge identified (open question). Do not pick Wildtrack (it is exclusive).
