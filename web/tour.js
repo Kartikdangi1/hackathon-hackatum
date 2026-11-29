@@ -1,5 +1,6 @@
 // Presenter spotlight tour for the student screen.
-// F8 = next section, Shift+F8 = previous; F8 after the last section ends the tour.
+// F8 = next section, Shift+F8 = previous; F8 after the last section ends the tour, opens the patient chart
+// and starts the video call.
 // F8 types nothing and has no browser default (only while DevTools is paused), so it never interferes
 // with the app. Order: patient video -> patient dropdown (opened) -> switch to Emma -> patient chart -> doctor coach -> trust vector.
 (() => {
@@ -169,6 +170,14 @@
     i = -1;
   }
 
+  // Final F8: close the tour, leave only the patient chart open on the right and start the video call.
+  function finale() {
+    end();
+    document.querySelector('.tab-btn[data-tab="pane-ehr"]')?.click();
+    const live = document.getElementById("live");
+    if (live && /start/i.test(live.textContent)) setTimeout(() => live.click(), 400);
+  }
+
   window.addEventListener("keydown", (e) => {
     if (e.key !== "F8") return;
     e.preventDefault();
@@ -177,7 +186,7 @@
       if (i <= 0) return end();
       i -= 1;
     } else {
-      if (i >= STEPS.length - 1) return end();
+      if (i >= STEPS.length - 1) return finale();
       i += 1;
     }
     show(i);
