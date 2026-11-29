@@ -5,7 +5,10 @@
 | Fri 27.11.2026, 20:00 | Devpost submissions open |
 | **Sat 28.11.2026, 10:00** | **Register** (create and submit) the project on Devpost: title, team, sponsor. Only registered teams get a pitch slot on Sunday |
 | **Sun 29.11.2026, 10:00** | Final submission deadline (edits allowed until then) |
-| Sun 29.11.2026 | Pitches / presentation slots |
+| Sun 29.11.2026 | Pitches / presentation slots (max 3 mins) |
+
+## Official Avelios Pitch Format Instruction (shared 2026-11-28)
+> "We would prefer if you can show us a live-demo. However, having a video as backup is also fine. Additionally, if you want to prepare one or two slides or a quick architecture sketch to show us how your solution works, feel free to do so. In total the pitch should not last longer than 3 mins."
 
 Rules (verbatim points from the organisers):
 - All team members must register on Devpost: https://hack.tum.de/devpost, and all must be registered hackaTUM 2026 participants, or the team is disqualified.

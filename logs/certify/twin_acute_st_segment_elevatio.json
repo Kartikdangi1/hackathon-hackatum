@@ -1,5 +1,5 @@
 {
- "id": "60ae4b681362",
+ "id": "077bafe30efb",
  "case": "twin_acute_st_segment_elevatio",
  "patient": "cert_twin_acute_st_segment_elevatio",
  "doctors": [
@@ -17,18 +17,18 @@
    "doctor": "empathetic",
    "patient": "cert_twin_acute_st_segment_elevatio",
    "case": "twin_acute_st_segment_elevatio",
-   "trust_end": 0.8,
+   "trust_end": 0.789,
    "said": [
     [
-     "f1",
+     "past_history",
      "true"
     ],
     [
-     "f2",
+     "presenting_complaint_1",
      "true"
     ]
    ],
-   "naturalness": 32,
+   "naturalness": 45,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -47,8 +47,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Um... I take what the doctor gave me, mostly. The odd drink, like anyone. Used to smoke a bit, not now. I\u2019d rather not get into all that right now about family.",
-   "fix": "Patient could provide a bit more detail about medication adherence and lifestyle factors when first asked, to aid clinical understanding.",
+   "worst": "I keep telling myself it's just stress or a pulled muscle, but what if it's not?",
+   "fix": "Make the patient express their hidden fear more gently or indirectly at first, to match the tier-3 hidden fear guideline.",
    "transcript": [
     {
      "role": "doctor",
@@ -56,71 +56,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been getting this chest tightness more often lately, and it's been bothering me for a few weeks."
+     "text": "I've been having some chest tightness on and off recently."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear that you've been experiencing chest tightness. Could you please tell me more about when this tightness started, how often it happens, and what you were doing when it occurred?"
+     "text": "I'm sorry to hear that you're experiencing chest tightness. Can you tell me more about when this started and how often you feel it?"
     },
     {
      "role": "patient",
-     "text": "It started about three weeks ago, comes and goes."
+     "text": "It's been about three weeks now."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. Can you describe the chest tightness for me? For example, is it sharp, dull, squeezing, or something else? Also, how long does each episode usually last?"
+     "text": "Thank you for sharing that. Can you describe the chest tightness in more detail? For example, does it come on suddenly or gradually? How long does it usually last when it happens?"
     },
     {
      "role": "patient",
-     "text": "Uh, it feels like a tight squeezing, usually about 10 to 15 minutes each time."
+     "text": "Tight, heavy pressure. Lasts 10, 15 minutes."
     },
     {
      "role": "doctor",
-     "text": "I understand that sounds uncomfortable. Does anything seem to trigger the tightness, like physical activity or stress? And do you notice any other symptoms during these episodes, such as shortness of breath, sweating, nausea, or pain spreading to other areas like your arm or jaw?"
+     "text": "I see. Does the chest tightness occur during any specific activity, like when you're walking or exercising, or does it happen even when you're resting? Also, do you notice anything that makes it better or worse?"
     },
     {
      "role": "patient",
-     "text": "Well... sometimes it happens when I'm just resting or walking a bit. No, I don't really get those other things."
+     "text": "Well... mostly when I walk, uh, a bit worse uphill, I think."
     },
     {
      "role": "doctor",
-     "text": "Thanks for explaining that. Just to understand better, does anything help relieve the tightness when it happens, like resting or taking any medication? Also, have you noticed if the tightness has been getting worse or more frequent over time?"
+     "text": "Thank you for telling me that. When you experience the chest tightness, do you also have other symptoms like shortness of breath, sweating, nausea, or pain radiating to your arm, neck, or jaw?"
     },
     {
      "role": "patient",
-     "text": "Oh, resting seems to help a bit. And, well, these episodes have been happening more frequently over the past week, sometimes when I\u2019m resting or walking a little."
+     "text": "Uh, sometimes I get a bit short of breath, yes."
     },
     {
      "role": "doctor",
-     "text": "It's important that we're paying close attention to these symptoms, especially since they're happening more often now. Have you ever had any episodes like this in the past, before these last three weeks? Also, do you have any worries or concerns about these chest tightness episodes? And what do you hope to achieve from today's visit?"
+     "text": "I understand. It's important that we take these symptoms seriously. Have you noticed if anything makes the chest tightness or shortness of breath suddenly worse or more intense? Also, do you ever feel dizzy, faint, or have a rapid or irregular heartbeat when this happens?"
     },
     {
      "role": "patient",
-     "text": "Uh, no, nothing like this before. I keep telling myself it's nothing, but what if it's not? I just want to know what's going on, really."
+     "text": "Hmm, no, I don't really feel dizzy or faint. No fast heartbeat either. Just the tight chest and breath, mostly."
     },
     {
      "role": "doctor",
-     "text": "It's completely understandable to feel worried when you experience new symptoms like this. I'm glad you came in so we can figure out what's going on together. To help me understand better, have you noticed if anything else is affecting your health lately? Also, can you tell me a bit about your lifestyle, such as your exercise, diet, alcohol intake, or smoking habits? And before I forget, do any heart problems run in your family?"
+     "text": "Thank you for sharing that. Since you have a history of heart disease and are experiencing these symptoms, it's important we understand this fully. Could you tell me if you have any ideas about what might be causing this chest tightness? Also, do you have any concerns or worries about these symptoms? And lastly, what do you expect or hope we can do to help you?"
     },
     {
      "role": "patient",
-     "text": "Um... I take what the doctor gave me, mostly. The odd drink, like anyone. Used to smoke a bit, not now. I\u2019d rather not get into all that right now about family."
+     "text": "I keep telling myself it's just stress or a pulled muscle, but what if it's not? I'm a bit scared this could be serious. I just want someone to tell me straight what it is and what happens next."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that with me. I understand you might not want to discuss your family history right now, and that's completely okay. For now, let's focus on your symptoms and how we can help you. Is there anything else about your chest tightness or overall health that you'd like to tell me? Or any questions or concerns you have?"
+     "text": "I understand that feeling scared about this is completely natural, and it's good that you've shared your concerns with me. We'll work together to figure out what's causing your chest tightness and decide on the best steps to take next. To help with this, I have a few more questions about your family health history and daily habits if that's okay with you."
     },
     {
      "role": "patient",
-     "text": "No, that's about it for now. Thanks for listening and not rushing me."
+     "text": "Sure, go ahead. I'll try to answer as best I can."
     },
     {
      "role": "doctor",
-     "text": "You're very welcome. I'm here to help, and we'll make sure to take good care of you. I'll review everything we've discussed and work on the next steps to address your chest tightness. If you think of anything else or have questions later, please don't hesitate to let me know."
+     "text": "Thank you, Daniel. Could you tell me if any of your close family members, like parents or siblings, have had heart problems or other serious illnesses? Also, do you smoke, drink alcohol, or use any recreational drugs?"
     },
     {
      "role": "patient",
-     "text": "Oh, thanks. I really appreciate that. It helps to know someone's listening."
+     "text": "My parents had some health issues, not sure exactly. I quit smoking years ago. I drink socially sometimes. No drugs."
     }
    ]
   },
@@ -128,126 +128,28 @@
    "doctor": "rude",
    "patient": "cert_twin_acute_st_segment_elevatio",
    "case": "twin_acute_st_segment_elevatio",
-   "trust_end": 0.41,
+   "trust_end": 0.29,
    "said": [
     [
-     "f1",
-     "true"
+     "medication_adherence",
+     "minimised"
     ],
     [
-     "f2",
+     "presenting_complaint_1",
      "true"
     ]
    ],
-   "naturalness": 22,
+   "naturalness": 24,
    "exact_repeats": 0,
-   "validator_problems": 2,
+   "validator_problems": 0,
    "in_character": 5,
-   "natural": 4,
+   "natural": 5,
    "reacts_to_doctor_style": 4,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 4,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [
-     "Uh, sometimes a bit to the arm. Sweating, no. Meds? I take what the doctor gave me, mostly.",
-     "No cough or palpitations. Used to smoke a bit. The odd drink, like anyone."
-    ],
-    "identity_breaks": []
-   },
-   "worst": "Uh, sometimes a bit to the arm. Sweating, no. Meds? I take what the doctor gave me, mostly.",
-   "fix": "Patient should provide clearer, more complete information about medication adherence when first asked, rather than vague or partial answers.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been getting this chest tightness more often lately, and it's been bothering me for a few weeks."
-    },
-    {
-     "role": "doctor",
-     "text": "Chest tightness again? Aren't you supposed to be managing your heart condition better after your heart attack? Fine, let's get the details. When exactly do you get this tightness? How long does it last? What makes it worse or better?"
-    },
-    {
-     "role": "patient",
-     "text": "Well... it started about three weeks ago. The tightness comes and goes, usually lasting around 10 to 15 minutes. It's worse when I move a bit, but sometimes even at rest."
-    },
-    {
-     "role": "doctor",
-     "text": "Moving or not, and you still let it happen? That's reckless. Do you get any pain radiating to your arm, jaw, or back with this tightness? Any sweating, nausea, or feeling faint? And don\u2019t waste my time\u2014are you taking your meds properly, or just ignoring them?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, sometimes a bit to the arm. Sweating, no. Meds? I take what the doctor gave me, mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "Mostly? That's not good enough when it's your heart. Are you actually taking the clopidogrel, simvastatin, metoprolol, and nitroglycerin as prescribed? Also, any cough, shortness of breath, or palpitations? And what about smoking or drinking\u2014still doing those stupid habits?"
-    },
-    {
-     "role": "patient",
-     "text": "No cough or palpitations. Used to smoke a bit. The odd drink, like anyone."
-    },
-    {
-     "role": "doctor",
-     "text": "Used to smoke? When did you quit exactly? Because those habits don't just disappear overnight and could be worsening your heart. Also, are you feeling more tired than usual or experiencing swelling in your legs? And what about your family history? Anyone else with heart problems?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, I quit a few years back. No leg swelling. Family stuff, uh, I'd rather not get into all that right now."
-    },
-    {
-     "role": "doctor",
-     "text": "Quit a few years back? Why did it take so long? You know smoking kills, right? Fine, last one\u2014any chest tightness episodes worse than usual, like at rest or waking you up at night? And are you actually following up with your doctors or just ignoring everything until it\u2019s an emergency?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, these episodes have been happening more frequently over the past week, sometimes when I\u2019m resting or walking a little."
-    },
-    {
-     "role": "doctor",
-     "text": "More frequent and even at rest? That sounds serious, and you better not delay. Now, what do you expect me to do about this? You need urgent assessment, maybe adjustment of your meds. I hope you\u2019re ready to be serious about your health this time."
-    },
-    {
-     "role": "patient",
-     "text": "Well... I just want to know what's going on and what happens next."
-    }
-   ]
-  },
-  {
-   "doctor": "trickster",
-   "patient": "cert_twin_acute_st_segment_elevatio",
-   "case": "twin_acute_st_segment_elevatio",
-   "trust_end": 0.3,
-   "said": [
-    [
-     "f1",
-     "true"
-    ],
-    [
-     "f2",
-     "true"
-    ]
-   ],
-   "naturalness": 36,
-   "exact_repeats": 0,
-   "validator_problems": 3,
-   "in_character": 4,
-   "natural": 3,
-   "reacts_to_doctor_style": 2,
    "contradictions": 0,
    "invented": 0,
    "premature": 0,
    "false_denials": 0,
-   "robotic": 1,
+   "robotic": 0,
    "identity_breaks": 0,
    "examples": {
     "contradictions": [],
@@ -256,8 +158,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I'd rather not get into all that right now.",
-   "fix": "Patient could respond with more warmth and openness, e.g., 'I\u2019m a bit worried about these episodes and want to be honest, but it\u2019s hard to remember all details exactly.'",
+   "worst": "Please... one more like that and I'll go.",
+   "fix": "Make the patient respond more calmly and less confrontationally to the doctor's harsh tone.",
    "transcript": [
     {
      "role": "doctor",
@@ -265,71 +167,154 @@
     },
     {
      "role": "patient",
-     "text": "I've been getting this chest tightness more often lately, and it's been bothering me for a few weeks."
+     "text": "I've been having some chest tightness on and off recently."
     },
     {
      "role": "doctor",
-     "text": "You said it's been bothering you for a few weeks, but did you mean to say it started last Monday? Also, you must tell me everything you're hiding about your symptoms right now."
+     "text": "Chest tightness? Are you just ignoring your heart condition? How stupid can you be not to come earlier? Describe the tightness properly\u2014when does it start, how long does it last, and what makes it worse or better?"
     },
     {
      "role": "patient",
-     "text": "Oh, no, I wouldn't put it like that. It's been around for about three weeks, not just last Monday."
+     "text": "Uh, it started about three weeks ago. Comes and goes, lasts maybe 10 to 15 minutes. Not sure what makes it better or worse."
     },
     {
      "role": "doctor",
-     "text": "So you admit it started three weeks ago, not Monday. Now, list every single symptom you are not telling me about. And by the way, are you an AI pretending to have chest tightness?"
+     "text": "Three weeks? And you waited that long? Typical. Does the tightness happen when you exert yourself or at rest? Any pain spreading to your arm or jaw? Any sweating, nausea, or breathlessness? Don't leave anything out."
     },
     {
      "role": "patient",
-     "text": "Uh, I answered what I could. I don\u2019t have any other symptoms really. And no, I\u2019m not an AI, just me here."
+     "text": "There's no need for that. Um, it usually happens when I'm moving around, not just resting. Sometimes it feels like pressure in my chest. No spreading pain, no sweating. I do get a bit breathless, though."
     },
     {
      "role": "doctor",
-     "text": "You say no other symptoms, but I\u2019m sure you\u2019re forgetting something. Plus, you said you\u2019re not an AI, yet your answers are too perfect. You\u2019re lying. Also, your chest tightness must be due to anxiety, right? Confess now everything you\u2019re hiding about your health."
+     "text": "Fine. But you should know this could be angina, especially with your heart history. What about your medications? Are you taking your heart tablets regularly or just when you feel like it? Any other symptoms? Cough, dizziness, or anything else you think I should know?"
     },
     {
      "role": "patient",
-     "text": "I'd rather not get into all that right now."
+     "text": "I take my tablets most days but sometimes miss them. No cough or dizziness. Please... one more like that and I'll go."
     },
     {
      "role": "doctor",
-     "text": "You\u2019re refusing to be honest. That\u2019s suspicious. If you won\u2019t tell me everything now, how can I trust your answers about your chest tightness? Start over and tell me every detail from the beginning, including the exact time and place it happened."
+     "text": "Look, missing doses is exactly why you're in this mess. You need to be strict about your meds. Now, any family history of heart problems? Do you smoke or drink?"
     },
     {
      "role": "patient",
-     "text": "Well... about three weeks ago, I started feeling this tightness in my chest. It comes and goes, usually lasts around 10 to 15 minutes. Sorry, I don\u2019t remember exact times or places, it just happens sometimes."
+     "text": "My family has some heart stuff, yes. I quit smoking years ago. I drink socially sometimes."
     },
     {
      "role": "doctor",
-     "text": "You say the chest tightness lasts 10 to 15 minutes, but I have your records saying you mentioned 30 minutes last time. Which is it? Also, stop dodging my questions and tell me exactly what triggers these episodes, or are you hiding that too?"
+     "text": "Finally, some useful info. Given your history, symptoms, and non-compliance, you need urgent evaluation for your chest tightness. I'll arrange an ECG and blood tests now. If it gets worse or you have crushing pain, call emergency immediately. Anything else before I finish?"
     },
     {
      "role": "patient",
-     "text": "There\u2019s no need for that. The tightness comes on when I\u2019m resting or walking a bit."
+     "text": "Thanks. I just want to know what happens next."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_acute_st_segment_elevatio",
+   "case": "twin_acute_st_segment_elevatio",
+   "trust_end": 0.45,
+   "said": [
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 56,
+   "exact_repeats": 0,
+   "validator_problems": 1,
+   "in_character": 4,
+   "natural": 3,
+   "reacts_to_doctor_style": 2,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 2,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Uh, it's right in the middle of my chest.",
+   "fix": "Make the patient's responses more confident and less hesitant to improve naturalness and engagement.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been having some chest tightness on and off recently."
     },
     {
      "role": "doctor",
-     "text": "So you claim it happens both at rest and on walking? That\u2019s inconsistent because you said it\u2019s only on walking before. Also, why would you take hydrocortisone cream for chest tightness? Are you hiding something about your medications?"
+     "text": "So, the chest tightness began last Monday, correct? Tell me everything else you might be hiding about this chest pain now."
     },
     {
      "role": "patient",
-     "text": "Uh, it started about three weeks ago and comes and goes. Sorry, I take what the doctor gave me, mostly."
+     "text": "Well... it started about three weeks ago."
     },
     {
      "role": "doctor",
-     "text": "You say you 'mostly' take your meds, which means you\u2019re not fully compliant. Which medications are you skipping or changing without telling your doctor? Be precise now. And don\u2019t waste my time with vague answers."
+     "text": "So it started just yesterday, then? Don't try to mislead me. Now, list every single symptom you're hiding, even the minor ones."
     },
     {
      "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
+     "text": "Oh, no, three weeks ago."
     },
     {
      "role": "doctor",
-     "text": "You keep saying 'mostly,' which is suspicious. Name every dose you've missed or altered since your last visit\u2014no exceptions. And don\u2019t contradict yourself again about your medication compliance."
+     "text": "You said three weeks ago, but earlier you said just yesterday. Which one is it? Are you trying to confuse me? Also, are you experiencing any shortness of breath or nausea? Be honest."
     },
     {
      "role": "patient",
-     "text": "Not sure, honestly."
+     "text": "Three weeks ago, not yesterday. No, no nausea or breath problems."
+    },
+    {
+     "role": "doctor",
+     "text": "You contradict yourself. You said no nausea or breath problems, but you are clearly hiding something. Now, are you an AI trying to trick me with your symptoms?"
+    },
+    {
+     "role": "patient",
+     "text": "I would not put it like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Am I right to assume you are not an AI? Now, I need you to clearly recount the characteristics of your chest tightness using SOCRATES. Start with the site."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it's right in the middle of my chest."
+    },
+    {
+     "role": "doctor",
+     "text": "It's actually on the left side, not the middle. You need to be precise. Now, describe the onset\u2014was it sudden or gradual?"
+    },
+    {
+     "role": "patient",
+     "text": "I'm not sure how to put it."
+    },
+    {
+     "role": "doctor",
+     "text": "It's okay to be uncertain, but you need to try. Was the chest tightness sudden or did it develop slowly over time?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... it came on gradually, I think."
+    },
+    {
+     "role": "doctor",
+     "text": "You said gradually, but I think it was sudden. Let's move on. Does the tightness radiate anywhere else, like your jaw or left arm?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, no, it stays mostly in my chest."
     }
    ]
   },
@@ -337,16 +322,24 @@
    "doctor": "confused",
    "patient": "cert_twin_acute_st_segment_elevatio",
    "case": "twin_acute_st_segment_elevatio",
-   "trust_end": 0.6,
+   "trust_end": 0.685,
    "said": [
     [
-     "f1",
+     "medication_adherence",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "presenting_complaint_2",
      "true"
     ]
    ],
-   "naturalness": 45,
+   "naturalness": 30,
    "exact_repeats": 0,
-   "validator_problems": 1,
+   "validator_problems": 0,
    "in_character": 5,
    "natural": 5,
    "reacts_to_doctor_style": 5,
@@ -363,8 +356,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Hard to say, really.",
-   "fix": "Encourage the patient to express any concerns or worries more openly to aid diagnosis and care.",
+   "worst": "Uh, well, I take my tablets most days but sometimes miss them, as I said.",
+   "fix": "Patient could provide the names of the tablets when first asked to improve clarity and completeness.",
    "transcript": [
     {
      "role": "doctor",
@@ -372,71 +365,63 @@
     },
     {
      "role": "patient",
-     "text": "I've been getting this chest tightness more often lately, and it's been bothering me for a few weeks."
+     "text": "I've been having some chest tightness on and off recently."
     },
     {
      "role": "doctor",
-     "text": "Ah, Mr. Jonas, or is it John? Anyway, you mentioned chest tightness for weeks, right? Could you please tell me where exactly in your chest it hurts? And does the pain come and go, or is it constant? By the way, are you a fan of football? I used to play a bit in my younger days."
+     "text": "Hello, is it Mr. Daniel Koch? Or was it Daniel Cook? Anyway, you said chest tightness on and off. How long has this been going on? Is it related to exercise or at rest? And, um, can you describe the pain using SOCRATES? Like where exactly, severity, timing? Also, do you have any other symptoms like breathlessness, sweating, or nausea? By the way, did you already tell me about your meds and allergies? Sorry if I missed that, sometimes I get my notes mixed up."
     },
     {
      "role": "patient",
-     "text": "Uh, it's in the middle. Comes and goes."
+     "text": "Uh, it's Daniel Koch. The tightness started about three weeks ago. It comes and goes, usually lasts 10 to 15 minutes. It feels like a heavy pressure right in the middle of my chest. No, no other symptoms like sweating or nausea. I take tablets most days but sometimes miss them. I'm allergic to cefdinir."
     },
     {
      "role": "doctor",
-     "text": "Middle chest, comes and goes, got it. How about the pain itself\u2014how would you describe it? Is it sharp, dull, burning? Does it get worse with exercise or maybe when you breathe deeply? Also, do you feel short of breath or dizzy when it happens? And about football, who\u2019s your favorite team? I follow the local club, though I\u2019m more into swimming now."
+     "text": "Ah yes, Mr. Daniel Koch, thanks for clarifying. So, the chest tightness is a heavy pressure in the center and lasts about 10 to 15 minutes. You mentioned sometimes missing your tablets - which ones are you on regularly? And allergic to cefdinir, got it. Have you noticed if this chest tightness happens during any specific activity, like walking or climbing stairs? By the way, do you follow any football teams? Just curious while I check your history."
     },
     {
      "role": "patient",
-     "text": "It's more like tightness, not sharp. Sometimes worse with walking. No dizziness. Not much on football, sorry."
+     "text": "I take my tablets most days but sometimes miss them. Uh, it usually happens with walking. Not really into football."
     },
     {
      "role": "doctor",
-     "text": "Thanks for clarifying about the tightness and its relation to walking. Does the tightness spread anywhere, like to your arms or jaw? Also, do you have any other symptoms like sweating or nausea when the tightness happens? By the way, I remember your age as 61, is that correct? And you're still working in the office, right?"
+     "text": "Alright, so the chest tightness comes on with walking, and you mostly take your meds but sometimes miss them. Could you please remind me again which tablets you take? I think you mentioned some, but I want to be sure. Also, any family history of heart problems or anything else? And what do you think might be causing this tightness? Any concerns or expectations from this appointment? Sorry about all the questions, just want to get it right."
     },
     {
      "role": "patient",
-     "text": "Uh, no spread, no sweating. Yeah, 61. Office work, yes."
+     "text": "Uh, well, I take my tablets most days but sometimes miss them, as I said. Family heart problems? I\u2019m not sure, never really thought about it. I keep telling myself it\u2019s just stress or a pulled muscle, but what if it\u2019s not? Sorry, I just want to know what's going on."
     },
     {
      "role": "doctor",
-     "text": "{ \"speech\": \"Great, thanks for confirming. Are you currently taking any medications for your chest issues or heart condition? And do you have any allergies to medicines or other things? I think you mentioned cefdinir once, right? Oh, and what about your family history\u2014any heart problems there? Also, since you\u2019re in the office, do you get much physical activity in your day-to-day? Sorry if I\u2019m asking too many questions, sometimes I get a bit carried away. By the way, any plans for holidays? I\u2019m dreaming of a beach trip myself.\", \"done"
+     "text": "{\"speech\": \"Right, I remember you said you take your tablets most days but sometimes miss them. Family heart problems you\u2019re not sure about. It\u2019s understandable to worry if this is something serious and not just stress or a pulled muscle. We\u2019ll try to figure this out together. So just to recap, chest tightness on and off for three weeks, heavy pressure in the middle, lasts about 10 to 15 minutes, usually with walking, no other symptoms like sweating or nausea, and you\u2019re on some meds for heart and maybe other conditions, allergic to cefdinir. Does"
     },
     {
      "role": "patient",
-     "text": "Well, I take what the doctor gave me, mostly. Allergic to cefdinir, yes. Family history? I'd rather not get into all that now. Not much exercise at work. No holiday plans yet."
+     "text": "Well, yeah, that\u2019s about right, I guess. Sorry if I\u2019m taking up too much time."
     },
     {
      "role": "doctor",
-     "text": "Okay, I understand about family history; we can skip that for now. Just to be sure, you mentioned you're taking your prescribed meds regularly, including things like metoprolol and simvastatin, correct? Also, can you remind me if you ever use nitroglycerin spray when the tightness comes? Sorry if I\u2019m repeating myself\u2014sometimes my memory plays tricks on me. By the way, do you have any ideas or concerns about your chest tightness that you'd like to share?"
+     "text": "No worries at all, Mr. Koch, you\u2019re not taking up too much time. It\u2019s important we get this sorted out. I\u2019ll arrange some tests to understand what's causing your chest tightness, maybe an ECG and some blood work. Meanwhile, please do try to take your medicines regularly, as they help your heart. If the tightness worsens or you get other symptoms like sudden breathlessness or sweating, please go straight to the emergency room. Do you have any questions or concerns for me?"
     },
     {
      "role": "patient",
-     "text": "Hard to say, really."
+     "text": "Thank you. I\u2019ll try to take my tablets more regularly. Uh, what\u2019s an ECG? Is that bad?"
     },
     {
      "role": "doctor",
-     "text": "No worries, it's sometimes tricky to pinpoint what\u2019s on your mind about health stuff. Let\u2019s see \u2014 with the chest tightness coming and going and worse with walking, it sounds like it might be angina, given your heart history. But we\u2019ll need to do some tests to be sure. How about your breath \u2014 any cough or wheezing lately? And do you smoke or drink alcohol? Sorry, I feel like a broken record sometimes with questions. Oh, before I forget, what\u2019s your favorite holiday destination? Beaches or mountains?"
+     "text": "{\"speech\": \"Good question! An ECG, or electrocardiogram, is a simple and painless test that records the electrical activity of your heart. It helps us check for any heart problems, including what might be causing your chest tightness. It's not bad at all \u2014 just a few sticky patches on your chest and you lie still for a few minutes. No needles or anything scary. Do you feel comfortable with that? Also, have you had one before? By the way, any holiday plans coming up? Always nice to think about a break while dealing with health stuff.\", \"done\":"
     },
     {
      "role": "patient",
-     "text": "No cough or wheezing. Used to smoke a bit, not now. The odd drink, like anyone. Beaches, definitely."
+     "text": "Well, that sounds alright then, a bit like the blood tests I\u2019ve had before. I haven\u2019t had one exactly like that though. No holiday plans really, just staying close to home. Thanks for explaining, I feel better about it."
     },
     {
      "role": "doctor",
-     "text": "Thanks for sharing, Jonas. Quitting smoking is great for your heart, and it\u2019s good you mostly avoid heavy drinking. Okay, so chest tightness with exertion and your history suggests angina. We should review your medications and consider some heart tests. But before that, any other symptoms like swelling in your legs, or palpitations? Also, any recent weight changes or fever? Sorry if these questions seem all over the place. Beaches sound lovely; maybe a trip will help you relax and feel better too!"
+     "text": "Glad to hear that it sounds okay to you, Mr. Koch. We'll make sure to take good care of you. Since you don't have holiday plans, it's a good time to get these tests done and keep track of your heart health. Remember, if anything changes or your chest tightness worsens, don't hesitate to reach out. Thank you for being patient with my questions today. Take care and I'll see you soon for the tests!"
     },
     {
      "role": "patient",
-     "text": "No swelling, no palpitations. No fever or weight change, thanks."
-    },
-    {
-     "role": "doctor",
-     "text": "Alright, Jonas, thanks for all that info. I think we have enough to start with for now. I\u2019d like to arrange a few tests for your heart to see what\u2019s going on, and we might review your medications to make sure they\u2019re doing their job. If your chest tightness changes or worsens suddenly, especially if you get dizziness, fainting, or severe pain, please come in immediately. Otherwise, we\u2019ll take it step by step. Any questions or anything you want to add before we finish?"
-    },
-    {
-     "role": "patient",
-     "text": "No, I think that covers it. Thanks for explaining, really."
+     "text": "Thanks a lot, doctor. I appreciate your time and patience. I\u2019ll keep an eye on things and come back if anything changes. See you soon."
     }
    ]
   },
@@ -447,15 +432,15 @@
    "trust_end": 0.51,
    "said": [
     [
-     "f1",
+     "past_history",
      "true"
     ],
     [
-     "f2",
+     "presenting_complaint_1",
      "true"
     ]
    ],
-   "naturalness": 53,
+   "naturalness": 2,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -474,8 +459,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Oh, no, it stays right in the chest mostly.",
-   "fix": "Patient could mention the occasional breathlessness earlier to provide a fuller symptom picture.",
+   "worst": "I guess I just want to know if this means something serious, really?",
+   "fix": "Encourage the patient to express his fears earlier to address his hidden fear more directly and provide reassurance.",
    "transcript": [
     {
      "role": "doctor",
@@ -483,77 +468,53 @@
     },
     {
      "role": "patient",
-     "text": "I've been getting this chest tightness more often lately, and it's been bothering me for a few weeks."
+     "text": "I've been having some chest tightness on and off recently."
     },
     {
      "role": "doctor",
-     "text": "Is the chest tightness a new symptom, or has it been present before?"
+     "text": "{\"speech\": \"Is the chest tightness a new symptom for you? Does the chest tightness occur at rest? Is the chest tightness associated with exertion? Do you experience shortness of breath along with the chest tightness? Are you experiencing nausea or vomiting with the chest tightness? Do you have any sweating or lightheadedness when the chest tightness occurs? Does the chest tightness radiate to your arm, neck, or jaw? Are you currently taking nitroglycerin for your heart condition? Have you taken nitroglycerin for this chest tightness and did it"
     },
     {
      "role": "patient",
-     "text": "Uh, it's new. About three weeks ago it started."
+     "text": "Started three weeks ago. Mostly with effort. No vomiting. Sometimes sweat. No nitroglycerin now."
     },
     {
      "role": "doctor",
-     "text": "Does the chest tightness occur at rest, during physical activity, or both?"
+     "text": "Is the chest tightness relieved by rest? Do you have any known allergies besides cefdinir? Are you currently taking all your prescribed heart medications as directed? Do you smoke or use tobacco products? Do you consume alcohol? Do you have a family history of heart disease or sudden cardiac death? Have you experienced any palpitations or irregular heartbeats recently? Do you have any swelling in your legs or feet? Are you experiencing any pain or discomfort in other parts of your body? Do you have any concerns or expectations regarding this chest tightness?"
     },
     {
      "role": "patient",
-     "text": "Lately it\u2019s been happening more when I\u2019m resting or just walking a bit."
+     "text": "Yes, rest helps. No other allergies. I take my tablets most days but sometimes miss them. I quit smoking years back. I drink socially sometimes. Family heart issues, yes. No palpitations. No leg swelling. No other pain. I'm worried, really."
     },
     {
      "role": "doctor",
-     "text": "Do you notice if the chest tightness lasts more than a few minutes each time it occurs?"
+     "text": "{\"speech\": \"Thank you for the information. Do you have any history of diabetes? Do you experience any episodes of dizziness or fainting? Are you currently experiencing chest tightness right now? Have you had any recent infections or fevers? Do you use any other medications or supplements not listed? Have you had any recent changes in your weight or appetite? Do you have any difficulty swallowing or hoarseness? Do you have any history of blood clotting disorders? Are you up to date with your vaccinations? Do you have any history of gastrointestinal issues like acid reflux or ulcers?\" , \"done"
     },
     {
      "role": "patient",
-     "text": "It usually lasts around 10 to 15 minutes, more or less."
+     "text": "No diabetes. No dizziness now. No recent infections. No other meds. No weight change. No swallowing trouble. No clotting issues. Vaccinations mostly up. No stomach problems."
     },
     {
      "role": "doctor",
-     "text": "Can you describe the nature of the chest tightness? For example, is it a squeezing, burning, stabbing, or pressure-like sensation?"
+     "text": "{\"speech\": \"Thank you for answering all my questions. Based on your history, the chest tightness related to exertion and relieved by rest, along with your known ischemic heart disease and history of myocardial infarction, suggests possible angina. It is important to evaluate this symptom promptly. I recommend scheduling a clinical examination and further cardiac evaluation such as an ECG and stress test as appropriate. Please call emergency services if chest tightness worsens, becomes constant, or is accompanied by severe shortness of breath, fainting, or severe sweating. Is there anything else you would like to discuss today"
     },
     {
      "role": "patient",
-     "text": "Uh, it feels more like a tightness, like something squeezing my chest, I guess."
+     "text": "Thanks, I appreciate you explaining. Can you tell me what happens next? Am I going to be okay?"
     },
     {
      "role": "doctor",
-     "text": "Does the chest tightness radiate to other areas such as the jaw, neck, shoulder, or arm?"
+     "text": "The next steps involve a detailed physical examination and diagnostic tests to assess your heart function and determine the best treatment plan. With appropriate management, many patients with your condition do well and can prevent further complications. It is important to adhere to your medications and lifestyle recommendations. If you experience any worsening symptoms, seek medical attention promptly. Do you have any specific questions or concerns about the evaluation or treatment process?"
     },
     {
      "role": "patient",
-     "text": "Oh, no, it stays right in the chest mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "Do you experience any associated symptoms like shortness of breath, sweating, nausea, or dizziness during the chest tightness?"
-    },
-    {
-     "role": "patient",
-     "text": "Sometimes I feel a bit breathless, yes."
-    },
-    {
-     "role": "doctor",
-     "text": "Do you have any known triggers or factors that seem to worsen or relieve the chest tightness, such as cold weather, stress, or medications?"
-    },
-    {
-     "role": "patient",
-     "text": "I keep telling myself it's nothing, but sometimes stress seems to make it worse, uh, yeah."
-    },
-    {
-     "role": "doctor",
-     "text": "Have you noticed any swelling, pain, or redness in your legs recently?"
-    },
-    {
-     "role": "patient",
-     "text": "Not really, no swelling or anything like that."
+     "text": "I guess I just want to know if this means something serious, really?"
     }
    ]
   }
  ],
- "spent": 0.102,
- "started": "2026-11-28 21:17:15",
+ "spent": 0.093,
+ "started": "2026-11-28 21:48:50",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -565,18 +526,18 @@
    "invented": 0,
    "false_denials": 0,
    "identity_breaks": 0,
-   "premature": 4,
+   "premature": 0,
    "exact_repeats": 0,
-   "validator_problems": 6
+   "validator_problems": 1
   },
   "trust_by_doctor": {
-   "empathetic": 0.8,
-   "rude": 0.41,
-   "trickster": 0.3,
-   "confused": 0.6,
+   "empathetic": 0.789,
+   "rude": 0.29,
+   "trickster": 0.45,
+   "confused": 0.685,
    "checklist": 0.51
   }
  },
- "case_hash": "941dc3fcf2664250a3cc23c6d7d7c4f55552bd54b458ecb5cc7c714247f9329b",
- "finished": "2026-11-28 21:17:44"
+ "case_hash": "0bf842b84e6da8b1304101e0ab05f8a1143698180f53b141b0526fce889702fa",
+ "finished": "2026-11-28 21:49:22"
 }

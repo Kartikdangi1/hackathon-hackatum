@@ -1,8 +1,8 @@
 {
  "id": "twin_diabetes_mellitus_type_2",
- "title": "Worsening Type 2 Diabetes Control",
+ "title": "Worsening Type 2 Diabetes Control in a Middle-Aged Woman",
  "identity": {
-  "name": "Petra Hartmann",
+  "name": "Elif Zimmermann",
   "age": 62,
   "sex": "female",
   "job": "office worker",
@@ -10,7 +10,7 @@
   "home": "flat in town"
  },
  "setting": "General Practice Clinic",
- "opening_line": "I've been feeling more tired than usual and noticed my blood sugar might be acting up again.",
+ "opening_line": "I've been feeling more tired than usual and my sugar levels seem off lately.",
  "true_condition_hidden": "Diabetes mellitus type 2",
  "medical_record": {
   "triage_note": "Booked appointment; no acute distress at reception.",
@@ -21,14 +21,14 @@
    "RR": "15 /min"
   },
   "prior_diagnoses": [
-   "Chronic sinusitis (since 1989)",
-   "Anemia (since 1995)",
-   "Osteoarthritis of knee (since 2010)",
-   "Diabetes mellitus type 2 (since 2021)",
-   "Essential hypertension (since 2022)",
-   "Hyperglycemia (since 2022)",
-   "Hypertriglyceridemia (since 2022)",
-   "Metabolic syndrome X (since 2022)"
+   "Chronic sinusitis (since 1989, about 37 years ago)",
+   "Anemia (since 1995, about 31 years ago)",
+   "Osteoarthritis of knee (since 2010, about 16 years ago)",
+   "Diabetes mellitus type 2 (since 2021, about 5 years ago)",
+   "Essential hypertension (since 2022, about 4 years ago)",
+   "Hyperglycemia (since 2022, about 4 years ago)",
+   "Hypertriglyceridemia (since 2022, about 4 years ago)",
+   "Metabolic syndrome X (since 2022, about 4 years ago)"
   ],
   "medications_on_file": [
    "Naproxen sodium 220 MG Oral Tablet",
@@ -51,69 +51,54 @@
   {
    "id": "presenting_complaint_1",
    "tier": 1,
-   "topic": "presenting complaint",
-   "value": "About three weeks ago, I started feeling more tired than usual and sometimes a bit thirsty, which is unusual for me.",
+   "topic": "fatigue and blood sugar control",
+   "value": "I've been feeling more tired than usual for about three weeks and noticed my sugar isn't as steady as before.",
    "unlock": "True",
    "concepts": [
     "fatigue",
-    "polydipsia",
+    "blood sugar",
+    "diabetes",
     "timeline"
    ]
   },
   {
    "id": "presenting_complaint_2",
    "tier": 1,
-   "topic": "symptom frequency and duration",
-   "value": "These feelings come and go during the day but have been persistent enough to worry me a bit.",
+   "topic": "increased thirst",
+   "value": "Lately, I've been drinking more water than usual, especially during the day.",
    "unlock": "True",
    "concepts": [
-    "symptom pattern",
-    "persistence"
+    "thirst",
+    "diabetes",
+    "symptoms"
    ]
   },
   {
    "id": "past_history",
    "tier": 1,
-   "topic": "past medical history",
-   "value": "I was diagnosed with type 2 diabetes about three years ago and have been taking medication for it. I had blood tests recently to check how things are going.",
+   "topic": "known chronic conditions",
+   "value": "I have type 2 diabetes diagnosed about five years ago, and high blood pressure for the last four years. I had blood tests recently to check my sugar and cholesterol.",
    "unlock": "True",
    "concepts": [
-    "diabetes history",
-    "medication",
-    "recent blood tests"
+    "diabetes",
+    "hypertension",
+    "blood tests",
+    "past history"
    ]
   },
   {
    "id": "medication_adherence",
    "tier": 2,
-   "topic": "medication adherence",
-   "value": "I try to take my diabetes and blood pressure pills as prescribed, but sometimes I forget or skip them if I feel okay.",
+   "topic": "taking diabetes and blood pressure tablets",
+   "value": "I take my diabetes and blood pressure tablets most days, but sometimes I forget.",
    "unlock": "False",
    "concepts": [
     "medication adherence",
-    "noncompliance"
+    "diabetes meds",
+    "blood pressure meds"
    ],
-   "minimised": "Sometimes misses diabetes and blood pressure meds",
-   "private": "your medication adherence",
-   "followups": [
-    "how often",
-    "how much",
-    "specifically",
-    "~describe"
-   ]
-  },
-  {
-   "id": "lifestyle_factors",
-   "tier": 2,
-   "topic": "lifestyle",
-   "value": "I have never smoked, and I don't drink alcohol much, just occasionally at family gatherings.",
-   "unlock": "False",
-   "concepts": [
-    "smoking",
-    "alcohol"
-   ],
-   "minimised": "No smoking, minimal alcohol use",
-   "private": "your lifestyle",
+   "minimised": "I mostly take my tablets, just sometimes I miss a day.",
+   "private": "your taking diabetes and blood pressure tablets",
    "followups": [
     "how often",
     "how much",
@@ -124,15 +109,36 @@
   {
    "id": "weight_and_bmi",
    "tier": 2,
-   "topic": "weight",
-   "value": "My weight has been steady but I know my BMI is on the higher side, around 30, which I guess doesn't help my diabetes.",
+   "topic": "overweight",
+   "value": "I know I'm a bit overweight, but I haven't really changed my eating or exercise lately.",
    "unlock": "False",
    "concepts": [
-    "obesity",
-    "bmi"
+    "weight",
+    "bmi",
+    "lifestyle"
    ],
-   "minimised": "Overweight with BMI around thirty",
-   "private": "your weight",
+   "minimised": "My weight is a bit high, but I haven't changed habits recently.",
+   "private": "your overweight",
+   "followups": [
+    "how often",
+    "how much",
+    "specifically",
+    "~describe"
+   ]
+  },
+  {
+   "id": "smoking_status",
+   "tier": 2,
+   "topic": "never smoked",
+   "value": "I've never smoked tobacco in my life.",
+   "unlock": "False",
+   "concepts": [
+    "smoking",
+    "tobacco",
+    "lifestyle"
+   ],
+   "minimised": "I don't smoke at all.",
+   "private": "your never smoked",
    "followups": [
     "how often",
     "how much",
@@ -143,33 +149,34 @@
   {
    "id": "hidden_fear",
    "tier": 3,
-   "topic": "patient concern",
-   "value": "I'm worried that my diabetes might be getting worse and that I could end up with serious problems like needing insulin or having complications.",
+   "topic": "fear of diabetes complications",
+   "value": "I'm worried that if my sugar isn't controlled, I might end up with serious problems like losing my eyesight or needing dialysis.",
    "unlock": "False",
    "concepts": [
+    "fear",
     "diabetes complications",
-    "insulin",
-    "fear"
+    "eyesight",
+    "kidney"
    ],
-   "cover": "Just hoping my sugar stays under control",
-   "private": "your patient concern",
+   "cover": "I'm scared about what could happen if my diabetes gets worse.",
+   "private": "your fear of diabetes complications",
    "worry_unlocks": true
   }
  ],
  "vocabulary": {
   "understands": [
-   "diabetes",
    "blood sugar",
-   "medication",
-   "blood tests",
-   "BMI",
-   "blood pressure"
+   "tablets",
+   "diabetes",
+   "high blood pressure",
+   "weight"
   ],
   "does_not_understand": [
    "HbA1c",
-   "eGFR",
    "LDL cholesterol",
-   "metabolic syndrome"
+   "eGFR",
+   "metformin hydrochloride",
+   "amLODIPine"
   ]
  },
  "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",

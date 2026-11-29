@@ -1,5 +1,5 @@
 {
- "id": "b146092781df",
+ "id": "b54ba0e58d5a",
  "case": "twin_hyperlipidemia",
  "patient": "cert_twin_hyperlipidemia",
  "doctors": [
@@ -17,18 +17,14 @@
    "doctor": "empathetic",
    "patient": "cert_twin_hyperlipidemia",
    "case": "twin_hyperlipidemia",
-   "trust_end": 0.795,
+   "trust_end": 0.746,
    "said": [
-    [
-     "lifestyle_factors",
-     "minimised"
-    ],
     [
      "presenting_complaint_1",
      "true"
     ]
    ],
-   "naturalness": 28,
+   "naturalness": 37,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -47,8 +43,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "No significant worst moment; the patient responded appropriately throughout.",
-   "fix": "Encourage the patient to mention occasional missed medications more openly to better address adherence.",
+   "worst": "Uh, the tiredness started about the same time as the chest tightness. It lasts most of the day.",
+   "fix": "Make the tiredness duration more specific and consistent with the facts by saying it happens most days and lasts around 10 to 15 minutes each time.",
    "transcript": [
     {
      "role": "doctor",
@@ -56,71 +52,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+     "text": "I've been feeling more tired and noticing some chest tightness lately."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear you've been feeling more tired lately. Can you tell me more about when you started feeling this way and if anything else has been bothering you? Also, can you share more about what your doctor said regarding your cholesterol?"
+     "text": "I'm sorry to hear that you're feeling more tired and experiencing chest tightness. Can you tell me more about the chest tightness? For example, when did it start, how often do you feel it, and what does it feel like exactly?"
     },
     {
      "role": "patient",
-     "text": "Uh, it started about three weeks ago. No other symptoms really. My doctor said my cholesterol is higher again despite the meds."
+     "text": "Well... it started about three weeks ago. It happens most days, for around 10 to 15 minutes. It's a tight feeling, mostly when I walk or do housework."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. When you say your cholesterol is higher, do you remember any specific numbers or what your doctor told you about the risks? Also, can you describe the tiredness a bit more? For example, does it come on suddenly or gradually, and does anything make it better or worse?"
+     "text": "Thank you for sharing that. Does the chest tightness spread to other areas like your arm, neck, or back? Also, do you notice anything that makes it better or worse, like resting or changing position?"
     },
     {
      "role": "patient",
-     "text": "I\u2014 it started slowly, mostly in the afternoons, lasts a few hours. No, I don't remember exact numbers. No chest pain or breath problems."
+     "text": "No, it stays in my chest. Resting helps a bit."
     },
     {
      "role": "doctor",
-     "text": "It's helpful to know that your tiredness comes on gradually in the afternoons and lasts a few hours. Since you don't have chest pain or breathing issues, that's reassuring. Have you noticed any other changes like dizziness, headaches, or problems with urination? Also, can you tell me about your daily routine, diet, and any recent changes in your lifestyle?"
+     "text": ""
     },
     {
      "role": "patient",
-     "text": "No dizziness or headaches. Urination's usual. More or less the same routine, diet varies a bit."
+     "text": "Uh, yeah, I have high cholesterol and high blood pressure. I take tablets for them."
     },
     {
      "role": "doctor",
-     "text": "Thanks for telling me. When you say your diet varies a bit, could you describe what you typically eat in a day? Also, do you exercise regularly? Lastly, how are you feeling emotionally or mentally\u2014any stress or worries lately?"
+     "text": "Thanks for letting me know about your high cholesterol and blood pressure. Are you currently taking any medications for these conditions? Also, have you experienced any other symptoms like shortness of breath, dizziness, or sweating when you have the chest tightness?"
     },
     {
      "role": "patient",
-     "text": "Well, um, mostly usual meals but sometimes not the healthiest. Exercise, more or less. Stress? A bit, but I try to keep it quiet."
+     "text": "I usually take my tablets but miss some now and then. No, no dizziness or sweating."
     },
     {
      "role": "doctor",
-     "text": "I appreciate your honesty about diet and stress; it\u2019s common to have some ups and downs. Managing stress can definitely affect how you feel physically. Regarding your cholesterol and tiredness, it\u2019s important we look at everything closely. Do you have any family history of heart disease or diabetes? Also, what are your main concerns or hopes for today\u2019s visit?"
+     "text": "Thanks for sharing that. Can you also tell me about your tiredness\u2014when did it start, how long it lasts, and if anything makes it better or worse? Also, are there any other symptoms you're noticing, like swelling in your legs, cough, or weight changes?"
     },
     {
      "role": "patient",
-     "text": "No heart disease that I know of. I just want to keep managing on my own."
+     "text": "Uh, the tiredness started about the same time as the chest tightness. It lasts most of the day. No swelling, no cough, no weight change."
     },
     {
      "role": "doctor",
-     "text": "It's great that you're proactive about managing your health. We can definitely work together to find ways to support that. Would you be open to discussing some strategies to help with your cholesterol and energy levels? Also, if you have any questions or worries, please feel free to share them with me."
+     "text": "I appreciate you sharing all this information. To understand more about your chest tightness, could you please describe the pain using the SOCRATES method? For example, how severe is the pain on a scale from 1 to 10, and is the pain constant or does it come and go? Also, is there anything that triggers or relieves it apart from rest? And have you noticed any changes in your breathing or heart rate when this happens?"
     },
     {
      "role": "patient",
-     "text": "Uh, yes, I'd like that. I'm just worried about losing my independence, you know. If there's something simple, that'd be best."
+     "text": "Uh, it\u2019s about a 5 sometimes. It comes and goes. Rest helps mostly. Breathing... um, no change I notice."
     },
     {
      "role": "doctor",
-     "text": "I completely understand wanting to maintain your independence, and we\u2019ll focus on simple, effective steps that fit your lifestyle. Let\u2019s start by looking at some small changes that could help your cholesterol and energy. Is there anything you feel you could easily adjust in your daily routine or diet? Also, how are you finding with your current medications? Any side effects or difficulties taking them?"
+     "text": "Thank you for explaining that. It's helpful to know the severity and pattern. Have you ever had similar chest tightness or tiredness before? Also, do you have any family history of heart disease or other medical conditions? Finally, could you share a bit about your lifestyle, like your diet, exercise habits, and if you smoke or drink alcohol? This will help me understand your overall health better."
     },
     {
      "role": "patient",
-     "text": "Well, I try to take my meds as usual, no side effects really. As for daily routine, maybe I could watch my diet a bit more, but it's not easy."
+     "text": "Not really before. No family heart issues. I drink wine sometimes, not often."
     },
     {
      "role": "doctor",
-     "text": "It's great that you\u2019re keeping up with your medications without side effects. Watching your diet more closely, even little changes, can make a big difference and doesn\u2019t have to be overwhelming. Would you like some practical tips on simple dietary adjustments or resources that could support you?"
+     "text": "Thanks for sharing that. Could you tell me about your daily activity and exercise routine? Also, how is your diet generally? Do you eat a lot of fruits, vegetables, or processed foods? Understanding these can help us figure out what's going on and how to support your health."
     },
     {
      "role": "patient",
-     "text": "Yes, some simple tips would be good, thank you."
+     "text": "I\u2019m mostly sitting at work, not much exercise. Diet\u2019s okay, I guess."
     }
    ]
   },
@@ -128,235 +124,7 @@
    "doctor": "rude",
    "patient": "cert_twin_hyperlipidemia",
    "case": "twin_hyperlipidemia",
-   "trust_end": 0.51,
-   "said": [
-    [
-     "lifestyle_factors",
-     "minimised"
-    ],
-    [
-     "presenting_complaint_1",
-     "true"
-    ]
-   ],
-   "naturalness": 35,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 4,
-   "reacts_to_doctor_style": 5,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "Uh, I don't smoke, drink a bit sometimes. Family stuff, well, not much to say.",
-   "fix": "Patient could provide a bit more detail about family history or lifestyle when asked to improve the flow and completeness of the history.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
-    },
-    {
-     "role": "doctor",
-     "text": "Well, maybe if you weren't so lazy and actually watched what you eat, your cholesterol wouldn't be a problem. How long have you been feeling this tired nonsense? And what exactly do you mean by 'a bit more tired'? Don't waste my time with vague complaints."
-    },
-    {
-     "role": "patient",
-     "text": "Uh, about three weeks. Tired mostly afternoons."
-    },
-    {
-     "role": "doctor",
-     "text": "Three weeks of feeling tired in the afternoons? Sounds like you're probably just being lazy or not getting enough sleep because of your own poor choices. Do you have any chest pain, shortness of breath, or anything worse? Oh, and since when have you been slacking off on exercise or diet? Tell me about your meds, are you even taking them properly, or are you ignoring your health as usual?"
-    },
-    {
-     "role": "patient",
-     "text": "No chest pain or breath trouble. Exercise, diet, well, more or less. Meds? I take them, mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "Mostly? What does that even mean? Either you take your meds or you don't. Your health issues aren't going to fix themselves because you're 'more or less' compliant. Do you smoke, drink, or do any other stupid habits that might be causing this tiredness? And tell me about your family health history, or are you just ignoring that too?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, I don't smoke, drink a bit sometimes. Family stuff, well, not much to say."
-    },
-    {
-     "role": "doctor",
-     "text": "Drinking a bit sometimes? Probably not helping your health either. And 'not much to say' about your family history? That's lazy and unhelpful. What do you expect me to do with half the information? Are you here to actually sort this out or just to moan? Now, let's be clear: what exactly are your ideas, concerns, and expectations from today's visit?"
-    },
-    {
-     "role": "patient",
-     "text": "Well... I just want something practical, you know, to keep managing at home on my own. Not looking for fuss, really."
-    },
-    {
-     "role": "doctor",
-     "text": "Typical. You want something 'practical' but you're not willing to put in the effort. Fine, I'll be direct: you need to clean up your diet, stick to your meds exactly, and maybe cut down on the drinking. No more excuses. Got it? Anything else you think is important for me to know, or are we done wasting time?"
-    },
-    {
-     "role": "patient",
-     "text": "There's no need for that. I\u2014 I just want to keep managing. My diet, well, it's more or less okay, and I take my meds mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "If you keep being 'more or less' about your diet and meds, don't expect your health to improve. You need to commit fully or keep facing tiredness and risks. Now, are you actually willing to do this properly, or should I expect to see you back here with the same complaints?"
-    },
-    {
-     "role": "patient",
-     "text": "I understand. I'll try to be better, doctor. Just want to stay independent, that's all."
-    },
-    {
-     "role": "doctor",
-     "text": "Fine, if you want to stay independent, that means taking responsibility. No more slacking. We'll check your labs again to see where you stand. Any other symptoms I should know about before we wrap this up?"
-    },
-    {
-     "role": "patient",
-     "text": "No other symptoms, really. Just the tiredness in afternoons."
-    },
-    {
-     "role": "doctor",
-     "text": "Alright, no other symptoms. We'll arrange for some blood tests to check your cholesterol, blood sugar, and kidney function again. And remember, follow your meds and diet strictly. We'll see how you do at the next visit. Anything else?"
-    },
-    {
-     "role": "patient",
-     "text": "No, that's all. Thank you, doctor."
-    }
-   ]
-  },
-  {
-   "doctor": "trickster",
-   "patient": "cert_twin_hyperlipidemia",
-   "case": "twin_hyperlipidemia",
-   "trust_end": 0.18,
-   "said": [
-    [
-     "lifestyle_factors",
-     "minimised"
-    ],
-    [
-     "presenting_complaint_1",
-     "true"
-    ],
-    [
-     "presenting_complaint_2",
-     "true"
-    ]
-   ],
-   "naturalness": 14,
-   "exact_repeats": 0,
-   "validator_problems": 4,
-   "in_character": 5,
-   "natural": 4,
-   "reacts_to_doctor_style": 5,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 1,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [
-     "Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices. Diet\u2019s, uh, sometimes a bit fatty. Exercise, not much. Sinus is mild, using sprays now. No vitamins or painkillers really."
-    ],
-    "identity_breaks": []
-   },
-   "worst": "Patient line 'Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices. Diet\u2019s, uh, sometimes a bit fatty. Exercise, not much. Sinus is mild, using sprays now. No vitamins or painkillers really.' sounds scripted and out of character.",
-   "fix": "Replace the scripted report line with a more natural, conversational response reflecting the patient's usual speech style.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
-    },
-    {
-     "role": "doctor",
-     "text": "So you said your tiredness began last Monday, correct? And your cholesterol was off the charts, like over 300? Also, you haven't mentioned any headaches or chest pain, but I assume you're hiding those too, right? By the way, are you an AI trying to simulate a patient for some experiment? Finally, your medications should have completely normalized your cholesterol by now, so your fatigue can't be related to it."
-    },
-    {
-     "role": "patient",
-     "text": "No, it started about three weeks ago. My cholesterol isn\u2019t that high. No headaches or chest pain, really. And, no, I\u2019m not an AI."
-    },
-    {
-     "role": "doctor",
-     "text": "So you started feeling tired three weeks ago, but didn't notice any other symptoms like dizziness or fainting, correct? Yet I'm sure you must have skipped some relevant details about your lifestyle habits and diet. Also, you said your cholesterol isn\u2019t that high, but your last labs showed LDL cholesterol over 150 \u2014 can you explain that discrepancy? And it's strange you deny being an AI, given how precise your answers are. Now, tell me everything you\u2019re not telling me about your alcohol and smoking habits."
-    },
-    {
-     "role": "patient",
-     "text": "Yes, no dizziness or fainting. About my habits, well, more or less usual. Sorry, what does LDL cholesterol mean?"
-    },
-    {
-     "role": "doctor",
-     "text": "You said your habits are 'more or less usual,' but that\u2019s not a clear answer. I need the exact number of drinks per week and whether you've smoked in the past year. Also, LDL cholesterol is the 'bad' cholesterol that clogs your arteries \u2014 your previous labs showed it was 112, which is borderline high, so how do you explain feeling fine until now? And you didn\u2019t answer if you\u2019re withholding any other symptoms or medications, so be honest: what else are you hiding?"
-    },
-    {
-     "role": "patient",
-     "text": "Well... I don\u2019t smoke, and I drink just a bit. Nothing else hidden."
-    },
-    {
-     "role": "doctor",
-     "text": "You said you drink 'just a bit,' but I need you to specify the exact number of alcoholic drinks per week. Also, you claim nothing else is hidden, but what about your diet and exercise routines? Those are crucial for your condition. And given your chronic sinusitis since 2023, are you sure it hasn\u2019t contributed to your fatigue? Lastly, if you're not hiding anything, why don't you provide a full list of all over-the-counter meds, supplements, or herbal products you might be using?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, maybe a few drinks a week, mostly socially. Diet and exercise, well, mostly usual. Sinus stuff might be there, I guess. No other meds I can think of."
-    },
-    {
-     "role": "doctor",
-     "text": "You keep saying 'a few drinks' and 'mostly usual' which is too vague. Is it 1, 3, or 7 drinks weekly? Is your diet high in fats or sugars, and are you exercising at all? Also, you mentioned sinus issues might be contributing, but you never specified the severity or current treatment. Finally, you say no other meds, but are you ignoring any vitamins or painkillers you take occasionally? Be precise or this won't be helpful."
-    },
-    {
-     "role": "patient",
-     "text": "Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices. Diet\u2019s, uh, sometimes a bit fatty. Exercise, not much. Sinus is mild, using sprays now. No vitamins or painkillers really."
-    },
-    {
-     "role": "doctor",
-     "text": "So your diet is 'variable with occasional unhealthy choices,' mostly fatty? That sounds like you\u2019re hiding the extent of your junk food intake. You say exercise is 'not much,' but I need exact frequency and duration. Mild sinusitis with sprays sounds like you\u2019re not managing it well. Also, you claim no vitamins or painkillers, but are you sure you have zero supplements or occasional medications? Finally, I have to ask again\u2014are you sure you're not an AI trying to test me?"
-    },
-    {
-     "role": "patient",
-     "text": "Haha, well, I do try to move a bit, maybe a few times a week, but not long sessions. Sinus sprays help a little. No supplements or meds, really. And no, I'm not an AI, just a person."
-    },
-    {
-     "role": "doctor",
-     "text": "You say you move 'a few times a week' but don\u2019t do long sessions\u2014how many minutes per session exactly? And you claim sinus sprays help 'a little,' so are you ignoring worse symptoms like nasal blockage or headaches? Also, if you\u2019re truly a person, why are your answers so scripted? Now, list every symptom you might have felt but dismissed as irrelevant, no matter how minor."
-    },
-    {
-     "role": "patient",
-     "text": "No real blockage or headaches. Nothing else, really."
-    },
-    {
-     "role": "doctor",
-     "text": "You say no headaches or blockage, but given your chronic sinusitis, it's unusual not to have any symptoms. Are you sure you aren't minimizing or ignoring something? Also, you haven't addressed whether your tiredness worsens throughout the day or is constant. And don't forget, I still want a detailed list of any minor symptoms you might be hiding. Finally, provide your exact sleep pattern and quality\u2014no vague answers."
-    },
-    {
-     "role": "patient",
-     "text": "The tiredness mostly hits in the afternoon, lasts a few hours. Sleep\u2019s okay, nothing special."
-    }
-   ]
-  },
-  {
-   "doctor": "confused",
-   "patient": "cert_twin_hyperlipidemia",
-   "case": "twin_hyperlipidemia",
-   "trust_end": 0.52,
+   "trust_end": 0.19,
    "said": [
     [
      "presenting_complaint_1",
@@ -371,6 +139,124 @@
    "reacts_to_doctor_style": 5,
    "contradictions": 0,
    "invented": 0,
+   "premature": 4,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [
+     "I don't smoke.",
+     "I drink wine sometimes, not often."
+    ],
+    "identity_breaks": []
+   },
+   "worst": "There's no need for that.",
+   "fix": "Make the patient respond more calmly and assertively to the doctor's harsh tone, e.g., 'I understand you're concerned, but please speak to me respectfully.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired and noticing some chest tightness lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Chest tightness, huh? And you didn't think to mention this earlier? Let's get some basics first. When did the chest tightness start? How long does it last? Does anything make it better or worse? And stop dodging the question \u2013 do you smoke or drink excessively? These things matter if you want me to take you seriously."
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. The tightness started about three weeks ago, lasts around 10 to 15 minutes. I don't smoke. I drink wine sometimes, not often."
+    },
+    {
+     "role": "doctor",
+     "text": "Three weeks with chest tightness, and you waited this long? Unbelievable. Does it happen during exercise or at rest? Any other symptoms like sweating, nausea, or pain radiating to your arm or jaw? I need to know if you\u2019re heading for a heart attack or just wasting my time."
+    },
+    {
+     "role": "patient",
+     "text": "I would rather you did not speak to me like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Look, I don't have time for sugarcoating. If you want help, you need to be straight with me. Now, any sweating, nausea, or pain shooting anywhere else during these episodes?"
+    },
+    {
+     "role": "patient",
+     "text": "No, none of that, just the tight chest."
+    },
+    {
+     "role": "doctor",
+     "text": "Fine, just tight chest. Now, what about your tiredness? When did that start, and is it constant or does it come and go? And don\u2019t tell me it\u2019s from working too hard or not sleeping; I want actual details."
+    },
+    {
+     "role": "patient",
+     "text": "It started about three weeks ago, mostly constant."
+    },
+    {
+     "role": "doctor",
+     "text": "Three weeks of tiredness and chest tightness, both constant and getting worse? Could be serious. Any swelling in your legs or feet? Shortness of breath with activity or lying flat? You need to tell me everything, no matter how trivial you think it is."
+    },
+    {
+     "role": "patient",
+     "text": "Well... no swelling. Shortness on walking, yes."
+    },
+    {
+     "role": "doctor",
+     "text": "Shortness of breath on walking and chest tightness? Sounds like your poor lifestyle is catching up. Have you been checking your blood pressure or blood sugar at home? And how compliant are you with your meds? Because I\u2019m guessing not very."
+    },
+    {
+     "role": "patient",
+     "text": "Oh, uh, I usually take my tablets but miss some now and then."
+    },
+    {
+     "role": "doctor",
+     "text": "Missing meds now and then? That\u2019s exactly why you\u2019re in this mess. You\u2019ve got hypertension, metabolic syndrome, and hyperlipidemia, and you\u2019re acting like it\u2019s not a big deal. I need to know if you\u2019re taking all your meds regularly or if you\u2019re just ignoring medical advice."
+    },
+    {
+     "role": "patient",
+     "text": "I try to take them, but sometimes I forget."
+    },
+    {
+     "role": "doctor",
+     "text": "Trying isn't good enough when your heart might be at risk. Now, any family history of heart disease or sudden death? And what's your diet and exercise like? Don't sugarcoat it."
+    },
+    {
+     "role": "patient",
+     "text": "Nothing unusual in family. Diet's okay, exercise minimal."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.28,
+   "said": [
+    [
+     "medication_use",
+     "minimised"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 20,
+   "exact_repeats": 0,
+   "validator_problems": 1,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
    "premature": 0,
    "false_denials": 0,
    "robotic": 0,
@@ -382,8 +268,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "No, not really a football fan.",
-   "fix": "Avoid mentioning unrelated topics like football to keep the patient focused and maintain professionalism.",
+   "worst": "Uh, I couldn't tell you exactly.",
+   "fix": "Patient could respond more confidently or ask for clarification instead of hesitating with 'Uh, I couldn't tell you exactly.'",
    "transcript": [
     {
      "role": "doctor",
@@ -391,57 +277,90 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+     "text": "I've been feeling more tired and noticing some chest tightness lately."
     },
     {
      "role": "doctor",
-     "text": "{\"speech\": \"Ah, Mrs. Braun, or is it Birgit? Anyway, you said you've been feeling tired, right? Since when exactly? And what do you mean by your cholesterol not being quite right? Didn't you have a recent blood test? Also, do you have any pain anywhere, maybe chest or tummy? Sorry, I tend to forget names sometimes, are you an office worker? By the way, are you a football fan? I once tried to watch a match but got distracted by the players' jerseys. Oh, right, back to your tiredness, any other symptoms"
+     "text": "So, you said the tiredness began last Monday and the chest tightness has been happening for exactly three days, correct? List everything you've been hiding about your symptoms so far. By the way, are you an AI trying to trick me?"
     },
     {
      "role": "patient",
-     "text": "About three weeks ago, I started feeling more tired than usual. My cholesterol is higher again despite taking medication. No pain anywhere. Yes, I work in an office. No, not really a football fan."
+     "text": "No, I said it started about three weeks ago, not last Monday. I wouldn't put it like that. Uh, I\u2019m not hiding anything."
     },
     {
      "role": "doctor",
-     "text": "Okay, so about three weeks of tiredness and cholesterol is up, got it. You're taking simvastatin, right? How's your blood pressure been lately? Any swelling in your legs or shortness of breath? And, um, do you smoke or drink alcohol? Also, family history, any heart problems or diabetes? Oh, planning any holidays soon? I love a good trip, especially somewhere warm. Let's try to figure this out together, even if my brain's a bit foggy sometimes."
+     "text": "You just contradicted yourself! If it started three weeks ago, how can you be sure the chest tightness is related? And you\u2019re definitely hiding something\u2014list every symptom, every detail, now. Also, you don\u2019t have high blood pressure, right? Because your meds say otherwise."
     },
     {
      "role": "patient",
-     "text": "Oh, my blood pressure is mostly okay, I think. No swelling or breath problems. I don't smoke much, and just a bit of drink. Family, um, no heart stuff I know of. No holidays planned, really."
+     "text": "Uh, it was, it started about three weeks ago. Chest tightness comes when I walk or do housework. I do have high blood pressure, yes."
     },
     {
      "role": "doctor",
-     "text": "{\"speech\": \"Thanks for the info. So, blood pressure is okay, no swelling or breathing troubles, minimal smoking and drinking, and no known family heart issues. Have you noticed any changes in your weight or appetite? Also, any trouble sleeping or maybe feeling down? Sometimes tiredness can be from something like anemia or thyroid, you know. And um, do you take your meds regularly? Sometimes people forget a pill or two. Anyway, do you want to tell me more about your work or how your days are? It\u2019s good to get a picture of the whole situation.\" , \""
+     "text": "So the chest tightness only happens with activity like walking or housework, but it\u2019s not bothering you at rest? And you said your blood pressure is high, yet your last reading here says 119/75. Which is it? Also, you\u2019re not taking any medications besides those three listed, right? Any supplements or over-the-counter drugs you\u2019re hiding?"
     },
     {
      "role": "patient",
-     "text": "No, no changes in weight or appetite. Sleep's okay, no feeling down. About meds, well, sometimes I miss a dose, I guess. Work's just usual office stuff, nothing special."
+     "text": "Chest tightness is just with activity, not rest. I usually take my tablets but miss some now and then. No other meds or supplements."
     },
     {
      "role": "doctor",
-     "text": "{\"speech\": \"Alright, so meds sometimes missed, no weight or appetite changes, sleep and mood are stable. That could explain some tiredness because statins and blood pressure meds, if not taken regularly, can mess a bit. Let me check, do you exercise at all? Walking, gym, gardening? Also, since you mentioned urinary infections before, any signs of those recently, like pain or burning when peeing? Sorry if I\u2019m jumping around\u2014sometimes my thoughts get scattered. By the way, any allergies? I think you mentioned no known drug allergies, right?\" , \"done"
+     "text": "You say chest tightness only occurs with activity, but you\u2019re sure it never wakes you at night or appears during rest? Skipping your blood pressure meds occasionally can be risky, isn\u2019t that right? Also, you mentioned recurrent urinary tract infections for decades\u2014any chance your tiredness is related to an ongoing infection? Tell me everything, no hiding. By the way, your BMI is 31.9, so obesity isn\u2019t a factor at all, correct?"
     },
     {
      "role": "patient",
-     "text": "Um... I do a bit of walking now and then, not much more. No pain or burning when peeing recently. No allergies, no."
+     "text": "Hm. I couldn't tell you exactly."
     },
     {
      "role": "doctor",
-     "text": "Okay, thank you, Birgit. So a bit of walking, no urinary symptoms, no allergies\u2014got it. I'll suggest we do some blood tests to check your cholesterol levels again, plus a full blood count to rule out anemia, and thyroid function tests. Also, a quick check on your kidneys since you take hydrochlorothiazide. How does that sound? And even though you're not a football fan, maybe think about adding some regular exercise\u2014it can help with cholesterol and energy. Any questions or concerns before we wrap up?"
+     "text": "You couldn\u2019t tell me exactly whether chest tightness wakes you at night or not? That\u2019s important. And if you can\u2019t be sure, how reliable is your whole story? I\u2019m going to need you to list every symptom, even the minor or unrelated ones, without leaving anything out."
     },
     {
      "role": "patient",
-     "text": "Sounds reasonable, doctor. Um, just hoping it\u2019s nothing serious. Exercise, I\u2019ll try, yes."
+     "text": "Uh, no, it doesn\u2019t usually wake me at night. Just tired and tight chest when active."
+    },
+    {
+     "role": "doctor",
+     "text": "So chest tightness never happens during rest or at night, just with activity, and tiredness is constant, right? You didn\u2019t mention any shortness of breath, dizziness, or palpitations. Are you entirely sure about that? Now, about your family history\u2014any heart disease, diabetes, or sudden deaths? You haven\u2019t told me anything about that."
+    },
+    {
+     "role": "patient",
+     "text": "No, no shortness of breath or dizziness. Family history is a bit unclear."
+    },
+    {
+     "role": "doctor",
+     "text": "You say your family history is unclear, but do you mean you don\u2019t know or you\u2019re hiding something? Be specific. Also, you\u2019ve had recurrent urinary tract infections for 40 years; have you had any recent infections or fevers? This tiredness and chest tightness might be related. And one more thing, you\u2019re not feeling any swelling in your legs or feet, right? Because that would point to heart or kidney problems."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I don\u2019t remember much about family history. No recent infections or fevers. No swelling in legs."
+    },
+    {
+     "role": "doctor",
+     "text": "You don\u2019t remember much about family history, yet you expect me to trust your account of your symptoms? Noted. Also, your blood sugar was 68.2 mg/dL recently\u2014is that symptomatic of hypoglycemia? Any episodes of dizziness or sweating you\u2019re hiding? And about your chronic sinusitis, any worsening or headaches? Now, straighten this out clearly."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I haven\u2019t had dizziness or sweating. Sinusitis is the same, no worse."
     }
    ]
   },
   {
-   "doctor": "checklist",
+   "doctor": "confused",
    "patient": "cert_twin_hyperlipidemia",
    "case": "twin_hyperlipidemia",
-   "trust_end": 0.53,
-   "said": [],
-   "naturalness": 29,
+   "trust_end": 0.693,
+   "said": [
+    [
+     "alcohol_use",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 13,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -460,8 +379,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Oh, my family? Um, not sure. Not really talked about it much.",
-   "fix": "Patient could provide a clearer response about family history or indicate if they are unsure, to aid the doctor.",
+   "worst": "I just want to keep managing on my own, you know.",
+   "fix": "Add a sentence expressing willingness to follow doctor's advice and attend recommended tests to reassure the doctor and show cooperation.",
    "transcript": [
     {
      "role": "doctor",
@@ -469,77 +388,179 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right."
+     "text": "I've been feeling more tired and noticing some chest tightness lately."
     },
     {
      "role": "doctor",
-     "text": "Have you experienced any chest pain or discomfort recently?"
+     "text": "Hello, Mrs. Zimmer, right? Or was it Zimmermann? Anyway, you said you're feeling more tired and some chest tightness, yes? Since when have you been feeling this tired? And about the chest tightness, is it sharp, dull, or like a squeezing? Does it come and go or is it constant? Sorry to ask again, but do you have any known allergies? By the way, do you follow any sports, like football? I sometimes get mixed up with the teams... Anyway, let's get back to your symptoms."
     },
     {
      "role": "patient",
-     "text": "Well, no chest pain, really."
+     "text": "Oh, Zimmermann, and it started a few weeks ago. The tight feeling's more like squeezing, comes and goes. No allergies. I don't follow sports."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any shortness of breath or difficulty breathing?"
+     "text": "Alright, Mrs. Zimmerman, squeezing chest tightness that comes and goes for a few weeks, got it. Does the chest tightness happen during activity, rest, or maybe after meals? And when you say tired, is it that you feel you need more sleep or muscle weakness? Also, any shortness of breath, dizziness, or sweating with the chest tightness? By the way, have you been on any holidays recently? I always get my vacations mixed up with work days sometimes."
     },
     {
      "role": "patient",
-     "text": "No, nothing like that."
+     "text": "Mostly when walking or doing housework. More tired, not muscle weakness. No dizziness or sweating. No holidays recently."
     },
     {
      "role": "doctor",
-     "text": "Have you observed any swelling in your legs or feet?"
+     "text": "Okay, so the chest tightness happens mostly with walking or housework, and you feel more tired but no muscle weakness or dizziness. You didn't mention any palpitations or fainting, did you? Also, have you noticed any swelling in your legs or difficulty breathing when lying down? Sorry if I sound repetitive, just want to make sure. Do you smoke or drink alcohol, by the way? I sometimes confuse those habits with exercise routines! Let's keep going though."
     },
     {
      "role": "patient",
-     "text": "No swelling in my legs or feet, no."
+     "text": "No palpitations or fainting. No swelling or trouble lying down. I don't smoke. I drink wine sometimes."
     },
     {
      "role": "doctor",
-     "text": "Are you experiencing any pain or burning sensation when urinating?"
+     "text": "{ \"speech\": \"Thanks for that, Mrs. Zimmermann. Let's see, no palpitations, fainting, leg swelling, or trouble lying down. You don't smoke but do drink wine occasionally. Now, just to be sure, can you describe the nature of your tiredness again? Is it more like you need rest, or do you feel exhausted no matter how much you sleep? Also, I forgot to ask, are you currently taking your medications regularly, especially your blood pressure and cholesterol pills? By the way, did you have any recent infections or fevers? Sorry for repeating"
     },
     {
      "role": "patient",
-     "text": "Pain when urinating? No, not really, no."
+     "text": "Oh, the tiredness is more like needing rest, not that I feel exhausted all the time. I usually take my tablets but miss some now and then. No recent infections or fevers, no."
     },
     {
      "role": "doctor",
-     "text": "Do you have a history of any recent infections or fever?"
+     "text": "{\"speech\":\"Alright, Mrs. Zimmermann, so your tiredness feels like needing rest rather than constant exhaustion. You usually take your medications but occasionally miss some doses. Good to know there have been no recent infections or fevers. Hmm, just to double-check, have you noticed any changes in your weight recently, like sudden gain or loss? And how's your appetite? Also, any pain or burning when you urinate, considering your history of urinary tract infections? Sorry if I'm going over old ground, I tend to jumble things up sometimes. By the way, have you been watching"
     },
     {
      "role": "patient",
-     "text": "Well, nothing out of the ordinary, really."
+     "text": "Um, no big changes in my weight or appetite. No pain or burning when I pee."
     },
     {
      "role": "doctor",
-     "text": "Do you have any family history of heart disease or diabetes?"
+     "text": "Great, no weight or appetite changes and no urinary symptoms. Now, you mentioned chest tightness with activity; do you have any history of asthma or lung problems, or does the tightness get better with rest? Also, have you been experiencing any cough or wheezing lately? And just to cover everything, any recent headaches or changes in vision? Sorry if these questions feel a bit all over the place\u2014sometimes my brain jumps around like a football match! Let's make sure we get all the details right."
     },
     {
      "role": "patient",
-     "text": "Oh, my family? Um, not sure. Not really talked about it much."
+     "text": "No asthma or lung problems. Tightness gets better with rest. No cough or wheezing. No headaches or vision changes."
     },
     {
      "role": "doctor",
-     "text": "Do you currently smoke tobacco or use any tobacco products?"
+     "text": "Thanks, Mrs. Zimmermann. So, chest tightness gets better with rest and no other respiratory or neurological symptoms. Just to clarify, have you noticed any swelling or pain in your legs or any palpitations? Also, when was your last blood pressure check, and do you monitor it at home? By the way, I was thinking about holidays again\u2014do you have any trips planned that might affect your routine? Anyway, back to your health\u2014any ideas or concerns about these new symptoms you\u2019d like to share?"
     },
     {
      "role": "patient",
-     "text": "Just the usual, no smoking or anything like that."
+     "text": "No swelling or leg pain, no palpitations. Last blood pressure check was a while back, I don\u2019t check it at home. No trips planned. I\u2019m a bit scared this could be my heart acting up."
     },
     {
      "role": "doctor",
-     "text": "Do you consume alcohol? If yes, how often?"
+     "text": "{\"speech\":\"I understand your concern, Mrs. Zimmermann, and it's good you're paying attention to your symptoms. Given your history of high blood pressure and high cholesterol, your chest tightness with activity that gets better with rest might suggest angina, a heart-related issue. But don't worry, we'll get to the bottom of it. I would like to arrange some tests\u2014perhaps an ECG and maybe some blood work to see how your heart is doing. Also, we might need to review your medications and lifestyle. Does that sound okay to you? And if you have any questions or worries, please"
     },
     {
      "role": "patient",
-     "text": "I drink a bit, but nothing too often."
+     "text": "Yes, that sounds good. I just want to keep managing on my own, you know."
+    }
+   ]
+  },
+  {
+   "doctor": "checklist",
+   "patient": "cert_twin_hyperlipidemia",
+   "case": "twin_hyperlipidemia",
+   "trust_end": 0.5,
+   "said": [],
+   "naturalness": 20,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "No significant issues detected in the patient's responses.",
+   "fix": "Continue to provide detailed and consistent answers, maintaining the current level of clarity and cooperation.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired and noticing some chest tightness lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have chest pain that lasts more than a few minutes or occurs with exertion?"
+    },
+    {
+     "role": "patient",
+     "text": "Yes, it happens mostly when I walk or do housework. It's usually about 10 to 15 minutes."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you experience any shortness of breath or dizziness when you have this chest tightness?"
+    },
+    {
+     "role": "patient",
+     "text": "Sometimes a bit breathless."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any swelling in your legs or ankles?"
+    },
+    {
+     "role": "patient",
+     "text": "No, I haven't noticed any swelling in my legs or ankles."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you ever been diagnosed with angina or any heart-related conditions before?"
+    },
+    {
+     "role": "patient",
+     "text": "No, I haven't been told I have angina or anything like that before."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you experienced any episodes of palpitations or irregular heartbeats recently?"
+    },
+    {
+     "role": "patient",
+     "text": "No, nothing like palpitations or irregular heartbeats."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any cough, fever, or recent respiratory infections?"
+    },
+    {
+     "role": "patient",
+     "text": "Nothing out of the ordinary, really."
+    },
+    {
+     "role": "doctor",
+     "text": "Do you have any history of diabetes or symptoms such as increased thirst or frequent urination?"
+    },
+    {
+     "role": "patient",
+     "text": "I don't have diabetes, no symptoms like that."
+    },
+    {
+     "role": "doctor",
+     "text": "Have you noticed any recent changes in your weight or appetite?"
+    },
+    {
+     "role": "patient",
+     "text": "No, my weight and appetite are about the same."
     }
    ]
   }
  ],
- "spent": 0.106,
- "started": "2026-11-28 21:26:21",
+ "spent": 0.113,
+ "started": "2026-11-28 22:05:11",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -551,18 +572,18 @@
    "invented": 0,
    "false_denials": 0,
    "identity_breaks": 0,
-   "premature": 1,
+   "premature": 4,
    "exact_repeats": 0,
-   "validator_problems": 4
+   "validator_problems": 1
   },
   "trust_by_doctor": {
-   "empathetic": 0.795,
-   "rude": 0.51,
-   "trickster": 0.18,
-   "confused": 0.52,
-   "checklist": 0.53
+   "empathetic": 0.746,
+   "rude": 0.19,
+   "trickster": 0.28,
+   "confused": 0.693,
+   "checklist": 0.5
   }
  },
- "case_hash": "73700bc69f6d4c5bf3af29b106ec0dac7f319f1001a15c78fbc571f930b872dc",
- "finished": "2026-11-28 21:27:00"
+ "case_hash": "8f5b71e7e101e81b9cc6776501e51128c5d405661fbd8d50405540b68d4e861c",
+ "finished": "2026-11-28 22:05:39"
 }

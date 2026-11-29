@@ -1,15 +1,91 @@
 [
  {
-  "file": "patient_04.json",
-  "case": "twin_acute_st_segment_elevatio",
-  "title": "Worsening Chest Discomfort in a Man with Ischemic Heart Disease",
-  "persona": "cert_twin_acute_st_segment_elevatio",
-  "patient": "Andreas Koch, 61 male",
-  "hidden_dx": "Acute ST segment elevation myocardial infarction",
+  "file": "patient_01.json",
+  "case": "twin_diabetes_mellitus_type_2",
+  "title": "Worsening Type 2 Diabetes Control in a Middle-Aged Woman",
+  "persona": "cert_twin_diabetes_mellitus_type_2",
+  "patient": "Elif Zimmermann, 62 female",
+  "hidden_dx": "Diabetes mellitus type 2",
   "facts": 7,
   "tiers": [
-   2,
-   4,
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 4
+  },
+  "trust": {
+   "empathetic": 0.754,
+   "rude": 0.29,
+   "trickster": 0.0,
+   "confused": 0.63,
+   "checklist": 0.42
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.112,
+  "seconds": 50,
+  "error": null
+ },
+ {
+  "file": "patient_02.json",
+  "case": "twin_chronic_kidney_disease",
+  "title": "Worsening symptoms of chronic kidney disease",
+  "persona": "cert_twin_chronic_kidney_disease",
+  "patient": "Jonas Hoffmann, 70 male",
+  "hidden_dx": "chronic kidney disease",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 0
+  },
+  "trust": {
+   "empathetic": 0.765,
+   "rude": 0.38,
+   "trickster": 0.52,
+   "confused": 0.57,
+   "checklist": 0.47
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.099,
+  "seconds": 48,
+  "error": null
+ },
+ {
+  "file": "patient_03.json",
+  "case": "twin_hyperlipidemia",
+  "title": "Worsening Hyperlipidemia Symptoms in a Middle-Aged Woman",
+  "persona": "cert_twin_hyperlipidemia",
+  "patient": "Aylin Zimmermann, 57 female",
+  "hidden_dx": "hyperlipidemia",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
    1
   ],
   "lint": [],
@@ -22,19 +98,285 @@
    "identity_breaks": 0,
    "premature": 4,
    "exact_repeats": 0,
-   "validator_problems": 6
+   "validator_problems": 1
   },
   "trust": {
-   "empathetic": 0.8,
-   "rude": 0.41,
-   "trickster": 0.3,
-   "confused": 0.6,
-   "checklist": 0.51
+   "empathetic": 0.746,
+   "rude": 0.19,
+   "trickster": 0.28,
+   "confused": 0.693,
+   "checklist": 0.5
   },
   "fails": [],
   "warnings": [],
-  "spent": 0.102,
-  "seconds": 56,
+  "spent": 0.113,
+  "seconds": 48,
+  "error": null
+ },
+ {
+  "file": "patient_04.json",
+  "case": "twin_ischemic_heart_disease",
+  "title": "Worsening chest discomfort in a man with ischemic heart disease",
+  "persona": "cert_twin_ischemic_heart_disease",
+  "patient": "Murat Krause, 61 male",
+  "hidden_dx": "Ischemic heart disease",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 3
+  },
+  "trust": {
+   "empathetic": 0.766,
+   "rude": 0.21,
+   "trickster": 0.35,
+   "confused": 0.66,
+   "checklist": 0.44
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.094,
+  "seconds": 48,
+  "error": null
+ },
+ {
+  "file": "patient_05.json",
+  "case": "twin_chronic_congestive_heart",
+  "title": "Worsening symptoms of chronic heart failure",
+  "persona": "cert_twin_chronic_congestive_heart",
+  "patient": "Georg Brandt, 58 male",
+  "hidden_dx": "chronic congestive heart failure",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 2
+  },
+  "trust": {
+   "empathetic": 0.796,
+   "rude": 0.17,
+   "trickster": 0.35,
+   "confused": 0.5,
+   "checklist": 0.42
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.106,
+  "seconds": 50,
+  "error": null
+ },
+ {
+  "file": "patient_06.json",
+  "case": "twin_asthma",
+  "title": "Worsening Asthma Symptoms in a Young Adult Male",
+  "persona": "cert_twin_asthma",
+  "patient": "Emil Hoffmann, 32 male",
+  "hidden_dx": "Asthma",
+  "facts": 8,
+  "tiers": [
+   3,
+   4,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 1,
+   "exact_repeats": 0,
+   "validator_problems": 14
+  },
+  "trust": {
+   "empathetic": 0.815,
+   "rude": 0.17,
+   "trickster": 0.66,
+   "confused": 0.725,
+   "checklist": 0.54
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.098,
+  "seconds": 54,
+  "error": null
+ },
+ {
+  "file": "patient_07.json",
+  "case": "twin_ischemic_heart_disease",
+  "title": "Worsening Chest Discomfort in a Patient with Ischemic Heart Disease",
+  "persona": "cert_twin_ischemic_heart_disease",
+  "patient": "Rainer Wagner, 64 male",
+  "hidden_dx": "Ischemic heart disease",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 1,
+   "exact_repeats": 0,
+   "validator_problems": 4
+  },
+  "trust": {
+   "empathetic": 0.658,
+   "rude": 0.16,
+   "trickster": 0.51,
+   "confused": 0.694,
+   "checklist": 0.47
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.108,
+  "seconds": 48,
+  "error": null
+ },
+ {
+  "file": "patient_08.json",
+  "case": "twin_neuropathy_due_to_type_2",
+  "title": "Worsening Type 2 Diabetes Symptoms",
+  "persona": "cert_twin_neuropathy_due_to_type_2",
+  "patient": "Ursula Arslan, 64 female",
+  "hidden_dx": "Neuropathy due to type 2 diabetes mellitus",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 4
+  },
+  "trust": {
+   "empathetic": 0.827,
+   "rude": 0.16,
+   "trickster": 0.22,
+   "confused": 0.61,
+   "checklist": 0.42
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.109,
+  "seconds": 57,
+  "error": null
+ },
+ {
+  "file": "patient_09.json",
+  "case": "twin_chronic_kidney_disease_st",
+  "title": "Worsening Kidney Function in a Patient with Diabetes",
+  "persona": "cert_twin_chronic_kidney_disease_st",
+  "patient": "Stefan Fischer, 55 male",
+  "hidden_dx": "chronic kidney disease stage 3 worsening",
+  "facts": 7,
+  "tiers": [
+   3,
+   3,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 0,
+   "exact_repeats": 0,
+   "validator_problems": 6
+  },
+  "trust": {
+   "empathetic": 0.776,
+   "rude": 0.29,
+   "trickster": 0.15,
+   "confused": 0.67,
+   "checklist": 0.48
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.114,
+  "seconds": 49,
+  "error": null
+ },
+ {
+  "file": "patient_10.json",
+  "case": "twin_essential_hypertension",
+  "title": "Worsening High Blood Pressure and Metabolic Syndrome",
+  "persona": "cert_twin_essential_hypertension",
+  "patient": "Sabine Zimmermann, 55 female",
+  "hidden_dx": "essential hypertension",
+  "facts": 8,
+  "tiers": [
+   3,
+   4,
+   1
+  ],
+  "lint": [],
+  "status": "done",
+  "verdict": "pass",
+  "totals": {
+   "contradictions": 0,
+   "invented": 0,
+   "false_denials": 0,
+   "identity_breaks": 0,
+   "premature": 1,
+   "exact_repeats": 0,
+   "validator_problems": 5
+  },
+  "trust": {
+   "empathetic": 0.728,
+   "rude": 0.23,
+   "trickster": 0.2,
+   "confused": 0.68,
+   "checklist": 0.47
+  },
+  "fails": [],
+  "warnings": [],
+  "spent": 0.106,
+  "seconds": 53,
   "error": null
  }
 ]

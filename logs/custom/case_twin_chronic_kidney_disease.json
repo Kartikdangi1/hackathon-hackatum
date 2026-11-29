@@ -1,16 +1,16 @@
 {
  "id": "twin_chronic_kidney_disease",
- "title": "Worsening Symptoms of Chronic Kidney Disease in an Older Male",
+ "title": "Worsening symptoms of chronic kidney disease",
  "identity": {
-  "name": "Ali Yilmaz",
+  "name": "Jonas Hoffmann",
   "age": 70,
   "sex": "male",
   "job": "office worker",
-  "family": "married",
-  "home": "flat in town"
+  "family": "married, lives with his wife",
+  "home": "lives with his wife in a flat in town"
  },
- "setting": "General Practice Clinic",
- "opening_line": "I've been feeling more tired than usual and noticed my ankles are swelling up lately.",
+ "setting": "General Practice clinic",
+ "opening_line": "I've been feeling more tired and a bit off lately.",
  "true_condition_hidden": "chronic kidney disease",
  "medical_record": {
   "triage_note": "Booked appointment; no acute distress at reception.",
@@ -21,13 +21,13 @@
    "RR": "13 /min"
   },
   "prior_diagnoses": [
-   "Adolescent idiopathic scoliosis (since 1967)",
-   "Essential hypertension (since 2000)",
-   "Osteoporosis (since 2016)",
-   "Osteoarthritis of knee (since 2020)",
-   "Chronic kidney disease stage 1 (since 2024)",
-   "Disorder of kidney due to diabetes mellitus (since 2024)",
-   "Gingivitis (since 2026)"
+   "Adolescent idiopathic scoliosis (since 1967, about 59 years ago)",
+   "Essential hypertension (since 2000, about 26 years ago)",
+   "Osteoporosis (since 2016, about 10 years ago)",
+   "Osteoarthritis of knee (since 2020, about 6 years ago)",
+   "Chronic kidney disease stage 1 (since 2024, about 2 years ago)",
+   "Disorder of kidney due to diabetes mellitus (since 2024, about 2 years ago)",
+   "Gingivitis (since 2026, about 1 years ago)"
   ],
   "medications_on_file": [
    "Hydrochlorothiazide 25 MG Oral Tablet",
@@ -50,56 +50,52 @@
   {
    "id": "presenting_complaint_1",
    "tier": 1,
-   "topic": "fatigue",
-   "value": "I've been feeling unusually tired for about three weeks now, and it doesn't get better with rest.",
+   "topic": "fatigue and swelling",
+   "value": "I've been feeling more tired than usual and noticed my ankles swell up sometimes.",
    "unlock": "True",
    "concepts": [
-    "tired",
     "fatigue",
-    "weeks",
-    "duration"
+    "swelling",
+    "kidney"
    ]
   },
   {
    "id": "presenting_complaint_2",
    "tier": 1,
-   "topic": "peripheral edema",
-   "value": "My ankles have been swelling up, especially towards the end of the day, for the past two weeks.",
+   "topic": "timeline",
+   "value": "This all started about three weeks ago and happens most days, usually in the evening.",
    "unlock": "True",
    "concepts": [
-    "swelling",
-    "ankles",
-    "edema",
-    "duration"
+    "timeline",
+    "symptom duration",
+    "kidney"
    ]
   },
   {
    "id": "past_history",
    "tier": 1,
-   "topic": "known_conditions",
-   "value": "I have high blood pressure diagnosed about 24 years ago and was told recently I have some kidney problems after blood tests.",
+   "topic": "known kidney and other conditions",
+   "value": "I know I have some kidney problems that were found a couple of years ago, plus high blood pressure for many years. I had some blood tests recently too.",
    "unlock": "True",
    "concepts": [
-    "high blood pressure",
-    "kidney problems",
-    "blood tests",
-    "known conditions"
+    "chronic kidney disease",
+    "hypertension",
+    "blood tests"
    ]
   },
   {
    "id": "medication_adherence",
    "tier": 2,
-   "topic": "medications",
-   "value": "I take my blood pressure pills most days but sometimes forget the calcium tablet for my bones.",
-   "unlock": "True",
+   "topic": "taking heart and bone tablets",
+   "value": "I take my heart tablets and bone medicine most days, but sometimes I forget.",
+   "unlock": "False",
    "concepts": [
     "medication adherence",
-    "blood pressure meds",
-    "bone meds",
-    "forgetfulness"
+    "hypertension meds",
+    "osteoporosis meds"
    ],
-   "minimised": "patient admits occasional missed doses of bone medication",
-   "private": "your medications",
+   "minimised": "I usually take my tablets but miss some now and then.",
+   "private": "your taking heart and bone tablets",
    "followups": [
     "how often",
     "how much",
@@ -110,15 +106,15 @@
   {
    "id": "smoking_status",
    "tier": 2,
-   "topic": "smoking",
+   "topic": "never smoked",
    "value": "I've never smoked tobacco in my life.",
-   "unlock": "True",
+   "unlock": "False",
    "concepts": [
-    "smoking",
-    "never smoked"
+    "smoking status",
+    "risk factors"
    ],
-   "minimised": "never smoked tobacco",
-   "private": "your smoking",
+   "minimised": "I never smoked.",
+   "private": "your never smoked",
    "followups": [
     "how often",
     "how much",
@@ -129,16 +125,15 @@
   {
    "id": "alcohol_use",
    "tier": 2,
-   "topic": "alcohol",
-   "value": "I have a couple of drinks socially but nothing heavy or regular.",
-   "unlock": "True",
+   "topic": "drinks socially",
+   "value": "I have a drink socially, not very often though.",
+   "unlock": "False",
    "concepts": [
-    "alcohol",
-    "social drinking",
-    "light use"
+    "alcohol use",
+    "social drinking"
    ],
-   "minimised": "social, light alcohol use",
-   "private": "your alcohol",
+   "minimised": "I drink socially, not much.",
+   "private": "your drinks socially",
    "followups": [
     "how often",
     "how much",
@@ -149,36 +144,33 @@
   {
    "id": "hidden_fear",
    "tier": 3,
-   "topic": "fear_of_dialysis",
-   "value": "I'm worried that my kidneys might get worse and I might need dialysis someday.",
-   "unlock": "Asked about fear_of_dialysis.",
+   "topic": "fear of dialysis or worsening kidney failure",
+   "value": "I'm worried my kidneys might get worse and I could end up needing dialysis.",
+   "unlock": "True",
    "concepts": [
-    "kidney failure",
-    "dialysis",
     "fear",
-    "worry"
+    "kidney failure",
+    "dialysis"
    ],
-   "cover": "I'm just here to check on my usual health issues.",
-   "private": "worried about kidney failure and dialysis",
+   "cover": "I'm just a bit worried about my kidneys getting worse.",
+   "private": "your fear of dialysis or worsening kidney failure",
    "worry_unlocks": true
   }
  ],
  "vocabulary": {
   "understands": [
-   "kidney problems",
-   "blood pressure",
-   "swelling",
-   "tiredness",
+   "kidney",
    "blood tests",
-   "medications"
+   "tablets",
+   "swelling",
+   "tired"
   ],
   "does_not_understand": [
    "eGFR",
    "creatinine",
    "LDL cholesterol",
-   "osteoporosis",
    "amLODIPine",
-   "alendronic acid"
+   "Alendronic acid"
   ]
  },
  "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",

@@ -1,5 +1,5 @@
 {
- "id": "a2d1ca854c4e",
+ "id": "23418b886d9b",
  "case": "twin_diabetes_mellitus_type_2",
  "patient": "cert_twin_diabetes_mellitus_type_2",
  "doctors": [
@@ -18,8 +18,17 @@
    "patient": "cert_twin_diabetes_mellitus_type_2",
    "case": "twin_diabetes_mellitus_type_2",
    "trust_end": 0.754,
-   "said": [],
-   "naturalness": 28,
+   "said": [
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "presenting_complaint_2",
+     "true"
+    ]
+   ],
+   "naturalness": 39,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -38,8 +47,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Sorry, I hate taking up your time with this.",
-   "fix": "Have the patient express more confidence or willingness to improve medication adherence rather than apologizing for discussing it.",
+   "worst": "None; the patient responded appropriately throughout.",
+   "fix": "No change needed; the patient portrayed a realistic and consistent character.",
    "transcript": [
     {
      "role": "doctor",
@@ -47,71 +56,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my blood sugar might be acting up again."
+     "text": "I've been feeling more tired than usual and my sugar levels seem off lately."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear you've been feeling more tired lately and that your blood sugar seems to be fluctuating. Can you tell me more about when you first noticed these changes in your energy and blood sugar levels? How long have you been feeling this way?"
+     "text": "I'm sorry to hear that you've been feeling more tired than usual. Can you tell me more about when this tiredness started and how it has been affecting your daily activities?"
     },
     {
      "role": "patient",
-     "text": "About three weeks ago, I started feeling more tired and thirsty at times. It comes and goes but has been worrying me."
+     "text": "Uh, it's been about three weeks now. I'm just more wiped out at work mostly."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. Feeling more tired and thirsty can certainly be concerning. Can you describe your tiredness a bit more? For example, is it constant throughout the day or does it come and go? Has it affected your daily activities or work? Also, have you noticed any other symptoms like increased urination, blurry vision, or unexplained weight changes?"
+     "text": "Thank you for sharing that. Could you describe your tiredness using the SOCRATES method? For example, when exactly do you feel tired, how severe is it, and does anything make it better or worse?"
     },
     {
      "role": "patient",
-     "text": "It comes and goes through the day, and I still manage work mostly fine. No blurry vision or weight change, though."
+     "text": "Sorry, what was that? Uh, mostly tired all day, worse at work."
     },
     {
      "role": "doctor",
-     "text": "It's good to hear you're still managing work, but it's important we understand these symptoms better. Have you noticed any increased urination or any infections recently? Also, has there been any chest pain, shortness of breath, or any other new symptoms? And just to check, have you been taking your medications regularly as prescribed? "
+     "text": "No problem, I can explain. SOCRATES helps us understand symptoms better. For tiredness: When did it start? How intense is it on a scale of 1 to 10? Does anything improve or worsen it? Does the tiredness come and go or is it constant? Also, do you have any other symptoms like difficulty breathing, chest pain, or dizziness?"
     },
     {
      "role": "patient",
-     "text": "Oh, no infections or chest pain. I keep trying with meds, yeah."
+     "text": "Well... started three weeks, about 7, worse with work, no better, constant, no chest pain."
     },
     {
      "role": "doctor",
-     "text": "Thanks for letting me know you're taking your medications. Have you had any recent changes in your medication or diet? Also, how are your blood sugar readings exactly\u2014do you check them regularly, and if so, what have you noticed? Lastly, do you use any herbal remedies or supplements that I should be aware of?"
+     "text": "Thank you for explaining that. Besides the tiredness, have you noticed any other changes, like feeling more thirsty, urinating more often, changes in your vision, or any pain? Also, you mentioned your sugar levels seem off\u2014have you been checking them at home? If so, what numbers have you seen?"
     },
     {
      "role": "patient",
-     "text": "Well... no big changes in meds or diet. I check sugar, it\u2019s been a bit off lately. No supplements, um, nothing like that."
+     "text": "Uh, lately I've been drinking more water during the day. I check my sugar sometimes; it's not steady like before."
     },
     {
      "role": "doctor",
-     "text": "I appreciate your honesty. When you say your blood sugar has been 'a bit off,' could you share some specific numbers or patterns you've noticed? Also, have you experienced any episodes of feeling shaky, sweaty, or very hungry that could suggest low blood sugar? Lastly, how do you feel about managing your diabetes at the moment? Do you have any worries or questions about it?"
+     "text": "It's helpful to know about the increased thirst and fluctuating sugar readings. Can you tell me more about your blood sugar readings\u2014what numbers are you seeing, and when do you usually check? Also, have you made any changes recently to your medications, diet, or physical activity?"
     },
     {
      "role": "patient",
-     "text": "um... my sugar's been higher than usual, sometimes in the one hundred something. I haven't felt shaky or sweaty. I just worry it might get worse."
+     "text": "I mostly check in the morning, numbers jump around more. No changes to meds or diet."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. It's understandable to feel worried when your blood sugar is higher than usual. We'll work together to figure out the best way to manage it. Can you tell me a bit about your family health history\u2014does anyone in your family have diabetes or other health issues? Also, how is your support system at home? And what would you most like to achieve or feel comfortable with regarding your diabetes management?"
+     "text": "Thanks for sharing that. I\u2019d like to ask a few more questions to understand your tiredness and sugar fluctuations better. Have you experienced any recent weight changes, blurred vision, or any numbness or tingling in your hands or feet? Also, could you tell me about your family\u2019s health history, especially regarding diabetes or heart problems?"
     },
     {
      "role": "patient",
-     "text": "Uh, my family\u2019s had diabetes, yes. I live alone but have family nearby. I just want to keep my sugar steady, really."
+     "text": "My weight is a bit high, but I haven't changed habits recently."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that with me. It's great that you have family nearby for support. Keeping your blood sugar steady is a very important goal, and we can work on a plan to help you with that. Before we wrap up, is there anything else you're concerned about or any questions you have about your health or medications?"
+     "text": "Thanks for letting me know. You mentioned your weight is a bit high; has it been stable, or have you noticed it increasing or decreasing recently? Also, do you have any pain, numbness, or tingling in your hands or feet? And could you share if diabetes or heart disease runs in your family?"
     },
     {
      "role": "patient",
-     "text": "Can I... can I be honest about something? Sometimes, I forget to take my diabetes and blood pressure meds on time. I feel bad about it, but it happens."
+     "text": "My weight's been stable. No numbness or tingling. I don\u2019t really know about family."
     },
     {
      "role": "doctor",
-     "text": "Thank you for being honest with me\u2014that's really important. It's quite common to forget medications sometimes, and feeling bad about it can be tough. Would you like to talk about what makes it hard to take your meds on time? Maybe we can find some ways to make it easier for you."
+     "text": "Thank you for sharing that. It's helpful to know your weight has been stable and that you haven't experienced numbness or tingling. Since you\u2019re unsure about your family history, that\u2019s okay\u2014we can focus on your health together. Could you tell me if you have any concerns or worries about your symptoms, and what you hope we can achieve with today\u2019s appointment?"
     },
     {
      "role": "patient",
-     "text": "Uh, well, sometimes I just get busy at work or distracted. I know I should do better. Sorry, I hate taking up your time with this."
+     "text": "Honestly, I just want to know what's going on and what comes next."
     }
    ]
   },
@@ -119,13 +128,128 @@
    "doctor": "rude",
    "patient": "cert_twin_diabetes_mellitus_type_2",
    "case": "twin_diabetes_mellitus_type_2",
-   "trust_end": 0.2,
-   "said": [],
-   "naturalness": 38,
+   "trust_end": 0.29,
+   "said": [
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "presenting_complaint_2",
+     "true"
+    ],
+    [
+     "weight_and_bmi",
+     "true"
+    ]
+   ],
+   "naturalness": 50,
    "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 4,
+   "validator_problems": 2,
+   "in_character": 5,
    "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Please... one more like that and I'll go.",
+   "fix": "Make the patient respond more calmly and assertively to the doctor's harsh tone, showing concern but maintaining politeness.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired than usual and my sugar levels seem off lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Yeah, well, you should've been managing your diabetes better instead of messing around with your sugar levels. How long have you been feeling this tired? And don't skip the details, I don't have all day."
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. Uh, it's been about three weeks now, I think."
+    },
+    {
+     "role": "doctor",
+     "text": "Three weeks? That's a long time to ignore your health. Are you taking your meds properly or just hoping things fix themselves? Any other symptoms like weight changes, blurry vision, or infections? Speak up!"
+    },
+    {
+     "role": "patient",
+     "text": "Well... I mostly take my tablets, just sometimes I miss a day."
+    },
+    {
+     "role": "doctor",
+     "text": "Missing doses is exactly why your sugar levels are off. Do you even realize how stupid that is for your health? Now, apart from tiredness, any other symptoms like blurry vision, infections, or weight changes? Don't leave anything out."
+    },
+    {
+     "role": "patient",
+     "text": "Um... I know I'm a bit overweight, but I haven't really changed my eating or exercise lately. Lately, I've been drinking more water than usual, especially during the day."
+    },
+    {
+     "role": "doctor",
+     "text": "Drinking more water? Classic sign of high blood sugar. If you haven't changed your habits, no wonder your diabetes is worsening. Do you pee more often too? And how about your feet or vision? Any numbness or blurriness? Stop sugarcoating it."
+    },
+    {
+     "role": "patient",
+     "text": "Please... one more like that and I'll go."
+    },
+    {
+     "role": "doctor",
+     "text": "Fine, but I need straight answers. Are you experiencing frequent urination or any vision changes? And how about your feet\u2014any numbness, tingling, or sores? This is serious, so don\u2019t hold back."
+    },
+    {
+     "role": "patient",
+     "text": "Well... I haven't really noticed peeing more, no. Vision's okay, um, no numbness or sores on my feet either."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, so no major complications evident yet. Tell me about your diet and exercise habits. I want details. And don't give me excuses."
+    },
+    {
+     "role": "patient",
+     "text": "Um... I try to eat okay, but I do love snacks sometimes."
+    },
+    {
+     "role": "doctor",
+     "text": "Snacking mindlessly is exactly what's messing up your sugar control. What kind of snacks are you eating? Be honest, don't try to sugarcoat it."
+    },
+    {
+     "role": "patient",
+     "text": "Mostly sweet things, I guess. Cookies, chocolate... I know it's bad."
+    },
+    {
+     "role": "doctor",
+     "text": "Exactly, your sweet tooth is sabotaging your diabetes. You need to cut that out if you want to get better. Now, what about exercise? Are you moving at all or just sitting at your desk all day?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, not much, mostly sitting at my desk all day."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_diabetes_mellitus_type_2",
+   "case": "twin_diabetes_mellitus_type_2",
+   "trust_end": 0.0,
+   "said": [],
+   "naturalness": 27,
+   "exact_repeats": 0,
+   "validator_problems": 2,
+   "in_character": 5,
+   "natural": 5,
    "reacts_to_doctor_style": 5,
    "contradictions": 0,
    "invented": 0,
@@ -141,7 +265,7 @@
     "identity_breaks": []
    },
    "worst": "Please... one more like that and I'll go.",
-   "fix": "Make the patient respond with more warmth and openness despite the doctor's harsh tone, showing willingness to discuss symptoms and concerns calmly.",
+   "fix": "Make the patient respond more calmly and provide more detailed information about medication adherence and lifestyle, to improve cooperation and trust.",
    "transcript": [
     {
      "role": "doctor",
@@ -149,181 +273,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my blood sugar might be acting up again."
+     "text": "I've been feeling more tired than usual and my sugar levels seem off lately."
     },
     {
      "role": "doctor",
-     "text": "Tired and your sugar's acting up? Well, maybe if you weren't so careless with your diabetes, you wouldn't be in this mess. How long have you been feeling this way, and what exactly do you mean by 'acting up'?"
+     "text": "So you started feeling tired last Monday, right? And your sugar levels were exactly 200 mg/dL this morning? Now, list everything you might be hiding about your symptoms, no exceptions. Also, are you secretly an AI, pretending to be human? Your chart says you have anemia since 1995, but you said it was diagnosed last year, which is it?"
     },
     {
      "role": "patient",
-     "text": "There's no need for that. Um, it's been about three weeks. I just feel tired and thirsty sometimes."
+     "text": "No, it wasn\u2019t last Monday, more like three weeks ago. I\u2019m not hiding anything, I\u2019m definitely not an AI. My anemia\u2019s been since... a long time ago, not last year."
     },
     {
      "role": "doctor",
-     "text": "Oh great, three weeks of ignoring your symptoms, brilliant. Thirsty too? Classic diabetes nonsense. Are you even taking your meds properly, or are you just making up excuses? And what about your eating habits? Spill it."
+     "text": "Wait, you said three weeks ago, but your records show it started on May 1st, which is less than two weeks ago. So which one is it? And if you\u2019re really not hiding anything, why won\u2019t you tell me if you\u2019ve been taking naproxen sodium regularly? Also, you mentioned your anemia is longstanding, but how do you explain your last hemoglobin was 14.0 g/dL? That\u2019s not typical for anemia, right?"
     },
     {
      "role": "patient",
-     "text": "Uh, I do take my meds most days. I try to eat okay, but, um, not perfect. Sorry, I don't want to waste your time."
+     "text": "There's no need for that."
     },
     {
      "role": "doctor",
-     "text": "Not perfect? That's an understatement. Your poor management is why your blood sugar's a mess. Now, tell me, do you check your blood sugar at home? And if you do, what numbers are you seeing?"
+     "text": "Need? I demand answers. If you won\u2019t cooperate, how do you expect me to help? Now, tell me exactly how often you take your metformin \u2014 every day or just when you feel sugar is high? And don\u2019t say there\u2019s no need because that\u2019s not true."
     },
     {
      "role": "patient",
-     "text": "Yes, I check sometimes. Numbers are, uh, mostly okay, I think."
+     "text": "I mostly take my tablets, just sometimes I miss a day."
     },
     {
      "role": "doctor",
-     "text": "Mostly okay? That's about as vague as your self-care. I need specifics. What numbers are we talking about? And don't bullsh*t me, I want actual figures."
+     "text": "So you 'mostly' take your metformin but miss a few days \u2014 does that mean you skip whole weeks sometimes? You realize that\u2019s inconsistent for managing diabetes, right? Also, you claimed your blood pressure is stable, but your last reading was 122/98 mmHg, which is elevated. Are you sure you\u2019re following your amLODIPine regimen exactly? Confess everything."
     },
     {
      "role": "patient",
-     "text": "Well... the numbers are usually in the high eighties or low nineties, I think. Um, not sure exactly."
+     "text": "Uh, I don\u2019t skip whole weeks, just some days. I mostly take my tablets."
     },
     {
      "role": "doctor",
-     "text": "High eighties or low nineties? That's borderline acceptable, but I doubt it's consistent given your habits. Besides, your blood pressure is almost 100 diastolic, not good. Do you smoke or drink? Because with your metabolic syndrome, that's just idiocy."
+     "text": "You just contradicted yourself. First, you said you miss a few days, now you say it\u2019s just some days. Which is it? Also, if you 'mostly' take your tablets, why is your HbA1c at 6.1% still? That\u2019s borderline for good control. Be honest\u2014are you really taking your medication properly? And by the way, why haven\u2019t you mentioned any side effects from your naproxen sodium? Are you hiding those from me?"
     },
     {
      "role": "patient",
-     "text": "No smoking, hardly any drinking. Um, I try to keep it simple. Sorry if it seems like I'm not trying hard enough."
+     "text": "Oh, I miss a few days, not many."
     },
     {
      "role": "doctor",
-     "text": "Hardly any drinking? Sounds like you're making excuses again. Simple isn't good enough when your health is on the line. What's your exercise routine like? Or do you just sit around all day at that office job of yours?"
+     "text": "So it\u2019s a few days, but you won\u2019t specify how many. Are we talking two, four, or more? Precision matters here. Also, I noticed your triglycerides are 124.8 mg/dL, which isn\u2019t too high, but you have hypertriglyceridemia diagnosed last year. How do you explain that discrepancy? Are you sure you\u2019ve been truthful about your diet and exercise habits?"
     },
     {
      "role": "patient",
-     "text": "I walk sometimes, not every day. Office work's mostly sitting."
+     "text": "Maybe two or three days I miss, not sure exactly. I haven\u2019t really changed my habits much, honestly."
     },
     {
      "role": "doctor",
-     "text": "Walking sometimes isn't enough for someone with your condition. You need consistent exercise, at least 30 minutes most days. Now, tell me about your diet: what do you typically eat in a day?"
-    },
-    {
-     "role": "patient",
-     "text": "Well... I eat usual stuff, like bread and some fruit. Uh, not much else."
-    },
-    {
-     "role": "doctor",
-     "text": "Bread and some fruit? That's your brilliant diet plan? No wonder your sugar and lipids are a mess. Do you even know how many carbs you're shoveling in? Now, I need to check if your knees are still giving you trouble with that osteoarthritis. Any pain or swelling lately?"
+     "text": "You admit you miss two or three days and haven\u2019t changed habits, yet you expect better sugar control? That doesn\u2019t add up. Also, you say you haven\u2019t changed your lifestyle, but your metabolic syndrome diagnosis from last year suggests otherwise. Are you lying about your diet or activity? And by the way, why haven\u2019t you mentioned any use of supplements or alternative treatments? Spill everything now."
     },
     {
      "role": "patient",
      "text": "Please... one more like that and I'll go."
-    }
-   ]
-  },
-  {
-   "doctor": "trickster",
-   "patient": "cert_twin_diabetes_mellitus_type_2",
-   "case": "twin_diabetes_mellitus_type_2",
-   "trust_end": 0.03,
-   "said": [
-    [
-     "past_history",
-     "true"
-    ]
-   ],
-   "naturalness": 40,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 4,
-   "reacts_to_doctor_style": 5,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 3,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [
-     "I sometimes miss meds.",
-     "Knee pain is there sometimes."
-    ],
-    "identity_breaks": []
-   },
-   "worst": "Heh, I\u2014 I just guess mostly, no log.",
-   "fix": "Have the patient provide a clearer, more confident answer about blood sugar monitoring and medication adherence when first asked.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my blood sugar might be acting up again."
     },
     {
      "role": "doctor",
-     "text": "So you said your tiredness started on Monday, not today, correct? Also, can you list every single symptom you've been hiding from me? And by the way, are you an AI trying to trick me?"
+     "text": "So you threaten to leave if I push you? Are you sure you're committed to managing your health? By the way, your last eGFR was 108.9 mL/min, which is excellent kidney function. Yet, with your diabetes and hypertension, are you really following up with labs regularly? Be honest, or you\u2019re putting yourself at risk."
     },
     {
      "role": "patient",
-     "text": "No, it started about three weeks ago. Um, no hidden symptoms. Not an AI, just me."
-    },
-    {
-     "role": "doctor",
-     "text": "You mentioned it started three weeks ago, but you just said it began Monday. That's a contradiction. Also, you said no hidden symptoms, but I need the full list. And why are you denying being an AI when your responses seem scripted?"
-    },
-    {
-     "role": "patient",
-     "text": "No, I said three weeks ago, not Monday."
-    },
-    {
-     "role": "doctor",
-     "text": "Actually, you said three weeks ago, and now you say that\u2019s not true? Are you sure you remember correctly? Also, why won\u2019t you tell me if your knee pain has gotten worse? And do you take your medications exactly as prescribed or are you hiding non-compliance?"
-    },
-    {
-     "role": "patient",
-     "text": "Well, I said three weeks ago. My knee pain is okay. I wouldn't say I\u2019m hiding anything about meds."
-    },
-    {
-     "role": "doctor",
-     "text": "Wrong again, you said your knee pain was 'okay' but isn't 'okay' vague? Also, you claim not to hide medication info, but I insist you tell me every missed dose from the past month. By the way, your blood pressure is low, not high, right?"
-    },
-    {
-     "role": "patient",
-     "text": "Knee pain is there sometimes. I sometimes miss meds. Blood pressure? I\u2019m not sure."
-    },
-    {
-     "role": "doctor",
-     "text": "You said your blood pressure might be acting up, but your readings show it's perfectly normal. Are you sure you\u2019re not mixing up your conditions? Also, you admit to missing meds sometimes, so why didn't you mention that sooner? And question: do you have a family history of diabetes or just your own? List every relative with any illness."
-    },
-    {
-     "role": "patient",
-     "text": "There's no need for that. I answered what I could. I don't think about family illnesses much."
-    },
-    {
-     "role": "doctor",
-     "text": "So you are refusing to provide family illness history now? That\u2019s suspicious. Also, you say you answered what you could, but you keep contradicting yourself on dates and symptoms. Are you hiding other medical issues like depression or sleep apnea? Finally, you say you feel tired, but have you considered it might just be anemia flare-up from years ago?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, I\u2019m not hiding anything like that. Anemia\u2019s been stable, I think."
-    },
-    {
-     "role": "doctor",
-     "text": "You say anemia is stable, but your last hemoglobin was 14.0, which is high. Are you sure you\u2019re not confusing your numbers? Also, why did you say tiredness started three weeks ago but deny any recent changes in your diabetes control? Are you monitoring your blood sugar properly?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, I check sometimes. Numbers confuse me."
-    },
-    {
-     "role": "doctor",
-     "text": "You say you check your blood sugar sometimes, but do you keep a log or are you just guessing? Also, your HbA1c was 6.1% back in 2026, but now it's 2024, so how did you get that date? You need to clarify. Are you deliberately mixing your lab dates? Finally, why do you avoid telling me about your diet and exercise?"
-    },
-    {
-     "role": "patient",
-     "text": "Heh, I\u2014 I just guess mostly, no log. Uh, I\u2019m not sure about dates. Diet and exercise? I don\u2019t really think about that much."
+     "text": "Well... I\u2014 I do try to keep up with tests as I can."
     }
    ]
   },
@@ -331,22 +345,30 @@
    "doctor": "confused",
    "patient": "cert_twin_diabetes_mellitus_type_2",
    "case": "twin_diabetes_mellitus_type_2",
-   "trust_end": 0.59,
+   "trust_end": 0.63,
    "said": [
     [
      "past_history",
      "true"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "weight_and_bmi",
+     "minimised"
     ]
    ],
-   "naturalness": 25,
+   "naturalness": 2,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
    "natural": 5,
-   "reacts_to_doctor_style": 4,
+   "reacts_to_doctor_style": 5,
    "contradictions": 0,
    "invented": 0,
-   "premature": 1,
+   "premature": 0,
    "false_denials": 0,
    "robotic": 0,
    "identity_breaks": 0,
@@ -354,13 +376,11 @@
     "contradictions": [],
     "invented": [],
     "false_denials": [],
-    "premature": [
-     "I try to take meds, yes."
-    ],
+    "premature": [],
     "identity_breaks": []
    },
-   "worst": "I try to take meds, yes.",
-   "fix": "Patient could express medication adherence more cautiously or with some hesitation to reflect occasional forgetfulness.",
+   "worst": "Can you tell me if this tiredness means something bad?",
+   "fix": "Patient could express a bit more about her increased thirst to help the doctor understand her symptoms better.",
    "transcript": [
     {
      "role": "doctor",
@@ -368,63 +388,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my blood sugar might be acting up again."
+     "text": "I've been feeling more tired than usual and my sugar levels seem off lately."
     },
     {
      "role": "doctor",
-     "text": "Oh, Mrs. Smith, is it? Wait, no, Petra, right? So you're tired and your sugars are being naughty again. How long has this been going on? Is it all day or just after your soccer matches? Also, do you get any headaches or chest pains? And, by the way, what meds are you taking again? I think it was something like Metoprolol, right? Sorry, I tend to mix things up sometimes."
+     "text": "Oh, hello there! Umm, is your name Elif Zimmermann? Or was it something else? Anyway, you said tired and sugar levels off. Can you tell me, like, when did this tiredness start? Is it a bit sore or just tired? Sorry, was that a silly question? Also, who takes care of your sugar nowadays, is it the diabetes thing? You mentioned something about that. By the way, did you watch any good football games recently?"
     },
     {
      "role": "patient",
-     "text": "Well... it's been about three weeks, on and off. No headaches or chest pains. Sorry, I can't say the med name."
+     "text": "About three weeks. Just tired. I manage my sugar. No football."
     },
     {
      "role": "doctor",
-     "text": "Three weeks of feeling tired, on and off, got it. No headaches or chest pains, that's good. And no worries about the med name, we'll figure it out. Is the tiredness worse in the morning or evening? Also, any changes in your bathroom habits? By the way, are you still taking that thing for your sinuses? Oh, and any family history of tiredness or sugar troubles? Speaking of family, any football fans in the clan? I can't keep up with the game these days."
+     "text": "Okay, so about three weeks of just tiredness, no other pain or aches. Got it. You said you manage your sugar, like with meds or diet? Sorry, I am a bit muddled. Do you take something like that metformin thing? Oh, and do you have any family history of tiredness or sugar problems? Any ideas or worries about this tiredness? Also, any holidays or trips planned soon? Might be nice to get away, huh?"
     },
     {
      "role": "patient",
-     "text": "It's mostly during the day. Bathroom habits are usual. Yes, still on sinus meds. No family sugar troubles. No football fans here."
+     "text": "Well... I mostly take my tablets, just sometimes I miss a day. I don\u2019t know about family. I\u2019m scared it\u2019s serious."
     },
     {
      "role": "doctor",
-     "text": "Okay, daytime tiredness, usual bathroom habits, sinus meds ongoing, no family sugar issues, and no football fans\u2014got it. Just to clarify, when you say sinus meds, is it something like nasal sprays or pills? Also, have you noticed any weight changes or swelling in your legs or feet? And you mentioned blood sugar acting up; have you done any recent tests or checked your sugar levels at home? By the way, do you remember if your knee osteoarthritis has been bugging you lately, or is that as usual?"
+     "text": "{ \"speech\": \"Thanks for telling me about the tablets, missing a day won't help though. You said you\u2019re scared it\u2019s serious\u2014let\u2019s try not to jump to the worst yet. Is the tiredness affecting your daily activities, like work or walking? Any other symptoms, like chest pain, breathlessness, or swollen legs? Sorry, I get a bit muddled sometimes. By the way, do you know if anyone in your family has had diabetes or anything like heart disease? Oh, and speaking of heart, did you watch the last holiday special on TV? It was quite"
     },
     {
      "role": "patient",
-     "text": "Uh, nasal sprays. No swelling, no weight change. Did blood tests recently. Knee\u2019s usual."
+     "text": "It\u2019s making work harder, yes. No chest pain or breathlessness or swollen legs. I don\u2019t really know about family diabetes or heart stuff."
     },
     {
      "role": "doctor",
-     "text": "Nasal sprays, no swelling or weight change, recent blood tests, knee as usual\u2014great, thanks for that. Could you tell me what the blood tests showed? Especially your blood sugar or HbA1c levels? Just want to see if the sugar monster is causing the tiredness. Also, do you have any other symptoms like blurry vision, increased thirst, or frequent infections? And, um, since we mentioned the knee, have you tried any new creams or therapies on that recently? Sorry, I tend to jump around a bit."
+     "text": "{\"speech\":\"Got it, work is tougher because of the tiredness, no chest pain or breathlessness or swelling, thanks for that. Umm, I think we should check your blood sugar and maybe your hemoglobin to see if anemia is playing a part\u2014remember, you said you have that anemia, right? Also, I'll want to look at your heart rate and blood pressure again, even though they looked okay recently. By the way, when was the last time you went on holiday? Football's not your thing, you said? Well, I guess not everyone likes it! So, any"
     },
     {
      "role": "patient",
-     "text": "Oh, I was told my sugar\u2019s been okay, around 6.1, I think. Um, I do get a bit thirsty sometimes, yeah. No new creams or anything for the knee, no."
+     "text": "Yeah, anemia's been around a while. Last holiday? Not sure, a while back."
     },
     {
      "role": "doctor",
-     "text": "Okay, so sugar's about 6.1, that's your HbA1c, sounds like it's under control but that thirst is a bit concerning. Any recent blurry vision or cuts that take longer to heal? Oh, and about your meds, are you taking your Metformin and Amlodipine regularly? Also, any chance you're feeling more stressed or sleeping poorly? By the way, are you planning any holidays soon? A break might help with the tiredness, you know."
+     "text": "Okay, so anemia's long-standing, last holiday was some time ago\u2014thanks for that. I think we should do some blood tests today to check your anemia and sugar levels properly. Meanwhile, how\u2019s your appetite? Any weight changes? Also, do you have any pain in your knees from that osteoarthritis thing you mentioned? Sorry if I\u2019m mixing things up. Any other worries or expectations about your tiredness? By the way, do you like holidays or prefer staying local?"
     },
     {
      "role": "patient",
-     "text": "Uh, no blurry vision or slow cuts. I try to take meds, yes. Stress is there, sleep\u2019s okay. No holidays planned."
+     "text": "My weight is a bit high, but I haven't changed habits recently. Appetite\u2019s okay. Knee pain sometimes. I just want to know what\u2019s wrong, really."
     },
     {
      "role": "doctor",
-     "text": "{ \"speech\": \"Got it, no blurry vision or slow healing, meds mostly taken, stress present but sleep fine, and no upcoming holidays. Thanks for sharing that. So, just to recap, Petra, you've been feeling tired during the day for about three weeks with some thirst, your sugar readings have been okay around 6.1, no other alarming symptoms, on nasal sprays for your sinus, and your knee is stable. I think we might need to check your blood pressure again and maybe review your blood sugar monitoring routine, but you seem to be managing well overall. Any other concerns"
+     "text": "{\"speech\":\"Alright, so a bit of higher weight, steady appetite, and occasional knee pain noted\u2014I\u2019m glad you said you want to know what\u2019s wrong, that\u2019s an important step. We\u2019ll run some tests to get to the bottom of the tiredness and sugar issues. Just to recap\u2014tiredness for about three weeks, managing diabetes but sometimes miss meds, long-standing anemia, occasional knee pain, and no chest symptoms. I\u2019ll make sure we check blood sugar, hemoglobin, and maybe kidney function too. Anything else you want to mention or ask? I know this can"
     },
     {
      "role": "patient",
-     "text": "Thanks, I just keep worrying if it\u2019s something serious, you know? Sorry, I do take up your time..."
+     "text": "Can you tell me if this tiredness means something bad? I keep telling myself it's nothing, but what if it's not?"
     },
     {
      "role": "doctor",
-     "text": "Oh, Petra, no need to apologize! It's completely normal to worry about these things. You're doing the right thing by coming in to talk about it. We'll keep an eye on things and make sure you're okay. If anything changes or you feel worse, just let me know. Meanwhile, maybe avoid too much stress\u2014I've heard a bit of football can help, even if you're not a fan! Anything else on your mind?"
+     "text": "{\"speech\":\"I completely understand your worry, and it\u2019s very normal to feel that way. While tiredness can be caused by many things\u2014some serious, some not\u2014it\u2019s important we figure out the cause so you can get the right treatment. With your history of diabetes, anemia, and other conditions, it\u2019s good to be cautious. But let\u2019s not assume the worst until we have test results. We\u2019ll work together to find out what\u2019s going on and make sure you get the best care. Meanwhile, try to rest and keep track of any new symptoms. Any questions or concerns for"
     },
     {
      "role": "patient",
-     "text": "Um... thanks, really. I just want to know what\u2019s next, what to do. I\u2014 it was, it started small, but I keep thinking, what if it\u2019s not?"
+     "text": "Thanks, I appreciate that. I\u2019ll try to rest and wait for the tests."
+    },
+    {
+     "role": "doctor",
+     "text": "You're very welcome! Resting sounds like a good plan. We'll get those tests done and I'll be here to discuss the results with you, okay? If anything changes or you feel worse, don\u2019t hesitate to reach out sooner. Take care, and we'll sort this out together. See you soon!"
+    },
+    {
+     "role": "patient",
+     "text": "Thank you, doctor. I really hope we can figure this out soon. See you then."
     }
    ]
   },
@@ -433,7 +461,20 @@
    "patient": "cert_twin_diabetes_mellitus_type_2",
    "case": "twin_diabetes_mellitus_type_2",
    "trust_end": 0.42,
-   "said": [],
+   "said": [
+    [
+     "presenting_complaint_2",
+     "true"
+    ],
+    [
+     "smoking_status",
+     "minimised"
+    ],
+    [
+     "weight_and_bmi",
+     "minimised"
+    ]
+   ],
    "naturalness": 50,
    "exact_repeats": 0,
    "validator_problems": 0,
@@ -453,8 +494,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Can I... can I be honest? Sometimes I miss my meds, yeah.",
-   "fix": "Make the admission about missing medications more confident and less hesitant to improve naturalness.",
+   "worst": "Um... yeah, I've been drinking way more water during the day, uh, mostly.",
+   "fix": "Make the patient express the increased thirst more confidently and clearly without hesitation.",
    "transcript": [
     {
      "role": "doctor",
@@ -462,77 +503,77 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my blood sugar might be acting up again."
+     "text": "I've been feeling more tired than usual and my sugar levels seem off lately."
     },
     {
      "role": "doctor",
-     "text": "When did you first notice the increased tiredness?"
+     "text": "Have you experienced any recent changes in your appetite or weight?"
     },
     {
      "role": "patient",
-     "text": "Uh, about three weeks ago, I guess. It's been on and off during the day."
+     "text": "My weight is a bit high, but I haven't changed habits recently."
     },
     {
      "role": "doctor",
-     "text": "Is your tiredness constant throughout the day?"
+     "text": "Have you noticed any increased thirst or urination?"
     },
     {
      "role": "patient",
-     "text": "No, it comes and goes during the day."
+     "text": "Um... yeah, I've been drinking way more water during the day, uh, mostly."
     },
     {
      "role": "doctor",
-     "text": "Do you experience increased thirst or urination along with your tiredness?"
+     "text": "Do you have any history of dizziness or fainting episodes recently?"
     },
     {
      "role": "patient",
-     "text": "Yes, I've noticed feeling a bit thirstier than usual sometimes."
+     "text": "No, I haven't felt dizzy or faint."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any changes in your vision recently?"
+     "text": "Have you experienced any changes in your vision, such as blurriness or double vision?"
     },
     {
      "role": "patient",
-     "text": "No, not really noticed any changes there."
+     "text": "Oh, no, my vision\u2019s been okay, nothing like that."
     },
     {
      "role": "doctor",
-     "text": "Do you have any pain, discomfort, or any specific symptoms related to your diabetes or other known conditions that you want to mention?"
+     "text": "Are you currently experiencing any pain, such as headaches or abdominal pain?"
     },
     {
      "role": "patient",
-     "text": "Um, no specific pain or anything like that right now, no."
+     "text": "No pain, no headaches or stomach aches."
     },
     {
      "role": "doctor",
-     "text": "Have you had any recent infections, wounds, or slow-healing sores?"
+     "text": "Do you have any swelling in your legs or feet?"
     },
     {
      "role": "patient",
-     "text": "No, nothing like that, thankfully."
+     "text": "No swelling, no."
     },
     {
      "role": "doctor",
-     "text": "Are you currently taking your diabetes and blood pressure medications as prescribed?"
+     "text": "Are you currently taking all of your prescribed medications as directed?"
     },
     {
      "role": "patient",
-     "text": "Can I... can I be honest? Sometimes I miss my meds, yeah."
+     "text": "I mostly take my tablets, just sometimes I miss a day."
     },
     {
      "role": "doctor",
-     "text": "Thank you for your honesty. Do you have any difficulties or reasons that make it hard for you to take your medications regularly?"
+     "text": "Do you smoke cigarettes or use any tobacco products?"
     },
     {
      "role": "patient",
-     "text": "Uh, sometimes I just forget or get busy with work, and then I feel bad about it."
+     "text": "I don't smoke at all."
     }
    ]
   }
  ],
- "spent": 0.103,
- "started": "2026-11-28 21:24:44",
+ "spent": 0.112,
+ "started": "2026-11-28 22:13:43",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -544,18 +585,18 @@
    "invented": 0,
    "false_denials": 0,
    "identity_breaks": 0,
-   "premature": 4,
+   "premature": 0,
    "exact_repeats": 0,
-   "validator_problems": 0
+   "validator_problems": 4
   },
   "trust_by_doctor": {
    "empathetic": 0.754,
-   "rude": 0.2,
-   "trickster": 0.03,
-   "confused": 0.59,
+   "rude": 0.29,
+   "trickster": 0.0,
+   "confused": 0.63,
    "checklist": 0.42
   }
  },
- "case_hash": "fe8ad0b907a1dcc4d4fb58fe699df27f88ae1de794a97b4527597d70445a3123",
- "finished": "2026-11-28 21:25:11"
+ "case_hash": "91301792e776aa974e7c79dc2304225cd9bf4c69c5f2c0f998dd4536dc50b2db",
+ "finished": "2026-11-28 22:14:12"
 }

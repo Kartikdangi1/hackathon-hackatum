@@ -1,17 +1,17 @@
 {
  "id": "twin_essential_hypertension",
- "title": "Middle-aged woman with worsening high blood pressure",
+ "title": "Worsening High Blood Pressure and Metabolic Syndrome",
  "identity": {
-  "name": "Ingrid Fischer",
+  "name": "Sabine Zimmermann",
   "age": 55,
   "sex": "female",
   "job": "office worker",
   "family": "single, has family nearby",
   "home": "flat in town"
  },
- "setting": "General Practice clinic",
- "opening_line": "I've been feeling more tired than usual and noticed my headaches have gotten worse lately.",
- "true_condition_hidden": "Essential hypertension",
+ "setting": "General Practice Clinic",
+ "opening_line": "I've been feeling more tired and noticing some headaches lately.",
+ "true_condition_hidden": "essential hypertension",
  "medical_record": {
   "triage_note": "Booked appointment; no acute distress at reception.",
   "vitals": {
@@ -21,11 +21,11 @@
    "RR": "15 /min"
   },
   "prior_diagnoses": [
-   "Opioid abuse (since 1997)",
-   "Anemia (since 2003)",
-   "Osteoarthritis of hip (since 2017)",
-   "Essential hypertension (since 2026)",
-   "Metabolic syndrome X (since 2026)"
+   "Opioid abuse (since 1997, about 29 years ago)",
+   "Anemia (since 2003, about 23 years ago)",
+   "Osteoarthritis of hip (since 2017, about 9 years ago)",
+   "Essential hypertension (since 2026, about 1 years ago)",
+   "Metabolic syndrome X (since 2026, about 1 years ago)"
   ],
   "medications_on_file": [
    "Acetaminophen 300 MG / Hydrocodone Bitartrate 5 MG Oral Tablet",
@@ -47,24 +47,23 @@
  },
  "facts": [
   {
-   "id": "c1",
+   "id": "presenting_complaint_1",
    "tier": 1,
    "topic": "presenting complaint",
-   "value": "I've had headaches on and off for about three weeks now, and they seem more intense than before.",
-   "unlock": "False",
+   "value": "I've had headaches on and off for about three weeks now, mostly in the mornings.",
+   "unlock": "True",
    "concepts": [
     "headache",
-    "duration",
-    "intensity",
+    "timeline",
     "hypertension symptoms"
    ]
   },
   {
-   "id": "c2",
+   "id": "presenting_complaint_2",
    "tier": 1,
-   "topic": "associated symptom",
-   "value": "I also feel more tired than usual, especially in the afternoons, which started around the same time as the headaches.",
-   "unlock": "False",
+   "topic": "presenting complaint",
+   "value": "I've also been feeling more tired than usual for the past month, even after resting.",
+   "unlock": "True",
    "concepts": [
     "fatigue",
     "timeline",
@@ -72,17 +71,30 @@
    ]
   },
   {
-   "id": "b1",
+   "id": "past_history",
+   "tier": 1,
+   "topic": "past medical history",
+   "value": "I have high blood pressure and metabolic syndrome diagnosed about a year ago, and I had blood tests done recently.",
+   "unlock": "True",
+   "concepts": [
+    "hypertension",
+    "metabolic syndrome",
+    "blood tests"
+   ]
+  },
+  {
+   "id": "medication_adherence",
    "tier": 2,
-   "topic": "medication adherence",
-   "value": "I sometimes forget to take my blood pressure pills regularly, but I try to keep up with them.",
+   "topic": "medication use",
+   "value": "I take my blood pressure pills and other medications most days, but sometimes I forget or skip them.",
    "unlock": "False",
    "concepts": [
     "medication adherence",
-    "hypertension treatment"
+    "hydrochlorothiazide",
+    "pain medication"
    ],
-   "minimised": "I take what the doctor gave me, mostly.",
-   "private": "your medication adherence",
+   "minimised": "I usually take my heart tablets but miss them sometimes.",
+   "private": "your medication use",
    "followups": [
     "how often",
     "how much",
@@ -91,17 +103,17 @@
    ]
   },
   {
-   "id": "b2",
+   "id": "smoking_history",
    "tier": 2,
-   "topic": "smoking history",
-   "value": "I used to smoke but quit a few years ago; I don't smoke anymore.",
+   "topic": "smoking",
+   "value": "I used to smoke but quit a few years ago.",
    "unlock": "False",
    "concepts": [
-    "smoking cessation",
-    "cardiovascular risk"
+    "ex-smoker",
+    "smoking cessation"
    ],
-   "minimised": "Used to, a bit. Not now.",
-   "private": "your smoking history",
+   "minimised": "I don't smoke anymore, quit some time ago.",
+   "private": "your smoking",
    "followups": [
     "how often",
     "how much",
@@ -110,37 +122,17 @@
    ]
   },
   {
-   "id": "b3",
+   "id": "alcohol_use",
    "tier": 2,
-   "topic": "pain management",
-   "value": "I take painkillers for my hip arthritis, mostly acetaminophen with some stronger meds occasionally.",
-   "unlock": "False",
-   "concepts": [
-    "pain medication",
-    "osteoarthritis",
-    "opioid use"
-   ],
-   "minimised": "A bit, I suppose. Hard to say.",
-   "private": "your pain management",
-   "followups": [
-    "how often",
-    "how much",
-    "specifically",
-    "~describe"
-   ]
-  },
-  {
-   "id": "b4",
-   "tier": 2,
-   "topic": "alcohol use",
-   "value": "I drink alcohol only socially and not very often.",
+   "topic": "alcohol consumption",
+   "value": "I drink alcohol only occasionally, maybe a glass or two on special occasions.",
    "unlock": "False",
    "concepts": [
     "alcohol use",
     "social drinking"
    ],
-   "minimised": "The odd drink, like anyone.",
-   "private": "your alcohol use",
+   "minimised": "I don't drink much, just sometimes socially.",
+   "private": "your alcohol consumption",
    "followups": [
     "how often",
     "how much",
@@ -149,35 +141,53 @@
    ]
   },
   {
-   "id": "h1",
+   "id": "pain_management",
+   "tier": 2,
+   "topic": "pain medication",
+   "value": "I take pain tablets for my hip arthritis when it bothers me, but I try not to rely on them too much.",
+   "unlock": "False",
+   "concepts": [
+    "osteoarthritis",
+    "pain medication",
+    "acetaminophen",
+    "opioids"
+   ],
+   "minimised": "I use pain meds when I need them, mostly.",
+   "private": "your pain medication",
+   "followups": [
+    "how often",
+    "how much",
+    "specifically",
+    "~describe"
+   ]
+  },
+  {
+   "id": "hidden_fear",
    "tier": 3,
-   "topic": "hidden fear",
-   "value": "I'm worried these headaches might be something serious, like a stroke or heart problem, but I haven't told anyone.",
+   "topic": "hidden worry",
+   "value": "I'm worried these headaches and tiredness might mean my blood pressure is getting worse or something serious is happening.",
    "unlock": "True",
    "concepts": [
     "fear",
-    "stroke",
-    "heart disease",
-    "patient worry"
+    "hypertension complications",
+    "headache",
+    "fatigue"
    ],
-   "cover": "I'd rather not get into all that right now.",
-   "private": "your hidden fear",
+   "cover": "I'm scared these symptoms could be something bad.",
+   "private": "your hidden worry",
    "worry_unlocks": true
   }
  ],
  "vocabulary": {
   "understands": [
-   "headache",
    "blood pressure",
-   "medication",
+   "headache",
    "tiredness",
-   "arthritis",
+   "pain tablets",
    "smoking",
-   "alcohol"
+   "drinking"
   ],
   "does_not_understand": [
-   "hypertension",
-   "opioid abuse",
    "metabolic syndrome",
    "eGFR",
    "LDL cholesterol",

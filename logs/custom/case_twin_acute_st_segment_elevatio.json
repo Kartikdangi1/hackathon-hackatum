@@ -2,15 +2,15 @@
  "id": "twin_acute_st_segment_elevatio",
  "title": "Worsening Chest Discomfort in a Man with Ischemic Heart Disease",
  "identity": {
-  "name": "Andreas Koch",
+  "name": "Daniel Koch",
   "age": 61,
   "sex": "male",
   "job": "office worker",
-  "family": "married",
-  "home": "flat in town"
+  "family": "married, lives with his wife",
+  "home": "lives with his wife in a flat in town"
  },
  "setting": "General Practice Clinic",
- "opening_line": "I've been getting this chest tightness more often lately, and it's been bothering me for a few weeks.",
+ "opening_line": "I've been having some chest tightness on and off recently.",
  "true_condition_hidden": "Acute ST segment elevation myocardial infarction",
  "medical_record": {
   "triage_note": "Booked appointment; no acute distress at reception.",
@@ -53,44 +53,59 @@
  },
  "facts": [
   {
-   "id": "f1",
+   "id": "presenting_complaint_1",
    "tier": 1,
-   "topic": "presenting complaint",
-   "value": "About three weeks ago I started feeling a tightness in my chest that comes and goes, sometimes lasting around 10 to 15 minutes.",
+   "topic": "chest discomfort",
+   "value": "I've been feeling a tight, heavy pressure in my chest that started about three weeks ago.",
    "unlock": "True",
    "concepts": [
-    "chest tightness",
+    "chest",
+    "pain",
+    "tightness",
+    "pressure",
+    "heart"
+   ]
+  },
+  {
+   "id": "presenting_complaint_2",
+   "tier": 1,
+   "topic": "symptom timeline",
+   "value": "The chest tightness comes and goes, usually lasting around 10 to 15 minutes each time.",
+   "unlock": "True",
+   "concepts": [
+    "timing",
     "duration",
-    "timeline",
-    "symptom onset"
+    "episodes",
+    "intermittent"
    ]
   },
   {
-   "id": "f2",
+   "id": "past_history",
    "tier": 1,
-   "topic": "presenting complaint frequency",
-   "value": "These episodes have been happening more frequently over the past week, sometimes when I’m resting or walking a little.",
+   "topic": "known heart disease",
+   "value": "I was told I have heart disease about a year ago, and I had some blood tests done recently to check on it.",
    "unlock": "True",
    "concepts": [
-    "symptom frequency",
-    "exertion",
-    "rest",
-    "worsening"
+    "heart disease",
+    "past diagnosis",
+    "blood tests",
+    "monitoring"
    ]
   },
   {
-   "id": "f3",
+   "id": "medication_adherence",
    "tier": 2,
-   "topic": "medication adherence",
-   "value": "I try to take my heart tablets most days, but sometimes I forget or skip them if I feel okay.",
-   "unlock": "False",
+   "topic": "medication use",
+   "value": "I take my heart tablets most days but sometimes forget when I’m busy.",
+   "unlock": "True",
    "concepts": [
-    "medication adherence",
-    "noncompliance",
-    "heart medication"
+    "medication",
+    "adherence",
+    "compliance",
+    "tablets"
    ],
-   "minimised": "I take what the doctor gave me, mostly.",
-   "private": "your medication adherence",
+   "minimised": "I take my tablets most days but sometimes miss them.",
+   "private": "your medication use",
    "followups": [
     "how often",
     "how much",
@@ -99,18 +114,18 @@
    ]
   },
   {
-   "id": "f4",
+   "id": "smoking_history",
    "tier": 2,
-   "topic": "smoking history",
-   "value": "I used to smoke but quit a while ago; I don’t really think about it much now.",
-   "unlock": "False",
+   "topic": "smoking",
+   "value": "I used to smoke but quit a few years ago.",
+   "unlock": "True",
    "concepts": [
+    "smoking",
     "ex-smoker",
-    "smoking history",
-    "risk factor"
+    "tobacco"
    ],
-   "minimised": "Used to, a bit. Not now.",
-   "private": "your smoking history",
+   "minimised": "I quit smoking some years back.",
+   "private": "your smoking",
    "followups": [
     "how often",
     "how much",
@@ -119,17 +134,18 @@
    ]
   },
   {
-   "id": "f5",
+   "id": "alcohol_use",
    "tier": 2,
-   "topic": "alcohol use",
-   "value": "I have a drink occasionally, nothing heavy or regular.",
-   "unlock": "False",
+   "topic": "alcohol consumption",
+   "value": "I have a drink now and then, mostly socially.",
+   "unlock": "True",
    "concepts": [
-    "alcohol use",
-    "social drinking"
+    "alcohol",
+    "drinking",
+    "social"
    ],
-   "minimised": "The odd drink, like anyone.",
-   "private": "your alcohol use",
+   "minimised": "I drink socially sometimes.",
+   "private": "your alcohol consumption",
    "followups": [
     "how often",
     "how much",
@@ -138,49 +154,29 @@
    ]
   },
   {
-   "id": "f6",
-   "tier": 2,
-   "topic": "kidney function",
-   "value": "I don’t really notice anything different with my kidneys or urine, so I guess they’re fine.",
-   "unlock": "False",
-   "concepts": [
-    "kidney function",
-    "renal impairment",
-    "symptom denial"
-   ],
-   "minimised": "A bit, I suppose. Hard to say.",
-   "private": "your kidney function",
-   "followups": [
-    "how often",
-    "how much",
-    "specifically",
-    "~describe"
-   ]
-  },
-  {
-   "id": "f7",
+   "id": "hidden_fear",
    "tier": 3,
-   "topic": "hidden fear",
-   "value": "Honestly, I’m worried this chest tightness might be something serious like another heart attack, but I try not to think about it too much.",
+   "topic": "fear of serious heart event",
+   "value": "I'm worried this chest tightness might be something really bad, like a heart attack.",
    "unlock": "True",
    "concepts": [
     "fear",
     "heart attack",
-    "anxiety",
-    "hidden concern"
+    "worry",
+    "seriousness"
    ],
-   "cover": "I'd rather not get into all that right now.",
-   "private": "your hidden fear",
+   "cover": "I’m a bit scared this could be serious.",
+   "private": "your fear of serious heart event",
    "worry_unlocks": true
   }
  ],
  "vocabulary": {
   "understands": [
-   "chest tightness",
    "heart attack",
-   "medication",
+   "blood tests",
+   "tablets",
    "smoking",
-   "kidney"
+   "chest pain"
   ],
   "does_not_understand": [
    "ST segment elevation myocardial infarction",

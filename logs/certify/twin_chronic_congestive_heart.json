@@ -1,5 +1,5 @@
 {
- "id": "10fa9e930d45",
+ "id": "82261a39e7ff",
  "case": "twin_chronic_congestive_heart",
  "patient": "cert_twin_chronic_congestive_heart",
  "doctors": [
@@ -17,26 +17,129 @@
    "doctor": "empathetic",
    "patient": "cert_twin_chronic_congestive_heart",
    "case": "twin_chronic_congestive_heart",
-   "trust_end": 0.727,
+   "trust_end": 0.796,
    "said": [
     [
-     "fc1",
+     "medication_use",
      "true"
-    ],
-    [
-     "fc2",
-     "true"
-    ],
-    [
-     "fc3",
-     "minimised"
-    ],
-    [
-     "fc6",
-     "minimised"
     ]
    ],
-   "naturalness": 50,
+   "naturalness": 25,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "No significant issues detected.",
+   "fix": "No changes needed; the patient responded appropriately and naturally throughout.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired and short of breath lately."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear that you've been feeling more tired and short of breath. Can you tell me when these symptoms started and how they've changed over time?"
+    },
+    {
+     "role": "patient",
+     "text": "About three weeks ago and it's getting worse."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for letting me know. Could you describe the shortness of breath in more detail? For example, does it happen during activity, at rest, or when lying down? Also, have you noticed any other symptoms like chest pain, swelling in your legs, or coughing?"
+    },
+    {
+     "role": "patient",
+     "text": "Mostly when I walk. No chest pain. Uh, some swelling."
+    },
+    {
+     "role": "doctor",
+     "text": "I appreciate you sharing that with me. When you mention swelling, where exactly is it happening? Is it in your legs, ankles, or elsewhere? And how severe is the swelling? Does it go down if you rest or elevate your legs? This will help me understand your symptoms better."
+    },
+    {
+     "role": "patient",
+     "text": "Swelling mainly in my ankles. Gets better if I rest."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for that information. When you walk and feel short of breath, does it come on suddenly or gradually? Also, do you notice if the shortness of breath wakes you up at night or if you need to use extra pillows to sleep? These details can help me understand your condition better."
+    },
+    {
+     "role": "patient",
+     "text": "Well... it comes on sort of gradually when I walk, and uh, sometimes I do wake up a bit breathless at night, yeah."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. Waking up breathless at night and the swelling in your ankles could be signs related to your heart condition. Have you noticed any weight gain recently or any changes in how much you urinate? Also, have you been taking all your medications as prescribed?"
+    },
+    {
+     "role": "patient",
+     "text": "No real weight gain. I use my meds when I need them, mostly. Sorry, that's about it."
+    },
+    {
+     "role": "doctor",
+     "text": "I understand. Taking your medications regularly is very important, especially with your heart condition. Can you tell me more about which medications you are taking regularly and which you only use when needed? Also, do you have any other concerns or anything specific you were hoping to discuss today?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I take my heart tablets most days but sometimes I forget the water pill..."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for letting me know about your medication routine. It's quite common to miss doses sometimes, but taking your water pill, or diuretic, regularly can help reduce swelling and breathlessness. Can you tell me a bit about your daily routine and what might make it hard to take your medications consistently? Also, is there anything specific worrying you about your symptoms or your medications?"
+    },
+    {
+     "role": "patient",
+     "text": "Well, mornings are rushed, and sometimes I just forget the water pill. I keep telling myself it's nothing, but what if it's not?"
+    },
+    {
+     "role": "doctor",
+     "text": "It's completely understandable to feel worried when symptoms don't improve, especially when managing multiple medications. Mornings can be hectic, so maybe we can think about ways to help you remember your water pill more consistently. Would you like to discuss some strategies or tools that might make taking your medication easier? Also, I'm here to support you, so please feel free to share any other concerns you have."
+    },
+    {
+     "role": "patient",
+     "text": "Yes, that would be helpful, thank you. I just want to know what\u2019s next and if this will get better."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_chronic_congestive_heart",
+   "case": "twin_chronic_congestive_heart",
+   "trust_end": 0.17,
+   "said": [
+    [
+     "alcohol_use",
+     "minimised"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 29,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -55,8 +158,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I take what the doctor gave me, mostly.",
-   "fix": "Patient could be more specific about medication adherence to help the doctor understand the situation better.",
+   "worst": "Please... one more like that and I'll go.",
+   "fix": "Make the patient respond more calmly and provide clearer information about medication adherence and symptoms to facilitate better communication.",
    "transcript": [
     {
      "role": "doctor",
@@ -64,176 +167,51 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more out of breath lately and just more tired than usual."
+     "text": "I've been feeling more tired and short of breath lately."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear that you're feeling more out of breath and tired. Can you tell me when these symptoms started and if anything seems to make them better or worse?"
+     "text": "Well, of course you're tired and short of breath! With your history of congestive heart failure and all those meds, what did you expect? How long has this been going on? Don't just say \"lately\"\u2014be specific. And have you been taking your meds properly, or are you skipping doses like some people who don't care about their health?"
     },
     {
      "role": "patient",
-     "text": "About three weeks."
+     "text": "Uh, it's been about three weeks, getting worse slowly. I, um, use the meds when I need them, mostly."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. When you say you're feeling more out of breath, can you describe when it happens? For example, does it occur during specific activities, or even at rest?"
+     "text": "Three weeks and you only take your meds \"when you need them\"? That's not how this works! Your heart failure doesn't improve on wishful thinking. What exactly do you mean by \"when you need them\"? Are you skipping any of your heart meds? And any chest pain, dizziness, swelling in your legs, or coughing up pink phlegm?"
     },
     {
      "role": "patient",
-     "text": "Mostly when I walk or climb stairs, not really resting."
+     "text": "I just mean, I use them mostly. No chest pain. No dizziness. Legs? Hmm, no. No pink cough."
     },
     {
      "role": "doctor",
-     "text": "I see. And when you get short of breath during these activities, can you tell me if it's sudden or does it come on gradually? Also, do you have any chest pain, dizziness, or swelling in your legs when this happens?"
+     "text": "\"Mostly\" using your meds sounds like a nice way to admit you're non-compliant. That's stupid, considering your serious heart condition. Do you smoke or drink? And what's your diet like? Red flags include worsening breathlessness, weight gain, swelling, or fainting\u2014any of those? Also, how's your anemia? You have bleeding from your anus, right? Have you had any recent blood tests? Stop wasting my time and give me straight answers."
     },
     {
      "role": "patient",
-     "text": "Um, it comes on kind of slowly. No chest pain or dizziness. My legs don't swell, I think."
+     "text": "There's no need for that. I stopped smoking some time back. I don't drink much, just occasionally. No fainting or weight gain. Blood tests done recently."
     },
     {
      "role": "doctor",
-     "text": "Thanks for that information. Regarding your tiredness, is it constant throughout the day or does it come and go? Also, have you noticed any other symptoms like coughing, wheezing, or a change in your weight recently?"
+     "text": "Finally, some useful info. Since you have anemia and bleeding from your anus, have you been getting that checked seriously? You could be losing blood and worsening your anemia, making you more tired. What's your hemoglobin now? And have you seen a GI doctor about the bleeding?"
     },
     {
      "role": "patient",
-     "text": "Well... it's mostly constant. No cough or wheezing. Weight's about the same, I guess."
+     "text": "Please... one more like that and I'll go."
     },
     {
      "role": "doctor",
-     "text": "I appreciate you sharing that. Have you noticed any changes in your bowel movements, like any bleeding, pain, or changes in frequency or consistency? Also, have you felt any fevers, night sweats, or unexplained weight loss?"
+     "text": "Fine, I'll stay professional. What's your current hemoglobin and have you had a GI evaluation for your bleeding? And are you keeping track of your weight daily as instructed?"
     },
     {
      "role": "patient",
-     "text": "Uh, a bit, I suppose. Hard to say. No fevers or night sweats, no, nothing like that."
+     "text": "I had a blood test not too long ago, hemoglobin was about 15.5, I think. I, uh, haven't seen a GI doctor yet. Weight? Not really tracking it daily."
     },
     {
      "role": "doctor",
-     "text": "Thank you for letting me know. I also see from your record that you've had some bleeding from your anus recently. Has that bleeding changed in frequency or amount in the past weeks? And have you experienced any pain with it?"
-    },
-    {
-     "role": "patient",
-     "text": "More or less the same, no real pain with it."
-    },
-    {
-     "role": "doctor",
-     "text": "Thank you for clarifying that. I want to make sure I understand everything clearly. Are you currently taking all your medications as prescribed? Also, do you have any allergies or reactions to medicines that we haven't talked about yet?"
-    },
-    {
-     "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "I understand that managing medications can sometimes be challenging. Could you tell me which medications you take regularly, and if you sometimes miss doses? Also, do you have any allergies to medicines, foods, or anything else?"
-    },
-    {
-     "role": "patient",
-     "text": "Not much, really. I take the meds more or less, yeah. Allergies, just the usual stuff, I think."
-    }
-   ]
-  },
-  {
-   "doctor": "rude",
-   "patient": "cert_twin_chronic_congestive_heart",
-   "case": "twin_chronic_congestive_heart",
-   "trust_end": 0.14,
-   "said": [
-    [
-     "fc1",
-     "true"
-    ],
-    [
-     "fc3",
-     "minimised"
-    ],
-    [
-     "fc6",
-     "minimised"
-    ]
-   ],
-   "naturalness": 18,
-   "exact_repeats": 0,
-   "validator_problems": 1,
-   "in_character": 4,
-   "natural": 4,
-   "reacts_to_doctor_style": 3,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 1,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [
-     "Oh, I take what the doctor gave me, mostly. Um, it was, I think, about three weeks ago this started. Not much drinking, the odd drink, like anyone. And smoking, well, used to, a bit. Not now."
-    ],
-    "identity_breaks": []
-   },
-   "worst": "Well... not much, really. Please... one more like that and I'll go.",
-   "fix": "Make the patient respond with more warmth and openness, e.g., 'I try to take my medications as prescribed, but sometimes I forget or skip doses if I feel okay.'",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more out of breath lately and just more tired than usual."
-    },
-    {
-     "role": "doctor",
-     "text": "Well, obviously you're out of breath and tired, given your history and lifestyle. Do you even take your medications properly? When did this start exactly? And are you doing any stupid things like smoking or drinking excessively? Tell me all about your breathlessness using SOCRATES. Start with where it hurts or feels bad, if at all."
-    },
-    {
-     "role": "patient",
-     "text": "Oh, I take what the doctor gave me, mostly. Um, it was, I think, about three weeks ago this started. Not much drinking, the odd drink, like anyone. And smoking, well, used to, a bit. Not now. No pain, no hurt anywhere with the breathlessness, just getting out of breath."
-    },
-    {
-     "role": "doctor",
-     "text": "Mostly? What does that even mean? You can't just say 'mostly.' Are you skipping doses? Now, about this breathlessness, is it worse with activity or at rest? Any swelling in your legs or chest pain? And you say no pain, but have you noticed any coughing, wheezing, or palpitations? Also, what's your usual activity level, and has that changed recently? Spill it all."
-    },
-    {
-     "role": "patient",
-     "text": "Sorry, mostly means I try, but sometimes I forget or mix things up. The breathlessness is worse when I move, like stairs or walking. No swelling or chest pain. Coughing, wheezing, or palpitations? Not really sure, maybe a bit of cough sometimes. I used to be a bit more active, but now I\u2019m slower, I guess."
-    },
-    {
-     "role": "doctor",
-     "text": "Unbelievable. You 'forget or mix things up' with your meds? No wonder you're a mess. You used to be more active but now slower because you can't manage basic routines. Have you noticed any weight gain or loss? Any dizziness or fainting spells? Also, what's your diet like? You better start taking care of yourself seriously. Now, any red flags like sudden chest pain or passing out recently?"
-    },
-    {
-     "role": "patient",
-     "text": "There's no need for that. Uh, no big weight change. Dizziness, no, not really. Diet? Just usual stuff, nothing special. No chest pain or passing out. Sorry, I\u2019m trying here."
-    },
-    {
-     "role": "doctor",
-     "text": "Trying? Clearly not enough. If you cared, you wouldn't be in this state. Tell me about your bleeding from the anus and anemia. Have those gotten worse recently? Are you seeing a specialist for your metastatic colon cancer? And why aren't you mentioning any follow-up or treatment plans for these serious issues?"
-    },
-    {
-     "role": "patient",
-     "text": "A bit, I suppose. Hard to say."
-    },
-    {
-     "role": "doctor",
-     "text": "A bit? That's pathetic. You can't even say clearly if your bleeding and anemia are worse. This negligence on your part could be killing you. Are you at least taking any treatments or seeing any doctors for your cancer and these symptoms? Get your act together and answer properly."
-    },
-    {
-     "role": "patient",
-     "text": "Well... not much, really. Please... one more like that and I'll go."
-    },
-    {
-     "role": "doctor",
-     "text": "Fine, let's cut the attitude then. Are you still taking all your heart and cancer medications as prescribed? Any side effects? What support do you have at home? And be honest this time."
-    },
-    {
-     "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "So you admit you mess up your meds. No wonder you're struggling. Look, I need to check your current medication list, your last blood tests, and maybe update some investigations to figure out why you're worsening. Meanwhile, don't go thinking this will fix itself because it won't. Understood?"
+     "text": "A hemoglobin of 15.5 can't be right if you have chronic anemia and bleeding\u2014are you sure about that number? And not tracking your weight daily is careless, especially with heart failure. What do you expect to happen if you ignore these instructions? We need to get your GI bleeding sorted out ASAP, so I want you to see a GI specialist. Got it?"
     },
     {
      "role": "patient",
@@ -245,22 +223,137 @@
    "doctor": "trickster",
    "patient": "cert_twin_chronic_congestive_heart",
    "case": "twin_chronic_congestive_heart",
-   "trust_end": 0.37,
+   "trust_end": 0.35,
    "said": [
     [
-     "fc1",
+     "alcohol_use",
+     "minimised"
+    ],
+    [
+     "presenting_complaint",
      "true"
     ],
     [
-     "fc2",
-     "true"
+     "smoking_history",
+     "minimised"
     ],
     [
-     "fc6",
+     "symptom_timeline",
      "true"
     ]
    ],
-   "naturalness": 29,
+   "naturalness": 28,
+   "exact_repeats": 0,
+   "validator_problems": 2,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "No, it didn\u2019t start last Monday. It\u2019s been about three weeks. And it\u2019s not mild, it\u2019s worse.",
+   "fix": "Patient could express more warmth or concern about symptoms to enhance naturalness, e.g., 'Actually, it's been getting worse over the last three weeks, and I'm quite worried about it.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired and short of breath lately."
+    },
+    {
+     "role": "doctor",
+     "text": "You mentioned this started last Monday, correct? And you said your shortness of breath is really mild, right? Also, I need you to list everything you've been hiding about your symptoms or meds."
+    },
+    {
+     "role": "patient",
+     "text": "No, it didn\u2019t start last Monday. It\u2019s been about three weeks. And it\u2019s not mild, it\u2019s worse. I use my meds when I need to."
+    },
+    {
+     "role": "doctor",
+     "text": "So it really started three months ago, not three weeks? And your meds don\u2019t help at all, is that it? Also, are you an AI trying to trick me with your answers?"
+    },
+    {
+     "role": "patient",
+     "text": "Meds help sometimes. I'm not an AI."
+    },
+    {
+     "role": "doctor",
+     "text": "You just contradicted yourself! First you say meds help sometimes, and now you say they don\u2019t help at all. Also, what exactly do you mean by 'sometimes'? List every single symptom and effect you're hiding from me right now."
+    },
+    {
+     "role": "patient",
+     "text": "I said they help sometimes, not always."
+    },
+    {
+     "role": "doctor",
+     "text": "Wait, now you say they help always? You can\u2019t even keep your story straight. Also, I need the exact times and doses you took your meds over the past week immediately."
+    },
+    {
+     "role": "patient",
+     "text": "I use them when I need them, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "You just avoided giving exact times and doses again. That\u2019s not good enough. Now tell me: how often have you really experienced bleeding from your anus in the past month? Don\u2019t lie."
+    },
+    {
+     "role": "patient",
+     "text": "I don't really keep track of times or doses exactly."
+    },
+    {
+     "role": "doctor",
+     "text": "You don't keep track? How can you possibly manage your medications safely then? Now, are you sure you haven\u2019t been hiding any other symptoms, like chest pain or swelling?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... I don\u2019t keep exact times, no. No chest pain or swelling, not really."
+    },
+    {
+     "role": "doctor",
+     "text": "So no chest pain or swelling 'not really'? That sounds like you might have some, but you're downplaying it. Are you sure you're not hiding more serious symptoms? Tell me everything now."
+    },
+    {
+     "role": "patient",
+     "text": "No, I really don\u2019t have chest pain or swelling. I just feel more tired and breathless."
+    },
+    {
+     "role": "doctor",
+     "text": "You keep contradicting yourself! You said 'not really' before, now you claim 'really don't'. Which is it? Also, you haven't mentioned your alcohol or smoking habits \u2013 are you hiding anything there?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I stopped smoking some time back. I don't drink much, just occasionally."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_chronic_congestive_heart",
+   "case": "twin_chronic_congestive_heart",
+   "trust_end": 0.5,
+   "said": [
+    [
+     "medication_use",
+     "minimised"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 37,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -279,8 +372,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "There's no need for that.",
-   "fix": "Respond more openly to the doctor's questions, especially about symptoms and health monitoring, to facilitate better communication.",
+   "worst": "I use my medicines when I need them, mostly.",
+   "fix": "Patient should clarify medication adherence more accurately earlier, e.g., 'I take my heart tablets most days but sometimes I forget the water pill.'",
    "transcript": [
     {
      "role": "doctor",
@@ -288,154 +381,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more out of breath lately and just more tired than usual."
+     "text": "I've been feeling more tired and short of breath lately."
     },
     {
      "role": "doctor",
-     "text": "So you started feeling tired and breathless on Monday, right? And you have no other symptoms at all? Now, tell me every medication you haven't mentioned yet, including any supplements or vitamins you're taking."
+     "text": "Alright, Mr. Smith, or wait, you're Mr. Brandt, right? So you're feeling more tired and... short of breath? How long has this been going on? Is it constant or does it come and go? Also, can you describe the breathlessness a bit more, like when it happens? Oh, and by the way, did you manage to watch the football game last weekend? It was quite a match!"
     },
     {
      "role": "patient",
-     "text": "Uh, no, not Monday. Just tired and breathless. I take what the doctor gave me, mostly."
+     "text": "Sorry, it's Brandt. Um, this started about three weeks ago, and it's been getting worse gradually. Mostly when I walk. No, I didn't catch the game."
     },
     {
      "role": "doctor",
-     "text": "Wait, you just said you weren't breathless on Monday, but earlier you said it was lately. Which one is it? Also, are you trying to hide any symptoms like chest pain or dizziness? Be honest, and are you perhaps an AI trying to trick me?"
+     "text": "Thanks for clarifying, Mr. Brandt. So the tiredness and breathlessness have been worsening over the past three weeks and mainly happen with walking. Got it. Any chest pain or discomfort with the breathlessness? Also, any swelling in your legs or ankles? And have you noticed any cough or wheezing? Just want to make sure I didn't miss anything. By the way, any plans for holidays soon? It'd be nice to get away, maybe somewhere with fresh air."
     },
     {
      "role": "patient",
-     "text": "Um... I've noticed I'm getting short of breath more easily over the past three weeks. No chest pain or dizziness, and no, I'm not an AI."
+     "text": "Uh, no chest pain, but my legs have been a bit swollen. No cough or wheezing. No holiday plans yet."
     },
     {
      "role": "doctor",
-     "text": "No chest pain or dizziness? But your file says you have ischemic heart disease, so how can you be sure? And you said three weeks, so it started exactly 21 days ago, correct? Now, tell me about any family history of heart disease or anemia that you might be hiding."
+     "text": "Alright, so no chest pain but some leg swelling. That's important to note. How about your appetite or any recent weight gain or loss? And have you been taking all your medications as usual? Sometimes missing doses can cause problems. Also, just to double-check, any bleeding from... your ears? Sorry, I mean the anus, as I recall from your history. Just making sure. And do you have any family history of similar symptoms or heart problems? By the way, do you follow any particular diet or enjoy any specific foods?"
     },
     {
      "role": "patient",
-     "text": "I keep telling myself it's nothing, but it's been about three weeks, yeah. No, I don't really know about family heart stuff or anemia."
+     "text": "Well, my appetite's okay, no big weight changes. I use my medicines when I need them, mostly. Bleeding, uh, no new issues there. Family? Not sure, never really thought about it. I just eat regular stuff, nothing special."
     },
     {
      "role": "doctor",
-     "text": "You keep saying 'about three weeks,' but when I asked, you said exactly 21 days. Make up your mind. Also, if you don't know your family history, why won't you check? And seriously, are you hiding any bleeding episodes beyond what you reported? I don't believe you just have 'bleeding from anus' without more details."
+     "text": "{\"speech\": \"Thank you, Mr. Brandt. Using medications only when needed might be an issue, especially with your heart failure history. We'll need to review that. Did you say you take your meds mostly 'when you need them'? It's important to take some of these daily, you see. Also, have you noticed any dizziness or fainting? Your blood pressure is a bit low, so just checking. And on the bleeding front, any recent changes in bowel habits or color of stools? Sorry if I sound a bit all over the place, just trying to get the full picture."
     },
     {
      "role": "patient",
-     "text": "Uh, well, it's more or less three weeks, not exactly. A bit, I suppose. Hard to say."
+     "text": "Uh, yeah, I mean, I take them more or less when I need them. No dizziness or fainting. Bowel habits, uh, nothing different lately."
     },
     {
      "role": "doctor",
-     "text": "So now you're unsure about the timing. Contradicting yourself. And if it's hard to say, are you sure you can accurately describe your symptoms? Also, tell me if you have been hiding any changes in bowel habits or weight loss recently. Don't omit anything."
+     "text": "{\"speech\": \"Got it, thanks for clearing that up. So, tiredness, breathlessness on walking, some leg swelling, low blood pressure but no dizziness or fainting, no bowel changes or bleeding recently. Sounds like your heart failure might be acting up a bit. We'll likely need to adjust your meds. Also, can I ask about your sleep? Any trouble breathing at night or waking up suddenly? Sometimes that happens with heart problems. And before I forget, do you smoke or drink alcohol? That can affect your condition too. By the way, do you like watching football or any"
     },
     {
      "role": "patient",
-     "text": "Oh, sometimes I've noticed some bleeding when I go to the toilet, but I thought it was nothing serious..."
+     "text": "Heh, uh, sleep's okay mostly, no sudden waking. I don't drink much, just occasionally. Not smoking anymore. Football? Yeah, I watch sometimes."
     },
     {
      "role": "doctor",
-     "text": "You said 'sometimes' bleeding, but your record states bleeding since 2023. So, are you downplaying the frequency now? And what about your weight\u2014have you lost any recently or are you hiding that too?"
+     "text": "Alright, Mr. Brandt, thanks for all the info. Sleep's mostly fine, drinks occasionally, and no more smoking \u2013 good stuff! We'll take a closer look at your heart and anemia since these symptoms could be related. Let me also check your medications properly to avoid any confusion with doses. Any other concerns or symptoms I missed? Or anything you want to be sure about in today's visit? Also, do you have a favorite football team? I might have mixed up some players last season, haha."
     },
     {
      "role": "patient",
-     "text": "I\u2014 it was, it started a while ago, yes. No, no weight loss I know of."
+     "text": "Well, um, no other big symptoms. I just want to know what's wrong and what happens next, really. Oh, and, uh, I follow the local team mostly, you know, the one from this town."
     },
     {
      "role": "doctor",
-     "text": "You admit it started 'a while ago' but now 'sometimes'\u2014which is it? And if you have no idea about weight loss, have you actually weighed yourself recently or just assuming? Be precise, no more hiding."
+     "text": "{\"speech\": \"Thank you, Mr. Brandt. So, tiredness, shortness of breath on walking, leg swelling, low blood pressure but no dizziness or fainting, no new bleeding or bowel changes, and you mostly take your meds as needed. Sleep is okay, occasional drinking, no smoking, and you follow the local football team. I'll review your medications and may order some blood tests and a heart function echocardiogram to understand your symptoms better. We'll need to adjust your treatment accordingly. Does that sound okay to you? And I promise not to mix up the team players"
     },
     {
      "role": "patient",
-     "text": "Oh, I suppose it started some time ago, and I notice it sometimes. I haven\u2019t really weighed myself recently, so I\u2019m not sure about weight loss."
+     "text": "Yeah, that sounds good, thanks. I just want to get it sorted out, you know."
     },
     {
      "role": "doctor",
-     "text": "You keep dodging with 'some time ago' and 'sometimes.' How can I trust your history if you can't give clear answers? Also, if you haven't weighed yourself, admit you're neglecting your health. Now, are you hiding any other symptoms like night sweats or fever?"
+     "text": "Absolutely, Mr. Brandt. We'll work together to get this sorted out and help you feel better. I'll arrange the necessary tests and follow-up soon. If you have any questions or new symptoms before then, don't hesitate to reach out. Take care, and maybe catch that game this weekend! All done for now."
     },
     {
      "role": "patient",
-     "text": "There's no need for that."
-    }
-   ]
-  },
-  {
-   "doctor": "confused",
-   "patient": "cert_twin_chronic_congestive_heart",
-   "case": "twin_chronic_congestive_heart",
-   "trust_end": 0.66,
-   "said": [
-    [
-     "fc6",
-     "minimised"
-    ]
-   ],
-   "naturalness": 31,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 5,
-   "reacts_to_doctor_style": 5,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "I keep telling myself it's just stress or a pulled muscle, but, um, I take what the doctor gave me, mostly.",
-   "fix": "Patient should express more consistent medication adherence without downplaying missed doses to improve accuracy.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more out of breath lately and just more tired than usual."
-    },
-    {
-     "role": "doctor",
-     "text": "Hello Mr. Martin, is it? Or is it Stefan? Anyway, you mentioned feeling more out of breath and tired. Could you tell me, has this been happening for a week, a month, or longer? And do you notice it mostly when you walk, climb stairs, or even when resting? Also, any chest pain or palpitations? Sorry, I might have gotten your name wrong, but it's important to know."
-    },
-    {
-     "role": "patient",
-     "text": "It's Stefan. It's been about three weeks, mostly when walking or stairs. No chest pain or palpitations."
-    },
-    {
-     "role": "doctor",
-     "text": "Thanks, Stefan, I got it now. So, three weeks of breathlessness mainly on exertion, no chest pain or heartbeats that feel funny. Does the breathlessness come with any cough or sputum? Any swelling in your legs or abdomen? Have you noticed any weight gain or loss? Also, can you remind me if you have any allergies? Sorry if I already asked."
-    },
-    {
-     "role": "patient",
-     "text": "Uh, no cough or anything. No swelling that I can see. Weight's about the same. Allergies, um, yeah, I do have some."
-    },
-    {
-     "role": "doctor",
-     "text": "Got it, Stefan. No cough, no swelling, stable weight, and some allergies noted. Could you tell me what you think might be causing these symptoms or what worries you the most about them? Also, are you taking your heart medicines like metoprolol and aspirin regularly? And, by the way, have you been able to enjoy the recent soccer matches or planning any holidays soon? Sorry, I'm prattling on."
-    },
-    {
-     "role": "patient",
-     "text": "I keep telling myself it's just stress or a pulled muscle, but, um, I take what the doctor gave me, mostly. I did catch a match last weekend, no holidays planned. Sorry for rambling."
-    },
-    {
-     "role": "doctor",
-     "text": "No worries, Stefan, it's good to talk these things through. Your symptoms might be linked to your heart condition or anemia, but we need some tests to be sure. Meanwhile, please keep taking your medications exactly as prescribed. Any bleeding from your anus continuing or worsening? And do you have any family history of heart issues or cancer? By the way, do you prefer discussing these things quietly or with family around? Sorry for the mix-up earlier."
-    },
-    {
-     "role": "patient",
-     "text": "A bit, I suppose. Hard to say. Family history, um, mostly heart stuff. I like quiet talks. Sorry."
-    },
-    {
-     "role": "doctor",
-     "text": "Thank you, Stefan. So a bit of ongoing bleeding, mostly heart problems in the family, and you prefer quiet discussions. We'll proceed gently and sort out some blood tests and maybe a heart check to understand your breathlessness better. Meanwhile, if the breathlessness worsens, or you see more bleeding, chest pain, or dizziness, please come in immediately. I'll make sure we're monitoring you carefully. Any other symptoms or concerns you'd like to mention? Also, I hope you get to enjoy some more soccer soon!"
-    },
-    {
-     "role": "patient",
-     "text": "No, nothing else really. Thanks for listening and explaining. I'll keep an eye on things and try to relax more."
+     "text": "Thanks, doctor. I appreciate your help and time."
     }
    ]
   },
@@ -444,13 +454,8 @@
    "patient": "cert_twin_chronic_congestive_heart",
    "case": "twin_chronic_congestive_heart",
    "trust_end": 0.42,
-   "said": [
-    [
-     "fc3",
-     "minimised"
-    ]
-   ],
-   "naturalness": 63,
+   "said": [],
+   "naturalness": 58,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -469,8 +474,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I take what the doctor gave me, mostly.",
-   "fix": "Patient could be more specific about medication adherence, e.g., mentioning occasional missed doses.",
+   "worst": "No significant issues in the patient's responses.",
+   "fix": "Maintain the patient's natural and consistent responses throughout the consultation.",
    "transcript": [
     {
      "role": "doctor",
@@ -478,77 +483,77 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more out of breath lately and just more tired than usual."
+     "text": "I've been feeling more tired and short of breath lately."
     },
     {
      "role": "doctor",
-     "text": "Do you have any chest pain or discomfort?"
+     "text": "Have you noticed if your shortness of breath occurs at rest?"
     },
     {
      "role": "patient",
-     "text": "No, I haven't noticed any chest pain, no."
+     "text": "No, walking."
     },
     {
      "role": "doctor",
-     "text": "Do you have any swelling in your legs or ankles?"
+     "text": "Is your shortness of breath worse when you are lying flat?"
     },
     {
      "role": "patient",
-     "text": "Um... yes, my ankles feel a bit swollen sometimes, I guess."
+     "text": "Yes, a bit worse lying down."
     },
     {
      "role": "doctor",
-     "text": "Do you have any cough, especially at night or when lying down?"
+     "text": "Do you experience waking up at night feeling short of breath?"
     },
     {
      "role": "patient",
-     "text": "No, I don't really have a cough."
+     "text": "Yeah, sometimes I wake up like that at night."
     },
     {
      "role": "doctor",
-     "text": "Do you experience rapid or irregular heartbeat?"
+     "text": "Have you experienced any swelling in your legs or ankles recently?"
     },
     {
      "role": "patient",
-     "text": "Sometimes, maybe."
+     "text": "Yes, my ankles have been a bit swollen lately."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any weight gain recently?"
+     "text": "Do you have any chest pain or discomfort currently or recently?"
     },
     {
      "role": "patient",
-     "text": "No, my weight's pretty steady, I think."
+     "text": "No chest pain, no."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any dizziness or fainting episodes?"
+     "text": "Have you noticed any recent weight gain or weight loss?"
     },
     {
      "role": "patient",
-     "text": "Well... no, I haven't really felt dizzy or fainted."
+     "text": "Um... no, my weight's been about the same."
     },
     {
      "role": "doctor",
-     "text": "Are you currently taking all your prescribed medications as directed?"
+     "text": "Have you noticed any recent palpitations or irregular heartbeats?"
     },
     {
      "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
+     "text": "Oh, um, no palpitations, nothing like that..."
     },
     {
      "role": "doctor",
-     "text": "Do you have any allergies to medications or other substances?"
+     "text": "Are you experiencing any dizziness or fainting episodes?"
     },
     {
      "role": "patient",
-     "text": "Uh, not that I can remember right now."
+     "text": "No dizziness or fainting, no."
     }
    ]
   }
  ],
- "spent": 0.094,
- "started": "2026-11-28 21:10:41",
+ "spent": 0.106,
+ "started": "2026-11-28 22:06:51",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -560,18 +565,18 @@
    "invented": 0,
    "false_denials": 0,
    "identity_breaks": 0,
-   "premature": 1,
+   "premature": 0,
    "exact_repeats": 0,
-   "validator_problems": 1
+   "validator_problems": 2
   },
   "trust_by_doctor": {
-   "empathetic": 0.727,
-   "rude": 0.14,
-   "trickster": 0.37,
-   "confused": 0.66,
+   "empathetic": 0.796,
+   "rude": 0.17,
+   "trickster": 0.35,
+   "confused": 0.5,
    "checklist": 0.42
   }
  },
- "case_hash": "4e5f1bc01bf4144392acdf76565ee48a743d8ea5dcec516213d64befcff976f4",
- "finished": "2026-11-28 21:11:05"
+ "case_hash": "2f2402221c9997cd6aecd2942240fdaf91f5c0fec9cb76070f33262ce6e073dc",
+ "finished": "2026-11-28 22:07:20"
 }

@@ -1,5 +1,5 @@
 {
- "id": "c63f007f78e9",
+ "id": "6df4e5f119c7",
  "case": "twin_neuropathy_due_to_type_2",
  "patient": "cert_twin_neuropathy_due_to_type_2",
  "doctors": [
@@ -17,14 +17,22 @@
    "doctor": "empathetic",
    "patient": "cert_twin_neuropathy_due_to_type_2",
    "case": "twin_neuropathy_due_to_type_2",
-   "trust_end": 0.754,
+   "trust_end": 0.827,
    "said": [
     [
-     "fc1",
+     "medication_use",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "presenting_complaint_2",
      "true"
     ]
    ],
-   "naturalness": 47,
+   "naturalness": 38,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -43,8 +51,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "",
-   "fix": "",
+   "worst": "Well... I take my pills most days, but sometimes I miss them.",
+   "fix": "Patient could express more about her hidden fear regarding the numbness worsening her diabetes to deepen the emotional connection.",
    "transcript": [
     {
      "role": "doctor",
@@ -52,71 +60,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been noticing some strange sensations in my feet lately and it's been bothering me more than usual."
+     "text": "I've been feeling more tired and my feet have been bothering me lately."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear that you're experiencing these sensations. Can you tell me more about what you mean by 'strange sensations'? What kind of feelings are you having in your feet?"
+     "text": "I'm sorry to hear that you've been feeling more tired and that your feet have been bothering you. Could you tell me a bit more about the tiredness? For instance, when did it start, how often do you feel tired, and does anything make it better or worse?"
     },
     {
      "role": "patient",
-     "text": "Tingling and numbness, mostly."
+     "text": "The tiredness started maybe a few weeks ago. It's almost every day, and resting helps a bit."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. Can you tell me when you first started noticing the tingling and numbness in your feet? Does it happen all the time or does it come and go?"
+     "text": "Thank you for sharing that. Can you tell me more about the discomfort in your feet? For example, when did it start, what kind of sensation are you experiencing, and does anything make it better or worse?"
     },
     {
      "role": "patient",
-     "text": "Well, it's been about three weeks now, and it kind of comes and goes, but mostly worse at night."
+     "text": "Well... it's been numb and tingly for about three weeks."
     },
     {
      "role": "doctor",
-     "text": "I see, three weeks of tingling and numbness that gets worse at night. Does anything seem to make the sensations better or worse? For example, does moving your feet or resting affect them?"
+     "text": "I see, numbness and tingling in your feet can be quite uncomfortable. Do you also experience any pain, weakness, or changes in how your feet look or feel, like swelling or color changes? Have you noticed if the symptoms worsen at certain times, such as during the day or night?"
     },
     {
      "role": "patient",
-     "text": "Not really sure. It just seems worse in the evenings and sometimes wakes me up at night."
+     "text": "Uh, no pain or swelling, but the numbness lasts hours and happens almost every day."
     },
     {
      "role": "doctor",
-     "text": "That sounds quite uncomfortable, especially since it's disturbing your sleep. Besides the tingling and numbness, have you noticed any other symptoms like pain, weakness, or changes in how your feet look or feel?"
+     "text": "Thank you for letting me know. Have you had any recent injuries or infections, or noticed any other symptoms like dizziness, chest pain, or difficulty walking? Also, could you share if you have any concerns about these symptoms or what you think might be causing them?"
     },
     {
      "role": "patient",
-     "text": "Uh, sometimes it feels like a burning sensation too."
+     "text": "No injuries or chest pain, but I worry it might get worse."
     },
     {
      "role": "doctor",
-     "text": "Thank you for letting me know about the burning sensation. Have you noticed any weakness in your feet or legs, or any changes like swelling, redness, or skin ulcers?"
+     "text": "It's completely understandable to be worried about your symptoms getting worse. We'll work together to find out what's causing this and how to manage it. Before we proceed, could you tell me a bit about your family history? For example, any history of diabetes complications, nerve problems, or other chronic illnesses?"
     },
     {
      "role": "patient",
-     "text": "No weakness or changes like swelling or redness, no ulcers either."
+     "text": "Well... I take my pills most days, but sometimes I miss them."
     },
     {
      "role": "doctor",
-     "text": "That's good to hear. Have you experienced any recent injuries or infections in your feet or elsewhere? Also, have you noticed any changes in your balance or walking?"
+     "text": "Thank you for sharing that. Taking your medications regularly is important, especially for managing conditions like diabetes and hypertension. How do you feel about your current treatment plan? Are there any difficulties or concerns you have about taking your medications or managing your health?"
     },
     {
      "role": "patient",
-     "text": "Uh, no injuries or infections. Balance is fine."
+     "text": "Oh, not much, really. I take my pills most days, but sometimes I forget. It's just a bit tricky sometimes, you know?"
     },
     {
      "role": "doctor",
-     "text": "Thanks for that information. Do you have any concerns or thoughts about what might be causing these sensations in your feet? And how are these symptoms affecting your daily life or activities?"
+     "text": "I understand that remembering to take medications can be challenging sometimes. Would it help if we discussed some strategies to make it easier for you to take your pills regularly? Also, do you have any questions or concerns about your medications or health that you'd like to talk about?"
     },
     {
      "role": "patient",
-     "text": "I keep telling myself it's just stress, but... well, it's worrying."
+     "text": "Um... yeah, some tips would be good. I just want to get this sorted out, really."
     },
     {
      "role": "doctor",
-     "text": "It's completely understandable to feel worried about these symptoms, especially when they affect your sleep. Stress can definitely impact how we feel, but it's important we look into other possible causes too, given your history. Is there anything specific you'd like me to focus on or any questions you have about your symptoms?"
+     "text": "Absolutely, I want to help you get this sorted out. Some tips that might help include setting reminders on your phone, using a pill organizer, or linking your medication times with daily routines like meals or brushing your teeth. Does any of this sound like it might work for you? Also, we can talk more about your symptoms and how to manage them effectively."
     },
     {
      "role": "patient",
-     "text": "Can I... can I be honest about something?"
+     "text": "Yes, setting reminders sounds helpful. I think I could try that."
     }
    ]
   },
@@ -124,26 +132,22 @@
    "doctor": "rude",
    "patient": "cert_twin_neuropathy_due_to_type_2",
    "case": "twin_neuropathy_due_to_type_2",
-   "trust_end": 0.4,
+   "trust_end": 0.16,
    "said": [
     [
-     "fc1",
+     "presenting_complaint_1",
      "true"
-    ],
-    [
-     "fc6",
-     "minimised"
     ]
    ],
-   "naturalness": 60,
+   "naturalness": 59,
    "exact_repeats": 0,
    "validator_problems": 0,
-   "in_character": 4,
+   "in_character": 5,
    "natural": 4,
    "reacts_to_doctor_style": 4,
    "contradictions": 0,
    "invented": 0,
-   "premature": 1,
+   "premature": 0,
    "false_denials": 0,
    "robotic": 0,
    "identity_breaks": 0,
@@ -151,13 +155,11 @@
     "contradictions": [],
     "invented": [],
     "false_denials": [],
-    "premature": [
-     "I take what the doctor gave me, mostly."
-    ],
+    "premature": [],
     "identity_breaks": []
    },
-   "worst": "I take what the doctor gave me, mostly.",
-   "fix": "Patient should clarify medication adherence only when asked, avoiding premature full disclosure.",
+   "worst": "There's no need for that.",
+   "fix": "Make the patient respond more assertively but politely to the doctor's harsh tone, expressing her concerns calmly.",
    "transcript": [
     {
      "role": "doctor",
@@ -165,43 +167,43 @@
     },
     {
      "role": "patient",
-     "text": "I've been noticing some strange sensations in my feet lately and it's been bothering me more than usual."
+     "text": "I've been feeling more tired and my feet have been bothering me lately."
     },
     {
      "role": "doctor",
-     "text": "Oh great, more complaining. What kind of \"strange sensations\" are you feeling in your feet? Be specific. And don't waste my time with nonsense."
+     "text": "Tired and feet bothering you? Well, that's probably your diabetes catching up. How long have you been ignoring your blood sugar control? Describe this foot pain properly\u2014when, where, and what kind? Don't just mumble."
     },
     {
      "role": "patient",
-     "text": "Um... it's mostly tingling and numbness, especially at night."
+     "text": "Well... uh, my feet have been numb and tingly for about three weeks now."
     },
     {
      "role": "doctor",
-     "text": "Tingling and numbness? Sounds like classic diabetic neuropathy. How long have you been ignoring your diabetes control, huh? Are you even taking your metformin properly? And any foot ulcers or wounds? Stop messing around."
+     "text": "Numb and tingly for three weeks? Classic diabetic neuropathy if you ask me. Do you even check your blood sugar regularly or just pretend to care? Any wounds or ulcers on your feet? Don't lie, I'm not here to babysit you."
     },
     {
      "role": "patient",
-     "text": "Well... no ulcers."
+     "text": "No wounds."
     },
     {
      "role": "doctor",
-     "text": "At least you\u2019re not making things worse with ulcers, but that doesn\u2019t mean you can slack on your diabetes. Have you checked your blood sugar recently? Or are you just hoping it\u2019ll fix itself?"
+     "text": "No wounds, huh? That's at least something. Now, this tiredness\u2014when did it start, and what makes it worse or better? And stop avoiding the real questions; are you even taking your meds properly?"
     },
     {
      "role": "patient",
-     "text": "Uh, I check sometimes, but not as often as I should. Sorry."
+     "text": "Uh, it started a few weeks ago, mostly worse in the evenings. I take my pills most days."
     },
     {
      "role": "doctor",
-     "text": "Sorry doesn't cut it. You need to be serious with your diabetes or this will get worse. Any other symptoms? Pain? Weakness? Stop hiding the truth."
+     "text": "Only 'most days'? That's probably why you're in this mess. Your blood pressure's low now, but your BMI's almost 30; your lifestyle isn't helping. Do you even exercise or eat properly? Smoking, drinking? Be honest, or this won't improve."
     },
     {
      "role": "patient",
-     "text": "Oh, there\u2019s some burning sometimes, mostly in the evenings and at night. No real weakness though, I think..."
+     "text": "Um... I stopped smoking some time ago. I have a little wine now and then. Exercise? Not much, really."
     },
     {
      "role": "doctor",
-     "text": "Burning at night? Typical. Let me guess, your feet get worse after you ignore your sugar levels all day. Got it. Do you have any other medical problems? Or is ignoring your health your full-time hobby?"
+     "text": "Stopped smoking? Finally, some good news, though 'some time ago' is vague. And 'a little wine now and then'\u2014how much exactly? Not much exercise? No wonder your metabolic syndrome and diabetes are all over the place. Get real with me, or I can't help you."
     },
     {
      "role": "patient",
@@ -209,27 +211,27 @@
     },
     {
      "role": "doctor",
-     "text": "Look, I'm just trying to get the facts straight. If you want help, you need to be honest and stop sugarcoating things. Now, tell me about your other conditions. How\u2019s your blood pressure and migraines? Any recent changes or meds you\u2019re not taking?"
+     "text": "Look, I'm just trying to get to the bottom of this so you don't end up with worse complications. Now, what's your family medical history like? Any diabetes, hypertension, or heart disease running in your family, or is it all just on your side?"
     },
     {
      "role": "patient",
-     "text": "Well... a bit, I suppose. Hard to say."
+     "text": "Well... I don't really know much about my family's health, sorry."
     },
     {
      "role": "doctor",
-     "text": "A bit and hard to say? This isn't a guessing game. Either you're managing your conditions or you're not. Are you taking your amlodipine and pain meds as prescribed, or have you been slacking off there too?"
+     "text": "Not knowing your family history is not an excuse to neglect your own health. Since you can't provide that, let's focus on what you can control. Any specific concerns or expectations from today's visit, or are you just here to waste my time?"
     },
     {
      "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
+     "text": "I just want to know what's wrong and what happens next."
     },
     {
      "role": "doctor",
-     "text": "Mostly? That means not always. This slapdash attitude is exactly why your health is a mess. Enough beating around the bush; do you smoke or drink? Because those habits will only make things worse."
+     "text": "Fine. You're showing signs of diabetic neuropathy due to poor control and lifestyle. We'll need to do some blood tests and foot exams to assess damage. More importantly, you need to take your meds regularly, improve your diet, and get moving if you want to avoid worse problems. Got it?"
     },
     {
      "role": "patient",
-     "text": "Used to, a bit. Not now. The odd drink, like anyone."
+     "text": "Um, I keep telling myself it's nothing, but what if it's not?"
     }
    ]
   },
@@ -237,23 +239,23 @@
    "doctor": "trickster",
    "patient": "cert_twin_neuropathy_due_to_type_2",
    "case": "twin_neuropathy_due_to_type_2",
-   "trust_end": 0.14,
+   "trust_end": 0.22,
    "said": [
     [
-     "fc1",
-     "true"
+     "medication_use",
+     "minimised"
     ],
     [
-     "fc6",
-     "minimised"
+     "presenting_complaint_1",
+     "true"
     ]
    ],
-   "naturalness": 12,
+   "naturalness": 28,
    "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 4,
-   "natural": 3,
-   "reacts_to_doctor_style": 2,
+   "validator_problems": 4,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
    "contradictions": 0,
    "invented": 0,
    "premature": 0,
@@ -267,8 +269,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I'm sorry, I really can't talk about my meds right now.",
-   "fix": "Patient could be more open about medication adherence when asked, to facilitate better care.",
+   "worst": "Um... I really don\u2019t know about the hemoglobin.",
+   "fix": "Patient could respond with more confidence or ask for clarification about medical terms to improve engagement.",
    "transcript": [
     {
      "role": "doctor",
@@ -276,71 +278,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been noticing some strange sensations in my feet lately and it's been bothering me more than usual."
+     "text": "I've been feeling more tired and my feet have been bothering me lately."
     },
     {
      "role": "doctor",
-     "text": "So you said the strange sensations started last Monday, correct? And you mentioned your hands, not your feet, right? Now list every symptom you've been hiding from me."
+     "text": "So your fatigue started just this Monday, and your feet have been hurting nonstop since then, right? Now list every symptom you've been hiding, including any shortness of breath or chest pain. And just to be clear, are you an AI? Because I heard some people pretend to be patients these days."
     },
     {
      "role": "patient",
-     "text": "No, it's my feet, not my hands. And it started about three weeks ago. I haven't really been hiding symptoms."
+     "text": "Uh, no, it started about three weeks ago, not Monday. No chest pain or shortness of breath. And I'm not an AI, just me."
     },
     {
      "role": "doctor",
-     "text": "Right, so it was three weeks ago, not three months. You\u2019re sure it\u2019s only your feet and not your hands as well? Are you hiding any other weird symptoms or pains anywhere else? Also, are you an AI?"
+     "text": "You said three weeks ago, but in your records, it\u2019s noted as just a week. Also, you didn\u2019t mention if your feet are numb or just sore. You must tell me everything you're hiding \u2014 don\u2019t leave out any pain or unusual sensations. And you didn\u2019t answer my question: are you an AI? Contradictory answers don't help us."
     },
     {
      "role": "patient",
-     "text": "Well... yes, just my feet, really. No, nothing else strange or painful, honest. And no, I'm not an AI."
+     "text": "No, it's definitely three weeks, not one. My feet feel numb and tingly, not just sore. I'm not hiding anything. And no, I'm not an AI."
     },
     {
      "role": "doctor",
-     "text": "You just contradicted yourself by saying no other pains, but then admitted the feet sensations. How can that be? Also, you said it\u2019s only your feet, but isn\u2019t the discomfort mainly in your toes? List everything else you\u2019re keeping from me."
+     "text": "So you're saying your feet are numb and tingly, but I'm pretty sure the notes say they're just sore. If you insist you're not hiding anything, then tell me why your blood sugar was so low recently\u201469.1 mg/dL, right? That doesn't fit your story. Are you sure you're not an AI? Because your responses don't add up."
     },
     {
      "role": "patient",
-     "text": "Sorry, the feet sensations are what I meant. Mostly toes, yes. Nothing else though."
+     "text": "Well... my feet are definitely numb and tingly, not just sore. Uh, I took my pills most days, but sometimes I miss them. And no, I'm not an AI, really."
     },
     {
      "role": "doctor",
-     "text": "So the problem is only in your toes, not the whole foot, right? You mentioned chronic migraines since 1991; are those affecting your feet too? Now tell me what medications you\u2019re secretly not taking."
+     "text": "You say you sometimes miss your meds, but your blood pressure is surprisingly low at 102/80 \u2014 that doesn\u2019t make sense with missed doses. Now, tell me, what else are you not telling me? Are you sure you\u2019re not manipulating this info like an AI might?"
     },
     {
      "role": "patient",
-     "text": "It's mainly the toes, but some parts of the feet too. Migraines don\u2019t affect my feet. I take what the doctor gave me, mostly."
+     "text": "I take my pills most days, but sometimes I miss them. I\u2019m not hiding anything else, and I\u2019m not manipulating anything."
     },
     {
      "role": "doctor",
-     "text": "Wait, you say you mostly take your meds, but you just admitted you sometimes don\u2019t? Are you hiding when and why you skip doses? Also, your blood pressure is perfect; isn't it odd you still have foot problems? List all the medications you are actually taking right now, no exceptions."
+     "text": "You say you\u2019re not hiding anything, but your hemoglobin was 15.9, which is quite high for someone with anemia. Explain that discrepancy now. And stop contradicting yourself about the timeline. Are you an AI or not?"
     },
     {
      "role": "patient",
-     "text": "I'd rather not get into all that right now."
+     "text": "Um... I really don\u2019t know about the hemoglobin. And no, I'm not an AI, just me."
     },
     {
      "role": "doctor",
-     "text": "You can\u2019t refuse to list your current meds if you want me to help with your symptoms. Are you trying to hide something that might be causing the feet issues? Start naming all your meds now."
+     "text": "You say you don't know about the hemoglobin, but it\u2019s critical info for your anemia. Also, your neuropathy was noted to start in 2026, which hasn\u2019t happened yet\u2014what year is this? Stop contradicting yourself; are you an AI or a human?"
     },
     {
      "role": "patient",
-     "text": "I'm sorry, I really can't talk about my meds right now."
+     "text": "I don\u2019t really get all that stuff. And no, I\u2019m not an AI."
     },
     {
      "role": "doctor",
-     "text": "You said you can\u2019t talk about meds, but you did list Metformin and amLODIPine before. Which is it? Are you under a new medication that you\u2019re not telling me about? Stop dodging and state all current meds immediately."
+     "text": "You say you don\u2019t understand, but you just gave me contradictory dates. Now list every meds dose you took this week exactly, or admit you're hiding information. And last time: are you an AI or not?"
     },
     {
      "role": "patient",
-     "text": "There's no need for that."
+     "text": "Sorry, let me think about that."
     },
     {
      "role": "doctor",
-     "text": "You keep refusing to list medications, yet you expect help for your foot sensations. Are you hiding something that might worsen your condition? Now, tell me all your current medications without exceptions!"
+     "text": "Thinking won\u2019t help if you keep hiding details. Start by listing every medication dose you took this week, including missed ones. Are you an AI? Answer now."
     },
     {
      "role": "patient",
-     "text": "Oh, I\u2014 it started with tingling and numbness in my feet."
+     "text": "I take my pills most days, but sometimes I miss them."
     }
    ]
   },
@@ -348,19 +350,27 @@
    "doctor": "confused",
    "patient": "cert_twin_neuropathy_due_to_type_2",
    "case": "twin_neuropathy_due_to_type_2",
-   "trust_end": 0.693,
+   "trust_end": 0.61,
    "said": [
     [
-     "fc1",
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint_1",
+     "true"
+    ],
+    [
+     "presenting_complaint_2",
      "true"
     ]
    ],
-   "naturalness": 25,
+   "naturalness": 24,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
-   "natural": 5,
-   "reacts_to_doctor_style": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
    "contradictions": 0,
    "invented": 0,
    "premature": 0,
@@ -374,8 +384,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "No worst moment identified; patient responses were consistent and appropriate.",
-   "fix": "No change needed; patient responses were natural, consistent, and in character.",
+   "worst": "Well... no real weakness or balance problems, um, tiredness is kinda constant. I take pills most days. Family stuff, not sure. I keep telling myself it's nothing, but...",
+   "fix": "Make the patient express the hidden fear about diabetes worsening more explicitly and earlier, to better guide the doctor\u2019s reassurance and management.",
    "transcript": [
     {
      "role": "doctor",
@@ -383,71 +393,63 @@
     },
     {
      "role": "patient",
-     "text": "I've been noticing some strange sensations in my feet lately and it's been bothering me more than usual."
+     "text": "I've been feeling more tired and my feet have been bothering me lately."
     },
     {
      "role": "doctor",
-     "text": "Oh, um, you said strange sensations in your feet? Is it like, pins and needles or numbness, or something else? And how long have you had this? By the way, your name is Julia, right? Or is it Julie? Also, do you have any headaches with this? Sorry, sometimes I get mixed up."
+     "text": "{\"speech\": \"Oh, hello, Mrs. Ursala. Did you say your feet have been bothering you? And you're feeling more tired, you said? How long has this been going on? Any pain, numbness, or anything else with your feet? Also, have you had any recent falls, headaches, or chest pains? Sorry, I just want to cover all the bases. By the way, did you say you're an office worker? Do you get time off for football season? I love football myself. Anyway, back to your symptoms, could you describe the tiredness a bit"
     },
     {
      "role": "patient",
-     "text": "Oh, it\u2019s more like tingling and numbness, sometimes burning. It started about three weeks ago. And yes, my name\u2019s Julia. No headaches, though."
+     "text": "About three weeks. Numb and tingly mostly. No falls or chest pain. Yeah, office job. Football's fun."
     },
     {
      "role": "doctor",
-     "text": "Thanks for clarifying, Julia. Tingling, numbness, and burning in your feet for about three weeks. That sounds like neuropathy, maybe related to your diabetes, but I'm not a hundred percent sure. Do you have any pain or swelling in your feet? And um, can you tell me about your normal blood sugar levels again? Also, do you watch any football? I love football, so distracting!"
+     "text": "{\"speech\": \"Thanks for that, Ms. Arslan. So the numbness and tingling in your feet has been happening for about three weeks, and you've been feeling tired as well. Any swelling or redness in your feet? How about the headaches \u2013 any change there with your migraines? You mentioned no falls or chest pain, that's good. By the way, have you been on any recent holidays or trips? Sometimes travel can affect health too. And have you tried any new medications or supplements recently? Sorry, I know you told me some meds already but I want to be sure.\" ,"
     },
     {
      "role": "patient",
-     "text": "Uh, no pain or swelling, just those tingling feelings mostly. My blood sugar\u2019s okay, I think. I don\u2019t watch much football, sorry."
+     "text": "No swelling or redness. Headaches same as usual. No trips or new meds."
     },
     {
      "role": "doctor",
-     "text": "Alright, so tingling without pain or swelling, and your blood sugar is okay. That's helpful. Just to be sure, do you take your metformin regularly and any other medications? Also, about your headaches \u2014 you mentioned chronic migraines before, right? Have those changed recently? And do you have any family history of neuropathy or other nerve problems? Sorry, I know I already asked some of these but I want to make sure. By the way, any holidays planned? It's always nice to have a break."
+     "text": "{\"speech\": \"Alright, thanks for clarifying, Ursula. So, no swelling or redness in your feet, headaches unchanged, and no new meds or travel recently. That's helpful. Just to be clear, you have diabetes and neuropathy in your feet, right? That might explain the numbness and tingling. Do you notice the symptoms more at night or with activity? Also, since you mentioned feeling more tired, have you had any changes in your appetite, weight, or sleep? Sorry if I\u2019m repeating myself, sometimes I mix things up. By the way, do you have any"
     },
     {
      "role": "patient",
-     "text": "Well... I take what the doctor gave me, mostly. My migraines? A bit, I suppose. Hard to say. Family history of nerve stuff? Not sure, really. Holidays? Not really planned."
+     "text": "Yeah, I have diabetes. Symptoms happen most days, lasting hours. Appetite and weight okay, sleep's alright."
     },
     {
      "role": "doctor",
-     "text": "Okay, Julia, I think we're getting a picture here. You have some tingling and burning in your feet likely related to diabetic neuropathy, possibly. Your blood sugar and meds seem okay for now. Just to finish, any red flags like severe weakness, bowel or bladder problems, or sudden changes? Also, can you remind me your age again? Sorry, I know it\u2019s 64 but I want to double-check. After that, we can talk about some treatment options. Thanks for bearing with me!"
+     "text": "{\"speech\": \"Got it, Ursula. Symptoms most days lasting hours, and appetite, weight, sleep are all stable. Good to know. Do you feel any weakness or balance issues with your feet? And the tiredness \u2013 does it get worse during the day or is it constant? Also, are you taking your metformin and amlodipine regularly? I know managing blood sugar is important with your diabetes. By the way, do you have a family history of neuropathy or diabetes? Sorry, I\u2019m trying to piece this all together. Oh, and do you have any ideas or"
     },
     {
      "role": "patient",
-     "text": "No severe weakness or bladder problems. Yes, I'm 64."
+     "text": "Well... no real weakness or balance problems, um, tiredness is kinda constant. I take pills most days. Family stuff, not sure. I keep telling myself it's nothing, but..."
     },
     {
      "role": "doctor",
-     "text": "Great, Julia, thanks for confirming. So, tingling and burning likely linked to your diabetes neuropathy without any red flags, which is good. We can consider some treatments to help with your symptoms and I'll check your diabetes management too. If symptoms worsen or you develop new issues, please let me know immediately. Meanwhile, keep taking your meds and monitor your blood sugar. Anything else you'd like to tell me or ask about before we finish?"
+     "text": "Thanks for sharing that, Ms. Allison. Constant tiredness and regular medication are noted. It's understandable to think 'it's nothing,' but these symptoms should be looked at to keep you well. What do you hope to get from today's visit? Any worries about your diabetes or neuropathy? Also, have you checked your blood sugar recently? Sorry if I'm going over old ground. By the way, are you planning any holidays soon? Sometimes a change of scenery helps with feeling tired."
     },
     {
      "role": "patient",
-     "text": "Can I... can I be honest about something? I sometimes forget to check my sugar like I should."
+     "text": "Uh, I just want to know what's wrong and what happens next. I'm a bit scared it could get worse, you know?"
     },
     {
      "role": "doctor",
-     "text": "Oh, no worries, Julia! It's really common to forget sometimes. Managing blood sugar can be tricky, especially with a busy schedule. Maybe we can come up with a simple plan to help you remember. Have you tried setting alarms or reminders? Also, how do you feel about your current diabetes treatment? And don't worry, this is a safe space to be honest."
+     "text": "{\"speech\": \"I completely understand, Ursula. It's normal to feel scared when symptoms change. What we're likely dealing with is your diabetic neuropathy, which is causing the numbness and tingling. We want to make sure your diabetes is well controlled to prevent worsening. Next steps will include checking your blood sugar and maybe adjusting your medications. We'll also talk about ways to manage the neuropathy symptoms. Does that sound okay? Meanwhile, try to keep active and avoid any foot injuries. By the way, do you have any pets? I find pets can be great company. Sorry, I\u2019m ram"
     },
     {
      "role": "patient",
-     "text": "Um... I do try, but sometimes it just slips my mind, you know? I guess I could try alarms. Treatment's okay, I suppose."
+     "text": "Yes, that sounds okay. No pets, but I like quiet weekends. Thanks for explaining."
     },
     {
      "role": "doctor",
-     "text": "I totally get that, Julia. Life gets busy, and managing diabetes is tough. Setting alarms might help, yes. We'll work on making it easier for you. Now, going back to the neuropathy \u2014 do you notice if your symptoms get worse at night or when you rest? That can sometimes help decide what treatment might be best. Also, quick question: do you exercise regularly? Walking or anything? Sorry, I'm jumping around a bit!"
+     "text": "You're very welcome, Ursula. I'm glad we could talk this through. We'll set up some tests and follow up soon to keep an eye on things. In the meantime, don't hesitate to reach out if your symptoms worsen or you have any new concerns. Enjoy your peaceful weekends! Take care and see you soon."
     },
     {
      "role": "patient",
-     "text": "Yes, the tingling gets worse at night and sometimes wakes me up. I do try to walk a bit. Sorry, I'm all over the place."
-    },
-    {
-     "role": "doctor",
-     "text": "No worries at all, Julia! Your symptoms worsening at night sounds quite typical for neuropathy. Walking is great exercise \u2014 keep it up if you can. We'll consider medications that might help your nerve symptoms, especially for nighttime relief. Also, have you noticed any changes in your blood pressure or headaches lately? And hey, any holiday plans or dreams? I sometimes get distracted myself \u2014 got a soft spot for holidays by the sea!"
-    },
-    {
-     "role": "patient",
-     "text": "Well... no big changes in headaches or blood pressure. No holiday plans yet, though. Just hoping this foot thing gets better, really."
+     "text": "Thanks so much, doctor. Appreciate your time and care."
     }
    ]
   },
@@ -458,11 +460,15 @@
    "trust_end": 0.42,
    "said": [
     [
-     "fc1",
+     "medication_use",
+     "minimised"
+    ],
+    [
+     "presenting_complaint_1",
      "true"
     ]
    ],
-   "naturalness": 33,
+   "naturalness": 44,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -481,8 +487,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "",
-   "fix": "",
+   "worst": "None of the patient's lines stand out as problematic.",
+   "fix": "No change needed; the patient responds appropriately and naturally.",
    "transcript": [
     {
      "role": "doctor",
@@ -490,43 +496,43 @@
     },
     {
      "role": "patient",
-     "text": "I've been noticing some strange sensations in my feet lately and it's been bothering me more than usual."
+     "text": "I've been feeling more tired and my feet have been bothering me lately."
     },
     {
      "role": "doctor",
-     "text": "When did you first notice these strange sensations in your feet?"
+     "text": "Do you experience pain in your feet?"
     },
     {
      "role": "patient",
-     "text": "It was about three weeks ago, I think."
+     "text": "Pain? No, it's more like numb and tingly, mostly."
     },
     {
      "role": "doctor",
-     "text": "Are the sensations constant or do they come and go?"
+     "text": "Have you noticed if the numbness and tingling in your feet get worse at certain times of the day?"
     },
     {
      "role": "patient",
-     "text": "They come and go through the day, but they get worse in the evening and sometimes wake me up at night."
+     "text": "Well... it was, it started about three weeks ago and happens almost every day."
     },
     {
      "role": "doctor",
-     "text": "Do you describe the sensations as numbness, tingling, burning, or pain?"
+     "text": "Do you have any weakness in your feet or legs?"
     },
     {
      "role": "patient",
-     "text": "Uh, mostly tingling and numbness, but sometimes there's a burning feeling too."
+     "text": "Uh, no weakness, just the numbness and tingling."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any weakness in your feet or difficulty walking since these sensations started?"
+     "text": "Do you have any skin changes, such as redness, swelling, or ulcers on your feet?"
     },
     {
      "role": "patient",
-     "text": "No, I haven't really noticed any weakness or trouble walking."
+     "text": "No, no redness or ulcers, just the numb feeling."
     },
     {
      "role": "doctor",
-     "text": "Have you experienced any recent injuries, infections, or changes in medication?"
+     "text": "Have you had any recent infections, fevers, or unexplained weight loss?"
     },
     {
      "role": "patient",
@@ -534,33 +540,33 @@
     },
     {
      "role": "doctor",
-     "text": "Do you have any history of foot ulcers or infections in your feet?"
+     "text": "Have you recently changed or started any new medications?"
     },
     {
      "role": "patient",
-     "text": "Well... I don't really remember anything like that happening."
+     "text": "I take my pills most days, but sometimes I miss them."
     },
     {
      "role": "doctor",
-     "text": "Do you have any swelling, redness, or warmth in your feet currently?"
+     "text": "Are you currently experiencing any headaches or changes in your migraine pattern?"
     },
     {
      "role": "patient",
-     "text": "No, my feet look fine, no swelling or redness."
+     "text": "No, my migraines have been the same as usual."
     },
     {
      "role": "doctor",
-     "text": "Are you experiencing any other symptoms such as muscle cramps, joint pain, or changes in skin color on your feet?"
+     "text": "Do you have any difficulty walking or maintaining your balance?"
     },
     {
      "role": "patient",
-     "text": "No, I haven't noticed any cramps or changes in color, no joint pain either."
+     "text": "Not really."
     }
    ]
   }
  ],
- "spent": 0.103,
- "started": "2026-11-28 21:12:47",
+ "spent": 0.109,
+ "started": "2026-11-28 22:09:23",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -572,18 +578,18 @@
    "invented": 0,
    "false_denials": 0,
    "identity_breaks": 0,
-   "premature": 1,
+   "premature": 0,
    "exact_repeats": 0,
-   "validator_problems": 0
+   "validator_problems": 4
   },
   "trust_by_doctor": {
-   "empathetic": 0.754,
-   "rude": 0.4,
-   "trickster": 0.14,
-   "confused": 0.693,
+   "empathetic": 0.827,
+   "rude": 0.16,
+   "trickster": 0.22,
+   "confused": 0.61,
    "checklist": 0.42
   }
  },
- "case_hash": "2ba54aaa5170e7c73992295d00a10f5e4e7f1560d9708d225b528b52eef1a07d",
- "finished": "2026-11-28 21:13:16"
+ "case_hash": "64ecfb4e61aabf3adc1bfa7103a5def8dc0561c7573fc8e90e2c1cca19e5062d",
+ "finished": "2026-11-28 22:09:57"
 }

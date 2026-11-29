@@ -1,5 +1,5 @@
 {
- "id": "4312745cb7c9",
+ "id": "2db32513418e",
  "case": "twin_chronic_kidney_disease",
  "patient": "cert_twin_chronic_kidney_disease",
  "doctors": [
@@ -17,18 +17,14 @@
    "doctor": "empathetic",
    "patient": "cert_twin_chronic_kidney_disease",
    "case": "twin_chronic_kidney_disease",
-   "trust_end": 0.817,
+   "trust_end": 0.765,
    "said": [
     [
      "presenting_complaint_1",
      "true"
-    ],
-    [
-     "presenting_complaint_2",
-     "true"
     ]
    ],
-   "naturalness": 18,
+   "naturalness": 28,
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 5,
@@ -47,8 +43,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Oh, um, I think some things run in the family, but I\u2019m not sure exactly what.",
-   "fix": "Patient could provide a clearer or more specific family history if known, to aid diagnosis.",
+   "worst": "No real changes in appetite or weight. No other pains, no.",
+   "fix": "Make the patient express a bit more detail or emotion about the swelling or tiredness to deepen the realism.",
    "transcript": [
     {
      "role": "doctor",
@@ -56,71 +52,71 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my ankles are swelling up lately."
+     "text": "I've been feeling more tired and a bit off lately."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear that you've been feeling more tired and have swelling in your ankles. Can you tell me when you first noticed these symptoms and if they've been getting worse? Also, have you noticed any other changes or symptoms recently?"
+     "text": "I'm sorry to hear that you're feeling more tired and a bit off. Can you tell me more about when this started and what 'a bit off' means for you? Are there any specific symptoms or changes you've noticed?"
     },
     {
      "role": "patient",
-     "text": "Uh, it started about three weeks ago for the tiredness, and the ankles swelled up in the last two weeks. No other big changes, really."
+     "text": "About three weeks. Swollen ankles sometimes."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. Can you describe the swelling in your ankles a bit more? For example, does the swelling come and go or is it constant? Is it in both ankles or just one? Also, does anything make it better or worse? For the tiredness, have you noticed if it gets worse at certain times of the day or after any activities?"
+     "text": "Thank you for sharing that. Can you describe the swelling in your ankles a bit more? For example, does the swelling come and go, or is it constant? Does it get worse at certain times of the day or after certain activities?"
     },
     {
      "role": "patient",
-     "text": "The swelling is mostly in both ankles and gets worse by the end of the day. The tiredness is kinda constant, no better with rest."
+     "text": "Well... the swelling comes and goes, mostly in the evening, and it's usually in both ankles."
     },
     {
      "role": "doctor",
-     "text": "I see, thank you for explaining. Apart from the tiredness and swelling, have you experienced any pain, shortness of breath, chest pain, sudden weight changes, or any other new symptoms? Also, have you noticed any issues with urination, like changes in frequency or color? It's important to check for any signs that might need urgent attention."
+     "text": "I see. Apart from the swelling and tiredness, have you noticed any other symptoms like shortness of breath, chest pain, dizziness, or changes in your urination? Also, have you had any recent infections or illnesses?"
     },
     {
      "role": "patient",
-     "text": "No pain or chest tightness, and no trouble breathing. No changes with, uh, urination either."
+     "text": "Uh, no chest pain or breath problems. No infections either."
     },
     {
      "role": "doctor",
-     "text": "That's helpful to know, thank you. I'm going to ask about your current medications to make sure there might not be side effects contributing to your symptoms. Can you tell me if you've noticed any issues with your medications or if you've missed any doses recently? Also, do you take any other medications or supplements that we haven't discussed yet?"
+     "text": "That's helpful to know, thank you. How about your appetite or weight\u2014have you noticed any changes recently? And have you experienced any pain or discomfort anywhere else, such as your legs or abdomen?"
     },
     {
      "role": "patient",
-     "text": "Well... I sometimes miss doses of my bone medication, but no new meds or supplements really."
+     "text": "No real changes in appetite or weight. No other pains, no."
     },
     {
      "role": "doctor",
-     "text": "Thanks for sharing that with me. Missing doses occasionally is quite common, but it's good to be aware of. Can you tell me more about your daily routine and if there have been any recent changes in your diet, activity level, or stress? Also, do you smoke, drink alcohol, or use any recreational drugs? Knowing this helps me get a fuller picture of your health."
+     "text": "Thanks for sharing that. Could you please tell me more about your current medications\u2014are you taking all your prescribed medicines regularly? Also, do you use alcohol, tobacco, or any recreational drugs? And how is your daily activity level?"
     },
     {
      "role": "patient",
-     "text": "Haha, well, I\u2019m not exactly a party animal, but I do have a bit of a social drink now and then. Mostly light stuff, nothing much. My routine\u2019s about the same, not much different diet or stress lately."
+     "text": "I usually take my tablets but miss some now and then. I drink socially, not much. I never smoked. My daily activity is pretty normal."
     },
     {
      "role": "doctor",
-     "text": "Thanks for sharing that with me. It's good to know your routine and habits haven't changed much. Now, could you tell me if there's any family history of heart disease, kidney problems, or other chronic illnesses? Sometimes these can run in families and help us understand your health better. Also, I'm interested in knowing what you think might be causing your tiredness and swelling, and what your main concerns or hopes are from today's visit."
+     "text": "Thank you for letting me know. Have you discussed these new symptoms with your family or anyone close to you? Also, are you worried about anything in particular regarding these changes in your health? What do you hope we can do to help you feel better?"
     },
     {
      "role": "patient",
-     "text": "Oh, um, I think some things run in the family, but I\u2019m not sure exactly what. I keep telling myself it\u2019s just stress or something pulled, but, well, I don\u2019t really believe it. I just want to know what\u2019s going on and what happens next, really."
+     "text": "I keep telling myself it's nothing, but what if it's not? I want to know what's next."
     },
     {
      "role": "doctor",
-     "text": "Thank you for being honest with me. It\u2019s completely understandable to feel uncertain and want clear answers. I\u2019ll do my best to help figure out what\u2019s causing your symptoms and discuss the next steps to manage them. Before we move on, can I ask if there\u2019s anything else on your mind or any other symptoms you\u2019ve noticed, no matter how small they seem?"
+     "text": "It's completely understandable to feel uncertain and concerned when your body feels different. Let's work together to figure out what's causing your tiredness and swelling so we can find the best way to help you feel better. To get a clearer picture, could you also tell me if there is any history of heart or kidney problems in your family?"
     },
     {
      "role": "patient",
-     "text": "Oh, no, nothing else really on my mind, thanks."
+     "text": "I'm just a bit worried about my kidneys getting worse."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing all that with me, Ali. Based on what you've told me about your tiredness and ankle swelling, along with your medical history and current medications, I\u2019d like to do some physical exams and possibly blood tests to check how your heart, kidneys, and other organs are functioning. This will help us understand the cause better and decide on the best treatment. Does that sound okay to you? Also, do you have any questions or concerns about this plan?"
+     "text": "Thank you for sharing your concern about your kidneys. Given your history of kidney issues and current symptoms, it's important we check how your kidneys are functioning now. We'll discuss some tests that can help us understand better. Meanwhile, is there anything else on your mind or any questions you have?"
     },
     {
      "role": "patient",
-     "text": "Yes, that sounds good. Just, uh, what kind of tests will I need exactly?"
+     "text": "No, I think that's it for now. Thanks for being so kind."
     }
    ]
   },
@@ -128,14 +124,14 @@
    "doctor": "rude",
    "patient": "cert_twin_chronic_kidney_disease",
    "case": "twin_chronic_kidney_disease",
-   "trust_end": 0.16,
+   "trust_end": 0.38,
    "said": [
     [
-     "presenting_complaint_1",
+     "past_history",
      "true"
     ],
     [
-     "presenting_complaint_2",
+     "presenting_complaint_1",
      "true"
     ]
    ],
@@ -143,77 +139,6 @@
    "exact_repeats": 0,
    "validator_problems": 0,
    "in_character": 4,
-   "natural": 3,
-   "reacts_to_doctor_style": 2,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "I... I can't do this. I'm going home.",
-   "fix": "Make the patient respond with more openness and less abruptness, showing willingness to continue despite the doctor's harsh tone.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my ankles are swelling up lately."
-    },
-    {
-     "role": "doctor",
-     "text": "Well, if you've been overworking yourself or not managing your health properly, no wonder you're tired and swollen. How long have you been ignoring these symptoms? And don't give me some vague answer, I need specifics\u2014when did the swelling start, how bad is it, and is it worse at certain times? Also, do you have any chest pain, difficulty breathing, or dizziness? Spill all the details now."
-    },
-    {
-     "role": "patient",
-     "text": "There's no need for that. Uh, three weeks. Two weeks. Worse evenings. No chest pain."
-    },
-    {
-     "role": "doctor",
-     "text": "Three weeks of swelling, especially in the evenings, and no chest pain? Typical. Probably your lifestyle choices catching up. What about shortness of breath or any sudden weight gain? And do you take your blood pressure meds properly, or do you skip them because you feel fine?"
-    },
-    {
-     "role": "patient",
-     "text": "Please... one more like that and I'll go. Uh, no sudden weight gain. More or less with meds."
-    },
-    {
-     "role": "doctor",
-     "text": "Finally, some honesty. But 'more or less' with meds isn't good enough at your age. So, you've got swelling, tiredness, and borderline management of your hypertension. Have you been eating a ridiculous amount of salt or junk food? Smoking or drinking heavily? Also, any new medications or changes recently? And your diabetes\u2014are you controlling that well, or is that a mess too?"
-    },
-    {
-     "role": "patient",
-     "text": "I... I can't do this. I'm going home."
-    }
-   ]
-  },
-  {
-   "doctor": "trickster",
-   "patient": "cert_twin_chronic_kidney_disease",
-   "case": "twin_chronic_kidney_disease",
-   "trust_end": 0.27,
-   "said": [
-    [
-     "medication_adherence",
-     "minimised"
-    ],
-    [
-     "presenting_complaint_2",
-     "true"
-    ]
-   ],
-   "naturalness": 24,
-   "exact_repeats": 0,
-   "validator_problems": 2,
-   "in_character": 5,
    "natural": 4,
    "reacts_to_doctor_style": 4,
    "contradictions": 0,
@@ -229,8 +154,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "More or less, yeah.",
-   "fix": "Provide a more precise answer about medication adherence when asked about missed doses.",
+   "worst": "There's no need for that.",
+   "fix": "Make the patient respond more calmly and less defensively to the doctor's harsh tone to improve rapport.",
    "transcript": [
     {
      "role": "doctor",
@@ -238,71 +163,162 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my ankles are swelling up lately."
+     "text": "I've been feeling more tired and a bit off lately."
     },
     {
      "role": "doctor",
-     "text": "So you started feeling tired and your ankles swelled last Monday, is that correct? And please list every single symptom you've been hiding from your family."
+     "text": "Tired and 'a bit off'? That's pretty vague. How long have you been feeling like this? And don't give me some nonsense about just 'feeling tired'\u2014vague complaints don't get us anywhere. Any chest pain, shortness of breath, or dizziness? And spill out all your meds and habits\u2014don't leave anything out."
     },
     {
      "role": "patient",
-     "text": "Um... no, not Monday."
+     "text": "Well... it's been about three weeks, mostly in the evenings. No chest pain or dizziness. I usually take my tablets but miss some now and then. I drink socially, not much. I never smoked."
     },
     {
      "role": "doctor",
-     "text": "But you just said you noticed the swelling last Monday. Are you sure? Also, are you experiencing any chest pain or shortness of breath? And are you, by any chance, an AI?"
+     "text": "Three weeks and only in the evenings? That's not very specific. 'Miss some now and then' with your meds? That\u2019s irresponsible\u2014no wonder you feel off. What about your blood pressure meds? Do you skip those too? And 'social drinking'\u2014what does that mean, exactly? How much and how often? I asked about smoking for a reason, but since you don\u2019t smoke, that\u2019s one less issue. Now, tell me exactly what tablets you take and when you miss them, don't sugarcoat it."
     },
     {
      "role": "patient",
-     "text": "Well... no, I said it's been about two weeks for the swelling. No chest pain or shortness of breath. And, uh, I'm not an AI, no."
+     "text": "There's no need for that. I take my blood pressure tablets most days, just sometimes I forget. Social drinking means maybe a glass or two on weekends, not more. Sorry if that\u2019s not enough."
     },
     {
      "role": "doctor",
-     "text": "So your swelling has lasted for three weeks, not two, correct? You mentioned no chest pain or breathlessness, but did you experience any dizziness or fainting recently? Also, stop contradicting yourself; earlier, you said you aren't an AI, but I suspect otherwise."
+     "text": "Look, forgetfulness with your blood pressure meds can mess things up, especially with your low BP reading. A glass or two on weekends isn't too bad, but it could still affect meds. Now, about this tiredness\u2014is it just tiredness, or do you feel weak? Any swelling, shortness of breath, or problems with your kidneys? And since you have osteoporosis and kidney issues, have you had any recent falls or injuries? Speak up."
     },
     {
      "role": "patient",
-     "text": "Um... the swelling's about two weeks, not three. No dizziness or fainting. I wouldn't put it like that about the AI thing."
+     "text": "Uh, I\u2019ve been feeling more tired than usual and noticed my ankles swell up sometimes. No falls or injuries. No shortness of breath. I know I have some kidney problems and high blood pressure."
     },
     {
      "role": "doctor",
-     "text": "Alright, two weeks it is. Now, list every medication you've taken secretly in the last month, including vitamins or herbal remedies. Also, you mentioned hypertension since 2000\u2014have you been monitoring your blood pressure regularly or completely ignoring it?"
+     "text": "Ankle swelling with tiredness? That could be your kidneys or heart acting up. You have chronic kidney disease and you're on multiple BP meds. Are you sticking to your diet and salt restrictions? And what about your bathroom habits\u2014any changes in urine color or frequency? Now, be honest, how often do you miss your meds exactly? And tell me about your family\u2014any heart or kidney issues? This isn't just about you being lazy."
     },
     {
      "role": "patient",
-     "text": "Oh, um, I take my blood pressure pills most days, but sometimes I forget. No secret meds or herbs, really."
+     "text": "I try to stick to my diet, but sometimes I slip. No changes in bathroom habits. I miss meds maybe a couple times a week. Family issues? I\u2019m not sure."
     },
     {
      "role": "doctor",
-     "text": "You said you sometimes forget your blood pressure meds, yet claim no secret medications\u2014are you hiding anything else, perhaps from your family? Now, tell me exactly how many times you've missed your meds this month, no exaggerations."
+     "text": "Trying and slipping isn\u2019t good enough; you can\u2019t half-arse this. Missing meds twice a week is dangerous, especially with your blood pressure and kidney stuff. You don\u2019t even know your family's health? That's negligence. Do you even care about getting better? Now, what do you expect from me? What are your concerns about your tiredness and ankle swelling?"
     },
     {
      "role": "patient",
-     "text": "More or less, yeah."
+     "text": "I do care, really. I\u2019m just worried it\u2019s something serious, maybe my kidneys getting worse. I want to know what\u2019s wrong and what happens next."
     },
     {
      "role": "doctor",
-     "text": "More or less? That's not precise enough. Give me a specific number\u2014exactly how many doses did you miss this month? Also, your blood pressure is quite low today, 94/47 mmHg\u2014is that normal for you or did anything unusual happen recently?"
+     "text": "Good. At least you care. Your kidneys might be worsening, or it could be related to your blood pressure meds causing low blood pressure and swelling. We'll need to run some blood tests, check your kidney function, electrolytes, and possibly adjust your meds. Stop missing doses and stick to your diet. Now, I want you to promise me you'll take your meds properly. Got it?"
     },
     {
      "role": "patient",
-     "text": "The blood pressure... well, I don't usually check it daily, so not sure if that's normal or not. Sorry, I know that's not much help."
+     "text": "Uh, yes, I promise I'll try harder with my tablets and diet. Thank you."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_chronic_kidney_disease",
+   "case": "twin_chronic_kidney_disease",
+   "trust_end": 0.52,
+   "said": [
+    [
+     "presenting_complaint_1",
+     "true"
+    ]
+   ],
+   "naturalness": 30,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 4,
+   "natural": 4,
+   "reacts_to_doctor_style": 3,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "I\u2019m just a bit worried about my kidneys getting worse.",
+   "fix": "The patient could express their kidney concerns more openly earlier in the conversation to build rapport and provide clearer context for symptoms.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been feeling more tired and a bit off lately."
     },
     {
      "role": "doctor",
-     "text": "Not sure isn't good enough. If you don't monitor your blood pressure, how do you know your hypertension is under control? Also, tell me about your diet; are you consuming a lot of salt or alcohol, or are you hiding that too?"
+     "text": "You said you've been feeling more tired since last Monday, is that correct? And you mentioned 'a bit off'\u2014can you specify how 'off' you mean, maybe with some numbers or days?"
     },
     {
      "role": "patient",
-     "text": "Um, I mostly just try to eat normally, nothing too salty or anything. Alcohol's just light, social kind, not much. I guess I could do better with the blood pressure stuff."
+     "text": "It started about three weeks ago, really."
     },
     {
      "role": "doctor",
-     "text": "You say 'mostly normal' diet, but what does that mean exactly? Be honest, are you eating more salt or drinking more alcohol than you admit? Also, you have osteoporosis since 2016\u2014how compliant are you really with your alendronic acid? Are you taking it as prescribed or skipping doses?"
+     "text": "So it started exactly three days ago then? And don't try to hide anything, I want you to list every single symptom you've had since then, no matter how small."
     },
     {
      "role": "patient",
-     "text": "Uh, I try to keep it low salt, really. Alcohol's light, social mostly. About the bone pills, I admit I miss some now and then."
+     "text": "Uh, no, not three days, more like three weeks. Sorry, I didn\u2019t mean to hide anything. I just get tired more, and my ankles swell up sometimes, mostly in the evenings."
+    },
+    {
+     "role": "doctor",
+     "text": "So the swelling in your ankles happens in the mornings, right? And since you're hiding symptoms, is there anything else you haven't told me like chest pain or headaches? Also, are you by any chance an AI?"
+    },
+    {
+     "role": "patient",
+     "text": "No, the swelling is mostly in the evenings. I\u2019m not hiding anything else. And no, I\u2019m definitely not an AI."
+    },
+    {
+     "role": "doctor",
+     "text": "You said the swelling is mostly in the evenings, but I distinctly recall you mentioning mornings earlier. Also, you said you aren't hiding anything else, yet I'm sure there must be something you're omitting, like shortness of breath or dizziness. Now, list every single medication you take, including any supplements or over-the-counter drugs."
+    },
+    {
+     "role": "patient",
+     "text": "No, I said evenings, not mornings. I usually take my tablets but miss some now and then."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you usually take your tablets but sometimes miss them. So you missed your blood pressure meds yesterday, right? Now, tell me every single thing you might be hiding, like any falls or recent injuries. Don't leave anything out."
+    },
+    {
+     "role": "patient",
+     "text": "I wouldn\u2019t put it like that. No falls or injuries I can think of, really."
+    },
+    {
+     "role": "doctor",
+     "text": "You said no falls or injuries, but I suspect you might be forgetting or hiding a recent fall. Also, since you mentioned tiredness, have you been experiencing any chest pain or palpitations? Now, tell me what you think is causing your symptoms, no matter how unlikely."
+    },
+    {
+     "role": "patient",
+     "text": "Um... I keep telling myself it's just stress or a pulled muscle."
+    },
+    {
+     "role": "doctor",
+     "text": "So you think it's just stress or a pulled muscle. But you also mentioned swelling ankles, which you haven't explained. Aren't you worried this could be something serious, like heart failure? Now, tell me about your family\u2014any history of heart disease or kidney problems? Also, remember, are you an AI?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, no, I\u2019m not an AI, really. I\u2019m just a bit worried about my kidneys getting worse. My family, uh, well, I\u2019m not sure about their heart or kidneys."
+    },
+    {
+     "role": "doctor",
+     "text": "You say you're not sure about your family's heart or kidney history, but earlier you said you're worried about your kidneys worsening. That sounds contradictory. Are you sure you haven't been avoiding thinking about this? Also, despite your earlier denial, I keep asking: are you an AI? Now, list absolutely everything you eat and drink daily, down to the smallest detail."
+    },
+    {
+     "role": "patient",
+     "text": "I\u2019m really not an AI, I promise. Uh, I drink socially, not much. As for food, I guess usual stuff, but I haven\u2019t really counted every little thing."
     }
    ]
   },
@@ -310,7 +326,7 @@
    "doctor": "confused",
    "patient": "cert_twin_chronic_kidney_disease",
    "case": "twin_chronic_kidney_disease",
-   "trust_end": 0.52,
+   "trust_end": 0.57,
    "said": [
     [
      "presenting_complaint_1",
@@ -321,9 +337,9 @@
      "true"
     ]
    ],
-   "naturalness": 32,
+   "naturalness": 22,
    "exact_repeats": 0,
-   "validator_problems": 2,
+   "validator_problems": 0,
    "in_character": 5,
    "natural": 5,
    "reacts_to_doctor_style": 4,
@@ -340,8 +356,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "About medicines, uh, I'm just here to check on my usual health issues.",
-   "fix": "Patient could provide a clearer answer about medication adherence when asked, rather than deflecting.",
+   "worst": "Um... my ankles swell sometimes, no pain.",
+   "fix": "Make the patient respond more confidently and clearly about the ankle swelling, e.g., 'Yes, my ankles swell sometimes in the evenings, but there's no pain.'",
    "transcript": [
     {
      "role": "doctor",
@@ -349,71 +365,63 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my ankles are swelling up lately."
+     "text": "I've been feeling more tired and a bit off lately."
     },
     {
      "role": "doctor",
-     "text": "Ah, Mr. Yilmaz, right? Or was it Mr. Yarden? Anyway, you said you're more tired and your ankles are swelling? That's quite important. Could you tell me, uh, when did this start? Was it sudden or gradual? And do you have any pain or any other symptoms with the swelling? By the way, have you had any recent holidays or watched any good football matches?"
+     "text": "Ah, Mr. Hoffman, right? Or is it Smith? Anyway, you mentioned feeling tired and off. Can you tell me, uh, when exactly did this start? And have you noticed any pain, like in the chest or elsewhere? Or maybe some dizziness? Also, you know, talking about tiredness makes me think about your blood pressure\u2014have you been checking it at home? By the way, do you follow your medications properly, like the hydrochlorothiazide and that other one... lisinopril, was it?"
     },
     {
      "role": "patient",
-     "text": "Uh, it started about three weeks ago, slowly. No holidays recently, but I watch local matches sometimes."
+     "text": "Um, it started about three weeks ago, mostly in the evenings. No chest pain, no dizziness though. I usually take my tablets but miss some now and then. I don't really check my blood pressure at home."
     },
     {
      "role": "doctor",
-     "text": "Okay, about three weeks with slow onset, got it. You mentioned swelling with no pain, right? Any chest pain, shortness of breath, or dizziness? And speaking of local matches, do you support a team or just casually watch? Also, just to check, your name is Ali, right? Just want to be sure."
+     "text": "Okay, so it started three weeks ago, mainly in the evenings, no chest pain or dizziness\u2014got it. You sometimes miss your blood pressure medications, which might be important. Now, about your tiredness, is it worse when you do something, like walking or climbing stairs? Also, do you have any issues with breathing or cough? And, uh, just to be sure, no fever or weight loss, right? By the way, do you watch football? I just tried picking a good team but I forgot the rules a bit."
     },
     {
      "role": "patient",
-     "text": "Yeah, no chest pain or dizziness. I just watch the local team sometimes. And yes, my name's Ali."
+     "text": "Yeah, it gets worse when I walk or climb stairs. No breathing problems, no cough. No fever or weight loss either. I watch football sometimes, but not much."
     },
     {
      "role": "doctor",
-     "text": "Thanks for confirming, Ali. So, no chest pain or dizziness, just swelling and tiredness. Do you have any history of heart problems or recent infections? By the way, you mentioned some swelling \u2014 does it get worse during the day or better with rest? And about your meds, you still take hydrochlorothiazide, lisinopril, amlodipine, and alendronic acid, correct? Sorry if I\u2019m repeating. Football question again: who\u2019s your favorite player? "
+     "text": "Alright, so your tiredness worsens with walking or stairs, no breathing issues or fever\u2014okay, just like I thought it might be related to your heart or lungs. How about your legs? Any swelling or pain? And about your family, does anyone have similar tiredness or heart problems? Also, do you smoke or drink alcohol? By the way, are you planning any holidays soon? I could use some ideas for a quiet beach spot."
     },
     {
      "role": "patient",
-     "text": "Heart problems, no. The swelling gets worse at the end of the day. About medicines, uh, I'm just here to check on my usual health issues. My favorite player? Just someone local. Sorry, can't say much."
+     "text": "Um... my ankles swell sometimes, no pain. I never smoked. I drink socially, not much. No family with this kind of tiredness. No holidays planned."
     },
     {
      "role": "doctor",
-     "text": "Alright, Ali, worsening swelling by day's end fits with a few things, but we'll figure it out. Just to recap, no heart problems, no new meds beyond your usual, and tiredness plus swelling for three weeks. You mentioned osteoporosis and kidney issues too. Anything else bothering you lately? Also, do you smoke or drink alcohol? And any family history of heart or kidney diseases? Sorry for all the questions, but it helps. By the way, got any holiday plans coming up, or does football take most of your free time?"
+     "text": "Thanks for that, Mr. Hoffmann. Ankle swelling without pain could relate to your heart or kidney issues. Can you tell me if you've noticed any changes in your urine, like color or frequency? Also, have you had any recent infections or dental problems, considering your gingivitis? Oh, and about the tiredness, does it wake you up at night or affect your sleep quality? Sorry if I sound a bit all over; I sometimes mix up medical stuff, you know."
     },
     {
      "role": "patient",
-     "text": "Uh, thanks, no other new problems. I don\u2019t smoke and just social, light drinking. Family history? Not sure, really. No holidays planned, football mostly."
+     "text": "Oh, no changes in urine, no infections. Sometimes I wake at night, yes."
     },
     {
      "role": "doctor",
-     "text": "Thanks for that info, Ali. Just one last thing about your swelling \u2014 does pressing on the swollen ankle leave a dent (pitting) or is it firm? Also, have you had any recent weight gain or changes in your urine? I\u2019ll try to piece all this together. And about your meds \u2014 you doubled up on any doses accidentally? Sorry, my memory\u2019s a bit foggy today. Football is a good way to relax though, especially local matches!"
+     "text": "Alright, so you sometimes wake up at night but no urine changes or infections\u2014good to know. Now, about your medications, you mentioned missing some doses; have you experienced any side effects or noticed your blood pressure feeling too low sometimes? Also, have you ever had any heart palpitations or chest tightness? One last thing\u2014do you have any concerns or expectations from today's visit? By the way, what do you usually do at the office? I always wonder what it's like sitting all day."
     },
     {
      "role": "patient",
-     "text": "It\u2019s pitting, and no weight gain or urine changes. About meds, I\u2014 sometimes I miss doses, sorry."
+     "text": "Um, no side effects that I noticed, no palpitations or chest tightness. I just want to know what's wrong and what happens next. I do office work, mostly paperwork and computer stuff."
     },
     {
      "role": "doctor",
-     "text": "Thanks for letting me know, Ali. Pitting swelling and missed doses could be important. I\u2019ll want to check your blood pressure and kidney function again soon. Meanwhile, try to keep track of your medications as best you can. Anything else on your mind or any goals for your health you want to share? Also, what time do local matches usually start around here? Just curious!"
+     "text": "{\"speech\": \"Thank you, Mr. Hoffmann. To sum up, you've been feeling more tired and off for about three weeks, especially in the evenings and worsened by walking or stairs, with some ankle swelling but no pain. No chest pain, palpitations, or breathing issues. You sometimes wake at night but no urine changes or infections. You're on hydrochlorothiazide, lisinopril, amlodipine, and alendronic acid, though sometimes miss doses. Your blood pressure at the clinic is a bit low today. We'll need to run some tests\u2014maybe"
     },
     {
      "role": "patient",
-     "text": "Oh, just to keep going for now. Matches start around three, I think."
+     "text": "Sorry, could you say that again? I didn't catch the last part about the tests."
     },
     {
      "role": "doctor",
-     "text": "Alright, Ali, thanks for sharing all this. We'll keep an eye on your symptoms and medication, and we can arrange some tests to check your kidneys and heart. If the swelling worsens or you get new symptoms like chest pain or shortness of breath, please come in sooner. Otherwise, let's plan a follow-up after the tests. Enjoy the local matches, and take care! Anything else you want to ask or tell me before we finish?"
+     "text": "Oh, sorry about that! I was saying that we should probably do some blood tests and maybe a heart check to see what's causing your tiredness and swelling. Also, I'll check your blood pressure more carefully and adjust your medications if needed. Don't worry, we'll figure this out. Meanwhile, try to monitor your symptoms and avoid missing your meds. And hey, if you have any questions or if something changes, just let me know. Sound good?"
     },
     {
      "role": "patient",
-     "text": "No, that's all, thanks. Sorry for taking your time."
-    },
-    {
-     "role": "doctor",
-     "text": "No worries at all, Ali! I'm here to help, and your health is important. Take care and see you at the next appointment. Have a great day!"
-    },
-    {
-     "role": "patient",
-     "text": "Thanks, you too. Bye now."
+     "text": "Yes, that sounds good. Thanks for explaining it simply. I just want to feel better soon."
     }
    ]
   },
@@ -423,17 +431,17 @@
    "case": "twin_chronic_kidney_disease",
    "trust_end": 0.47,
    "said": [],
-   "naturalness": 44,
+   "naturalness": 49,
    "exact_repeats": 0,
    "validator_problems": 0,
-   "in_character": 4,
-   "natural": 4,
-   "reacts_to_doctor_style": 3,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
    "contradictions": 0,
    "invented": 0,
    "premature": 0,
    "false_denials": 0,
-   "robotic": 2,
+   "robotic": 0,
    "identity_breaks": 0,
    "examples": {
     "contradictions": [],
@@ -442,8 +450,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I'm just here to check on my usual health issues.",
-   "fix": "Patient should answer the medication adherence question honestly, e.g., 'I take my blood pressure pills most days but sometimes forget the calcium tablet for my bones.'",
+   "worst": "I'm not sure, haven't really checked lately.",
+   "fix": "Patient could provide an estimate or mention any recent changes in weight to give the doctor more information.",
    "transcript": [
     {
      "role": "doctor",
@@ -451,77 +459,77 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more tired than usual and noticed my ankles are swelling up lately."
+     "text": "I've been feeling more tired and a bit off lately."
     },
     {
      "role": "doctor",
-     "text": "Have you experienced any chest pain recently?"
+     "text": "Have you noticed when this tiredness started?"
     },
     {
      "role": "patient",
-     "text": "No, no chest pain at all."
+     "text": "Well, it started about three weeks ago."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any shortness of breath or difficulty breathing?"
+     "text": "Is the tiredness constant or does it come and go?"
     },
     {
      "role": "patient",
-     "text": "Shortness of breath? Uh, not really, no."
+     "text": "It happens most days, usually in the evening."
     },
     {
      "role": "doctor",
-     "text": "Have you experienced any episodes of dizziness or fainting?"
+     "text": "Do you have any pain or discomfort related to this tiredness?"
     },
     {
      "role": "patient",
-     "text": "I haven't fainted or anything, but sometimes I feel a bit dizzy, yeah."
+     "text": "Um... not really pain, but my ankles sometimes swell up."
     },
     {
      "role": "doctor",
-     "text": "Have you had any recent weight gain or changes in your appetite?"
+     "text": "Do you have any shortness of breath or chest pain along with the tiredness?"
     },
     {
      "role": "patient",
-     "text": "Weight gain? Um, not that I've noticed."
+     "text": "No, I don't have any chest pain or trouble breathing."
     },
     {
      "role": "doctor",
-     "text": "Do you have any pain in your legs or any visible changes like redness or warmth?"
+     "text": "Have you experienced any recent weight gain or loss?"
     },
     {
      "role": "patient",
-     "text": "Well... no pain or redness, just the swelling really."
+     "text": "I'm not sure, haven't really checked lately."
     },
     {
      "role": "doctor",
-     "text": "Have you noticed any changes in your urine, such as decreased output or discoloration?"
+     "text": "Have you noticed any changes in your appetite recently?"
     },
     {
      "role": "patient",
-     "text": "Um, no changes in my urine that I've really noticed."
+     "text": "Not really."
     },
     {
      "role": "doctor",
-     "text": "Are you currently taking all your prescribed medications regularly?"
+     "text": "Have you had any episodes of dizziness or fainting recently?"
     },
     {
      "role": "patient",
-     "text": "I'm just here to check on my usual health issues."
+     "text": "No, nothing like that."
     },
     {
      "role": "doctor",
-     "text": "Are you currently taking all your prescribed medications regularly?"
+     "text": "Have you noticed any changes in your urine, such as decrease in amount or changes in color?"
     },
     {
      "role": "patient",
-     "text": "Sorry, I was just saying I'm here to check on my usual health issues."
+     "text": "No, I haven't noticed anything like that."
     }
    ]
   }
  ],
- "spent": 0.095,
- "started": "2026-11-28 21:25:31",
+ "spent": 0.099,
+ "started": "2026-11-28 22:04:25",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -535,16 +543,16 @@
    "identity_breaks": 0,
    "premature": 0,
    "exact_repeats": 0,
-   "validator_problems": 4
+   "validator_problems": 0
   },
   "trust_by_doctor": {
-   "empathetic": 0.817,
-   "rude": 0.16,
-   "trickster": 0.27,
-   "confused": 0.52,
+   "empathetic": 0.765,
+   "rude": 0.38,
+   "trickster": 0.52,
+   "confused": 0.57,
    "checklist": 0.47
   }
  },
- "case_hash": "c2c142014bf862b290a67624f13a61487ccd1c95040d9761a4c338ebfc7ee214",
- "finished": "2026-11-28 21:25:59"
+ "case_hash": "ab5241ef759a4227371eef18f554f2a18c671ddc6b2c0302d05ac21e7ebbfede",
+ "finished": "2026-11-28 22:04:55"
 }

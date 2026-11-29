@@ -1,17 +1,17 @@
 {
  "id": "twin_hyperlipidemia",
- "title": "Middle-aged woman with worsening lipid control",
+ "title": "Worsening Hyperlipidemia Symptoms in a Middle-Aged Woman",
  "identity": {
-  "name": "Birgit Braun",
+  "name": "Aylin Zimmermann",
   "age": 57,
   "sex": "female",
   "job": "office worker",
   "family": "divorced",
-  "home": "flat in town"
+  "home": "lives alone in a flat in town"
  },
- "setting": "General Practice clinic",
- "opening_line": "I've been feeling a bit more tired lately and my doctor mentioned my cholesterol isn't quite right.",
- "true_condition_hidden": "Hyperlipidemia",
+ "setting": "General Practice Clinic",
+ "opening_line": "I've been feeling more tired and noticing some chest tightness lately.",
+ "true_condition_hidden": "hyperlipidemia",
  "medical_record": {
   "triage_note": "Booked appointment; no acute distress at reception.",
   "vitals": {
@@ -21,11 +21,11 @@
    "RR": "15 /min"
   },
   "prior_diagnoses": [
-   "Recurrent urinary tract infection (since 1986)",
-   "Essential hypertension (since 2019)",
-   "Metabolic syndrome X (since 2019)",
-   "Chronic sinusitis (since 2023)",
-   "Hyperlipidemia (since 2023)"
+   "Recurrent urinary tract infection (since 1986, about 40 years ago)",
+   "Essential hypertension (since 2019, about 7 years ago)",
+   "Metabolic syndrome X (since 2019, about 7 years ago)",
+   "Chronic sinusitis (since 2023, about 3 years ago)",
+   "Hyperlipidemia (since 2023, about 3 years ago)"
   ],
   "medications_on_file": [
    "Hydrochlorothiazide 25 MG Oral Tablet",
@@ -50,55 +50,53 @@
   {
    "id": "presenting_complaint_1",
    "tier": 1,
-   "topic": "presenting complaint",
-   "value": "About three weeks ago, I started feeling more tired than usual and was told my cholesterol levels are higher again despite taking medication.",
+   "topic": "symptoms",
+   "value": "I've been feeling more tired than usual and sometimes get a tight feeling in my chest, especially when I walk or do housework.",
    "unlock": "True",
    "concepts": [
-    "cholesterol",
-    "tiredness",
-    "hyperlipidemia",
-    "timeline"
+    "tired",
+    "chest tightness",
+    "symptoms"
    ]
   },
   {
    "id": "presenting_complaint_2",
    "tier": 1,
-   "topic": "presenting complaint details",
-   "value": "The tiredness comes on mostly in the afternoons and lasts a few hours, but I haven't noticed any chest pain or shortness of breath.",
+   "topic": "timeline",
+   "value": "This started about three weeks ago and happens most days, lasting around 10 to 15 minutes each time.",
    "unlock": "True",
    "concepts": [
-    "fatigue",
-    "symptom duration",
-    "absence of chest pain",
-    "absence of breathlessness"
+    "timeline",
+    "duration",
+    "frequency"
    ]
   },
   {
    "id": "past_history",
    "tier": 1,
    "topic": "past medical history",
-   "value": "I have high blood pressure and metabolic syndrome diagnosed about four years ago, and I was told recently that my cholesterol is high too. I had blood tests done earlier this year.",
+   "value": "I have high cholesterol diagnosed about three years ago, and I take tablets for it. I also have high blood pressure and metabolic syndrome, which were found around seven years ago. I had some blood tests recently to check how I'm doing.",
    "unlock": "True",
    "concepts": [
-    "hypertension",
+    "high cholesterol",
+    "high blood pressure",
     "metabolic syndrome",
-    "recent blood tests",
-    "hyperlipidemia"
+    "blood tests"
    ]
   },
   {
-   "id": "medication_adherence",
+   "id": "medication_use",
    "tier": 2,
    "topic": "medication adherence",
-   "value": "I take my blood pressure and cholesterol tablets most days, but sometimes I forget or skip them if I feel fine.",
+   "value": "I take my heart tablets and blood pressure pills most days, but sometimes I forget.",
    "unlock": "False",
    "concepts": [
-    "medication adherence",
-    "simvastatin",
-    "hydrochlorothiazide",
-    "amlodipine"
+    "medication",
+    "adherence",
+    "heart tablets",
+    "blood pressure pills"
    ],
-   "minimised": "Patient occasionally misses doses of prescribed medications.",
+   "minimised": "I usually take my tablets but miss some now and then.",
    "private": "your medication adherence",
    "followups": [
     "how often",
@@ -108,19 +106,17 @@
    ]
   },
   {
-   "id": "lifestyle_factors",
+   "id": "smoking_status",
    "tier": 2,
-   "topic": "lifestyle and habits",
-   "value": "I don't smoke and only have a glass of wine once or twice a week. I try to watch what I eat but sometimes I indulge in sweets or fried foods.",
+   "topic": "smoking",
+   "value": "I've never smoked tobacco in my life.",
    "unlock": "False",
    "concepts": [
-    "smoking status",
-    "alcohol intake",
-    "diet",
-    "lifestyle"
+    "smoking",
+    "never smoked"
    ],
-   "minimised": "Patient reports no smoking and moderate alcohol intake; diet is variable with occasional unhealthy choices.",
-   "private": "your lifestyle and habits",
+   "minimised": "I don't smoke.",
+   "private": "your smoking",
    "followups": [
     "how often",
     "how much",
@@ -129,18 +125,18 @@
    ]
   },
   {
-   "id": "weight_status",
+   "id": "alcohol_use",
    "tier": 2,
-   "topic": "weight and BMI",
-   "value": "I've been a bit overweight for years and my doctor says my BMI is in the obese range, but I haven't made big changes to lose weight.",
+   "topic": "alcohol consumption",
+   "value": "I have a glass of wine occasionally, maybe once or twice a week.",
    "unlock": "False",
    "concepts": [
-    "bmi",
-    "obesity",
-    "weight management"
+    "alcohol",
+    "wine",
+    "occasional drinking"
    ],
-   "minimised": "Patient acknowledges overweight status but has not pursued significant weight loss.",
-   "private": "your weight and BMI",
+   "minimised": "I drink wine sometimes, not often.",
+   "private": "your alcohol consumption",
    "followups": [
     "how often",
     "how much",
@@ -151,17 +147,17 @@
   {
    "id": "hidden_fear",
    "tier": 3,
-   "topic": "patient concern",
-   "value": "I'm worried that if my cholesterol stays high, I might have a heart attack or stroke someday.",
-   "unlock": "False",
+   "topic": "patient worry",
+   "value": "I'm worried that this chest tightness might be something serious, like a heart problem.",
+   "unlock": "True",
    "concepts": [
-    "heart attack",
-    "stroke",
-    "cardiovascular risk",
-    "patient anxiety"
+    "fear",
+    "heart problem",
+    "chest tightness",
+    "worry"
    ],
-   "cover": "Patient expresses some concern about future health risks related to cholesterol.",
-   "private": "your patient concern",
+   "cover": "I'm a bit scared this could be my heart acting up.",
+   "private": "your patient worry",
    "worry_unlocks": true
   }
  ],
@@ -169,21 +165,15 @@
   "understands": [
    "cholesterol",
    "blood pressure",
-   "medication",
-   "fatigue",
+   "tablets",
    "blood tests",
-   "weight",
-   "heart attack",
-   "stroke"
+   "heart"
   ],
   "does_not_understand": [
-   "LDL cholesterol",
-   "eGFR",
-   "HbA1c",
    "metabolic syndrome",
-   "simvastatin",
-   "amlodipine",
-   "hydrochlorothiazide"
+   "eGFR",
+   "LDL cholesterol",
+   "HbA1c"
   ]
  },
  "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",

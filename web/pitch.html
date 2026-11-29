@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIP – 3-Minute Pitch Deck (2 Slides)</title>
+<style>
+  :root {
+    --bg: #030d1d;
+    --bg2: #071936;
+    --card: rgba(10, 27, 56, 0.88);
+    --card-hi: rgba(16, 185, 129, 0.11);
+    --line: rgba(148, 163, 184, 0.22);
+    --mint: #2dd4bf;
+    --green: #10b981;
+    --blue: #60a5fa;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+    --ink: #f8fafc;
+    --soft: #cbd5e1;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.18), transparent 44%),
+                radial-gradient(circle at 12% 88%, rgba(59, 130, 246, 0.14), transparent 42%),
+                var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+  .deck { width: 100vw; height: 100vh; position: relative; }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 3.2vh 4vw 5.2vh;
+    display: none; flex-direction: column; justify-content: space-between;
+  }
+  .slide.active { display: flex; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .kicker {
+    font-size: clamp(12px, 1.05vw, 16px);
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--mint); margin-bottom: 6px;
+  }
+  h1 {
+    font-size: clamp(26px, 2.75vw, 46px);
+    font-weight: 800; letter-spacing: -0.02em; line-height: 1.12;
+  }
+  h1 span { color: var(--mint); }
+  .badge-pill {
+    padding: 8px 16px; border-radius: 999px;
+    background: rgba(45, 212, 191, 0.12);
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    color: var(--mint); font-weight: 700;
+    font-size: clamp(12px, 1vw, 16px); white-space: nowrap;
+  }
+
+  /* Slide 1 Architecture Grid */
+  .arch-wrap {
+    flex: 1; margin: 2.4vh 0;
+    display: grid;
+    grid-template-rows: auto 34px 1fr;
+    gap: 0;
+  }
+  .row-top {
+    display: grid;
+    grid-template-columns: 1.05fr 56px 1.35fr 56px 1.15fr;
+    align-items: stretch;
+  }
+  .row-mid {
+    display: grid;
+    grid-template-columns: 1.05fr 56px 1.35fr 56px 1.15fr;
+    align-items: center;
+    font-size: clamp(12px, 0.95vw, 15px);
+    font-weight: 700; color: var(--mint); text-align: center;
+  }
+  .row-bot {
+    display: grid;
+    grid-template-columns: 0.95fr 46px 1.85fr 46px 0.95fr;
+    align-items: stretch;
+  }
+
+  .node {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 1.8vh 1.5vw;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  }
+  .node.blue { border-color: rgba(96, 165, 250, 0.55); }
+  .node.purple { border-color: rgba(192, 132, 252, 0.55); }
+  .node.amber { border-color: rgba(251, 191, 36, 0.55); }
+  .node.mint {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(10, 27, 56, 0.92));
+    border: 2px solid var(--mint);
+  }
+  .node h2 {
+    font-size: clamp(17px, 1.45vw, 25px);
+    font-weight: 800; display: flex; align-items: center; gap: 8px;
+  }
+  .node ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .node li {
+    font-size: clamp(13px, 1.05vw, 18px);
+    color: var(--soft); line-height: 1.32;
+  }
+  .node li b { color: var(--ink); }
+  .danger-pill {
+    display: inline-block; margin-top: 2px; padding: 3px 9px; border-radius: 6px;
+    background: rgba(248, 113, 113, 0.16); border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #fca5a5; font-weight: 700; font-size: clamp(12px, 0.95vw, 15px);
+  }
+
+  .arr-h {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--muted); font-size: clamp(11px, 0.88vw, 14px); font-weight: 700; gap: 3px;
+  }
+  .arr-h .glyph { font-size: clamp(20px, 1.6vw, 28px); color: var(--mint); line-height: 1; }
+
+  /* Engine split inside Slide 1 */
+  .engine-grid {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4vw; align-items: center; margin-top: 4px;
+  }
+  .bars-box {
+    background: rgba(3, 13, 29, 0.65);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    border-radius: 14px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .bar-row { display: grid; grid-template-columns: 74px 1fr 44px; align-items: center; gap: 10px; font-size: clamp(12px, 0.95vw, 15px); font-weight: 700; }
+  .track {
+    height: 16px; background: rgba(255,255,255,0.08); border-radius: 99px; position: relative; overflow: visible;
+  }
+  .fill { height: 100%; border-radius: 99px; }
+  .tick {
+    position: absolute; top: -5px; bottom: -5px; width: 2.5px; background: #fff;
+  }
+  .tick span {
+    position: absolute; top: -17px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; color: var(--mint); white-space: nowrap; font-weight: 800;
+  }
+
+  /* Slide 2 Metrics + Flywheel */
+  .s2-body {
+    flex: 1; margin: 2.4vh 0;
+    display: grid; grid-template-rows: 1.08fr 0.92fr; gap: 2.4vh;
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4vw;
+  }
+  .kpi-card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 2.2vh 1.5vw; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kpi-card.hi { border-color: var(--mint); background: linear-gradient(160deg, rgba(45,212,191,0.14), var(--card)); }
+  .kpi-num {
+    font-size: clamp(30px, 3.1vw, 54px);
+    font-weight: 900; color: var(--mint); letter-spacing: -0.03em; line-height: 1.05;
+  }
+  .kpi-title {
+    font-size: clamp(15px, 1.2vw, 21px);
+    font-weight: 800; color: var(--ink); margin-top: 8px;
+  }
+  .kpi-sub {
+    font-size: clamp(12.5px, 0.98vw, 16.5px);
+    color: var(--soft); line-height: 1.35; margin-top: 6px;
+  }
+
+  .flywheel {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(10, 27, 56, 0.92));
+    border: 1.5px solid rgba(45, 212, 191, 0.45);
+    border-radius: 18px; padding: 2vh 1.8vw;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .fw-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .fw-head h3 { font-size: clamp(17px, 1.4vw, 24px); font-weight: 800; color: var(--ink); }
+  .fw-head span { font-size: clamp(12px, 0.98vw, 16px); color: var(--mint); font-weight: 700; }
+  .fw-steps {
+    display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1.15fr;
+    align-items: stretch; margin-top: 1.4vh;
+  }
+  .fw-step {
+    background: rgba(3, 13, 29, 0.72); border: 1px solid var(--line); border-radius: 14px;
+    padding: 1.4vh 1.1vw; display: flex; flex-direction: column; gap: 5px; justify-content: center;
+  }
+  .fw-step strong { font-size: clamp(13.5px, 1.08vw, 18px); color: var(--mint); }
+  .fw-step p { font-size: clamp(12px, 0.94vw, 15.5px); color: var(--soft); line-height: 1.32; }
+
+  /* Footer */
+  .foot {
+    position: fixed; left: 4vw; right: 4vw; bottom: 1.5vh;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted);
+  }
+  .dots { display: flex; gap: 8px; align-items: center; }
+  .dot {
+    width: 28px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.18); cursor: pointer;
+  }
+  .dot.active { background: var(--mint); width: 44px; }
+  .timer {
+    font-variant-numeric: tabular-nums; font-weight: 700; cursor: pointer;
+    padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.14);
+  }
+  .timer.run { color: var(--mint); border-color: rgba(45,212,191,0.5); }
+  .timer.warn { color: var(--amber); border-color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1: ARCHITECTURE SKETCH -->
+  <section class="slide active" id="s1">
+    <div class="top">
+      <div>
+        <div class="kicker">VIP · Architecture Sketch (1 / 2)</div>
+        <h1>The Voice Model Performs. <span>The Engine Decides.</span></h1>
+      </div>
+      <div class="badge-pill">Zero Unasked Leaks · ~1.5s Voice Turn</div>
+    </div>
+
+    <div class="arch-wrap">
+      <div class="row-top">
+        <div class="node">
+          <h2>🩺 Student / Doctor</h2>
+          <ul>
+            <li><b>Hands-free live call</b> (or Space PTT)</li>
+            <li>History-taking, <b>SPIKES bad news</b>, or timed <b>8-min OSCE</b></li>
+          </ul>
+        </div>
+        <div class="arr-h"><span>speaks</span><span class="glyph">→</span></div>
+        <div class="node blue">
+          <h2>🖥️ Browser + 3D Avatar SDK</h2>
+          <ul>
+            <li><b>RNNoise + gate:</b> drops room chatter &amp; fillers</li>
+            <li><b>52 ARKit FACS</b> + <b>15 Oculus G2P visemes</b></li>
+            <li><b>5.8 MB meshopt rigs:</b> 0 s patient switch</li>
+          </ul>
+        </div>
+        <div class="arr-h"><span>WebRTC</span><span class="glyph">⇄</span></div>
+        <div class="node purple">
+          <h2>🎙️ OpenAI Realtime Voice</h2>
+          <ul>
+            <li>Direct browser-to-model audio stream</li>
+            <li>Persona voice, emotion &amp; PriMock57 pauses</li>
+            <li><span class="danger-pill">🔒 NEVER sees locked hidden facts</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row-mid">
+        <div></div><div></div>
+        <div>↓ doctor's words (every turn)</div>
+        <div></div>
+        <div>↑ "FACTS FOR THIS REPLY ONLY"</div>
+      </div>
+
+      <div class="row-bot">
+        <div class="node amber">
+          <h2>📋 Sealed Ledgers</h2>
+          <ul>
+            <li><b>SHA-256</b> locked pre-call</li>
+            <li><b>10 patients · 6 diseases</b></li>
+            <li>Persona casting: <b>same disease, different person</b></li>
+          </ul>
+        </div>
+        <div class="arr-h"><span class="glyph">→</span></div>
+        <div class="node mint">
+          <h2>🧠 Python Patient Engine (Core Gate + Validator)</h2>
+          <div class="engine-grid">
+            <ul>
+              <li><b>Trust ↑</b> empathy, open Qs · <b>Trust ↓</b> jargon, rushing, blame</li>
+              <li><b>Tier 1:</b> on request · <b>Tier 2:</b> bluffed until warm follow-up</li>
+              <li><b>Tier 3:</b> deep fear unlocked only above <b>θ₃</b></li>
+              <li><b>Write-once said ledger</b> + post-turn contradiction validator</li>
+            </ul>
+            <div class="bars-box">
+              <div class="bar-row" style="margin-top:8px;">
+                <span>Trust</span>
+                <div class="track">
+                  <div class="fill" style="width:74%;background:var(--green);"></div>
+                  <div class="tick" style="left:48%;"><span>θ₂</span></div>
+                  <div class="tick" style="left:70%;"><span>θ₃</span></div>
+                </div>
+                <span style="color:var(--mint);">0.74</span>
+              </div>
+              <div class="bar-row">
+                <span>Rapport</span>
+                <div class="track"><div class="fill" style="width:78%;background:#34d399;"></div></div>
+                <span>0.78</span>
+              </div>
+              <div class="bar-row">
+                <span>Safety</span>
+                <div class="track"><div class="fill" style="width:66%;background:var(--amber);"></div></div>
+                <span>0.66</span>
+              </div>
+              <div class="bar-row">
+                <span>Clarity</span>
+                <div class="track"><div class="fill" style="width:71%;background:var(--blue);"></div></div>
+                <span>0.71</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="arr-h"><span class="glyph">→</span></div>
+        <div class="node">
+          <h2>🏥 Clinical Outputs</h2>
+          <ul>
+            <li><b>HL7 FHIR R4</b> bundle</li>
+            <li>Flags <b>"likely minimised"</b> &amp; <b>"not-asked"</b></li>
+            <li><b>SPIKES</b> &amp; OSCE grading</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: MEASURED PROOF + AVELIOS FLYWHEEL -->
+  <section class="slide" id="s2">
+    <div class="top">
+      <div>
+        <div class="kicker">VIP · Evaluation &amp; Hospital OS Fit (2 / 2)</div>
+        <h1>Proved Across Hundreds of Turns. <span>Built for Avelios OS.</span></h1>
+      </div>
+      <div class="badge-pill">135 Automated Tests · &lt; $0.10 / Certified Case</div>
+    </div>
+
+    <div class="s2-body">
+      <div class="kpi-grid">
+        <div class="kpi-card hi">
+          <div>
+            <div class="kpi-num">0 / 60</div>
+            <div class="kpi-title">Premature Fact Leaks</div>
+          </div>
+          <div class="kpi-sub">Single-prompt LLM leaked secrets <b>36 / 60</b> times under hostile questioning; our Sealed Fact Gate leaked <b>0 / 60</b>.</div>
+        </div>
+
+        <div class="kpi-card hi">
+          <div>
+            <div class="kpi-num">10 / 10</div>
+            <div class="kpi-title">FHIR Twins Certified</div>
+          </div>
+          <div class="kpi-sub"><b>50 adversarial bot-doctor interviews</b> (rude, trickster, checklist, confused, warm) → <b>0 contradictions · 0 hallucinations</b>.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-num">5.5 vs 15</div>
+            <div class="kpi-title">Words / Turn Contrast</div>
+          </div>
+          <div class="kpi-sub">Same chest-pain ledger cast onto 4 personas: dry downplayer (<b>18.2%</b> minimisers) vs. anxious patient (<b>0%</b> doubt, high worry).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-num">517 ms</div>
+            <div class="kpi-title">PriMock57 Grounded</div>
+          </div>
+          <div class="kpi-sub">Turn gaps, fillers &amp; cadence scored against <b>57 real GP consults</b> (2,435 turns) + <b>1,624</b> research papers mapped.</div>
+        </div>
+      </div>
+
+      <div class="flywheel">
+        <div class="fw-head">
+          <h3>🔄 Why VIP Belongs Inside Avelios's AI-Native Hospital OS</h3>
+          <span>"Every student gets a patient at 11 pm — and every call trains the clinical AI scribe."</span>
+        </div>
+        <div class="fw-steps">
+          <div class="fw-step">
+            <strong>1 · Hospital FHIR In</strong>
+            <p>Import any HL7 FHIR R4 chart into <b>Teacher Studio</b>; auto-strips PII into a lay-language <b>Patient Twin</b>.</p>
+          </div>
+          <div class="arr-h"><span class="glyph">→</span></div>
+          <div class="fw-step">
+            <strong>2 · 5-Bot Certification</strong>
+            <p>5 adversarial AI doctors stress-test every twin &amp; seal its <b>SHA-256</b> certificate before students touch it.</p>
+          </div>
+          <div class="arr-h"><span class="glyph">→</span></div>
+          <div class="fw-step">
+            <strong>3 · 11 pm Practice + SDK</strong>
+            <p>History-taking, <b>SPIKES bad news</b>, spouse collateral, visit memory &amp; 1-line <code>&lt;patient-avatar&gt;</code> SDK.</p>
+          </div>
+          <div class="arr-h"><span class="glyph">→</span></div>
+          <div class="fw-step">
+            <strong>4 · AI Scribe Benchmark</strong>
+            <p>Every session yields zero-privacy ground truth — our grader caught <b>10 scribe hallucinations &amp; 15 downplay leaks</b>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="foot">
+  <span>VIP – Virtual Interview Patient · Kartik Dangi &amp; Samarth Shetty (Anamnesis)</span>
+  <div class="dots">
+    <div class="dot active" onclick="show(0)" title="Slide 1: Architecture"></div>
+    <div class="dot" onclick="show(1)" title="Slide 2: Proof & Avelios OS"></div>
+  </div>
+  <span class="timer" id="timer" onclick="toggleTimer()" title="Click or press T to start/reset 3:00 rehearsal timer">⏱ 03:00 (Press T)</span>
+</footer>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = [...document.querySelectorAll(".dot")];
+  let idx = 0;
+  function show(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+    dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+  }
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(idx + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(idx - 1); }
+    else if (e.key === "1") show(0);
+    else if (e.key === "2") show(1);
+    else if (e.key.toLowerCase() === "f") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    } else if (e.key.toLowerCase() === "t") toggleTimer();
+  });
+
+  let rem = 180, iv = null;
+  const tEl = document.getElementById("timer");
+  function renderT() {
+    const m = String(Math.floor(rem / 60)).padStart(2, "0");
+    const s = String(rem % 60).padStart(2, "0");
+    tEl.textContent = `⏱ ${m}:${s}`;
+    tEl.className = "timer " + (iv ? (rem <= 30 ? "warn" : "run") : "");
+  }
+  function toggleTimer() {
+    if (iv) { clearInterval(iv); iv = null; rem = 180; renderT(); return; }
+    iv = setInterval(() => { if (rem > 0) rem--; renderT(); }, 1000);
+    renderT();
+  }
+</script>
+</body>
+</html>

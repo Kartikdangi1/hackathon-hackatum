@@ -1,17 +1,17 @@
 {
  "id": "twin_chronic_kidney_disease_st",
- "title": "Worsening Kidney Function in a Patient with Diabetes and Hypertension",
+ "title": "Worsening Kidney Function in a Patient with Diabetes",
  "identity": {
-  "name": "Rainer Arslan",
+  "name": "Stefan Fischer",
   "age": 55,
   "sex": "male",
   "job": "office worker",
-  "family": "married",
-  "home": "flat in town"
+  "family": "married, lives with his wife",
+  "home": "lives with his wife in a flat in town"
  },
- "setting": "General Practice Clinic",
- "opening_line": "I've been feeling more tired than usual and noticed my ankles are swelling a bit over the past few weeks.",
- "true_condition_hidden": "Chronic kidney disease stage 3 worsening",
+ "setting": "GP clinic",
+ "opening_line": "I've been feeling more tired than usual and noticed some swelling in my legs lately.",
+ "true_condition_hidden": "chronic kidney disease stage 3 worsening",
  "medical_record": {
   "triage_note": "Booked appointment; no acute distress at reception.",
   "vitals": {
@@ -21,16 +21,16 @@
    "RR": "15 /min"
   },
   "prior_diagnoses": [
-   "Adolescent idiopathic scoliosis (since 1982)",
-   "Chronic intractable migraine without aura (since 1994)",
-   "Essential hypertension (since 1996)",
-   "Chronic kidney disease stage 1 (since 1999)",
-   "Disorder of kidney due to diabetes mellitus (since 1999)",
-   "Chronic kidney disease stage 2 (since 2000)",
-   "Microalbuminuria due to type 2 diabetes mellitus (since 2000)",
-   "Metabolic syndrome X (since 2006)",
-   "Chronic kidney disease stage 3 (since 2012)",
-   "Proteinuria due to type 2 diabetes mellitus (since 2012)"
+   "Adolescent idiopathic scoliosis (since 1982, about 44 years ago)",
+   "Chronic intractable migraine without aura (since 1994, about 32 years ago)",
+   "Essential hypertension (since 1996, about 30 years ago)",
+   "Chronic kidney disease stage 1 (since 1999, about 27 years ago)",
+   "Disorder of kidney due to diabetes mellitus (since 1999, about 27 years ago)",
+   "Chronic kidney disease stage 2 (since 2000, about 26 years ago)",
+   "Microalbuminuria due to type 2 diabetes mellitus (since 2000, about 26 years ago)",
+   "Metabolic syndrome X (since 2006, about 20 years ago)",
+   "Chronic kidney disease stage 3 (since 2012, about 14 years ago)",
+   "Proteinuria due to type 2 diabetes mellitus (since 2012, about 14 years ago)"
   ],
   "medications_on_file": [
    "insulin isophane, human 70 UNT/ML / insulin, regular, human 30 UNT/ML Injectable Suspension [Humulin]",
@@ -51,122 +51,132 @@
  },
  "facts": [
   {
-   "id": "fc1",
+   "id": "presenting_complaint_1",
    "tier": 1,
-   "topic": "presenting complaint",
-   "value": "About three weeks ago, I started feeling more tired than usual and noticed some swelling around my ankles, especially towards the end of the day.",
-   "unlock": "False",
-   "concepts": [
-    "fatigue",
-    "ankle swelling",
-    "timeline",
-    "chronic kidney disease symptoms"
-   ]
-  },
-  {
-   "id": "fc2",
-   "tier": 1,
-   "topic": "symptom detail",
-   "value": "The swelling usually lasts throughout the day and gets a bit better overnight, but the tiredness has been constant.",
-   "unlock": "False",
-   "concepts": [
-    "peripheral edema",
-    "fatigue",
-    "symptom duration"
-   ]
-  },
-  {
-   "id": "fc3",
-   "tier": 2,
-   "topic": "medication adherence",
-   "value": "I take my insulin and blood pressure tablets most days, but sometimes I forget or skip them if I feel okay.",
-   "unlock": "False",
-   "concepts": [
-    "medication adherence",
-    "insulin",
-    "lisinopril",
-    "chronic disease management"
-   ],
-   "minimised": "I take what the doctor gave me, mostly.",
-   "private": "your medication adherence",
-   "followups": [
-    "how often",
-    "how much",
-    "specifically",
-    "~describe"
-   ]
-  },
-  {
-   "id": "fc4",
-   "tier": 2,
-   "topic": "smoking status",
-   "value": "I've never smoked tobacco in my life.",
-   "unlock": "False",
-   "concepts": [
-    "smoking status",
-    "never smoked"
-   ],
-   "minimised": "Not really, no.",
-   "private": "your smoking status",
-   "followups": [
-    "how often",
-    "how much",
-    "specifically",
-    "~describe"
-   ]
-  },
-  {
-   "id": "fc5",
-   "tier": 2,
-   "topic": "alcohol use",
-   "value": "I occasionally have a drink socially, but not very often and never to excess.",
-   "unlock": "False",
-   "concepts": [
-    "alcohol use",
-    "social drinking"
-   ],
-   "minimised": "Not really, no.",
-   "private": "your alcohol use",
-   "followups": [
-    "how often",
-    "how much",
-    "specifically",
-    "~describe"
-   ]
-  },
-  {
-   "id": "fc6",
-   "tier": 3,
-   "topic": "hidden fear",
-   "value": "I'm worried that my kidneys might be getting worse and that I might need dialysis one day, but I haven't told anyone because I don't want to seem like I'm complaining.",
+   "topic": "fatigue",
+   "value": "I've been feeling unusually tired for the past three weeks.",
    "unlock": "True",
    "concepts": [
-    "fear of dialysis",
-    "kidney failure anxiety",
-    "patient worry"
+    "fatigue",
+    "tired",
+    "energy"
+   ]
+  },
+  {
+   "id": "presenting_complaint_2",
+   "tier": 1,
+   "topic": "leg_swelling",
+   "value": "About two weeks ago, I started noticing my legs swelling up, especially by the end of the day.",
+   "unlock": "True",
+   "concepts": [
+    "swelling",
+    "legs",
+    "edema"
+   ]
+  },
+  {
+   "id": "past_history",
+   "tier": 1,
+   "topic": "known_conditions_and_tests",
+   "value": "I have type 2 diabetes and kidney problems for many years, and I had blood tests done recently to check how my kidneys are doing.",
+   "unlock": "True",
+   "concepts": [
+    "diabetes",
+    "kidney disease",
+    "blood tests"
+   ]
+  },
+  {
+   "id": "medication_adherence",
+   "tier": 2,
+   "topic": "medications",
+   "value": "I take my insulin and my blood pressure tablets most days, but sometimes I forget.",
+   "unlock": "True",
+   "concepts": [
+    "insulin",
+    "lisinopril",
+    "medication adherence"
    ],
-   "cover": "I'd rather not get into all that right now.",
-   "private": "your hidden fear",
+   "minimised": "I take my diabetes and blood pressure meds most days.",
+   "private": "your medications",
+   "followups": [
+    "how often",
+    "how much",
+    "specifically",
+    "~describe"
+   ]
+  },
+  {
+   "id": "smoking_status",
+   "tier": 2,
+   "topic": "smoking",
+   "value": "I've never smoked tobacco in my life.",
+   "unlock": "True",
+   "concepts": [
+    "never smoked",
+    "tobacco",
+    "smoking status"
+   ],
+   "minimised": "I don't smoke.",
+   "private": "your smoking",
+   "followups": [
+    "how often",
+    "how much",
+    "specifically",
+    "~describe"
+   ]
+  },
+  {
+   "id": "alcohol_use",
+   "tier": 2,
+   "topic": "alcohol",
+   "value": "I have a drink now and then, but not much.",
+   "unlock": "True",
+   "concepts": [
+    "alcohol",
+    "drinking",
+    "social"
+   ],
+   "minimised": "I drink a little sometimes.",
+   "private": "your alcohol",
+   "followups": [
+    "how often",
+    "how much",
+    "specifically",
+    "~describe"
+   ]
+  },
+  {
+   "id": "hidden_fear",
+   "tier": 3,
+   "topic": "fear_of_dialysis",
+   "value": "I'm worried that my kidneys might get worse and I might need dialysis someday.",
+   "unlock": "True",
+   "concepts": [
+    "kidney failure",
+    "dialysis",
+    "fear"
+   ],
+   "cover": "I'm scared my kidneys could fail and I might need a machine to clean my blood.",
+   "private": "your fear_of_dialysis",
    "worry_unlocks": true
   }
  ],
  "vocabulary": {
   "understands": [
-   "kidney",
+   "kidneys",
    "diabetes",
    "blood pressure",
    "insulin",
-   "medication",
    "swelling",
-   "tiredness"
+   "fatigue"
   ],
   "does_not_understand": [
    "eGFR",
    "microalbuminuria",
    "proteinuria",
    "creatinine",
-   "HbA1c",
-   "metabolic syndrome"
+   "HbA1c"
   ]
  },
  "unknown_policy": "If asked something not covered by the facts, answer with a plausible, unremarkable negative or 'I'm not sure, never really thought about it'. Never invent new symptoms, diagnoses, medicines or events.",

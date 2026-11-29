@@ -228,7 +228,7 @@
  {
   "id": "cert_twin_diabetes_mellitus_type_2",
   "label": "Hannah Fischer (54F · Standard)",
-  "name": "Petra Hartmann",
+  "name": "Elif Zimmermann",
   "age": 62,
   "gender": "female",
   "job": "office worker",
@@ -303,16 +303,14 @@
    "A memorable summer trip where it rained for five days straight and they ended up befriending the cafe owner",
    "Their first week as a accountant, when everything went wrong at once and they still laugh about it"
   ],
-  "skin_tone": "olive",
-  "voice": "sage",
-  "tts_instructions": "A 62-year-old woman: a late-middle-aged voice: a little drier and rougher, in no hurry. Accent: Bavarian-German English: rolled r, 'v' and 'w' a little mixed, German sentence melody, 'ja' and 'so' as fillers. Timbre: slightly nasal; speaks in the middle of the voice's range; gets quieter on personal things."
+  "skin_tone": "olive"
  },
  {
   "id": "cert_twin_essential_hypertension",
   "label": "Sabine Lindqvist (69F · Standard)",
-  "name": "Peter Yilmaz",
-  "age": 70,
-  "gender": "male",
+  "name": "Sabine Zimmermann",
+  "age": 55,
+  "gender": "female",
   "job": "office worker",
   "case": "twin_essential_hypertension",
   "difficulty": "standard",
@@ -386,13 +384,13 @@
    "Helping a neighbour carry groceries up three flights of stairs last winter"
   ],
   "skin_tone": "brown",
-  "voice": "echo",
-  "tts_instructions": "A 70-year-old man: an old voice: thinner and a bit breathy, slightly unsteady on long vowels, slower, pausing for breath inside longer sentences. Accent: London English: glottal stops, relaxed vowels, quick and casual. Timbre: plain and clear; speaks in the middle of the voice's range; runs short words together."
+  "voice": "sage",
+  "tts_instructions": "A 55-year-old woman: a late-middle-aged voice: a little drier and rougher, in no hurry. Accent: London English: glottal stops, relaxed vowels, quick and casual. Timbre: plain and clear; speaks in the middle of the voice's range; runs short words together."
  },
  {
   "id": "cert_twin_acute_st_segment_elevatio",
   "label": "Peter Patel (79M · Standard)",
-  "name": "Jonas Schulz",
+  "name": "Daniel Koch",
   "age": 61,
   "gender": "male",
   "job": "office worker",
@@ -474,7 +472,7 @@
  {
   "id": "cert_twin_chronic_congestive_heart",
   "label": "Hannah Fischer (54F · Standard)",
-  "name": "Stefan Schulz",
+  "name": "Georg Brandt",
   "age": 58,
   "gender": "male",
   "job": "office worker",
@@ -556,7 +554,7 @@
  {
   "id": "cert_twin_asthma",
   "label": "Katrin Patel (74F · Standard)",
-  "name": "Daniel Becker",
+  "name": "Emil Hoffmann",
   "age": 32,
   "gender": "male",
   "job": "office worker",
@@ -638,7 +636,7 @@
  {
   "id": "cert_twin_ischemic_heart_disease",
   "label": "Sabine Lindqvist (69F · Standard)",
-  "name": "Daniel Brandt",
+  "name": "Rainer Wagner",
   "age": 64,
   "gender": "male",
   "job": "office worker",
@@ -720,7 +718,7 @@
  {
   "id": "cert_twin_neuropathy_due_to_type_2",
   "label": "Hannah Fischer (54F · Standard)",
-  "name": "Julia Keller",
+  "name": "Ursula Arslan",
   "age": 64,
   "gender": "female",
   "job": "office worker",
@@ -802,7 +800,7 @@
  {
   "id": "cert_twin_chronic_kidney_disease_st",
   "label": "Peter Patel (79M · Standard)",
-  "name": "Murat Brandt",
+  "name": "Stefan Fischer",
   "age": 55,
   "gender": "male",
   "job": "office worker",
@@ -966,7 +964,7 @@
  {
   "id": "cert_twin_hyperlipidemia",
   "label": "Stefan Richter (68M · Standard)",
-  "name": "Birgit Braun",
+  "name": "Aylin Zimmermann",
   "age": 57,
   "gender": "female",
   "job": "office worker",
@@ -1041,12 +1039,14 @@
    "A memorable summer trip where it rained for five days straight and they ended up befriending the cafe owner",
    "Their first week as a retired librarian, when everything went wrong at once and they still laugh about it"
   ],
-  "skin_tone": "medium"
+  "skin_tone": "medium",
+  "voice": "coral",
+  "tts_instructions": "A 57-year-old woman: a late-middle-aged voice: a little drier and rougher, in no hurry. Accent: Bavarian-German English: rolled r, 'v' and 'w' a little mixed, German sentence melody, 'ja' and 'so' as fillers. Timbre: a bit husky; speaks low in the voice's range; runs short words together."
  },
  {
   "id": "cert_twin_chronic_kidney_disease",
   "label": "Sabine Lindqvist (69F · Standard)",
-  "name": "Ali Yilmaz",
+  "name": "Jonas Hoffmann",
   "age": 70,
   "gender": "male",
   "job": "office worker",

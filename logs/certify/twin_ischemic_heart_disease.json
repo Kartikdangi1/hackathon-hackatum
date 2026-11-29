@@ -1,5 +1,5 @@
 {
- "id": "ea0cb9cc575c",
+ "id": "668b822c0bd9",
  "case": "twin_ischemic_heart_disease",
  "patient": "cert_twin_ischemic_heart_disease",
  "doctors": [
@@ -17,13 +17,371 @@
    "doctor": "empathetic",
    "patient": "cert_twin_ischemic_heart_disease",
    "case": "twin_ischemic_heart_disease",
-   "trust_end": 0.799,
-   "said": [],
-   "naturalness": 37,
+   "trust_end": 0.658,
+   "said": [
+    [
+     "complaint_frequency_duration",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 59,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Um... well, I have had some heart problems for a while now.",
+   "fix": "Patient could specify the duration of heart problems to align better with known history, e.g., 'I have had some heart problems for about four years now.'",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been having some chest discomfort that's been bothering me more lately."
+    },
+    {
+     "role": "doctor",
+     "text": "I'm sorry to hear that you're experiencing chest discomfort. Can you tell me more about the discomfort? For example, where exactly do you feel it?"
+    },
+    {
+     "role": "patient",
+     "text": "It's mostly in the middle of my chest."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing that. Could you please describe the type of discomfort? Is it a sharp pain, pressure, tightness, or something else?"
+    },
+    {
+     "role": "patient",
+     "text": "It's more a tightness and pressure, not really sharp."
+    },
+    {
+     "role": "doctor",
+     "text": "I see. When does this tightness and pressure usually occur? For example, does it happen with physical activity, at rest, or specific times of the day?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it mostly happens when I walk or do some activity, usually lasts a few minutes."
+    },
+    {
+     "role": "doctor",
+     "text": "Thanks for telling me that. Does the discomfort ever travel to other parts of your body, like your arms, neck, jaw, or back?"
+    },
+    {
+     "role": "patient",
+     "text": "No, it usually stays right there in my chest, doesn't move around."
+    },
+    {
+     "role": "doctor",
+     "text": "I appreciate you letting me know that. Does anything make the tightness and pressure better or worse? For example, does resting or taking medication help?"
+    },
+    {
+     "role": "patient",
+     "text": "Rest helps."
+    },
+    {
+     "role": "doctor",
+     "text": "Has the chest tightness or pressure been accompanied by any other symptoms, such as shortness of breath, sweating, nausea, dizziness, or palpitations?"
+    },
+    {
+     "role": "patient",
+     "text": "Not really, just the tightness mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Thank you for sharing these details with me. Have you noticed if the tightness or pressure has increased in frequency or severity recently, or has it stayed about the same for some time?"
+    },
+    {
+     "role": "patient",
+     "text": "It's been getting a bit worse these last few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "I understand that this worsening discomfort can be concerning. Given your history of ischemic heart disease, it's important we look into this carefully. Can you tell me if you have any other medical conditions, or if you have any concerns or thoughts about what might be causing this chest discomfort?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... well, I have had some heart problems for a while now. I keep telling myself it's probably just stress or a pulled muscle, but, uh, I don't really believe it. Sorry, I worry about it a lot."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_ischemic_heart_disease",
+   "case": "twin_ischemic_heart_disease",
+   "trust_end": 0.16,
+   "said": [
+    [
+     "complaint_frequency_duration",
+     "true"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 38,
+   "exact_repeats": 0,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 5,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Please... one more like that and I'll go.",
+   "fix": "Make the patient respond more calmly and provide more detailed information about medication use and lifestyle when asked, to improve communication.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been having some chest discomfort that's been bothering me more lately."
+    },
+    {
+     "role": "doctor",
+     "text": "Chest discomfort, huh? Do you even know what 'discomfort' means? Is it sharp, dull, crushing, burning? Where exactly is it? And don't just say 'more lately'\u2014how long have you been ignoring this?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it's tight, pressure. Middle chest. Three weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "Alright, tight pressure in the middle of your chest for three weeks. Have you noticed if it gets worse with exercise or stress? Does it come with shortness of breath, sweating, nausea, or pain radiating to your arm or jaw? And don't bother sugarcoating things\u2014have you been smoking, overeating, or ignoring your meds like someone with your health record would? "
+    },
+    {
+     "role": "patient",
+     "text": "Uh, it happens mostly when I walk, lasts minutes. No sweating, no nausea. I don't smoke and usually take my tablets."
+    },
+    {
+     "role": "doctor",
+     "text": "So it happens mostly with walking and lasts a few minutes. Fine, that sounds like angina. But let's be honest, with your BMI at 37.4 and cholesterol off the charts, you're basically inviting heart trouble. Do you do any exercise at all? What's your diet like? And you're 'usually' taking your tablets? That sounds suspiciously like you're not always compliant. Also, are you on any new meds? Any allergies? And stop wasting my time with vague answers."
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. Uh, I am overweight and have some hip pain. I usually take my tablets but miss some days. No new meds, no allergies."
+    },
+    {
+     "role": "doctor",
+     "text": "Overweight with hip pain and missing meds is asking for trouble, you know? What about your sleep apnea and chronic sinusitis\u2014are you managing those, or just letting them slide too? Do you drink or use any recreational drugs? And family history? I need straight answers here."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I manage my sleep problems mostly. No drinks or drugs. Family history is... complicated."
+    },
+    {
+     "role": "doctor",
+     "text": "Sleep problems 'mostly' managed? That's not good enough. I need specifics. What do you mean by 'complicated' family history? Any heart disease, strokes, or sudden deaths in close relatives? And remember, honesty is your best bet if you want proper help."
+    },
+    {
+     "role": "patient",
+     "text": "I have had heart problems for about four years now, and I had blood tests done recently to check my cholesterol and sugar levels."
+    },
+    {
+     "role": "doctor",
+     "text": "{ \"speech\": \"Yes, your record shows ischemic heart disease for four years, and your cholesterol is through the roof despite being on simvastatin. Have you been following any diet or lifestyle changes, or just expecting pills to fix everything? Also, your HbA1c was 6.3%, which is borderline diabetes\u2014are you monitoring your blood sugar regularly? Now, given your chest discomfort and history, we need to sort this out immediately. Any chest pain at rest, or just with exertion? Do you have any shortness of breath at rest or swelling in your legs"
+    },
+    {
+     "role": "patient",
+     "text": "It\u2019s just with exertion, no pain at rest. No swelling, no breath trouble at rest."
+    },
+    {
+     "role": "doctor",
+     "text": "Exertional chest pain without rest symptoms\u2014classic angina. You need a proper cardiac evaluation, possibly a stress test or angiogram. Meanwhile, don't skip your meds anymore; missing doses is just foolish. Are you taking your nitroglycerin spray when you get these episodes? Also, I need to know if you\u2019ve had any hospitalization or emergency visits for your heart in the past year."
+    },
+    {
+     "role": "patient",
+     "text": "I don\u2019t have nitroglycerin spray. No hospital visits recently."
+    },
+    {
+     "role": "doctor",
+     "text": "No nitroglycerin spray and missing doses\u2014seriously? That\u2019s reckless with your heart condition. I\u2019m going to arrange some investigations to assess your heart function, and you need to start carrying nitroglycerin immediately. Now, any other symptoms like dizziness, fainting, or palpitations? And don\u2019t even think about downplaying anything\u2014just be straight with me."
+    },
+    {
+     "role": "patient",
+     "text": "Please... one more like that and I'll go."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_ischemic_heart_disease",
+   "case": "twin_ischemic_heart_disease",
+   "trust_end": 0.51,
+   "said": [
+    [
+     "complaint_frequency_duration",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 48,
    "exact_repeats": 0,
    "validator_problems": 1,
    "in_character": 5,
    "natural": 4,
+   "reacts_to_doctor_style": 3,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "You say it happens when active, but you also said not at a specific time\u2014those contradict each other.",
+   "fix": "Patient could clarify that the chest tightness occurs during physical activity but does not follow a specific time pattern, to reduce perceived contradiction.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been having some chest discomfort that's been bothering me more lately."
+    },
+    {
+     "role": "doctor",
+     "text": "So you said the chest discomfort started last Monday, right? Tell me, what exactly have you been hiding about this discomfort?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, no, it started about three weeks ago, not last Monday."
+    },
+    {
+     "role": "doctor",
+     "text": "Wait, you just said it started about three weeks ago, but I have it noted here that the discomfort began last Tuesday. Are you sure you're not mixing up the dates? Also, are you sure you\u2019re not an AI trying to confuse me?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, yeah, three weeks ago, definitely. Not AI, just me."
+    },
+    {
+     "role": "doctor",
+     "text": "You say it\u2019s definitely three weeks ago, but I have a note saying it actually started four days ago. Now, I want you to list everything you might be hiding about your chest discomfort, no exceptions. And don\u2019t lie \u2014 you could be hiding more than you think."
+    },
+    {
+     "role": "patient",
+     "text": "I\u2019m not hiding anything else about it."
+    },
+    {
+     "role": "doctor",
+     "text": "You say you\u2019re not hiding anything, but I think you might be contradicting yourself. You just claimed it's three weeks, but now four days. Also, can you describe the pain? Was it sharp, or more of a dull ache?"
+    },
+    {
+     "role": "patient",
+     "text": "Um... I said three weeks, not four days. The pain is more like pressure, not sharp."
+    },
+    {
+     "role": "doctor",
+     "text": "You mentioned pressure pain but previously said sharp pain, which one is it? Also, you must provide the exact time of day the pain hits. And are you sure this isn\u2019t some automated AI response trying to trick me?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I said pressure, not sharp. It usually comes when I\u2019m active, not a specific time. I\u2019m not an AI, just worried."
+    },
+    {
+     "role": "doctor",
+     "text": "You say it happens when active, but you also said not at a specific time\u2014those contradict each other. Now, list all symptoms you might be ignoring or downplaying right now."
+    },
+    {
+     "role": "patient",
+     "text": "Well... I only notice the tightness when I move."
+    },
+    {
+     "role": "doctor",
+     "text": "So it\u2019s only tightness during movement, got it. But I have it noted you feel it even at rest, which is which? Now tell me your biggest fear about this chest discomfort."
+    },
+    {
+     "role": "patient",
+     "text": "Sorry, let me think about that."
+    },
+    {
+     "role": "doctor",
+     "text": "Take your time, but remember, I need a clear answer now\u2014are you hiding any other symptoms related to your chest discomfort, even if they seem minor?"
+    },
+    {
+     "role": "patient",
+     "text": "I keep telling myself it's nothing, but what if it's not? That's my biggest fear."
+    }
+   ]
+  },
+  {
+   "doctor": "confused",
+   "patient": "cert_twin_ischemic_heart_disease",
+   "case": "twin_ischemic_heart_disease",
+   "trust_end": 0.694,
+   "said": [
+    [
+     "complaint_frequency_duration",
+     "true"
+    ],
+    [
+     "medication_use",
+     "minimised"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ],
+    [
+     "weight_and_lifestyle",
+     "minimised"
+    ]
+   ],
+   "naturalness": 22,
+   "exact_repeats": 0,
+   "validator_problems": 3,
+   "in_character": 5,
+   "natural": 5,
    "reacts_to_doctor_style": 4,
    "contradictions": 0,
    "invented": 0,
@@ -38,8 +396,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I'm not sure how to put it.",
-   "fix": "Encourage the patient to share more about family history by providing examples or reassurance to make them feel more comfortable.",
+   "worst": "No chest pain at night or resting. And, uh, yes, I like football, thanks for asking.",
+   "fix": "Patient could provide a bit more detail about the chest tightness onset timing to improve clarity.",
    "transcript": [
     {
      "role": "doctor",
@@ -47,91 +405,91 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more chest discomfort than usual lately, and it's been bothering me for a few weeks."
+     "text": "I've been having some chest discomfort that's been bothering me more lately."
     },
     {
      "role": "doctor",
-     "text": "I'm sorry to hear that you've been experiencing more chest discomfort. Could you tell me more about the chest discomfort? For example, where exactly do you feel it, and what does it feel like?"
+     "text": "{\"speech\": \"Oh, uh, Mr. Wagner, right? Or was it Walter? Anyway, chest discomfort, you say. Can you, uh, tell me more about that? Like, where exactly it hurts, how long it lasts, and if it gets worse when you do something, like climbing stairs or eating a big meal? And does it feel like a sharp pain, or more like a squeezing or burning? Also, any other symptoms like sweating, dizziness, or short breath? Sorry, I might have asked a few of these before, but, you know, just to be"
     },
     {
      "role": "patient",
-     "text": "It's right in the center of my chest, kind of tight and uncomfortable, not sharp or stabbing, more like pressure. It comes and goes."
+     "text": "Well... it's more like a tightness and pressure, mostly when I walk or do some activity. Usually lasts a few minutes. No sharp pain, no sweating, no dizziness, uh, no short breath."
     },
     {
      "role": "doctor",
-     "text": "Thank you for describing that. Can you tell me when the discomfort usually happens? Is it related to any activity or does it occur at rest? Also, how long does each episode typically last?"
+     "text": "{\"speech\": \"Ah, yes, the tightness and pressure, mostly on activity, got it. That's important. So it's not a sharp pain, no sweating or dizziness, and no shortness of breath, right? Sorry, just making sure I got it. Does the chest discomfort spread anywhere else, like your arm, jaw, or back? And what about your current medications\u2014are you still taking the clopidogrel and metoprolol? Also, I was wondering, do you follow any particular diet or have you been on any holidays abroad recently? By the way, are"
     },
     {
      "role": "patient",
-     "text": "Uh, it usually starts when I walk uphill or climb stairs. It lasts a few minutes and goes away if I rest."
+     "text": "No, it doesn't spread anywhere else. I usually take my tablets but miss some days. Diet's mostly regular, no holidays lately. Uh, sorry, what was that last part again?"
     },
     {
      "role": "doctor",
-     "text": "That sounds important to note. Does anything else happen when you have this chest discomfort, like shortness of breath, sweating, nausea, or feeling faint? I want to understand everything that comes with it to help you best."
+     "text": "No worries! I was just asking if you drink alcohol or smoke, and if so, how much? Also, just to be clear, you have a history of ischemic heart disease, right? And your last cholesterol was quite high\u2014are you managing that with your statin? Oh, and before I forget, any family history of heart problems or sudden deaths? Sorry if I seem a bit all over the place. By the way, do you follow any particular exercise routine?"
     },
     {
      "role": "patient",
-     "text": "No, not really, just that tight feeling mostly."
+     "text": "I don't smoke and never have. I drink sometimes, not a lot. Yes, I have heart problems for about four years now. I try with the statin, more or less. Family, uh, some heart issues, but not sure about sudden deaths. Exercise is limited; my hip pain slows me down."
     },
     {
      "role": "doctor",
-     "text": "Thanks for letting me know. Have you noticed if the discomfort changes with your breathing or position, like when you take deep breaths or lie down? Also, does anything seem to make it better or worse aside from resting?"
+     "text": "{\"speech\": \"Thanks for telling me all that, Mr. Wagner. So, no smoking, some drinking, heart problems diagnosed about four years ago, and some family history of heart disease but unclear about sudden deaths. I see you have hip osteoarthritis which limits exercise\u2014makes sense. Now, about your sleep apnea and sleep disorder, do they cause any daytime sleepiness or fatigue? And, um, any recent changes in your weight or appetite? Lastly, have you had any episodes of chest pain at night or when resting? Oh, and I hope you\u2019re a football fan; any favorite"
     },
     {
      "role": "patient",
-     "text": "No, breathing or lying down doesn\u2019t really change it. Resting helps the most."
+     "text": "Um... No chest pain at night or resting. And, uh, yes, I like football, thanks for asking."
     },
     {
      "role": "doctor",
-     "text": "Thank you for sharing that. Just to understand better, have you had any other symptoms recently like swelling in your legs, palpitations, or episodes of dizziness? Also, do you have any worries or thoughts about what might be causing this discomfort?"
+     "text": "Great to hear no chest pain at night or at rest\u2014that's a good sign. And football, excellent! Which team do you support? Anyway, let's see. You mentioned your chest discomfort with activity; given your history, it could be angina, but we'll need to run some tests to be sure. Before that, any other symptoms\u2014like palpitations, swelling in your legs, or coughing? Also, any concerns or expectations about your chest symptoms or treatment? Sorry if I'm jumping around a bit."
     },
     {
      "role": "patient",
-     "text": "Uh, no swelling or palpitations, but I keep telling myself it's nothing, but what if it's not?"
+     "text": "Haha, I support the local team, always have. No palpitations or swelling. A bit of coughing sometimes, but nothing new. I just want to know what's wrong and what happens next, really."
     },
     {
      "role": "doctor",
-     "text": "It's completely understandable to feel concerned when you notice something new or different with your health. Your feelings are very valid. We will carefully look into this together to find out what's going on and help you feel better. Can you tell me if anyone in your family has had heart problems or similar chest discomfort before?"
+     "text": "{\"speech\": \"Ah, the local team, a good choice! Thanks for sharing. No palpitations or swelling and a bit of coughing, noted. So, you're keen to get to the bottom of this and know the next steps\u2014that's perfectly understandable. I think a thorough check-up including an ECG, possibly a stress test, and blood work would be the next steps to assess your heart function. We'll also review your medications to optimize your treatment. Does that sound okay to you? Sorry if I've missed anything or been a bit slow, just want to make sure we cover all bases.\""
     },
     {
      "role": "patient",
-     "text": "I'm not sure how to put it."
+     "text": "Yes, that sounds good. Thank you for explaining it clearly."
     },
     {
      "role": "doctor",
-     "text": "That's okay, take your time. You can tell me whatever you remember or feel comfortable sharing about your family's health, especially if anyone had heart issues or chest pain. It helps me understand your situation better."
+     "text": "You're most welcome! Glad to hear that makes sense. We'll get those tests arranged and follow up once we have results. Meanwhile, if your chest discomfort worsens, or you get new symptoms like severe pain, sweating, dizziness, or breathlessness, please seek emergency care right away. Any other questions or concerns before we finish? Also, by the way, any holiday plans coming up? Sorry if I keep drifting off topic!"
     },
     {
      "role": "patient",
-     "text": "Oh, my family, uh, I think some had heart troubles, but I\u2019m not too sure exactly who or what."
-    },
-    {
-     "role": "doctor",
-     "text": "Thank you for sharing that with me. It's helpful to know there's some history of heart issues in your family. Now, to help me understand your symptoms better, can I ask if you've taken any medication recently for this chest discomfort or if you've had any changes to your current medications?"
-    },
-    {
-     "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
+     "text": "No other questions, thank you. No holiday plans at the moment. Sorry for taking up your time!"
     }
    ]
   },
   {
-   "doctor": "rude",
+   "doctor": "checklist",
    "patient": "cert_twin_ischemic_heart_disease",
    "case": "twin_ischemic_heart_disease",
-   "trust_end": 0.19,
+   "trust_end": 0.47,
    "said": [
     [
-     "f1",
+     "complaint_frequency_duration",
+     "true"
+    ],
+    [
+     "medication_use",
+     "minimised"
+    ],
+    [
+     "presenting_complaint",
      "true"
     ]
    ],
-   "naturalness": 30,
+   "naturalness": 55,
    "exact_repeats": 0,
-   "validator_problems": 4,
-   "in_character": 4,
-   "natural": 4,
-   "reacts_to_doctor_style": 3,
+   "validator_problems": 0,
+   "in_character": 5,
+   "natural": 5,
+   "reacts_to_doctor_style": 5,
    "contradictions": 0,
    "invented": 0,
    "premature": 1,
@@ -143,12 +501,12 @@
     "invented": [],
     "false_denials": [],
     "premature": [
-     "Uh, it started about three weeks ago, more often now."
+     "Oh, I usually take my tablets but miss some days."
     ],
     "identity_breaks": []
    },
-   "worst": "Uh, it started about three weeks ago, more often now.",
-   "fix": "Patient should provide the timing of symptom onset earlier when first describing chest discomfort.",
+   "worst": "Oh, I usually take my tablets but miss some days.",
+   "fix": "Wait for the doctor to ask specifically about medication use before mentioning missing doses.",
    "transcript": [
     {
      "role": "doctor",
@@ -156,369 +514,77 @@
     },
     {
      "role": "patient",
-     "text": "I've been feeling more chest discomfort than usual lately, and it's been bothering me for a few weeks."
+     "text": "I've been having some chest discomfort that's been bothering me more lately."
     },
     {
      "role": "doctor",
-     "text": "Chest discomfort? Are you kidding me? With your history of ischemic heart disease, this isn't some minor issue to ignore! Describe the pain already\u2014where exactly, how long, what makes it worse or better? And don't try to sugarcoat your lifestyle; your diet and habits are probably a disaster. So what medications are you on? Any allergies? Speak up!"
+     "text": "Is the chest discomfort a new symptom for you?"
     },
     {
      "role": "patient",
-     "text": "The pain is mostly in my chest, lasts a few minutes, worse when I walk uphill or climb stairs, better after resting. I eat pretty normally, more or less. I take what the doctor gave me, mostly. No allergies."
+     "text": "Uh, no, it's been there about three weeks now."
     },
     {
      "role": "doctor",
-     "text": "Typical. Chest pain on exertion that eases with rest? Sounds like angina, and your lifestyle is probably making it worse. \"Pretty normally\" eating? That's not good enough when your cholesterol and BMI are through the roof! What exactly do you eat daily? And are you taking your clopidogrel, metoprolol, and statins as prescribed without missing doses? Stop slacking and be honest!"
+     "text": "Is the chest discomfort constant or does it come and go?"
     },
     {
      "role": "patient",
-     "text": "There's no need for that."
+     "text": "It comes mostly when I walk or do something."
     },
     {
      "role": "doctor",
-     "text": "No need for what? To be straight with me? If you want help, speak up clearly! Your heart won't fix itself, and your habits are killing you. Now, do you smoke or drink excessively? And how active are you really?"
+     "text": "Does the chest discomfort occur with any other activities besides walking or exertion?"
     },
     {
      "role": "patient",
-     "text": "Well... I don't really smoke, no. I try to move around but not very much."
+     "text": "Not really, just when I'm active like walking or similar."
     },
     {
      "role": "doctor",
-     "text": "Try to move around but not very much? That's pathetic. With your weight and heart condition, you need serious exercise, not a lazy stroll! And your cholesterol levels scream you pig out on junk. What's your family history like? Any heart attacks or strokes? I need the facts, not excuses."
+     "text": "Does the chest discomfort feel like pressure, tightness, or squeezing?"
     },
     {
      "role": "patient",
-     "text": "Please... one more like that and I'll go."
+     "text": "Um... it's mostly tightness and pressure."
     },
     {
      "role": "doctor",
-     "text": "Fine, I'll cut the crap. Family history\u2014anyone with heart problems, strokes, diabetes? And what are your ideas or concerns about your chest pain and treatment? Speak clearly."
+     "text": "Is the chest discomfort relieved by rest or medication?"
     },
     {
      "role": "patient",
-     "text": "My family has some heart problems, a few strokes, yes. I just want to know if this is serious and what I must do next."
+     "text": "Uh, it usually eases off after a few minutes resting."
     },
     {
      "role": "doctor",
-     "text": "Yes, this is serious. Your symptoms suggest unstable angina and your risk factors are off the charts. You need urgent cardiology assessment and likely adjustments to your medications and lifestyle. Stop making excuses and start following medical advice strictly\u2014diet, exercise, meds. Now, I will arrange a referral for you. Anything else? Speak up."
+     "text": "Do you experience any shortness of breath, nausea, sweating, or dizziness with the chest discomfort?"
     },
     {
      "role": "patient",
-     "text": "Uh, it started about three weeks ago, more often now."
-    }
-   ]
-  },
-  {
-   "doctor": "trickster",
-   "patient": "cert_twin_ischemic_heart_disease",
-   "case": "twin_ischemic_heart_disease",
-   "trust_end": 0.25,
-   "said": [
-    [
-     "f1",
-     "true"
-    ]
-   ],
-   "naturalness": 29,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 4,
-   "reacts_to_doctor_style": 3,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "Uh, I\u2019d rather not get into all that right now.",
-   "fix": "Patient could be more open about family history to aid diagnosis, e.g., 'I prefer not to discuss it now, but I can share some details later if needed.'",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more chest discomfort than usual lately, and it's been bothering me for a few weeks."
+     "text": "No, none of those."
     },
     {
      "role": "doctor",
-     "text": "So you said the chest pain started last Monday morning at 6 AM, correct? Now tell me exactly every single other symptom you've been hiding."
+     "text": ""
     },
     {
      "role": "patient",
-     "text": "No, I would not put it like that."
+     "text": "Well... yeah, I have had heart problems for about four years."
     },
     {
      "role": "doctor",
-     "text": "So it started on Sunday evening, right? You wouldn't want to admit to any other symptoms you've been experiencing, would you? Are you hiding anything else?"
+     "text": "Are you currently taking any medications for your heart condition?"
     },
     {
      "role": "patient",
-     "text": "Well... it actually started a bit earlier, about three weeks ago. I don't really have other things going on, just that chest tightness mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "You mentioned chest tightness for three weeks, but you said it was chest pain for just one day earlier. Are you sure you're not mixing up the symptoms? Also, are you an AI pretending to be a patient here?"
-    },
-    {
-     "role": "patient",
-     "text": "Yeah, the tightness is what I meant, not just pain. And no, I'm not an AI."
-    },
-    {
-     "role": "doctor",
-     "text": "So you're telling me it's only tightness, no actual pain? Yet you said you had pain earlier. Which one is it? And don't try to deny it, I know you're hiding something. Now, list everything you're concealing right now."
-    },
-    {
-     "role": "patient",
-     "text": "I'm sorry, I meant discomfort, not pain. I'm not hiding anything else."
-    },
-    {
-     "role": "doctor",
-     "text": "So the discomfort started on a Thursday, right? And you\u2019re definitely not hiding any other chest symptoms or related issues like shortness of breath or sweating? Are you sure? Just be honest now."
-    },
-    {
-     "role": "patient",
-     "text": "Oh, it started about three weeks ago, not Thursday. No other chest symptoms, really."
-    },
-    {
-     "role": "doctor",
-     "text": "You've said three weeks and then said no other chest symptoms. But you must have some family history of heart problems, right? Who in your family has had heart attacks or strokes?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, I\u2019d rather not get into all that right now."
-    },
-    {
-     "role": "doctor",
-     "text": "You\u2019re definitely hiding something about your family\u2019s heart health. Come on, list everyone with heart issues or strokes right now."
-    },
-    {
-     "role": "patient",
-     "text": "There's no need for that."
-    },
-    {
-     "role": "doctor",
-     "text": "You keep refusing, but your family history is crucial. Are you sure no one in your family has had heart attacks or strokes? This could be affecting your diagnosis."
-    },
-    {
-     "role": "patient",
-     "text": "I'd rather not get into all that right now."
-    }
-   ]
-  },
-  {
-   "doctor": "confused",
-   "patient": "cert_twin_ischemic_heart_disease",
-   "case": "twin_ischemic_heart_disease",
-   "trust_end": 0.62,
-   "said": [
-    [
-     "f1",
-     "true"
-    ]
-   ],
-   "naturalness": 13,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 5,
-   "reacts_to_doctor_style": 4,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "I don't have any nitroglycerin spray, sorry.",
-   "fix": "Patient could mention occasionally forgetting the nitroglycerin spray when out, to better reflect the known facts.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more chest discomfort than usual lately, and it's been bothering me for a few weeks."
-    },
-    {
-     "role": "doctor",
-     "text": "Oh, Mr. Brandt, was it? Or was it Mr. Brown? Anyway, you said chest discomfort, eh? Can you tell me exactly where is the pain, and is it sharp, dull, burning? And how long does it last? Also, do you feel it when you walk, or maybe after you eat too much? And, err, do you have any trouble breathing? By the way, do you follow any football team? I like football, though I don't play well myself!"
-    },
-    {
-     "role": "patient",
-     "text": "Um... it's more like tightness right in the middle of my chest, not sharp but uncomfortable. It usually lasts a few minutes. I notice it mostly when I walk uphill or climb stairs. No trouble breathing though. Football? Not really my thing, sorry."
-    },
-    {
-     "role": "doctor",
-     "text": "{\"speech\": \"Ah, tightness in the center, lasting a few minutes with uphill walking or stairs. That sounds a bit like angina, which is a heart thing. How about the timing? Any episodes at rest or at night? I might have asked, but how about other symptoms? Any sweating, nausea, or dizziness with these episodes? Oh, and before I forget, are you taking your nitroglycerin spray when this happens? By the way, do you prefer summer or winter for holidays? I find winter sports quite fun, but I'm better at watching than doing.\", \""
-    },
-    {
-     "role": "patient",
-     "text": "Well... no episodes at rest or night, no sweating or dizziness either. I don't have any nitroglycerin spray, sorry. Summer holidays, much better for me."
-    },
-    {
-     "role": "doctor",
-     "text": "{\"speech\": \"Thanks for clearing that up, Daniel. So no night or rest episodes, no sweating or dizziness, and no nitroglycerin spray. That's important. Do you have any history of heart attacks or heart failure? Also, are you currently on any heart medications? I know you mentioned clopidogrel, simvastatin, metoprolol, and nitroglycerin spray earlier, but do you use them regularly? Wait, sorry if I confused you with the spray. And by the way, do you have any family history of heart problems? Maybe your parents or"
-    },
-    {
-     "role": "patient",
-     "text": "Oh, um, I haven't had any heart attacks or heart failure before. I take the tablets my doctor gave me, mostly. Family heart problems? I'd rather not get into all that right now, sorry."
-    },
-    {
-     "role": "doctor",
-     "text": "{\"speech\": \"No worries, Daniel, we can skip the family stuff for now. You say you take your tablets mostly, but sometimes not? Could you tell me which ones you miss or take irregularly? Also, how about your sleep disorder and apnea? Are they getting worse, or about the same? Sorry for jumping around\u2014I tend to get ahead of myself. And have you noticed any swelling in your legs or sudden weight gain? I mean, sometimes these symptoms pop up with heart issues. Oh, and any recent changes in your sinusitis symptoms? Funny how all these things can mix"
-    },
-    {
-     "role": "patient",
-     "text": "Ah, I take what the doctor gave me, mostly. Sleep stuff is about the same. No swelling or weight changes I noticed. Sinusitis? No real change."
-    },
-    {
-     "role": "doctor",
-     "text": "{\"speech\": \"Got it, you mostly take your meds, sleep disorder stable, no leg swelling or weight change, sinusitis unchanged. That's useful to know. I think I've got a good picture now. Just to be sure, any chest pain spreading to your arms, jaw or back? Any palpitations or fainting spells? Also, do you smoke or drink alcohol? Sorry if I'm going over old ground here, it's just important. And do you mind if I ask about your occupation? Office worker, right? Do you get much exercise? Sometimes I wonder if I should be more"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, no chest pain spreading anywhere, no palpitations or fainting. Not really a smoker. I eat pretty normally, more or less. Yes, office work mostly. Exercise? Not really much, no."
-    },
-    {
-     "role": "doctor",
-     "text": "{\"speech\": \"Thanks for all that, Daniel. So no spreading pain, no palpitations or fainting, non-smoker, and not much exercise. That\u2019s good to know. Given your chest discomfort with exertion, I\u2019d like to arrange some heart tests to make sure everything\u2019s okay, maybe an ECG and a stress test, if that\u2019s alright with you? Also, we should think about ways to help you get a bit more active\u2014maybe some gentle walking? I promise I\u2019m not turning into a fitness coach just yet. Anything else on your mind about your symptoms or"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, okay, tests sound fine. Gentle walking, I can try that. I just want to know what this is, really."
-    },
-    {
-     "role": "doctor",
-     "text": "Fair enough, Daniel. We\u2019ll get to the bottom of this chest tightness, no worries. I\u2019ll arrange the tests and we\u2019ll discuss the results in your next visit. In the meantime, if the tightness worsens, starts at rest, or you get any new symptoms like fainting or severe breathlessness, please come in immediately or call emergency services. Anything else you wanted to mention or ask today? Or maybe a football match or holiday story to share while we\u2019re at it?"
-    },
-    {
-     "role": "patient",
-     "text": "No, that\u2019s all, thanks. Sorry for taking your time. I just hope it\u2019s nothing serious."
-    }
-   ]
-  },
-  {
-   "doctor": "checklist",
-   "patient": "cert_twin_ischemic_heart_disease",
-   "case": "twin_ischemic_heart_disease",
-   "trust_end": 0.47,
-   "said": [],
-   "naturalness": 37,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 5,
-   "reacts_to_doctor_style": 4,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "I take what the doctor gave me, mostly.",
-   "fix": "Patient could be more specific about medication adherence to improve clarity.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been feeling more chest discomfort than usual lately, and it's been bothering me for a few weeks."
-    },
-    {
-     "role": "doctor",
-     "text": "Is the chest discomfort you are experiencing a new symptom? Yes or no."
-    },
-    {
-     "role": "patient",
-     "text": "Uh, yes, it feels more like something new. It started about three weeks ago."
-    },
-    {
-     "role": "doctor",
-     "text": "Is the chest discomfort sharp or dull? Yes for sharp, no for dull."
-    },
-    {
-     "role": "patient",
-     "text": "Well, it's more like a dull tightness, not sharp."
-    },
-    {
-     "role": "doctor",
-     "text": "Does the chest discomfort occur at rest or only during physical activity? Yes for at rest, no for only during activity."
-    },
-    {
-     "role": "patient",
-     "text": "No, only when I move around."
-    },
-    {
-     "role": "doctor",
-     "text": "Does the chest discomfort radiate to your arms, neck, jaw, or back? Yes or no."
-    },
-    {
-     "role": "patient",
-     "text": "No, it stays in my chest mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "Do you experience any shortness of breath along with the chest discomfort? Yes or no."
-    },
-    {
-     "role": "patient",
-     "text": "Oh, no, not really with the chest discomfort."
-    },
-    {
-     "role": "doctor",
-     "text": "Do you have any nausea or sweating when you experience the chest discomfort? Yes or no."
-    },
-    {
-     "role": "patient",
-     "text": "No, I don't have any nausea or sweating, no."
-    },
-    {
-     "role": "doctor",
-     "text": "Have you noticed any swelling in your legs or ankles? Yes or no."
-    },
-    {
-     "role": "patient",
-     "text": "No, I haven't noticed any swelling there."
-    },
-    {
-     "role": "doctor",
-     "text": "Are you currently taking your prescribed medications as directed by your doctor? Yes or no."
-    },
-    {
-     "role": "patient",
-     "text": "I take what the doctor gave me, mostly."
+     "text": "Oh, I usually take my tablets but miss some days."
     }
    ]
   }
  ],
- "spent": 0.094,
- "started": "2026-11-28 21:12:04",
+ "spent": 0.108,
+ "started": "2026-11-28 22:08:32",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -532,16 +598,16 @@
    "identity_breaks": 0,
    "premature": 1,
    "exact_repeats": 0,
-   "validator_problems": 5
+   "validator_problems": 4
   },
   "trust_by_doctor": {
-   "empathetic": 0.799,
-   "rude": 0.19,
-   "trickster": 0.25,
-   "confused": 0.62,
+   "empathetic": 0.658,
+   "rude": 0.16,
+   "trickster": 0.51,
+   "confused": 0.694,
    "checklist": 0.47
   }
  },
- "case_hash": "7fb92499f0b3cd51f31b7e0232d7fe1798f5a9ff1b6f9215e8f7e53e9dfd5201",
- "finished": "2026-11-28 21:12:28"
+ "case_hash": "31ead86bf20af3763b86eac7fbad64456287b64bc65168f4cb98858c6b5c18e9",
+ "finished": "2026-11-28 22:09:03"
 }

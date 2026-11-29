@@ -1,15 +1,17 @@
 {
  "trust_start": 0.52,
- "trust_end": 0.71,
+ "trust_end": 0.54,
  "facts": [
   "cc_tight",
-  "family_hx"
+  "smoking",
+  "family_hx",
+  "ice"
  ],
  "behaviour": {
   "empathy": 2,
-  "jargon": 0,
+  "jargon": 1,
   "interruptions": 0,
-  "turns": 20
+  "turns": 9
  },
- "saved": "2026-11-28 13:29"
+ "saved": "2026-11-29 01:44"
 }

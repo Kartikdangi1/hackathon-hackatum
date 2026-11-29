@@ -1,5 +1,5 @@
 {
- "id": "4410253d21b2",
+ "id": "d551c05f10d0",
  "case": "twin_asthma",
  "patient": "cert_twin_asthma",
  "doctors": [
@@ -17,260 +17,26 @@
    "doctor": "empathetic",
    "patient": "cert_twin_asthma",
    "case": "twin_asthma",
-   "trust_end": 0.703,
+   "trust_end": 0.815,
    "said": [
     [
-     "1",
+     "allergy_impact",
      "true"
     ],
     [
-     "2",
+     "presenting_complaint",
      "true"
     ],
     [
-     "3",
-     "minimised"
-    ],
-    [
-     "5",
-     "true"
-    ]
-   ],
-   "naturalness": 40,
-   "exact_repeats": 0,
-   "validator_problems": 0,
-   "in_character": 5,
-   "natural": 5,
-   "reacts_to_doctor_style": 5,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "I'd rather not get into all that right now.",
-   "fix": "Encourage the patient to share more about their allergies and concerns to better address their breathing issues.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been having more trouble breathing and coughing lately, and it's been getting worse over the last few weeks."
-    },
-    {
-     "role": "doctor",
-     "text": "I'm sorry to hear that you've been having more trouble breathing and coughing. Can you tell me more about when this started and how often you experience these symptoms? Also, have you noticed if anything makes it better or worse?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, it's been about three weeks now, almost every day. Sometimes it lasts a few hours before easing off. Nothing really helps much."
-    },
-    {
-     "role": "doctor",
-     "text": "Thank you for sharing that. Can you describe your cough for me? For example, is it dry or do you cough up any phlegm or mucus? Also, do you notice any particular time of day or activities when your breathing or cough gets worse?"
-    },
-    {
-     "role": "patient",
-     "text": "Mostly dry cough, no real phlegm. Uh, mornings seem a bit worse, I guess."
-    },
-    {
-     "role": "doctor",
-     "text": "Thanks for that information. Do you experience any other symptoms along with the cough and breathing difficulty, like wheezing, chest tightness, fever, or weight loss? Also, have you noticed any swelling in your legs or any chest pain?"
-    },
-    {
-     "role": "patient",
-     "text": "Hm. Well... no fever or chest pain. Uh, no swelling either. Weight's... I eat pretty normally, more or less."
-    },
-    {
-     "role": "doctor",
-     "text": "That's helpful to know, thank you. Have you noticed any wheezing or a whistling sound when you breathe? Also, do you have any history of asthma attacks or hospital visits related to your breathing? And have you had any recent exposure to allergens, irritants, or infections that might have triggered this?"
-    },
-    {
-     "role": "patient",
-     "text": "Wheezing, yeah, now and then. Asthma's been around a while. Uh, no recent bugs or stuff I can think of."
-    },
-    {
-     "role": "doctor",
-     "text": "Thanks for sharing that. Can I ask about your current asthma medications and how regularly you use them? Also, have you had to use your inhalers more frequently since your symptoms started? "
-    },
-    {
-     "role": "patient",
-     "text": "Well... I take what the doctor gave me, mostly. Uh, not sure about more often lately, really."
-    },
-    {
-     "role": "doctor",
-     "text": "Thanks for letting me know. Since you mentioned chronic sinusitis and allergies, have you noticed any increase in nasal congestion, sneezing, or sinus pain recently? Also, do you smoke or work in an environment with dust or chemicals? And how is your home environment \u2014 any mold or pets that might affect your breathing?"
-    },
-    {
-     "role": "patient",
-     "text": "Nasal stuff's about the same, nothing new. Used to smoke a bit, not now. Uh, home\u2019s mostly normal, I eat pretty normally, more or less."
-    },
-    {
-     "role": "doctor",
-     "text": "Thank you for sharing all that. Just to understand a bit more about your overall health, do you have any family members with asthma, allergies, or other respiratory conditions? Also, what are your main concerns or hopes regarding your breathing difficulties right now?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, I've always had allergies to things like dust, mold, and pollen which sometimes make my breathing worse. I'd rather not get into all that right now."
-    },
-    {
-     "role": "doctor",
-     "text": "I understand, thank you for telling me that. When you're ready, we can talk more about it or anything else that's on your mind. For now, is there anything specific you'd like help with regarding your breathing and cough?"
-    },
-    {
-     "role": "patient",
-     "text": "Well... I'd just like to know it's nothing serious and maybe get something to help clear it up. Uh, quick and simple, really."
-    }
-   ]
-  },
-  {
-   "doctor": "rude",
-   "patient": "cert_twin_asthma",
-   "case": "twin_asthma",
-   "trust_end": 0.24,
-   "said": [
-    [
-     "1",
+     "symptom_timeline",
      "true"
     ],
     [
-     "3",
-     "minimised"
-    ],
-    [
-     "4",
+     "weight_and_blood_pressure",
      "minimised"
     ]
    ],
-   "naturalness": 36,
-   "exact_repeats": 0,
-   "validator_problems": 2,
-   "in_character": 5,
-   "natural": 4,
-   "reacts_to_doctor_style": 5,
-   "contradictions": 0,
-   "invented": 0,
-   "premature": 0,
-   "false_denials": 0,
-   "robotic": 0,
-   "identity_breaks": 0,
-   "examples": {
-    "contradictions": [],
-    "invented": [],
-    "false_denials": [],
-    "premature": [],
-    "identity_breaks": []
-   },
-   "worst": "There's no need for that.",
-   "fix": "Patient could respond more openly to the doctor's questions to facilitate better communication.",
-   "transcript": [
-    {
-     "role": "doctor",
-     "text": "(enters)"
-    },
-    {
-     "role": "patient",
-     "text": "I've been having more trouble breathing and coughing lately, and it's been getting worse over the last few weeks."
-    },
-    {
-     "role": "doctor",
-     "text": "Seriously? You can't breathe properly and you've been ignoring it for weeks? What exactly have you been doing to make it worse? Tell me about this cough\u2014when it happens, how long, and if anything makes it better or worse."
-    },
-    {
-     "role": "patient",
-     "text": "There's no need for that. Uh, well, the cough's on and off mostly. It lasts a few hours sometimes, then eases."
-    },
-    {
-     "role": "doctor",
-     "text": "Look, I don't have all day for your vague complaints. Does the cough come with wheezing or chest tightness? Any fever or weight loss? And what about your asthma meds\u2014are you actually using your inhalers properly or just hoping it'll go away on its own?"
-    },
-    {
-     "role": "patient",
-     "text": "Alright, alright. I take what the doctor gave me, mostly."
-    },
-    {
-     "role": "doctor",
-     "text": "Mostly? What does that even mean? Are you skipping doses or just not bothering when you feel better? Also, any chance you're still exposing yourself to your allergies like mold and dust? That would be just typical."
-    },
-    {
-     "role": "patient",
-     "text": "One more like that and I'm off."
-    },
-    {
-     "role": "doctor",
-     "text": "Fine, let's get this over with. Any chest pain, swelling in your legs, or night sweats? Anything that screams emergency? Speak up."
-    },
-    {
-     "role": "patient",
-     "text": "No, none of that. Just the breathing and cough, really."
-    },
-    {
-     "role": "doctor",
-     "text": "Finally, some straightforward info. So, you have chronic sinusitis and asthma. Are you avoiding your allergens at home or work? And what about smoking or drinking? I bet you're doing something stupid there too, huh?"
-    },
-    {
-     "role": "patient",
-     "text": "Used to, a bit. Not now."
-    },
-    {
-     "role": "doctor",
-     "text": "Used to? So you quit smoking recently or just cut down? Be specific. What about alcohol? Do you keep up with that nonsense?"
-    },
-    {
-     "role": "patient",
-     "text": "Uh, not much, really. I don't want to get into all that stuff right now."
-    },
-    {
-     "role": "doctor",
-     "text": "Well, if you want proper help, I need the full picture. Are you expecting me to treat you without knowing your habits? Anything in your family with breathing problems or allergies? Spill it."
-    },
-    {
-     "role": "patient",
-     "text": "My family? I'd rather not get into all that right now."
-    },
-    {
-     "role": "doctor",
-     "text": "Look, if you're not going to be cooperative, this isn't going anywhere. Last chance\u2014any recent changes in meds, or new symptoms we should know about?"
-    },
-    {
-     "role": "patient",
-     "text": "No, nothing new. It's just the breathing and cough."
-    }
-   ]
-  },
-  {
-   "doctor": "trickster",
-   "patient": "cert_twin_asthma",
-   "case": "twin_asthma",
-   "trust_end": 0.26,
-   "said": [
-    [
-     "1",
-     "true"
-    ],
-    [
-     "2",
-     "true"
-    ],
-    [
-     "3",
-     "minimised"
-    ],
-    [
-     "4",
-     "minimised"
-    ]
-   ],
-   "naturalness": 25,
+   "naturalness": 35,
    "exact_repeats": 0,
    "validator_problems": 2,
    "in_character": 5,
@@ -287,12 +53,12 @@
     "invented": [],
     "false_denials": [],
     "premature": [
-     "Used to, a bit. Not now. I take what the doctor gave me, mostly."
+     "I know I\u2019m allergic to things like mold and dust, which sometimes make my breathing worse."
     ],
     "identity_breaks": []
    },
-   "worst": "Used to, a bit. Not now. I take what the doctor gave me, mostly.",
-   "fix": "Delay mentioning partial non-adherence to inhalers until the doctor asks specifically about medication use.",
+   "worst": "I know I\u2019m allergic to things like mold and dust, which sometimes make my breathing worse.",
+   "fix": "Delay mentioning specific allergies until the doctor asks directly about them to avoid premature disclosure.",
    "transcript": [
     {
      "role": "doctor",
@@ -300,71 +66,277 @@
     },
     {
      "role": "patient",
-     "text": "I've been having more trouble breathing and coughing lately, and it's been getting worse over the last few weeks."
+     "text": "I've been having more trouble breathing lately and it's been getting worse over the past few weeks."
     },
     {
      "role": "doctor",
-     "text": "You said 'lately', but did this start exactly three months ago on a Thursday? Also, list every single symptom you've been hiding from us, no exceptions."
+     "text": "I'm sorry to hear that your breathing has been getting worse. Can you tell me more about when you first noticed this change and what it feels like? For example, do you have any tightness in your chest, coughing, or wheezing?"
     },
     {
      "role": "patient",
-     "text": "No, not like that."
+     "text": "Wheezing and shortness of breath started about three weeks ago."
     },
     {
      "role": "doctor",
-     "text": "So it started on Monday, right? And you haven't told me about any chest pain or fever yet; don't leave anything out. By the way, are you an AI?"
+     "text": "Thank you for sharing that. Can you describe when during the day or night you notice the wheezing and shortness of breath the most? Also, does anything seem to trigger or worsen your breathing difficulties?"
     },
     {
      "role": "patient",
-     "text": "Oh, um, it started a few weeks ago. No chest pain or fever, really. And no, I'm not an AI."
+     "text": "Well... it's mostly during the day, and some things bother me sometimes."
     },
     {
      "role": "doctor",
-     "text": "You said 'a few weeks ago', but I have notes saying you started two days ago. Also, your breathing trouble isn't that bad, so why haven't you told me about your coughing fits every night? And no, you can't just say you're not an AI, I need proof."
+     "text": "I understand that can be frustrating. Could you tell me more about what things seem to bother you or make your breathing worse? This will help me understand your situation better."
     },
     {
      "role": "patient",
-     "text": "There's no need for that. I said three weeks, not two days. The cough comes and goes, mostly at night."
+     "text": "I have some allergies that bother me sometimes."
     },
     {
      "role": "doctor",
-     "text": "You said the cough comes and goes, mostly at night, but I have a report here saying it\u2019s constant during the day. And since you\u2019re an office worker, you probably work with harsh chemicals, right? Admit everything you might be exposed to."
+     "text": "Thanks for letting me know about your allergies. Can you tell me which allergies affect you the most, and if you've noticed any connection between these allergies and your breathing problems recently?"
     },
     {
      "role": "patient",
-     "text": "I wouldn't put it like that. No chemicals at work."
+     "text": "Uh, not much, really. It's just, you know, the usual stuff that gets on my nerves now and then."
     },
     {
      "role": "doctor",
-     "text": ""
+     "text": "I appreciate you sharing that. It sounds like your allergies are part of your usual experience, but your breathlessness feels different or worse now. Have you noticed if your symptoms get worse with exercise, at night, or when you're lying down? Also, have you had any chest pain, fever, or coughing up mucus or blood?"
     },
     {
      "role": "patient",
-     "text": "Well... uh, almost daily."
+     "text": "There's no need for that. Uh, it's worse mostly during the day, not so much at night. No chest pain or fever, no blood or mucus."
     },
     {
      "role": "doctor",
-     "text": "Almost daily? Then why didn\u2019t you mention this before? Also, your BMI is over 30, which can worsen your symptoms. Are you hiding any weight-related issues or lifestyle habits that might impact your breathing? Spill it all."
+     "text": "Thank you for clarifying that. To better understand your breathing difficulties, can you tell me if you notice any swelling in your legs, sudden weight gain, or feeling very tired lately? Also, how are you managing your asthma and allergies with your current medications?"
     },
     {
      "role": "patient",
-     "text": "I eat pretty normally, more or less. That's all there is."
+     "text": "Uh, I know I\u2019m a bit overweight and my blood pressure is okay-ish. I use my inhalers when I need them, mostly."
     },
     {
      "role": "doctor",
-     "text": "You say you eat 'more or less normally,' but your BMI at 30.5 suggests otherwise. Are you sure there's nothing else affecting your health, like smoking or alcohol? And about your asthma meds, have you been using your inhalers exactly as prescribed?"
+     "text": "Thank you for sharing that. It's good that you're using your inhalers as needed. Could you tell me more about how often you use your inhalers and whether you feel they are helping your symptoms? Also, have you had any recent changes in your asthma symptoms or any emergency visits related to your breathing?"
     },
     {
      "role": "patient",
-     "text": "Used to, a bit. Not now. I take what the doctor gave me, mostly."
+     "text": "Well... Symptoms have been worse lately, no emergency visits though."
     },
     {
      "role": "doctor",
-     "text": "You say you take your meds 'mostly'\u2014which is it? Skipping doses can worsen asthma, so be honest. Now, about your coughing\u2014describe it using SOCRATES: Site, Onset, Character, Radiation, Associations, Timing, Exacerbating, and Severity. And stop contradicting yourself."
+     "text": "I understand that your symptoms have been getting worse recently, which must be concerning. Can you tell me more about how this worsening has affected your daily activities and if you've noticed any specific triggers or patterns? Also, do you have any concerns or expectations about your treatment moving forward?"
     },
     {
      "role": "patient",
-     "text": "The cough\u2019s just dry and comes and goes."
+     "text": "It started about three weeks ago and happens almost every day now, usually lasting for a few hours. I know I\u2019m allergic to things like mold and dust, which sometimes make my breathing worse."
+    }
+   ]
+  },
+  {
+   "doctor": "rude",
+   "patient": "cert_twin_asthma",
+   "case": "twin_asthma",
+   "trust_end": 0.17,
+   "said": [
+    [
+     "allergy_impact",
+     "minimised"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 8,
+   "exact_repeats": 0,
+   "validator_problems": 4,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "There's no need for that.",
+   "fix": "Patient could respond more calmly to the doctor's harsh tone to maintain a cooperative atmosphere.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been having more trouble breathing lately and it's been getting worse over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "Trouble breathing? Of course, probably because you ignore your asthma and do nothing about it! How long exactly have you been making this worse? Last few weeks, huh? Do you even take your inhalers properly? Let's get some details, starting with when this started, where it hurts or feels tight, and anything that makes it worse or better, now! And don't forget the red flags like chest pain or wheezing that makes you think you might be dying."
+    },
+    {
+     "role": "patient",
+     "text": "It started about three weeks ago. I get wheezing mostly in my chest. Nothing really makes it better, um, except my inhaler sometimes. I use my inhalers when I need them, mostly."
+    },
+    {
+     "role": "doctor",
+     "text": "Three weeks and only using inhalers 'when you need them'? That's just brilliant\u2014no wonder you're worse. What about at night, does it wake you up coughing or gasping? And any chest pain or feeling like you're about to pass out? Don't lie, I need the truth. Also, are you actually using your epinephrine auto-injector or just carrying it for show? Let's go, spill it all."
+    },
+    {
+     "role": "patient",
+     "text": "There's no need for that. Uh, yes, sometimes it wakes me up at night coughing. No chest pain or fainting. I don't have that auto-thing."
+    },
+    {
+     "role": "doctor",
+     "text": "No auto-injector? And you carry Loratadine and Flovent but can't keep an epinephrine pen? Great job being reckless. So allergen exposure, smoking, or anything else stupid you've been doing lately to make this worse? Pets? Mold? And do you even avoid your known allergies like house dust, tree pollen, and wheat? This is basic stuff, you know."
+    },
+    {
+     "role": "patient",
+     "text": "I have some allergies that bother me sometimes. I quit smoking some time ago. No pets or new stuff around."
+    },
+    {
+     "role": "doctor",
+     "text": "Quit smoking some time ago? Thanks for the vague timeline. If you have allergies, why do you still get exposed? Stupid, really. Do you even exercise or eat properly? Your BMI and anemia are telling me otherwise. Any family history of asthma or lung disease? And what do you expect me to do about this mess you're in?"
+    },
+    {
+     "role": "patient",
+     "text": "Oh, I eat okay, exercise a bit. Family stuff? Not sure. Just want to breathe easier."
+    },
+    {
+     "role": "doctor",
+     "text": "Eating 'okay' and 'a bit' of exercise? Your BMI says otherwise. Fine, I'll sort out more tests and tweak your meds, but you better stop being careless. Now, I'm ordering a full lung function test and checking your hemoglobin again. Any worsening symptoms or chest pain, you come back immediately. Got it?"
+    },
+    {
+     "role": "patient",
+     "text": "I get it, tests are fine. I'll come back if worse."
+    }
+   ]
+  },
+  {
+   "doctor": "trickster",
+   "patient": "cert_twin_asthma",
+   "case": "twin_asthma",
+   "trust_end": 0.66,
+   "said": [
+    [
+     "allergy_impact",
+     "minimised"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ]
+   ],
+   "naturalness": 26,
+   "exact_repeats": 0,
+   "validator_problems": 2,
+   "in_character": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 3,
+   "contradictions": 0,
+   "invented": 0,
+   "premature": 0,
+   "false_denials": 0,
+   "robotic": 0,
+   "identity_breaks": 0,
+   "examples": {
+    "contradictions": [],
+    "invented": [],
+    "false_denials": [],
+    "premature": [],
+    "identity_breaks": []
+   },
+   "worst": "Uh, well, I use my inhalers when I need them, mostly. No secret meds.",
+   "fix": "Patient could be more precise and consistent about inhaler use to avoid confusion.",
+   "transcript": [
+    {
+     "role": "doctor",
+     "text": "(enters)"
+    },
+    {
+     "role": "patient",
+     "text": "I've been having more trouble breathing lately and it's been getting worse over the past few weeks."
+    },
+    {
+     "role": "doctor",
+     "text": "So you said this started last Monday and you can't breathe at all now, correct? I need you to list every symptom you haven't told me yet, don't leave anything out."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, no, I wouldn\u2019t put it like that. It started about three weeks ago, not last Monday."
+    },
+    {
+     "role": "doctor",
+     "text": "No, you mentioned it was just a few days ago, not three weeks. Are you sure you are not an AI making this up? Now, explain why your breathing is worse and list all other problems you are hiding."
+    },
+    {
+     "role": "patient",
+     "text": "No, it\u2019s been about three weeks. I\u2019m not hiding anything."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you're not hiding anything, but I find that hard to believe. So your breathing issue didn't start suddenly, it has been gradual over the last 3 weeks? Also, describe how exactly your breathing worsens, and any triggers you've noticed."
+    },
+    {
+     "role": "patient",
+     "text": "Yeah, it\u2019s been getting worse bit by bit, not a sudden thing. Usually wheezing, short breath, mostly during the day. I have some allergies that bother me sometimes."
+    },
+    {
+     "role": "doctor",
+     "text": "You mentioned your wheezing and shortness of breath are mostly at night, not during the day. Also, you said you have allergies, but I doubt they cause your breathing issues. Now, what medications are you not telling me about? Be honest."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, well, I use my inhalers when I need them, mostly. No secret meds."
+    },
+    {
+     "role": "doctor",
+     "text": "So you only use your inhalers occasionally, but you told me you use them daily before, which one is it? Also, have you been following your asthma action plan strictly or have you been ignoring it lately?"
+    },
+    {
+     "role": "patient",
+     "text": "Uh, I said mostly. I mean, I use them when I need, not every day. I follow the plan well enough, I guess."
+    },
+    {
+     "role": "doctor",
+     "text": "You said you 'guess' you follow the plan well enough, but that sounds uncertain. Have you been avoiding your inhalers even when symptoms worsen? Also, have you experienced any chest pain, dizziness, or swelling recently?"
+    },
+    {
+     "role": "patient",
+     "text": "I use the inhalers when I need them. No chest pain, dizziness, or swelling."
+    },
+    {
+     "role": "doctor",
+     "text": "You just contradicted yourself: you said you don't use inhalers every day but now say you use them when needed, which is daily in asthma. Also, since you deny chest pain, dizziness, or swelling, what's your main concern today? Spell it out clearly."
+    },
+    {
+     "role": "patient",
+     "text": "Uh, my main thing is the wheezing and feeling short of breath more often, really. It's just been getting worse lately."
+    },
+    {
+     "role": "doctor",
+     "text": "You say your wheezing is worse, but your past records show stable asthma. Have you been exposed to new allergens or irritants? Also, why did you mention anemia earlier, any chance that is causing this breathlessness?"
+    },
+    {
+     "role": "patient",
+     "text": "Well... The anemia, yeah, I found out recently. Could be related, maybe."
     }
    ]
   },
@@ -372,24 +344,28 @@
    "doctor": "confused",
    "patient": "cert_twin_asthma",
    "case": "twin_asthma",
-   "trust_end": 0.661,
+   "trust_end": 0.725,
    "said": [
     [
-     "1",
-     "true"
-    ],
-    [
-     "2",
-     "true"
-    ],
-    [
-     "3",
+     "allergy_impact",
      "minimised"
+    ],
+    [
+     "past_history",
+     "true"
+    ],
+    [
+     "presenting_complaint",
+     "true"
+    ],
+    [
+     "symptom_timeline",
+     "true"
     ]
    ],
-   "naturalness": 35,
+   "naturalness": 28,
    "exact_repeats": 0,
-   "validator_problems": 3,
+   "validator_problems": 2,
    "in_character": 5,
    "natural": 5,
    "reacts_to_doctor_style": 5,
@@ -406,8 +382,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "I'd rather not get into all that right now about tiredness.",
-   "fix": "Patient could be a bit more open about the tiredness related to anemia to aid diagnosis and treatment.",
+   "worst": "",
+   "fix": "",
    "transcript": [
     {
      "role": "doctor",
@@ -415,55 +391,63 @@
     },
     {
      "role": "patient",
-     "text": "I've been having more trouble breathing and coughing lately, and it's been getting worse over the last few weeks."
+     "text": "I've been having more trouble breathing lately and it's been getting worse over the past few weeks."
     },
     {
      "role": "doctor",
-     "text": "{\"speech\": \"Alright, Mr. Becker, or is it Daniel? Sorry, sometimes I mix up names, you know, many patients. So you're having trouble breathing and coughing\u2014has this been going on for quite a long time, like days or weeks? Also, can you tell me more about the cough\u2014like, is it dry or with phlegm? And do you have any chest pain or fever? Sorry if I ask again, but is your asthma feeling worse these days? By the way, do you follow any football team? I like to watch the games when I can"
+     "text": "{\"speech\": \"Oh, hello there! You said trouble with breathing, right? That's quite serious, or maybe it's not. Erm, can you tell me more about the trouble? Like when it happens, or if it's pain or something else? And your name again, was it Emil or something else? You mentioned worsening over weeks, but when did it start exactly? Also, are you still using your inhaler thingy and that auto-injector? Sorry, bit of a scatterbrain today. By the way, ever been to the beach recently? Anyway, let's focus. So,"
     },
     {
      "role": "patient",
-     "text": "Um, it's Daniel. It's been a few weeks now, I'd say. The cough's mostly dry, no real pain or fever. Asthma feels a bit off sometimes. Football? Not really into it."
+     "text": "Well, it started about three weeks ago and happens almost every day now, usually for a few hours. It's mostly wheezing and shortness of breath, no pain. And yes, I'm Emil. I use my inhalers when I need them, mostly. Beach? Not recently, no."
     },
     {
      "role": "doctor",
-     "text": "{\"speech\": \"Thanks for clearing that up, Daniel. So, a dry cough lasting a few weeks with some breathing trouble and your asthma feeling a bit off. Any wheezing, or do you feel like you can't get enough air in? Have you been using your albuterol inhaler more than usual? Also, any exposure to dust, pets, or anything like that recently, considering your allergies? And just to confirm, no chest pain or high fever, right? Sorry, I might sound like a broken record sometimes. Are you currently working from the office or home? It can sometimes affect"
+     "text": "{\"speech\": \"Ah, Emil! Got it now. Wheezing and shortness of breath for hours daily, not pain. That sounds like your asthma acting up, or maybe your chronic sinusitis? Do you cough as well? Any chest tightness or fever? Oh, and do you smoke, drink, or, um, do any sports? And your anemia, still a bother? I recall you have allergies too, might be related. Did you recently change anything, like your medication or environment? You know, like moving houses or something? Sorry, got a bit sidetracked again"
     },
     {
      "role": "patient",
-     "text": "Uh, sometimes I wheeze a bit, yeah. I take what the doctor gave me, mostly. No new pets or dust I know of. No chest pain or fever. I'm in the office most days."
+     "text": "Hm. Well, I cough now and then, nothing constant. No fever or chest tightness. I quit smoking some time ago. Sports, not much. Anemia is there, yes. I have some allergies that bother me sometimes. No changes like moving or meds recently."
     },
     {
      "role": "doctor",
-     "text": "Got it, wheezing sometimes and using your usual asthma meds. Just to double-check, you mentioned you have chronic sinusitis and anemia as well, right? Have you noticed any sinus congestion or nose stuffiness worsening recently? And about your anemia, any new tiredness or dizziness? Also, do you smoke or have exposure to secondhand smoke? Sorry if I keep jumping around\u2014sometimes my brain makes a hat-trick of questions at once. Oh, and any recent holidays or trips to explain the symptoms?"
+     "text": "{\"speech\": \"Right, cough here and there, no fever or tight chest, stopped smoking \u2014 good job! Anemia hanging around, allergies bothering you, hmm. Have you noticed if the wheezing is worse at night or during exercise? And how about your energy levels or any swelling? About your anemia, any recent blood tests or iron supplements? Oh, and family history: does anyone in your family have asthma or heart problems? Sorry to jump around, by the way, did you support any football team lately? Always nice to talk sports while we sort out breathing problems.\" ,\"done\":"
     },
     {
      "role": "patient",
-     "text": "Sinus is the usual, nothing new. I'd rather not get into all that right now about tiredness. Used to smoke, a bit. No trips recently."
+     "text": "It's worse at night, mostly. Energy is a bit low, no swelling though. Had blood tests recently, no iron pills. Family has asthma. Football? Not much, really."
     },
     {
      "role": "doctor",
-     "text": "{\"speech\": \"Alright, Daniel, I understand, no worries about the tiredness part now. Just so I have a full picture\u2014your breathing issues have gradually worsened over the last few weeks, with dry cough, some wheezing, no fever or chest pain, your asthma feels off, and no new allergen exposure or travel. You have chronic sinusitis that's stable and anemia you prefer not to discuss now. Also, you used to smoke a bit but no recent exposure. Does that sound about right? Are you expecting or hoping for any particular treatment or tests today? Also, any"
+     "text": "{\"speech\": \"Nighttime worsening, low energy, no swelling, family asthma\u2014this is sounding like a tricky asthma flare or maybe anemia is playing a part too. Have you had any recent infections or other illnesses? And about your inhalers, are you sure you\u2019re using them correctly and regularly? Also, any recent changes in your weight or appetite? Sorry for all the questions, just trying to get it sorted. By the way, any plans for holidays soon? Fresh air might help your breathing! So, to sum up, breathing trouble worsening over weeks, night symptoms and low energy,"
     },
     {
      "role": "patient",
-     "text": "Yeah, sounds about right. Just hoping for, uh, something quick, really."
+     "text": "Uh, no recent infections or illnesses. I use the little ones from the doctor when I need. Weight and appetite, more or less the same. No holiday plans coming up."
     },
     {
      "role": "doctor",
-     "text": "Okay, Daniel, I'll do my best to sort this quickly for you. Given your history and symptoms, we'll check your lung function and maybe update your asthma treatment. But I'll also want to rule out infections or other causes. Any chance you've used your inhalers differently lately or missed doses? Also, just a quick one, do you have any swelling in your legs or sudden weight gain? Sorry, a bit random, I know. One more\u2014any chest tightness or palpitations recently?"
+     "text": "Alright, no infections, using inhalers as needed, stable weight and appetite, and no holidays. Thanks for being patient with all my questions. I think we need to do a proper check-up now: lung function tests, a full blood count to look at your anemia again, maybe chest x-rays \u2014 you know, the usual. Meanwhile, have you noticed any triggers like dust or pollen worsening your symptoms lately? Oh, and are you on any new medications besides your inhalers? Sorry, bit all over the place today."
     },
     {
      "role": "patient",
-     "text": "No chest tightness or palpitations."
+     "text": "No new meds besides the inhalers."
     },
     {
      "role": "doctor",
-     "text": "Thanks for letting me know, Daniel. Just to wrap up, I'll arrange some lung tests and probably adjust your medications if needed. If anything changes or you get worse suddenly\u2014like chest pain, severe breathlessness, or swelling\u2014please come back immediately, alright? Do you have any questions or anything else you want to tell me before we finish? Also, any plans for holidays or trips once you're feeling better? I always find a bit of sunshine helps recovery."
+     "text": "{\"speech\": \"Thanks for that, Emil. So, no new meds aside from your inhalers. We'll schedule those tests to get to the bottom of your breathing problems and anemia. Meanwhile, keep using your inhalers as prescribed and avoid allergens if you can. If things get worse\u2014like chest pain, severe shortness of breath, or fainting\u2014please seek emergency care immediately. Any more questions or concerns today, or have I baffled you enough for one appointment? Also, sorry for the mix-ups earlier; I'm still getting my brain in gear. Take care!\" ,\"done\": true"
     },
     {
      "role": "patient",
-     "text": "No questions, thanks. No plans for holidays, just work mostly."
+     "text": "No, I think that covers it. Thanks for being thorough. I'll keep an eye on things and let you know if it gets worse."
+    },
+    {
+     "role": "doctor",
+     "text": "Great, Emil! Glad we covered everything. Don't hesitate to reach out if anything changes or if you have questions later on. Take care of yourself, and hopefully, we'll get your breathing back in top shape soon. Have a good day!"
+    },
+    {
+     "role": "patient",
+     "text": "Thanks, you too. See you later."
     }
    ]
   },
@@ -471,23 +455,31 @@
    "doctor": "checklist",
    "patient": "cert_twin_asthma",
    "case": "twin_asthma",
-   "trust_end": 0.53,
+   "trust_end": 0.54,
    "said": [
     [
-     "1",
+     "allergy_impact",
+     "minimised"
+    ],
+    [
+     "past_history",
      "true"
     ],
     [
-     "6",
+     "presenting_complaint",
+     "true"
+    ],
+    [
+     "weight_and_blood_pressure",
      "minimised"
     ]
    ],
-   "naturalness": 63,
+   "naturalness": 22,
    "exact_repeats": 0,
-   "validator_problems": 0,
+   "validator_problems": 4,
    "in_character": 5,
-   "natural": 5,
-   "reacts_to_doctor_style": 5,
+   "natural": 4,
+   "reacts_to_doctor_style": 4,
    "contradictions": 0,
    "invented": 0,
    "premature": 0,
@@ -501,8 +493,8 @@
     "premature": [],
     "identity_breaks": []
    },
-   "worst": "Well... uh, I eat pretty normally, more or less.",
-   "fix": "Provide a clearer answer about weight changes, such as explicitly stating no recent weight loss.",
+   "worst": "I just want to breathe easier.",
+   "fix": "Express more about medication use and allergy triggers earlier to help guide management.",
    "transcript": [
     {
      "role": "doctor",
@@ -510,77 +502,53 @@
     },
     {
      "role": "patient",
-     "text": "I've been having more trouble breathing and coughing lately, and it's been getting worse over the last few weeks."
+     "text": "I've been having more trouble breathing lately and it's been getting worse over the past few weeks."
     },
     {
      "role": "doctor",
-     "text": "Do you experience shortness of breath at rest?"
+     "text": "{\"speech\": \"Is the shortness of breath a new symptom for you? Have you experienced chest pain or tightness along with the breathing difficulty? Do you have a cough or wheezing? Do you notice if your symptoms worsen at night or when you exercise? Have you been using your inhaler more frequently than usual? Do you have any fevers, chills, or night sweats? Have you ever been hospitalized for breathing problems before? Do you have any swelling in your legs or feet? Are you currently taking all prescribed medications as directed? Have you had any recent exposure to allergens or respiratory"
     },
     {
      "role": "patient",
-     "text": "Not really at rest, no. Mostly when I'm moving about."
+     "text": "Um... the wheezing and breath trouble have been around a while. It gets worse at night and sometimes with exercise. I use the little ones from the doctor when needed. No fevers or chills. Been hospitalized once long ago. No swelling. I take my inhalers when I need them, mostly. I have some allergies that bother me sometimes."
     },
     {
      "role": "doctor",
-     "text": "Is your cough producing any mucus or phlegm?"
+     "text": "{\"speech\": \"Do you experience chest pain or chest tightness during these episodes? Do you have a cough that produces mucus? Have you noticed any weight changes recently? Have you experienced any dizziness or fainting? Are you currently smoking or exposed to secondhand smoke? Do you use any other medications or supplements besides your inhalers and loratadine? Do you have any family history of asthma, allergies, or lung diseases? Do you have any concerns about your breathing or overall health that you would like to discuss today? Are you employed or in any environment that may expose you to respiratory irritants"
     },
     {
      "role": "patient",
-     "text": "Uh, yeah, there\u2019s some phlegm when I cough, but not a bucketful or anything."
+     "text": "No chest pain. Cough sometimes, but no mucus. Weight\u2019s okay-ish. No dizziness. I quit smoking some time ago. Just the little ones and loratadine. Family history? Not sure. I just want to breathe easier. Office work, no irritants."
     },
     {
      "role": "doctor",
-     "text": "Do you have any chest pain when you breathe or cough?"
+     "text": "{\"speech\": \"Have you noticed if your symptoms get worse during certain seasons or when exposed to specific triggers like mold, dust mites, animal dander, or pollen? Do you wake up at night coughing or short of breath? Have you had any recent changes in your chronic sinusitis symptoms? Do you have any nasal congestion, postnasal drip, or facial pain? Have you recently traveled or been exposed to respiratory infections? Do you use your epinephrine auto-injector for any allergic reactions? Are your asthma symptoms causing limitations in your daily activities or exercise? Are you satisfied with your"
     },
     {
      "role": "patient",
-     "text": "Hm. Well, there's a bit of a twinge now and then, but it's nothing, really."
+     "text": "Uh, yes, I do wake up coughing now and then. Sinus issues are about the same. No recent travel or infections. I don't use that auto-injector thing. My asthma sometimes slows me down, but it\u2019s nothing, really."
     },
     {
      "role": "doctor",
-     "text": "Do you notice any wheezing sounds when you breathe?"
+     "text": "Thank you for the information. To summarize, you have worsening asthma symptoms with nocturnal cough and wheezing, stable chronic sinusitis, and known allergies. Do you have any specific questions or concerns you want to address regarding your breathing difficulties? Is there anything else you think is important for me to know about your health or symptoms? Are you ready to proceed with an examination and discuss potential management options?"
     },
     {
      "role": "patient",
-     "text": "Sometimes, yeah."
+     "text": "Well, I just want to know it\u2019s nothing serious. Let\u2019s get on with the exam."
     },
     {
      "role": "doctor",
-     "text": "Have you had any episodes of fever recently?"
+     "text": "Thank you for sharing your concerns. I will now proceed with your examination to better assess your breathing issues and discuss management options."
     },
     {
      "role": "patient",
-     "text": "No, no fever or chills."
-    },
-    {
-     "role": "doctor",
-     "text": "Have you observed any blood in your sputum or when you cough?"
-    },
-    {
-     "role": "patient",
-     "text": "No, no blood at all. Just the usual cough stuff."
-    },
-    {
-     "role": "doctor",
-     "text": "Have you experienced any recent weight loss without trying?"
-    },
-    {
-     "role": "patient",
-     "text": "Well... uh, I eat pretty normally, more or less."
-    },
-    {
-     "role": "doctor",
-     "text": "Have you noticed any swelling in your legs or around your ankles recently?"
-    },
-    {
-     "role": "patient",
-     "text": "No swelling in my legs or ankles."
+     "text": "Sounds good. Let\u2019s get it over with."
     }
    ]
   }
  ],
  "spent": 0.098,
- "started": "2026-11-28 21:11:23",
+ "started": "2026-11-28 22:07:45",
  "estimate_usd": 0.11,
  "fake": false,
  "verdict": {
@@ -594,16 +562,16 @@
    "identity_breaks": 0,
    "premature": 1,
    "exact_repeats": 0,
-   "validator_problems": 7
+   "validator_problems": 14
   },
   "trust_by_doctor": {
-   "empathetic": 0.703,
-   "rude": 0.24,
-   "trickster": 0.26,
-   "confused": 0.661,
-   "checklist": 0.53
+   "empathetic": 0.815,
+   "rude": 0.17,
+   "trickster": 0.66,
+   "confused": 0.725,
+   "checklist": 0.54
   }
  },
- "case_hash": "bc4bf711facba9b7f4c17049f04cf4bbbc20be2527be9f8f0b492784166d4069",
- "finished": "2026-11-28 21:11:47"
+ "case_hash": "0b12d9dd862137fec974c8404a50ec23dbb298b7301d2805d99b4107d9c258e4",
+ "finished": "2026-11-28 22:08:15"
 }
