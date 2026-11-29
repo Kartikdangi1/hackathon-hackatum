@@ -159,14 +159,16 @@
   <!-- Right: Live Transcript, Feedback Coach & Judge Metrics -->
   <aside class="card companion-card">
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" type="button" data-tab="pane-chat">💬 Transcript</button>
-      <button class="tab-btn" type="button" data-tab="pane-ehr">🏥 Patient Chart</button>
+      <!-- Transcript tab hidden for the final submission (the pane stays in the page: the app still writes to it).
+      <button class="tab-btn" type="button" data-tab="pane-chat">💬 Transcript</button>
+      -->
+      <button class="tab-btn active" type="button" data-tab="pane-ehr">🏥 Patient Chart</button>
       <button class="tab-btn" type="button" data-tab="pane-coach">📋 Coach <span id="facts-badge" class="tab-count">0/0</span></button>
       <button class="tab-btn" type="button" data-tab="pane-metrics">📊 Metrics</button>
     </div>
 
     <!-- Tab 1: Live Conversation + Text Fallback -->
-    <div id="pane-chat" class="tab-pane active">
+    <div id="pane-chat" class="tab-pane" hidden>
       <div id="transcript" aria-live="polite">
         <div class="empty-hint" id="empty-hint">
           <strong>Direct Patient Consultation</strong>
@@ -181,7 +183,7 @@
     </div>
 
     <!-- Tab 2: Pre-Visit Patient Chart (EHR) & Live Extracted History -->
-    <div id="pane-ehr" class="tab-pane">
+    <div id="pane-ehr" class="tab-pane active">
       <div class="ehr-banner">
         <div class="ehr-banner-top">
           <strong id="ehr-patient-title">Patient Chart</strong>
@@ -370,5 +372,6 @@
 <audio id="remote" autoplay></audio>
 <script src="/static/config.js"></script>
 <script type="module" src="/static/app.js"></script>
+<script src="/static/tour.js"></script>  <!-- presenter spotlight: F8 next, Shift+F8 back -->
 </body>
 </html>
