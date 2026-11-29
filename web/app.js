@@ -454,12 +454,30 @@ async function renderDebriefResults(studentDx = "") {
     $("db-pv-headline").textContent = r.headline;
     if ($("visit")?.value === "results") renderSpikes(patient);
     if (state.osce) renderOsce(patient);
-    $("db-pv-outcomes").innerHTML = (r.outcomes || []).map((o) =>
-      `<div class="pv-item"><strong><span>${o.task}</span><span class="pv-tag ${o.status}">${o.status}</span></strong><p>${o.detail}</p></div>`
-    ).join("");
+    renderPvOutcomes($("db-pv-outcomes"), r.outcomes);
   } catch (err) {
     status(`Debrief failed: ${err.message}`);
   }
+}
+
+// ---------- Post-visit outcomes: 2x2 illustrated cards (art: web/postvisit/, scripts/make_postvisit_art.py) ----------
+const PV_ART = {
+  "Medication & daily routine": "medication", "Medication & adherence": "medication",
+  "Follow-up & investigations": "followup", "Diagnostic follow-up": "followup",
+  "Red-flag safety-netting": "redflag", "Hidden concern & reassurance": "concern",
+  "Malpractice suit & formal complaint": "complaint",
+};
+const PV_STATUS = new Set(["passed", "partial", "missed"]);
+function renderPvOutcomes(el, outcomes) {
+  if (!el) return;
+  el.classList.add("pv-grid");
+  el.innerHTML = (outcomes || []).map((o) => {
+    const status = PV_STATUS.has(o.status) ? o.status : "partial";
+    const key = PV_ART[o.task];
+    const art = key ? `<img class="pv-art" src="/static/postvisit/${key}-${key === "complaint" ? "missed" : status}.svg" alt="" loading="lazy">` : "";
+    return `<div class="pv-card ${status}">${art}<div class="pv-body"><div class="pv-title"><span>${o.task}</span>`
+      + `<span class="pv-tag ${status}">${status}</span></div><p>${o.detail}</p></div></div>`;
+  }).join("");
 }
 
 // ---------- OSCE station mode (vip/osce.py): timer, hidden hints, Calgary-Cambridge examiner sheet ----------
@@ -637,9 +655,7 @@ async function simulatePostVisit(openCoachTab = false) {
     $("pv-grade").textContent = r.grade;
     $("pv-grade").className = `diff-tag ${r.tone === "good" ? "easy" : r.tone === "danger" ? "hard" : "challenging"}`;
     $("pv-headline").textContent = `${r.headline} (Tier-2: ${r.tier2_ratio}, Tier-3: ${r.tier3_ratio})`;
-    $("pv-outcomes").innerHTML = (r.outcomes || []).map((o) =>
-      `<div class="pv-item"><strong><span>${o.task}</span><span class="pv-tag ${o.status}">${o.status}</span></strong><p>${o.detail}</p></div>`
-    ).join("");
+    renderPvOutcomes($("pv-outcomes"), r.outcomes);
     if (openCoachTab) {
       document.querySelector('.tab-btn[data-tab="pane-coach"]')?.click();
     }
