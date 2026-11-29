@@ -10,9 +10,9 @@
       zoom: 1.03 },
     { title: "Patient scenarios", sub: "Every available persona and case, one click away",
       target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, dropdown: true },
-    { title: "Switched to Emma", sub: "New persona, voice and face, same engine",
+    { title: "Meet the patients", sub: "Same engine, a different person each time",
       target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, switchTo: "overwhelmed",
-      passBy: "sceptical" },   // the highlight rests on Nadia Patel, 29F first: a glimpse of the range
+      passBy: "sceptical" },   // Nadia Patel, 29F loads first (face + voice), then Emma
     { title: "Patient chart", sub: "Pre-visit record, like a real hospital chart",
       target: () => document.querySelector(".companion-card"), tab: "pane-ehr", zoom: 1.02 },
     { title: "Doctor coach", sub: "Locked secrets: each right question unlocks one",
@@ -128,33 +128,48 @@
     zoomed = target;
     if (step.dropdown) later(() => openList(document.getElementById("patient")), 250);
     if (step.switchTo) {
-      // Live switch (Thomas -> Emma): reopen the list, highlight Emma, select her, then move the spotlight to the
-      // video so the audience sees the new patient.
+      // Live switch: for each stop (Nadia, then Emma) open the list, highlight the patient, select it, then move
+      // the spotlight to the video so the audience sees that person's face and voice load.
       const sel = document.getElementById("patient");
-      const optIndex = [...sel.options].findIndex((o) => o.value === step.switchTo);
-      const passIndex = step.passBy ? [...sel.options].findIndex((o) => o.value === step.passBy) : -1;
+      const stageEl = () => document.querySelector("#avatar-card .avatar-stage-wrap") || document.getElementById("avatar-card");
+      const idxOf = (v) => [...sel.options].findIndex((o) => o.value === v);
+      const capFor = (v, final) => {
+        const o = sel.options[idxOf(v)];
+        const m = /^([^,(]+)[,(]\s*(\d+)/.exec(o?.textContent || "");
+        const who = m ? `${m[1].trim()}, ${m[2]}` : (o?.textContent || v);
+        return final ? `Switched to ${who.split(" ")[0]}<small>New persona, voice and face, same engine</small>`
+                     : `${who}<small>Every patient is a different person</small>`;
+      };
+      const stops = [step.passBy, step.switchTo].filter((v) => v && idxOf(v) >= 0);
+      const STOP = 3800;                           // ms per pass-by stop: select, then ~2.5 s on the new face
       const hover = (idx) => {
         const b = list?.children[idx];
         if (!b) return;
         [...list.children].forEach((x) => x.classList.toggle("sel", x === b));
         b.scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
-      const d = passIndex >= 0 ? 900 : 0;          // extra time to rest on the pass-by patient
-      openList(sel);
-      if (passIndex >= 0) later(() => hover(passIndex), 350);
-      later(() => hover(optIndex), 350 + d);
-      later(() => { if (sel.value !== step.switchTo) list?.children[optIndex]?.click(); }, 900 + d);
-      later(() => {
-        closeList();
-        unzoom();
-        const video = document.querySelector("#avatar-card .avatar-stage-wrap") || document.getElementById("avatar-card");
-        video.classList.add("vip-zoom");
-        video.style.transform = "scale(1.03)";
-        zoomed = video;
-        place(step, video);
-      }, 1500 + d);
-      later(() => place(step, document.querySelector("#avatar-card .avatar-stage-wrap")), 2300 + d);
-      later(() => place(step, target), 60);
+      stops.forEach((v, k) => {
+        const t = k * STOP, idx = idxOf(v), final = k === stops.length - 1;
+        later(() => {                              // back to the dropdown with the list open
+          step._cap = null;
+          if (zoomed && zoomed !== target) { unzoom(); target.classList.add("vip-zoom"); target.style.transform = `scale(${step.zoom || 1})`; zoomed = target; }
+          if (!list) openList(sel);
+          place(step, target);
+        }, t + 10);
+        later(() => hover(idx), t + 350);
+        later(() => { if (sel.value !== v) list?.children[idx]?.click(); }, t + 900);
+        later(() => {
+          closeList();
+          unzoom();
+          const video = stageEl();
+          video.classList.add("vip-zoom");
+          video.style.transform = "scale(1.03)";
+          zoomed = video;
+          step._cap = capFor(v, final);
+          place(step, video);
+        }, t + 1500);
+        later(() => place(step, stageEl()), t + 2300);
+      });
       requestAnimationFrame(() => { spot.classList.add("on"); cap.classList.add("on"); });
       return;
     }
