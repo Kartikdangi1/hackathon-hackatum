@@ -140,7 +140,7 @@ function renderEhrChart() {
   const id = entry?.avatar?.identity || curCase?.identity || {};
   if (!$("ehr-patient-title")) return;
 
-  $("ehr-patient-title").textContent = `${id.name || "Patient"}, ${id.age ?? ""} · ${(id.gender || id.sex || "").toUpperCase()}`;
+  $("ehr-patient-title").textContent = `${id.name || "Patient"}, ${id.age ?? ""} · ${((g) => g.charAt(0).toUpperCase() + g.slice(1).toLowerCase())(String(id.gender || id.sex || ""))}`;
   $("ehr-triage").textContent = mr.triage_note || curCase?.setting || "Routine consultation.";
 
   const vitals = mr.vitals || {};

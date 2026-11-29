@@ -22,29 +22,29 @@
 
   const css = `
   .vip-spot { position: fixed; z-index: 9000; pointer-events: none; border-radius: 16px;
-    box-shadow: 0 0 0 200vmax rgba(4, 7, 14, 0.82), 0 0 0 2px rgba(45, 212, 191, 0.95), 0 0 38px 6px rgba(45, 212, 191, 0.45);
+    box-shadow: 0 0 0 200vmax rgba(14, 24, 20, 0.80), 0 0 0 2px rgba(183, 222, 203, 0.95), 0 0 38px 6px rgba(120, 180, 155, 0.40);
     transition: top .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1),
                 width .55s cubic-bezier(.2,.8,.2,1), height .55s cubic-bezier(.2,.8,.2,1), opacity .35s ease; opacity: 0; }
   .vip-spot.on { opacity: 1; }
-  .vip-spot::after { content: ""; position: absolute; inset: -6px; border-radius: 20px; border: 2px solid rgba(45,212,191,.55);
+  .vip-spot::after { content: ""; position: absolute; inset: -6px; border-radius: 20px; border: 2px solid rgba(183,222,203,.55);
     animation: vipPulse 1.8s ease-out infinite; }
   @keyframes vipPulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06); } }
   .vip-cap { position: fixed; z-index: 9002; pointer-events: none; padding: 10px 16px; border-radius: 12px;
-    background: rgba(10, 18, 30, 0.92); border: 1px solid rgba(45,212,191,.6); color: #e6fffb;
+    background: rgba(24, 48, 40, 0.94); border: 1px solid rgba(183,222,203,.55); color: #f4fbf7;
     font: 600 15px/1.3 system-ui, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.45);
     transition: top .55s cubic-bezier(.2,.8,.2,1), left .55s cubic-bezier(.2,.8,.2,1), opacity .35s ease; opacity: 0; }
   .vip-cap.on { opacity: 1; }
-  .vip-cap small { display: block; font-weight: 400; font-size: 12.5px; color: #9fe9df; margin-top: 2px; }
-  .vip-cap .step { color: #2dd4bf; margin-right: 8px; }
+  .vip-cap small { display: block; font-weight: 400; font-size: 12.5px; color: #bfe0d0; margin-top: 2px; }
+  .vip-cap .step { color: #b7decb; margin-right: 8px; }
   .vip-zoom { transition: transform .45s cubic-bezier(.2,.8,.2,1) !important; position: relative; z-index: 8999; }
   .vip-list { position: fixed; z-index: 9001; min-width: 260px; max-height: 46vh; overflow: auto; padding: 6px;
-    background: rgba(12, 20, 33, 0.98); border: 1px solid rgba(45,212,191,.55); border-radius: 12px;
+    background: rgba(255, 252, 250, 0.99); border: 1px solid rgba(35,77,64,.35); border-radius: 12px;
     box-shadow: 0 12px 34px rgba(0,0,0,.5); font: 14px/1.35 system-ui, sans-serif; opacity: 0; transform: translateY(-6px);
     transition: opacity .3s ease, transform .3s ease; }
   .vip-list.on { opacity: 1; transform: none; }
   .vip-list button { display: block; width: 100%; text-align: left; padding: 8px 12px; margin: 0; border: 0;
-    border-radius: 8px; background: transparent; color: #dff; cursor: pointer; font: inherit; }
-  .vip-list button:hover, .vip-list button.sel { background: rgba(45,212,191,.18); color: #fff; }`;
+    border-radius: 8px; background: transparent; color: #202824; cursor: pointer; font: inherit; }
+  .vip-list button:hover, .vip-list button.sel { background: #e5ede2; color: #234d40; font-weight: 600; }`;
   const style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
@@ -88,7 +88,9 @@
     if (zoomed) { zoomed.style.transform = ""; const z = zoomed; setTimeout(() => z.classList.remove("vip-zoom"), 460); zoomed = null; }
   }
 
+  let lastPlace = null;                         // re-run on scroll: smooth scrolling moves the target after we measured
   function place(step, target, extra = null) {
+    lastPlace = [step, target, extra];
     const pad = 10;
     let r = target.getBoundingClientRect();
     let top = r.top - pad, left = r.left - pad, right = r.right + pad, bottom = r.bottom + pad;
@@ -156,6 +158,7 @@
     later(settle, 60);
     later(settle, 480);
     later(settle, 700);
+    later(settle, 1200);
     requestAnimationFrame(() => { spot.classList.add("on"); cap.classList.add("on"); });
   }
 
@@ -168,6 +171,7 @@
     setTimeout(() => { s?.remove(); c?.remove(); }, 380);
     spot = cap = null;
     i = -1;
+    lastPlace = null;
   }
 
   // Final F8: close the tour, leave only the patient chart open on the right and start the video call.
@@ -192,6 +196,7 @@
     show(i);
   }, true);
 
-  window.addEventListener("resize", () => { if (i >= 0) place(STEPS[i], STEPS[i].target()); });
+  window.addEventListener("resize", () => { if (i >= 0 && lastPlace) place(...lastPlace); });
+  window.addEventListener("scroll", () => { if (i >= 0 && spot && lastPlace) place(...lastPlace); }, true);
   window.vipTour = { next: () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "F8" })), end };
 })();

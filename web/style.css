@@ -1064,7 +1064,8 @@ header.topbar {
   flex: 1.15 1 0;
   min-width: 0;
 }
-.case-bar .field:first-child { flex-grow: 1.4; }
+.case-bar .field:first-child { flex-grow: 2.4; }   /* the patient name is the one label judges must read */
+.case-bar select { text-overflow: ellipsis; }
 .case-bar label { color: var(--ink-soft); }
 .case-bar select {
   min-height: 36px;
