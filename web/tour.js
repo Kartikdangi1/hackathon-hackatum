@@ -11,7 +11,8 @@
     { title: "Patient scenarios", sub: "Every available persona and case, one click away",
       target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, dropdown: true },
     { title: "Switched to Emma", sub: "New persona, voice and face, same engine",
-      target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, switchTo: "overwhelmed" },
+      target: () => document.getElementById("patient")?.closest(".field"), zoom: 1.03, switchTo: "overwhelmed",
+      passBy: "sceptical" },   // the highlight rests on Nadia Patel, 29F first: a glimpse of the range
     { title: "Patient chart", sub: "Pre-visit record, like a real hospital chart",
       target: () => document.querySelector(".companion-card"), tab: "pane-ehr", zoom: 1.02 },
     { title: "Doctor coach", sub: "Locked secrets: each right question unlocks one",
@@ -131,14 +132,18 @@
       // video so the audience sees the new patient.
       const sel = document.getElementById("patient");
       const optIndex = [...sel.options].findIndex((o) => o.value === step.switchTo);
-      openList(sel);
-      later(() => {
-        const b = list?.children[optIndex];
+      const passIndex = step.passBy ? [...sel.options].findIndex((o) => o.value === step.passBy) : -1;
+      const hover = (idx) => {
+        const b = list?.children[idx];
         if (!b) return;
         [...list.children].forEach((x) => x.classList.toggle("sel", x === b));
         b.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }, 350);
-      later(() => { if (sel.value !== step.switchTo) list?.children[optIndex]?.click(); }, 900);
+      };
+      const d = passIndex >= 0 ? 900 : 0;          // extra time to rest on the pass-by patient
+      openList(sel);
+      if (passIndex >= 0) later(() => hover(passIndex), 350);
+      later(() => hover(optIndex), 350 + d);
+      later(() => { if (sel.value !== step.switchTo) list?.children[optIndex]?.click(); }, 900 + d);
       later(() => {
         closeList();
         unzoom();
@@ -147,8 +152,8 @@
         video.style.transform = "scale(1.03)";
         zoomed = video;
         place(step, video);
-      }, 1500);
-      later(() => place(step, document.querySelector("#avatar-card .avatar-stage-wrap")), 2300);
+      }, 1500 + d);
+      later(() => place(step, document.querySelector("#avatar-card .avatar-stage-wrap")), 2300 + d);
       later(() => place(step, target), 60);
       requestAnimationFrame(() => { spot.classList.add("on"); cap.classList.add("on"); });
       return;
