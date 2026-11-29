@@ -241,8 +241,33 @@
       </div>
     </div>
 
-    <!-- Tab 3: Clinical Feedback Coach & Fact Disclosure Checklist -->
+    <!-- Tab 3: Clinical Discovery and Feedback Coach -->
     <div id="pane-coach" class="tab-pane">
+      <section id="clinical-discovery" aria-labelledby="discovery-title">
+        <header class="discovery-heading">
+          <h3 id="discovery-title">Clinical Discovery</h3>
+          <output id="discovery-count" aria-live="polite">0 / 0 discovered</output>
+        </header>
+        <progress id="discovery-progress" value="0" max="1" aria-label="Clinical facts discovered"></progress>
+        <div class="discovery-scroll">
+          <div class="discovery-map">
+            <div class="discovery-tiers"></div>
+            <div class="discovery-root">Patient encounter</div>
+          </div>
+        </div>
+        <div class="discovery-legend" aria-label="Discovery states">
+          <span><b class="discovery-legend-check" aria-hidden="true">✓</b> Discovered</span>
+          <span><b class="discovery-legend-available" aria-hidden="true"></b> Available</span>
+          <span><b class="discovery-lock" aria-hidden="true"></b> Locked</span>
+          <span><b class="discovery-legend-leak" aria-hidden="true">!</b> Unasked leak</span>
+        </div>
+        <p class="discovery-detail" id="discovery-detail" aria-live="polite" hidden></p>
+      </section>
+      <details id="coach-turns" class="coach-turns" hidden>
+        <summary>Consultation turns</summary>
+        <p>Use Rewind in the transcript to return to an earlier turn.</p>
+        <ol id="flowchart" class="flowchart"></ol>
+      </details>
       <div class="coach-summary">
         <h3>Clinical Feedback Coach <span id="coach-status" class="diff-tag">Live</span></h3>
         <div class="kpi-row">
@@ -269,18 +294,6 @@
         <div id="pv-outcomes" class="postvisit-list"></div>
       </div>
 
-      <!-- Detroit-style Consultation Flowchart -->
-      <div class="facts-header" id="flow-header" hidden>
-        <span>Consultation Decision Flowchart</span>
-        <span style="font-size:11px;">Click ↺ Rewind in Transcript to branch</span>
-      </div>
-      <div id="flowchart" class="flowchart" hidden></div>
-
-      <div class="facts-header">
-        <span>Case fact ledger (selective disclosure)</span>
-        <span id="facts-tier-summary">Tier 1 · Tier 2 · Tier 3</span>
-      </div>
-      <ul id="facts"></ul>
     </div>
 
     <!-- Tab 4: Judge & Evaluation Telemetry -->

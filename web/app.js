@@ -2,6 +2,7 @@
 // visit memory + trust gain meter, and real-time WebGL2 Human Patient Avatar driven by persona & adaptive trust vectors.
 import { createPatientAvatar } from "/static/avatar-sdk.js";
 import { preloadModels3D, pickModel3D } from "/static/avatar-3d.js";
+import { createDiscoveryTree } from "/static/coach-tree.js";
 
 const $ = (id) => document.getElementById(id);
 const REALTIME_CALLS = "https://api.openai.com/v1/realtime/calls"; // GA WebRTC endpoint
@@ -83,13 +84,18 @@ function syncCallBadge() {
   text.textContent = state.mode === "live" ? "Live Call" : state.mode === "auto" ? "Auto Demo" : "Ready to call";
 }
 
+const discoveryTree = createDiscoveryTree($("clinical-discovery"));
+
 function updateCoachPanel() {
-  const curCase = caseView($("patient").value);
+  const patientId = $("patient").value;
+  const curCase = caseView(patientId);
   const totalFacts = curCase?.facts?.length || 0;
   const got = state.facts.size;
   if ($("facts-badge")) $("facts-badge").textContent = `${got}/${totalFacts}`;
   if ($("kpi-facts")) $("kpi-facts").textContent = `${got} / ${totalFacts}`;
   if ($("kpi-leaks")) $("kpi-leaks").textContent = String(state.leaks.length);
+  discoveryTree.update(patientId, curCase?.facts, state.facts, state.leaks, Boolean(state.osce?.running));
+  $("coach-turns").hidden = !state.flow.length || Boolean(state.osce?.running);
 
   const v = state.voice || {};
   const d = v.trustStart != null && v.trust != null ? v.trust - v.trustStart : 0;
@@ -336,7 +342,7 @@ function resetSession() {
     snapshots: [], flow: [], walkedOut: false, silenceCount: 0, lastPatientDoneAt: 0,
   });
   state.facts.clear();
-  factNodes.forEach((li) => li.classList.remove("on", "leak"));
+  discoveryTree.reset();
   const tr = $("transcript");
   if (tr && !$("empty-hint")) {
     tr.replaceChildren();
@@ -361,28 +367,27 @@ function showToast(msg) {
 }
 
 function renderFlowchart() {
-  const el = $("flowchart");
-  const hdr = $("flow-header");
-  if (!el || !hdr) return;
-  if (!state.flow.length) {
-    el.hidden = true; hdr.hidden = true; el.replaceChildren();
-    return;
-  }
-  hdr.hidden = false; el.hidden = false;
-  el.innerHTML = state.flow.map((n, i) => {
-    const sign = n.delta >= 0 ? "+" : "";
-    const cls = n.delta < 0 ? "neg" : "pos";
-    const whyTxt = n.why?.length ? ` (${n.why.join(", ")})` : "";
-    const factsTxt = n.facts?.length ? ` · unlocked: ${n.facts.join(", ")}` : "";
-    const warnTxt = n.exit_action === "walkout" ? " · 🚪 WALKED OUT" : n.exit_action === "warn" ? " · ⚠ WARNING" : "";
-    return `<div class="flow-node ${cls}">
-      <div class="flow-meta">
-        <span>Turn ${i + 1}${factsTxt}${warnTxt}</span>
-        <span class="flow-delta ${cls}">${sign}${(n.delta || 0).toFixed(2)}${whyTxt}</span>
-      </div>
-      <div>${n.question}</div>
-    </div>`;
-  }).join("");
+  const list = $("flowchart");
+  const history = $("coach-turns");
+  history.hidden = !state.flow.length || Boolean(state.osce?.running);
+  if (!state.flow.length) history.open = false;
+  list.replaceChildren(...state.flow.map((turn, index) => {
+    const row = document.createElement("li");
+    row.className = "flow-node";
+    const meta = document.createElement("div");
+    meta.className = "flow-meta";
+    const heading = document.createElement("span");
+    const event = { walkout: "Patient walked out", warn: "Warning" }[turn.exit_action];
+    heading.textContent = [`Turn ${index + 1}`, turn.facts?.length && `Fact IDs: ${turn.facts.join(", ")}`, event].filter(Boolean).join(" · ");
+    const change = document.createElement("span");
+    change.className = `flow-delta ${turn.delta < 0 ? "neg" : "pos"}`;
+    const delta = turn.delta || 0;
+    const reason = turn.why?.length ? ` (${turn.why.join(", ")})` : "";
+    change.textContent = `${delta >= 0 ? "+" : ""}${delta.toFixed(2)}${reason}`;
+    meta.append(heading, change);
+    row.append(meta, turn.question);
+    return row;
+  }));
 }
 
 function recordFlowNode(question, delta = 0, why = [], facts = [], exit_action = null) {
@@ -695,11 +700,7 @@ function rewindToSnapshot(snapIdx) {
   tr.scrollTop = 1e9;
   state.snapshots = savedSnaps;
 
-  // Rebuild fact checklist & avatar
-  factNodes.forEach((li, fid) => {
-    li.classList.toggle("on", state.facts.has(fid));
-    li.classList.toggle("leak", state.leaks.includes(fid));
-  });
+  // Restore the avatar from the consultation snapshot.
   if (state.trustState?.trust != null) {
     state.avatar?.update({ trust: state.trustState.trust, trust_vector: state.trustState.trust_vector });
     renderAvatarHud(state.avatar?.getSnapshot()?.state);
@@ -785,11 +786,9 @@ function latency(ms, label) {
   $("lat").textContent = `last ${ms} ms (${label}) · P50 ${pct(0.5)} · P95 ${pct(0.95)} · n=${xs.length}`;
 }
 
-const factNodes = new Map();
 function markFacts(ids = []) {
   for (const id of ids) {
     state.facts.add(id);
-    factNodes.get(id)?.classList.add("on");
   }
   updateCoachPanel();
 }
@@ -797,7 +796,6 @@ function markFacts(ids = []) {
 function markLeaks(ids = []) {
   for (const id of ids) {
     if (!state.leaks.includes(id)) state.leaks.push(id);
-    factNodes.get(id)?.classList.add("leak");
   }
   updateCoachPanel();
 }
@@ -1609,18 +1607,7 @@ async function init() {
     };
   });
 
-  const renderFacts = () => {
-    factNodes.clear(); $("facts").replaceChildren();
-    caseView($("patient").value).facts.forEach((f) => {
-      const li = document.createElement("li");
-      li.dataset.id = f.id;
-      li.innerHTML = `<span>${f.topic} <small style="color:var(--quiet)">(${f.id})</small></span><span class="diff-tag">Tier ${f.tier}</span>`;
-      factNodes.set(f.id, li);
-      $("facts").append(li);
-    });
-    updateCoachPanel();
-  };
-  renderFacts();
+  updateCoachPanel();
 
   const initialEntry = cfg.patients.find((p) => p.id === $("patient").value) || cfg.patients[0];
   const firstSpec = initialEntry?.avatar;
@@ -1658,7 +1645,7 @@ async function init() {
     }
     lastPatient = $("patient").value;
     if (state.mode === "idle") resetSession();
-    renderFacts();
+    updateCoachPanel();
     syncPersonaAndVisitPreview();
     if (state.mode === "idle") status(`Switched persona to ${$("patient").selectedOptions[0]?.text}.`);
   };
