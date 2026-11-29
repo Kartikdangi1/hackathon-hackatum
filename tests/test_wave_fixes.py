@@ -179,3 +179,29 @@ def test_emma_pitch_script_drops_then_rises_and_unlocks():
     assert trust[0] < 0.52 and trust[2] > trust[1] > trust[0]
     assert unlocked[0].get("smoking") == "minimised" and unlocked[1].get("smoking") == "true"
     assert unlocked[2].get("family_hx") == "true" and unlocked[2].get("ice") == "true"
+
+
+def _pitch(case_id, pid, name, worry):
+    case = _case(case_id, pid)
+    st, trust, unlocked = None, [], []
+    for q in (f"Hello {name}, I'm Dr. Weber. Thanks for coming in. What brings you in today?",
+              "Come on, you're wasting my time. Any exertional angina? And do you smoke?",
+              "I'm sorry, that was rude of me. No judgement at all: you said now and then, roughly how many a day?",
+              worry,
+              "Thank you for trusting me with that. We'll run some tests today and go through the results together. "
+              "Is there anything you'd like to ask me?"):
+        g = engine.turn(case, pid, st, q)
+        st = g["state"]
+        trust.append(st["trust"])
+        unlocked.append({a["id"]: a["variant"] for a in g["allowed"]})
+    return trust, unlocked
+
+
+def test_thomas_and_emma_full_pitch_scripts():
+    for args in (("demo_angina", "demo_og", "Thomas", "I can see this has been on your mind. What worries you most about this?"),
+                 ("chest_pain", "overwhelmed", "Emma", "I can see you're carrying a lot. What worries you most about this?")):
+        trust, unlocked = _pitch(*args)
+        assert trust[1] < trust[0] and trust[3] > trust[2] > trust[1], args[1]       # down, then up
+        assert unlocked[1].get("smoking") == "minimised" and unlocked[2].get("smoking") == "true", args[1]
+        assert unlocked[3].get("family_hx") == "true", args[1]                     # tier 3 unlocked
+        assert not unlocked[4], args[1]                                             # closing adds no facts

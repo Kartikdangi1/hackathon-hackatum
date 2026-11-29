@@ -304,6 +304,17 @@ async def engine_patient_turn(t: TextTurn) -> dict:
             fresh = [x for x in framings if _core(x) not in " ".join(earlier)]
             if not n.islower() and fresh:
                 sp = f"{fresh[0]} {sp}"
+    # A downplayed fact the doctor asked about must not be silently skipped (Thomas pitch run: "do you smoke?"
+    # answered with only the angina part): its own downplayed line is added if nothing in the reply touches it.
+    low_sp = sp.lower()
+    for a in g["allowed"]:
+        if a["variant"] != "minimised":
+            continue
+        f = next((x for x in case["facts"] if x["id"] == a["id"]), {})
+        stems = [c.lower() for c in f.get("concepts", []) if len(c) >= 4]
+        if not any(st in low_sp for st in stems) and _core(a["text"]) not in _core(sp):
+            sp = (sp.rstrip() + " " + a["text"]).strip()
+            low_sp = sp.lower()
     out["speech"] = sp
     if g.get("exit_action") == "warn" and g.get("exit_line"):
         # The student must hear the last warning before a walk-out (wave 3: it was silently skipped).

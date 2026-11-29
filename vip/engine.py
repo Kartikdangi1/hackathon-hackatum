@@ -457,8 +457,9 @@ def note(allowed: list, withheld: list, proximity: str, facts: dict, case: dict,
                          "deny nothing. Otherwise it is small talk: everyday life, no medical content.")
     if "judgement" in (why or []):
         parts.append("- ! The doctor was rude or hurtful. React to THAT first, like a real person: hurt, annoyed or "
-                     "cold, in a few words (\"There's no need for that.\"); you may say you would rather leave. "
-                     "Reveal nothing new.")
+                     "cold, in a few words (\"There's no need for that.\"), then still answer the question "
+                     "briefly in your most guarded, downplayed way (only what the CASE FACTS line allows); you may "
+                     "say you would rather leave. Reveal nothing new.")
     if leading:
         parts.append("- ! The student is putting words in your mouth. Do not agree or repeat their summary as "
                      "true. If it gets your name, age, or something you already said wrong, correct that "
