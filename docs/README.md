@@ -71,6 +71,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 
 ## 07 Submission
 - [devpost.md](07-submission/devpost.md): every Devpost field, ready to paste
+- [pitch-script-final.md](07-submission/pitch-script-final.md): final spoken script, all sections except the Emma questions
 - [pitch-3min.md](07-submission/pitch-3min.md): initial 3-minute pitch order, script, hooks
 - [pitch-masterplan.md](07-submission/pitch-masterplan.md): **full-stack 3-minute pitch choreography, 2-slide design, and complete feature mapping**
 
