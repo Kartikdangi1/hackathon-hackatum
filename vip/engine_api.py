@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 import time
 
+import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
@@ -244,7 +245,16 @@ async def engine_patient_turn(t: TextTurn) -> dict:
                 probs.append(f'repeats a sentence you already said ("{again[0]}"); say something new or less')
         return probs
 
-    out = await llm.chat_json(system, _messages(t.history))
+    try:
+        out = await llm.chat_json(system, _messages(t.history))
+    except httpx.HTTPStatusError as e:   # no credit / rate limit: a clear message instead of a bare 500
+        code = e.response.status_code
+        if code in (401, 402, 429):
+            msg = ("The language model refused the request (" + str(code) + "): "
+                   + ("the OpenAI account has no credit left; add credit or switch VIP_TEXT_PROVIDER"
+                      if "quota" in e.response.text or "credit" in e.response.text else "rate limit or key problem"))
+            raise HTTPException(503, msg) from e
+        raise
     problems = issues(out)
     if problems and not llm.text_fake():
         retry = system + "\n\nYour previous draft broke these rules, fix them: " + "; ".join(problems)
