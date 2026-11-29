@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- VIP architecture, illustrated (2026-11-29). Render: see README.md in this folder. Real Emma renders in assets/. -->
+<html lang="en"><head><meta charset="utf-8"><title>VIP architecture</title>
+<style>
+  :root { --bg:#f6f5f1; --navy:#13203a; --row:#e6e9ee; --card:#fbfbf9; --line:#cdd3dc; --ink:#14203a; --mute:#5b6676;
+          --teal:#1f6f61; --teal2:#2a8a78; --teal3:#9fe3d3; --amber:#d0842c; --red:#d9534f; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { width:1920px; height:1080px; background:var(--bg); color:var(--ink); position:relative; overflow:hidden;
+         font-family:"Inter","Segoe UI",system-ui,sans-serif; }
+  .abs { position:absolute; }
+  h1 { position:absolute; left:80px; top:44px; margin:0; font-size:64px; font-weight:800; letter-spacing:-1px; }
+  .sub { left:82px; top:128px; font-size:22px; color:var(--mute); }
+  .legend { left:82px; top:178px; display:flex; gap:10px; flex-wrap:wrap; width:820px; }
+  .pill { font-size:15px; padding:6px 12px; border-radius:99px; background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .pill b { color:var(--teal); }
+
+  /* side panels */
+  .side { top:268px; width:250px; height:794px; background:var(--navy); border-radius:16px; color:#e8edf6; padding:22px 20px; }
+  .side h2 { margin:0 0 6px; font-size:30px; }
+  .side .it { border-top:1px solid #2c3a57; padding:14px 0 12px; }
+  .side .it .t { font-size:21px; font-weight:600; }
+  .side .it .d { font-size:14px; color:#9fb0c8; margin-top:4px; line-height:1.35; }
+  .chipdark { display:inline-block; margin-top:8px; font:600 12px/1 ui-monospace,Consolas,monospace; background:#1f2f4f;
+              color:#9fe3d3; padding:6px 8px; border-radius:6px; }
+
+  /* rows */
+  .row { left:375px; width:1170px; background:var(--row); border-radius:16px; padding:14px 16px; display:grid;
+         grid-template-columns:150px 1fr 1fr 1fr; gap:14px; align-items:stretch; }
+  .row .lab { font-size:25px; font-weight:800; align-self:center; line-height:1.15; }
+  .row .lab small { display:block; font-size:13px; font-weight:500; color:var(--mute); margin-top:6px; }
+  .box { background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; position:relative; overflow:hidden; }
+  .box .bt { font-size:19px; font-weight:700; }
+  .box .bd { font-size:13px; color:var(--mute); margin-top:2px; }
+  .engine { background:var(--teal); color:#fff; }
+  .engine .lab small { color:#bfeee2; }
+  .engine .box { background:var(--teal2); border-color:#5fb3a2; color:#fff; }
+  .engine .box .bd { color:#c9f2e8; }
+  .mono { font-family:ui-monospace,Consolas,monospace; }
+  .varrow { left:952px; width:16px; height:26px; }
+
+  /* video call */
+  .call { margin-top:8px; height:112px; border-radius:9px; position:relative; overflow:hidden;
+          background:url(assets/emma-call.png) center 28%/cover; }
+  .live { position:absolute; left:8px; top:8px; background:rgba(10,15,25,.75); color:#fff; font:700 11px/1 system-ui;
+          padding:5px 8px; border-radius:99px; }
+  .live i { display:inline-block; width:7px; height:7px; border-radius:50%; background:#ff4d4d; margin-right:5px; vertical-align:0; }
+  .ctrls { position:absolute; bottom:7px; left:50%; transform:translateX(-50%); display:flex; gap:6px; }
+  .ctrls span { width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.85); display:grid; place-items:center; font-size:11px; }
+  .ctrls span.end { background:#e04848; color:#fff; }
+  .self { position:absolute; right:8px; bottom:8px; width:44px; height:32px; border-radius:6px; background:#334;
+          border:1.5px solid #fff; display:grid; place-items:center; color:#fff; font-size:15px; }
+  .tbar { position:absolute; left:8px; right:60px; bottom:40px; height:5px; border-radius:3px; background:rgba(255,255,255,.35); }
+  .tbar b { display:block; height:100%; width:57%; border-radius:3px; background:linear-gradient(90deg,#f0b54a,#2dd4bf); }
+
+  /* chat */
+  .chat { margin-top:8px; display:flex; flex-direction:column; gap:6px; }
+  .bub { max-width:88%; font-size:13.5px; line-height:1.3; padding:7px 10px; border-radius:12px; }
+  .doc { align-self:flex-end; background:#1f6f61; color:#fff; border-bottom-right-radius:3px; }
+  .pat { align-self:flex-start; background:#eef1f5; border:1px solid #dde2e9; border-bottom-left-radius:3px; }
+  .pat em { font-style:normal; background:#ffe9b8; border-radius:3px; padding:0 2px; }
+  .typing { align-self:flex-start; background:#eef1f5; border-radius:12px; padding:7px 10px; display:flex; gap:4px; }
+  .typing i { width:6px; height:6px; border-radius:50%; background:#9aa5b4; }
+
+  /* avatar split */
+  .split { margin-top:8px; height:112px; border-radius:9px; position:relative; overflow:hidden; background:#ddd; }
+  .split div { position:absolute; inset:0; background-position:center 26%; background-size:cover; }
+  .split .a { background-image:url(assets/emma-clay.png); clip-path:polygon(0 0,46% 0,40% 100%,0 100%); }
+  .split .b { background-image:url(assets/emma-live.png); clip-path:polygon(46% 0,100% 0,100% 100%,40% 100%); }
+  .split .seam { background:none; clip-path:none; }
+  .split span { position:absolute; bottom:6px; font:700 10.5px/1 system-ui; color:#fff; background:rgba(10,15,25,.65); padding:4px 6px; border-radius:5px; }
+
+  /* callout */
+  .callout { left:948px; top:16px; width:900px; height:226px; background:#fff; border:2px solid var(--ink); border-radius:18px;
+             box-shadow:6px 6px 0 var(--ink); padding:12px 18px; }
+  .callout .ct { font-size:19px; font-weight:800; }
+  .callout .ct span { font-weight:500; color:var(--mute); font-size:15px; margin-left:8px; }
+  .pipe { display:flex; align-items:flex-start; gap:6px; margin-top:8px; }
+  .stage { width:112px; text-align:center; }
+  .stage .img { width:112px; height:112px; border-radius:12px; background-size:cover; background-position:center 22%;
+                border:1.5px solid var(--line); }
+  .stage .n { font-size:13px; font-weight:700; margin-top:5px; }
+  .stage .m { font-size:11.5px; color:var(--mute); }
+  .parr { font-size:24px; color:var(--teal); margin-top:40px; font-weight:800; }
+  .vis { position:absolute; right:18px; top:46px; width:120px; }
+  .vis .vt { font-size:12px; font-weight:700; text-align:center; margin-bottom:4px; }
+  .vgrid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  .vgrid div { background:#f3efe9; border:1px solid #e3dcd2; border-radius:8px; height:44px; position:relative; }
+  .vgrid svg { width:100%; height:32px; }
+  .vgrid b { position:absolute; bottom:2px; left:0; right:0; text-align:center; font:700 9.5px/1 ui-monospace,Consolas,monospace; color:#7a6a5a; }
+  .tail { left:1357px; top:240px; width:0; height:0; border-left:16px solid transparent; border-right:16px solid transparent; border-top:28px solid var(--ink); }
+  .tail2 { left:1360px; top:237px; width:0; height:0; border-left:13px solid transparent; border-right:13px solid transparent; border-top:24px solid #fff; }
+
+  /* server */
+  .wave { margin-top:6px; height:62px; }
+  .kv { font:12.5px/1.45 ui-monospace,Consolas,monospace; margin-top:6px; background:#f1f3f6; border-radius:7px; padding:6px 8px; color:#24324a; }
+  .kv .k { color:#8a4fbf; } .kv .s { color:#1f6f61; } .kv .n { color:#c2410c; }
+  .oai { display:inline-flex; align-items:center; gap:6px; margin-top:6px; font-size:12.5px; font-weight:700; background:#111; color:#fff; padding:4px 9px; border-radius:99px; }
+  .files { display:flex; gap:6px; margin-top:8px; align-items:flex-end; }
+  .file { width:38px; height:46px; border-radius:4px 12px 4px 4px; background:#fff; border:1.5px solid #c9d0da; position:relative; }
+  .file::after { content:""; position:absolute; left:6px; right:6px; top:12px; height:2px; background:#c9d0da; box-shadow:0 7px 0 #c9d0da, 0 14px 0 #c9d0da, 0 21px 0 #dfe3e9; }
+  .mem { font-size:12.5px; margin-left:4px; line-height:1.35; }
+  .mem b { color:var(--teal); }
+
+  /* engine */
+  .locks { display:flex; gap:8px; margin-top:8px; }
+  .lock { flex:1; border-radius:8px; padding:6px 4px; text-align:center; font-size:11.5px; background:rgba(255,255,255,.12); }
+  .lock .ic { font-size:20px; display:block; }
+  .lock.open { background:rgba(159,227,211,.28); }
+  .gbar { margin-top:7px; height:6px; border-radius:3px; background:rgba(255,255,255,.2); position:relative; }
+  .gbar b { position:absolute; left:0; top:0; bottom:0; width:57%; border-radius:3px; background:#9fe3d3; }
+  .gbar i { position:absolute; top:-3px; width:2px; height:12px; background:#fff; }
+  .gl { font-size:11px; color:#c9f2e8; margin-top:3px; display:flex; justify-content:space-between; }
+  .vline { font-size:13px; margin-top:7px; background:rgba(0,0,0,.14); border-radius:7px; padding:6px 8px; line-height:1.4; }
+  .vline s { color:#ffb4b0; } .vline .ok { color:#9fe3d3; font-weight:700; }
+  .checks { margin-top:6px; display:flex; gap:5px; flex-wrap:wrap; }
+  .checks span { font-size:11px; background:rgba(255,255,255,.14); padding:3px 7px; border-radius:99px; }
+  .sl { display:grid; grid-template-columns:62px 1fr; align-items:center; gap:6px; font-size:11.5px; margin-top:4px; }
+  .sl div { height:5px; border-radius:3px; background:rgba(255,255,255,.2); position:relative; }
+  .sl div b { position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:#f6d38a; }
+  .quote { margin-top:6px; font-size:12px; font-style:italic; color:#e6fff9; }
+
+  /* data */
+  .ledger { margin-top:5px; font-size:12px; }
+  .ledger div { display:flex; justify-content:space-between; border-bottom:1px dashed #d7dce3; padding:2px 0; }
+  .t1,.t2,.t3 { font:700 10px/1 ui-monospace,Consolas,monospace; padding:3px 5px; border-radius:4px; }
+  .t1 { background:#dff3ec; color:#1f6f61; } .t2 { background:#fff0d6; color:#a0610f; } .t3 { background:#fde2e1; color:#b42318; }
+  .models { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:6px; }
+  .models div { font-size:11.5px; background:#f1f3f6; border-radius:6px; padding:4px 7px; }
+  .models div b { font-family:ui-monospace,Consolas,monospace; font-size:11.5px; margin-right:5px; }
+
+  /* after visuals */
+  .grade { display:flex; gap:8px; align-items:center; margin-top:8px; }
+  .ring { width:46px; height:46px; border-radius:50%; background:conic-gradient(#2dd4bf 0 78%, #2c3a57 78% 100%); display:grid; place-items:center; }
+  .ring span { width:36px; height:36px; border-radius:50%; background:var(--navy); display:grid; place-items:center; font-weight:800; font-size:14px; }
+</style></head>
+<body>
+  <h1>VIP architecture</h1>
+  <div class="abs sub">What runs when a student talks to Emma: voice in, a gated and validated patient out.</div>
+  <div class="abs legend">
+    <span class="pill"><b>gpt-realtime</b> voice over WebRTC</span>
+    <span class="pill"><b>gpt-4.1-mini</b> text turns + judge</span>
+    <span class="pill"><b>3 trust tiers</b> gate every fact</span>
+    <span class="pill"><b>Synthea FHIR R4</b> twins</span>
+    <span class="pill"><b>156</b> tests green</span>
+  </div>
+
+  <!-- 3D avatar callout (real renders of Emma's model) -->
+  <div class="abs callout">
+    <div class="ct">How Emma gets a face <span>real renders from the app · Avaturn rig · Three.js</span></div>
+    <div class="pipe">
+      <div class="stage"><div class="img" style="background-image:url(../../../web/avatars3d/photos/female_45_front.png)"></div>
+        <div class="n">AI portrait</div><div class="m">one photo, no person</div></div>
+      <div class="parr">→</div>
+      <div class="stage"><div class="img" style="background-image:url(../../../web/avatars3d/faces/female_45_albedo.png);background-position:center 40%;background-size:150%"></div>
+        <div class="n">UV face bake</div><div class="m">photo → head texture</div></div>
+      <div class="parr">→</div>
+      <div class="stage"><div class="img" style="background-image:url(assets/emma-clay.png)"></div>
+        <div class="n">Clay mesh</div><div class="m">72 morph targets</div></div>
+      <div class="parr">→</div>
+      <div class="stage"><div class="img" style="background-image:url(assets/emma-normals.png)"></div>
+        <div class="n">Normals</div><div class="m">shape + lighting</div></div>
+      <div class="parr">→</div>
+      <div class="stage"><div class="img" style="background-image:url(assets/emma-live.png)"></div>
+        <div class="n">Live Emma</div><div class="m">PBR skin, blinks, mood</div></div>
+    </div>
+    <div class="vis"><div class="vt">Lip-sync visemes</div>
+      <div class="vgrid">
+        <div><svg viewBox="0 0 60 32"><path d="M14 17 Q30 13 46 17 Q30 20 14 17Z" fill="#b5655e"/></svg><b>PP</b></div>
+        <div><svg viewBox="0 0 60 32"><path d="M14 15 Q30 9 46 15 Q30 30 14 15Z" fill="#5a2422"/><path d="M14 15 Q30 9 46 15 Q30 13 14 15Z" fill="#b5655e"/><path d="M15 16 Q30 30 45 16 Q30 25 15 16Z" fill="#b5655e"/></svg><b>aa</b></div>
+        <div><svg viewBox="0 0 60 32"><ellipse cx="30" cy="16" rx="9" ry="10" fill="#b5655e"/><ellipse cx="30" cy="16" rx="5" ry="6" fill="#5a2422"/></svg><b>O</b></div>
+        <div><svg viewBox="0 0 60 32"><path d="M11 15 Q30 10 49 15 Q30 22 11 15Z" fill="#b5655e"/><path d="M15 15 Q30 13 45 15 Q30 18 15 15Z" fill="#f4efe8"/></svg><b>E</b></div>
+      </div>
+      <div class="vt" style="font-weight:500;color:var(--mute);margin-top:5px">15 visemes + 52 ARKit</div>
+    </div>
+  </div>
+  <div class="abs tail"></div><div class="abs tail2"></div>
+
+  <!-- Before -->
+  <div class="abs side" style="left:70px">
+    <h2>Before</h2>
+    <div class="it"><div class="t">Generate case</div><div class="d">Teacher Studio: diagnosis + persona in, a full case out</div></div>
+    <div class="it"><div class="t">FHIR twin</div><div class="d">Real Synthea record → de-identified patient twin</div>
+      <span class="chipdark">Patient · Condition · Obs</span></div>
+    <div class="it"><div class="t">Certify</div><div class="d">LLM judge interviews the case: hallucination, consistency, realism</div>
+      <span class="chipdark">10 / 10 twins certified</span></div>
+    <div class="it"><div class="t">Persona</div><div class="d">Same disease, different person: Thomas downplays, Emma apologises</div></div>
+  </div>
+
+  <!-- After -->
+  <div class="abs side" style="left:1600px">
+    <h2>After</h2>
+    <div class="it"><div class="t">Grade</div><div class="d">Calgary-Cambridge rubric, every point quoted from the transcript</div>
+      <div class="grade"><div class="ring"><span>78</span></div><div class="d" style="margin:0">facts unlocked 5/6<br>trust 0.45 → 0.57</div></div></div>
+    <div class="it"><div class="t">OSCE · SPIKES</div><div class="d">Station marking + a results visit to practise breaking bad news</div></div>
+    <div class="it"><div class="t">FHIR export</div><div class="d">The student's history back out as a FHIR bundle</div>
+      <span class="chipdark">{"resourceType":"Bundle"}</span></div>
+    <div class="it"><div class="t">Scribe check</div><div class="d">Student note vs ground truth: missed and invented facts</div></div>
+  </div>
+
+  <!-- Experience -->
+  <div class="abs row" style="top:268px;height:190px">
+    <div class="lab">Experience<small>what the student sees</small></div>
+    <div class="box"><div class="bt">Video call</div>
+      <div class="call"><span class="live"><i></i>LIVE 02:14</span><div class="tbar"><b></b></div>
+        <div class="self">🩺</div><div class="ctrls"><span>🎙</span><span>📷</span><span class="end">✕</span></div></div></div>
+    <div class="box"><div class="bt">Text chat</div>
+      <div class="chat">
+        <div class="bub doc">No judgement: roughly how many a day?</div>
+        <div class="bub pat">It's <em>about 20 a day</em>. Since I was a teenager.</div>
+              </div></div>
+    <div class="box" style="border:2px solid var(--ink)"><div class="bt">3D avatar</div>
+      <div class="split"><div class="a"></div><div class="b"></div>
+        <span style="left:6px">clay</span><span style="right:6px">live + lip-sync</span></div></div>
+  </div>
+  <svg class="abs varrow" style="top:461px" viewBox="0 0 16 26"><path d="M8 2v22M3 7l5-5 5 5M3 19l5 5 5-5" stroke="#5b6676" stroke-width="2" fill="none"/></svg>
+
+  <!-- Server -->
+  <div class="abs row" style="top:490px;height:180px">
+    <div class="lab">Server<small>FastAPI · one container</small></div>
+    <div class="box"><div class="bt">Voice session</div><div class="bd">WebRTC · ephemeral key · barge-in</div>
+      <svg class="wave" id="wave" viewBox="0 0 300 62" preserveAspectRatio="none"></svg></div>
+    <div class="box"><div class="bt">Turn API</div><span class="oai">◎ OpenAI · gpt-4.1-mini</span>
+      <div class="kv"><span class="k">POST</span> /api/engine/turn<br>→ {<span class="s">"trust"</span>: <span class="n">0.48</span>, <span class="s">"unlocked"</span>: [<span class="s">"smoking"</span>]}</div></div>
+    <div class="box"><div class="bt">Logs &amp; memory</div><div class="bd">every turn autosaved as JSON</div>
+      <div class="files"><div class="file"></div><div class="file"></div><div class="file"></div>
+        <div class="mem">next visit starts at<br><b>trust 0.57</b>: she remembers you</div></div></div>
+  </div>
+  <svg class="abs varrow" style="top:673px" viewBox="0 0 16 26"><path d="M8 2v22M3 7l5-5 5 5M3 19l5 5 5-5" stroke="#5b6676" stroke-width="2" fill="none"/></svg>
+
+  <!-- Patient engine -->
+  <div class="abs row engine" style="top:702px;height:190px">
+    <div class="lab">Patient engine<small>decides what she may say</small></div>
+    <div class="box"><div class="bt">Fact gate</div><div class="bd">a fact unlocks only when trust is earned</div>
+      <div class="locks"><div class="lock open"><span class="ic">🔓</span>T1 complaint</div><div class="lock open"><span class="ic">🔓</span>T2 smoking</div><div class="lock"><span class="ic">🔒</span>T3 fear</div></div>
+      <div class="gbar"><b></b><i style="left:45%"></i><i style="left:65%"></i></div>
+      <div class="gl"><span>trust 0.57</span><span>θ₂ 0.45 · θ₃ 0.65 + warmth</span></div></div>
+    <div class="box"><div class="bt">Validator</div><div class="bd">checks every reply before it is spoken</div>
+      <div class="vline">"I smoke <s>30</s> about 20 a day" <span class="ok">✓ repaired</span></div>
+      <div class="checks"><span>numbers</span><span>false denials</span><span>invented people</span></div></div>
+    <div class="box"><div class="bt">Persona</div><div class="bd">Emma: teacher, mum, apologises</div>
+      <div class="checks" style="margin-top:7px"><span>archetype: anxious</span><span>standard</span><span>voice + face</span></div>
+      <div class="vline" style="margin-top:6px;font-size:12px">minimises habits out of guilt until reassured; fears come out once heard calmly</div>
+      </div>
+  </div>
+  <svg class="abs varrow" style="top:895px" viewBox="0 0 16 26"><path d="M8 2v22M3 7l5-5 5 5M3 19l5 5 5-5" stroke="#5b6676" stroke-width="2" fill="none"/></svg>
+
+  <!-- Data & AI -->
+  <div class="abs row" style="top:924px;height:138px;grid-template-columns:150px 1fr 1fr">
+    <div class="lab">Data &amp; AI</div>
+    <div class="box"><div class="bt">Case ledger <span class="bd" style="font-weight:400">· the only source of truth</span></div>
+      <div class="ledger">
+        <div><span>Chest tightness on the stairs</span><span class="t1">T1</span></div>
+        <div><span>Smokes ~20/day since teens</span><span class="t2">T2</span></div>
+        <div><span>Father: heart attack at 58 · "who'd mind the kids?"</span><span class="t3">T3</span></div>
+      </div></div>
+    <div class="box"><div class="bt">OpenAI</div>
+      <div class="models">
+        <div><b>gpt-realtime</b>live voice</div><div><b>gpt-4.1-mini</b>turns · judge</div>
+        <div><b>gpt-4o-mini-transcribe</b>STT</div><div><b>gpt-4o-mini-tts</b>voice lines</div>
+      </div></div>
+  </div>
+
+  <!-- connectors: Before -> Experience / Data (dashed amber), Server -> After -->
+  <svg class="abs" style="left:0;top:0;pointer-events:none" width="1920" height="1080">
+    <defs>
+      <marker id="am" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d0842c"/></marker>
+      <marker id="gm" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6676"/></marker>
+    </defs>
+    <path d="M320 993 H368" stroke="#5b6676" stroke-width="2" marker-end="url(#gm)"/>
+    <path d="M345 993 V363 H368" stroke="#d0842c" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#am)"/>
+    <path d="M1545 580 H1592" stroke="#5b6676" stroke-width="2" marker-end="url(#gm)"/>
+  </svg>
+
+<script>
+  // voice waveforms: doctor (teal, first half) then Emma (amber, second half)
+  const svg = document.getElementById("wave");
+  let d1 = "", d2 = "";
+  for (let x = 0; x <= 300; x += 3) {
+    const env1 = x < 140 ? Math.sin((x / 140) * Math.PI) : 0;
+    const env2 = x > 160 ? Math.sin(((x - 160) / 140) * Math.PI) : 0;
+    const a1 = env1 * (12 + 10 * Math.abs(Math.sin(x * 0.37) * Math.cos(x * 0.11)));
+    const a2 = env2 * (10 + 14 * Math.abs(Math.sin(x * 0.23 + 1) * Math.cos(x * 0.07)));
+    if (a1 > 0.5) d1 += `M${x} ${31 - a1}V${31 + a1}`;
+    if (a2 > 0.5) d2 += `M${x} ${31 - a2}V${31 + a2}`;
+  }
+  svg.innerHTML = `<line x1="0" y1="31" x2="300" y2="31" stroke="#d5dbe3"/>
+    <path d="${d1}" stroke="#1f6f61" stroke-width="2" stroke-linecap="round"/>
+    <path d="${d2}" stroke="#d0842c" stroke-width="2" stroke-linecap="round"/>
+    <text x="2" y="60" font-size="10" fill="#1f6f61" font-family="system-ui">doctor</text>
+    <text x="262" y="60" font-size="10" fill="#d0842c" font-family="system-ui">Emma</text>`;
+</script>
+</body></html>

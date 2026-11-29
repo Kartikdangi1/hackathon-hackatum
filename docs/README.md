@@ -65,6 +65,7 @@ The single source of truth for the team. Start with **Challenge** if you are new
 - [current-version.md](06-prototype/current-version.md): **start here: what the app does now, key numbers, session timeline, open items**
 - [stress-test.md](06-prototype/stress-test.md): 7 doctor bots (rude, confused, trickster … empathetic) + Haiku doctor agents against the patient engine: results, bugs fixed, limits
 - [demo-emma-script.md](06-prototype/demo-emma-script.md): pitch questions for Emma: trust down, trust up, tier 2 and tier 3 unlocked (verified)
+- [architecture-visual/](06-prototype/architecture-visual/README.md): illustrated architecture slide (real Emma clay/normals/live renders, voice waves, fact gate), PNG for the pitch
 - [persona-contrast.md](06-prototype/persona-contrast.md): same 8 doctor lines to four chest-pain personas, style markers measured
 - [v0.md](06-prototype/v0.md): what works, what is untested, v1 backlog
 
