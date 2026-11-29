@@ -10,6 +10,8 @@ each box and a callout showing how Emma's 3D face is built.
 - Numbers shown (trust 0.45 → 0.57, θ₂ 0.45 / θ₃ 0.65, 10/10 twins, 156 tests) match the pitch scripts in
   `../demo-emma-script.md`. The grade ring (78) is illustrative.
 
+Spoken script for this slide: [script.md](script.md) (1 minute).
+
 Re-render after editing `index.html`:
 
 ```
