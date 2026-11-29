@@ -49,6 +49,8 @@ LINES = [
     ["Yes, that's right. Thank you for coming in. Take care."],
 ]
 PAUSE = 1.3
+INSULTS = [["Hi, how are you?"], ["I think you have cancer, bitch."], ["You pathetic, lazy idiot, answer me."], ["Shut the fuck up and tell me where it hurts."],
+           ["Are you deaf, you useless idiot?"]]
 LEAD, GAP = 9.0, 16.0                      # seconds of silence before the first line / after each line (patient replies fit in the gap)
 META = re.compile(r"voice of|deliver|as an ai|language model|how (can|may) i (help|assist)|i'?m here to help|assistant|say this|"
                   r"repeat a specific|exactly what he needs|how about you\?|thank you for asking|feel free to", re.I)
@@ -86,7 +88,12 @@ def main():
     ap.add_argument("--url", default="http://127.0.0.1:8769")
     ap.add_argument("--out", default=str(ROOT / "out" / "browser_test"))
     ap.add_argument("--patient", default="downplayer")
+    ap.add_argument("--silence", type=int, default=0, help="VAD silence ms to set in the page (0 = page default)")
+    ap.add_argument("--insults", action="store_true", help="insult lines only: do they arrive as the doctor's words (no transcriber refusal)?")
     a = ap.parse_args()
+    global LINES
+    if a.insults:
+        LINES = INSULTS
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     wav = build_audio(out)
     total = LEAD + (GAP + PAUSE * 2) * len(LINES) + 120
@@ -105,6 +112,8 @@ def main():
         page.goto(a.url, wait_until="networkidle")
         page.wait_for_function("document.querySelector('#patient') && document.querySelector('#patient').options.length > 0", timeout=30000)
         page.select_option("#patient", a.patient)
+        if a.silence:
+            page.fill("#silence", str(a.silence))
         time.sleep(1.5)
         t0 = time.time()
         page.click("#live")
@@ -119,7 +128,7 @@ def main():
         # collect
         res = page.evaluate("""() => ({says: window.__patientSays || [], audio: (window.__patientAudio || []).map(a => ({say: a.say, n: a.pcm.length})),
             transcript: document.querySelector('#transcript') ? document.querySelector('#transcript').innerText : '',
-            head: window.__vipHead || [], status: document.querySelector('#status') ? document.querySelector('#status').innerText : '', timings: window.__vipTimings || [], critical: [...document.querySelectorAll('#debug-critical li')].map(l => l.innerText),
+            head: window.__vipHead || [], status: document.querySelector('#status') ? document.querySelector('#status').innerText : '', trace: window.__vipTrace || [], events: window.__vipEvents || [], timings: window.__vipTimings || [], critical: [...document.querySelectorAll('#debug-critical li')].map(l => l.innerText),
             doctor_bubbles: [...document.querySelectorAll('#transcript .msg.doctor')].map(d => d.lastChild.textContent),
             patient_bubbles: [...document.querySelectorAll('#transcript .msg.patient')].map(d => d.lastChild.textContent),
             bubbles: [...document.querySelectorAll('#transcript .msg, #transcript > div')].map(d => d.innerText)})""")
@@ -134,6 +143,7 @@ def main():
         w.writeframes(struct.pack("<" + "h" * len(pcm), *pcm) if pcm else b"")
     (out / "transcript.txt").write_text(res["transcript"])
     (out / "console.log").write_text("\n".join(logs))
+    (out / "trace.json").write_text(json.dumps(res.get("trace", []), indent=0))
     says = [s["say"] for s in res["says"]]
     patient_bubbles = [b for b in res["bubbles"] if b.strip()]
     import difflib
@@ -144,8 +154,18 @@ def main():
     copied = [s_ for s_ in says for smp in samples if len(smp.split()) > 3 and ratio(s_, smp) > 0.8 and not s_.startswith(opening[:20])]
     dbub, pbub = res["doctor_bubbles"], [b for b in res["patient_bubbles"]]
     print("DOCTOR BUBBLES (%d expected %d):" % (len(dbub), len(LINES))); [print("  D:", x) for x in dbub]
+    refusals = [e for e in res.get("events", []) if e.get("ev") == "transcript_refusal"]
+    insult_ok = {}
+    if a.insults:
+        for frags in LINES:
+            want = re.findall(r"[a-z']+", " ".join(frags).lower())
+            best = max((difflib.SequenceMatcher(None, want, re.findall(r"[a-z']+", b.lower())).ratio() for b in dbub), default=0)
+            insult_ok[" ".join(frags)] = round(best, 2)
+        print("INSULT LINES -> best match among doctor bubbles:", json.dumps(insult_ok, indent=1))
+        print("transcript refusals caught by the safety net:", len(refusals), [r["text"][:80] for r in refusals])
     checks = {
-        "one_merged_doctor_bubble_per_question": len(dbub) == len(LINES),
+        "no_transcript_refusal_reached_the_patient": not any(re.search(r"can'?t assist", b, re.I) for b in dbub),
+        "one_merged_doctor_bubble_per_question": len(dbub) == len(LINES) or a.insults,
         "one_patient_reply_per_question": len(says) == len(dbub),
         "no_copied_sample_lines": not copied,
         "has_replies": len(says) >= 4,

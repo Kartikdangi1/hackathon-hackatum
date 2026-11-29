@@ -272,7 +272,11 @@ function sampleGap() {
 let modelMs = 550;
 
 const HOLD_MS = 2000;            // an unfinished turn waits this long for the doctor to go on
-const HOLD_STATEMENT_MS = 1100;  // a finished statement (not a question) still waits a beat: doctors pause mid-question
+const HOLD_STATEMENT_MS = 600;   // a finished statement (not a question) is held this long before he SPEAKS; he is already thinking meanwhile
+// The transcription model sometimes answers an insult with a refusal instead of the words. That is never the doctor's speech.
+const REFUSAL_RE = /(can'?t|cannot) assist|i'?m sorry,? but i can'?t|i can'?t help with that|let me know if (you need|there'?s)|something else you'?d like to discuss/i;
+const trace = (ev, extra = {}) => (window.__vipTrace ||= []).push({ t: Math.round(performance.now()), ev, ...extra });   // timing trace for tests
+const UNCLEAR_TURN = "(The doctor said something rude or unclear.)";
 const FILLERS = new Set(["um", "uh", "uhm", "umm", "erm", "er", "ah", "eh", "hmm", "hm", "mm", "mhm", "mmm", "oh", "huh"]);
 const OPEN_ENDS = new Set(["a", "an", "the", "and", "or", "but", "so", "to", "of", "in", "on", "with", "your", "my",
   "for", "about", "because", "like", "if", "any", "is", "are", "do", "does", "did", "have", "has", "was", "when", "that",
@@ -1141,8 +1145,13 @@ async function startLive() {
     speakLine(fin);
     if (leaveAfter !== "no") setTimeout(() => { if (!sessionEnded && !patientTalking) endVisit(leaveAfter); }, 15000);   // safety net
   };
-  const think = async (question, resumedFrom = "") => {
+  // SPECULATIVE THINKING: the pass starts the moment a transcript exists. `holdMs` is how long he waits before SPEAKING (the doctor
+  // may go on): the thinking runs inside that window, so the hold costs nothing unless thinking is faster than the hold. If more
+  // doctor speech arrives, the think is aborted and started again on the merged text.
+  const think = async (question, holdMs = 0) => {
     if (sessionEnded) return;
+    const releaseAt = performance.now() + holdMs;
+    trace("think_start", { holdMs, q: question.slice(-40), userSpeaking });
     clearTimeout(hold); hold = null; clearTimeout(gapTimer); gapTimer = null;   // `pending` stays: if the doctor goes on, the whole turn is thought again
     const seq = ++turnSeq;
     thinkAbort?.abort(); thinkAbort = new AbortController(); thinkInFlight = true;
@@ -1173,16 +1182,20 @@ async function startLive() {
       if (e.name !== "AbortError") { status(`Patient could not answer: ${e.message}`); thinking.cancel(); }
       return;
     }
+    const wait = releaseAt - performance.now();
+    if (wait > 0 && fin) await new Promise((r) => setTimeout(r, wait));            // thinking was faster than the hold: wait out the rest
     // The doctor started talking again while he was thinking: nothing is spoken, he waits for the whole turn and thinks again.
-    if (seq !== turnSeq || userSpeaking || !fin) { thinkInFlight = false; return; }
+    if (seq !== turnSeq || userSpeaking || !fin) { trace("think_discard", { stale: seq !== turnSeq, userSpeaking, q: question.slice(-30) }); thinkInFlight = false; return; }
+    trace("think_speak", { q: question.slice(-30), waited: Math.round(Math.max(0, wait)) });
     onFinal(fin, tl, t0);
   };
-  const respondAfterGap = (question) => think(question);
+  const respondAfterGap = (question) => think(question, 0);
 
   dc.onmessage = (e) => {
     const ev = JSON.parse(e.data);
     switch (ev.type) {
       case "input_audio_buffer.speech_started":
+        trace("speech_started");
         userSpeaking = true;
         turnSeq++;
         clearTimeout(state.silenceTimer); state.silenceTimer = null;
@@ -1211,7 +1224,9 @@ async function startLive() {
           pttHeard(real ? ev.transcript.trim() : "");
           break;
         }
-        const rawText = (ev.transcript || "").trim();
+        let rawText = (ev.transcript || "").trim();
+        trace("transcript", { text: rawText.slice(0, 60), kind: turnKind(rawText), userSpeaking });
+        if (REFUSAL_RE.test(rawText)) { (window.__vipEvents ||= []).push({ ev: "transcript_refusal", text: rawText }); rawText = UNCLEAR_TURN; }
         const kind = echoesPrompt(rawText) ? "noise" : turnKind(rawText);
         if (kind === "noise") {
           send({ type: "conversation.item.delete", item_id: ev.item_id });
@@ -1250,10 +1265,10 @@ async function startLive() {
           status("Listening…");
         } else if (kind === "incomplete") {
           status("Listening… (sounds unfinished)");
-          hold = setTimeout(() => respondAfterGap(pending), HOLD_MS);
+          think(pending, HOLD_MS);                                         // unfinished: thinking now, speaks after the hold
         } else if (!/\?\s*$/.test(pending)) {                     // a finished statement: a beat for the doctor to go on
           status("Listening…");
-          hold = setTimeout(() => respondAfterGap(pending), HOLD_STATEMENT_MS);
+          think(pending, HOLD_STATEMENT_MS);
         } else {
           respondAfterGap(pending);
         }
