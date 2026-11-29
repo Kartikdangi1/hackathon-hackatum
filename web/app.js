@@ -1568,7 +1568,9 @@ async function init() {
       pill?.classList.remove("warn");
     }
   }
-  cfg.patients.forEach((p) => {
+  // Final submission: the starred "OG presentation demo" duplicate of Thomas is hidden; the normal Thomas stays.
+  const HIDDEN_PATIENTS = new Set(["demo_og"]);
+  cfg.patients.filter((p) => !HIDDEN_PATIENTS.has(p.id)).forEach((p) => {
     const tag = p.custom ? " ★ Custom" : "";
     $("patient").add(new Option(`${p.label}${tag}`, p.id));
   });
@@ -1648,7 +1650,7 @@ async function init() {
   let lastPatient = $("patient").value;
   $("patient").onchange = () => {
     if ($("patient").value === "__random__") {
-      const pool = cfg.patients.map((p) => p.id).filter((id) => id !== lastPatient);
+      const pool = cfg.patients.map((p) => p.id).filter((id) => id !== lastPatient && id !== "demo_og");
       $("patient").value = pool[Math.floor(Math.random() * pool.length)] || lastPatient;
     }
     lastPatient = $("patient").value;
