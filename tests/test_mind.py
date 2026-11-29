@@ -223,3 +223,17 @@ def test_the_state_persists_and_acceptance_is_sticky(monkeypatch):
     assert st["dx_status"] == "accepted"            # the third answer said "questioning", but once accepted it stays
     ev = _events([{"role": "doctor", "text": "You're a lazy idiot."}], None)
     assert ev[-1]["state"]["insults"] and "idiot" in ev[-1]["state"]["insults"][0]["words"]
+
+
+@pytest.mark.parametrize("line", ["Goodbye.", "Okay, good bye then.", "See you next week.", "Right, bye!", "Thank you, see you soon."])
+def test_the_doctor_saying_goodbye_ends_the_visit_after_one_reply(line, monkeypatch):
+    async def fake(*a, **k):
+        yield '{"feeling":"x","thought":"y","diagnosis_status":"none","say":"Alright. Bye.","leaving":"no"}'
+    monkeypatch.setattr("vip.llm.chat_json_stream", fake)
+    f = _events([{"role": "doctor", "text": "Does that make sense?"}, {"role": "patient", "text": "Yes."}, {"role": "doctor", "text": line}])[-1]
+    assert f["leaving"] == "satisfied" and f["state"]["ended"] == "satisfied" and f["say"]
+    assert _events([{"role": "doctor", "text": "Wait"}], f["state"])[-1]["say"] == ""        # nothing after the goodbye
+
+
+def test_ordinary_words_do_not_end_the_visit():
+    assert not mind.GOODBYE.search("Do you see your family often? Maybe it's nothing, baby steps.")

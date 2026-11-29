@@ -61,6 +61,8 @@ def verbosity_words(persona: dict) -> str:
             "You answer what was asked in a sentence or two, nothing more.")
 
 
+# The doctor saying goodbye ends the visit (explicit product choice): he answers with ONE goodbye of his own, then the call ends.
+GOODBYE = re.compile(r"\b(good ?bye|bye( ?bye)?|see you|farewell)\b", re.I)
 ORD = {1: "first", 2: "second", 3: "third"}
 DX_WORDS = {
     "none": "The doctor has not yet told you what he thinks is wrong.",
@@ -167,9 +169,12 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
     g = engine.turn(case, patient, state, question)
     # State, not rules: what the doctor said that was an insult (the gate's judgement signal records it), and where he is with
     # the diagnosis, are kept and fed back to the thinking pass every turn in plain words.
+    goodbye = bool(GOODBYE.search(question))
     just_insulted = "judgement" in g["why"]
     insults = list(st0.insults) + ([{"turn": g["state"]["turn"], "words": question[:140]}] if just_insulted else [])
     block = turn_block(case, persona, g, g["state"].get("thoughts") or st0.thoughts, st0.dx_status, insults, just_insulted)
+    if goodbye:
+        block += "\nThe doctor is saying goodbye and ending the visit: answer with one short goodbye of your own, in your way. Nothing new."
     cnote, cids = "", []
     if visit == "companion":
         cnote, cids = companion.note(case, g["allowed"], {f["id"]: f for f in case["facts"]}, g["state"].get("asked", {}), question)
@@ -213,6 +218,8 @@ async def run_turn(case: dict, patient: str, persona: dict, history: list[dict],
         fell_back = True
         o["say"] = hardcheck.fallback([h["text"] for h in history if h.get("role") == "patient"])
         o["leaving"] = "no"
+    if goodbye and o["leaving"] == "no":
+        o["leaving"] = "satisfied"                          # the doctor said goodbye: this reply is his, and the call ends after it
     if o["leaving"] == "fed_up":                            # the existing walk-out: his authored exit line, then the visit hard-ends
         o["say"] = (persona.get("exit") or {}).get("line") or "Right. I'm not doing this. I'll find another doctor."
         problems = []
